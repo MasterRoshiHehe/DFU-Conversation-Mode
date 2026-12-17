@@ -1,0 +1,17 @@
+# build output
+dist/
+stage/
+*.dfmod
+*.bak
+# code knowledge graph, local logs
+graphify-out/
+Player.log
+*.log
+# audio of unclear origin or user-supplied: see assets/audio/README.md
+assets/audio/*
+!assets/audio/README.md
+# python / editor
+__pycache__/
+.vscode/
+.idea/
+.vs/

@@ -1,0 +1,191 @@
+// Conversation Mode - idle comments (v0.32.0, user)
+// When the player takes too long to pick a topic or an answer, the NPC speaks up ("...Hello?", "You were saying?",
+// "Your staring is getting a little uncomfortable"). Three stages that escalate; stage 3 is the last line of the
+// stretch (no repeat, the conversation goes on). Any click, key or scroll starts the count again from stage 1.
+//
+// The timer only runs while the conversation is simply waiting for the player: not while a line is being said or
+// typed, while paced speech is queued, during an eyes-up pan or bust, before a walk-out, with History open, while
+// another window (service, popup) is on top, or when the NPC is giving the silent treatment.
+//
+// Lines: IdleLines.txt (written by the dialogue thread). Section names:
+//   [Idle:<Angry|Neutral|Happy>:<1|2|3>]          Upper portrait, mood from disposition (<= -10 / >= 40)
+//   [Idle:Lower:<Mood>:<Stage>]                   Lower portrait shown AND the NPC knows about the look (tolerated,
+//                                                 noticed or busted); unaware NPCs use the Upper lines. Never Children.
+// Each idle stage on the Lower portrait also rolls the eyes-up stare check at half the usual catch chance.
+//   [Idle:Refusing:<Stage>]                       the NPC refuses to talk (Always talk brush-off)
+// Variant sections add ":<Variant>" (the same keys as the other line files, plus Busted / Tolerated and Children).
+// Per variant the mood section is tried first, then the mood-less one: [Idle:<Mood>:<Stage>:<V>], [Idle:<Stage>:<V>]
+// (Lower: [Idle:Lower:<Mood>:<Stage>:<V>], [Idle:Lower:<Stage>:<V>]). Then the base sections. Lower falls back to
+// the Upper lines, Refusing to the Angry ones.
+
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using DaggerfallWorkshop.Game;
+
+namespace ConversationMode
+{
+    public static class IdleTalk
+    {
+        public static bool Enabled = true;     // Immersive > IdleComments
+        public static float Delay = 15f;       // Immersive > IdleDelay: seconds of no input before stage 1
+        public static float StageGap = 12f;    // Immersive > IdleStageGap: seconds between stages
+
+        const int Children = 514;
+        static Dictionary<string, List<string>> lines;
+        static readonly Dictionary<string, string> lastLine = new Dictionary<string, string>();
+
+        public static int LineCount { get { int n = 0; if (lines != null) foreach (var l in lines.Values) n += l.Count; return n; } }
+
+        public static void LoadLines(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
+        {
+            lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            string text = RefusalLines.ReadLines(mod, "IdleLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchIdleLines.txt");
+            if (string.IsNullOrEmpty(text)) return;
+            List<string> cur = null;
+            foreach (string raw in text.Split('\n'))
+            {
+                string l = raw.Trim();
+                if (l.Length == 0 || l.StartsWith("#")) continue;
+                if (l.StartsWith("[") && l.EndsWith("]"))
+                {
+                    string k = l.Substring(1, l.Length - 2).Trim();
+                    if (!lines.TryGetValue(k, out cur)) { cur = new List<string>(); lines[k] = cur; }
+                    continue;
+                }
+                if (cur != null) cur.Add(l);
+            }
+        }
+
+        static bool Has(string key, out List<string> pool)
+        {
+            return lines.TryGetValue(key, out pool) && pool.Count > 0;
+        }
+
+        // The idle line for this stage, or null.
+        public static string Pick(SocialContext c, int stage, bool refused)
+        {
+            if (lines == null || lines.Count == 0 || c == null) return null;
+            string band = NpcDisposition.Band(c, c.Disposition);   // v0.46.0: Web.txt [First:MoodBand]
+            string mood = refused ? "Angry" : band == "Low" ? "Angry" : band == "High" ? "Happy" : "Neutral";
+            bool child = Web.IsChild(c);   // v0.41.0
+            // v0.32.0 (user): Lower lines only once the NPC knows about the look; an unaware NPC just finds the
+            // silence odd (Upper lines).
+            bool lower = !child && !refused && c.Lower && EyesUpHere.AwareOfLook(c);
+            string s = stage.ToString();
+
+            // [kind with mood, kind without mood] pairs, best first
+            var chain = new List<string[]>();
+            if (refused) chain.Add(new[] { "Idle:Refusing:" + s, null });
+            if (lower) chain.Add(new[] { "Idle:Lower:" + mood + ":" + s, "Idle:Lower:" + s });
+            chain.Add(new[] { "Idle:" + mood + ":" + s, "Idle:" + s });
+            if (mood != "Neutral") chain.Add(new[] { "Idle:Neutral:" + s, null });
+
+            int always;
+            List<string> baseVariants;
+            try { baseVariants = EyesUpHere.Variants(c, out always); }
+            catch { baseVariants = new List<string>(); always = 0; }
+            // this talk's eyes-up state: a strong flavour, tried right after the always-variants
+            var state = new List<string>();
+            if (c.Npc != null && (c.Npc.Busted > 0 || c.Npc.EyesUp)) state.Add("Busted");
+            if (c.Tolerated) state.Add("Tolerated");
+            baseVariants.InsertRange(Mathf.Min(always, baseVariants.Count), state);
+
+            string key = c.Npc != null ? c.Npc.Key ?? "" : "";
+            string last;
+            lastLine.TryGetValue(key, out last);
+
+            foreach (string[] kind in chain)
+            {
+                bool lowerKind = kind[0].StartsWith("Idle:Lower:", StringComparison.Ordinal);
+                List<string> pool = null, p;
+                for (int i = 0; i < baseVariants.Count && pool == null; i++)
+                {
+                    string v = baseVariants[i];
+                    // what the Lower portrait shows only flavours the Lower lines
+                    if (!lowerKind && (v.StartsWith("Cloth:", StringComparison.OrdinalIgnoreCase) || v.StartsWith("Look:", StringComparison.OrdinalIgnoreCase)))
+                        continue;
+                    List<string> found = null;
+                    if (Has(kind[0] + ":" + v, out p)) found = p;
+                    else if (kind[1] != null && Has(kind[1] + ":" + v, out p)) found = p;
+                    if (found == null) continue;
+                    if (i < always || UnityEngine.Random.value < Web.VariantChance()) pool = found;
+                }
+                if (pool == null && Has(kind[0], out p)) pool = p;
+                if (pool == null && kind[1] != null && Has(kind[1], out p)) pool = p;
+                if (pool == null) continue;
+                string line = pool[UnityEngine.Random.Range(0, pool.Count)];
+                // no immediate repeat for this NPC
+                for (int t = 0; t < 4 && pool.Count > 1 && line == last; t++)
+                    line = pool[UnityEngine.Random.Range(0, pool.Count)];
+                lastLine[key] = line;
+                return RefusalLines.PlayerTokens(line);
+            }
+            return null;
+        }
+    }
+
+    public partial class ConversationModeMain
+    {
+        float idleSince = -1f;
+        int idleStage;
+
+        void ResetIdle()
+        {
+            idleSince = -1f;
+            idleStage = 0;
+        }
+
+        void TickIdle()
+        {
+            if (!IdleTalk.Enabled || activeWindow == null) { ResetIdle(); return; }
+            float now = Time.realtimeSinceStartup;
+            if (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f)
+            {
+                idleSince = now;
+                idleStage = 0;
+                return;
+            }
+            SocialContext c = Social.Current;
+            ConversationLayout lay = CurrentLayout();
+            bool paused = c == null || c.Silent || lay == null || lay.IsTalking || lay.HistoryOpen
+                || SpeechQueueBusy || SpeechQueuePending || EyesUpBusy || BustSequenceActive || WalkOutPending
+                || DaggerfallUI.UIManager.TopWindow != activeWindow;
+            if (paused || idleSince < 0f)
+            {
+                // the wait starts over once the conversation is free again (stage kept: a line just said by us
+                // doesn't restart the escalation)
+                idleSince = now;
+                return;
+            }
+            if (idleStage >= 3) return;
+            float due = idleStage == 0 ? IdleTalk.Delay : IdleTalk.StageGap;
+            try { NpcArch na = Archetypes.For(TalkManager.Instance); if (na != null) due *= na.Patience; } catch { }   // v0.33.0: Jester 0.4x, Sage 1.6x
+            if (now - idleSince < due) return;
+            idleStage++;
+            idleSince = now;
+            // v0.32.0 (user): idling on the Lower portrait risks a stare check, at a lower chance than an answer.
+            // A bust or tolerated remark takes the idle line's place (the bust plays its usual sequence).
+            if (c.Lower)
+            {
+                EyesUpHere rule = null;
+                foreach (ISocialRule r in Social.Rules) if (r is EyesUpHere) rule = (EyesUpHere)r;
+                string caught = null;
+                try { caught = rule != null ? rule.IdleCheck(c) : null; }
+                catch (Exception e) { Debug.LogWarning("[ConversationMode] Idle stare check: " + e.Message); }
+                if (caught != null)
+                {
+                    if (debugLog) Debug.Log("[ConversationMode] Idle stare check caught the look: " + caught);
+                    if (BustSequenceActive || EyesUpBusy || WalkOutPending) AddSocialLine(caught);
+                    else lay.AddNpcLineKeepMenu(caught);   // tolerated / notice remark: over the menu like an idle line
+                    return;
+                }
+                if (BustSequenceActive || EyesUpBusy || WalkOutPending) return;
+            }
+            string line = IdleTalk.Pick(c, idleStage, Refused);
+            if (line == null) return;
+            if (debugLog) Debug.Log("[ConversationMode] Idle comment, stage " + idleStage + ": " + line);
+            lay.AddNpcLineKeepMenu(line);   // v0.32.2 (user): idle comments never hide the menu
+        }
+    }
+}

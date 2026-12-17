@@ -1,0 +1,1417 @@
+# Web.txt - Conversation Mode's web of who is who and what it does (CM 0.42.0). Edit freely; a loose copy in
+# StreamingAssets/Mods/ConversationMode/Web.txt wins over the bundled one (no rebuild). '#' starts a comment.
+# The values below reproduce the rules that were built into the code up to v0.40, so a fresh install plays the same.
+# A section that is missing (or a file that fails to load) falls back to that built-in rule.
+#
+# ---- Sections ----
+# [Group:<Name>]   a named group of NPCs (or situations). Any = c, c, ...  (one must hold)   All = c, c, ...  (all must)
+#                  Use it anywhere as the condition  Is:<Name>
+# [Sum:<Name>]     a number: every row whose conditions hold changes it, in file order. "+n" / "-n" adds, "xn" multiplies.
+#                  Base = n replaces the code's starting value.
+# [First:<Name>]   the value of the first row whose conditions hold (a number or a word). Default = used when none does.
+# [List:<Name>]    every value whose row holds, in file order.
+# [Best:<Name>]    the word of the holding row with the highest score:   <conditions> = <Word>: <score>
+# A row is   <condition> & <condition> & ... = <value>
+# ---- Values (Sum rows and Best scores) ----
+# A plain number, or a formula: numbers, any number name below (STR, Level, Etiquette, Rep:Dibella, Fear...),
+# + - * / ( ), min(a,b), max(a,b), clamp(a,lo,hi), abs(a), trunc(a) (drops the fraction, like the old whole-number maths).
+# "x" in front multiplies instead of adding. Some tables also get the moment's own numbers (listed with the table).
+#
+# ---- Conditions (a leading ! negates) ----
+# The player:  STR INT WIL AGI END PER SPD LUC Level Gold, Fatigue / Health (percent), any skill (Etiquette, Streetwise,
+#              Stealth, LongBlade...), Rep:<faction name or id>, Disposition, Opinion   compared with >= <= > < == !=
+#              Race:<race>  Gender:<Male|Female>  PlayerClass:<class>  Member:<faction id or name>
+#              MemberGroup:<FightersGuild|MagesGuild|Temple|KnightlyOrder|ThievesGuild|DarkBrotherHood|...>
+#              Cloth:<tag> / Look:<tag> (the NPC's Lower portrait tags)  SameGuild (shares a guild with the NPC)
+#              LookTie (Red Lantern / Dibella / shared-guild tie that excuses a look)  Night  Refused  Lower
+# The NPC:     NpcArch:<archetype> (primary, or secondary when not mild)  NpcPrimary:<archetype>  NpcFears:<Stare|Insolence|
+#              Mockery|Orders|Lies|Cruelty|Silence|Ignored>  NpcSocial:<Commoners|Merchants|Scholars|Nobility|Underworld>
+#              NpcGuild:<GuildGroups name or Temple>  NpcType:<FactionTypes name>  NpcFaction:<id or name> (anywhere in its
+#              faction chain)  NpcDeity:<god>  NpcRace:<race>  NpcGender:<Male|Female>  NpcRoyal  Children
+#              Fear (0..1, how much it fears the player's known groups)  ClassRespect  Rank (player's rank in a shared guild)
+# More numbers: BestWeapon (best of Long/Short Blade, Axe, Blunt, Archery)  BestFight (also Hand-to-Hand)  BestMagic
+#              (Destruction / Mysticism)  BestRank (highest rank in any guild)  EtiquetteMod / StreetwiseMod (the NPC
+#              group's taste, tables below)  LegalRep (region)  ApologyTries  SmoothTries
+# Memory:      Flag:<threatened|favour|insult...>  Fact:<learned fact>  Busted  Dismissed  TimesMet  (numbers compare)
+# The moment:  Peek (it came from staring)  LookEvent (staring, not a dismissal)  Event:<Deflect|Refused|Bust|Hit|Penalty|
+#              Silent|Dismiss>  Severity (1..5)  Tries  Tone:<Polite|Normal|Blunt>  Choice:<the option being weighed>
+#              Is:<Group>  True
+
+# ================= Groups =================
+[Group:Children]
+Any = NpcFaction:514
+
+# The Red Lantern (1300, from Weeberfall) and the Prostitutes (512) always share lines and rules (user rule).
+[Group:Lewd]
+Any = NpcFaction:1300, NpcFaction:512
+
+# Lewd houses and Dibella's faithful: a look is praise, not an insult.
+[Group:LooksWelcome]
+Any = Is:Lewd, NpcDeity:Dibella
+
+# Thieves Guild (42) and Dark Brotherhood (108).
+[Group:ShadowGuild]
+Any = NpcFaction:42, NpcFaction:108
+
+[Group:Sly]
+Any = Is:ShadowGuild, NpcSocial:Underworld
+
+# Temple folk and knights: bribes insult them.
+[Group:Honest]
+Any = NpcGuild:Temple, NpcGuild:KnightlyOrder, NpcGuild:HolyOrder
+
+# Hard to frighten.
+[Group:Tough]
+Any = NpcGuild:FightersGuild, NpcGuild:KnightlyOrder, NpcGuild:DarkBrotherHood, NpcSocial:Underworld
+
+[Group:Royal]
+Any = NpcRoyal
+
+# ================= Line flavour (which variant sections a line may come from) =================
+[First:LineFlavour]
+Is:Lewd = RedLantern
+Is:Sly = Sly
+NpcSocial:Nobility = Noble
+
+# Faction flavour for the lewd whole-portrait lines (ExposedLewdFactionLines.txt), tried in this order.
+[List:LewdFlavour]
+Is:Lewd = RedLantern
+NpcDeity:Dibella = Dibella
+NpcGuild:Bards = Bards
+NpcSocial:Nobility = Noble
+Is:Sly = Sly
+
+# ================= Eyes up here =================
+# How watchful the NPC is (0..100, start 50) against the player's subtlety.
+[Sum:Awareness]
+Base = 50
+NpcSocial:Nobility = +15
+NpcSocial:Underworld = +20
+NpcSocial:Scholars = +5
+NpcSocial:Commoners = -10
+Is:ShadowGuild = +20
+Is:Royal = +20
+
+# Fixed stare tolerance bonus by who the NPC is. No match: the Thieves Guild / Brotherhood rep bonus applies (code).
+[First:StareWelcome]
+Is:Lewd = 40
+NpcDeity:Dibella = 40
+NpcDeity:Mara = -10
+Is:Royal = -30
+
+# How many tolerated glances before "eyes up here" (multiplies the start patience).
+[Sum:PatienceScale]
+Base = 1
+Is:LooksWelcome = x3
+
+# Hit damage (multiplies the share of the player's health a slap / punch takes).
+[Sum:HitDamage]
+Base = 1
+True = x(Sum:NpcStrength/50)
+Is:Lewd = x0.5
+
+# v0.50.2 (user): the NPC's physical strength (about 10..100, 50 = average), from who it is. Drives hit damage
+# ([Sum:HitDamage]) and slap vs punch ([Sum:PunchChance]). NpcSeed gives each NPC its own spread.
+[Sum:NpcStrength]
+Base = 50
+NpcGender:Male = +10
+NpcGender:Female = -6
+NpcRace:Orc = +18
+NpcRace:Nord = +12
+NpcRace:Redguard = +8
+NpcRace:Khajiit = +4
+NpcRace:Argonian = +3
+NpcRace:Breton = -3
+NpcRace:WoodElf = -4
+NpcRace:HighElf = -6
+NpcGuild:FightersGuild = +12
+NpcGuild:KnightlyOrder = +12
+NpcGuild:MagesGuild = -8
+NpcSocial:Underworld = +5
+Is:Tough = +8
+NpcArch:Hero = +8
+NpcArch:Outlaw = +6
+NpcArch:Explorer = +4
+NpcArch:Sage = -6
+NpcArch:Innocent = -6
+NpcArch:Caregiver = -3
+NpcArch:Jester = -3
+NpcRoyal = -5
+True = 24*(NpcSeed - 0.5)
+Min = 10
+Max = 100
+
+# v0.50.2 (user): slap or punch. Women lean to slaps, men to punches, but the NPC's web decides: strength, Nord and Orc
+# women, fighters, Outlaws punch more; Lovers and lewd venues slap. Own number ProfilePunch (1 = RetaliationTable Hit =
+# Punch). The setting Immersive > HitStyle can still force slaps or punches.
+[Sum:PunchChance]
+Base = 0.12
+NpcGender:Male = +0.38
+True = (Sum:NpcStrength - 50)/120
+ProfilePunch >= 1 = +0.30
+NpcGender:Female & NpcRace:Orc = +0.20
+NpcGender:Female & NpcRace:Nord = +0.15
+Is:Tough = +0.10
+NpcArch:Outlaw = +0.10
+NpcArch:Hero = +0.05
+NpcArch:Ruler = -0.05
+NpcArch:Lover = -0.10
+NpcArch:Caregiver = -0.10
+Is:Lewd = -0.10
+Min = 0.03
+Max = 0.95
+
+# ================= Tone tables (vanilla's per social group, used by Polite = Etiquette and Blunt = Streetwise) =================
+[First:EtiquetteMod]
+NpcSocial:Commoners = -10
+NpcSocial:Merchants = 5
+NpcSocial:Scholars = 10
+NpcSocial:Nobility = 15
+NpcSocial:Underworld = -15
+Default = 5
+
+[First:StreetwiseMod]
+NpcSocial:Commoners = 10
+NpcSocial:Merchants = 5
+NpcSocial:Scholars = -10
+NpcSocial:Nobility = -15
+NpcSocial:Underworld = 15
+Default = 5
+
+# ================= Bribe and intimidate =================
+# Base price of a bribe in gold (then scaled by greed, a seeded quirk and the player's level).
+[First:BribePrice]
+NpcSocial:Commoners = 15
+NpcSocial:Merchants = 40
+NpcSocial:Scholars = 30
+NpcSocial:Nobility = 120
+NpcSocial:Underworld = 25
+Default = 20
+
+# Openness to bribes (start = the archetype's Greed + a seeded quirk; clamped 0..1 afterwards).
+[Sum:Greed]
+NpcSocial:Underworld = +0.15
+Is:Honest = x0.3
+
+# How hard the NPC is to frighten (start = the archetype's Courage + a seeded quirk; clamped 0.05..0.95).
+[Sum:Courage]
+Is:Tough = +0.2
+NpcSocial:Nobility = +0.15
+NpcSocial:Commoners = -0.1
+
+# A look costs more than an answer, except where looking is the trade.
+[Sum:BribeLookPrice]
+LookEvent & !Is:Lewd = x1.5
+
+# ================= Contextual responses =================
+# Added to the NPC's readiness to make up (apologies and the like).
+[Sum:Goodwill]
+Tone:Blunt & NpcFears:Insolence = -0.10
+Peek & NpcFears:Stare = -0.08
+Flag:threatened = -0.10
+Flag:favour = +0.08
+Flag:insult = -0.08
+
+# Added to the chance that the NPC lets the player keep looking.
+[Sum:LookChance]
+Is:LooksWelcome = +0.20
+NpcPrimary:Lover = +0.10
+
+# Smooth talk: which ways the player has (a new way needs a row here, [First:SmoothApproach] and lines "Smooth:<Kind>"
+# in ContextLines.txt).
+[List:SmoothKinds]
+LookEvent & !Is:Children & PER >= 60 & LookTie = Lantern
+SameGuild = Kin
+PER >= 55 = Charm
+Etiquette >= 50 = Courtly
+Streetwise >= 45 = Street
+
+# Which maths a way uses: 0 Etiquette, 1 Personality, 2 Streetwise (the old Persuade approaches), Look = the look chance.
+[First:SmoothApproach]
+Choice:Lantern = Look
+Choice:Kin = 0
+Choice:Charm = 1
+Choice:Courtly = 0
+Choice:Street = 2
+Default = 0
+
+# Ways that, after a staring bust, end with the NPC letting the player keep looking.
+[First:SmoothWinsLook]
+Choice:Lantern = yes
+Choice:Kin = yes
+Default = no
+
+# The skill a way trains.
+[First:SmoothSkill]
+Choice:Street = Streetwise
+Default = Etiquette
+
+[Sum:SmoothChance]
+Choice:Street & NpcFears:Insolence = -0.10
+
+# Added after the chance is worked out (fellow guild members trust each other).
+[Sum:SmoothBonus]
+Choice:Kin = +0.15
+
+# ================= v0.42.0: Intimidate, Persuade, apologies, stare anger =================
+# What the player threatens with when intimidating (the row's wording comes from "Intimidate:Threat:<Word>" lines;
+# a new word without lines uses the Strength wording).
+[Best:ThreatKind]
+True = Strength: STR + Level*2
+BestWeapon >= 60 = Blade: BestWeapon + 5
+BestMagic >= 50 = Magic: BestMagic + 5
+MemberGroup:ThievesGuild = Shadow: Stealth + 20
+MemberGroup:DarkBrotherHood = Shadow: Stealth + 20
+Stealth >= 50 = Shadow: Stealth
+Fear > 0.2 = Guild: 60 + Fear*60
+BestRank >= 7 = Rank: 50 + BestRank*5
+MemberGroup:KnightlyOrder = Rank: 50 + BestRank*5
+Level >= 15 = Fame: 60 + Level
+
+# How frightening the player is. Choice = the threat kind above. The NPC's courage ([Sum:Courage]) is subtracted.
+[Sum:IntimidatePower]
+True = (STR - 50)/150 + (Level - 5)/40 + (Streetwise - 30)/200 + 0.3*Fear
+
+# How angry a failed threat makes the NPC. Choice = Fail | Brave (it stood up to you).
+[Sum:ThreatAnger]
+Choice:Brave = +0.25
+!Choice:Brave = +0.10
+True = 0.05*Severity
+NpcFears:Cruelty = +0.15
+
+# Smooth talk / the old Persuade odds. Choice = the approach: Etiquette | Charm | Street | Force.
+# Own numbers: Used (tries already spent), Pref (the NPC's taste for this approach, about -1..1).
+[Sum:PersuadeChance]
+Base = 0.30
+Choice:Etiquette = (Etiquette - 40)/120 + EtiquetteMod/100
+Choice:Charm = ((PER + Streetwise)/2 - 40)/120 + trunc(StreetwiseMod/2)/100
+Choice:Street = ((Streetwise + STR)/2 - 40)/120 + StreetwiseMod/100
+Choice:Force = ((PER + BestFight)/2 + Level - 40)/120
+True = Pref*0.10 + Disposition/300 + ClassRespect/200 - 0.15*Used
+Refused = -0.10
+Min = 0.05
+Max = 0.9
+
+# An apology being accepted. Own numbers: Goodwill ([Sum:Goodwill] and friends), Fit (how well the excuse fits,
+# ApologyReasons.txt), Appeal (how much the NPC's archetype values what the excuse appeals to, -3..3), Lie (1 = a lie).
+[Sum:ApologyChance]
+Base = 0.45
+True = Goodwill - 0.08*Severity - 0.15*ApologyTries + 0.07*Fit + 0.05*Appeal
+Lie >= 1 & NpcFears:Lies = -0.12
+
+# The chance a caught stare makes the NPC angry (RetaliationTable.txt picks the profile; this weighs the moment).
+# Own numbers: Temper (profile), Seed (the NPC's own temper when it has no archetype), ArchTemper, Witnesses,
+# TavernNight (1 = a tavern at night), ProfileRuthless, NpcDisposition (the NPC's disposition to the player).
+# The x1.5 row multiplies everything above it, so keep it last.
+[Sum:StareAnger]
+True = 0.10 + (30 - NpcDisposition)/150 + Temper + Seed + ArchTemper + 0.12*max(0, Busted - 1) + 0.20*Dismissed + min(3, Witnesses)*0.04 - (PER - 50)/250
+TavernNight >= 1 = +0.08
+LegalRep < -10 & NpcType:KnightlyGuard = +0.08
+NpcSocial:Underworld = -(Streetwise - 30)/400
+NpcSocial:Commoners = -(Streetwise - 30)/400
+!NpcSocial:Underworld & !NpcSocial:Commoners = -(Etiquette - 30)/400
+SameGuild = -(0.05 + 0.01*Rank)
+ProfileRuthless < 1 = -clamp((Level - 5)*0.01, 0, 0.1)
+True = -0.25*Fear
+NpcFears:Stare = x1.5
+
+# ================= v0.42.0: what an NPC is and says about itself =================
+# The NPC's job for %job / %ajob in lines (lower case). NpcOwnFaction = its own faction only (not a parent).
+[First:JobNoun]
+NpcOwnFaction:515 = dancer
+Is:Lewd = courtesan
+Is:Children = child
+NpcType:Temple & NpcGender:Female = priestess
+NpcType:Temple = priest
+NpcType:KnightlyGuard = guard
+NpcGuild:MagesGuild = mage
+NpcGuild:FightersGuild = fighter
+NpcGuild:KnightlyOrder = knight
+NpcGuild:Bards = bard
+NpcSocial:Merchants = merchant
+NpcSocial:Scholars = scholar
+NpcSocial:Nobility & NpcGender:Female = noblewoman
+NpcSocial:Nobility = nobleman
+NpcSocial:Underworld = rogue
+Default = worker
+
+# The short role shown once you know what the NPC does.
+[First:RoleShort]
+NpcType:Temple = Temple
+NpcType:KnightlyGuard = Guard
+NpcGuild:MagesGuild = Mage
+NpcGuild:FightersGuild = Fighter
+NpcGuild:KnightlyOrder = Knight
+NpcGuild:Bards = Bard
+NpcSocial:Merchants = Merchant
+NpcSocial:Scholars = Scholar
+NpcSocial:Nobility = Noble
+NpcSocial:Underworld = Keeps to the shadows
+NpcSocial:Commoners = Commoner
+Default = Gets by
+
+# How openly the NPC talks about whom it serves (AboutLines' [About:Styles] table is asked first).
+[First:AboutStyle]
+NpcFaction:42 = Secretive
+NpcGuild:DarkBrotherHood = Secretive
+NpcGuild:Witches = Secretive
+NpcGuild:Necromancers = Secretive
+NpcType:WitchesCoven = Secretive
+NpcType:VampireClan = Secretive
+NpcType:Thieves = Secretive
+NpcType:Temple = Proud
+NpcType:KnightlyGuard = Proud
+NpcType:Courts = Proud
+NpcGuild:MagesGuild = Proud
+NpcGuild:FightersGuild = Proud
+NpcGuild:KnightlyOrder = Proud
+NpcGuild:HolyOrder = Proud
+NpcSocial:Nobility = Proud
+Default = Neutral
+
+# Extra line variants for About answers ([About:...:<value>] sections).
+[List:AboutExtras]
+NpcFaction:42 = ThievesGuild
+NpcFaction:515 = Faction:Dancers
+
+# ================= v0.42.0: who knows the player's guilds =================
+# How widely a membership is known. Choice = the player's guild group; Guild = its faction id.
+[First:GuildVisibility]
+Guild == 1300 = Semi
+Guild == 512 = Semi
+Choice:FightersGuild = Public
+Choice:MagesGuild = Public
+Choice:HolyOrder = Public
+Choice:KnightlyOrder = Public
+Choice:GeneralPopulace = Secret
+Choice:DarkBrotherHood = Secret
+Choice:Necromancers = Secret
+Choice:Oblivion = Secret
+Choice:TheFey = Secret
+Default = Semi
+
+# Public / Semi: the share of the membership this NPC knows (0..1). Secret: the chance it heard at all (a fixed roll
+# per NPC and guild). Choice = the visibility above. Own numbers: GuildRank, HearsMore (1 = commoner or underworld),
+# NpcUnderworld (1 = underworld). Fellow members always know everything.
+[Sum:GuildKnown]
+Choice:Public = clamp(0.35 + 0.1*GuildRank + 0.02*Level, 0, 1)
+Choice:Semi & HearsMore >= 1 = min(0.7, 0.35 + 0.05*GuildRank)
+Choice:Semi & HearsMore < 1 = min(0.7, 0.35 + 0.05*GuildRank)*0.5
+Choice:Secret = clamp(0.12 + 0.02*GuildRank - Streetwise/600, 0.02, 0.25)
+Choice:Secret & NpcUnderworld >= 1 = x2
+
+# ================= v0.42.3: the order line variants are tried in =================
+# Every line file ([Kind:<variant>] sections) tries these variant keys in this order; the first section that exists
+# and passes a 70% roll wins ("!" = no roll, only while at the top of the list). A missing section is skipped.
+# Steps:  Unique (lore NPC)  Royal  Deity  Temple  GuildGroup  Children  ArchLewd (archetype lewd, exposed portraits)
+#         ArchRace (Arch:<A>:Race:<R>)  Arch (Arch:<A>)  TagsLewd  Tags (Cloth:/Look: portrait tags)  Flavour
+#         (RedLantern|Sly|Noble)  Social  Race  Gender  Rep (Low|Neutral|High from disposition)  Night  Tired
+#         (player Fatigue < 30)  PlayerRace  Player (gender)  PlayerClass
+# Any other word is used as a literal variant key, e.g.  NpcFears:Lies & Peek = Prude  tries [<Kind>:Prude].
+# Khajiit and Argonians try their Race lines before the plain archetype lines (their grammar: "this one").
+[List:LineVariants]
+True = Unique!
+True = Royal!
+True = Deity!
+True = Temple!
+True = GuildGroup!
+True = Children!
+True = ArchLewd
+True = ArchRace
+NpcRace:Khajiit = Race
+NpcRace:Argonian = Race
+True = Arch
+True = TagsLewd
+True = Tags
+True = Flavour
+True = Social
+True = Race
+True = Gender
+True = Rep
+True = Night
+True = Tired
+True = PlayerRace
+True = Player
+True = PlayerClass
+
+# ================= v0.43.0: sentence paths (build thread) =================
+# How the player addresses the NPC in path lines (%address). Tone:<Polite|Normal|Blunt> is the player's tone.
+[First:Address]
+Is:Children = little one
+NpcRoyal & Tone:Blunt = highness
+NpcRoyal = your highness
+NpcSocial:Nobility & NpcGender:Female & Tone:Blunt = milady
+NpcSocial:Nobility & Tone:Blunt = milord
+NpcSocial:Nobility & NpcGender:Female = my lady
+NpcSocial:Nobility = my lord
+NpcGuild:KnightlyOrder & Tone:Blunt = knight
+NpcGuild:KnightlyOrder & NpcGender:Female = dame
+NpcGuild:KnightlyOrder = sir
+NpcGuild:Temple & NpcGender:Female = sister
+NpcGuild:Temple = brother
+Is:Lewd & Tone:Blunt = sweetheart
+Is:Lewd = my dear
+!NpcGender:Female & !NpcGender:Male = friend
+Tone:Polite & NpcGender:Female = madam
+Tone:Polite = sir
+Tone:Normal & NpcGender:Female = miss
+Tone:Normal = friend
+NpcGender:Female = lass
+Default = fellow
+
+# Every threat the player can credibly make (one Intimidate row each; lines "Path:Intimidate:Means:<Word>").
+[List:ThreatMeans]
+True = Strength
+BestWeapon >= 60 = Blade
+BestMagic >= 50 = Magic
+Stealth >= 50 = Shadow
+MemberGroup:ThievesGuild = Shadow
+MemberGroup:DarkBrotherHood = Shadow
+Fear > 0.2 = Guild
+BestRank >= 7 = Rank
+MemberGroup:KnightlyOrder = Rank
+Level >= 15 = Fame
+
+[Group:FighterNpc]
+Any = NpcGuild:FightersGuild, NpcGuild:KnightlyOrder
+
+[Group:ShadowMember]
+Any = MemberGroup:ThievesGuild, MemberGroup:DarkBrotherHood
+
+# What each threat adds to the player's power (on top of [Sum:IntimidatePower]), and how this NPC takes it.
+# Choice = the threat. The NPC's courage is subtracted afterwards.
+[Sum:ThreatMeansPower]
+Choice:Strength = (STR - 50)/100
+Choice:Strength & Is:FighterNpc = -0.05
+Choice:Blade = (BestWeapon - 50)/100
+Choice:Blade & Is:FighterNpc = -0.10
+Choice:Magic = (BestMagic - 45)/90
+Choice:Magic & NpcGuild:MagesGuild = -0.15
+Choice:Magic & NpcSocial:Commoners = +0.05
+Choice:Shadow = (Stealth - 45)/100
+Choice:Shadow & Is:ShadowMember = +0.15
+Choice:Shadow & NpcSocial:Underworld = -0.10
+Choice:Shadow & NpcSocial:Merchants = +0.05
+Choice:Guild = 0.4*Fear
+Choice:Rank = (BestRank - 5)/20
+Choice:Rank & NpcSocial:Nobility = -0.10
+Choice:Rank & NpcSocial:Commoners = +0.05
+Choice:Fame = (Level - 12)/30
+Choice:Fame & NpcSocial:Commoners = +0.05
+
+# Smooth talk follow-ups per lead (Choice = the lead; lines "Path:Smooth:Way:<Lead>:<Way>").
+[List:SmoothWays]
+Choice:Lantern = Compliment
+Choice:Lantern = Common
+Choice:Lantern = Jest
+Choice:Kin = Common
+Choice:Kin = Compliment
+Choice:Courtly = Compliment
+Choice:Courtly = Common
+Choice:Street = Common
+Choice:Street = Jest
+!Choice:Lantern & !Choice:Kin & !Choice:Courtly & !Choice:Street = Compliment
+!Choice:Lantern & !Choice:Kin & !Choice:Courtly & !Choice:Street = Jest
+
+# How the NPC's personality takes each follow-up (added to the smooth-talk chance). Choice = the way.
+[Sum:SmoothWay]
+Choice:Jest & NpcPrimary:Jester = +0.12
+Choice:Jest & NpcPrimary:Everyman = +0.06
+Choice:Jest & NpcPrimary:Outlaw = +0.06
+Choice:Jest & NpcPrimary:Ruler = -0.10
+Choice:Jest & NpcPrimary:Sage = -0.05
+Choice:Jest & NpcFears:Mockery = -0.10
+Choice:Compliment & NpcPrimary:Lover = +0.10
+Choice:Compliment & NpcPrimary:Ruler = +0.08
+Choice:Compliment & NpcPrimary:Sage = -0.05
+Choice:Compliment & NpcPrimary:Outlaw = -0.05
+Choice:Common & NpcPrimary:Everyman = +0.10
+Choice:Common & NpcPrimary:Caregiver = +0.06
+Choice:Common & NpcPrimary:Hero = +0.05
+Choice:Common & NpcPrimary:Ruler = -0.08
+
+# "Name your price": the NPC's price times this (own number: Greed 0..1).
+[Sum:BribeNamePrice]
+True = 1.1 + 0.4*Greed
+
+# ================= v0.42.4: how the player comes across, race kinship and feuds =================
+# The nine readings of the player an archetype weighs (its Values row), each -1..1. Choice = INT STR PER Wealth Law
+# Guild Fame Piety Race. Own numbers: KnownRank (best guild rank this NPC knows of), Piety (best Divine rep), SameRace.
+[Sum:PlayerRead]
+Choice:INT = clamp((INT - 50)/40, -1, 1)
+Choice:STR = clamp((STR - 50)/40, -1, 1)
+Choice:PER = clamp((PER - 50)/40, -1, 1)
+Choice:Wealth = clamp(log10(max(1, Gold))/2 - 1.5, -1, 1)
+Choice:Law = clamp(LegalRep/40, -1, 1)
+Choice:Guild = clamp(KnownRank/5 - 0.2, -0.2, 1)
+Choice:Fame = clamp((Level - 8)/10, -0.5, 1)
+Choice:Piety = clamp(Piety/40, -1, 1)
+Choice:Race = SameRace
+
+# Race glance (user lore, Daggerfall era). Spot = bonus to noticing the NPC's race, Read = bonus to the other glance
+# reads. Smart = the Intelligence scale (kinship and feuds need a mind to know them; prejudice works on anyone).
+[Sum:RaceSpot]
+SameRace >= 1 = 15*Smart
+!Race:Orc & NpcRace:Orc = +10   # Orcs seen as beasts
+!Race:WoodElf & NpcRace:WoodElf = +5   # Bosmer taken for wildlings
+Race:DarkElf & NpcRace:Argonian = 10*Smart   # Dunmer slavery and raids
+Race:Argonian & NpcRace:DarkElf = 10*Smart
+Race:DarkElf & NpcRace:Nord = 10*Smart   # Skyrim and Morrowind wars
+Race:Nord & NpcRace:DarkElf = 10*Smart
+Race:Orc & NpcRace:Breton = 10*Smart   # Orsinium sacked by the Bretons
+Race:Breton & NpcRace:Orc = 10*Smart
+Race:Orc & NpcRace:Redguard = 10*Smart   # Redguards joined the siege of Orsinium
+Race:Redguard & NpcRace:Orc = 10*Smart
+Race:WoodElf & NpcRace:Khajiit = 10*Smart   # Valenwood and Elsweyr border wars
+Race:Khajiit & NpcRace:WoodElf = 10*Smart
+Race:Redguard & NpcRace:Breton = 5*Smart   # Iliac Bay rivalry
+Race:Breton & NpcRace:Redguard = 5*Smart
+Race:Redguard & NpcRace:Imperial = 5*Smart   # conquest of Hammerfell
+Race:Imperial & NpcRace:Redguard = 5*Smart
+Race:Nord & NpcRace:HighElf = 5*Smart   # Atmoran wars against the elves
+Race:HighElf & NpcRace:Nord = 5*Smart
+Race:WoodElf & NpcRace:HighElf = 5*Smart   # Bosmer resentment of Altmer rule
+Race:HighElf & NpcRace:WoodElf = 5*Smart
+Race:Breton & NpcRace:HighElf = 5*Smart   # elven blood
+Race:HighElf & NpcRace:Breton = 5*Smart
+Race:Nord & NpcRace:Imperial = 5*Smart   # shared legions
+Race:Imperial & NpcRace:Nord = 5*Smart
+
+[Sum:RaceRead]
+SameRace >= 1 = 15*Smart
+!Race:Orc & NpcRace:Orc = -5   # Orcs seen as beasts
+!Race:WoodElf & NpcRace:WoodElf = +5   # Bosmer taken for wildlings
+Race:DarkElf & NpcRace:Argonian = 10*Smart   # Dunmer slavery and raids
+Race:Argonian & NpcRace:DarkElf = 10*Smart
+Race:DarkElf & NpcRace:Nord = 10*Smart   # Skyrim and Morrowind wars
+Race:Nord & NpcRace:DarkElf = 10*Smart
+Race:Orc & NpcRace:Breton = 10*Smart   # Orsinium sacked by the Bretons
+Race:Breton & NpcRace:Orc = 10*Smart
+Race:Orc & NpcRace:Redguard = 10*Smart   # Redguards joined the siege of Orsinium
+Race:Redguard & NpcRace:Orc = 10*Smart
+Race:WoodElf & NpcRace:Khajiit = 10*Smart   # Valenwood and Elsweyr border wars
+Race:Khajiit & NpcRace:WoodElf = 10*Smart
+Race:Redguard & NpcRace:Breton = 5*Smart   # Iliac Bay rivalry
+Race:Breton & NpcRace:Redguard = 5*Smart
+Race:Redguard & NpcRace:Imperial = 5*Smart   # conquest of Hammerfell
+Race:Imperial & NpcRace:Redguard = 5*Smart
+Race:Nord & NpcRace:HighElf = 5*Smart   # Atmoran wars against the elves
+Race:HighElf & NpcRace:Nord = 5*Smart
+Race:WoodElf & NpcRace:HighElf = 5*Smart   # Bosmer resentment of Altmer rule
+Race:HighElf & NpcRace:WoodElf = 5*Smart
+Race:Breton & NpcRace:HighElf = 5*Smart   # elven blood
+Race:HighElf & NpcRace:Breton = 5*Smart
+Race:Nord & NpcRace:Imperial = 5*Smart   # shared legions
+Race:Imperial & NpcRace:Nord = 5*Smart
+Race:HighElf & NpcRace:Khajiit = -5   # Altmer disdain
+Race:HighElf & NpcRace:Argonian = -5   # Altmer disdain
+Race:HighElf & NpcRace:Orc = -5   # Altmer disdain
+
+# ================= v0.43.1: response paths (contextual responses) =================
+# How bad a misstep counts, 1..5 (clamped). Choice = the event: Deflect Refused Bust Silent Penalty Hit Dismiss.
+[Sum:Severity]
+Choice:Deflect = 1
+Choice:Refused = 1
+Choice:Bust = 2
+Choice:Silent = 2
+Choice:Penalty = 2
+Choice:Hit = 3
+Choice:Dismiss = 3
+True = min(2, max(0, Busted - 1) + Dismissed)
+
+# Player ties that make a lewd look less of an offence: the Red Lantern / Prostitutes, Dibella's temple, or the NPC's
+# own guild. Tested anywhere as the condition LookTie or Is:LookTie.
+[Group:LanternTie]
+Any = Member:1300, Member:512, Rep:1300 >= 20, Rep:512 >= 20
+
+[Group:DibellaTie]
+Any = Rep:Dibella >= 20, Rep:Temple of Dibella >= 20
+
+[Group:AnyLookTie]
+Any = Is:LanternTie, Is:DibellaTie
+
+[Group:LewdLookTie]
+All = Is:LooksWelcome, Is:AnyLookTie
+
+[Group:BothLookTies]
+All = Is:LanternTie, Is:DibellaTie
+
+[Group:LookTie]
+Any = Is:LewdLookTie, SameGuild, Is:BothLookTies
+
+# Opinion won back when a response works. Choice = Apology | Smooth (others give nothing).
+[Sum:MakeUp]
+Choice:Apology = 1 + Severity
+Choice:Smooth = 2 + Severity
+
+# Opinion lost when a response fails (clamped 1..8). Choice = Apology | Bribe | Intimidate | Smooth. Extra = the
+# path's own extra cost (a look, a second try...).
+[Sum:FailCost]
+True = 1 + trunc(Severity/2) + Extra
+
+# A second failed apology ("pathetic"): how angry the NPC gets. ArchTemper = its archetype's anger - 0.3.
+[Sum:PatheticAnger]
+True = 0.10*ApologyTries + ArchTemper + 0.05*Severity
+
+# Extra anger for smaller escalations. Choice = BribeOffended (an offended NPC after a look) | SmoothTwice.
+[Sum:EscalationAnger]
+Choice:BribeOffended = +0.1
+Choice:SmoothTwice = +0.05
+Choice:HaggleOffended = +0.1
+Choice:CallOutFailed = +0.1
+
+# A threat that would win back a legal fine still fails this often (the law's money). Choice = the threat kind.
+[Sum:RefundFineFail]
+!Choice:Rank & !Choice:Guild = +0.35
+
+# The chance a failed threat ends the conversation. Choice = Fail | Brave.
+[Sum:ThreatEnd]
+Choice:Brave = +1
+!Choice:Brave = 0.25 + 0.08*Severity
+
+
+# =====================================================================================================================
+# ================= v0.46.0: full conversion. Everything below used to be written into the code. =================
+# =====================================================================================================================
+# New in 0.45.0: Sum tables take "Min = " / "Max = " (clamp the result) and "set <value>" rows (replace the value so far).
+# New number names: Sum:<Name> (another Sum table's value), HasArch, ArchIntensity, ArchNotice, ArchAnger, ArchHit,
+# ArchForgive, ArchPatience, ArchWarmth, ArchCeiling, ArchStareTolerance, ArchGreed, ArchCourage, ArchUnique (the NPC's
+# archetype parameters; average values when it has none), NpcSeed (0..1, fixed per NPC), Hour. New functions: round,
+# floor, ceil, tanh, sqrt. Names a table lists as "own numbers" come from the feature that asks.
+
+# ---------------- Eyes up here: catching the look ----------------
+# The player's subtlety (0..100).
+[Sum:Subtlety]
+True = 0.5*Stealth + 0.3*AGI + 0.2*LUC
+
+# The chance a look is noticed, per check.
+[Sum:CatchChance]
+True = 0.05 + (60 - NpcDisposition)/100*0.6 + (Sum:Awareness - Sum:Subtlety)/200
+True = x(0.5 + ArchNotice)
+Min = 0.02
+Max = 0.9
+
+# Thieves Guild / Brotherhood NPCs go easier on their own: half the player's standing with that guild (used when
+# [First:StareWelcome] gives nothing).
+[Sum:StareWelcomeKin]
+NpcFaction:42 & !NpcFaction:108 = max(0, 0.5*Rep:42)
+NpcFaction:108 & !NpcFaction:42 = max(0, 0.5*Rep:108)
+NpcFaction:42 & NpcFaction:108 = max(0, max(0.5*Rep:42, 0.5*Rep:108))
+
+# The chance a noticed look is let go. Own number: Welcome (StareWelcome or StareWelcomeKin).
+[Sum:StareTolerance]
+True = (NpcDisposition + (PER - 50)*0.5 + Welcome + (ArchStareTolerance - 0.5)*60 + Fear*30)/100
+Min = 0
+Max = 0.95
+
+# How many tolerated looks before the NPC has had enough. Own number: Scale ([Sum:PatienceScale]).
+[Sum:StartPatience]
+HasArch < 1 = round(max(1, floor(2 + max(0, NpcDisposition)/20 + PER/25)) * Scale)
+HasArch >= 1 = max(1, round(round(max(1, floor(2 + max(0, NpcDisposition)/20 + PER/25)) * Scale) * (0.5 + ArchStareTolerance)))
+
+# A lewd house / Dibella notice line ("Like what you see?") a second time in the same talk.
+[Sum:NoticeAgain]
+True = 0.5
+
+# A tolerated look gets a remark (otherwise silence).
+[Sum:ToleratedLine]
+True = 0.5
+
+# Which notice lines a welcoming NPC uses.
+[First:NoticeVoice]
+Is:Lewd = RedLantern
+NpcDeity:Dibella = Dibella
+
+# Fond of the player (the ":Warm" line variants).
+[Group:Warm]
+All = NpcDisposition >= 40
+
+# An archetype that speaks up when it notices the look. Own number: SecTol (its secondary side's stare tolerance).
+[Sum:ArchNoticeChance]
+NpcPrimary:Lover = clamp(0.35 + 0.3*ArchIntensity + (SecTol - 0.5)*0.6, 0.2, 0.9)
+!NpcPrimary:Lover = clamp((ArchStareTolerance - 0.55)*2, 0, 1)
+
+# A shy Lover sometimes speaks in its secondary side's voice.
+[Sum:ShyVoiceChance]
+NpcPrimary:Lover & SecTol < 0.5 = 0.5
+
+# ---------------- Eyes up here: consequences ----------------
+# The chance an angry NPC acts on a bust. Own numbers: Anger ([Sum:StareAnger], clamped), Ending (1 = it ends the talk).
+[Sum:ActChance]
+Ending < 1 = Anger
+Ending >= 1 = min(0.95, Anger + 0.25)
+
+# The silent treatment instead of acting. Own number: Ruthless.
+[Sum:SilentChance]
+Ruthless < 1 = 0.30
+Ruthless >= 1 = 0.15
+
+# ---------------- Opinion changes (Choice = what happened) ----------------
+# Own numbers where listed: Ratio (bribe / price), Greed, Ranks (promotion steps), Score (persuasion).
+[Sum:OpinionChange]
+Choice:FriendlyAnswer = 1
+Choice:BustedStaring = -3
+Choice:BustedPatience = -3
+Choice:Dismissed = -10
+Choice:HitDodged = -2
+Choice:HitLanded = -5
+Choice:TooManyQuestions = -1
+Choice:ResponseEnded = -6
+Choice:BribeAskedOffended = -6
+Choice:BribeTaken = clamp(round(3*Ratio + 2*Greed), 2, 8)
+Choice:BribeOffended = -6
+Choice:BribeRefused & Ratio < 0.5 = -3
+Choice:BribeRefused & Ratio >= 0.5 = -2
+Choice:BribeTheirPrice = clamp(round(2 + 2*Greed), 2, 5)
+Choice:Intimidated = -3
+Choice:IntimidateBrave = -8
+Choice:IntimidateFailed = -5
+Choice:PromotionEnvious = -2*Ranks
+Choice:PromotionProud = 2*Ranks
+Choice:TonePassed = 2
+Choice:ToneFailed = -2
+Choice:Persuade = clamp(Score*2, -6, 8)
+Choice:DemandPaid = 1
+Choice:DemandHaggled = 0
+Choice:DemandHaggleOffended = -3
+Choice:DemandCalledOut = -2
+Choice:DemandRefused = -8
+Choice:DemandIgnored = -6
+
+# ---------------- Consequences of a bust (who the NPC is comes from RetaliationTable.txt profiles) ----------------
+# Own numbers: ProfileRuthless / ProfileTolerance / ProfileDismiss (the profile), Member (1 = shares a guild with the
+# player; Rank = the player's rank there), Grudge (dismissals today), Dread (how much it fears the player's groups).
+[Sum:BustRuthless]
+True = ProfileRuthless
+Member >= 1 & Rank >= 5 = +1
+Grudge >= 1 = +1
+
+# Busts that only get words. ArchStareTolerance 0.8+ = 2 more, 0.6+ = 1 more (HasArch only).
+[Sum:BustTolerance]
+True = ProfileTolerance + Member
+HasArch >= 1 & ArchStareTolerance >= 0.8 = +2
+HasArch >= 1 & ArchStareTolerance >= 0.6 & ArchStareTolerance < 0.8 = +1
+Grudge >= 1 = set 0
+
+# The bust at which the NPC ends the talk (own number Tolerance = [Sum:BustTolerance]).
+[Sum:BustDismiss]
+HasArch < 1 = max(Tolerance + 1, ProfileDismiss + Member)
+HasArch >= 1 & ArchPatience < 0.7 = max(Tolerance + 1, ProfileDismiss + Member - 1)
+HasArch >= 1 & ArchPatience > 1.3 = max(Tolerance + 1, ProfileDismiss + Member + 1)
+HasArch >= 1 & ArchPatience >= 0.7 & ArchPatience <= 1.3 = max(Tolerance + 1, ProfileDismiss + Member)
+Grudge >= 1 = set 1
+
+# How ready to strike: the archetype's Hit against the average 0.15, less when it fears the player's groups.
+[Sum:HitScale]
+HasArch < 1 = 1 - 0.6*Dread
+HasArch >= 1 = clamp(ArchHit/0.15, 0.2, 2.5) * (1 - 0.6*Dread)
+
+# The ruthlessness an action needs (Choice = the action).
+[First:ActionRuthless]
+Choice:Hit = 0
+Choice:Fee = 0
+Choice:Curse = 0
+Choice:Fine = 1
+Choice:ThrowOut = 1
+Choice:Arrest = 1
+Choice:Spell = 2
+Choice:Drain = 3
+Choice:Warning = 3
+
+# A Dark Brotherhood warning is possible (1) when the profile allows the cut (own number ProfileDeadly) and the NPC
+# isn't fond of the player.
+[Sum:WarningAllowed]
+ProfileDeadly >= 1 & NpcDisposition < 20 = 1
+
+# Thrown out of the building on a dismissal. Choice = the building type. Own numbers: CanThrowOut (the profile lists
+# ThrowOut), Ruthless. Houses and ships never; temples rather send you off.
+[Group:HouseOrShip]
+Any = Choice:House1, Choice:House2, Choice:House3, Choice:House4, Choice:House5, Choice:House6, Choice:HouseForSale, Choice:Ship
+
+[Sum:ThrowOutChance]
+# v0.50.2 (user: only ever thrown out): most dismissals now just end the talk with a scolding; throwing out is for
+# the NPC's own kind (profile ThrowOut, ruthless, tough, rulers) and repeat offenders.
+Choice:Temple & CanThrowOut >= 1 = 0.25
+Choice:Temple & CanThrowOut < 1 = 0.10
+!Choice:Temple & !Is:HouseOrShip & CanThrowOut >= 1 = 0.45
+!Choice:Temple & !Is:HouseOrShip & CanThrowOut < 1 & Ruthless >= 1 = 0.35
+!Choice:Temple & !Is:HouseOrShip & CanThrowOut < 1 & Ruthless < 1 = 0.20
+!Is:HouseOrShip & Is:Tough = +0.10
+!Is:HouseOrShip & NpcArch:Ruler = +0.15
+!Is:HouseOrShip & NpcArch:Outlaw = +0.10
+!Is:HouseOrShip & NpcArch:Hero = +0.05
+!Is:HouseOrShip & NpcArch:Caregiver = -0.10
+!Is:HouseOrShip & NpcArch:Innocent = -0.10
+!Is:HouseOrShip & NpcArch:Sage = -0.05
+!Is:HouseOrShip & NpcDisposition < -40 = +0.10
+!Is:HouseOrShip & Dismissed > 1 = +0.30
+Min = 0
+Max = 0.95
+
+# Nobody strikes a player below this share of health.
+[Sum:HurtFloor]
+True = 0.25
+
+[Sum:DodgeChance]
+True = 0.05 + (AGI - 50)/200 + (LUC - 50)/400
+Min = 0.02
+Max = 0.4
+
+# The share of max health a blow takes. Own numbers: Roll (0..1), Punch (1 = a punch), Ruthless.
+[Sum:HitShare]
+Punch >= 1 = (0.05 + 0.07*Roll) * (1 + 0.15*Ruthless) * Sum:HitDamage
+Punch < 1 = (0.02 + 0.04*Roll) * (1 + 0.15*Ruthless) * Sum:HitDamage
+
+# A punch also winds the player (2..5 stamina).
+[Sum:PunchWinds]
+True = 0.3
+
+# A fee or fine. Own numbers: ProfileFee (RetaliationTable.txt), Roll (0..1).
+[Sum:FeeAmount]
+True = round(ProfileFee * (0.75 + 0.75*Roll) * (1 + Level*0.05))
+
+# Dodging the Brotherhood's throat cut.
+[Sum:ThroatDodge]
+True = 0.15 + (AGI - 50)/150 + (LUC - 50)/300 + (Stealth - 30)/300
+Min = 0.05
+Max = 0.6
+
+# ---------------- Bribes ----------------
+# The NPC's greed before [Sum:Greed]: its archetype's greed and a quirk fixed per NPC (own number Quirk 0..1).
+[Sum:GreedStart]
+True = ArchGreed + (Quirk - 0.5)*0.3
+
+# The NPC's price. Own numbers: BasePrice ([First:BribePrice]), Greed ([Sum:Greed]), Quirk (0..1, fixed per NPC).
+[Sum:BribePriceFinal]
+True = max(5, round(BasePrice * (1.4 - Greed) * (0.8 + 0.45*Quirk) * (1 + Level/20) / 5) * 5)
+
+# The chance an offer is taken. Own numbers: Ratio (offer / price), Greed.
+[Sum:BribeAccept]
+Ratio >= 1 = clamp(0.25 + Greed*0.6 + (Ratio - 1)*0.35, 0.02, 0.95)
+Ratio < 1 = clamp((Greed - 0.3)*Ratio, 0, 0.5)
+
+# 1 = a refused bribe offends (honest NPCs always; the not greedy half the time). Own numbers: Greed, Roll (0..1).
+[Sum:BribeOffended]
+Is:Honest = set 1
+!Is:Honest & Greed < 0.3 & Roll < 0.5 = 1
+
+# ---------------- Threats ----------------
+# The NPC's courage before [Sum:Courage] (own number Quirk 0..1, fixed per NPC).
+[Sum:CourageStart]
+True = ArchCourage + (Quirk - 0.5)*0.3
+
+# The chance a threat works. Own numbers: Power ([Sum:IntimidatePower] + the threat's own weight), Courage.
+[Sum:IntimidateChance]
+True = 0.45 + Power - (Courage - 0.5)
+Min = 0.05
+Max = 0.9
+
+# 1 = a failed threat is stood up to (Brave) instead of just failing.
+[Sum:IntimidateBrave]
+Courage > 0.65 = 1
+
+# ---------------- Disposition (how the NPC feels about the player) ----------------
+# These run before the talk window opens, so the NPC's numbers are own numbers here: HasArch, ArchUnique (a lore NPC),
+# ArchCeiling, ArchWarmth, ArchIntensity, ArchForgive; never NPC conditions.
+# The game's own reaction, curved (own number GameBase = vanilla reactionToPlayer). Lore NPCs: their favour is earned.
+[Sum:Standing]
+GameBase >= 0 & ArchUnique < 1 = round(25*tanh(GameBase/50))
+GameBase >= 0 & ArchUnique >= 1 = round(10*tanh(GameBase/50))
+GameBase < 0 & ArchUnique < 1 = round(40*tanh(GameBase/50))
+GameBase < 0 & ArchUnique >= 1 = round(10*tanh(GameBase/50))
+
+# What the NPC gives before the player has earned anything.
+[Sum:Ceiling]
+HasArch < 1 = 30
+HasArch >= 1 = round(ArchCeiling)
+
+# The archetype's temper toward the player. Own numbers: ValueDot (its values x [Sum:PlayerRead]), Liked / Disliked
+# (how much the player belongs to the groups it likes / dislikes, 0..1 each).
+[Sum:Temperament]
+True = clamp(round(ArchWarmth*3 + clamp(ValueDot*2, -8, 8) + clamp((3*Liked - 3*Disliked)*ArchIntensity, -6, 6)), -15, 15)
+
+# Standing + temperament + faction feelings + guild envy, between -70 and the ceiling. Own numbers: Standing, Temper,
+# Feel, Envy, Ceil.
+[Sum:Unearned]
+True = clamp(Standing + Temper + Feel + Envy, -70, Ceil)
+
+# Lore NPCs: their faction reputation counts as earned favour up to the player's bond with that court.
+# Own numbers: CourtRep (the player's rep with the court), Sworn (1 = a knight of an order of the same region), Cap.
+[First:CourtBond]
+CourtRep >= 80 & Sworn >= 1 = inner circle
+Sworn >= 1 = sworn
+CourtRep >= 50 = sworn
+CourtRep >= 10 = in service
+Default = stranger
+
+[Sum:CourtRepCap]
+CourtRep >= 80 & Sworn >= 1 = set 30
+CourtRep < 80 & Sworn >= 1 = set 20
+Sworn < 1 & CourtRep >= 50 = set 20
+Sworn < 1 & CourtRep >= 10 & CourtRep < 50 = set 10
+
+[Sum:CourtRep]
+True = clamp(trunc(CourtRep/3), -20, Cap)
+
+# Opinion points that fade per meeting (own numbers Days away, Opinion, Forgive = the archetype's, grudges only).
+[Sum:DecaySteps]
+Opinion < 0 = floor(min(Days, 60)*Forgive/4)
+Opinion >= 0 = floor(min(Days, 60)/4)
+
+# Gains shrink the fonder the NPC already is (own number Old = the opinion before).
+[Sum:GainScale]
+True = 1 - 0.7*clamp(Old/70, 0, 1)
+
+[Sum:OpinionMin]
+True = -80
+
+[Sum:OpinionMax]
+True = 70
+
+# The mood band of a disposition value (own number Value): DP mood, Rep:<band> line variants, idle mood.
+[First:MoodBand]
+Value <= -10 = Low
+Value >= 40 = High
+Default = Neutral
+
+# The disposition word on the panel (own number Value).
+[First:DispositionWord]
+Value <= -61 = Loathing
+Value <= -21 = Hostile
+Value <= -1 = Cold
+Value <= 9 = Neutral
+Value <= 29 = Friendly
+Value <= 59 = Warm
+Value <= 79 = Fond
+Default = Devoted
+
+# How well the player reads people (0..100).
+[Sum:SocialRead]
+True = round(0.7*PER + 0.3*INT)
+
+# What a poor reader of people sees instead of the number (own numbers Read, Value).
+[First:DispositionVague]
+Read < 25 = Hard to tell
+Read < 40 & Value <= -1 = Unfriendly
+Read < 40 & Value <= 9 = Indifferent
+Read < 40 = Friendly-ish
+
+# ---------------- Faction feelings (the rows themselves are FactionFeelings.txt) ----------------
+# The total, own number Feelings (the sum of the matching rows).
+[Sum:FeelingsTotal]
+True = clamp(round(Feelings), -10, 10)
+
+# How much the player's rank in a feared guild adds to the fear (own number GuildRank).
+[Sum:FearRankScale]
+True = clamp(0.4 + 0.12*GuildRank, 0, 1)
+
+# ---------------- Fellow guild members: rank, envy, remarks ----------------
+# These run before the talk window opens: own numbers SocialGroup (0 Commoners, 1 Merchants, 2 Scholars, 3 Nobility,
+# 4 Underworld), Quirk (0..1, fixed per NPC), ArchEnvy (the archetype's envy, 0.4 = average).
+# The NPC's own rank in the guild it shares with the player.
+[Sum:NpcGuildRank]
+SocialGroup == 3 = 5
+SocialGroup == 2 = 3
+SocialGroup == 0 = 1
+SocialGroup != 3 & SocialGroup != 2 & SocialGroup != 0 = 2
+True = floor(Quirk*5)
+Min = 0
+Max = 9
+
+[Sum:GuildEnvy]
+True = ArchEnvy + (Quirk - 0.5)*0.3
+Min = 0
+Max = 1
+
+# The disposition part from rank and envy (own numbers Diff = player rank - NPC rank, Envy).
+[Sum:GuildEnvyPart]
+True = 3
+Diff > 0 = -Envy*Diff*1.5
+Diff > 0 & Envy < 0.4 = (0.4 - Envy)*Diff*1.5
+Diff >= -1 & Diff <= 1 & Envy >= 0.5 = -2
+Diff <= -3 = (1 - Envy)*1.5
+Diff <= -3 & Envy >= 0.6 = -1
+Round = yes
+Min = -8
+Max = 8
+
+# A close friend never envies (Rulers stay envious, user rule).
+[Group:CloseFriend]
+All = HasArch >= 1, !NpcPrimary:Ruler, Disposition >= 60
+
+# 1 = the NPC envies the player's promotion (own numbers Envy, CloseFriend).
+[Sum:PromotionEnvious]
+Envy >= 0.5 & CloseFriend < 1 = 1
+
+# The once-a-day rank remark (own numbers Diff, Envy, CloseFriend); no row = no remark.
+[First:GuildRemark]
+Diff >= 2 & CloseFriend >= 1 = Admire
+Diff >= 2 & Envy >= 0.5 = Envy
+Diff >= 2 & Envy < 0.4 = Admire
+Diff >= -1 & Diff <= 1 & Envy >= 0.5 = Rival
+Diff <= -3 = Senior
+
+[Sum:GuildRemarkChance]
+True = 0.25
+
+# ---------------- What an NPC knows of the player's guilds (see also [First:GuildVisibility] / [Sum:GuildKnown]) ----
+# Own number SocialGroup (0 Commoners, 1 Merchants, 2 Scholars, 3 Nobility, 4 Underworld, -1 a street NPC).
+# A fellow member of the guild knows the player's place in it.
+[Sum:FellowKnows]
+True = 1
+
+# 1 = hears more talk (street folk and the underworld).
+[Sum:HearsMore]
+SocialGroup == 4 = 1
+SocialGroup == 0 = 1
+SocialGroup < 0 = 1
+
+# ---------------- Tastes (the remark once a day on what the NPC likes or dislikes about the player) ----------------
+[Sum:TasteRemarkChance]
+True = 0.5
+
+# Dangerous dislikes are only confided to a close friend.
+[Group:ConfidesHidden]
+All = Disposition >= 50
+
+# A reading must beat this to be remarked on.
+[Sum:TasteThreshold]
+True = 0.5
+
+# A trait's score (own numbers Value = the archetype's value for it, Factor = how the player comes across, -1..1).
+[Sum:TraitTasteScore]
+True = abs(Value)*abs(Factor)/2
+
+# ---------------- Glances (what the player sees at once) ----------------
+# Personality leads the social reads, Intelligence the knowledge reads (70/30).
+[Sum:SocialMind]
+True = round(0.7*PER + 0.3*INT)
+
+[Sum:KnowledgeMind]
+True = round(0.7*INT + 0.3*PER)
+
+# Either stat below 10: only the loudest cases, no rolled reads.
+[Group:Dull]
+Any = PER < 10, INT < 10
+
+# How much the NPC's class cares about a sharp mind (Intelligence against 50, 5 points per step).
+[Sum:ClassWeight]
+NpcSocial:Nobility = 1
+NpcSocial:Scholars = 1
+NpcSocial:Merchants = 0.25
+NpcGuild:KnightlyOrder & !NpcSocial:Nobility & !NpcSocial:Scholars = set 0.5
+NpcType:Temple = set 1
+NpcGuild:HolyOrder = set 1
+NpcGuild:MagesGuild = set 1
+Is:ThiefLike = set 0
+NpcGuild:DarkBrotherHood = set 0
+
+# The Thieves Guild (42, or the GeneralPopulace guild group with the Underworld social group).
+[Group:ThiefLike]
+Any = NpcFaction:42, Is:ThiefByGroup
+
+[Group:ThiefByGroup]
+All = NpcGuild:GeneralPopulace, NpcSocial:Underworld
+
+# Own number Weight ([Sum:ClassWeight]).
+[Sum:ClassRespect]
+True = clamp(round(Weight*(INT - 50)/5), -10, 10)
+
+# Kinship and feuds by how much the player knows (own number Mind = [Sum:KnowledgeMind]).
+[Sum:SmartScale]
+Mind < 10 = -1
+Mind >= 10 & Mind < 20 = -0.5
+Mind >= 20 & Mind < 30 = 0.5
+Mind >= 30 = 1
+
+# The chance a guaranteed fact is seen at all (own number Loud = 1 for robes, armour, a uniform).
+[Sum:GateChance]
+Is:Dull & Loud >= 1 = 0.25
+!Is:Dull & trunc((PER + INT)/2) >= 40 = 1.01
+!Is:Dull & trunc((PER + INT)/2) < 20 & Loud >= 1 = 0.25
+!Is:Dull & trunc((PER + INT)/2) >= 20 & trunc((PER + INT)/2) < 30 = 0.5
+!Is:Dull & trunc((PER + INT)/2) >= 30 & trunc((PER + INT)/2) < 40 = 0.75
+
+# A rolled read: score against need (+ race affinity, class respect, a fixed +-5 per NPC). Choice = the read.
+# Own numbers Social / Know ([Sum:SocialMind] / [Sum:KnowledgeMind]).
+[Sum:GlanceScore]
+Choice:deity = Know + trunc(Etiquette/4)
+Choice:order = Know + Level
+Choice:mage = Know + trunc(max(Alteration, Mysticism)/4)
+Choice:fighter = Social + trunc(BestFight/4)
+Choice:noble = Etiquette + trunc(Mercantile/4)
+
+[Sum:GlanceNeed]
+Choice:deity = 25
+Choice:order = 45
+Choice:mage = 50
+Choice:fighter = 50
+Choice:noble = 45
+
+# Seeing through a secretive NPC's lie (own number Social).
+[Sum:LieSpotScore]
+True = Social + trunc(Streetwise/4) + trunc(LUC/10) + ClassRespect
+
+# How well it lies (own number Quirk 0..1, fixed per NPC).
+[Sum:LieDeception]
+True = 40 + round(Quirk*30)
+
+# What the NPC visibly is, in this order (robes, armour, uniform, a mage's or fighter's look; Secret = never named).
+[First:GlanceKind]
+NpcType:Temple = Temple
+NpcGuild:HolyOrder = Temple
+NpcGuild:KnightlyOrder = Knight
+NpcType:KnightlyGuard = Guard
+NpcGuild:MagesGuild = Mage
+NpcGuild:FightersGuild = Fighter
+Is:ThiefLike = Secret
+NpcGuild:DarkBrotherHood = Secret
+
+# Fine clothes and bearing (rolled by [Sum:GlanceScore] Choice noble).
+[Group:LooksNoble]
+Any = NpcSocial:Nobility
+
+# ---------------- Asking about them (Expanded Talk) ----------------
+# Guild, race and opinion questions are deflected (unless the NPC opened up or already told).
+[Group:AboutGuarded]
+All = NpcDisposition < 0
+
+# The deflection is a flat "No.".
+[Group:AboutCurt]
+All = NpcDisposition <= -10
+
+# Sensitive questions a day before prying annoys the NPC.
+[Sum:PryLimit]
+True = 3 + trunc(max(0, NpcDisposition)/30)
+
+# 1 = a secretive NPC tells the truth about its guild (own numbers Member = shares it with the player, GuildRank,
+# OpenedUp = a smooth word or bribe opened it up).
+[Sum:GuildTruth]
+NpcDisposition >= 60 & Member >= 1 = set 1
+NpcDisposition >= 80 = set 1
+Member >= 1 & GuildRank >= 5 = set 1
+OpenedUp >= 1 = set 1
+
+# ---------------- Contextual responses: the full odds (the older tables above add their parts in) ----------------
+# The skill the chosen tone speaks with.
+[Sum:ToneSkill]
+Tone:Polite = (Etiquette - 40)/120 + EtiquetteMod/100
+Tone:Blunt = (Streetwise - 40)/120 + StreetwiseMod/100
+!Tone:Polite & !Tone:Blunt = (PER - 50)/150
+
+# The NPC's general readiness to make up. Own numbers: Affinity (race kinship / feud), Feelings (faction feelings).
+[Sum:GoodwillTotal]
+True = (ArchForgive - 1)*0.20 + ArchWarmth*0.03 + Disposition/300 + ClassRespect/250 + Affinity/200 + Feelings/200 + Sum:Goodwill - 0.06*Dismissed + Sum:ToneSkill
+
+# Smooth talk (own number Persuade = [Sum:PersuadeChance] for the way chosen).
+[Sum:SmoothChanceTotal]
+True = Persuade - 0.06*Severity + Sum:SmoothChance
+Min = 0.05
+Max = 0.9
+
+# Being allowed to keep looking.
+[Sum:LookChanceTotal]
+True = 0.25 + (PER - 55)/100 + (ArchStareTolerance - 0.5)*0.6 + Disposition/250 - 0.06*Severity + Sum:LookChance
+Min = 0.05
+Max = 0.85
+
+# The NPC's taste for a smooth-talk approach (Choice = Etiquette | Charm | Street | Force). Own numbers ArchPref, Quirk.
+[Sum:PersuadePref]
+True = ArchPref + (Quirk - 0.5)*1.2
+
+# ---- v0.46.0: what a moment offers (sentence-path gating). The Children guard and the player's Bribe/Intimidate
+# settings stay in code. Used:<act> = already used this moment; Pathetic = a 2nd failed apology; Offended = an
+# offended bribe.
+[Group:CanApologize]
+All = !Used:Apology, !Pathetic, ApologyTries < 3
+
+[Group:CanBribe]
+All = !Used:Bribe, BribeTries < 2, !Event:Silent
+
+[Group:CanIntimidate]
+All = !Used:Intimidate
+
+[Group:CanSmooth]
+All = !Used:Smooth, !Pathetic, !Offended
+
+# v0.49.0 (user): a refused question (Event:Deflect) is pressed for with "could I still ask..." (plea, gold or threat).
+# A won retry answers that one question; it never opens the NPC up for the rest of the day.
+[Group:CanRetry]
+All = Event:Deflect
+
+# A plea for the refused question. Own number Apology = [Sum:ApologyChance] for a plain sorry.
+[Sum:RetryPlea]
+True = Apology - 0.05
+Min = 0.05
+Max = 0.85
+
+# The three bribe amounts, as shares of the NPC's price (Choice = Low | Mid | High). A second offer starts higher.
+[Sum:BribeStep]
+Choice:Low & BribeTries < 1 = 0.5
+Choice:Low & BribeTries >= 1 = 1
+Choice:Mid & BribeTries < 1 = 1
+Choice:Mid & BribeTries >= 1 = 1.5
+Choice:High & BribeTries < 1 = 2
+Choice:High & BribeTries >= 1 = 2.5
+
+# THE ACT PIPELINE: the last step of every act's odds (Choice = Apology | Smooth | Bribe | Intimidate; own number
+# Chance = the act's own table result). Shared limits go here.
+[Sum:ActOdds]
+True = Chance
+Choice:Smooth = set clamp(Chance, 0.05, 0.9)
+
+# Failed apologies before the NPC finds the player pathetic.
+[Sum:PatheticAt]
+True = 2
+
+# The chance a "pathetic" apology ends the talk (own number Anger = [Sum:PatheticAnger]).
+[Sum:PatheticEnd]
+ApologyTries >= 3 = 1.01
+ApologyTries < 3 = Anger * 0.5
+
+# Failed smooth words before it counts as trying too hard.
+[Sum:SmoothTooHard]
+True = 2
+
+# The chance a failed response escalates to an act (fee, fine, hit, spell...). Own numbers Anger = the NPC's read
+# anger ([Sum:StareAnger] side), Extra = the act's own anger ([Sum:EscalationAnger], [Sum:ThreatAnger]...).
+[Sum:EscalateChance]
+True = clamp(Anger + Extra, 0, 1)
+
+# ---- v0.46.0: services in the conversation. Whether a guild service is open to the player stays the engine's own
+# rule (CanAccessService, spellbook...). These are ours:
+# The NPC's mood word for service lines (own number Mood = the window's -1 / 0 / 1 mood).
+[First:ServiceMood]
+Refused = Angry
+Mood < 0 = Angry
+Mood > 0 = Happy
+Default = Neutral
+
+# A grudge closes the services: refused talk, the silent treatment, dismissed by this NPC.
+[Group:ServiceGrudge]
+Any = Refused, Silent, Dismissed > 0
+
+# v0.48.4: the reason a service refusal names ([Service:Refuse:<reason>:<Mood>] lines), first match wins.
+[First:GrudgeReason]
+Silent = Silent
+Dismissed > 0 = Dismissed
+Busted > 0 = Busted
+Refused = Refused
+Default = None
+
+# v0.46.0: the chance each matching line variant is used (0.7 = 70%); the rest fall through to the next variant.
+[Sum:VariantChance]
+True = 0.7
+
+
+# =====================================================================================================================
+# v0.50.0 Demand choice (user): a fee or fine is a demand the player answers (pay, haggle, call it out, refuse).
+# Ignoring it (leaving the moment or the talk) counts as refusing. Own numbers: Amount, Fine (1 = a legal fine),
+# Greed (0..1, the NPC's), Gold (player's gold).
+# =====================================================================================================================
+[Group:CanHaggle]
+All = !Used:Haggle
+
+# Calling the demand out ("you were glad enough of the attention") only works on those who invite looks.
+[Group:CanCallOut]
+Any = Is:LooksWelcome, NpcArch:Lover, NpcArch:Jester, NpcSocial:Underworld
+
+# The chance a haggle (half the amount) works.
+[Sum:DemandHaggle]
+Base = 0.35
+True = (Mercantile - 40)/150 + (PER - 50)/300 + NpcDisposition/300 - 0.25*Greed
+Fine >= 1 = -0.15
+Is:Honest = -0.10
+Min = 0.05
+Max = 0.85
+
+# The share of the amount a won haggle pays.
+[Sum:DemandHaggleShare]
+Base = 0.5
+Mercantile >= 60 = -0.1
+
+# The chance a failed haggle offends.
+[Sum:DemandHaggleOffend]
+Base = 0.15
+True = 0.3*Greed
+Is:Honest = +0.15
+Fine >= 1 = +0.10
+
+# The chance calling the demand out makes the NPC drop it.
+[Sum:DemandCallOut]
+Base = 0.4
+True = (Streetwise - 40)/200 + (PER - 50)/200
+Is:Lewd = +0.15
+NpcArch:Lover = +0.10
+NpcArch:Ruler = -0.15
+Min = 0.05
+Max = 0.85
+
+# What a refused (Choice:Refuse) or ignored (Choice:Ignored) demand brings. Anything the NPC can't do = Grudge.
+[First:DemandRefuse]
+Fine >= 1 = Guards
+NpcGuild:KnightlyOrder = Guards
+NpcRoyal = Guards
+Is:ShadowGuild = Warning
+Choice:Refuse & Is:Lewd = ThrowOut
+Choice:Refuse & NpcGuild:MagesGuild = Spell
+Choice:Refuse & NpcGuild:Temple = Spell
+Choice:Refuse & NpcArch:Ruler = Guards
+Choice:Refuse & Is:Tough = Hit
+Choice:Refuse & NpcArch:Outlaw = Hit
+Choice:Ignored = Grudge
+Default = ThrowOut
+
+# How many times the fine's legal-standing loss a refused/ignored fine costs.
+[Sum:DemandRefuseLegal]
+Base = 2
+Choice:Ignored = -1
+
+# =====================================================================================================================
+# v0.51.0 Recognition greetings (user): an NPC met before may greet the player as someone it knows (first greeting of a
+# conversation only, never the player's name). Own numbers: MetBefore (meetings before this one), DaysAway (days since
+# the last meeting, at most 60). Street NPCs are never recognised (conversation-only memory).
+# =====================================================================================================================
+# How well the NPC places the player: Stranger (normal greeting) | Unsure | Seen | Familiar | Regular. First match wins.
+[First:Recognition]
+MetBefore >= 7 & DaysAway <= 30 = Regular
+MetBefore >= 3 & DaysAway <= 20 = Familiar
+MetBefore >= 7 = Familiar
+MetBefore >= 3 & DaysAway <= 45 = Seen
+MetBefore >= 1 & DaysAway <= 10 = Seen
+MetBefore >= 1 & DaysAway <= 40 = Unsure
+Default = Stranger
+
+# Time away, for the line: Today (met earlier today) | Recent (1-6 days) | Long (7+).
+[First:RecognitionWhen]
+DaysAway < 1 = Today
+DaysAway <= 6 = Recent
+Default = Long
+
+# The chance the NPC voices it this time (otherwise the normal greeting). Shopkeepers remember customers, nobles don't
+# bother, strong feelings either way stick, a memorable player (striking race, presence) is easier to place.
+[Sum:RecognitionChance]
+Base = 0.6
+DaysAway < 1 = +0.25
+NpcSocial:Merchants = +0.15
+NpcSocial:Nobility = -0.10
+NpcSocial:Underworld = +0.05
+Is:Lewd = +0.10
+NpcArch:Caregiver = +0.10
+NpcArch:Everyman = +0.05
+NpcArch:Sage = +0.05
+NpcArch:Explorer = -0.10
+NpcArch:Ruler = -0.10
+NpcDisposition >= 40 = +0.10
+NpcDisposition <= -20 = +0.10
+Race:Khajiit = +0.10
+Race:Argonian = +0.10
+PER >= 70 = +0.05
+Min = 0.10
+Max = 0.95
+
+# The chance the time-away lines ([Recognize:<Band>:<When>...]) are used instead of the band's own (which carry the race,
+# social and children variants).
+[Sum:RecognitionWhenChance]
+Base = 0.5
+DaysAway >= 20 = +0.2

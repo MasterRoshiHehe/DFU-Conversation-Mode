@@ -1,0 +1,505 @@
+# Conversation Mode - ExposedLewdLines.txt (teasing and bawdy, for exposed or bare NPCs at normal or low disposition)
+# Sections: [<Kind>:Cloth:<State>:Lewd{:Warm}] and [<Kind>:Cloth:<Part>:<State>:Lewd{:Warm}], State = Exposed|Bare, Part = Breasts|Butt|Crotch. Adult, bawdy and teasing, no graphic detail. Never for Children.
+
+[Tolerated:Cloth:Exposed:Lewd]
+Mm, you like what you see? I dressed for exactly that.
+Look all you want. Looking is the polite part.
+I can feel you looking. I'll not stop you.
+You've good taste, %sir. Take your time.
+Looking, dressed like this? Everyone does. Be quick, though.
+Go on. Look. It would be rude to pretend I don't notice.
+
+[Busted:Cloth:Exposed:Lewd]
+Caught you staring. Flattering, but my face is up here.
+Oh, you naughty thing. Eyes up here, if you can bear it.
+Staring is free. Anything more will cost you.
+You are very bold. Now look me in the eye.
+I am dressed like this, so I suppose I can't blame you. Still, eyes up.
+That look tells me everything about you, %sir.
+
+[EyesUp:Cloth:Exposed:Lewd]
+Enough, or I'll start asking what you intend to do about it.
+You've looked your fill. Now look at me and make your intentions plain.
+Tease me a little less with that stare.
+I am dressed like this and you cannot even look me in the eye. Shameful.
+Eyes up, or put your coin where your stare is.
+
+[Again:Cloth:Exposed:Lewd]
+Back to staring? You really can't help yourself, can you?
+Again? You must like what you see. Eyes up, all the same.
+Still looking. Flattering, I'll admit.
+You are insatiable, %sir. Eyes up all the same.
+I see you doing it, you know. Eyes up.
+
+[Slap:Cloth:Exposed:Lewd]
+Naughty! Keep your eyes where they belong.
+That's for the staring. Do it again, if you dare.
+Cheeky thing! Behave, or don't.
+Hands and eyes to yourself, %sir.
+That one was free. The next costs you.
+
+[Dodged:Cloth:Exposed:Lewd]
+Missed! Quick on your feet, for someone so shameless.
+Missed! And I'd have enjoyed it.
+Missed! Come closer and I'll try again.
+Missed! Slippery, aren't you?
+Missed! You'll not escape twice.
+
+[Fee:Cloth:Exposed:Lewd]
+Looking costs a little. Touching costs a lot.
+A view like this is not free, %sir. Pay up.
+You've had your eyeful. Now for the bill.
+I am dressed like this, and that is not free. Pay up.
+Admiring has a price, and you just paid it. Eyes up.
+
+[Dismiss:Cloth:Exposed:Lewd]
+That's enough for now, love. Come back when you've the coin and the manners.
+You've had your fun. Run along, and dream of me.
+I'm done teasing you. For today.
+Off with you now. Think of me kindly.
+We are done for today, %sir. Dream on.
+
+[ThrowOut:Cloth:Exposed:Lewd]
+{eject}Out! And come back when you can afford me!
+{eject}Out, you shameless thing! Dream on!
+{eject}Out! You've had a free show, and that's all you get!
+{eject}Out! Show over!
+{eject}Out! Keep your wandering eyes and your wandering hands!
+
+[Tolerated:Cloth:Bare:Lewd]
+Mm, you like what you see? I dressed for exactly that.
+Look all you want. Looking is the polite part.
+I can feel you looking. I'll not stop you.
+You've good taste, %sir. Take your time.
+Looking, bare like this? Everyone does. Be quick, though.
+Go on. Look. It would be rude to pretend I don't notice.
+
+[Busted:Cloth:Bare:Lewd]
+Caught you staring. Flattering, but my face is up here.
+Oh, you naughty thing. Eyes up here, if you can bear it.
+Staring is free. Anything more will cost you.
+You are very bold. Now look me in the eye.
+I am bare like this, so I suppose I can't blame you. Still, eyes up.
+That look tells me everything about you, %sir.
+
+[EyesUp:Cloth:Bare:Lewd]
+Enough, or I'll start asking what you intend to do about it.
+You've looked your fill. Now look at me and make your intentions plain.
+Tease me a little less with that stare.
+I am bare like this and you cannot even look me in the eye. Shameful.
+Eyes up, or put your coin where your stare is.
+
+[Again:Cloth:Bare:Lewd]
+Back to staring? You really can't help yourself, can you?
+Again? You must like what you see. Eyes up, all the same.
+Still looking. Flattering, I'll admit.
+You are insatiable, %sir. Eyes up all the same.
+I see you doing it, you know. Eyes up.
+
+[Slap:Cloth:Bare:Lewd]
+Naughty! Keep your eyes where they belong.
+That's for the staring. Do it again, if you dare.
+Cheeky thing! Behave, or don't.
+Hands and eyes to yourself, %sir.
+That one was free. The next costs you.
+
+[Dodged:Cloth:Bare:Lewd]
+Missed! Quick on your feet, for someone so shameless.
+Missed! And I'd have enjoyed it.
+Missed! Come closer and I'll try again.
+Missed! Slippery, aren't you?
+Missed! You'll not escape twice.
+
+[Fee:Cloth:Bare:Lewd]
+Looking costs a little. Touching costs a lot.
+A view like this is not free, %sir. Pay up.
+You've had your eyeful. Now for the bill.
+I am bare like this, and that is not free. Pay up.
+Admiring has a price, and you just paid it. Eyes up.
+
+[Dismiss:Cloth:Bare:Lewd]
+That's enough for now, love. Come back when you've the coin and the manners.
+You've had your fun. Run along, and dream of me.
+I'm done teasing you. For today.
+Off with you now. Think of me kindly.
+We are done for today, %sir. Dream on.
+
+[ThrowOut:Cloth:Bare:Lewd]
+{eject}Out! And come back when you can afford me!
+{eject}Out, you shameless thing! Dream on!
+{eject}Out! You've had a free show, and that's all you get!
+{eject}Out! Show over!
+{eject}Out! Keep your wandering eyes and your wandering hands!
+
+
+[Tolerated:Cloth:Breasts:Exposed:Lewd]
+My chest? Look all you want. I allow it.
+Admiring my chest? I'd think less of you if you didn't.
+My chest has its admirers. You may join them.
+Eyes on my chest, hm? Be quick, or be generous.
+I see where you are looking. my chest approves.
+
+[Busted:Cloth:Breasts:Exposed:Lewd]
+I felt you staring at my chest. Flattering, but eyes up.
+So you like my chest. Then look me in the eye and say so.
+My chest is not a free show, %sir. Eyes up.
+Caught you looking at my chest. Lovely colour you've gone.
+Eyes up, rogue. my chest isn't going anywhere.
+
+[EyesUp:Cloth:Breasts:Exposed:Lewd]
+You've seen enough of my chest. Eyes up, rogue.
+That's enough of my chest. Say something clever instead.
+My chest will keep. Look at my face for once.
+Stop undressing my chest with your eyes and speak.
+Eyes up, or make an offer first.
+
+[Again:Cloth:Breasts:Exposed:Lewd]
+My chest again? You are unstoppable.
+My chest, once more? You really are insatiable.
+Back to my chest? At least you're loyal.
+You and my chest are quite the pair, aren't you?
+My chest again, and again. You've no shame.
+
+[Slap:Cloth:Breasts:Exposed:Lewd]
+My chest is not for staring at! Not for free.
+Hands and eyes off my chest! Naughty!
+That's for staring at my chest. Eyes up, rogue.
+Cheeky! my chest isn't yours to ogle!
+Eyes up, not at my chest! Rogue!
+
+[Dodged:Cloth:Breasts:Exposed:Lewd]
+Missed! You were too busy looking at my chest.
+Missed! Next time, look at me, not my chest.
+Missed! Slippery rogue.
+Missed! Come closer and try my chest yourself. I dare you.
+Missed! my chest had you distracted.
+
+[Fee:Cloth:Breasts:Exposed:Lewd]
+Staring at my chest costs extra.
+My chest is a pricey view, %sir.
+Looking at my chest? That'll be a few coins.
+Staring at my chest has a toll, and you just paid it. Eyes up.
+My chest has a price on it. Pay up.
+
+[Dismiss:Cloth:Breasts:Exposed:Lewd]
+Go dream about my chest elsewhere. We are done.
+We are finished. Take your thoughts of my chest elsewhere.
+That's the end of the show, %sir. Think of my chest on your way.
+Done for now. my chest is off limits for today.
+Run along. my chest will be here another day.
+
+[ThrowOut:Cloth:Breasts:Exposed:Lewd]
+{eject}Out! my chest is not for gawking at!
+{eject}Out! Take your stare at my chest elsewhere!
+{eject}Out! my chest is not a free show!
+{eject}Out! Go and ogle someone else!
+
+[Tolerated:Cloth:Butt:Exposed:Lewd]
+My backside? Look all you want. I allow it.
+Admiring my backside? I'd think less of you if you didn't.
+My backside has its admirers. You may join them.
+Eyes on my backside, hm? Be quick, or be generous.
+I see where you are looking. my backside approves.
+
+[Busted:Cloth:Butt:Exposed:Lewd]
+I felt you staring at my backside. Flattering, but eyes up.
+So you like my backside. Then look me in the eye and say so.
+My backside is not a free show, %sir. Eyes up.
+Caught you looking at my backside. Lovely colour you've gone.
+Eyes up, rogue. my backside isn't going anywhere.
+
+[EyesUp:Cloth:Butt:Exposed:Lewd]
+You've seen enough of my backside. Eyes up, rogue.
+That's enough of my backside. Say something clever instead.
+My backside will keep. Look at my face for once.
+Stop undressing my backside with your eyes and speak.
+Eyes up, or make an offer first.
+
+[Again:Cloth:Butt:Exposed:Lewd]
+My backside again? You are unstoppable.
+My backside, once more? You really are insatiable.
+Back to my backside? At least you're loyal.
+You and my backside are quite the pair, aren't you?
+My backside again, and again. You've no shame.
+
+[Slap:Cloth:Butt:Exposed:Lewd]
+My backside is not for staring at! Not for free.
+Hands and eyes off my backside! Naughty!
+That's for staring at my backside. Eyes up, rogue.
+Cheeky! my backside isn't yours to ogle!
+Eyes up, not at my backside! Rogue!
+
+[Dodged:Cloth:Butt:Exposed:Lewd]
+Missed! You were too busy looking at my backside.
+Missed! Next time, look at me, not my backside.
+Missed! Slippery rogue.
+Missed! Come closer and try my backside yourself. I dare you.
+Missed! my backside had you distracted.
+
+[Fee:Cloth:Butt:Exposed:Lewd]
+Staring at my backside costs extra.
+My backside is a pricey view, %sir.
+Looking at my backside? That'll be a few coins.
+Staring at my backside has a toll, and you just paid it. Eyes up.
+My backside has a price on it. Pay up.
+
+[Dismiss:Cloth:Butt:Exposed:Lewd]
+Go dream about my backside elsewhere. We are done.
+We are finished. Take your thoughts of my backside elsewhere.
+That's the end of the show, %sir. Think of my backside on your way.
+Done for now. my backside is off limits for today.
+Run along. my backside will be here another day.
+
+[ThrowOut:Cloth:Butt:Exposed:Lewd]
+{eject}Out! my backside is not for gawking at!
+{eject}Out! Take your stare at my backside elsewhere!
+{eject}Out! my backside is not a free show!
+{eject}Out! Go and ogle someone else!
+
+[Tolerated:Cloth:Crotch:Exposed:Lewd]
+What lies below my belt? Look all you want. I allow it.
+Admiring what lies below my belt? I'd think less of you if you didn't.
+What lies below my belt has its admirers. You may join them.
+Eyes on what lies below my belt, hm? Be quick, or be generous.
+I see where you are looking. what lies below my belt approves.
+
+[Busted:Cloth:Crotch:Exposed:Lewd]
+I felt you staring at what lies below my belt. Flattering, but eyes up.
+So you like what lies below my belt. Then look me in the eye and say so.
+What lies below my belt is not a free show, %sir. Eyes up.
+Caught you looking at what lies below my belt. Lovely colour you've gone.
+Eyes up, rogue. what lies below my belt isn't going anywhere.
+
+[EyesUp:Cloth:Crotch:Exposed:Lewd]
+You've seen enough of what lies below my belt. Eyes up, rogue.
+That's enough of what lies below my belt. Say something clever instead.
+What lies below my belt will keep. Look at my face for once.
+Stop undressing what lies below my belt with your eyes and speak.
+Eyes up, or make an offer first.
+
+[Again:Cloth:Crotch:Exposed:Lewd]
+What lies below my belt again? You are unstoppable.
+What lies below my belt, once more? You really are insatiable.
+Back to what lies below my belt? At least you're loyal.
+You and what lies below my belt are quite the pair, aren't you?
+What lies below my belt again, and again. You've no shame.
+
+[Slap:Cloth:Crotch:Exposed:Lewd]
+What lies below my belt is not for staring at! Not for free.
+Hands and eyes off what lies below my belt! Naughty!
+That's for staring at what lies below my belt. Eyes up, rogue.
+Cheeky! what lies below my belt isn't yours to ogle!
+Eyes up, not at what lies below my belt! Rogue!
+
+[Dodged:Cloth:Crotch:Exposed:Lewd]
+Missed! You were too busy looking at what lies below my belt.
+Missed! Next time, look at me, not what lies below my belt.
+Missed! Slippery rogue.
+Missed! Come closer and try what lies below my belt yourself. I dare you.
+Missed! what lies below my belt had you distracted.
+
+[Fee:Cloth:Crotch:Exposed:Lewd]
+Staring at what lies below my belt costs extra.
+What lies below my belt is a pricey view, %sir.
+Looking at what lies below my belt? That'll be a few coins.
+Staring at what lies below my belt has a toll, and you just paid it. Eyes up.
+What lies below my belt has a price on it. Pay up.
+
+[Dismiss:Cloth:Crotch:Exposed:Lewd]
+Go dream about what lies below my belt elsewhere. We are done.
+We are finished. Take your thoughts of what lies below my belt elsewhere.
+That's the end of the show, %sir. Think of what lies below my belt on your way.
+Done for now. what lies below my belt is off limits for today.
+Run along. what lies below my belt will be here another day.
+
+[ThrowOut:Cloth:Crotch:Exposed:Lewd]
+{eject}Out! what lies below my belt is not for gawking at!
+{eject}Out! Take your stare at what lies below my belt elsewhere!
+{eject}Out! what lies below my belt is not a free show!
+{eject}Out! Go and ogle someone else!
+
+[Tolerated:Cloth:Breasts:Bare:Lewd]
+My chest? Look all you want. I allow it.
+Admiring my chest? I'd think less of you if you didn't.
+My chest has its admirers. You may join them.
+Eyes on my chest, hm? Be quick, or be generous.
+I see where you are looking. my chest approves.
+
+[Busted:Cloth:Breasts:Bare:Lewd]
+I felt you staring at my chest. Flattering, but eyes up.
+So you like my chest. Then look me in the eye and say so.
+My chest is not a free show, %sir. Eyes up.
+Caught you looking at my chest. Lovely colour you've gone.
+Eyes up, rogue. my chest isn't going anywhere.
+
+[EyesUp:Cloth:Breasts:Bare:Lewd]
+You've seen enough of my chest. Eyes up, rogue.
+That's enough of my chest. Say something clever instead.
+My chest will keep. Look at my face for once.
+Stop undressing my chest with your eyes and speak.
+Eyes up, or make an offer first.
+
+[Again:Cloth:Breasts:Bare:Lewd]
+My chest again? You are unstoppable.
+My chest, once more? You really are insatiable.
+Back to my chest? At least you're loyal.
+You and my chest are quite the pair, aren't you?
+My chest again, and again. You've no shame.
+
+[Slap:Cloth:Breasts:Bare:Lewd]
+My chest is not for staring at! Not for free.
+Hands and eyes off my chest! Naughty!
+That's for staring at my chest. Eyes up, rogue.
+Cheeky! my chest isn't yours to ogle!
+Eyes up, not at my chest! Rogue!
+
+[Dodged:Cloth:Breasts:Bare:Lewd]
+Missed! You were too busy looking at my chest.
+Missed! Next time, look at me, not my chest.
+Missed! Slippery rogue.
+Missed! Come closer and try my chest yourself. I dare you.
+Missed! my chest had you distracted.
+
+[Fee:Cloth:Breasts:Bare:Lewd]
+Staring at my chest costs extra.
+My chest is a pricey view, %sir.
+Looking at my chest? That'll be a few coins.
+Staring at my chest has a toll, and you just paid it. Eyes up.
+My chest has a price on it. Pay up.
+
+[Dismiss:Cloth:Breasts:Bare:Lewd]
+Go dream about my chest elsewhere. We are done.
+We are finished. Take your thoughts of my chest elsewhere.
+That's the end of the show, %sir. Think of my chest on your way.
+Done for now. my chest is off limits for today.
+Run along. my chest will be here another day.
+
+[ThrowOut:Cloth:Breasts:Bare:Lewd]
+{eject}Out! my chest is not for gawking at!
+{eject}Out! Take your stare at my chest elsewhere!
+{eject}Out! my chest is not a free show!
+{eject}Out! Go and ogle someone else!
+
+[Tolerated:Cloth:Butt:Bare:Lewd]
+My backside? Look all you want. I allow it.
+Admiring my backside? I'd think less of you if you didn't.
+My backside has its admirers. You may join them.
+Eyes on my backside, hm? Be quick, or be generous.
+I see where you are looking. my backside approves.
+
+[Busted:Cloth:Butt:Bare:Lewd]
+I felt you staring at my backside. Flattering, but eyes up.
+So you like my backside. Then look me in the eye and say so.
+My backside is not a free show, %sir. Eyes up.
+Caught you looking at my backside. Lovely colour you've gone.
+Eyes up, rogue. my backside isn't going anywhere.
+
+[EyesUp:Cloth:Butt:Bare:Lewd]
+You've seen enough of my backside. Eyes up, rogue.
+That's enough of my backside. Say something clever instead.
+My backside will keep. Look at my face for once.
+Stop undressing my backside with your eyes and speak.
+Eyes up, or make an offer first.
+
+[Again:Cloth:Butt:Bare:Lewd]
+My backside again? You are unstoppable.
+My backside, once more? You really are insatiable.
+Back to my backside? At least you're loyal.
+You and my backside are quite the pair, aren't you?
+My backside again, and again. You've no shame.
+
+[Slap:Cloth:Butt:Bare:Lewd]
+My backside is not for staring at! Not for free.
+Hands and eyes off my backside! Naughty!
+That's for staring at my backside. Eyes up, rogue.
+Cheeky! my backside isn't yours to ogle!
+Eyes up, not at my backside! Rogue!
+
+[Dodged:Cloth:Butt:Bare:Lewd]
+Missed! You were too busy looking at my backside.
+Missed! Next time, look at me, not my backside.
+Missed! Slippery rogue.
+Missed! Come closer and try my backside yourself. I dare you.
+Missed! my backside had you distracted.
+
+[Fee:Cloth:Butt:Bare:Lewd]
+Staring at my backside costs extra.
+My backside is a pricey view, %sir.
+Looking at my backside? That'll be a few coins.
+Staring at my backside has a toll, and you just paid it. Eyes up.
+My backside has a price on it. Pay up.
+
+[Dismiss:Cloth:Butt:Bare:Lewd]
+Go dream about my backside elsewhere. We are done.
+We are finished. Take your thoughts of my backside elsewhere.
+That's the end of the show, %sir. Think of my backside on your way.
+Done for now. my backside is off limits for today.
+Run along. my backside will be here another day.
+
+[ThrowOut:Cloth:Butt:Bare:Lewd]
+{eject}Out! my backside is not for gawking at!
+{eject}Out! Take your stare at my backside elsewhere!
+{eject}Out! my backside is not a free show!
+{eject}Out! Go and ogle someone else!
+
+[Tolerated:Cloth:Crotch:Bare:Lewd]
+What lies below my belt? Look all you want. I allow it.
+Admiring what lies below my belt? I'd think less of you if you didn't.
+What lies below my belt has its admirers. You may join them.
+Eyes on what lies below my belt, hm? Be quick, or be generous.
+I see where you are looking. what lies below my belt approves.
+
+[Busted:Cloth:Crotch:Bare:Lewd]
+I felt you staring at what lies below my belt. Flattering, but eyes up.
+So you like what lies below my belt. Then look me in the eye and say so.
+What lies below my belt is not a free show, %sir. Eyes up.
+Caught you looking at what lies below my belt. Lovely colour you've gone.
+Eyes up, rogue. what lies below my belt isn't going anywhere.
+
+[EyesUp:Cloth:Crotch:Bare:Lewd]
+You've seen enough of what lies below my belt. Eyes up, rogue.
+That's enough of what lies below my belt. Say something clever instead.
+What lies below my belt will keep. Look at my face for once.
+Stop undressing what lies below my belt with your eyes and speak.
+Eyes up, or make an offer first.
+
+[Again:Cloth:Crotch:Bare:Lewd]
+What lies below my belt again? You are unstoppable.
+What lies below my belt, once more? You really are insatiable.
+Back to what lies below my belt? At least you're loyal.
+You and what lies below my belt are quite the pair, aren't you?
+What lies below my belt again, and again. You've no shame.
+
+[Slap:Cloth:Crotch:Bare:Lewd]
+What lies below my belt is not for staring at! Not for free.
+Hands and eyes off what lies below my belt! Naughty!
+That's for staring at what lies below my belt. Eyes up, rogue.
+Cheeky! what lies below my belt isn't yours to ogle!
+Eyes up, not at what lies below my belt! Rogue!
+
+[Dodged:Cloth:Crotch:Bare:Lewd]
+Missed! You were too busy looking at what lies below my belt.
+Missed! Next time, look at me, not what lies below my belt.
+Missed! Slippery rogue.
+Missed! Come closer and try what lies below my belt yourself. I dare you.
+Missed! what lies below my belt had you distracted.
+
+[Fee:Cloth:Crotch:Bare:Lewd]
+Staring at what lies below my belt costs extra.
+What lies below my belt is a pricey view, %sir.
+Looking at what lies below my belt? That'll be a few coins.
+Staring at what lies below my belt has a toll, and you just paid it. Eyes up.
+What lies below my belt has a price on it. Pay up.
+
+[Dismiss:Cloth:Crotch:Bare:Lewd]
+Go dream about what lies below my belt elsewhere. We are done.
+We are finished. Take your thoughts of what lies below my belt elsewhere.
+That's the end of the show, %sir. Think of what lies below my belt on your way.
+Done for now. what lies below my belt is off limits for today.
+Run along. what lies below my belt will be here another day.
+
+[ThrowOut:Cloth:Crotch:Bare:Lewd]
+{eject}Out! what lies below my belt is not for gawking at!
+{eject}Out! Take your stare at what lies below my belt elsewhere!
+{eject}Out! what lies below my belt is not a free show!
+{eject}Out! Go and ogle someone else!

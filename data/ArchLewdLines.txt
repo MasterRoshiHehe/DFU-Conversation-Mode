@@ -1,0 +1,1141 @@
+# ArchLewdLines.txt - archetype variants for staring at the Lower portrait
+# [Notice:Arch:<A>]  NPC notices the stare and comments (tolerating it). Proposed new use: archetypes with high
+#                    notice+tolerance (Lover, Jester, Explorer, Creator) may notice and let it go, like Red Lantern/Dibella.
+# [Tolerated:Arch:<A>:Lewd], [Busted:Arch:<A>:Lewd], [Tolerated:Arch:<A>:Lewd:Warm]  exposed/bare NPCs (LewdLines setting).
+# Adult, bawdy, no graphic detail. Never Children. Busted lines end the look.
+
+[Notice:Arch:Innocent]
+Oh! You're looking at me. I... don't mind, I suppose.
+Is something wrong with how I look?
+Oh my. You're very curious, aren't you?
+I'm not used to being looked at like that.
+Oh. Is there something on me?
+You keep looking down. Did I spill something?
+Oh! I see where your eyes went.
+I don't know whether to be flattered or frightened.
+Um. Hello? Oh. Never mind, it's all right.
+You're staring. That's... new for me.
+Is it my clothes? Mother made them.
+I've never had anyone look at me like that.
+Oh, goodness. You're not subtle.
+I'll pretend I didn't notice. Mostly.
+My cheeks are hot. Are yours?
+You're very curious today.
+Oh. Well. I suppose people look.
+Is this what the songs are about?
+I'm not sure what to do with my hands now.
+You look like you've found treasure.
+It's all right. I'm only a bit flustered.
+Gosh. Hello there, eyes.
+
+[Tolerated:Arch:Innocent:Lewd]
+Oh dear. I didn't think anyone would look. It's all right.
+I'm blushing, aren't I? Go on, I won't fuss.
+I suppose I can't blame you, dressed like this.
+Oh my. Well. Looking is only looking.
+I'm so embarrassed. But it's all right.
+Oh, I knew this outfit was too much.
+I didn't think anyone would notice. You did.
+Looking's not a sin. I think.
+I feel very bare. But I trust you.
+Oh my. You're really looking. Goodness.
+I'll just stand here and turn red.
+It's only a body. Everyone has one. Right?
+If you must look, look kindly.
+I've never been looked at like this. It's strange.
+Please don't tell anyone I let you.
+My face is burning. Go on, though.
+Oh. I suppose I'm on show, aren't I?
+It feels wicked. A little nice too.
+Gods, I hope no one else is watching.
+You're not cruel about it. That helps.
+I'm blushing all the way down. Oh, don't look there.
+Fine. Only a peek.
+
+[Busted:Arch:Innocent:Lewd]
+Oh! Please, look at my face. I'm embarrassed enough.
+Up here, please. I know I'm not dressed properly.
+That's not fair, I'm already shy about this.
+Please, my face. I'm red as a beet.
+Please! My face. I'm mortified.
+Oh, stop it! I'm already shy.
+That's not kind. Up here, please.
+I'm not a picture in a book! My face!
+Please, I'm so embarrassed. Look at me, not that.
+Oh, you're terrible. Eyes up.
+I trusted you! Up, please.
+I'll cover up if you keep doing that. Up!
+Gods, I want to vanish. Look at my face.
+Stop! Please. My eyes are up here.
+That's rude, and you know it.
+Oh no, no. Up. Please.
+I'll cry. I will. Up here.
+You're making me feel cheap. Stop it.
+Please be decent. My face.
+That's too much. Look up.
+I'm not that kind of person! Up!
+My face, please, before I faint.
+
+[Tolerated:Arch:Innocent:Lewd:Warm]
+I don't mind if it's you. Really.
+You're kind to me, so... look, if you like.
+It's strange, but I trust you. Go on.
+With you, I don't mind. Truly.
+I feel safe when it's you looking.
+It's strange. I like that you look.
+Go on. I'm only a little shy now.
+You make me feel pretty, not cheap.
+I'd let you, and only you.
+Oh, you. Look all you like.
+I've never felt this brave before.
+It's yours to see. Is that silly?
+I'm blushing, but I'm smiling too.
+I think I've wanted you to look.
+Don't tell anyone, but I like it.
+You're gentle. That makes it nice.
+My heart's racing. Keep looking.
+I trust you. Completely.
+It's all right. I want you to.
+You're the only one I'd let.
+Mother would faint. I won't.
+
+[Notice:Arch:Everyman]
+Oi, I see you looking. Fair enough, I suppose.
+Eyes wandering, friend? Ha, can't blame you.
+Seen something you like, eh?
+Go on, have a look. Everyone does.
+Saw that, friend. No harm.
+Eyes wandered, did they? Happens.
+Ha. Caught you. Don't fret.
+I noticed. I'm not blind.
+Oi. Nice view, is it?
+Plain folk like a look too. Fair enough.
+Go on, I'm not offended.
+Bit cheeky. That's all right.
+Ha, you're about as subtle as a cart.
+I see you. No bother.
+Seen me before, have you? Ha.
+Nothing fancy down there, friend.
+Ah, you're only human.
+I'd look too. Probably.
+Ha. Caught red-handed. Red-eyed.
+Plenty of us look. You're no worse.
+Don't mind me. Carry on.
+Well, that's honest at least.
+
+[Tolerated:Arch:Everyman:Lewd]
+Ha. Can't blame you, the way I'm dressed.
+Look all you like. It's nothing you've not seen before.
+Fair's fair, it's on show.
+Ha. Go on. Just don't make a habit of it.
+Ha. Not much to hide, is there?
+Look if you want. Ordinary sort of body.
+Nothing you haven't seen at the bathhouse.
+It's all on show. Can't blame you.
+Fair's fair, I dressed like this.
+Ha. Free show, friend. Once.
+Go on. Just don't gawk all day.
+Common enough sight, I'd think.
+Ha. Hope it's worth the look.
+I'm not shy. Not much, anyway.
+Look all you like. It's only skin.
+Never claimed to be modest.
+Just a body, friend. We've all got one.
+Not ashamed. Not proud either.
+Ha. That's my lot. Take a look.
+Bit of a breeze today. Ha.
+Look. Then we talk like normal folk.
+You'd see more at the river.
+
+[Busted:Arch:Everyman:Lewd]
+Oi! I know it's on show, but my face is up here.
+Ha, nice try. Up here, friend.
+Alright, enough gawping. Look at me.
+Up here, mate. Dressed or not.
+Oi. Face is up here, friend.
+Enough of that. Eyes up.
+I'm a person, not a painting. Up.
+Right, that's plenty. Look at me.
+Ha, no. Up here.
+Don't make it weird. Eyes up.
+I said I don't mind a look. That's more than a look.
+Up, friend. Manners.
+Come on. Up here.
+That's enough gawking. Face.
+I'm talking to you, not to that.
+Hey. Up. Now.
+Give it a rest. Eyes up.
+You'll wear it out. Look at me.
+Ha, cheeky. Up.
+That's crossing a line, friend. Up.
+I'm more than that. Look up.
+Eyes. Up. Simple.
+
+[Tolerated:Arch:Everyman:Lewd:Warm]
+For you, friend? Look all you like.
+Ha. You've earned a look, I reckon.
+Go on, I don't mind. We're mates.
+Ha. For you, friend? Look all you like.
+Don't mind if it's you.
+You're good people. Go on.
+I'd show you more, if we were alone. Ha.
+Look. I'm flattered, honestly.
+Not many I'd say this to. Look.
+You're all right. Go on then.
+Ha. Like what you see? Me too.
+It's nice being looked at by a friend.
+Go on. I trust you.
+I'm a simple sort. I like the attention.
+You've earned a look or two.
+Ha. Stop grinning. No, don't.
+Honest folk, honest looks.
+Bit warm in here, eh? Ha.
+Look. I'll look back.
+Fair trade. You're easy on the eyes too.
+For you, the view's free.
+
+[Notice:Arch:Hero]
+I see your gaze. A body built in battle is worth a look.
+You admire strength. I take no offence.
+Looking, are you? Scars and all.
+My body has earned its scars. Look, if you like.
+I see where your eyes went. I'll allow it.
+A soldier notices a flanking glance.
+Hm. Admiring the armour? Or what's under it?
+I've been stared at by worse. And better.
+Your eyes wander. Discipline them, soon.
+I noticed. I'll not make a fuss.
+At ease. I see you looking.
+A fair look. Don't linger.
+I know a scout's glance when I see it.
+Hmph. Honest enough.
+Bodies are tools. Mine's well kept.
+Training shows. I know.
+Look, but keep your honour.
+I've nothing to hide. Literally, it seems.
+Curious? I've earned these scars.
+A glance. I'll forgive a glance.
+I see you. Carry on. Briefly.
+Hm. Bold of you.
+
+[Tolerated:Arch:Hero:Lewd]
+Look. I hide nothing, not even this.
+Let them look. Shame is for cowards.
+A warrior isn't shy. Look, then.
+You stare at a fighter's body. I'll allow it.
+Look. Years of training built that.
+A warrior's body isn't for shame.
+I'm not ashamed. I've bled for this form.
+Look. Then look me in the eye.
+Battle strips modesty out of you.
+It's only flesh. Honour's elsewhere.
+I've bathed with whole companies. Look.
+Admire the work. It was hard won.
+Scars and all. Go on.
+I'll not blush for you.
+A body serves. Mine serves well.
+Look, and respect it.
+Nothing here to hide from an honest gaze.
+Go on. I stand by what you see.
+I've been looked at by enemies. You're kinder.
+Discipline made this. Look.
+Steady. Look, then speak.
+I'm not ashamed of what I am.
+
+[Busted:Arch:Hero:Lewd]
+Bare or not, you face me like a warrior. Up.
+My face, %race. Discipline.
+Enough. Look me in the eye.
+Up. A warrior faces forward.
+Eyes front, soldier.
+That's dishonourable. Up.
+Attention! My face.
+I didn't earn these scars for gawkers. Up.
+Up. Show some respect.
+I'm more than flesh. Look at me.
+Discipline. Up here.
+You've had your look. Up.
+Face me properly.
+That's beneath you. Up.
+Stand straight and look up.
+I'll not be ogled. Eyes up.
+Respect, now. Up.
+I warned you once. Up.
+Honour demands you look up.
+Eyes up, before I correct them.
+That's enough reconnaissance. Up.
+
+[Tolerated:Arch:Hero:Lewd:Warm]
+For you, comrade? Look your fill.
+You've fought beside me in spirit. Look.
+I trust you. Look, if you wish.
+For you, I'll stand at ease.
+Look. I trust your honour.
+You've fought beside me. Look, then.
+I don't mind. You've earned my trust.
+Few have seen me so. Look.
+Admire away, friend.
+It pleases me that you look.
+Look. I'll stand proud.
+You're welcome to the view, comrade.
+Between friends, there's no shame.
+Ha. Look all you like.
+I'll allow it. Gladly.
+You look at me like a prize. I like it.
+Look. I'm yours to admire.
+Honour and affection, both.
+I'm not made of stone. Go on.
+Your gaze is an honour, not an insult.
+Look. Then stand with me.
+
+[Notice:Arch:Outlaw]
+Caught you looking. Ha. I like bold.
+Eyes like a thief. Takes one to know one.
+Something catch your eye? Careful, it bites.
+Like what you see? It'll cost you, later.
+Like what you see? Price is steep.
+Hah. Caught you, mark.
+Looking's free. Touching costs fingers.
+Eyes wandering? Mine do too.
+I see you. Bold. I like bold.
+Cheeky. I respect that.
+Seen better, have you? Liar.
+Hah. Help yourself. With your eyes.
+Careful, I bite.
+Staring at a wanted face? Wrong end.
+Go on. Rules are for others.
+Hah, you're shameless. Good.
+Got an eye for trouble, have you?
+Noticed. Don't care.
+Look away or don't. Your funeral.
+Mm. Brave.
+Bit of a rogue yourself, eh?
+Enjoying the scenery? Ha.
+
+[Tolerated:Arch:Outlaw:Lewd]
+Ha. Look all you want. I don't care what the law says about it.
+Bold. Rules say look away. Ignore them.
+Go on. I've never been modest.
+Look. It's the one thing I'm not charging for. Yet.
+Look all you want. I don't do shame.
+Ha. Free show. Don't tell the guards.
+Rules say cover up. I say no.
+Go on. I've nothing to hide but warrants.
+Like it? So do I.
+Look. I'm a sight, aren't I?
+Hah. Plenty more where that came from.
+Modesty's for the law-abiding.
+Stare, mark. It's on the house.
+I've been strip-searched by guards. You're nothing.
+Look. I'm watching you watch.
+Bold. I like it. Go on.
+Ha. Feast your eyes.
+I don't blush. Don't wait for it.
+Go on, it's not stolen. This bit.
+See something worth stealing?
+Look. Just keep your hands where I can see them.
+Hah. Shameless, the pair of us.
+
+[Busted:Arch:Outlaw:Lewd]
+Ha. Caught you. Up, before I charge you.
+Eyes up, friend. I don't give free shows.
+Up here. I watch you too.
+Up, thief. I know that look.
+Oi. Face. Up.
+Enough, mark. Up here.
+Up, or I take your eyes.
+That's your free look done. Up.
+Getting greedy. Eyes up.
+I'll knife the next look. Up.
+Up. I'm not merchandise.
+Stare at my blade instead. Up.
+Done gawking? Good. Up.
+You're pushing it. Eyes up.
+I said look, not drool. Up.
+Up, before I get cross.
+I see you. Up. Now.
+Not for sale. Up.
+Hey. Up here, thief.
+That's enough. Face.
+Up, mark.
+Eyes on mine. Or lose them.
+
+[Tolerated:Arch:Outlaw:Lewd:Warm]
+For you, partner? Look all you like.
+Ha. You're one of mine. Go on.
+I'll let you look. Don't let it go to your head.
+For you? Look. Steal a glance.
+You're the only one I let. Remember that.
+Hah. Go on, partner.
+Look. I trust you. Don't make me regret it.
+You're my sort of trouble.
+Stare. I'll stare back.
+Like it? It likes you.
+Ha. For you, no charge.
+I've let few see me so. Go on.
+You and me, against the world. And this view.
+Look. Then let's go rob someone.
+Mm. I like your eyes on me.
+Go on. I'm feeling generous.
+You've earned it. Barely.
+No shame between thieves.
+Look all you want, friend.
+Ha. Bold one. I like you.
+Eyes on me. Good.
+
+[Notice:Arch:Explorer]
+Curious, are we? Ha, I know the feeling.
+Exploring new territory?
+Wandering eyes, like mine.
+Go on, look. I don't mind.
+You're mapping me, aren't you?
+Ha. Found something new?
+Eyes wandering? Mine do too.
+I see you exploring.
+Curious one, aren't you.
+Seen something worth a detour?
+Hah. Unknown territory?
+You've a traveller's eye.
+I noticed. No harm.
+Charting the landscape?
+Ha. Go on, wander.
+Found a landmark?
+Curiosity's a virtue. Mostly.
+I see you looking. I'd look too.
+New sights everywhere, eh?
+Bold explorer.
+Eyes like a scout.
+Ha. Lost your way?
+
+[Tolerated:Arch:Explorer:Lewd]
+Ha. Look all you want. I've no patience for modesty.
+Curious? Explore, then.
+Look. I'm used to the open air.
+Go on. Bodies are just landscapes.
+Look. Bodies are just another landscape.
+I've bathed in rivers across Tamriel. Look.
+Every culture shows different skin. Go on.
+Look. Travel cures modesty.
+In Hammerfell they'd think nothing of this.
+Go on. Explore. With your eyes.
+Ha. You'd see more on a Bosmer beach.
+Nothing to hide. Nothing to fear.
+Look. I've seen stranger sights than me.
+It's only a body. Well travelled.
+Go on. Curious minds should look.
+Ha. Scars from three provinces.
+Look all you like. Then let's talk roads.
+Freedom's a fine feeling.
+Clothes are a cage. Mostly.
+Look. Map it, if you like.
+Ha. Wild as the Wrothgarians.
+Go ahead. Discover.
+
+[Busted:Arch:Explorer:Lewd]
+Up, wanderer. That road's closed.
+Eyes up. You've seen the sights.
+Up here. Explore elsewhere.
+Up. That's enough sightseeing.
+Eyes up. That's not on the map.
+Enough exploring. Up.
+You've seen that bit. Up here.
+No more detours. My face.
+Ha. Off course. Up.
+That's private ground. Up.
+Up, wanderer.
+You're lost. My face is up here.
+Look at the horizon. Me. Up.
+Enough. Up.
+Ha, no. Eyes up.
+Not a landmark. Up.
+Turn back, traveller. Up.
+That's far enough. Face.
+Up, please. I'm talking.
+You've had the tour. Up.
+My face. Navigate there.
+Eyes up. Course corrected.
+
+[Tolerated:Arch:Explorer:Lewd:Warm]
+For you? Look your fill, fellow wanderer.
+Ha. You've seen more of me than most.
+Go on, friend. I trust you.
+Look. You're a fine travelling companion.
+For you, I've no borders.
+Go on. Explore me. With your eyes.
+Ha. You're welcome to the view.
+I like being found by you.
+Look. Then let's go somewhere.
+You and me, two curious souls.
+Look. I don't mind at all.
+Ha. Enjoy the scenery.
+I've wandered far. You're worth the wait.
+Look. It's an adventure.
+Go on. I'm an open road.
+For you, no toll.
+I like your eyes on me.
+Look all you want, friend.
+Ha. Shall we wander off together?
+I feel free with you.
+Look. Then follow me.
+
+[Notice:Arch:Creator]
+Ah, you've an eye for form. I noticed.
+Admiring the shape? It is rather well made.
+You're studying me like a work of art.
+Look. Beauty should be seen.
+Studying form? I understand.
+Hm. You've a sculptor's eye.
+I see you looking. Proportions?
+Admiring the lines?
+An artist's glance. I'll allow it.
+Hm. I notice everything.
+Composition, is it?
+You're studying me.
+I'd look too. Bodies are art.
+Interesting gaze.
+I noticed. Carry on.
+Hm. Good eye.
+Seen something worth sketching?
+You look like you're measuring.
+Admire the work.
+I see you. It's flattering.
+Hm. Detail-minded?
+Go on. I understand fascination.
+
+[Tolerated:Arch:Creator:Lewd]
+Admire, then. Form is art.
+Look. The body is the first masterpiece.
+Go on. A good eye deserves something to look at.
+Look. I'm not ashamed of good form.
+Look. The body is a masterpiece.
+Every artist studies form. Go on.
+Proportion and line. Admire it.
+I've modelled for painters. Look.
+Bodies are the first art.
+Look. It's beautiful, isn't it? Bodies.
+Hm. Study it. Then talk.
+Art has no shame.
+Look. Light falls well, I think.
+Nothing indecent in form.
+I've drawn many like this. Look.
+Ha. Go on, study.
+Look. Inspiration strikes in strange ways.
+I'm comfortable. Are you?
+Admire the craft of nature.
+It's honest. Look honestly.
+Form follows freedom.
+Look. Then tell me what you see.
+
+[Busted:Arch:Creator:Lewd]
+Up. The face is the finer work.
+Eyes up, critic. Admire the right part.
+Up here. Study the whole, not the detail.
+Up. That's enough appreciation.
+Enough study. Up.
+My face is the masterpiece. Up.
+Hm. That's not art appreciation. Up.
+You're gawking, not admiring. Up.
+Look at my eyes. Composition.
+Up. You've lost perspective.
+Enough. Face.
+That's crude, not artistic. Up.
+Eyes up. Focus.
+Up. I'm a person, not a sketch.
+Don't cheapen it. Up.
+Hm. Up, please.
+Wrong subject. Up here.
+Up. Your gaze is clumsy.
+Enough. Look at me.
+That's vulgar. Up.
+My face. Study that.
+Up. Now.
+
+[Tolerated:Arch:Creator:Lewd:Warm]
+For you? Admire all you like.
+You've a good eye. Look, then.
+I'll be your muse. Look.
+For you, I'd pose. Look.
+Look. You see me as art. I like that.
+Go on. I'm your muse.
+Admire away. I'm flattered.
+You look with an artist's eye. Stay.
+Look. I've no shame with you.
+Hm. Your gaze inspires me.
+Look all you like.
+I'd paint you looking at me.
+For you, the gallery's open.
+Look. Beauty is meant to be seen.
+Ha. Enjoy the work.
+I feel admired, not used. Look.
+Go on. I like it.
+I'm a canvas. You're welcome.
+Look, and let's make something together.
+You're inspiring. Keep looking.
+Mm. You see me.
+
+[Notice:Arch:Ruler]
+Your gaze is noted.
+You stare at your betters. Remarkable.
+I see where your eyes go.
+You forget yourself, gazing so.
+I notice all who look at me.
+Your gaze is noted. And permitted. Briefly.
+You admire your betters. Natural.
+Hm. I see where your eyes wander.
+A subject's glance. I'll allow it.
+Bold, to stare at me so.
+I am accustomed to being looked at.
+Your attention flatters. Do not presume.
+Mm. You notice power.
+I see you. I see everything.
+Admiration is expected.
+You may look. Once.
+Your eyes betray you.
+I'll pardon the glance.
+The court stares too. Discreetly.
+Curiosity is permitted. Insolence is not.
+Hm. Bold subject.
+I note your interest.
+
+[Tolerated:Arch:Ruler:Lewd]
+Look, then. I permit it. This once.
+Admire. It is your privilege.
+You may look. Know it is a favour.
+Look, and remember who allowed it.
+Look. I've nothing to be ashamed of.
+A ruler does not cover in shame.
+You may look. It is my gift.
+I permit it. Remember that.
+My body is as commanding as my word.
+Look, and be humbled.
+Nobility has no reason for modesty.
+Admire. I allow it.
+Hm. Look your fill. Then kneel.
+I am not one to blush.
+Gaze upon your better.
+Look. Few are permitted.
+I know my worth. Look.
+Your stare is tribute.
+Look. I command it, even.
+Power is beautiful.
+I do not hide. Look.
+Hm. You are fortunate.
+
+[Busted:Arch:Ruler:Lewd]
+Eyes up. Exposure is no invitation.
+You will look at my face.
+Up. My station has not changed.
+Up. Insolence remains insolence.
+You forget yourself. My face.
+Eyes up, subject.
+That is impertinent. Up.
+Insolence. Look at me.
+You will look at my face. Now.
+Enough. Up.
+I did not permit that. Up.
+Know your place. Up.
+Up. Or lose the privilege of looking.
+Your gaze is insolent. Up.
+My face. I command it.
+How dare you. Up.
+Up, before I call the guard.
+Show respect. Eyes up.
+That is beneath my dignity. Up.
+Look at your sovereign. Up.
+Enough leering. Up.
+Insolent wretch. Up.
+
+[Tolerated:Arch:Ruler:Lewd:Warm]
+You have earned a privilege. Look.
+I permit you. Few have the honour.
+Look. You have served me well.
+For you, I'll make an exception. Look.
+You've earned this privilege.
+Look. Few are so favoured.
+I permit you. Gladly.
+Hm. Your gaze pleases me.
+Look. You're in my favour.
+Admire me. I enjoy it from you.
+Look. A royal privilege.
+You may look all you wish.
+I trust you with this sight.
+Look, my favoured one.
+Your gaze is welcome.
+Mm. I'll allow it. Gladly.
+Look. I command it, fondly.
+You have my favour. And my view.
+Look upon me. You've earned it.
+Few see me so. Look.
+I like your eyes on me.
+
+[Notice:Arch:Magician]
+Ah. Your gaze. I foresaw it.
+The stars see you looking. So do I.
+Curious. Your eyes wander as your fate does.
+Looking? The signs said you would.
+Hm. Physiological curiosity?
+I notice your gaze. Fascinating.
+Studying anatomy?
+You're observing. So am I.
+Interesting. You're distracted.
+Hm. Your eyes have wandered off course.
+I see you. Hypothesis: curiosity.
+Noted.
+An anatomical interest, perhaps.
+Your focus has shifted. Obvious.
+Mm. I've studied bodies too.
+I notice. I always notice.
+Curious mind?
+Hm. A natural reaction.
+Observation noted.
+You seem fascinated.
+Studying, are we?
+Your gaze is measurable.
+
+[Tolerated:Arch:Magician:Lewd]
+Look. The body is just another veil.
+Admire. Fate amuses itself.
+Go on. Flesh is fleeting.
+Look. It changes nothing in the pattern.
+Look. The body is a vessel. Nothing more.
+Anatomy is a science. Look.
+Modesty is a social construct.
+Look. It's merely flesh.
+Hm. Scholars shouldn't blush.
+I've dissected worse. Look.
+Look. I'm comfortable.
+The body houses magicka. Study it.
+Shame is irrational.
+Look, if it aids understanding.
+Flesh is flesh.
+Hm. Observe. Then converse.
+Nothing remarkable. Look anyway.
+Look. Then focus on my words.
+I find shame inefficient.
+Bodies are interesting. Yours too, I'd wager.
+Look. I'm busy thinking anyway.
+Study away.
+
+[Busted:Arch:Magician:Lewd]
+Up. The signs disapprove.
+Eyes up. Your fortune darkens.
+Up here. The veil closes.
+Up. The stars grow cold.
+Enough observation. Up.
+My mind is up here.
+Hm. Your focus is lacking. Up.
+Look at my eyes. Concentrate.
+That's not study, that's gawking. Up.
+Up. I'm speaking.
+Eyes up. Pay attention.
+Hm. Inappropriate. Up.
+Focus. Up.
+Experiment over. Up.
+Up. My intellect is up here.
+Enough. Face.
+That's crude. Up.
+Hm. Rude. Up.
+Up. I'm not a specimen.
+Your attention, please. Up.
+My face. Now.
+Eyes up, distracted one.
+
+[Tolerated:Arch:Magician:Lewd:Warm]
+For you? The stars permit it.
+Look. Our fates are bound anyway.
+Go on. I foresaw this kindness.
+For you, I'll be a willing subject. Look.
+Hm. Your gaze is welcome.
+Look. I trust your mind.
+Fascinating. I enjoy it from you.
+Look all you like. I'm studying you too.
+Hm. You're an interesting observer.
+Look. I'm comfortable with you.
+I find I like it. Odd.
+Look. Then let's discuss.
+Your interest pleases me.
+Mm. Look.
+Look. A mutual experiment.
+Hm. I'll allow it gladly.
+You may observe.
+Look. You see more than flesh.
+I enjoy your attention.
+Look. Truly.
+Mm. Curious one.
+
+[Notice:Arch:Lover]
+Mmm, like what you see?
+Enjoying yourself, darling?
+I saw that look. I'm flattered.
+Go on, look. I'm worth it.
+Mm. I see you looking, darling.
+Like what you see?
+Your eyes are wandering. I don't mind.
+Oh, you're staring. How sweet.
+Mm. Flattering.
+I love being looked at.
+Caught you, love.
+Ooh. Bold.
+Mm. Your eyes are warm.
+I see you, sweet.
+Looking, darling? I knew you would.
+Don't be shy.
+You've good taste, love.
+Mm. I noticed.
+Like a moth to flame.
+Go on, darling.
+I adore attention.
+
+[Tolerated:Arch:Lover:Lewd]
+Mmm, look all you like, darling.
+I dressed to be admired. Admire.
+Look. I adore being looked at.
+Go on. Feast your eyes, sweetling.
+Look, darling. I'm made to be seen.
+Mm. Feast your eyes.
+Don't be shy. Look.
+I love how you look at me.
+Look all you like, sweet.
+Mm. Beauty should be admired.
+Look. I'm not hiding.
+Go on, love. It's all for you.
+Mm. Like it?
+Look, darling. Then tell me.
+I adore being admired.
+Shame? Never heard of it.
+Look. I'll look back.
+Mm. Linger.
+Look, love. Drink it in.
+I'm a work of passion.
+Go on. I feel warm.
+Mm. You're blushing, darling.
+
+[Busted:Arch:Lover:Lewd]
+Darling, my eyes are up here, and much prettier.
+Up, love. Words first.
+Naughty. Look at my face.
+Up here, sweetling. Charm me.
+Darling, my face is prettier. Up.
+Mm, too much, love. Up.
+Look at my eyes, sweet.
+Up. You're being greedy.
+I'm more than that, love. Up.
+Oh, darling. Manners. Up.
+Up. Woo me properly.
+My face, sweet. Up.
+That's cheap, love. Up.
+Mm. Not like that. Up.
+Up, darling. Romance first.
+Greedy eyes. Up.
+Sweet, up here.
+Love, up. Now.
+I said look, not ogle. Up.
+Up, darling. Charm me.
+Mm, no. Up.
+Eyes, love. Up.
+
+[Tolerated:Arch:Lover:Lewd:Warm]
+For you, darling? Look forever.
+Mmm, I love your eyes on me.
+Look, my sweet. All yours.
+Look, darling. All yours.
+For you, sweet, anything.
+Mm. Look as long as you like.
+I want your eyes on me.
+Look. I'm yours.
+Darling, look. I love it.
+Mm. Don't stop.
+Look, love. I'm warm all over.
+For you, there's nothing to hide.
+Look. I'm melting.
+Mm. Your eyes, my favourite thing.
+Look all night, love.
+Darling, you're welcome.
+I adore you looking.
+Look. Then come closer.
+Mm. Sweet thing.
+For you, always.
+Look, darling. I'm glowing.
+
+[Notice:Arch:Caregiver]
+Oh, dear. You're looking. That's all right.
+Curious, are we? Don't fret.
+I see you looking, love. No harm.
+Oh, you're staring. It's fine, dear.
+Oh, I see you looking, dear.
+Curious, love? It's natural.
+Mm. I noticed.
+You're staring, dear. It's all right.
+Oh, you're shy about it. Don't be.
+I've seen that look before, love.
+It's natural, dear.
+Hm. I see you.
+Don't fret, love.
+Caught you, dear. No fuss.
+It's all right to look, love.
+Oh, dear. Curious one.
+Bodies are bodies, dear.
+I see you, love.
+Hm. I'm used to it.
+Oh, sweet. You're red.
+No shame, dear.
+Look, if it comforts you.
+
+[Tolerated:Arch:Caregiver:Lewd]
+Look if you must, dear. Bodies are bodies.
+Oh, don't fret. Look. No harm done.
+It's only skin, dear. Look.
+I've seen it all. Look, if you like.
+It's all right, dear. Bodies are nothing to fear.
+Look, love. I've tended many.
+No shame. Look.
+Oh, dear. Look if you must.
+I've seen every body there is. Look.
+It's natural, love.
+Look, dear. Then we'll talk.
+I won't scold you.
+Bodies are gifts from Mara.
+Look, love. It's all right.
+No harm, dear.
+Oh, I don't mind.
+It's only skin, love.
+Look. I'm comfortable.
+Don't be embarrassed, dear.
+Oh, you. Look.
+It's all right. Really.
+No fuss, love.
+
+[Busted:Arch:Caregiver:Lewd]
+Dear, up here.
+Eyes up, love. Manners.
+Up, dear. I'm still talking.
+Up here, love. Look at me.
+Eyes up, love.
+That's not polite, dear.
+Up, sweetheart.
+Look at me, dear.
+Manners, love. Up.
+Up, please, dear.
+Oh, stop that. Up.
+Dear, my face.
+Love, up here.
+Up. I'm still talking.
+Enough, dear. Up.
+That's rude, love.
+Up. Please.
+Oh, dear. Up.
+My face, sweet.
+Up, love. Behave.
+Dear. Up.
+
+[Tolerated:Arch:Caregiver:Lewd:Warm]
+For you, dear? Look all you like.
+You're a good soul. Look.
+I don't mind, love. Go on.
+Oh, love. Look. I don't mind.
+For you, dear, anything.
+Look, sweetheart.
+It's all right, love. I like it.
+Look, dear. I trust you.
+Oh, you. Look.
+Look all you like, love.
+I'm flattered, dear.
+Look. You're kind.
+For you, love, no shame.
+Oh, dear. I'm blushing.
+Look, sweet thing.
+I like your eyes on me, dear.
+Look, love. Truly.
+Oh, you're sweet.
+Look. Then hug me.
+For you, dear.
+Look, love. It's yours.
+
+[Notice:Arch:Jester]
+Ha! Caught you looking!
+Enjoying the show?
+Ha. The good bits are up here, you know.
+Something funny down there?
+Ha! Caught you!
+Eyes down there? Ha!
+I see you! Hehe.
+Ooh, cheeky.
+Ha! Like what you see?
+Bold! I love it.
+Hehe. Peekaboo.
+Caught looking!
+Ha! You're red.
+Staring at the jester? Ha!
+Nice try. I saw.
+Hehe. Bold one.
+Ha! Go on.
+You're funny.
+I see your eyes!
+Ooh, saucy.
+Ha! Eyes on the prize.
+
+[Tolerated:Arch:Jester:Lewd]
+Ha! Look all you like. It's a comedy anyway.
+Go on, enjoy the show.
+Ha. Look. I'll charge admission later.
+Look. It's the best act in town.
+Ha! Free show!
+Look all you like! Hehe.
+Enjoy the performance!
+Ha! Never been shy!
+Look! Applause later.
+Hehe. Like it?
+Ha! It's all part of the act.
+Look. No charge.
+Ha! What a sight, eh?
+Go on! Hehe.
+Ha! The best part of the show.
+Look, look!
+Hehe. Bold, aren't you?
+Ha! Shame's for dull folk.
+Look all day.
+Hehe. Tada!
+Ha! Like what you see?
+Free entertainment!
+
+[Busted:Arch:Jester:Lewd]
+Ha! Caught you! Up!
+Eyes up, the punchline's here.
+Up, clown. Show's over.
+Ha. Up. My face is funnier.
+Ha! Show's up here!
+Eyes up, ogler!
+Ha! Wrong act. Up!
+Hehe. Up!
+Enough! Face!
+Ha! My face is funnier!
+Up, gawker!
+Ha! Joke's over. Up.
+Up, cheeky!
+Hehe. No more. Up!
+Ha! Face, face, face!
+Up, before I juggle you!
+Ha! Up!
+Eyes up, rascal!
+Hehe. Up here, funny one!
+Up! The punchline's here!
+Ha! Enough. Up.
+Up! Hehe.
+
+[Tolerated:Arch:Jester:Lewd:Warm]
+For you? Free tickets. Enjoy.
+Ha. Look. You're my favourite audience.
+Go on. You've earned a peek.
+Ha! For you? Look all you like!
+Hehe. Enjoy, friend!
+Look! I'm flattered!
+Ha! You're welcome!
+For you, the show's free!
+Hehe. Look!
+Ha! Like it? Good!
+Look all you want!
+Hehe. For you, always!
+Ha! Bold. I like you.
+Look! I'm blushing! Ha!
+Hehe. You're sweet.
+For you, encore!
+Ha! Look away. No, don't!
+Hehe. Your eyes, my stage.
+Ha! Enjoy!
+Look! Tada!
+Hehe. All yours.
+
+[Notice:Arch:Sage]
+Your gaze is curious. Noted.
+You observe. Interesting.
+Studying anatomy?
+Hm. Your eyes wander. Natural.
+I notice your gaze. Natural.
+Hm. Curiosity.
+Your eyes wander. Understandable.
+I see you looking.
+The body draws the eye. As written.
+Hm. You're distracted.
+I've noticed.
+Mm. Natural curiosity.
+Your attention has shifted.
+Hm. Observed.
+I see where your eyes went.
+Curious mind?
+Hm. Interesting.
+I noticed. I'll not scold.
+Bodies speak too.
+Hm. Your gaze is honest.
+The flesh calls. Noted.
+Mm. Distracted, student?
+
+[Tolerated:Arch:Sage:Lewd]
+Observe. The body is natural.
+Look. Modesty is a convention.
+Hm. Curiosity is natural. Observe.
+Look. It's only biology.
+Look. The body is a temple of sorts.
+Shame is a teaching. A poor one.
+Look. Flesh is only flesh.
+The ancients knew no shame. Look.
+Hm. Look, and learn.
+The body is natural.
+Look. Then reflect.
+I'm not ashamed.
+Look. Wisdom is not modesty.
+Hm. Admire. Then think.
+Bodies are a study.
+Look, student.
+Nothing hidden from an honest gaze.
+Look. I've no shame.
+The form is ancient.
+Look. Then return to the lesson.
+Hm. It's all right.
+Look, if you wish.
+
+[Busted:Arch:Sage:Lewd]
+Up. Your study is over.
+Eyes up. Wrong subject.
+Up here. Discipline.
+Up. Focus your mind.
+Enough. My mind is up here.
+Eyes up, student.
+Hm. Wrong subject. Up.
+Look at me. Not that.
+Up. Pay attention.
+Enough study. Up.
+Hm. Inappropriate. Up.
+Up. My wisdom is here.
+Focus, student. Up.
+Enough. Face.
+Hm. Rude. Up.
+Up. The lesson is here.
+Eyes up.
+Hm. Enough.
+Up, please.
+Look at me.
+Up. Reflect.
+My face. Now.
+
+[Tolerated:Arch:Sage:Lewd:Warm]
+For you? Observe freely.
+You're a good student. Look.
+I trust your curiosity. Look.
+For you, I'll be a lesson. Look.
+Hm. Your gaze is welcome.
+Look. I trust you.
+Mm. I don't mind.
+Look, friend.
+For you, no shame.
+Look. Learn me.
+Hm. I like it.
+Look. Then talk.
+Mm. You see me.
+For you, look.
+Hm. Admire away.
+Look. It pleases me.
+I enjoy your gaze.
+Look all you like.
+Hm. Truly, look.
+For you, gladly.
+Mm. Look.

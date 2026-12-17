@@ -1,0 +1,825 @@
+# ArchetypeTable.txt - Conversation Mode archetypes (v0.33.0). Edit freely; a loose copy in
+# StreamingAssets/Mods/ConversationMode/ wins over the bundled one. '#' starts a comment.
+#
+# [Archetype:<A>]  behaviour of each of the 12 archetypes. An NPC blends primary 70% + secondary 30%, pulled
+#   from the average NPC toward that by intensity (60% mild 0.5, 30% normal 1.0, 10% strong 1.5).
+#   StareTolerance/Notice/Anger/Hit 0..1 (average .5/.5/.3/.15), Forgive and Patience are multipliers (1 = average),
+#   Warmth -2..+2, Ceiling = most disposition the NPC gives before the player earns more (20..30, user rule).
+#   Values = what it rates in the player, -2..+2: INT STR PER Wealth Law Guild Fame Piety Race (Race = same race).
+#   Likes/Dislikes = Social:<group>, Guild:<group>, Deity:<god>, Temple (any), Faction:<id>.
+#   Hidden = dislikes it keeps to itself (dangerous to say aloud): they never show in words, only in behaviour.
+#   Persuade = how it takes each Persuade approach, -2..+2: Admire Joke Coerce Boast (v0.37.0).
+#   Greed = 0..1 openness to bribes (average .4). Courage = 0..1 how hard it is to intimidate (average .5).
+#   Envy = 0..1 how much a fellow guild member resents being outranked by the player (average .4, v0.38.0).
+#   Fears = provocations that make it angrier (x1.5): Stare, Insolence, Mockery, Orders, Lies, Cruelty, Silence, Ignored.
+# [Weights:<Layer>]  multiplies the odds of each archetype for NPCs in that layer (Social:, Guild:, Deity:,
+#   Faction:<id>, Race:<name bank race>). Missing = 1. Every archetype stays between 2% and 40%.
+# [Unique:<faction id>]  lore NPCs (FACTION.TXT individuals) with a fixed archetype.
+
+[Archetype:Innocent]
+StareTolerance = 0.3
+Notice = 0.4
+Anger = 0.2
+Hit = 0.05
+Forgive = 1.8
+Patience = 1.3
+Warmth = 2
+Ceiling = 30
+Values = INT 0, STR 0, PER 1, Wealth -1, Law 2, Guild 0, Fame 0, Piety 2, Race 0
+Persuade = Admire 1, Joke 1, Coerce -2, Boast -1
+Greed = 0.1
+Courage = 0.2
+Envy = 0.1
+Likes = Temple, Social:Commoners, Guild:KnightlyOrder
+Dislikes = Guild:ThievesGuild, Guild:DarkBrotherHood
+Fears = Stare
+
+[Archetype:Everyman]
+StareTolerance = 0.6
+Notice = 0.4
+Anger = 0.3
+Hit = 0.1
+Forgive = 1.3
+Patience = 1.0
+Warmth = 1
+Ceiling = 28
+Values = INT -1, STR 0, PER 1, Wealth -1, Law 1, Guild 1, Fame -1, Piety 0, Race 1
+Persuade = Admire 0, Joke 2, Coerce -1, Boast -1
+Greed = 0.4
+Courage = 0.4
+Envy = 0.3
+Likes = Social:Commoners, Social:Merchants
+Dislikes = Social:Nobility, Guild:MagesGuild
+Hidden = Social:Nobility
+
+[Archetype:Hero]
+StareTolerance = 0.4
+Notice = 0.6
+Anger = 0.5
+Hit = 0.35
+Forgive = 0.8
+Patience = 0.8
+Warmth = 0
+Ceiling = 24
+Values = INT 0, STR 2, PER 0, Wealth -1, Law 1, Guild 1, Fame 2, Piety 0, Race 0
+Persuade = Admire 0, Joke 0, Coerce -2, Boast 2
+Greed = 0.1
+Courage = 0.9
+Envy = 0.6
+Likes = Guild:KnightlyOrder, Guild:FightersGuild, Social:Commoners
+Dislikes = Guild:ThievesGuild, Guild:DarkBrotherHood
+Fears = Mockery
+
+[Archetype:Outlaw]
+StareTolerance = 0.4
+Notice = 0.6
+Anger = 0.6
+Hit = 0.4
+Forgive = 0.6
+Patience = 0.8
+Warmth = -1
+Ceiling = 20
+Values = INT 0, STR 1, PER 1, Wealth 0, Law -2, Guild -1, Fame 1, Piety -1, Race 0
+Persuade = Admire -1, Joke 1, Coerce 1, Boast 0
+Greed = 0.7
+Courage = 0.7
+Envy = 0.6
+Likes = Guild:ThievesGuild, Social:Underworld, Social:Commoners
+Dislikes = Social:Nobility, Guild:KnightlyOrder, Temple
+Hidden = Social:Nobility, Guild:KnightlyOrder, Temple
+Fears = Stare, Orders
+
+[Archetype:Explorer]
+StareTolerance = 0.7
+Notice = 0.4
+Anger = 0.3
+Hit = 0.15
+Forgive = 1.2
+Patience = 0.8
+Warmth = 1
+Ceiling = 26
+Values = INT 1, STR 1, PER 0, Wealth -1, Law -1, Guild -1, Fame 2, Piety 0, Race -2
+Persuade = Admire -1, Joke 1, Coerce -1, Boast 2
+Greed = 0.4
+Courage = 0.7
+Envy = 0.2
+Likes = Guild:MagesGuild, Social:Merchants
+Dislikes = Social:Nobility, Temple
+Hidden = Social:Nobility
+
+[Archetype:Creator]
+StareTolerance = 0.6
+Notice = 0.5
+Anger = 0.4
+Hit = 0.1
+Forgive = 1.0
+Patience = 1.2
+Warmth = 0
+Ceiling = 25
+Values = INT 2, STR 0, PER 1, Wealth 1, Law 0, Guild 1, Fame 1, Piety 0, Race -1
+Persuade = Admire 2, Joke 0, Coerce -1, Boast -1
+Greed = 0.4
+Courage = 0.4
+Envy = 0.5
+Likes = Guild:MagesGuild, Social:Merchants, Guild:Bards
+Dislikes = Guild:ThievesGuild
+
+[Archetype:Ruler]
+StareTolerance = 0.2
+Notice = 0.8
+Anger = 0.5
+Hit = 0.2
+Forgive = 0.6
+Patience = 0.6
+Warmth = -1
+Ceiling = 20
+Values = INT 0, STR 0, PER 0, Wealth 2, Law 2, Guild 2, Fame 1, Piety 0, Race 1
+Persuade = Admire 2, Joke -1, Coerce -2, Boast 0
+Greed = 0.6
+Courage = 0.7
+Envy = 0.9
+Likes = Social:Nobility, Guild:KnightlyOrder
+Dislikes = Guild:ThievesGuild, Social:Underworld
+Fears = Stare, Insolence
+
+[Archetype:Magician]
+StareTolerance = 0.6
+Notice = 0.6
+Anger = 0.3
+Hit = 0.1
+Forgive = 1.1
+Patience = 1.2
+Warmth = 0
+Ceiling = 24
+Values = INT 2, STR -1, PER 1, Wealth 0, Law 0, Guild 1, Fame 0, Piety 1, Race -1
+Persuade = Admire 1, Joke -1, Coerce -1, Boast -1
+Greed = 0.3
+Courage = 0.6
+Envy = 0.5
+Likes = Guild:MagesGuild, Guild:Witches
+Dislikes = Guild:KnightlyOrder
+Fears = Lies
+
+[Archetype:Lover]
+StareTolerance = 0.8
+Notice = 0.8
+Anger = 0.4
+Hit = 0.1
+Forgive = 1.0
+Patience = 0.9
+Warmth = 1
+Ceiling = 28
+Values = INT 0, STR 0, PER 2, Wealth 1, Law 0, Guild 0, Fame 1, Piety 0, Race 0
+Persuade = Admire 2, Joke 1, Coerce -2, Boast 0
+Greed = 0.5
+Courage = 0.3
+Envy = 0.3
+Likes = Social:Nobility, Social:Merchants, Guild:Bards, Faction:1300, Faction:512
+Dislikes = Deity:Stendarr, Deity:Arkay
+Fears = Ignored
+
+[Archetype:Caregiver]
+StareTolerance = 0.6
+Notice = 0.4
+Anger = 0.15
+Hit = 0.05
+Forgive = 2.0
+Patience = 1.4
+Warmth = 2
+Ceiling = 30
+Values = INT 0, STR 0, PER 1, Wealth -1, Law 1, Guild 0, Fame -1, Piety 2, Race -1
+Persuade = Admire 1, Joke 1, Coerce -2, Boast -2
+Greed = 0.1
+Courage = 0.4
+Envy = 0.1
+Likes = Temple, Social:Commoners
+Dislikes = Guild:ThievesGuild, Guild:DarkBrotherHood
+Fears = Stare, Cruelty
+
+[Archetype:Jester]
+StareTolerance = 0.9
+Notice = 0.3
+Anger = 0.2
+Hit = 0.05
+Forgive = 1.8
+Patience = 0.4
+Warmth = 2
+Ceiling = 29
+Values = INT 0, STR 0, PER 2, Wealth 0, Law -1, Guild -1, Fame 1, Piety -2, Race -1
+Persuade = Admire -1, Joke 2, Coerce -1, Boast 0
+Greed = 0.5
+Courage = 0.5
+Envy = 0.3
+Likes = Social:Commoners, Guild:ThievesGuild, Guild:Bards
+Dislikes = Social:Nobility, Temple
+Hidden = Social:Nobility, Temple
+Fears = Silence
+
+[Archetype:Sage]
+StareTolerance = 0.5
+Notice = 0.7
+Anger = 0.3
+Hit = 0.05
+Forgive = 1.0
+Patience = 1.6
+Warmth = 0
+Ceiling = 22
+Values = INT 2, STR -1, PER 0, Wealth -1, Law 1, Guild 1, Fame 0, Piety 1, Race -1
+Persuade = Admire 1, Joke 0, Coerce -2, Boast -2
+Greed = 0.2
+Courage = 0.5
+Envy = 0.2
+Likes = Guild:MagesGuild, Deity:Julianos, Deity:Akatosh
+Dislikes = Guild:ThievesGuild, Guild:KnightlyOrder
+Fears = Lies
+
+[Weights:Social:Commoners]
+Everyman = 2.0
+Caregiver = 1.4
+Innocent = 1.4
+Jester = 1.3
+Ruler = 0.6
+Magician = 0.6
+
+[Weights:Social:Merchants]
+Creator = 1.6
+Ruler = 1.3
+Explorer = 1.3
+Everyman = 1.3
+Innocent = 0.7
+Hero = 0.8
+
+[Weights:Social:Scholars]
+Sage = 2.5
+Magician = 1.6
+Creator = 1.3
+Outlaw = 0.6
+Hero = 0.8
+
+[Weights:Social:Nobility]
+Ruler = 2.5
+Lover = 1.3
+Hero = 1.2
+Everyman = 0.5
+Outlaw = 0.7
+
+[Weights:Social:Underworld]
+Outlaw = 2.5
+Jester = 1.4
+Explorer = 1.2
+Innocent = 0.5
+Caregiver = 0.7
+Ruler = 0.8
+
+[Weights:Social:SupernaturalBeings]
+Magician = 1.8
+Outlaw = 1.5
+Ruler = 1.3
+Innocent = 0.5
+Everyman = 0.5
+
+[Weights:Guild:FightersGuild]
+Hero = 2.2
+Everyman = 1.3
+Explorer = 1.2
+Sage = 0.7
+
+[Weights:Guild:MagesGuild]
+Magician = 2.5
+Sage = 2.0
+Creator = 1.3
+Innocent = 0.7
+
+[Weights:Guild:ThievesGuild]
+Outlaw = 2.5
+Jester = 1.6
+Explorer = 1.2
+Caregiver = 0.6
+
+[Weights:Guild:DarkBrotherHood]
+Outlaw = 2.5
+Magician = 1.2
+Ruler = 1.1
+Innocent = 0.5
+Caregiver = 0.5
+Jester = 0.8
+
+[Weights:Guild:KnightlyOrder]
+Hero = 2.5
+Ruler = 1.4
+Caregiver = 1.2
+Outlaw = 0.5
+Jester = 0.7
+
+[Weights:Guild:Bards]
+Jester = 2.0
+Lover = 1.8
+Creator = 1.8
+Explorer = 1.4
+Ruler = 0.7
+
+[Weights:Guild:Prostitutes]
+Lover = 2.5
+Jester = 1.3
+Outlaw = 1.3
+Everyman = 1.2
+Innocent = 0.6
+Ruler = 0.7
+
+[Weights:Faction:1300]
+Lover = 2.5
+Jester = 1.3
+Outlaw = 1.3
+Everyman = 1.2
+Innocent = 0.6
+Ruler = 0.7
+
+[Weights:Faction:512]
+Lover = 2.5
+Jester = 1.3
+Outlaw = 1.3
+Everyman = 1.2
+Innocent = 0.6
+Ruler = 0.7
+
+[Weights:Faction:515]
+Lover = 1.8
+Jester = 1.5
+Creator = 1.5
+Explorer = 1.2
+
+[Weights:Guild:Witches]
+Magician = 2.5
+Sage = 1.6
+Outlaw = 1.4
+Caregiver = 1.2
+Everyman = 0.6
+
+[Weights:Guild:Vampires]
+Ruler = 1.8
+Outlaw = 1.8
+Magician = 1.6
+Lover = 1.4
+Innocent = 0.5
+Caregiver = 0.5
+
+[Weights:Guild:Necromancers]
+Magician = 2.5
+Outlaw = 1.8
+Sage = 1.5
+Ruler = 1.5
+Innocent = 0.5
+Caregiver = 0.5
+Jester = 0.7
+
+[Weights:Guild:Orsinium]
+Hero = 2.0
+Ruler = 1.6
+Caregiver = 1.2
+Innocent = 0.6
+Magician = 0.7
+
+[Weights:Guild:Region]
+Ruler = 1.6
+Everyman = 1.2
+
+[Weights:Deity:Akatosh]
+Ruler = 1.6
+Sage = 1.5
+Hero = 1.3
+
+[Weights:Deity:Arkay]
+Caregiver = 1.8
+Sage = 1.6
+Jester = 0.7
+
+[Weights:Deity:Mara]
+Caregiver = 2.2
+Lover = 2.0
+Innocent = 1.3
+Outlaw = 0.6
+
+[Weights:Deity:Julianos]
+Sage = 2.5
+Magician = 1.4
+Creator = 1.3
+Jester = 0.8
+
+[Weights:Deity:Dibella]
+Lover = 2.5
+Creator = 1.8
+Jester = 1.1
+
+[Weights:Deity:Stendarr]
+Caregiver = 2.5
+Hero = 1.6
+Outlaw = 0.5
+
+[Weights:Deity:Kynareth]
+Explorer = 2.2
+Innocent = 1.4
+Caregiver = 1.3
+
+[Weights:Deity:Zenithar]
+Creator = 2.0
+Everyman = 1.5
+Ruler = 1.3
+
+[Weights:Race:Breton]
+Hero = 1.1
+Outlaw = 0.9
+Creator = 1.2
+Ruler = 1.5
+Magician = 1.8
+Lover = 1.3
+Jester = 1.1
+Sage = 1.4
+
+[Weights:Race:Redguard]
+Innocent = 0.8
+Hero = 2.0
+Outlaw = 1.3
+Explorer = 1.2
+Ruler = 1.3
+Magician = 0.6
+Lover = 1.1
+Caregiver = 0.9
+
+[Weights:Race:Nord]
+Everyman = 1.3
+Hero = 1.8
+Outlaw = 1.1
+Explorer = 1.3
+Ruler = 0.9
+Magician = 0.6
+Jester = 1.4
+Sage = 0.7
+
+[Weights:Race:DarkElf]
+Innocent = 0.6
+Everyman = 0.8
+Hero = 1.1
+Outlaw = 1.4
+Ruler = 1.5
+Magician = 1.4
+Caregiver = 0.7
+Sage = 1.4
+
+[Weights:Race:HighElf]
+Innocent = 0.7
+Everyman = 0.6
+Hero = 0.9
+Outlaw = 0.7
+Explorer = 0.9
+Creator = 1.3
+Ruler = 1.8
+Magician = 2.2
+Lover = 0.9
+Caregiver = 0.8
+Sage = 2.2
+
+[Weights:Race:WoodElf]
+Innocent = 1.3
+Hero = 0.9
+Outlaw = 1.8
+Explorer = 2.0
+Ruler = 0.6
+Magician = 0.9
+Lover = 1.1
+Caregiver = 0.9
+Jester = 1.6
+Sage = 0.9
+
+[Weights:Race:Khajiit]
+Everyman = 1.1
+Hero = 0.9
+Outlaw = 1.8
+Explorer = 1.4
+Creator = 0.9
+Ruler = 0.7
+Lover = 1.6
+Caregiver = 0.8
+Jester = 1.5
+
+[Weights:Race:Argonian]
+Everyman = 1.3
+Outlaw = 1.2
+Explorer = 1.5
+Ruler = 0.6
+Lover = 0.8
+Caregiver = 1.3
+Jester = 0.9
+Sage = 1.3
+
+[Weights:Race:Orc]
+Innocent = 0.6
+Hero = 2.0
+Outlaw = 1.3
+Explorer = 0.9
+Creator = 1.2
+Ruler = 1.1
+Magician = 0.6
+Lover = 0.8
+Caregiver = 1.2
+Jester = 0.8
+Sage = 0.7
+
+[Weights:Race:Imperial]
+Everyman = 1.2
+Hero = 1.2
+Outlaw = 0.9
+Creator = 1.1
+Ruler = 1.4
+Lover = 1.1
+Sage = 1.1
+
+# Lore NPCs. Basis and confidence: research/"Jung archetypes for DFU NPCs.md" section D.
+[Unique:301]   # The Oracle
+Primary = Sage
+Secondary = Magician
+Intensity = 1.0
+
+[Unique:302]   # The Acolyte
+Primary = Caregiver
+Secondary = Innocent
+Intensity = 1.0
+
+[Unique:303]   # Nulfaga
+Primary = Magician
+Secondary = Jester
+Intensity = 1.0
+
+[Unique:304]   # Skakmat
+Primary = Sage
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:305]   # King of Worms
+Primary = Magician
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:351]   # The Great Knight
+Primary = Ruler
+Secondary = Hero
+Intensity = 1.0
+
+[Unique:352]   # Lady Brisienna
+Primary = Hero
+Secondary = Caregiver
+Intensity = 1.0
+
+[Unique:353]   # The Underking
+Primary = Magician
+Secondary = Sage
+Intensity = 1.0
+
+[Unique:355]   # Lord Harth
+Primary = Explorer
+Secondary = Hero
+Intensity = 1.0
+
+[Unique:356]   # The Night Mother
+Primary = Outlaw
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:357]   # Gortwog
+Primary = Ruler
+Secondary = Hero
+Intensity = 1.0
+
+[Unique:359]   # Lord Plessington
+Primary = Caregiver
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:360]   # Lord Kilbar
+Primary = Outlaw
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:361]   # Chulmore Quill
+Primary = Jester
+Secondary = Creator
+Intensity = 1.0
+
+[Unique:363]   # Medora Direnni
+Primary = Magician
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:364]   # King Gothryd
+Primary = Ruler
+Secondary = Hero
+Intensity = 1.0
+
+[Unique:365]   # Queen Aubk-i
+Primary = Ruler
+Secondary = Lover
+Intensity = 1.0
+
+[Unique:366]   # Mynisera
+Primary = Lover
+Secondary = Everyman
+Intensity = 1.0
+
+[Unique:367]   # Lord Bridwell
+Primary = Ruler
+Secondary = Hero
+Intensity = 1.0
+
+[Unique:369]   # Popudax
+Primary = Sage
+Secondary = Magician
+Intensity = 1.0
+
+[Unique:370]   # Lord Coulder
+Primary = Explorer
+Secondary = Outlaw
+Intensity = 1.0
+
+[Unique:371]   # Mobar
+Primary = Hero
+Secondary = Caregiver
+Intensity = 1.0
+
+[Unique:373]   # The Crow
+Primary = Outlaw
+Secondary = Sage
+Intensity = 1.0
+
+[Unique:374]   # Thyr Topfield
+Primary = Outlaw
+Secondary = Everyman
+Intensity = 1.0
+
+[Unique:375]   # Lord Bertram Spode
+Primary = Ruler
+Secondary = Jester
+Intensity = 1.0
+
+[Unique:376]   # Baltham Greyman
+Primary = Sage
+Secondary = Outlaw
+Intensity = 1.0
+
+[Unique:377]   # Lady Bridwell
+Primary = Caregiver
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:378]   # Sylch Greenwood
+Primary = Explorer
+Secondary = Innocent
+Intensity = 1.0
+
+[Unique:379]   # Baron Shrike
+Primary = Ruler
+Secondary = Outlaw
+Intensity = 1.0
+
+[Unique:380]   # Queen Akorithi
+Primary = Ruler
+Secondary = Outlaw
+Intensity = 1.0
+
+[Unique:381]   # Prince Greklith
+Primary = Hero
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:382]   # Prince Lhotun
+Primary = Innocent
+Secondary = Sage
+Intensity = 1.0
+
+[Unique:383]   # Lord Vhosek
+Primary = Ruler
+Secondary = Sage
+Intensity = 1.0
+
+[Unique:385]   # Charvek-si
+Primary = Magician
+Secondary = Sage
+Intensity = 1.0
+
+[Unique:386]   # Lord K'avar
+Primary = Outlaw
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:387]   # Lord Provlith
+Primary = Sage
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:388]   # Thaik
+Primary = Outlaw
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:389]   # Whitka
+Primary = Outlaw
+Secondary = Explorer
+Intensity = 1.0
+
+[Unique:390]   # King Eadwyre
+Primary = Ruler
+Secondary = Caregiver
+Intensity = 1.0
+
+[Unique:391]   # Queen Barenziah
+Primary = Ruler
+Secondary = Lover
+Intensity = 1.0
+
+[Unique:392]   # Princess Elysana
+Primary = Outlaw
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:393]   # Prince Helseth
+Primary = Ruler
+Secondary = Outlaw
+Intensity = 1.0
+
+[Unique:394]   # Princess Morgiah
+Primary = Lover
+Secondary = Magician
+Intensity = 1.0
+
+[Unique:395]   # Lord Castellian
+Primary = Hero
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:396]   # Karethys
+Primary = Magician
+Secondary = Sage
+Intensity = 1.0
+
+[Unique:397]   # Lord Darkworth
+Primary = Sage
+Secondary = Outlaw
+Intensity = 1.0
+
+[Unique:398]   # Lord Woodborne
+Primary = Explorer
+Secondary = Everyman
+Intensity = 1.0
+
+[Unique:399]   # The Squid
+Primary = Jester
+Secondary = Outlaw
+Intensity = 1.0
+
+[Unique:400]   # Lady Doryanna Flyte
+Primary = Ruler
+Secondary = Lover
+Intensity = 1.0
+
+[Unique:401]   # Lord Auberon Flyte
+Primary = Lover
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:402]   # Lord Quistley
+Primary = Caregiver
+Secondary = Sage
+Intensity = 1.0
+
+[Unique:403]   # Farrington
+Primary = Sage
+Secondary = Everyman
+Intensity = 1.0
+
+[Unique:404]   # Lord Perwright
+Primary = Everyman
+Secondary = Jester
+Intensity = 1.0
+
+[Unique:405]   # Baroness Dh'emka
+Primary = Lover
+Secondary = Ruler
+Intensity = 1.0
+
+[Unique:406]   # Lord Khane
+Primary = Outlaw
+Secondary = Hero
+Intensity = 1.0
+
+[Unique:407]   # Br'itsa
+Primary = Magician
+Secondary = Caregiver
+Intensity = 1.0
+
+[Unique:500]   # Cyndassa
+Primary = Everyman
+Secondary = Caregiver
+Intensity = 1.0
+
+[Unique:501]   # Lady Northbridge
+Primary = Ruler
+Secondary = Sage
+Intensity = 1.0

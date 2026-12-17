@@ -1,0 +1,3431 @@
+# Conversation Mode: greetings of NPCs who are willing to talk (quest greetings are kept).
+# [Greet:<Angry|Neutral|Happy>:<section>] with the same sections as RefusalLines.txt (Generic, Gender:, Race:, Social:, Guild:, Faction:,
+# Player:Gender/Race/Class:), and [Greet:<mood>:Lower:<section>] while a Lower portrait shows. Mood = the one Dynamic Portraits shows.
+# {in} / {out} at the start of a line = only indoors / outdoors. Placeholders: %race %class %man %lad %boy %sir %he %him %his.
+# To change them without rebuilding, copy this file to StreamingAssets/Mods/ConversationMode/GreetingLines.txt.
+
+[Greet:Angry:Generic]
+What do you want?
+Make it quick.
+Oh. It's you.
+Speak, if you must.
+I suppose you want something.
+Well? Out with it.
+I've little patience today. Talk fast.
+You again? Fine. What?
+Whatever it is, keep it short.
+I'll hear you out. Barely.
+
+[Greet:Neutral:Generic]
+Good day to you.
+Yes? How can I help?
+Greetings, traveller.
+Well met.
+What can I do for you?
+Hello there.
+Ah, a new face. What brings you here?
+Something you need?
+Aye? Speak your mind.
+Fair day. What is it?
+
+[Greet:Happy:Generic]
+Well met, friend! What can I do for you?
+Ah, good to see you!
+A pleasure, as always.
+Hello, hello! What news?
+You're a welcome sight.
+Always glad to see a friendly face.
+Ah, my friend! How fare you?
+Good to see you again. What do you need?
+You've brightened my day already.
+Let us talk a while. What's on your mind?
+
+[Greet:Angry:Gender:Male]
+What is it, then? I've work to do.
+Talk fast, friend. I'm not in the mood.
+Hmph. You want something, I take it.
+Speak up. I won't ask twice.
+Don't waste my time.
+I've a short temper today. Mind it.
+If this is about money, the answer's no.
+Spit it out.
+You've got my ear. Don't make me regret it.
+Aye, aye. What now?
+
+[Greet:Neutral:Gender:Male]
+Aye, what can I do for you?
+Good day, friend.
+Well met. Need something?
+Afternoon. What's the word?
+Greetings. Speak your piece.
+What brings you my way?
+Hail. What do you need?
+I've a moment. What is it?
+Friend. How can I help?
+Hm? Something on your mind?
+
+[Greet:Happy:Gender:Male]
+Hah! Good to see you, friend!
+There's a face I'm glad of!
+Ho there, friend! What's the news?
+Ah, just the person I wanted to see.
+Good day to you! You look well.
+Come, come. Talk to me.
+A friend! Excellent. What do you need?
+You've a fine timing, friend.
+Ha! My day just got better.
+Well met indeed! What's the news?
+
+[Greet:Angry:Gender:Female]
+What do you want now?
+I'm busy. Be brief.
+Oh, it's you. Well?
+If you must speak, speak.
+Make it quick, I've things to do.
+I don't have all day.
+Yes? What is it this time?
+Hmph. Go on, then.
+I'm listening. Unfortunately.
+Out with it.
+
+[Greet:Neutral:Gender:Female]
+Good day. What can I do for you?
+Hello. Can I help you?
+Greetings, traveller.
+Yes? Something you need?
+Well met.
+What brings you to me?
+Good day to you.
+Hello there. What is it?
+How can I help?
+Is there something you need?
+
+[Greet:Happy:Gender:Female]
+Oh, hello! How lovely to see you.
+There you are! I hoped you'd stop by.
+Good day, friend! What can I do for you?
+What a pleasant surprise!
+You always cheer me up.
+How are you, dear friend?
+Ah, you! Wonderful.
+I was just thinking about you!
+Hello! You look well today.
+What news, friend? I'm all ears!
+
+[Greet:Angry:Race:Breton]
+Must we? Very well. Speak.
+Ah. You. How tiresome.
+I suppose courtesy demands I listen.
+Quickly, I've appointments.
+Hmph. What is it?
+If you must interrupt, interrupt briefly.
+Oh, it's you. Charming.
+I'll grant you a moment. One.
+Yes, yes. Go on.
+Speak, then. Before I change my mind.
+
+[Greet:Neutral:Race:Breton]
+Good day. How may I help?
+Well met, traveller.
+Greetings. What brings you here?
+Ah, a visitor. Yes?
+Good morrow to you.
+What can I do for you?
+Yes? Is there something you need?
+Welcome, stranger.
+Hello. You have my attention.
+A fine day for it. What is it?
+
+[Greet:Happy:Race:Breton]
+Ah, a pleasure to see you!
+Good day, my friend! Do tell me what's new.
+Delightful! I hoped we'd speak.
+My friend! You honour me with a visit.
+What a lovely surprise.
+Ah, the very person! How can I help?
+Splendid to see you again.
+You're looking well. What brings you?
+Come, let us talk like civilised folk.
+Welcome, welcome. Speak freely.
+
+[Greet:Angry:Race:Redguard]
+Speak plainly, and quickly.
+What do you want?
+I'll listen. Don't waste my time.
+Hm. You. Well?
+My patience is short. Choose your words.
+Say what you came to say.
+I have little love for you. Speak.
+Talk. Then go.
+You test me by standing there. What is it?
+Be brief, stranger.
+
+[Greet:Neutral:Race:Redguard]
+Peace be with you. What do you need?
+Well met, traveller.
+Greetings. Speak.
+What brings you here?
+Hail, stranger.
+How may I help you?
+The day is fair. What is it?
+Speak your mind.
+Welcome. What do you seek?
+I'm listening.
+
+[Greet:Happy:Race:Redguard]
+Well met, friend! May the winds favour you.
+Ah, a friend. Welcome!
+Peace and good fortune to you!
+It is good to see you again.
+You honour me with your visit.
+Friend! What can I do for you?
+May Tava guide you. How can I help?
+Your face is welcome here.
+Ah, a pleasure, as always.
+Well met! What news from the road?
+
+[Greet:Angry:Race:Nord]
+What do you want, soft-belly?
+Make it quick.
+Hmph. Talk.
+You're lucky I'm in a talking mood. Barely.
+Say it and be gone.
+Out with it.
+Don't waste my breath or yours.
+What now?
+Speak, before I lose interest.
+Grr. Fine. What?
+
+[Greet:Neutral:Race:Nord]
+Hail. What do you need?
+Well met, stranger.
+Aye? Speak up.
+Greetings. What's your business?
+What brings you to me?
+Talk, friend.
+Good day. What is it?
+Hail and well met.
+Need something?
+You've got my ear.
+
+[Greet:Happy:Race:Nord]
+Hah! Well met, friend!
+By Shor, it's good to see you!
+A friend! Excellent!
+Ho there! You look hale.
+Hail, friend! What can I do for you?
+Good to see you, by Ysmir!
+Ha! There's a welcome face.
+Well met! What's the news?
+Hail, friend! Speak, I'll hear it.
+Friend! Talk, I'm glad of it!
+
+[Greet:Angry:Race:DarkElf]
+What is it, outlander?
+Speak. Briefly.
+Hmph. What do you want?
+You have a moment of my time. A short one.
+Yes? Get on with it.
+I suppose you need something.
+Talk, N'wah.
+Well? I'm waiting.
+Make it worth my while.
+Hm. You again.
+
+[Greet:Neutral:Race:DarkElf]
+Greetings, outlander.
+What do you need?
+Well met.
+Yes? Speak.
+Hail, traveller.
+What brings you here?
+I have a moment. What is it?
+Speak your business.
+Good day.
+You wish to speak?
+
+[Greet:Happy:Race:DarkElf]
+Ah, a friend. Welcome.
+Well met, friend. What news?
+Good to see you again.
+You are welcome here.
+Azura smile on you, friend.
+Ah, you. Excellent.
+Come, speak freely.
+It pleases me to see you.
+Friend! What do you need?
+A rare pleasure. Welcome.
+
+[Greet:Angry:Race:HighElf]
+You again. How tedious.
+Speak, if you must.
+I can spare a moment. Barely.
+What is it, this time?
+Be succinct.
+Hm. Yes?
+I suppose you require something.
+Quickly. I've important matters.
+Very well. Speak.
+Must you?
+
+[Greet:Neutral:Race:HighElf]
+Greetings.
+Good day. What do you require?
+Yes? You may speak.
+Well met, traveller.
+What brings you here?
+How may I assist?
+You have my attention.
+Speak your purpose.
+Welcome.
+I'm listening.
+
+[Greet:Happy:Race:HighElf]
+Ah, a pleasure, truly.
+Welcome, friend. You're a credit to your kind.
+Delightful to see you.
+My friend! What may I do for you?
+Ah, someone worth speaking to.
+Good day, good friend.
+You honour me.
+Splendid. Let us talk.
+Welcome, welcome. What news?
+Always a pleasure.
+
+[Greet:Angry:Race:WoodElf]
+What do you want?
+Hmph. Talk fast.
+Oh. You.
+Make it quick, I'm hungry.
+Well? Speak.
+You've got a moment. Use it.
+Don't waste my time.
+What is it now?
+Say it and go.
+I'm listening. Grudgingly.
+
+[Greet:Neutral:Race:WoodElf]
+Hello there!
+Well met, traveller.
+What do you need?
+Greetings! What brings you?
+Hey, what's up?
+Need something?
+Good day to you.
+Speak, friend.
+Yes? What is it?
+Oh, hello.
+
+[Greet:Happy:Race:WoodElf]
+Hey, friend! Good to see you!
+Oh, it's you! Wonderful!
+Welcome, welcome! What's new?
+Ha! A friend! Come, talk!
+Y'ffre smile on you, friend!
+There's a happy face!
+Friend! Hungry? Talk to me.
+So good to see you!
+Hello, hello! What do you need?
+You're a sight for sore eyes!
+
+[Greet:Angry:Race:Khajiit]
+What does the walker want?
+Khajiit is busy. Speak fast.
+Hmph. Speak.
+This one is listening. Barely.
+What now?
+Be quick, walker.
+Khajiit has little time for you.
+Talk, and then go.
+Yes, yes. What?
+This one's tail twitches. Speak quickly.
+
+[Greet:Neutral:Race:Khajiit]
+Greetings, walker.
+Khajiit greets you.
+What does the walker need?
+This one listens.
+Hello, friend. What is it?
+Speak, walker.
+Khajiit has a moment.
+Well met.
+What brings you to this one?
+Yes? Khajiit is here.
+
+[Greet:Happy:Race:Khajiit]
+Ah, friend! Khajiit is pleased to see you!
+Walker! Welcome, welcome!
+This one is happy you came.
+May your road lead to warm sands, friend!
+Khajiit has been waiting for you!
+A friend! What can this one do?
+The moons smile on this meeting!
+Khajiit purrs at the sight of you!
+Welcome, friend of Khajiit.
+Ah, good friend. Speak, I listen.
+
+[Greet:Angry:Race:Argonian]
+What does the warm-skin want?
+I listen. Speak quickly.
+Hm. What?
+Speak. Then leave.
+I am busy.
+What now?
+Be brief.
+Your words, quickly.
+I tolerate you. Speak.
+Yes? Get on with it.
+
+[Greet:Neutral:Race:Argonian]
+I greet you.
+Hello, warm-skin.
+What do you need?
+Speak, friend.
+Well met.
+I am listening.
+Yes? How can I help?
+Greetings, traveller.
+What brings you?
+Speak your mind.
+
+[Greet:Happy:Race:Argonian]
+Ah, friend! I'm glad.
+Welcome! The Hist smiles today.
+Friend! What can I do?
+It is good to see you.
+I had hoped you'd come.
+Ah, a friendly face!
+Welcome, welcome.
+I am pleased to speak with you.
+Friend! Come, talk.
+Good tidings, friend!
+
+[Greet:Angry:Race:Orc]
+What you want?
+Talk. Fast.
+Hmph. Speak.
+You got a moment. Use it.
+Don't waste my time, soft one.
+Out with it.
+What now?
+Grr. Fine. Talk.
+Speak, before I get bored.
+Make it quick.
+
+[Greet:Neutral:Race:Orc]
+Hail.
+What you need?
+Well met.
+Speak.
+Greetings, stranger.
+What brings you?
+Talk, friend.
+Need something?
+Aye?
+Hm. Yes?
+
+[Greet:Happy:Race:Orc]
+Ha! Good to see you!
+Friend! Welcome!
+Malacath smile on you!
+Come, talk, friend!
+Good. A friend. What you need?
+Ha! A welcome face!
+Well met, friend!
+You are welcome here.
+Strong friend! What news?
+Ha! Speak, friend, I'm listening!
+
+[Greet:Angry:Social:Commoners]
+What is it? I've chores waiting.
+Make it quick, I'm working.
+You again? What now?
+I've no time for gossip.
+Speak up, my back's aching.
+Well? Spit it out.
+Hmph. What do you want?
+I'm busy earning my bread. Talk fast.
+If it's charity you want, try the temple.
+Go on, then.
+
+[Greet:Neutral:Social:Commoners]
+Good day to you.
+Hello. What can I do for you?
+Aye? What is it?
+Morning. Need something?
+Hello, stranger.
+What brings you round here?
+How can I help?
+{out} Fine weather, isn't it? What's the word?
+Hello there.
+Yes? I'm listening.
+
+[Greet:Happy:Social:Commoners]
+Oh, hello! Good to see you!
+Well, if it isn't my favourite traveller!
+Ah, a friendly face! What news?
+You're always welcome here.
+Good to see you, friend!
+Hello again! How are you keeping?
+My day's better already.
+What a nice surprise!
+Hello, friend! What can I do for you?
+Hello, friend! I've a moment for you.
+
+[Greet:Angry:Social:Merchants]
+If you're not buying, be quick.
+Yes, yes. What is it?
+Time is money. What do you want?
+You again. Buying something this time?
+Make it quick, I'm counting stock.
+Hmph. What?
+If it's credit you want, forget it.
+State your business.
+I'll listen if it's profitable.
+I've people waiting. Speak.
+
+[Greet:Neutral:Social:Merchants]
+Welcome! Looking for something?
+Good day. Can I help you?
+What can I do for you?
+Hello! Best prices in town.
+What brings you to my trade?
+Yes? How can I help?
+Welcome, welcome.
+Good day. Need anything?
+Greetings, friend.
+Looking for something, or someone?
+
+[Greet:Happy:Social:Merchants]
+Welcome back, friend! What can I get you?
+There you are! I've something you'll like.
+A pleasure, as always!
+For you, my friend, a good word and a fair price.
+Ah, excellent! Come, come!
+Good to see you! Business is good, I hope?
+My friend! What do you need today?
+Welcome! You always bring good fortune.
+Ah, you! The day looks up.
+Ah, a friend of fair dealing!
+
+[Greet:Angry:Social:Scholars]
+Yes? Quickly, please.
+You've interrupted my train of thought. What?
+Must this be now?
+Hm. What is it?
+I'll give you a moment. A short one.
+Speak, and then let me work.
+What do you require?
+Ugh. Very well.
+I suppose you have a question.
+I'm in the middle of something. Briefly.
+
+[Greet:Neutral:Social:Scholars]
+Ah, good day. How can I help?
+Greetings. A question, perhaps?
+Yes? What do you wish to know?
+Hello. You seem curious.
+Good day, traveller.
+What brings you to me?
+Well met. Seeking knowledge?
+I have a moment. What is it?
+Greetings, seeker.
+How may I assist your inquiry?
+
+[Greet:Happy:Social:Scholars]
+Ah, splendid! Someone to talk to.
+My friend! I've found something fascinating.
+A pleasure, truly. What brings you?
+Ah, a fellow seeker of truth!
+Good to see you! Questions? I love questions.
+Welcome back. What shall we discuss?
+Ah, wonderful timing.
+My friend! You must hear what I've read.
+Delightful. Ask away!
+Welcome! Come, let us discuss it.
+
+[Greet:Angry:Social:Nobility]
+You may speak. Briefly.
+What is it now?
+I suppose you require something.
+Must I endure this?
+Yes? Get to the point.
+Hmph. Speak.
+My time is precious. Be quick.
+You have a moment of my attention.
+I am listening. For now.
+Well? I haven't all day.
+
+[Greet:Neutral:Social:Nobility]
+Good day.
+Yes? You may address me.
+Greetings.
+What is it you seek?
+You have my attention.
+Well met.
+How may I help you?
+State your business.
+Welcome.
+What brings you before me?
+
+[Greet:Happy:Social:Nobility]
+Ah, my good friend! Welcome.
+A pleasure, truly.
+How delightful to see you again.
+Ah, someone of good company at last.
+Splendid! What news do you bring?
+You are always welcome here.
+Ah, a friend of the family!
+What a pleasant surprise.
+Welcome! You honour me.
+My friend! A pleasure.
+
+[Greet:Angry:Social:Underworld]
+What d'you want?
+Keep your voice down. Speak.
+Make it quick, there's eyes everywhere.
+You again? What now?
+Talk. Then scram.
+Hmph. What's your business?
+Don't waste my time.
+Spit it out.
+I'm listening. Barely.
+What is it, then?
+
+[Greet:Neutral:Social:Underworld]
+What's your business?
+Psst. What do you need?
+Well met, stranger.
+You looking for something?
+Keep it quiet. What is it?
+Hey there. What's the word?
+Need something done?
+Speak low. I'm listening.
+Yeah? What is it?
+Greetings, friend. Or are you?
+
+[Greet:Happy:Social:Underworld]
+Hey, friend! Good to see you.
+Ah, one of the good ones. What's up?
+There's my favourite associate!
+Friend! Got something for me?
+Ha! Good timing.
+Come close, friend. What's the word?
+Good to see you still breathing!
+Ah, someone I can trust. Mostly.
+Hey! What do you need?
+You're welcome among the quiet ones.
+
+[Greet:Angry:Guild:FightersGuild]
+What is it? I'm training.
+Speak quickly, recruit.
+Hmph. What do you want?
+If it's about pay, the answer's no.
+Out with it.
+I've no time for idle talk.
+Make it short.
+You again. Well?
+What now?
+Talk fast, I've a contract.
+
+[Greet:Neutral:Guild:FightersGuild]
+Greetings. Looking for work?
+Hail, fighter.
+Well met. What brings you here?
+Need something?
+Good day. Speak.
+What can I do for you?
+Hail and well met.
+Yes? What is it?
+Welcome. Speak your mind.
+Ready for a contract?
+
+[Greet:Happy:Guild:FightersGuild]
+Hail, friend! Good to see a strong arm!
+Ah, there's a good fighter!
+Welcome, comrade!
+Good to see you, friend! Sparring later?
+Hah! You look battle-ready!
+Friend! What do you need?
+A fine warrior returns!
+Well met, brother-in-arms!
+Ha! Good timing, friend!
+Comrade! What news?
+
+[Greet:Angry:Guild:MagesGuild]
+Yes? I'm busy.
+Hmph. What do you want?
+Be brief.
+What now?
+Speak, then.
+I've little time to spare.
+Must you?
+Make it worth my while.
+Interruptions try my patience. Quickly.
+You've interrupted my thoughts. Well?
+
+[Greet:Neutral:Guild:MagesGuild]
+Greetings. How may the Guild assist?
+Good day. A question of magic?
+Welcome. What brings you?
+Yes? You wish to speak?
+Greetings, traveller.
+What do you seek?
+How can I help?
+Well met.
+Speak, I'm listening.
+{in} Welcome to the Guild.
+
+[Greet:Happy:Guild:MagesGuild]
+Ah, splendid! A friend of the Guild!
+Welcome, colleague!
+Delightful! I've a new theory to share.
+My friend! What brings you?
+Ah, good company at last.
+A pleasure. Ask away!
+Ah, perfect timing.
+You honour the Guild with your visit.
+Welcome back! How goes your learning?
+Friend! A pleasure to see you.
+
+[Greet:Angry:Guild:HolyOrder]
+Yes, child? Be brief.
+What is it you seek?
+I have duties. Speak quickly.
+Hm. Speak.
+The gods test my patience. What?
+Well? What brings you?
+Speak, then.
+I'll hear you. For the gods' sake.
+What now?
+Make it quick, child.
+
+[Greet:Neutral:Guild:HolyOrder]
+The gods be with you.
+Blessings, traveller.
+Welcome, child.
+How may I serve?
+Peace be with you.
+What do you seek?
+Good day. The gods watch over you.
+Greetings, pilgrim.
+Speak, child.
+{in} Welcome to this holy place.
+
+[Greet:Happy:Guild:HolyOrder]
+Blessings upon you, friend!
+Welcome, child of the Divines!
+The gods smile on this meeting.
+Ah, a friend of the faith!
+Peace and joy to you!
+May the Nine bless you. Welcome!
+Ah, it gladdens me to see you.
+Welcome back, child.
+The Divines guided you here, friend.
+Blessings! What may I do for you?
+
+[Greet:Angry:Guild:KnightlyOrder]
+Speak, stranger. Briefly.
+What is your business?
+My time is pledged. Be quick.
+Hmph. Speak.
+You have a moment.
+What do you want?
+State your purpose.
+I'm listening. For now.
+Be brief.
+Well? Speak plainly.
+
+[Greet:Neutral:Guild:KnightlyOrder]
+Hail, traveller.
+Well met.
+Greetings. What do you seek?
+Speak your business.
+Good day.
+How may I help?
+Welcome.
+Hail and well met.
+Yes? Speak.
+What brings you before me?
+
+[Greet:Happy:Guild:KnightlyOrder]
+Hail, friend! Honour to you.
+Well met, brave one!
+Ah, a friend of the order!
+Welcome, good friend.
+It honours me to see you.
+Hail! What may I do for you?
+A worthy companion returns!
+Well met indeed!
+Friend! Speak freely.
+Ah, valour walks in.
+
+[Greet:Angry:Guild:ThievesGuild]
+Keep it down. What?
+Make it quick.
+What do you want?
+Hmph. Talk.
+You'd better have a good reason.
+Speak low and fast.
+Eyes are on us. What?
+Don't draw attention. Talk.
+Spit it out.
+Hm. You again.
+
+[Greet:Neutral:Guild:ThievesGuild]
+Psst. What do you need?
+Hey. Looking for something?
+Keep it quiet. Speak.
+Well met, stranger.
+What's the word?
+You lost, or looking?
+Yeah? What is it?
+Speak low.
+Need something?
+Greetings. Quietly.
+
+[Greet:Happy:Guild:ThievesGuild]
+Hey, friend! Good to see you.
+Ah, a fellow professional!
+There's my favourite shadow!
+Good timing, friend.
+Friend! Got news?
+Ha! Still light-fingered?
+Come close, friend.
+Ah, good. A friendly face.
+Welcome, friend of the Guild.
+Hey! What do you need?
+
+[Greet:Angry:Guild:DarkBrotherhood]
+What do you want?
+Speak. Carefully.
+You have a moment. Use it well.
+Hm. Yes?
+Talk. Then go.
+Be brief.
+I'm listening.
+What now?
+Make it worth my while.
+Well?
+
+[Greet:Neutral:Guild:DarkBrotherhood]
+Greetings.
+What do you seek?
+Speak.
+Yes?
+Well met.
+I'm listening.
+What brings you?
+Speak your mind.
+Hm. Hello.
+You wish to speak?
+
+[Greet:Happy:Guild:DarkBrotherhood]
+Welcome, friend.
+Good to see you.
+Ah. You. Pleasant.
+Friend. What do you need?
+Sithis smiles on us both.
+Welcome, family.
+You're a welcome shadow.
+Ah, good timing.
+Friend. Speak.
+Ah, a friend. Rare in my line.
+
+[Greet:Angry:Guild:Bards]
+Yes? What?
+You've interrupted my verse.
+Make it short, darling.
+Hmph. Go on.
+What now?
+I've a performance soon. Speak.
+Be brief.
+Well?
+You've a moment. A short one.
+I've little time for talk. Quickly.
+
+[Greet:Neutral:Guild:Bards]
+Greetings, traveller.
+Welcome! What brings you?
+Well met!
+Hello there.
+What can I do for you?
+Yes? You have my ear.
+Greetings, friend.
+Ah, an audience. Welcome.
+Hello! Fair day to you.
+Good day. Have you a tale to tell?
+
+[Greet:Happy:Guild:Bards]
+Ah, my favourite listener!
+Friend! I've a new song for you!
+Darling! How wonderful!
+Ah, a friend! The muse sings.
+Hello! You inspire me.
+Ha! Perfect timing.
+My friend! What news?
+Oh, splendid!
+Welcome, welcome! Do tell me something good!
+Welcome back! A fine sight.
+
+[Greet:Angry:Guild:Necromancers]
+Speak quickly.
+Hm. What?
+You interrupt important work.
+Be brief, living one.
+What now?
+Speak, before I lose interest.
+Yes? Well?
+Make it quick.
+Hmph. Talk.
+What is it? I've grim business of my own.
+
+[Greet:Neutral:Guild:Necromancers]
+Greetings.
+What do you seek?
+Yes? Speak.
+Well met.
+The dead are quiet. You may speak.
+What brings you?
+Hm. Hello.
+Speak your purpose.
+I'm listening.
+Welcome, living one.
+
+[Greet:Happy:Guild:Necromancers]
+Ah, a friend among the living.
+Welcome, welcome.
+Good to see you, friend.
+Ah, excellent company.
+Friend! What do you need?
+A pleasure, truly.
+Welcome back.
+Ah, the living can be pleasant too.
+Friend. Come, talk.
+Delightful.
+
+[Greet:Angry:Guild:Witches]
+What is it, dearie? Quickly.
+The coven is busy. Speak.
+Hmph. What?
+You've a moment.
+Well? Out with it.
+What now?
+Make it short.
+Speak, before the brew boils.
+Yes, yes. What?
+Be quick.
+
+[Greet:Neutral:Guild:Witches]
+Greetings, dearie.
+What do you need?
+Hello, traveller.
+Speak, child.
+Well met.
+The moon brought you here. What is it?
+Yes? I'm listening.
+What brings you?
+Welcome.
+Hello there.
+
+[Greet:Happy:Guild:Witches]
+Ah, dearie! How lovely.
+Welcome, friend of the coven!
+The moon smiles on you today.
+Ah, my favourite visitor!
+Friend! What can I brew for you?
+How delightful!
+Welcome back, dearie.
+Ah, good company!
+Hello, hello!
+Welcome! A rare and happy meeting.
+
+[Greet:Angry:Guild:Archaeologists]
+Mind the dig. What?
+I'm cataloguing. Quickly.
+Don't touch anything. What do you want?
+Hmph. Speak.
+What now?
+If you broke something, I'll know.
+Yes? Be brief.
+I've a ruin to map. What?
+Make it quick, the dust is settling.
+You're in my way. Talk fast.
+
+[Greet:Neutral:Guild:Archaeologists]
+Greetings. Interested in history?
+Hello! Mind the excavation.
+Welcome. Found anything interesting?
+Good day. What brings you?
+Well met, traveller.
+Ah, a visitor. Yes?
+How can the Guild help?
+Hello there. Careful where you step.
+Greetings. Questions about the ruins?
+Yes? What is it?
+
+[Greet:Happy:Guild:Archaeologists]
+Ah, a friend! Come see what we've found!
+Welcome! This find is extraordinary!
+My friend! Any relics for me?
+Splendid! Just in time.
+Ah, a fellow lover of antiquity!
+Welcome back! The dig goes well.
+Friend! Have I told you about the Ayleid inscriptions?
+Hello, hello! Exciting times!
+Ah, good company in the dust!
+Delightful! Come, see what I've found.
+
+[Greet:Angry:Guild:RedLantern]
+Coin first, then talk.
+What is it, sweetling? I'm busy.
+Make it quick. Time is money.
+Hmph. You. Well?
+If you're not paying, be brief.
+Yes, yes. What do you want?
+I've clients. Speak.
+Don't waste my evening.
+Out with it, darling.
+What now?
+You again. Buying, or just looking?
+My patience costs extra today.
+Speak, and mind your manners.
+I'm not in the mood. Be quick.
+Talk fast, darling. The lantern's lit.
+Hm. If you must.
+Make it worth my while.
+Not you again. Well?
+I'm listening. For now.
+Go on, then. Quickly.
+
+[Greet:Neutral:Guild:RedLantern]
+{in} Welcome to the lantern, stranger.
+Good evening. What brings you?
+Hello, sweetling. Looking for company?
+Greetings. Something I can help with?
+Hello there. Mind the house rules.
+What can I do for you, darling?
+A new face. How nice.
+Good evening. Talk to me.
+Hello, traveller. Long road?
+Welcome. The madam's busy, but I'm not.
+What's your pleasure? Conversation, I mean.
+Hello. You have my attention.
+Ah, a visitor. Yes?
+Greetings. Coin talks, but so do I.
+What brings you to the lantern?
+Good evening, stranger.
+Yes, darling?
+Well met. You look like you've seen some road.
+Welcome. Be at ease.
+Hello. Be at ease, if you like.
+
+[Greet:Happy:Guild:RedLantern]
+Darling! There you are!
+Oh, my favourite visitor!
+Ah, you! The evening just got better.
+Welcome back, love!
+There's my good friend!
+Oh, how lovely to see you!
+You always know when to visit.
+Ah, a friend of the lantern!
+My dear! What news?
+Look who's back!
+Darling, you look wonderful.
+There you are! I missed you.
+Oh, you. Always a pleasure.
+Welcome, welcome, sweetling!
+Ah, my favourite! Talk to me.
+{in} You light up the room, darling.
+My friend! What can I do for you?
+Sweetling! Come, talk with me.
+Welcome, darling!
+Hello, love! A pleasure.
+
+[Greet:Angry:Faction:Fey]
+Mortal. What now?
+Speak quickly, before the moon moves.
+Hmph. What does the mortal want?
+Be brief, little one.
+What is it?
+Your iron smells. Speak.
+Yes? Quickly.
+The glade tolerates you. Barely.
+Speak, and then away.
+You try my patience. Speak.
+
+[Greet:Neutral:Faction:Fey]
+Greetings, mortal.
+Hello, little wanderer.
+The moon brings you. Speak.
+What does the mortal seek?
+Well met, child of iron.
+Hm. A visitor.
+Speak, mortal.
+Yes? I'm listening.
+What brings you to me?
+Greetings, traveller of the short life.
+
+[Greet:Happy:Faction:Fey]
+Ah, a mortal I like! How rare.
+Welcome, sweet mortal!
+The moon smiles on you today.
+Friend! The glade welcomes you.
+How delightful, a friend!
+Ah, my favourite mortal.
+Welcome, welcome, little one!
+You bring the scent of spring.
+Come, mortal friend, speak!
+Bold of you! Walk with me, or talk, if you must.
+
+[Greet:Angry:Faction:Children]
+What do you want?
+I'm playing! What?
+Hmph. Mum says I can talk to you. Barely.
+You're boring. What?
+Hurry up, I'm busy.
+What now?
+Okay, what?
+I'm not telling you anything good.
+You again?
+Make it quick.
+
+[Greet:Neutral:Faction:Children]
+Hi!
+Hello! Who are you?
+Hey, mister! Or missus!
+Hello. Are you an adventurer?
+Hi there!
+What's your name?
+Hello! Want to play?
+Hey! Do you have a sword?
+Hello, stranger!
+Hi! What's that you've got?
+
+[Greet:Happy:Faction:Children]
+Hi! You're back!
+Yay! It's you!
+Hello, hello! Tell me a story!
+Are you here to play?
+You're my favourite!
+Hi! I found a frog!
+Hello! Can I see your sword?
+You came back!
+Hi! Did you slay a dragon?
+Hello, friend!
+
+[Greet:Angry:Faction:Dancers]
+I'm warming up. Quickly.
+Hmph. Speak.
+Be brief, I'm on soon.
+What now?
+Make it quick.
+Yes? I'm busy.
+Talk, then go.
+My feet hurt. What?
+What? Be quick about it.
+You're in my way.
+
+[Greet:Neutral:Faction:Dancers]
+Hello! Enjoying the show?
+Greetings.
+Welcome! Care to watch?
+Hello there.
+What can I do for you?
+Well met.
+Yes? I'm listening.
+Good evening.
+What brings you here?
+Hi! Fine day, isn't it?
+
+[Greet:Happy:Faction:Dancers]
+Oh, it's you! Come watch!
+Welcome, welcome!
+My favourite admirer! Of my art, I mean.
+Hello, friend! Did you see my new step?
+How lovely!
+Friend! Stay for the show!
+Ah, you! Perfect timing.
+Hello, hello!
+You came!
+Welcome back!
+
+[Greet:Angry:Faction:Smiths]
+Mind the sparks. What?
+I'm working. Quick.
+Hmph. What do you want?
+Make it short.
+What now?
+If it's not repairs, be quick.
+Yes? Talk.
+Out with it.
+I've no time for chatter.
+My temper is hot. Speak.
+
+[Greet:Neutral:Faction:Smiths]
+Hail. Need something forged?
+Good day. Repairs?
+What can I make for you?
+Greetings.
+Need a blade sharpened?
+Yes? What is it?
+Well met.
+{in} Hello. Mind the heat.
+Good day. Speak.
+Welcome. What can I do for you?
+
+[Greet:Happy:Faction:Smiths]
+Friend! Got something for you!
+Welcome back! Your blade holds up?
+Good to see you, friend!
+{in} Ah, you! Come warm yourself.
+Hail, friend! What do you need?
+Ha! Good timing!
+Friend! Mind the sparks, and welcome!
+Ah, a welcome face!
+Ha! A good one, there!
+A friend of the craft!
+
+[Greet:Angry:Faction:Questers]
+What? I've a quest.
+Make it quick.
+Hmph. Speak.
+I'm planning my route. What?
+Don't slow me down.
+What now?
+Be brief.
+Yes? Talk fast.
+Out with it.
+I've no time to spare.
+
+[Greet:Neutral:Faction:Questers]
+Well met, adventurer!
+Hail, traveller.
+Greetings. On a quest?
+What brings you here?
+Hello there.
+Need something?
+Good day. Speak.
+Hail!
+Yes? What is it?
+Well met.
+
+[Greet:Happy:Faction:Questers]
+Ha! A fellow adventurer!
+Friend! Any news from the road?
+Well met, comrade!
+Ah, good to see you alive!
+Welcome! I've a tale for you!
+Friend! What can I do?
+Ha! Perfect timing!
+Good to see you, hero!
+Ah, a friend of the road!
+Hail, friend! Fancy some adventure?
+
+[Greet:Angry:Faction:Healers]
+Are you hurt? No? Then quickly.
+Hmph. What?
+Be brief, please.
+What now?
+Make it quick.
+Yes? I'm busy.
+Talk fast.
+Unless it's urgent, keep it short.
+What is it?
+I've others to think of. Speak.
+
+[Greet:Neutral:Faction:Healers]
+Hello. Are you unwell?
+Greetings. Need healing?
+Good day. How can I help?
+Welcome. What ails you?
+Yes? What is it?
+Hello there.
+Well met.
+What brings you?
+How may I help?
+Greetings, traveller.
+
+[Greet:Happy:Faction:Healers]
+Ah, you look well! Good.
+Friend! Welcome.
+Hello! Not hurt, I hope?
+So good to see you healthy!
+Welcome back, friend.
+Ah, a friendly face.
+Hello, hello!
+Friend! How are you feeling?
+Ah, good company.
+Welcome!
+
+[Greet:Angry:Faction:Seneschal]
+You have no appointment. Be brief.
+What is it?
+The household is busy. Speak.
+Hmph. Well?
+Quickly, please.
+Make it short.
+Yes? What now?
+I'll grant you a moment.
+State your business.
+Be quick.
+
+[Greet:Neutral:Faction:Seneschal]
+Good day. Your business?
+{in} Welcome to the court.
+Greetings. How may I assist?
+Yes? State your purpose.
+Well met.
+Do you have an appointment?
+How may I help?
+Welcome.
+Good day.
+What brings you to court?
+
+[Greet:Happy:Faction:Seneschal]
+Ah, a welcome guest!
+Welcome, friend of the court!
+Good to see you again.
+My friend! How may I help?
+Ah, a pleasure, truly.
+Welcome! The household is honoured.
+Ah, you! Splendid.
+Welcome back.
+Ah, a familiar face.
+Friend! A pleasure.
+
+[Greet:Angry:Faction:TempleMissionaries]
+Yes, child? Briefly.
+My mission calls. Speak.
+Hm. What?
+Be quick.
+What now?
+Speak, then.
+I'll hear you. Quickly.
+Yes?
+Make it short.
+Well?
+
+[Greet:Neutral:Faction:TempleMissionaries]
+The gods be with you.
+Blessings, traveller.
+Have you heard the word of the Divines?
+Peace be with you.
+Greetings, child.
+What do you seek?
+Welcome.
+Speak, friend.
+Good day.
+How may I serve?
+
+[Greet:Happy:Faction:TempleMissionaries]
+Blessings upon you, friend!
+The gods smile on this meeting!
+Welcome, child of the Nine!
+Ah, a friend of the faith!
+Peace and joy!
+Friend! The Divines guided you.
+How wonderful!
+Welcome back, friend.
+Blessings!
+Ah, it gladdens me.
+
+[Greet:Angry:Faction:TempleTreasurers]
+I'm counting tithes. Quickly.
+Yes? Briefly.
+Hm. What?
+Unless you're donating, be quick.
+What now?
+Speak.
+Make it short.
+I've accounts to balance.
+Yes? Well?
+Be brief.
+
+[Greet:Neutral:Faction:TempleTreasurers]
+Greetings. A donation, perhaps?
+Good day.
+{in} Welcome to the temple.
+How may I help?
+Blessings.
+Yes? What is it?
+Well met.
+Greetings, traveller.
+What brings you?
+Peace be with you.
+
+[Greet:Happy:Faction:TempleTreasurers]
+Ah, a generous friend!
+Welcome, friend of the temple!
+Blessings upon you!
+Good to see you again.
+Ah, you! Wonderful.
+Friend! Welcome.
+The gods favour you.
+Ah, a pleasure.
+Welcome back!
+Blessings, friend!
+
+[Greet:Angry:Faction:TempleBlessers]
+Yes, child? Quickly.
+Hm. What?
+Speak.
+What now?
+Be brief.
+Well?
+Make it short.
+Yes?
+I'll hear you. Barely.
+I've little time. Briefly.
+
+[Greet:Neutral:Faction:TempleBlessers]
+Blessings upon you.
+Peace be with you.
+Welcome, child.
+May the gods watch over you.
+Greetings.
+What do you seek?
+How may I serve?
+Good day.
+Speak, child.
+Welcome.
+
+[Greet:Happy:Faction:TempleBlessers]
+Blessings, dear friend!
+The gods shine on you!
+Welcome, welcome!
+Ah, a blessed face!
+Peace and joy, friend!
+Friend! Kneel and be blessed!
+How wonderful to see you!
+Welcome back, child.
+Blessings!
+Ah, it gladdens me.
+
+[Greet:Angry:Faction:TempleHealers]
+Are you sick? No? Then briefly.
+The sick come first. What?
+Hm. Speak.
+Be quick.
+What now?
+Make it short.
+Yes?
+I'm busy. Well?
+Speak, child.
+Quickly.
+
+[Greet:Neutral:Faction:TempleHealers]
+Blessings. Are you unwell?
+Welcome. Need healing?
+Peace be with you.
+Greetings, child.
+How may I help?
+What ails you?
+Good day.
+Speak.
+{in} Welcome to the temple.
+Yes?
+
+[Greet:Happy:Faction:TempleHealers]
+Blessings! You look well!
+Friend! Welcome!
+Ah, a healthy face!
+Welcome back, child.
+So good to see you.
+Peace and health to you!
+Friend!
+Ah, wonderful.
+Blessings upon you!
+Welcome!
+
+[Greet:Angry:Faction:Ruler]
+You stand before your ruler. Speak.
+Be brief.
+What is it?
+Hmph. You may speak.
+My patience is limited.
+Well?
+Make it worth my time.
+Speak, subject.
+What now?
+Quickly.
+
+[Greet:Neutral:Faction:Ruler]
+You may approach.
+Speak.
+What brings you before the throne?
+You have our attention.
+State your business.
+Welcome.
+Speak freely.
+Yes?
+What do you seek?
+Welcome. State your business.
+
+[Greet:Happy:Faction:Ruler]
+Ah, our loyal friend! Welcome!
+Welcome, champion of the realm!
+You honour our court.
+Ah, a favourite of the crown!
+Approach, friend!
+Welcome back!
+Our friend returns!
+Splendid! Speak.
+Ah, a welcome sight.
+You are ever welcome here.
+
+[Greet:Angry:Faction:Noble]
+Must I? Very well.
+Be brief.
+What is it?
+Hmph. Speak.
+You may speak. Quickly.
+Well?
+I haven't all day.
+Make it quick.
+What now?
+Speak, then.
+
+[Greet:Neutral:Faction:Noble]
+Good day.
+Greetings.
+You may speak.
+What brings you?
+Welcome.
+Yes?
+How may I help?
+Well met.
+State your business.
+You have my attention.
+
+[Greet:Happy:Faction:Noble]
+Ah, my dear friend!
+A pleasure, truly.
+How delightful!
+My friend! What news?
+Welcome back!
+Ah, good company!
+Splendid!
+You honour me.
+Ah, a friend of the house!
+Welcome! A pleasure.
+
+[Greet:Angry:Faction:Knight]
+Speak. Briefly.
+What is it?
+My duty calls. Be quick.
+Hmph. Well?
+State your business.
+What now?
+Make it short.
+Speak plainly.
+Yes?
+Quickly.
+
+[Greet:Neutral:Faction:Knight]
+Hail, traveller.
+Well met.
+Greetings.
+What do you seek?
+Speak.
+Good day.
+How may I help?
+Hail and well met.
+Welcome.
+Yes?
+
+[Greet:Happy:Faction:Knight]
+Hail, friend! Honour to you!
+Well met, brave one!
+A worthy friend!
+Welcome, comrade!
+Ah, good to see you!
+Hail! What news?
+Friend! Speak freely.
+Well met indeed!
+Ah, valour returns!
+You honour me.
+
+[Greet:Angry:Player:Gender:Male]
+What do you want, %lad?
+Another swaggering man with questions. Fine.
+Talk, mister. Quickly.
+You men are all the same. What?
+Make it quick, %sir.
+Hmph. What is it, fellow?
+
+[Greet:Neutral:Player:Gender:Male]
+Good day, %sir.
+Well met, friend.
+What can I do for you, %sir?
+Greetings, good man.
+Hello, mister. What brings you?
+Aye, friend? Speak.
+
+[Greet:Happy:Player:Gender:Male]
+Good to see you, %lad!
+Ah, a fine fellow! Welcome!
+My good man! What news?
+Welcome, %sir! A pleasure.
+Friend! You're looking strong today.
+Ha! There's a good man!
+
+[Greet:Angry:Player:Gender:Female]
+What do you want, lass?
+Make it quick, madam.
+Hmph. What is it, girl?
+Talk, miss. Quickly.
+A woman with questions. Fine. What?
+Well, lady? Out with it.
+
+[Greet:Neutral:Player:Gender:Female]
+Good day, madam.
+Well met, lass.
+What can I do for you, miss?
+Greetings, my lady.
+Hello, madam. What brings you?
+Yes, lass? Speak.
+
+[Greet:Happy:Player:Gender:Female]
+Good to see you, lass!
+Ah, my lady! Welcome!
+Madam! What a pleasure.
+Welcome, dear lady!
+Friend! You look lovely today.
+Ha! There's a fine woman!
+
+[Greet:Angry:Player:Race:Breton]
+A Breton. Of course. What?
+Spare me the court manners, Breton. Speak.
+Hmph. High Rock sends another.
+What is it, Breton?
+Talk quickly, Breton.
+
+[Greet:Neutral:Player:Race:Breton]
+A Breton! Welcome.
+Greetings, Breton. What brings you?
+Well met, child of High Rock.
+Hello, Breton traveller.
+Ah, a Breton. How may I help?
+
+[Greet:Happy:Player:Race:Breton]
+A Breton friend! Welcome!
+Ah, High Rock's finest!
+My Breton friend! What news?
+Welcome, Breton! Magic in your blood, kindness in your heart.
+Ha! A Breton I actually like!
+
+[Greet:Angry:Player:Race:Redguard]
+A Redguard. What do you want?
+Speak, Redguard. Briefly.
+Hmph. Hammerfell's child.
+What is it, sword-singer?
+Talk quickly, Redguard.
+
+[Greet:Neutral:Player:Race:Redguard]
+Well met, Redguard.
+Greetings, child of Hammerfell.
+Hello, Redguard traveller.
+Ah, a Redguard. What brings you?
+Welcome, warrior of the sands.
+
+[Greet:Happy:Player:Race:Redguard]
+A Redguard friend! Welcome!
+Ah, Hammerfell's finest!
+Friend! May Tava guide you!
+Welcome, sword-singer's kin!
+Ha! A Redguard I'm glad to see!
+
+[Greet:Angry:Player:Race:Nord]
+A Nord. What now?
+Speak, northerner. Quickly.
+Hmph. Skyrim sends another.
+What is it, Nord?
+Talk fast, ice-blood.
+
+[Greet:Neutral:Player:Race:Nord]
+Well met, Nord.
+Greetings, child of Skyrim.
+Hello, northerner.
+Ah, a Nord. What brings you south?
+Welcome, traveller from the north.
+
+[Greet:Happy:Player:Race:Nord]
+A Nord friend! Welcome!
+Ha! Skyrim's finest!
+Friend! Mead later?
+Welcome, northerner! You look hale!
+By Shor, a Nord I like!
+
+[Greet:Angry:Player:Race:DarkElf]
+A Dunmer. What?
+Speak, grey-skin. Briefly.
+Hmph. Morrowind sends another.
+What is it, Dark Elf?
+Talk quickly, Dunmer.
+
+[Greet:Neutral:Player:Race:DarkElf]
+Well met, Dunmer.
+Greetings, child of Morrowind.
+Hello, Dark Elf traveller.
+Ah, a Dunmer. What brings you?
+Welcome, traveller from the east.
+
+[Greet:Happy:Player:Race:DarkElf]
+A Dunmer friend! Welcome!
+Ah, Morrowind's finest!
+Friend! Azura smile on you!
+Welcome, Dark Elf! Good to see you.
+Ha! A Dunmer I'm glad of!
+
+[Greet:Angry:Player:Race:HighElf]
+An Altmer. What now?
+Speak, High Elf. Briefly.
+Hmph. Summerset sends another.
+What is it, golden one?
+Spare me the airs, Altmer. What?
+
+[Greet:Neutral:Player:Race:HighElf]
+Well met, Altmer.
+Greetings, child of Summerset.
+Hello, High Elf.
+Ah, an Altmer. What brings you?
+Welcome, traveller from the isles.
+
+[Greet:Happy:Player:Race:HighElf]
+An Altmer friend! Welcome!
+Ah, Summerset's finest!
+Friend! Your wisdom honours us.
+Welcome, High Elf! Good to see you.
+Ha! An Altmer I actually like!
+
+[Greet:Angry:Player:Race:WoodElf]
+A Bosmer. Hands where I can see them.
+Speak, Wood Elf. Quickly.
+Hmph. Valenwood sends another.
+What is it, little hunter?
+Talk fast, Bosmer.
+
+[Greet:Neutral:Player:Race:WoodElf]
+Well met, Bosmer.
+Greetings, child of Valenwood.
+Hello, Wood Elf.
+Ah, a Bosmer. What brings you?
+Welcome, hunter.
+
+[Greet:Happy:Player:Race:WoodElf]
+A Bosmer friend! Welcome!
+Ah, Valenwood's finest!
+Friend! Hungry? Ha!
+Welcome, Wood Elf! Good to see you.
+Ha! A Bosmer I'm glad of!
+
+[Greet:Angry:Player:Race:Khajiit]
+A Khajiit. Watch my purse.
+Speak, cat. Quickly.
+Hmph. Elsweyr sends another.
+What is it, furball?
+Talk fast, Khajiit.
+
+[Greet:Neutral:Player:Race:Khajiit]
+Well met, Khajiit.
+Greetings, child of Elsweyr.
+Hello, Khajiit.
+Ah, a Khajiit. What brings you?
+Welcome, traveller of the sands.
+
+[Greet:Happy:Player:Race:Khajiit]
+A Khajiit friend! Welcome!
+Ah, Elsweyr's finest!
+Friend! Bright moons to you!
+Welcome, Khajiit! Good to see you.
+Ha! A cat I like!
+
+[Greet:Angry:Player:Race:Argonian]
+An Argonian. What?
+Speak, lizard. Quickly.
+Hmph. Black Marsh sends another.
+What is it, scale-skin?
+Talk fast, Argonian.
+
+[Greet:Neutral:Player:Race:Argonian]
+Well met, Argonian.
+Greetings, child of Black Marsh.
+Hello, Argonian.
+Ah, an Argonian. What brings you?
+Welcome, traveller of the marsh.
+
+[Greet:Happy:Player:Race:Argonian]
+An Argonian friend! Welcome!
+Ah, Black Marsh's finest!
+Friend! The Hist guide you!
+Welcome, Argonian! Good to see you.
+Ha! A lizard I like!
+
+[Greet:Angry:Player:Class:Mage]
+A mage. What do you want?
+Smell of reagents. What?
+Spare me the spells. Speak.
+Make it quick, wizard.
+
+[Greet:Neutral:Player:Class:Mage]
+Greetings, mage.
+Well met, scholar of magic.
+Hello, wizard. What brings you?
+Ah, a spellcaster. Yes?
+
+[Greet:Happy:Player:Class:Mage]
+A mage friend! Welcome!
+Ah, a wise one! What news?
+Welcome, wizard! Any new spells?
+Friend! Magic suits you.
+
+[Greet:Angry:Player:Class:Spellsword]
+Steel and spells. What?
+Speak, spellsword.
+Hmph. What now?
+Make it quick, spellsword.
+
+[Greet:Neutral:Player:Class:Spellsword]
+Greetings, spellsword.
+Well met.
+Hello, warrior-mage.
+Ah, a spellsword. Yes?
+
+[Greet:Happy:Player:Class:Spellsword]
+A spellsword friend! Welcome!
+Ah, blade and spell!
+Welcome, friend!
+Friend! Good to see you armed and arcane.
+
+[Greet:Angry:Player:Class:Battlemage]
+A battlemage. What?
+Speak quickly, battlemage.
+Hmph. War-magic. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Battlemage]
+Greetings, battlemage.
+Well met.
+Hello. What brings you?
+Ah, a battlemage. Yes?
+
+[Greet:Happy:Player:Class:Battlemage]
+A battlemage friend! Welcome!
+Ah, fire and steel!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Sorcerer]
+A sorcerer. What?
+Speak, sorcerer. Briefly.
+Hmph. Daedric ink. What now?
+Make it quick.
+
+[Greet:Neutral:Player:Class:Sorcerer]
+Greetings, sorcerer.
+Well met.
+Hello. What brings you?
+Ah, a sorcerer. Yes?
+
+[Greet:Happy:Player:Class:Sorcerer]
+A sorcerer friend! Welcome!
+Ah, a master of the arcane!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Healer]
+A healer. What?
+Speak, healer. Quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Healer]
+Greetings, healer.
+Well met.
+Hello. What brings you?
+Ah, a healer. Yes?
+
+[Greet:Happy:Player:Class:Healer]
+A healer friend! Welcome!
+Ah, kind hands!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Nightblade]
+A nightblade. What?
+Speak, shadow. Quickly.
+Hmph. What now?
+Make it short, nightblade.
+
+[Greet:Neutral:Player:Class:Nightblade]
+Greetings, nightblade.
+Well met.
+Hello. What brings you out of the shadows?
+Ah, a nightblade. Yes?
+
+[Greet:Happy:Player:Class:Nightblade]
+A nightblade friend! Welcome!
+Ah, a friendly shadow!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Bard]
+A bard. No songs, please. What?
+Speak, bard. Quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Bard]
+Greetings, bard.
+Well met, minstrel.
+Hello. What brings you?
+Ah, a bard. Yes?
+
+[Greet:Happy:Player:Class:Bard]
+Ah, a merry voice!
+Welcome, friend!
+Friend! Good to see you.
+A bard friend! Welcome! What news of the road?
+
+[Greet:Angry:Player:Class:Burglar]
+A burglar. Hands off. What?
+Speak quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Burglar]
+Greetings.
+Well met.
+Hello. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Burglar]
+A friend! Welcome!
+Ah, quick fingers, kind heart!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Rogue]
+A rogue. What?
+Speak quickly, scoundrel.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Rogue]
+Greetings.
+Well met.
+Hello, rogue. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Rogue]
+A rogue friend! Welcome!
+Ah, a charming scoundrel!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Acrobat]
+An acrobat. What?
+Speak quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Acrobat]
+Greetings, acrobat.
+Well met.
+Hello. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Acrobat]
+An acrobat friend! Welcome!
+Ah, nimble one!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Thief]
+A thief. My purse stays. What?
+Speak quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Thief]
+Greetings.
+Well met.
+Hello. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Thief]
+A friend! Welcome!
+Ah, light fingers, good company!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Assassin]
+You've a killer's eyes. What?
+Speak quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Assassin]
+Greetings.
+Well met.
+Hello. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Assassin]
+A friend! Welcome!
+Ah, a dangerous friend!
+Welcome!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Monk]
+A monk. What?
+Speak quickly, monk.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Monk]
+Greetings, monk.
+Well met.
+Hello. What brings you?
+Peace be with you, monk.
+
+[Greet:Happy:Player:Class:Monk]
+A monk friend! Welcome!
+Ah, a calm soul!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Archer]
+An archer. What?
+Speak quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Archer]
+Greetings, archer.
+Well met.
+Hello. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Archer]
+An archer friend! Welcome!
+Ah, a sharp eye!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Ranger]
+A ranger. What?
+Speak quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Ranger]
+Greetings, ranger.
+Well met.
+Hello. What brings you out of the woods?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Ranger]
+A ranger friend! Welcome!
+Ah, a friend of the wilds!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Barbarian]
+A barbarian. What?
+Speak quickly. And don't break anything.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Barbarian]
+Greetings.
+Well met, warrior.
+Hello. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Barbarian]
+A barbarian friend! Welcome!
+Ha! A mighty one!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Warrior]
+A sellsword. What?
+Speak quickly.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Warrior]
+Greetings, warrior.
+Well met.
+Hello. What brings you?
+Yes? What is it?
+
+[Greet:Happy:Player:Class:Warrior]
+A warrior friend! Welcome!
+Ha! A strong arm!
+Welcome, friend!
+Friend! Good to see you.
+
+[Greet:Angry:Player:Class:Knight]
+A knight. What?
+Speak quickly, %sir knight.
+Hmph. What now?
+Make it short.
+
+[Greet:Neutral:Player:Class:Knight]
+Greetings, %sir knight.
+Well met.
+Hello. What brings you?
+Hail, knight.
+
+[Greet:Happy:Player:Class:Knight]
+A knight friend! Welcome!
+Ah, honour walks in!
+Welcome, %sir knight!
+Friend! Good to see you.
+
+[Greet:Angry:Lower:Generic]
+My face is up here. What do you want?
+Eyes up, and make it quick.
+I see where you're looking. Speak, and stop it.
+Charming. Eyes up. What is it?
+Talk to my face, not the rest of me.
+Ugh. Up here. Now, what?
+
+[Greet:Neutral:Lower:Generic]
+Up here, friend. What can I do for you?
+My eyes are higher than that. Yes?
+Looking for something? Try my face. Now, what is it?
+Ahem. Hello to you too.
+Eyes up, please. How can I help?
+I'll pretend I didn't see that. What do you need?
+
+[Greet:Happy:Lower:Generic]
+Like what you see? Eyes up, cheeky.
+Oh, you're bold today! What can I do for you?
+Ha! I saw that. Flattering. Now, what?
+Careful, stranger. I might start looking back.
+Enjoying the view? My face is nice too, you know.
+Cheeky! I like that. What brings you?
+
+[Greet:Angry:Lower:Gender:Male]
+Eyes up, friend. What is it?
+Staring at a man's belt? Odd. What do you want?
+Up here. Talk.
+I see that look. Speak and stop.
+Something on my boots? No? Then eyes up.
+Hmph. Up here, if you please.
+
+[Greet:Neutral:Lower:Gender:Male]
+Up here, friend. What do you need?
+Admiring the armour? It's on sale. Joke. What is it?
+Eyes up. How can I help?
+Hm, wandering eyes. What brings you?
+Face is up here. Yes?
+Ahem. Hello.
+
+[Greet:Happy:Lower:Gender:Male]
+Ha! Like the look of me, eh? What can I do for you?
+Bold one! Up here, though. What is it?
+Flattered, friend! Now, what's on your mind?
+Ha! Eyes up, charmer. What do you need?
+You've good taste. What brings you?
+Hah! Checking out the merchandise? Speak!
+
+[Greet:Angry:Lower:Gender:Female]
+My eyes are up here. What do you want?
+Excuse you. Up here. Now speak.
+I see where you're looking. Make it quick.
+Ugh. Eyes up. What?
+Look at my face when you talk to me.
+Charming. Up here. Well?
+
+[Greet:Neutral:Lower:Gender:Female]
+Up here, if you please. How can I help?
+Eyes up, dear. What is it?
+Ahem. My face is higher. Yes?
+I'll forgive that. What do you need?
+Looking for something? What brings you?
+Hello to you too. Eyes up.
+
+[Greet:Happy:Lower:Gender:Female]
+Like what you see? Eyes up, cheeky.
+Oh my, aren't you forward! What can I do for you?
+Ha! Careful, I might blush. What is it?
+Flattered, really. Now, what brings you?
+Naughty! Eyes up, darling. What do you need?
+You know, most people start with hello. Hello, cheeky.
+
+[Greet:Angry:Lower:Race:Breton]
+My face, Breton manners demand it. What?
+How uncouth. Eyes up. Speak.
+Up here, if you've any breeding. Well?
+I noticed that. Quickly now.
+Eyes up. What do you want?
+Charming. Truly. What?
+
+[Greet:Neutral:Lower:Race:Breton]
+Up here, please. How may I help?
+A wandering gaze. How very common. Yes?
+Eyes up. What brings you?
+Ahem. Hello.
+My face is up here. What is it?
+I'll overlook that. What do you need?
+
+[Greet:Happy:Lower:Race:Breton]
+Oh, such boldness! Breton blood stirs. What can I do for you?
+My, my. Flattering. Eyes up, charmer.
+Ha! At least you have taste. What is it?
+Cheeky! I rather like it. What brings you?
+Careful, I might enchant you back.
+Admiring the craftsmanship? Eyes up, darling.
+
+[Greet:Angry:Lower:Race:Redguard]
+Eyes up, or face my blade. What?
+Look me in the eye. Speak.
+I saw that. Choose your words carefully.
+Up here. What do you want?
+Hmph. Eyes up.
+A warrior looks at the face. What?
+
+[Greet:Neutral:Lower:Race:Redguard]
+Eyes up, friend. What do you seek?
+My face is here. Speak.
+Ahem. What brings you?
+Look at me, not my armour. Yes?
+Up here. How can I help?
+I'll forgive that. Speak.
+
+[Greet:Happy:Lower:Race:Redguard]
+Ha! Bold as a desert storm! What is it?
+Like what you see? Eyes up, charmer.
+Flattering, friend. Speak.
+Ha! At least you're honest. What do you need?
+Careful, I might like you. What brings you?
+Bold! I respect that. Speak.
+
+[Greet:Angry:Lower:Race:Nord]
+Eyes up, soft-belly! What?
+Up here, or I'll put you in a snowbank. Speak.
+I saw that. Talk fast.
+Hmph. Eyes up.
+Face is up here. Well?
+Stop gawking. What?
+
+[Greet:Neutral:Lower:Race:Nord]
+Up here, friend. What do you need?
+Admiring the furs? Ha. What is it?
+Eyes up. Speak.
+Ahem. Hello there.
+Face is higher. Yes?
+Hm. What brings you?
+
+[Greet:Happy:Lower:Race:Nord]
+Ha! Like what you see? Nords are built strong!
+Bold! I like that! What is it?
+Ha! Eyes up, charmer. Mead later?
+By Shor, you're forward! Speak!
+Flattered! What do you need?
+Ha! Enjoying the view, eh?
+
+[Greet:Angry:Lower:Race:DarkElf]
+Eyes up, outlander. What?
+How crude. Up here. Speak.
+I saw that, N'wah. Quickly.
+Hmph. My face. Now.
+Up here. What do you want?
+Charming. Truly. What?
+
+[Greet:Neutral:Lower:Race:DarkElf]
+Eyes up, please. What do you need?
+Ahem. My face is here.
+A wandering gaze. What brings you?
+Up here. Yes?
+I'll ignore that. Speak.
+Hello to you too.
+
+[Greet:Happy:Lower:Race:DarkElf]
+Oh? Bold for an outlander. I like it.
+Like what you see? Eyes up, charmer.
+Ha! Flattering. What is it?
+Careful, I might look back.
+Cheeky. Azura approves, perhaps. Speak.
+Forward, aren't you? What do you need?
+
+[Greet:Angry:Lower:Race:HighElf]
+Eyes up. You're embarrassing yourself.
+How crude. My face. Now.
+I noticed. Speak quickly.
+Up here, lesser one. What?
+Hmph. What do you want?
+Truly uncivilised. What is it?
+
+[Greet:Neutral:Lower:Race:HighElf]
+Up here, please. How may I assist?
+Ahem. My face is higher.
+A wandering gaze. What brings you?
+Eyes up. Yes?
+I'll overlook that. Speak.
+Hello. My face, please.
+
+[Greet:Happy:Lower:Race:HighElf]
+Oh my. How very bold. Flattering, truly.
+Like what you see? Of course you do.
+Ha! At least you appreciate beauty.
+Cheeky. I'll allow it. What is it?
+Admiring Altmeri perfection? Understandable.
+Careful. I might become fond of you.
+
+[Greet:Angry:Lower:Race:WoodElf]
+Eyes up, you! What?
+Up here, or I'll shoot you. Speak.
+I saw that. Quickly.
+Hmph. Face. Up here.
+Stop gawking. What?
+Charming. What do you want?
+
+[Greet:Neutral:Lower:Race:WoodElf]
+Up here, friend! What is it?
+Ahem. Hello there.
+Wandering eyes! What brings you?
+Eyes up. Yes?
+I'll forgive you. Speak.
+Face is up here. What do you need?
+
+[Greet:Happy:Lower:Race:WoodElf]
+Ha! Like what you see? Eyes up, cheeky!
+Bold! I like bold!
+Flattered! What can I do for you?
+Careful, I might pounce. Ha!
+Cheeky! Hungry for something? Ha!
+Oh, you're fun. What is it?
+
+[Greet:Angry:Lower:Race:Khajiit]
+Eyes up, walker! What?
+Khajiit sees that. Speak quickly.
+Hmph. Up here.
+Stop staring. What?
+Khajiit's face is up here. Well?
+Rude. What do you want?
+
+[Greet:Neutral:Lower:Race:Khajiit]
+Up here, walker. What is it?
+Khajiit notices. What do you need?
+Eyes up, friend.
+Hm. What brings you?
+Khajiit's eyes are up here.
+Hello to you too.
+
+[Greet:Happy:Lower:Race:Khajiit]
+Like what you see, walker? Khajiit is flattered!
+Bold! Khajiit purrs.
+Ha! Eyes up, charmer.
+Khajiit likes this one. What is it?
+Cheeky walker! Speak.
+This one is flattered. What do you need?
+
+[Greet:Angry:Lower:Race:Argonian]
+Eyes up, warm-skin. What?
+I see that. Speak quickly.
+Hmph. Up here.
+Stop staring. What?
+My face is up here.
+Strange and rude. What?
+
+[Greet:Neutral:Lower:Race:Argonian]
+Up here, warm-skin. What is it?
+I notice. What do you need?
+Eyes up, friend.
+What brings you?
+My eyes are up here.
+Hello to you too.
+
+[Greet:Happy:Lower:Race:Argonian]
+Like what you see? I'm flattered!
+Bold warm-skin! I like it.
+Ha! Eyes up, charmer.
+My scales shine for you. What is it?
+Cheeky! Speak.
+I am pleased. What do you need?
+
+[Greet:Angry:Lower:Race:Orc]
+Eyes up, soft one! What?
+Up here, or I break you. Speak.
+I saw that. Talk fast.
+Hmph. Face. Up here.
+Stop gawking. What?
+Grr. What you want?
+
+[Greet:Neutral:Lower:Race:Orc]
+Up here. What you need?
+Hm. Wandering eyes. Speak.
+Eyes up. What is it?
+Face is up here.
+What brings you?
+Hm. Hello.
+
+[Greet:Happy:Lower:Race:Orc]
+Ha! Like strong orc? Eyes up, charmer!
+Bold! I like bold!
+Ha! Flattered! What you need?
+Careful, I might like you back!
+Cheeky! Speak!
+Ha! Good taste!
+
+[Greet:Angry:Lower:Social:Commoners]
+Oi! Eyes up! What?
+I'm a working person, not a show. What?
+Up here! What do you want?
+I saw that. Quickly.
+Ugh. What?
+Stop gawping. What?
+
+[Greet:Neutral:Lower:Social:Commoners]
+Eyes up, friend. What is it?
+Ahem. What can I do for you?
+Up here. Yes?
+I'll pretend I didn't see. What?
+Hello. Face is here.
+What brings you?
+
+[Greet:Happy:Lower:Social:Commoners]
+Ha! Like what you see? Cheeky!
+Oh, you! Eyes up! What is it?
+Flattered, I'm sure! What do you need?
+Naughty! What brings you?
+Careful, my mum's watching! Ha!
+Cheeky! I like you.
+
+[Greet:Angry:Lower:Social:Merchants]
+Not for sale. Eyes up. Speak.
+I saw that. Buying or leering?
+Up here. What do you want?
+Hmph. What?
+Hmph. That is not for the likes of you. Eyes up. What?
+Keen eyes, but on the wrong thing. What?
+
+[Greet:Neutral:Lower:Social:Merchants]
+Eyes up, friend. Buying?
+Ahem. Up here. Yes?
+{in} Looking for something? Try the shelves.
+Hello. Face is here.
+What brings you?
+What can I do for you? Eyes elsewhere, please.
+
+[Greet:Happy:Lower:Social:Merchants]
+Like the merchandise? Not for sale, cheeky!
+Flattered! Now, what are you buying?
+For you, a discount on flattery. What is it?
+Ha! Eyes up, charmer. What'll it be?
+Ha! Looking for something, are we?
+Cheeky! What do you need?
+
+[Greet:Angry:Lower:Social:Scholars]
+Most unscholarly. Up here. Speak.
+I noticed. Quickly.
+Hmph. Face. What?
+Eyes up. What do you want?
+Distracting. And rude. What?
+I'm not for sale. Eyes up. What?
+
+[Greet:Neutral:Lower:Social:Scholars]
+Eyes up, please. A question?
+Ahem. My face is here.
+A wandering gaze. What brings you?
+Up here. Yes?
+I'll overlook it. Ask away.
+Hello to you too.
+
+[Greet:Happy:Lower:Social:Scholars]
+Oh! How bold. I may need to write about this.
+Like what you see? Fascinating.
+Ha! Flattering. What is it?
+Cheeky! I find you intriguing.
+My, my. A study of your own? Ha!
+Careful, I might take notes on you.
+
+[Greet:Angry:Lower:Social:Nobility]
+How dare you. Eyes up. Speak.
+Lower your eyes. To my face. What?
+I noticed, wretch. Quickly.
+Hmph. Up here.
+Such vulgarity. What?
+Eyes up, peasant.
+
+[Greet:Neutral:Lower:Social:Nobility]
+Up here, please. What do you seek?
+Ahem. My face, if you please.
+A wandering gaze. What brings you?
+Eyes up. You may speak.
+I'll overlook it. Speak.
+Hello. My face.
+
+[Greet:Happy:Lower:Social:Nobility]
+Oh my! How daring. I'm flattered.
+Like what you see? Of course you do.
+Ha! Bold for a commoner. I rather like it.
+Cheeky! Do go on.
+Careful, I might invite you to court.
+My, my. What can I do for you, charmer?
+
+[Greet:Angry:Lower:Social:Underworld]
+Eyes up, or lose them. What?
+I saw that. Talk.
+Up here. What d'you want?
+Hmph. Stop gawking.
+Careful where you look. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Social:Underworld]
+Eyes up, friend. What's the word?
+Hm. Wandering eyes. What d'you need?
+Up here. Speak.
+Face is here. Yes?
+I'll let that slide. Talk.
+What brings you?
+
+[Greet:Happy:Lower:Social:Underworld]
+Ha! Like what you see? Cheeky.
+Bold! I like bold.
+Ha! Flattered. What's up?
+Careful, I might steal your heart. Ha!
+Cheeky! Speak.
+You've good taste. What d'you need?
+
+[Greet:Angry:Lower:Guild:FightersGuild]
+Eyes up, recruit! What?
+Up here, or we spar. Speak.
+I saw that. Quickly.
+Hmph. Face. What?
+Stop gawking at my armour. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:FightersGuild]
+Eyes up, friend. Contract?
+Admiring the armour? What is it?
+Up here. Yes?
+Ahem. Hello.
+Face is here. What do you need?
+What brings you?
+
+[Greet:Happy:Lower:Guild:FightersGuild]
+Ha! Like the muscles? Eyes up, charmer!
+Bold! I like a fighter with nerve!
+Flattered! Sparring later? Ha!
+Cheeky! What do you need?
+Ha! Careful, I bite.
+Enjoying the view? Earned it in training!
+
+[Greet:Angry:Lower:Guild:MagesGuild]
+Eyes up. I'm not a specimen. What?
+My robes are not for study. Speak.
+I noticed. Quickly.
+Hmph. Up here.
+Eyes up. What do you want?
+Rude. What?
+
+[Greet:Neutral:Lower:Guild:MagesGuild]
+Eyes up, please. A question of magic?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll overlook it. Speak.
+Hello to you too.
+
+[Greet:Happy:Lower:Guild:MagesGuild]
+Oh! Bewitched already? Ha!
+Like what you see? Must be my charm spell.
+Flattered! What is it?
+Cheeky! I may have to study you.
+My, my. A spell of your own, perhaps?
+Careful, I'm enchanting. Literally.
+
+[Greet:Angry:Lower:Guild:HolyOrder]
+Eyes up, child. That is sinful. What?
+The gods see that. Speak.
+Up here. What do you want?
+Hmph. Lift your eyes.
+I noticed. Quickly.
+Lift your gaze. Well?
+
+[Greet:Neutral:Lower:Guild:HolyOrder]
+Eyes up, child. What do you seek?
+Ahem. My face is here.
+Lift your eyes. How may I serve?
+Up here. Yes?
+I'll forgive that. Speak.
+Blessings. Eyes up.
+
+[Greet:Happy:Lower:Guild:HolyOrder]
+Oh my! Dibella would approve. Ha!
+Such boldness! The gods blush. What is it?
+Flattered, child. Now, what?
+Cheeky! I'll pray for you. Fondly.
+My, my. Eyes up, charmer.
+Ha! Even the faithful like a compliment.
+
+[Greet:Angry:Lower:Guild:KnightlyOrder]
+Eyes up, knave. What?
+Look a knight in the eye. Speak.
+I saw that. Quickly.
+Hmph. Up here.
+Chivalry demands better. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:KnightlyOrder]
+Eyes up, friend. What do you seek?
+Admiring the armour? What is it?
+Up here. Yes?
+Ahem. Hello.
+Face is here. Speak.
+What brings you?
+
+[Greet:Happy:Lower:Guild:KnightlyOrder]
+Ha! Like the armour? Eyes up, charmer!
+Bold! A knight respects boldness.
+Flattered! What do you need?
+Cheeky! I might duel for your favour.
+Ha! Careful, I'm sworn. Mostly.
+Enjoying the view? Well earned.
+
+[Greet:Angry:Lower:Guild:ThievesGuild]
+Eyes up, or lose your purse. What?
+Casing me? Eyes up. Speak.
+I saw that. Quickly.
+Hmph. Up here.
+Stop gawking. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:ThievesGuild]
+Eyes up, friend. What's the job?
+Wandering eyes. What do you need?
+Up here. Speak.
+Face is here. Yes?
+I'll let it slide. Talk.
+What brings you?
+
+[Greet:Happy:Lower:Guild:ThievesGuild]
+Ha! Like what you see? I'll steal your heart.
+Bold! I like bold.
+Flattered! What's the job?
+Cheeky! Speak.
+Careful, I've light fingers. Ha!
+You've good taste. What d'you need?
+
+[Greet:Angry:Lower:Guild:DarkBrotherhood]
+Eyes up. You don't want my attention.
+Look at my face. Remember it. What?
+I saw that. Speak.
+Hmph. Up here.
+Careful where you look.
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:DarkBrotherhood]
+Eyes up. What do you seek?
+Hm. Wandering eyes. Speak.
+Up here. Yes?
+Face is here.
+I'll let that pass. Speak.
+What brings you?
+
+[Greet:Happy:Lower:Guild:DarkBrotherhood]
+Hm. Bold. I like that. Dangerous, but I like it.
+Like what you see? Most don't live to say so.
+Flattering. What is it?
+Cheeky. You amuse me.
+Careful, I might grow fond of you.
+Ha. Good taste. Speak.
+
+[Greet:Angry:Lower:Guild:Bards]
+Eyes up, darling. What?
+The music comes from up here. Speak.
+I saw that. Quickly.
+Hmph. Up here.
+Rude! What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:Bards]
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll forgive you. Speak.
+Hello to you too.
+Eyes up, darling. What can I do for you?
+
+[Greet:Happy:Lower:Guild:Bards]
+Like what you see? I'll write you a ballad!
+Ooh, bold! I adore bold!
+Ha! Flattered, darling! What is it?
+Cheeky! You inspire me.
+Ha! Eyes up, charmer. Or don't.
+Careful, darling, I remember my admirers.
+
+[Greet:Angry:Lower:Guild:Necromancers]
+Eyes up. I'm not a corpse. What?
+Look at my face, living one. Speak.
+I noticed. Quickly.
+Hmph. Up here.
+Rude. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:Necromancers]
+Eyes up. What do you seek?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll overlook it. Speak.
+Hello, living one.
+
+[Greet:Happy:Lower:Guild:Necromancers]
+Hm. Bold. I prefer my admirers alive, it turns out.
+Flattering. What is it?
+Cheeky. You amuse me.
+Careful, I might keep you.
+Ha. Speak, charmer.
+Like what you see? Rare, in my line.
+
+[Greet:Angry:Lower:Guild:Witches]
+Eyes up, dearie. What?
+Up here, or I hex you. Speak.
+I saw that. Quickly.
+Hmph. Up here.
+Rude! What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:Witches]
+Eyes up, dearie. What do you need?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll forgive you. Speak.
+Hello, dearie.
+
+[Greet:Happy:Lower:Guild:Witches]
+Like what you see, dearie? Ha!
+Ooh, bold! The coven would approve.
+Ha! Flattered! What is it?
+Cheeky! Want a love potion? Ha!
+Careful, dearie, I bewitch.
+Ha! Eyes up, charmer. Or not.
+
+[Greet:Angry:Lower:Guild:Archaeologists]
+Eyes up. I'm not an artefact. What?
+Study the ruins, not me. Speak.
+I noticed. Quickly.
+Hmph. Up here.
+Rude. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Guild:Archaeologists]
+Eyes up, please. A question?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll overlook it. Speak.
+Hello to you too.
+
+[Greet:Happy:Lower:Guild:Archaeologists]
+Oh! Found something worth excavating? Ha!
+Like what you see? A rare find, I know.
+Flattered! What is it?
+Cheeky! I might catalogue you.
+Careful, I dig deep. Ha!
+Ha! Eyes up, charmer.
+
+[Greet:Angry:Lower:Faction:Fey]
+Mortal eyes are so rude. What?
+Up here, little one. Speak.
+I saw that. Quickly.
+Hmph. My face.
+Rude mortal. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Fey]
+Eyes up, mortal. What do you seek?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll forgive you. Speak.
+Hello, little one.
+
+[Greet:Happy:Lower:Faction:Fey]
+Like what you see, mortal? Everyone does.
+Ha! Flattered, sweet mortal!
+Cheeky! I might keep you for a century.
+Careful, mortal, Fey charm is a trap. A lovely one.
+Ha! Eyes up. Or don't. I'm fabulous.
+Ooh, bold! Come, walk with me!
+
+[Greet:Angry:Lower:Faction:Dancers]
+Not that kind of show. Speak.
+I saw that. Quickly.
+Hmph. Up here.
+Rude! What?
+Eyes up. Well?
+Eyes up, please. What?
+
+[Greet:Neutral:Lower:Faction:Dancers]
+Eyes up, please. Enjoying the show?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll forgive you. Speak.
+Hello to you too.
+
+[Greet:Happy:Lower:Faction:Dancers]
+Like what you see? Years of practice, darling!
+Ooh, bold! Shall I twirl for you?
+Ha! Flattered! What is it?
+Cheeky! Come watch the show.
+Careful, I'm flexible. Ha!
+Ha! Eyes up, charmer.
+
+[Greet:Angry:Lower:Faction:Smiths]
+Eyes up, or the sparks get you. What?
+Up here. Speak.
+I saw that. Quickly.
+Hmph. Face.
+Rude. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Smiths]
+Eyes up, friend. Repairs?
+Admiring the apron? What is it?
+Up here. Yes?
+Ahem. Hello.
+Face is here. What do you need?
+What brings you?
+
+[Greet:Happy:Lower:Faction:Smiths]
+{in} Bold! Hot in here, isn't it? Ha!
+Flattered! What do you need?
+Ha! Like what you see? Eyes up, charmer!
+Cheeky! I'll give you a compliment for it.
+Ha! Strong build, eh?
+Enjoying the view? Eyes up!
+
+[Greet:Angry:Lower:Faction:Questers]
+Eyes up, I'm not loot. What?
+Up here. Speak.
+I saw that. Quickly.
+Hmph. Face.
+Rude. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Questers]
+Eyes up, friend. Quest?
+Admiring the gear? What is it?
+Up here. Yes?
+Ahem. Hello.
+Face is here. What do you need?
+What brings you?
+
+[Greet:Happy:Lower:Faction:Questers]
+Ha! Like what you see? Adventuring keeps me fit!
+Flattered! What do you need?
+Cheeky! I like your nerve.
+Ha! Careful, I'm a handful.
+Enjoying the view? Well earned in the dungeons.
+Bold! Join my party? Ha!
+
+[Greet:Angry:Lower:Faction:Healers]
+Eyes up. I'm not your patient. What?
+Up here. Speak.
+I saw that. Quickly.
+Hmph. Face.
+Rude. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Healers]
+Eyes up, please. Unwell?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll forgive you. Speak.
+Hello to you too.
+
+[Greet:Happy:Lower:Faction:Healers]
+Like what you see? Your pulse is racing. Ha!
+Ooh, bold! I prescribe more of that.
+Ha! Flattered! What is it?
+Cheeky! Need a check-up?
+Ha! Eyes up, charmer.
+Careful, my bedside manner is excellent.
+
+[Greet:Angry:Lower:Faction:Seneschal]
+{in} Eyes up, in the lord's house. What?
+Decorum, please. Speak.
+I noticed. Quickly.
+Hmph. Up here.
+Improper. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Seneschal]
+Eyes up, please. Your business?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll overlook it. Speak.
+Hello to you too.
+
+[Greet:Happy:Lower:Faction:Seneschal]
+Oh my! Most improper. And flattering.
+Like what you see? The household is impressed.
+Ha! Flattered. What is it?
+Cheeky! I'll put you on the guest list.
+Careful, I keep records. Ha!
+My, my. Eyes up, charmer.
+
+[Greet:Angry:Lower:Faction:TempleMissionaries]
+Eyes up, child. That is sinful. What?
+The gods see that. Speak.
+Up here. What?
+Hmph. Lift your gaze.
+I noticed. Quickly.
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:TempleMissionaries]
+Eyes up, child. What do you seek?
+Ahem. My face is here.
+Lift your eyes. How may I serve?
+Up here. Yes?
+I'll forgive that. Speak.
+Blessings. Eyes up.
+
+[Greet:Happy:Lower:Faction:TempleMissionaries]
+Oh my! A convert to beauty, are you?
+Such boldness! The gods blush.
+Flattered, child. Now, what?
+Cheeky! I'll pray for you. Fondly.
+My, my. Eyes up, charmer.
+Ha! Even missionaries like a compliment.
+
+[Greet:Angry:Lower:Faction:TempleTreasurers]
+Eyes up. That costs a tithe. What?
+Up here. Speak.
+I noticed. Quickly.
+Hmph. Lift your gaze.
+Rude. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:TempleTreasurers]
+Eyes up, please. A donation?
+Ahem. My face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+I'll forgive that. Speak.
+Blessings. Eyes up.
+
+[Greet:Happy:Lower:Faction:TempleTreasurers]
+Like what you see? Donations welcome. Ha!
+Ooh, bold! The coffers approve.
+Ha! Flattered! What is it?
+Cheeky! That look is worth a tithe.
+Careful, I count everything.
+Ha! Eyes up, charmer.
+
+[Greet:Angry:Lower:Faction:TempleBlessers]
+Eyes up, child. What?
+The gods see that. Speak.
+Up here. What?
+Hmph. Lift your gaze.
+I noticed. Quickly.
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:TempleBlessers]
+Eyes up, child. A blessing?
+Ahem. My face is here.
+Lift your eyes. How may I serve?
+Up here. Yes?
+I'll forgive that. Speak.
+Blessings. Eyes up.
+
+[Greet:Happy:Lower:Faction:TempleBlessers]
+Oh my! Blessed with boldness, are you?
+Such nerve! Dibella smiles.
+Flattered, child. Now, what?
+Cheeky! I'll bless you twice.
+My, my. Eyes up, charmer.
+Ha! The gods made me well, didn't they?
+
+[Greet:Angry:Lower:Faction:TempleHealers]
+Eyes up. I'm a priestess, not a patient. What?
+The gods see that. Speak.
+Up here. What?
+Hmph. Lift your gaze.
+I noticed. Quickly.
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:TempleHealers]
+Eyes up, child. Unwell?
+Ahem. My face is here.
+Lift your eyes. How may I help?
+Up here. Yes?
+I'll forgive that. Speak.
+Blessings. Eyes up.
+
+[Greet:Happy:Lower:Faction:TempleHealers]
+Oh my! Your heart races, child. Ha!
+Such boldness! Mara would blush.
+Flattered! Now, what?
+Cheeky! I'll tend to you personally.
+My, my. Eyes up, charmer.
+Ha! Healthy appetite, I see.
+
+[Greet:Angry:Lower:Faction:Ruler]
+Eyes up, subject! What?
+You gaze upon the crown. Speak.
+I saw that. Quickly.
+Hmph. Lower your eyes. To my face.
+Insolent. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Ruler]
+Eyes up. You may speak.
+Ahem. Your ruler's face is here.
+Wandering eyes. What brings you?
+Up here. Yes?
+We'll overlook it. Speak.
+Your ruler is up here.
+
+[Greet:Happy:Lower:Faction:Ruler]
+Oh? Bold, to look at your ruler so. We are flattered.
+Like what you see? So does the realm.
+Ha! Flattered. Speak.
+Cheeky subject! We like you.
+Careful, we might make you a royal favourite.
+My, my. Eyes up, charmer.
+
+[Greet:Angry:Lower:Faction:Noble]
+How dare you. Eyes up. What?
+Lower your eyes to my face. Speak.
+I noticed, wretch. Quickly.
+Hmph. Up here.
+Vulgar. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Noble]
+Up here, please. What do you seek?
+Ahem. My face, if you please.
+Wandering eyes. What brings you?
+Eyes up. You may speak.
+I'll overlook it. Speak.
+Hello. My face.
+
+[Greet:Happy:Lower:Faction:Noble]
+Oh my! How daring. I'm flattered.
+Like what you see? Naturally.
+Ha! Bold. I rather like it.
+Cheeky! Do go on.
+Careful, I might invite you to my estate.
+My, my. What can I do for you, charmer?
+
+[Greet:Angry:Lower:Faction:Knight]
+Eyes up, knave. What?
+Look a knight in the eye. Speak.
+I saw that. Quickly.
+Hmph. Up here.
+Chivalry demands better. What?
+Eyes up. Well?
+
+[Greet:Neutral:Lower:Faction:Knight]
+Eyes up, friend. What do you seek?
+Admiring the armour? What is it?
+Up here. Yes?
+Ahem. Hello.
+Face is here. Speak.
+What brings you?
+
+[Greet:Happy:Lower:Faction:Knight]
+Ha! Like the armour? Eyes up, charmer!
+Bold! A knight respects boldness.
+Flattered! What do you need?
+Cheeky! I might duel for your favour.
+Ha! Careful, I'm sworn. Mostly.
+Enjoying the view? Well earned.
+
+[Greet:Angry:Lower:Guild:RedLantern]
+Looking's not free, sweetling. What?
+Eyes up until you've paid. Speak.
+That stare costs ten septims. Well?
+I saw that. Coin first, then gawking.
+The view's for paying clients. What?
+Up here, cheapskate. What do you want?
+Stop drooling and talk.
+Pay or look away. What is it?
+You can't afford that look. What?
+Eyes up, unless your purse is full.
+Hmph. Staring again? What?
+Rude. Speak.
+
+[Greet:Neutral:Lower:Guild:RedLantern]
+Like the merchandise? Prices on request.
+Eyes up, darling, the negotiation happens here.
+Looking is free today. Talking too. What do you need?
+Up here, sweetling. What can I do for you?
+Ahem. Hello to you too, darling.
+I see you've found what you came for. Now, what is it?
+Seen something you like? Most do.
+The view's nice, isn't it? What brings you?
+Eyes up, love. Then tell me what you want.
+Mm, wandering eyes. What's your pleasure?
+Admiring the view? I don't blame you.
+Staring? Take your time. Then talk.
+
+[Greet:Happy:Lower:Guild:RedLantern]
+Like what you see, darling? There's more where that came from.
+Ooh, someone's hungry tonight!
+Cheeky! Keep looking, sweetling. I don't mind.
+Careful, darling, staring like that gets you into trouble. The fun kind.
+Ha! Your eyes are writing promises. Can you keep them?
+Look all you like, love. Touching is extra.
+Mm, enjoying the view? I'm enjoying you enjoying it.
+Bold! I adore bold. Come closer.
+Darling, if you keep looking like that, I'll have to charge you. Or not.
+Oh my, aren't you eager! What can I do for you?
+Mm, you know exactly what you want. I like that.
+Mm, I love an admirer with good taste.
+
+[Greet:Angry:Lower:Player:Gender:Male]
+Men. Always looking where they shouldn't. What?
+Eyes up, %lad. Speak.
+Typical man. Up here. Well?
+
+[Greet:Neutral:Lower:Player:Gender:Male]
+Eyes up, %sir. What can I do for you?
+Ahem. Up here, good man.
+Wandering eyes, mister. What is it?
+
+[Greet:Happy:Lower:Player:Gender:Male]
+Ha! Like what you see, handsome?
+Ooh, a bold one! Eyes up, %lad. Or don't.
+Cheeky man! I like that. What brings you?
+
+[Greet:Angry:Lower:Player:Gender:Female]
+Even from a woman, that look is too much. What?
+Eyes up, lass. Speak.
+Bold, aren't you, madam? Up here. Well?
+
+[Greet:Neutral:Lower:Player:Gender:Female]
+Eyes up, madam. What can I do for you?
+Ahem. Up here, lass.
+Wandering eyes, miss. What is it?
+
+[Greet:Happy:Lower:Player:Gender:Female]
+Ha! Like what you see, lovely?
+Ooh, a bold lady! I'm flattered.
+Cheeky lass! I like that. What brings you?
+
+[Greet:Angry:Lower:Player:Race:Breton]
+Bretons. All lace, no manners. Eyes up.
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:Breton]
+Eyes up, Breton. What is it?
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:Breton]
+A Breton with taste! Flattered.
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Race:Redguard]
+Is that how Redguards look at people? Eyes up.
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:Redguard]
+Eyes up, Redguard. Speak.
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:Redguard]
+Ha! A bold Redguard! I like it.
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Race:Nord]
+Put your eyes back in your skull, Nord. What?
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:Nord]
+Eyes up, Nord. What do you need?
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:Nord]
+Ha! A Nord with an appetite!
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Race:DarkElf]
+Keep those red eyes up, Dunmer. What?
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:DarkElf]
+Eyes up, Dunmer. Speak.
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:DarkElf]
+A Dunmer with good taste! Flattered.
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Race:HighElf]
+For an Altmer, you stare like a peasant. What?
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:HighElf]
+Eyes up, Altmer. What is it?
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:HighElf]
+An Altmer appreciating beauty? Naturally!
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Race:WoodElf]
+Hungry, Bosmer? Eyes up. What?
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:WoodElf]
+Eyes up, Wood Elf. Speak.
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:WoodElf]
+Ha! A hungry-eyed Bosmer! Cheeky!
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Race:Khajiit]
+Keep those slitted eyes up, cat. What?
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:Khajiit]
+Eyes up, Khajiit. Speak.
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:Khajiit]
+Ha! A purring admirer! Cheeky cat!
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Race:Argonian]
+Is that lizard staring at me? Eyes up. What?
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:Argonian]
+Eyes up, Argonian. Speak.
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:Argonian]
+Ha! A charming lizard! Who knew?
+Like what you see? Eyes up, cheeky.
+
+[Greet:Angry:Lower:Player:Class:Mage]
+Studying anatomy, mage? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Mage]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Mage]
+Bewitched, wizard? Ha!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Spellsword]
+Eyes on your sword, spellsword.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Spellsword]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Spellsword]
+A spellsword with good taste!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Battlemage]
+Surveying the field, battlemage? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Battlemage]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Battlemage]
+Ha! A battlemage with an eye for beauty!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Sorcerer]
+A sorcerer's leer. Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Sorcerer]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Sorcerer]
+Ooh, a sorcerer with taste!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Healer]
+Eyes up. Speak.
+Diagnosing something, healer? Eyes up.
+
+[Greet:Neutral:Lower:Player:Class:Healer]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Healer]
+Checking my health, healer? Ha!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Nightblade]
+Sneaking a look, nightblade? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Nightblade]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Nightblade]
+Ha! A nightblade with a wandering eye!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Bard]
+Writing a bawdy song, bard? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Bard]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Bard]
+Write me a love song, bard! Ha!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Burglar]
+Casing me, burglar? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Burglar]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Burglar]
+Trying to steal a look? Ha! Cheeky!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Rogue]
+Eyes up, scoundrel.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Rogue]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Rogue]
+A charming rogue! Ha!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Acrobat]
+Eyes up, acrobat.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Acrobat]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Acrobat]
+Ha! Flip for me, acrobat!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Thief]
+Stealing a look, thief? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Thief]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Thief]
+Stole a look, did you? Ha! Keep it.
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Assassin]
+Measuring me for a coffin? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Assassin]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Assassin]
+A dangerous admirer! Ha!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Monk]
+So much for your discipline, monk. Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Monk]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Monk]
+Ha! Broke your vows already, monk?
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Archer]
+Aiming low, archer? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Archer]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Archer]
+Ha! Good aim, archer!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Ranger]
+Tracking something, ranger? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Ranger]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Ranger]
+Ha! A wild one, ranger!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Barbarian]
+Typical barbarian. Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Barbarian]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Barbarian]
+Ha! A hungry barbarian!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Warrior]
+Eyes on your enemies, warrior.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Warrior]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Warrior]
+Ha! A warrior with taste!
+Cheeky! What brings you?
+
+[Greet:Angry:Lower:Player:Class:Knight]
+Is that chivalry, %sir knight? Eyes up.
+Eyes up. Speak.
+
+[Greet:Neutral:Lower:Player:Class:Knight]
+Ahem. Eyes up. What is it?
+Up here, please.
+
+[Greet:Happy:Lower:Player:Class:Knight]
+Ha! A gallant admirer, %sir knight!
+Cheeky! What brings you?

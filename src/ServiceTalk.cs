@@ -1,0 +1,442 @@
+// Conversation Mode v0.44.0: services in the dialogue (user, 2026-12-17: "integrating the lower buttons for services
+// into dialogue"). The NPC's service popup stays hidden; its services are one more sentence path of the one list:
+// "Could you..." > "repair my gear?" / "rent me a room for..." > "three nights at 45 gold?". Only what this NPC really
+// offers (the popup's own buttons). The NPC answers first (mood, archetype, faction, race... variants), then the
+// service window opens. NPCs who dismissed you today or are brushing you off refuse. Lines: ServiceLines.txt
+// (keys in dialogue/ContextKeys.md "v0.44 SERVICES"); built-in wording below when the files have nothing.
+
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using DaggerfallConnect.Arena2;
+using DaggerfallWorkshop;
+using DaggerfallWorkshop.Game;
+using DaggerfallWorkshop.Game.Entity;
+using DaggerfallWorkshop.Game.Formulas;
+using DaggerfallWorkshop.Game.Guilds;
+using DaggerfallWorkshop.Game.Serialization;
+using DaggerfallWorkshop.Game.UserInterfaceWindows;
+using DaggerfallWorkshop.Utility;
+
+namespace ConversationMode
+{
+    public partial class ConversationModeMain
+    {
+        // [Polite, Normal, Blunt]. Polite/Normal leads are questions, so their rows end "?"; Blunt rows end ".".
+        static readonly string[] SvcLead = { "Would you be so kind as to...", "Could you...", "I want you to..." };
+        static readonly Dictionary<string, string[]> SvcRows = new Dictionary<string, string[]>
+        {
+            { "Food",           new[] { "bring me something to eat and drink?", "get me something to eat and drink?", "get me something to eat and drink." } },
+            { "Join",           new[] { "let me join your ranks?", "let me join up?", "sign me up." } },
+            { "Repair",         new[] { "see to repairs on my gear?", "repair my gear?", "fix my gear." } },
+            { "Sell",           new[] { "look over what I have to sell?", "buy some things off me?", "buy what I'm selling." } },
+            { "Buy",            new[] { "show me your wares?", "show me what you have for sale?", "show me your wares." } },
+            { "Banking",        new[] { "see to my banking?", "help me with my banking?", "handle my banking." } },
+            { "Summon",         new[] { "summon a daedra lord on my behalf?", "summon a daedra for me?", "summon a daedra for me." } },
+            { "Training",       new[] { "instruct me in your skills?", "train me?", "train me." } },
+            { "Identify",       new[] { "identify an item for me?", "identify something for me?", "identify something for me." } },
+            { "Donate",         new[] { "accept a donation?", "take a donation?", "take my donation." } },
+            { "CureDisease",    new[] { "cure what ails me?", "cure my sickness?", "cure me." } },
+            { "BuyPotions",     new[] { "sell me some potions?", "sell me potions?", "sell me potions." } },
+            { "MakePotions",    new[] { "help me brew a potion?", "mix me a potion?", "mix me a potion." } },
+            { "BuySpells",      new[] { "teach me some spells?", "sell me spells?", "sell me spells." } },
+            { "MakeSpells",     new[] { "help me craft a spell?", "make me a spell?", "make me a spell." } },
+            { "BuyMagicItems",  new[] { "show me your enchanted wares?", "sell me magic items?", "sell me magic items." } },
+            { "MakeMagicItems", new[] { "enchant an item for me?", "enchant something for me?", "enchant something for me." } },
+            { "SellMagicItems", new[] { "buy some enchanted items from me?", "buy my magic items?", "buy my magic items." } },
+            { "Teleport",       new[] { "send me somewhere by magic?", "teleport me?", "teleport me." } },
+            { "Spymaster",      new[] { "share what your spies have heard?", "tell me what your spies know?", "tell me what your spies know." } },
+            { "BuySoulgems",    new[] { "sell me some soul gems?", "sell me soul gems?", "sell me soul gems." } },
+            { "ReceiveArmor",   new[] { "grant me the armour my rank allows?", "give me my armour?", "hand over my armour." } },
+            { "ReceiveHouse",   new[] { "grant me the house my rank allows?", "give me my house?", "hand over my house." } },
+            // v0.48.4 kinds for other mods' services (writer rows in ServiceLines.txt; these are the built-in fallbacks)
+            { "LeaveGuild",     new[] { "release me from my membership?", "let me leave the guild?", "let me out of the guild." } },
+            { "Commission",     new[] { "make something to order for me?", "take an order from me?", "take my order." } },
+            { "Recharge",       new[] { "recharge an item of mine?", "recharge something for me?", "recharge this." } },
+            { "Upgrade",        new[] { "improve some of my gear?", "upgrade my gear?", "upgrade my gear." } },
+            { "Travel",         new[] { "arrange passage for me?", "get me passage somewhere?", "get me passage." } },
+            { "Hire",           new[] { "find me someone to hire?", "let me hire some help?", "find me a hireling." } },
+            { "Heal",           new[] { "tend to my wounds?", "heal me?", "heal me." } },
+            { "Bless",          new[] { "give me a blessing?", "bless me?", "bless me." } },
+            { "Craft",          new[] { "craft something for me?", "make me something?", "make me something." } },
+            { "PayFine",        new[] { "let me settle my fines?", "let me pay off my fines?", "take my fine money." } },
+            { "Stable",         new[] { "see to a horse for me?", "sort me out with a horse?", "get me a horse." } },
+            { "Custom",         new[] { "let me use your %label service?", "let me use your %label service?", "let me use your %label service." } },
+        };
+        static readonly string[] SvcRoom = { "let me have a room for...", "rent me a room for...", "give me a room for..." };
+        static readonly string[] SvcRoomMore = { "let me keep my room for...", "keep my room for...", "keep my room for..." };
+        static readonly int[] RoomDays = { 1, 2, 3, 7, 14 };
+        static readonly string[] RoomNew = { "one night", "two nights", "three nights", "a week", "two weeks" };
+        static readonly string[] RoomMore = { "one more night", "two more nights", "three more nights", "another week", "another two weeks" };
+
+        static readonly Dictionary<string, string> SvcReplyBuiltIn = new Dictionary<string, string>
+        {
+            { "Angry", "Fine. Be quick about it." }, { "Neutral", "Very well." }, { "Happy", "Of course, gladly." },
+        };
+        static readonly Dictionary<string, string> SvcRefuseBuiltIn = new Dictionary<string, string>
+        {
+            { "Angry", "I'm not doing anything for you today." }, { "Neutral", "Not today. Ask someone else." }, { "Happy", "Not today, I'm afraid." },
+        };
+
+        // Kind of a service row, from the popup button and, for "serviceButton", the popup's service value.
+        static string ServiceKind(object popup, string buttonField)
+        {
+            switch (buttonField)
+            {
+                case "roomButton": return "Room";
+                case "foodButton": return "Food";
+                case "joinButton": return "Join";
+                case "repairButton": return "Repair";
+                case "sellButton": return "Sell";
+                case "summonButton": return "Summon";
+                case "questButton": return "Quest";
+            }
+            try
+            {
+                Type t = popup.GetType();
+                FieldInfo svcF = FindField(t, "service") ?? FindField(t, "currentService");
+                object v = svcF != null ? svcF.GetValue(popup) : null;
+                if (v == null) return "Custom";
+                if (svcF.Name == "currentService")
+                {
+                    FieldInfo npcF = FindField(t, "merchantNPC");
+                    StaticNPC npc = npcF != null ? npcF.GetValue(popup) as StaticNPC : null;
+                    if (npc != null && Services.HasCustomMerchantService(npc.Data.factionID)) return "Custom";
+                    string m = v.ToString();
+                    return m == "Sell" ? "Buy" : m == "Banking" ? "Banking" : "Custom";
+                }
+                string n = v.ToString();
+                if (n == "BuySpellsMages") return "BuySpells";
+                if (n == "DaedraSummoning") return "Summon";
+                if (n == "Quests") return "Quest";
+                return SvcRows.ContainsKey(n) ? n : "Custom";
+            }
+            catch { return "Custom"; }
+        }
+
+        // ---- Shown in the main menu? ----
+        public static bool ServiceLeadShown()
+        {
+            if (Instance == null || Instance.servicePopup == null || !Instance.serviceTalkOpened) return false;
+            foreach (ServiceEntry e in CurrentServices)
+                if (!e.Quest && !e.FollowUp) return true;
+            return false;
+        }
+
+        // v0.48.6: wording for menu rows/headers built in code: [Menu:<Name>:<Tone>] lines, else the built-in sentence.
+        static readonly Dictionary<string, string> menuSaid = new Dictionary<string, string>();
+        static string menuNpc;
+        public static string MenuSay(string name, int tone, string[] fallback, bool lead)
+        {
+            // cached per NPC (headers ask for it every frame; the wording must not change while the menu is open)
+            SocialContext c = Social.Current;
+            string npc = c != null && c.Npc != null ? c.Npc.Key : "";
+            if (npc != menuNpc) { menuSaid.Clear(); menuNpc = npc; }
+            string k = name + "|" + tone;
+            string s;
+            if (menuSaid.TryGetValue(k, out s)) return s;
+            s = SvcFill(SvcSay("Menu:" + name, tone, fallback, lead), tone, -1, null);
+            if (c != null) menuSaid[k] = s;
+            return s;
+        }
+
+        public static string ServiceLeadText(int tone)
+        {
+            return SvcFill(SvcSay("Service:Lead", tone, SvcLead, true), tone, -1, null);
+        }
+
+        // v0.46.0: Web.txt [First:ServiceMood] (own number Mood = the window's -1/0/1 mood; Refused = refused talk).
+        static string SvcMood()
+        {
+            int mood;
+            Disposition(out mood);
+            string b = Refused ? "Angry" : mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
+            return Web.FirstWord("ServiceMood", Social.Current, b, null, -1, null,
+                new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Mood", mood } }) ?? b;
+        }
+
+        // v0.48.4: why the NPC holds a grudge today (for the refusal line): busted staring, dismissed, refused, silent.
+        static string GrudgeReason()
+        {
+            SocialContext c = Social.Current;
+            string b = c != null && c.Silent ? "Silent" : c != null && c.Npc != null && c.Npc.Dismissed > 0 ? "Dismissed"
+                : c != null && c.Npc != null && c.Npc.Busted > 0 ? "Busted" : Refused ? "Refused" : "None";
+            string r = c != null ? (Web.FirstWord("GrudgeReason", c, b) ?? b) : b;   // Web.txt [First:GrudgeReason]
+            return r == "None" ? null : r;
+        }
+        static readonly Dictionary<string, string> SvcRefuseWhy = new Dictionary<string, string>
+        {
+            { "Busted:Angry", "Not after the way you looked at me. You get nothing from me today." },
+            { "Busted:Neutral", "After the way you stared at me? No. Not today." },
+            { "Busted:Happy", "You stared at me like that and still want my help? Not today." },
+            { "Dismissed:Angry", "I already sent you off once today. I'm doing nothing for you." },
+            { "Dismissed:Neutral", "I sent you off once today already. Come back tomorrow." },
+            { "Dismissed:Happy", "I've already sent you on your way today. Tomorrow, maybe." },
+            { "Refused:Angry", "I don't do business with people I can't stand. Not today." },
+            { "Refused:Neutral", "I don't care for you enough to help you today." },
+            { "Refused:Happy", "I'm not in the mood to help you today." },
+            { "Silent:Angry", "No. I'm done talking to you." },
+            { "Silent:Neutral", "No. I'm done talking for today." },
+            { "Silent:Happy", "No. I've said all I'll say today." },
+        };
+
+        // v0.46.0: Web.txt [Group:ServiceGrudge] (refused, silent treatment, dismissed today = no services).
+        static bool SvcGrudge()
+        {
+            SocialContext c = Social.Current;
+            bool b = Refused || (c != null && (c.Silent || (c.Npc != null && c.Npc.Dismissed > 0)));
+            return c != null ? Web.Is("ServiceGrudge", c, b) : b;
+        }
+
+        static ContextualResponses.Ev SvcEv()
+        {
+            SocialContext c = Social.Current;
+            if (c == null || c.Npc == null) return null;
+            return new ContextualResponses.Ev { K = ContextualResponses.Kind.Refused, C = c };
+        }
+
+        // Player wording: file line for the tone (validated against the sentence rule), else the built-in.
+        static string SvcSay(string key, int tone, string[] fallback, bool lead)
+        {
+            string fb = fallback[Mathf.Clamp(tone, 0, fallback.Length - 1)];
+            ContextualResponses.Ev e = SvcEv();
+            if (e == null) return fb;
+            string s = ContextualResponses.Say(e, key, tone, fallback);
+            bool ok = lead ? ContextualResponses.LeadValid(s) : ContextualResponses.Valid(s);
+            return ok ? s : fb;
+        }
+
+        // NPC line "<key>:<Kind>:<Mood>", then "<generic>:<Mood>", with the usual variants; else the built-in.
+        static string SvcReply(string specific, string generic, string fallback)
+        {
+            ContextualResponses.Ev e = SvcEv();
+            if (e == null) return fallback;
+            return ContextualResponses.Find(e, ev => ev != null && specific != null ? specific : generic, -1, fallback);
+        }
+
+        static string SvcFill(string s, int tone, int gold, ServiceEntry entry)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            if (s.StartsWith("%address")) { string f = SvcFill(s.Substring(8), tone, gold, entry); string a = SvcFill("%address", tone, gold, entry); if (a.Length == 0) { f = f.TrimStart(',', ' '); a = f.Length > 0 ? f.Substring(0, 1) : ""; f = f.Length > 0 ? f.Substring(1) : ""; } return (a.Length > 0 ? char.ToUpperInvariant(a[0]) + a.Substring(1) : "") + f; }   // a lead may open with the address
+            if (entry != null)
+            {
+                // v0.48.4 (writer): %label = the button label exactly as shown (no article, case kept).
+                s = s.Replace("%label", (entry.Label ?? "").Trim().TrimEnd('.', '!', '?', ':'));
+                s = s.Replace("%service", Txt.NoCaps(entry.Label ?? "").ToLowerInvariant());
+            }
+            ContextualResponses.Ev e = SvcEv();
+            if (e != null) return ContextualResponses.Fill(e, s, tone, gold);
+            if (gold >= 0) s = s.Replace("%gold", gold + " gold");
+            return s.Replace("%address, ", "").Replace(", %address", "").Replace("%address", "");
+        }
+
+        // ---- The step ----
+        public void OpenServices()
+        {
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null || servicePopup == null) return;
+            int tone = lay.ToneIndex();
+            var frags = new List<string> { SvcSay("Service:Lead", tone, SvcLead, true) };
+            var rows = new List<ConversationLayout.ResponseRow>();
+            foreach (ServiceEntry e in CurrentServices)
+            {
+                if (e.Quest) continue;
+                ServiceEntry entry = e;
+                string kind = entry.Kind ?? "Custom";
+                if (kind == "Room")
+                {
+                    string mid = RoomMid(tone);
+                    rows.Add(Row(SvcFill(ContextualResponses.RowText(mid), tone, -1, entry), true, () => OpenRoomStep(entry, With(frags, mid))));
+                    continue;
+                }
+                string[] fb;
+                if (!SvcRows.TryGetValue(kind, out fb)) fb = SvcRows["Custom"];
+                string frag = SvcSay("Service:" + kind, tone, fb, false);
+                rows.Add(Row(SvcFill(ContextualResponses.RowText(frag), tone, -1, entry), false, () => SpeakService(entry, With(frags, frag), -1, 0)));
+            }
+            if (rows.Count == 0) return;
+            ServiceStep(lay, rows, frags, null, () => { lay.ClearResponseRows(); });
+        }
+
+        static ConversationLayout.ResponseRow Row(string label, bool opens, Action act)
+        {
+            return new ConversationLayout.ResponseRow { Labels = new[] { label, label, label }, Act = act, Opens = opens };
+        }
+
+        void ServiceStep(ConversationLayout lay, List<ConversationLayout.ResponseRow> rows, List<string> frags, ServiceEntry entry, Action back)
+        {
+            int tone = lay.ToneIndex();
+            if (!ConversationLayout.CategoriesLeft)
+                rows.Add(new ConversationLayout.ResponseRow { Labels = RowBack, Act = back });
+            string head = ConversationLayout.Lead(ContextualResponses.HeaderText(SvcFill(ContextualResponses.JoinSentence(frags, false), tone, -1, entry)));
+            lay.SetResponseRows(rows, true, ConversationLayout.CategoriesLeft ? new[] { head, head, head } : null, back);
+            lay.ServiceRows = true;   // v0.46.3: the contextual-response tick cleared these the next frame (lead did nothing)
+            lay.OnOtherChoice = null;
+            Log("Services step: {0} row(s), '{1}'.", rows.Count, head);
+        }
+
+        string RoomMid(int tone)
+        {
+            bool rented = CurrentRoom() != null;
+            string mid = SvcSay(rented ? "Service:RoomMore" : "Service:Room", tone, rented ? SvcRoomMore : SvcRoom, false);
+            if (!mid.TrimEnd().EndsWith("...")) mid = (rented ? SvcRoomMore : SvcRoom)[Mathf.Clamp(tone, 0, 2)];
+            return mid;
+        }
+
+        static RoomRental_v1 CurrentRoom()
+        {
+            try
+            {
+                PlayerEntity pe = GameManager.Instance.PlayerEntity;
+                pe.RemoveExpiredRentedRooms();
+                int mapId = GameManager.Instance.PlayerGPS.CurrentLocation.MapTableData.MapId;
+                int key = GameManager.Instance.PlayerEnterExit.BuildingDiscoveryData.buildingKey;
+                return pe.GetRentedRoom(mapId, key);
+            }
+            catch { return null; }
+        }
+
+        static bool FreeRooms()
+        {
+            try { return GameManager.Instance.GuildManager.GetGuild(FactionFile.GuildGroups.KnightlyOrder).FreeTavernRooms(); }
+            catch { return false; }
+        }
+
+        int RoomPrice(int days)
+        {
+            if (FreeRooms()) return 0;
+            int quality = 0;
+            try
+            {
+                FieldInfo bf = servicePopup != null ? FindField(servicePopup.GetType(), "buildingData") : null;
+                if (bf != null) quality = ((PlayerGPS.DiscoveredBuilding)bf.GetValue(servicePopup)).quality;
+            }
+            catch { }
+            return FormulaHelper.CalculateTradePrice(FormulaHelper.CalculateRoomCost(days), quality, false);
+        }
+
+        void OpenRoomStep(ServiceEntry entry, List<string> frags)
+        {
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null) return;
+            int tone = lay.ToneIndex();
+            bool rented = CurrentRoom() != null;
+            bool free = FreeRooms();
+            string end = tone == 2 ? "." : "?";
+            var rows = new List<ConversationLayout.ResponseRow>();
+            for (int i = 0; i < RoomDays.Length; i++)
+            {
+                int days = RoomDays[i];
+                int price = RoomPrice(days);
+                string frag = (rented ? RoomMore[i] : RoomNew[i]) + (free ? "" : " at %gold") + end;
+                rows.Add(Row(SvcFill(frag, tone, price, entry), false, () => SpeakService(entry, With(frags, frag), days, price)));
+            }
+            ServiceStep(lay, rows, frags, entry, () => OpenServices());
+        }
+
+        // The player says the whole sentence; the NPC answers; the service runs after the answer.
+        void SpeakService(ServiceEntry entry, List<string> frags, int days, int price)
+        {
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null || entry == null) return;
+            int tone = lay.ToneIndex();
+            string said = SvcFill(ContextualResponses.JoinSentence(frags, false), tone, price, entry);
+            lay.ClearResponseRows();
+            entry.SaidAs = said;
+            string mood = SvcMood();
+            string kind = entry.Kind ?? "Custom";
+            if (SvcGrudge())
+            {
+                lay.AddPlayerLine(said);
+                Log("Service '{0}' refused: the NPC holds a grudge today.", entry.Label);
+                // v0.48.4 (user: "heh. fine. not for you" - what does that mean?): the refusal names its reason first
+                // ([Service:Refuse:<Busted|Dismissed|Refused|Silent>:<Mood>]), then the plain mood lines.
+                string why = GrudgeReason();
+                string line = why != null ? SvcReply(null, "Service:Refuse:" + why + ":" + mood, null) : null;
+                if (string.IsNullOrEmpty(line) && why != null) { string b; if (SvcRefuseWhy.TryGetValue(why + ":" + mood, out b)) line = b; }
+                if (string.IsNullOrEmpty(line)) line = SvcReply(null, "Service:Refuse:" + mood, SvcRefuseBuiltIn[mood]);
+                Log("Service '{0}' refused: reason {1}.", entry.Label, why ?? "-");
+                SayLines(SplitSpeech(SvcFill(line, tone, -1, entry)), null);
+                return;
+            }
+            if (kind == "Room")
+            {
+                lay.AddPlayerLine(said);
+                RentInConversation(entry, days, price, mood, tone);
+                return;
+            }
+            if (TryJoinInConversation(servicePopup, entry)) return;
+            string refusal = ServiceRefusal(servicePopup, entry);
+            lay.AddPlayerLine(said);
+            if (refusal != null)
+            {
+                Log("Service '{0}' refused in conversation: {1}", entry.Label, refusal);
+                SayLines(SplitSpeech(refusal), null);
+                return;
+            }
+            string reply = SvcFill(SvcReply("Service:Reply:" + kind + ":" + mood, "Service:Reply:" + mood, SvcReplyBuiltIn[mood]), tone, -1, entry);
+            Log("Service '{0}' ({1}) asked in the sentence path; it opens after the answer.", entry.Label, kind);
+            SayLines(SplitSpeech(reply), () => RunService(entry));
+        }
+
+        void RentInConversation(ServiceEntry entry, int days, int price, string mood, int tone)
+        {
+            DaggerfallPopupWindow popup = servicePopup;
+            RoomRental_v1 room = CurrentRoom();
+            int already = 0;
+            if (room != null)
+                already = Mathf.Max(0, (int)(((long)room.expiryTime - (long)DaggerfallUnity.Instance.WorldTime.Now.ToSeconds()) / DaggerfallDateTime.SecondsPerDay));
+            string line;
+            if (days + already > 350)
+                line = SvcReply(null, "Service:Room:TooLong", "That's far too long to keep a room.");
+            else
+            {
+                bool free = FreeRooms();
+                PlayerEntity pe = GameManager.Instance.PlayerEntity;
+                if (!free && pe.GetGoldAmount() < price)
+                    line = SvcReply(null, "Service:NoGold:" + mood, "You don't have %gold.");
+                else if (!InvokeRent(popup, room, days))
+                    line = SvcReply(null, "Service:Reply:" + mood, SvcReplyBuiltIn[mood]);
+                else
+                {
+                    if (!free && price > 0)
+                    {
+                        pe.DeductGoldAmount(price);
+                        ConversationLayout.Meta("Paid " + price + " gold", ConversationLayout.MetaGold);
+                    }
+                    ConversationLayout.Meta("Room rented for " + (days + already) + (days + already == 1 ? " day" : " days"), ConversationLayout.MetaInfo);
+                    line = free ? SvcReply(null, "Service:Room:Free", "No charge for a knight of your order.")
+                                : SvcReply(null, "Service:Room:Done:" + mood, "The room is yours.");
+                    Log("Rented a room in conversation: {0} day(s) for {1} gold{2}.", days, price, free ? " (free, knightly order)" : "");
+                }
+            }
+            SayLines(SplitSpeech(SvcFill(line, tone, price, entry)), null);
+        }
+
+        // Rents through the tavern window's own RentRoom (so mods that override it still run): fields set first.
+        static bool InvokeRent(DaggerfallPopupWindow popup, RoomRental_v1 room, int days)
+        {
+            if (popup == null) return false;
+            try
+            {
+                Type t = popup.GetType();
+                FieldInfo rf = FindField(t, "rentedRoom"), df = FindField(t, "daysToRent");
+                MethodInfo m = null;
+                for (Type x = t; x != null && m == null; x = x.BaseType)
+                    m = x.GetMethod("RentRoom", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, Type.EmptyTypes, null);
+                if (rf == null || df == null || m == null) return false;
+                rf.SetValue(popup, room);
+                df.SetValue(popup, days);
+                m.Invoke(popup, null);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[ConversationMode] Room rental in conversation failed: " + ex.Message);
+                return false;
+            }
+        }
+
+    }
+}

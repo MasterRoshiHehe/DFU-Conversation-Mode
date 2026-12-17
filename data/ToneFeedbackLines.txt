@@ -1,0 +1,284 @@
+# Conversation Mode - ToneFeedbackLines.txt (skill check readouts after a Polite or Blunt question).
+# Short narrator lines about how the NPC took the player's tone, shown as the immersive readout. Gender-neutral (they/them), no props or places.
+# Format: [Tone:<Polite|Blunt>:<Win|Lose>] plus variant keys appended (Social:<x>, guild group, Temple, RedLantern, ...), one per line, same loader as the other line files.
+# Polite = Etiquette check, Blunt = Streetwise check. The plain "Skill: Passed/Failed" readout needs no lines.
+
+[Tone:Polite:Win]
+Your manners win them over.
+Your courtesy puts them at ease.
+Your polite words find a warm hearing.
+They warm to your good manners.
+Your graceful words are well received.
+Your respect is noticed and appreciated.
+Your civility softens their mood.
+They respond kindly to your courtesy.
+Your etiquette leaves a good impression.
+Your gentle approach pays off.
+They seem pleased by your good breeding.
+Your politeness opens a door.
+
+[Tone:Polite:Lose]
+Your courtesy rings hollow.
+Your manners fall flat.
+They seem unmoved by your politeness.
+Your polished words sound forced.
+Your respect goes unnoticed.
+Your courtesy irritates rather than pleases.
+They find your manners stiff and tiresome.
+Your etiquette misses its mark.
+Your politeness is taken for weakness.
+Your gentle words land badly.
+They seem unimpressed by your manners.
+Your attempt at charm falls short.
+
+[Tone:Blunt:Win]
+Your bluntness cuts through. They respect it.
+Your directness earns a grudging nod.
+They appreciate a plain-spoken sort.
+Your straight talk lands well.
+Your boldness impresses them.
+They respond to your no-nonsense manner.
+Your frankness wins some respect.
+Your streetwise tone hits the right note.
+They like that you speak your mind.
+Your sharp tongue earns you a smile.
+They seem relieved by your honesty.
+Your hard edge works in your favour.
+
+[Tone:Blunt:Lose]
+Your bluntness lands badly.
+Your rudeness offends them.
+Your tone sours the mood.
+They bristle at your harsh words.
+Your directness is taken as insolence.
+Your sharp tongue costs you goodwill.
+They find your manner offensive.
+Your bluntness backfires.
+Your hard words fall on cold ears.
+They take your frankness as a slight.
+Your streetwise swagger rubs them the wrong way.
+Your bold approach turns them cold.
+
+[Tone:Polite:Win:Social:Nobility]
+Your breeding is noted with approval.
+They approve of your refined manner.
+
+[Tone:Polite:Lose:Social:Nobility]
+They find your manners beneath their station.
+Your attempt at refinement amuses them, and not kindly.
+
+[Tone:Blunt:Win:Social:Nobility]
+They are briefly taken aback, then intrigued.
+Your boldness impresses them in spite of themselves.
+
+[Tone:Blunt:Lose:Social:Nobility]
+They are scandalised by your tone.
+Your coarseness is thoroughly noted.
+
+[Tone:Polite:Win:Social:Merchants]
+Your courtesy is good for business.
+They value a polite customer.
+
+[Tone:Polite:Lose:Social:Merchants]
+Your politeness will not lower any price.
+They have heard better flattery.
+
+[Tone:Blunt:Win:Social:Merchants]
+They respect a plain bargainer.
+Your straight talk earns a nod of respect.
+
+[Tone:Blunt:Lose:Social:Merchants]
+They do not like being pushed.
+Your tone costs you goodwill, and likely a bargain.
+
+[Tone:Polite:Win:Social:Scholars]
+Your courtesy pleases a mind that values civility.
+They appreciate a well-mannered inquirer.
+
+[Tone:Polite:Lose:Social:Scholars]
+They find your courtesy superficial.
+Your politeness is lost on them.
+
+[Tone:Blunt:Win:Social:Scholars]
+They find your directness refreshing.
+They value a straight question.
+
+[Tone:Blunt:Lose:Social:Scholars]
+They find your manner crude.
+Your tone grates on a scholar's ear.
+
+[Tone:Polite:Win:Social:Commoners]
+Your kindness is welcome and noticed.
+They are touched by your courtesy.
+
+[Tone:Polite:Lose:Social:Commoners]
+They distrust fine words from a stranger.
+Your manners seem put on.
+
+[Tone:Blunt:Win:Social:Commoners]
+They like a plain talker.
+Your straight words suit them well.
+
+[Tone:Blunt:Lose:Social:Commoners]
+They don't take kindly to being bullied.
+Your harshness frightens them.
+
+[Tone:Polite:Win:Social:Underworld]
+They find your manners oddly refreshing.
+A smile tugs at their lips. They like you.
+
+[Tone:Polite:Lose:Social:Underworld]
+They think your manners soft, and maybe a mark.
+They see through the courtesy.
+
+[Tone:Blunt:Win:Social:Underworld]
+They recognise a kindred spirit.
+Your hard talk earns their respect.
+
+[Tone:Blunt:Lose:Social:Underworld]
+They are not impressed by hard talk. They've heard worse.
+They answer your edge with a colder one.
+
+[Tone:Polite:Win:ThievesGuild]
+Your manners disarm their wariness.
+They relax, just a little.
+
+[Tone:Polite:Lose:ThievesGuild]
+They distrust a smooth tongue.
+They take your politeness for a ploy.
+
+[Tone:Blunt:Win:ThievesGuild]
+They like a person who does not waste words.
+Your boldness earns a sly nod.
+
+[Tone:Blunt:Lose:ThievesGuild]
+Your boldness reads as a threat to them.
+They bristle at being pushed.
+
+[Tone:Polite:Win:DarkBrotherHood]
+Your composure impresses them.
+They study you, and something in them eases.
+
+[Tone:Polite:Lose:DarkBrotherHood]
+They find your civility irrelevant.
+Politeness means little to them.
+
+[Tone:Blunt:Win:DarkBrotherHood]
+Your lack of fear is noted.
+They respect your nerve.
+
+[Tone:Blunt:Lose:DarkBrotherHood]
+Your tone is unwise. They remember it.
+They go very still. That cannot be good.
+
+[Tone:Polite:Win:MagesGuild]
+Your respect for learning is noticed.
+They approve of your measured words.
+
+[Tone:Polite:Lose:MagesGuild]
+They find your manner shallow.
+Your words fail to impress a keen mind.
+
+[Tone:Blunt:Win:MagesGuild]
+They respect a pointed question.
+Your clarity is welcomed.
+
+[Tone:Blunt:Lose:MagesGuild]
+They find your tone beneath consideration.
+Your bluntness irks them.
+
+[Tone:Polite:Win:FightersGuild]
+They appreciate the respect, rare as it is.
+Your courtesy catches them pleasantly off guard.
+
+[Tone:Polite:Lose:FightersGuild]
+They take your politeness for softness.
+They grunt, unimpressed.
+
+[Tone:Blunt:Win:FightersGuild]
+They like a person who speaks plainly.
+Your bluntness earns an approving grunt.
+
+[Tone:Blunt:Lose:FightersGuild]
+They are not a person to be spoken to so.
+They square their shoulders, unimpressed.
+
+[Tone:Polite:Win:KnightlyOrder]
+Your courtesy honours you in their eyes.
+They approve of your respect.
+
+[Tone:Polite:Lose:KnightlyOrder]
+They find your courtesy lacking in sincerity.
+They are unmoved by your manners.
+
+[Tone:Blunt:Win:KnightlyOrder]
+They appreciate a frank word.
+Honest bluntness pleases them.
+
+[Tone:Blunt:Lose:KnightlyOrder]
+They take your tone as an insult to their honour.
+Your manner offends their sense of honour.
+
+[Tone:Polite:Win:Temple]
+Your reverence is noticed with kindness.
+They bless your respectful manner.
+
+[Tone:Polite:Lose:Temple]
+They doubt your sincerity.
+Your words ring false to them.
+
+[Tone:Blunt:Win:Temple]
+They value honesty above polish.
+Your plain words earn a small smile.
+
+[Tone:Blunt:Lose:Temple]
+They are pained by your tone.
+Your bluntness shows little respect for their calling.
+
+[Tone:Polite:Win:RedLantern]
+Your charm is received with a smile.
+They enjoy your manners.
+
+[Tone:Polite:Lose:RedLantern]
+They have heard sweeter words.
+Your charm is not working on them.
+
+[Tone:Blunt:Win:RedLantern]
+They like a person who knows what they want.
+Your boldness amuses them.
+
+[Tone:Blunt:Lose:RedLantern]
+They are not amused by your manner.
+Your tone leaves them cold.
+
+[Tone:Polite:Win:Bards]
+Your manners are music to their ears.
+They enjoy a well-turned phrase.
+
+[Tone:Polite:Lose:Bards]
+They have heard finer speeches.
+Your phrasing is flat and dull to them.
+
+[Tone:Blunt:Win:Bards]
+They like a bold voice.
+Your plain talk makes a good tale.
+
+[Tone:Blunt:Lose:Bards]
+Your tone is out of tune with them.
+Your boldness leaves them cold.
+
+[Tone:Polite:Win:Orsinium]
+They take your respect as strength.
+They approve of your honour.
+
+[Tone:Polite:Lose:Orsinium]
+They take your politeness for weakness.
+They are unimpressed by your words.
+
+[Tone:Blunt:Win:Orsinium]
+They like a person who speaks plainly.
+Your frankness is a form of strength.
+
+[Tone:Blunt:Lose:Orsinium]
+They take your tone as a challenge.
+They do not suffer being spoken to so.

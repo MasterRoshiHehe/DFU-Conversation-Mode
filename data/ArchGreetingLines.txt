@@ -1,0 +1,2093 @@
+# ArchGreetingLines.txt - archetype greetings for Conversation Mode
+# Keys: [Greet:<Angry|Neutral|Happy>:Arch:<Archetype>] and [Greet:<Mood>:Arch:<Archetype>:Race:<Race>].
+# Archetypes: Innocent Everyman Hero Outlaw Explorer Creator Ruler Magician Lover Caregiver Jester Sage.
+# Races: Breton Redguard Nord DarkElf HighElf WoodElf Khajiit Argonian Orc. Voice rules: ArchetypeVoices.md.
+# Lookup: Royal/deity/guild > Arch+Race > Arch > the other keys (70%). Placeholders as in GreetingLines.txt.
+
+[Greet:Angry:Arch:Caregiver]
+I'm disappointed in you. Truly.
+You should be ashamed. Well? What is it?
+After all I've done. Fine, speak.
+I worry about folk like you. Even when you vex me.
+You look a fright, as usual. What do you need?
+Don't make me scold you twice.
+I'm not angry, I'm... well, I am. What?
+Mind your manners, and speak.
+You've been fighting again, haven't you?
+Shame on you. What is it?
+I'm angry with you, and still I worry. Speak.
+Don't think a sweet word will fix it.
+Look at you. A mess, as always.
+You'll be the death of me. What?
+I'll scold you properly later. Speak.
+You never listen. What do you need?
+I'm cross, dear. Very cross.
+Behave yourself this time.
+Hmph. You've some explaining to do.
+Well? What trouble now?
+
+[Greet:Neutral:Arch:Caregiver]
+Hello, dear. Have you eaten today?
+Oh, you look tired. Is everything all right?
+Greetings. Are you hurt? You look worn.
+Hello. Can I help you with anything?
+Gods keep you, traveller. Are you well?
+Hello there. You're keeping warm on the roads, I hope?
+Oh, hello. Do you need anything at all?
+Good day, dear. What can I do for you?
+Hello, dear. Are you warm enough?
+Oh, you look worn out. Speak.
+Greetings, love. Are you hurt?
+Hello. Have you slept at all?
+Good day, dear. Anything you need?
+Oh, you poor thing. Long journey?
+Hello, love. Take a moment, catch your breath.
+Greetings. Is someone looking after you?
+Hello there. You look pale, dear.
+Oh, hello. Mind you keep safe out there.
+Good day. Have you had something hot today?
+Hello, dear. What troubles you?
+
+[Greet:Happy:Arch:Caregiver]
+Oh, it's you! Come, let me look at you.
+There you are, dear. I was worried.
+Hello, love. You look better than last time.
+You're safe! Thank the gods.
+Welcome back. Have you been looking after yourself?
+My favourite traveller. How are you, truly?
+Oh, hello! You've a bit of colour in your cheeks today.
+There you are. What can I do for you, dear?
+There you are! I was so worried.
+Oh, my dear, you're well!
+Come, let me look at you. Good.
+Hello, love! You look healthier.
+My favourite soul returns!
+You're safe! The gods heard me.
+Hello, dear. I've been praying for you.
+Oh, I'm so glad you're here.
+Welcome back, love. Anything you need?
+You've been eating, I hope?
+Hello, dear heart.
+There's my brave one. Welcome.
+
+[Greet:Angry:Arch:Creator]
+You've interrupted a good thought. I hope it's worth it.
+Hmph. Whatever it is, say it properly.
+I can't think with you glaring at me. What?
+Sloppy manners, sloppy words. Try again.
+I've no patience for clumsy folk today.
+Well? Don't mumble.
+You ruin things just by standing there. What do you want?
+Speak, and be quick about it. I've ideas going stale.
+You've broken my concentration. Satisfied?
+Clumsy, careless, rude. What do you want?
+I had a perfect idea. It's gone now.
+You look at things without seeing them.
+Hmph. You. Speak.
+Do you destroy everything you touch?
+I've no patience for crude folk today.
+Speak properly or not at all.
+My muse fled when you arrived.
+What? Can't you see I'm thinking?
+You spoil everything beautiful.
+Make it worth my while, for once.
+
+[Greet:Neutral:Arch:Creator]
+Hello. Sorry, my head's full of plans. What is it?
+Greetings. Have you ever made something with your own hands?
+Hm? Oh, hello. What do you need?
+Good day. You have an interesting face, if you don't mind me saying.
+Hello. So few things are made well these days, don't you find?
+Ah, a visitor. Tell me, what do you think makes a thing beautiful?
+Yes? I'm listening, mostly.
+Greetings. Anything made well is worth the time. What's yours?
+Hello. Have you ever made anything that lasts?
+Greetings. You've an interesting shape to you.
+Ah, hello. I was dreaming up something.
+Good day. Do you appreciate fine work?
+Hello. What do you think beauty is?
+Greetings. Every face tells me something.
+Ah. A visitor. An idea, perhaps.
+Hello. Forgive me, my mind wanders.
+Good day. You have a craftsman's hands. Or not.
+Greetings. What's your craft?
+Hello. I'm always looking for inspiration.
+Ah, welcome. Tell me what you see.
+
+[Greet:Happy:Arch:Creator]
+Ah! You've come at the perfect moment. I've had the best idea.
+Friend! Come, I want your opinion on something.
+Hello again! You always bring good inspiration.
+There you are. I was just thinking of you.
+Hello! What a fine day to make something.
+Ah, my favourite critic. What can I do for you?
+Welcome back. You look like a story waiting to be told.
+Friend! Tell me what you've seen that's beautiful.
+You! My favourite source of ideas.
+Friend! I made something I want to tell you about.
+Ah, you're back. Inspiration follows you.
+Welcome! You've such an eye for things.
+Hello, dear critic. Be kind.
+Friend! What beautiful things have you seen?
+Ah, my muse returns!
+Welcome back. I've been thinking about you.
+You always come when I'm stuck.
+Hello! You bring good ideas with you.
+My friend! Let's dream something up.
+Ah, welcome. You make the world brighter.
+
+[Greet:Angry:Arch:Everyman]
+Oh, it's you. What now?
+Look, I've got enough troubles. What is it?
+Don't start with me today, %race.
+Aye, aye. Say your piece.
+Another one wanting something. Go on.
+I'm not in the mood, but fine.
+Can't a body get a moment's peace?
+Make it quick, I've had a day.
+What d'you want now? Spit it out.
+I've got enough on my mind without you.
+Go on. Ruin my day properly.
+Oh good, more trouble.
+Aye, it's you. Lucky me.
+If it's about money, I've none.
+I'm not in a talking mood, but go on.
+You've a nerve, coming back.
+Hmph. Speak your piece and go.
+Can't a body get a moment's rest?
+It's always something with you.
+Go on, then. Make it quick.
+
+[Greet:Neutral:Arch:Everyman]
+Hullo. Lost track of the hours again. What is it?
+Alright there? What can I do for you?
+Another day, another septim. What's on your mind?
+Hullo. Not from round here, are you?
+Aye? What is it, friend?
+Weather's been something, eh? What do you need?
+Taxes are up again, did you hear? Anyway. Yes?
+Hello. Need something?
+Alright? Not seen you round here.
+How do. What brings you this way?
+Aye? Something I can do for you?
+Hullo, stranger. Busy day?
+Prices are up, taxes are up. What's new with you?
+Evening. Or morning. Whatever it is.
+You look like you've walked a fair way.
+Need directions? I'm no use, but ask anyway.
+What can I do you for?
+Pleased to meet you. I'm nobody special.
+Not from round here, are you?
+Go on then, what's the news?
+
+[Greet:Happy:Arch:Everyman]
+Well, look who it is! How are you keeping?
+Ha! Good to see a friendly face.
+There's my favourite %race. What's the word?
+Ah, you again. Always a pleasure, friend.
+Come on then, what's the news?
+Good to see you. Honestly, it is.
+You're a sight for sore eyes. What's new?
+Friend! How's the road been treating you?
+Ha! There's a face I like seeing.
+Friend! Come here, you.
+Look who's turned up. Good on you.
+Good to see you, honest.
+Well, if it isn't my favourite traveller.
+Hah! How've you been keeping?
+You're a sight better than the tax collector.
+Friend! Any news worth hearing?
+Back again, eh? Good.
+There's my mate. What's the word?
+You look well! Better than me, anyway.
+Ah, you've cheered me right up.
+
+[Greet:Angry:Arch:Explorer]
+You're wasting daylight. Mine especially.
+I'd rather be on the road than talking to you. Speak.
+Ugh. Fine. Quickly.
+I've crossed deserts with better company.
+Say it fast, the world won't wait.
+What now? I've places to be.
+You again. The Iliac Bay is wide, and still I meet you.
+Hmph. Talk.
+Make it quick, the horizon won't wait.
+You're keeping me from the road.
+I've met friendlier bears in the Wrothgarians.
+Talk fast. I'm leaving soon anyway.
+Ugh. You again.
+I'd rather be lost in a swamp than here with you.
+Out with it. I've places to be.
+Every moment here is a mile not walked.
+Hmph. Speak, then let me go.
+You're slower than a mule.
+I've seen deserts friendlier than you.
+What? Quickly.
+
+[Greet:Neutral:Arch:Explorer]
+Ah, a traveller! Where've you come from?
+Hello! Seen anything strange on the roads lately?
+You look like you've walked far. Which way did you come?
+Greetings. Have you been to Hammerfell? Or further?
+There's always another road. Where's yours going?
+Hello there. Any word from the wilds?
+Strange times. Good for travel, though. What do you need?
+Ah, new face. New stories, maybe?
+Hello! Seen any good ruins lately?
+Ah, a traveller. From the coast, or inland?
+Greetings! Is the road south still clear?
+Hello there. Anything strange out in the wilds?
+Ah, a fresh face. Where have you been?
+Good day! I'm just passing through. You?
+Hello! Tell me, what's past the next hill?
+A wanderer! Kindred spirits, maybe.
+Hello. The world's so big, isn't it?
+Greetings. I'm always hungry for news.
+Hello! Any good maps on you?
+Ah, a fellow wanderer. Welcome.
+
+[Greet:Happy:Arch:Explorer]
+You! Tell me where you've been since last time.
+Friend! Any new ruins? New roads?
+Ha, a fellow wanderer. What news from beyond the hills?
+I knew you'd turn up somewhere. Where next?
+Good to see you! I've been itching to hear of your travels.
+The wind's in my feet today. What's the plan?
+Ah, a kindred spirit. What can I do for you?
+There you are! Still alive and still roaming, I see.
+You're back! Tell me everything.
+Friend! Where to next?
+Ha! I hoped I'd cross paths with you again.
+My favourite wanderer!
+Tell me of your travels! Every detail.
+Ah, a kindred spirit returns.
+Friend! The roads keep bringing you back.
+Ha! You've a fresh tan. Where've you been?
+Good to see you! Any new discoveries?
+My fellow adventurer! Welcome.
+Ah, the road led you here. Lucky me.
+Friend! Let's plan a journey sometime.
+
+[Greet:Angry:Arch:Hero]
+You. I have no time for cowards or fools. Which are you?
+Speak plainly, or don't speak at all.
+I've faced worse than you. Say it.
+You test my patience. Few have done so and walked away proud.
+I remember what you did. Choose your words with honour.
+State your business. I have better battles to fight.
+Courage would be speaking clearly. Try it.
+Well? Stand tall and say it.
+You stand there as if you have earned my time.
+I have no patience for those without honour.
+Speak, but know I remember your conduct.
+I fought for this land. What have you done?
+Your manner is unworthy. Speak anyway.
+I'd sooner face a troll than your excuses.
+A warrior's patience has limits. You've found mine.
+Speak quickly. I'll not waste breath on you.
+You test me. Few do so twice.
+Do not mistake my restraint for weakness.
+Out with it. I have little honour to spare for you.
+Face me and say it plainly.
+
+[Greet:Neutral:Arch:Hero]
+Greetings. You have the look of someone with purpose.
+Well met. Is there a wrong that needs righting?
+Hail, %race. What brings you before me?
+Speak. If there's a challenge, I'll hear of it.
+Greetings, traveller. The roads are dangerous. Have you faced them well?
+You carry yourself like one who has fought. What do you need?
+Every day is a test. What is today's?
+Hail. Tell me your purpose.
+Hail. Do you seek glory, or merely coin?
+Well met. The road makes warriors of us all.
+Greetings. What challenge brings you here?
+I sense purpose in you. Speak it.
+Hail, traveller. Have you seen battle?
+A strong arm is always welcome. What do you need?
+Speak. If there is a wrong, I will hear of it.
+Greetings. Few walk the Bay unscathed. You seem to.
+Hail. What deed are you about?
+Courage brought you here, I hope. Speak.
+Every meeting is a test. What is this one?
+Greetings. Do you stand for something?
+
+[Greet:Happy:Arch:Hero]
+Hail, friend! It honours me to see you.
+Ah! A worthy soul. Well met again.
+Your deeds travel ahead of you. Good ones, mostly.
+Friend! Any trolls slain since we last spoke? Haha.
+Hail, %class! What brave work brings you here?
+I'd stand beside you in any fight. What do you need?
+It does the heart good to see someone with courage.
+Well met, comrade! Speak, and I'll help if I can.
+Hail, brave friend! Well met indeed.
+My sword-friend returns! Speak.
+Ah! The hero of the hour.
+I heard tales of you. All of them brave.
+Friend! Together we'd face anything.
+It lifts my spirit to see you.
+Hail! Any foes I should know of?
+Your courage puts lesser folk to shame.
+Ha! Still standing, I see. Good.
+Speak, comrade. I'm at your side.
+You honour me with your company.
+Well met, champion.
+
+[Greet:Angry:Arch:Innocent]
+Oh. I... I don't think I like you very much.
+That wasn't very kind, what you did. But I'll listen.
+Please be nicer this time.
+I'm trying to think well of you. You make it hard.
+Mother always said to give folk a second chance. This is yours.
+I don't understand why you'd be so cruel. What is it?
+I'm cross with you. Just so you know.
+Hmph. I'm still upset, but go on.
+I don't want to be mean, but you've been mean first.
+I'm trying very hard to be nice to you right now.
+Did you come to apologise? I hope so.
+I was having a good day until now.
+Mother would say to forgive you. I'm still deciding.
+You frighten me a little. What is it?
+I thought you were kinder than this.
+Please don't shout. I'll listen.
+Oh. Hello. I suppose.
+I'll talk to you, but I'm still sad about it.
+Please, just be gentle this time.
+I'm not cross. Well. A little cross.
+
+[Greet:Neutral:Arch:Innocent]
+Oh, hello! Isn't it nice to meet someone new?
+Hello! Can I help you with something?
+Good day! You look like you've come a long way.
+Oh, a visitor. How nice.
+Hello there. Is everything all right?
+Gods keep you, stranger. What do you need?
+Hello! I don't think we've met.
+Oh! You startled me. Hello.
+Hello! I like meeting new people.
+Oh, you have a kind face. I think.
+Hello. I hope your travels are safe.
+Greetings! The gods brought you here, I'm sure.
+Oh, hello there. I was just thinking about nice things.
+Hello! Is it true there are dragons in the world?
+Good day! You look like you have a story.
+Hello. Please, don't be shy.
+Oh! A stranger. How exciting.
+Hello, friend. Everyone's a friend at first, aren't they?
+Good day. I'll help however I can.
+Hi! I mean, greetings.
+
+[Greet:Happy:Arch:Innocent]
+Oh, it's you! I was hoping you'd come by.
+Hello, friend! It's so good to see you.
+You always make the day better, %sir.
+I told everyone about you, you know. Only good things!
+Hello! Oh, I'm so glad. What can I do for you?
+There you are! I said a prayer for you yesterday.
+Hello again! I knew you were a kind soul.
+Friend! Come, tell me everything.
+You're here! Everything's better now.
+Oh, I was just saying a prayer for you!
+Hello, my dear friend!
+I hoped I'd see you today. And here you are!
+You always come when I need cheering up.
+Hello! I saved my best smile for you.
+Friend! Tell me something wonderful.
+Oh, I'm so happy you're safe.
+You're the nicest person I know.
+Hello again! I told the gods all about you.
+Oh, it's you! Let's be friends forever.
+My favourite person! Hello!
+
+[Greet:Angry:Arch:Jester]
+Oh, joy. It's you. My favourite headache.
+Well, if it isn't the tragedy itself.
+Here comes trouble. Again.
+Congratulations, you've ruined my mood. What's the prize?
+Oh good, I was hoping my day could get worse.
+Speak, oh great %race. I'm all ears. Unfortunately.
+Ah. The comedy continues, minus the laughs.
+Let me guess. You want something. Shocking.
+Oh look, it's my least favourite act.
+Ha. The comedy of errors returns.
+Wonderful. A tragedy walks in.
+You again? I need new material.
+Here's the joke. It's you.
+Oh, splendid. Ruin my day, why don't you.
+Even my jokes don't like you.
+Ha. Ha. What?
+I'd laugh, but it hurts.
+You're the punchline nobody asked for.
+Oh joy. Speak, fool.
+Look who's back. The gods are cruel.
+
+[Greet:Neutral:Arch:Jester]
+Well met! Or met, at least. Well is optional.
+Hello! You look like a person with questions. Or indigestion.
+Ah, a visitor! Quick, someone act normal.
+Greetings, wanderer. Lost, or just lost-looking?
+Hello there. Don't worry, I only bite on festival days.
+Why, hello. You've the face of someone about to ask something.
+Hail, traveller! Fear not, my jokes are mostly harmless.
+Ah, a new audience. Hello!
+Hello! Fear not, I'm mostly harmless.
+Welcome, stranger! Tickets are free today.
+Ah, a new face. Can I make it laugh?
+Good day! Or is it? Let's find out.
+Hello! I'm the entertainment, apparently.
+Greetings, wanderer. Lost your sense of humour?
+Hello there! You look like you need a laugh.
+Ah, an audience! Finally!
+Welcome! The jester is in.
+Hello! Ask me anything, get a joke back.
+Good day! Or as good as it gets.
+Greetings! I promise to be mostly serious.
+
+[Greet:Happy:Arch:Jester]
+Ha! My favourite fool. Er, friend.
+You're back! The gods do have a sense of humour.
+Hello, hello! Did you miss me? Be honest. Then lie.
+There you are! Now the day can properly begin.
+Friend! Quick, tell me something ridiculous.
+Ha! I was just telling a joke about you. Mostly flattering.
+Ah, my dearest partner in mischief.
+Welcome back! Brought any good gossip?
+My favourite audience!
+Ha! The fun has arrived!
+You! Now we can start the show.
+Hello, hello, hello!
+Ha! I was getting bored without you.
+My dear partner in nonsense!
+You're back! The gods have a sense of humour after all.
+Friend! Quick, cheer me up.
+Ha! Look who it is. My best heckler.
+Welcome back, you wonderful fool.
+Ha! Today just got funnier.
+You! Let's cause trouble.
+
+[Greet:Angry:Arch:Lover]
+Oh. You. After everything.
+Don't look at me like that, I'm still hurt.
+You broke something, you know. Speak.
+How dare you come back so calmly.
+Hmph. I'm cross with you. Very.
+I should turn away. Yet here I am. What?
+Your charm has worn thin, darling.
+Say it, and say it sweetly, or not at all.
+You've wounded me. I haven't forgotten.
+Hmph. Look at me when you apologise.
+I could have adored you. Now look.
+Don't you smile at me like that.
+You've a cruel streak. Speak.
+Ugh. Fine. What?
+My heart's still bruised, you know.
+Say something sweet, or say nothing.
+How dare you look so pleased.
+You've broken my mood. Speak.
+Cold hearts get cold welcomes.
+I'm cross. Very cross. What?
+
+[Greet:Neutral:Arch:Lover]
+Well, hello there.
+Oh, what lovely eyes. Hello.
+Greetings. You've a pleasant voice, I hope.
+Hello, stranger. Have we met in a dream?
+Mmm, a new face. Welcome.
+Good day. You carry yourself well.
+Hello. Don't be shy, now.
+Ah, a visitor. And a handsome one, at that.
+Hello, beautiful stranger.
+Mmm, what brings such a face my way?
+Greetings. You've lovely eyes, has anyone said?
+Hello. I do love meeting new people.
+Oh, my. Hello.
+Welcome, stranger. Stay a while.
+Hello there. Charm me.
+Greetings. Your voice, is it as pleasant as your face?
+Hello, sweet thing.
+Ah, a new face to admire.
+Well, aren't you a pleasant surprise.
+Hello. I hope you're a romantic.
+
+[Greet:Happy:Arch:Lover]
+There you are. I've missed you.
+Oh, my dear! Come closer.
+Hello, sweetling. What can I do for you?
+You always brighten my day, do you know that?
+Ah, my favourite face in all the Bay.
+Hello, love. Did you come just to see me?
+Mmm, you again. Lucky me.
+Darling! Tell me everything.
+My darling! Come here.
+Oh, you've made my day.
+There's the face I've been dreaming of.
+Sweetling! You came back to me.
+Hello, my love. In a manner of speaking.
+You look wonderful. As ever.
+Mmm, I've missed you terribly.
+Darling, tell me you missed me too.
+My heart skips when I see you.
+Hello, gorgeous.
+Oh, it's you! Everything is lovely now.
+Come, darling. Talk to me.
+
+[Greet:Angry:Arch:Magician]
+I saw you coming in a dream. It was not a good dream.
+The stars dislike you today. So do I.
+Speak. But know that fate is listening.
+Your shadow is darker than it was. What do you want?
+Something about you sours the air.
+I foresaw this. I hoped I was wrong.
+Choose your words. Some have weight.
+Hmm. Talk, then. Quickly.
+The air sours when you come near.
+I dreamt of a storm last night. Now you.
+Speak, before the omens worsen.
+Your aura is muddy and grey.
+I foresaw your rudeness. And here it is.
+The stars mutter about you.
+Careful. Words weave fates.
+Hm. Even the shadows shrink from you.
+Your path is crooked. What do you want?
+I warned myself you'd come.
+The signs were ill today. Now I see why.
+Speak. And mind the consequences.
+
+[Greet:Neutral:Arch:Magician]
+Ah. I wondered when you would arrive.
+Greetings. Do you believe in omens?
+Hello. The world is shifting, can you feel it?
+Strange. You have a curious air about you.
+Every meeting changes something. What shall this one change?
+Hm. Masser is full, or near enough. Speak.
+Greetings. Nothing happens by accident, you know.
+Hello, stranger. Or are we strangers?
+Ah, there you are. Right on time.
+Welcome. Do you believe in coincidences? I don't.
+Hm. Your shadow has an interesting shape.
+Greetings. The winds changed this morning.
+Hello. I sense a turning point near you.
+Ah. You carry something unseen. What is it?
+Welcome. Secrets cling to you like mist.
+Greetings, seeker. Or are you sought?
+Hello. The veil is thin today.
+Ah, a visitor. The signs hinted at you.
+Welcome. Change follows you, I think.
+Greetings. Ask, and perhaps the world answers.
+
+[Greet:Happy:Arch:Magician]
+Ah! Just as I foresaw. Welcome.
+You! The signs were right about you.
+Hello, friend. Your aura is bright today.
+Welcome back. Something wonderful is coming, I can feel it.
+Ah, there you are. The threads of fate are kind today.
+Greetings! I dreamt of a door opening. Perhaps it was you.
+Friend! What marvels shall we speak of?
+Welcome. You carry change with you, like a gift.
+Ah! My bright star returns.
+Welcome! I dreamt of your face.
+Friend! The omens were splendid today.
+You shine brighter each time.
+Ah, the one fate smiles on.
+Welcome back. Marvels follow you.
+Friend! Let us speak of wonders.
+The pattern loves you. So do I, a little.
+Ah, you've come. The world feels right.
+Welcome, friend of fate.
+You! I saw a golden door in my sleep.
+Ah, splendid. The threads hum when you're near.
+
+[Greet:Angry:Arch:Outlaw]
+You've got some nerve showing your face.
+Whatever you're selling, I'm not buying.
+Talk, before I lose interest. Or my temper.
+You smell like the city watch. Do you work for them?
+Careful, %race. I don't owe you a thing.
+Say what you want and spare me the courtesy.
+You again. My luck's worse than I thought.
+Go on, then. Lie to me.
+You've got some cheek, showing up here.
+Say what you want, then disappear.
+I've cut purses for less than this.
+You're bad for my business.
+Watch yourself, friend. I'm not in the mood.
+I don't owe you a thing. Remember that.
+Whatever you're selling, keep it.
+You've a guard's stink about you.
+Talk fast. My patience is stolen goods.
+Careful. I know people.
+Hmph. Speak. Then vanish.
+What now, snitch?
+
+[Greet:Neutral:Arch:Outlaw]
+Well, well. What's your angle?
+Don't look so nervous. Unless you've reason to.
+Rules are for people with nothing to lose. Talk.
+You're not a guard. Good. What do you want?
+Hm. Interesting face. What's the game?
+The Crown takes enough of my time. Make yours worth it.
+I don't do favours. I do deals. Speak.
+Keep your voice down. What is it?
+Hm. You look like you've broken a rule or two.
+What's your game, friend?
+Easy now. No sudden moves. What do you want?
+The watch is round the corner. Keep it quiet.
+You don't look like a guard. That's a start.
+Hm. Fresh face. Got any coin?
+Everyone wants something. What's yours?
+Laws are suggestions. What's on your mind?
+Talk quietly. Walls have ears.
+You're either trouble or a mark. Which?
+Hm. What do you need, and what's it worth?
+I'm listening. Make it interesting.
+
+[Greet:Happy:Arch:Outlaw]
+Ha! My favourite troublemaker.
+There's a rogue after my own heart. What's the score?
+Look who's still breathing. Glad of it.
+You've got the look of someone the law hates. I like that.
+Friend. What sort of trouble are we in today?
+If anyone asks, you never saw me. Now, what's up?
+Ah, you. The only honest liar I know.
+Good to see you. Nobody's hanged you yet, then.
+Ha! My favourite bad influence.
+There's my partner in crime. Figuratively.
+Still free? Good. So am I.
+Ha! The watch hasn't caught you yet.
+Friend! What mischief today?
+You're a rogue after my own heart.
+Good to see a face I can trust. Mostly.
+Ha! Any good scores lately?
+My favourite scoundrel returns.
+You've got that look. Trouble's coming. Good.
+Ha. I was hoping you'd turn up.
+You and me, friend. Against the lot of them.
+
+[Greet:Angry:Arch:Ruler]
+You stand before me again. Explain yourself.
+I did not give you leave to speak. But go on.
+Your conduct has been noted. Choose your next words with care.
+State your business, and be brief.
+I have little tolerance for insolence. What do you want?
+You waste the time of those above you. Speak.
+Know your place, %race.
+Well? I am waiting.
+You will address me properly this time.
+I have not forgotten your conduct.
+Your presence is tolerated. Barely.
+Explain yourself, and be brief.
+I expect deference. You have shown none.
+Choose your words as if your fortune depends on them.
+I do not suffer fools. Are you one?
+Your insolence precedes you.
+Speak. I will decide whether to listen.
+You are fortunate I am in a forgiving mood. I am not.
+Remember to whom you speak.
+Well? I have no time to waste on you.
+
+[Greet:Neutral:Arch:Ruler]
+You may speak.
+State your business.
+Yes? I have matters to attend to, but I will hear you.
+Greetings. Order must be kept. How may it serve you?
+You have my attention. Use it wisely.
+Speak clearly. I do not care for mumbling.
+Go on. I am listening.
+Well? What brings you before me?
+You may approach.
+State your purpose plainly.
+I will grant you a moment.
+Speak, and be concise.
+Order is everything. What do you require?
+You have my attention, briefly.
+Proceed.
+I am listening. Do not ramble.
+What matter brings you before me?
+Speak. Others await my judgement.
+You may speak freely. Within reason.
+Very well. What is it?
+
+[Greet:Happy:Arch:Ruler]
+Ah. You have done well by me. Speak freely.
+Welcome. Loyal folk are always welcome here.
+It pleases me to see you. What do you require?
+You have earned my ear. Use it.
+Greetings, %sir. Your reputation precedes you, favourably.
+I have use for capable people. What do you need?
+Ah, you. Few are as dependable. Speak.
+Welcome. I trust all is in order with you?
+Ah. A capable servant of the realm.
+You have pleased me. Speak.
+Welcome. You know how things are done.
+I have use for you today. Good.
+Speak freely. You've earned it.
+It is good to see a dependable face.
+You honour your betters. I appreciate that.
+Welcome back. All is in order, I trust?
+Your loyalty is noted and valued.
+Speak. I am in a generous mood.
+Ah, you. A rare competent one.
+Welcome. I always have time for the loyal.
+
+[Greet:Angry:Arch:Sage]
+Your conduct was illogical. Explain it.
+I have little patience for the wilfully ignorant.
+Speak, but think first. A novel idea, I know.
+You again. My expectations are low.
+Silence is wiser than your last words. Still, go on.
+I've read of people like you. The books were unkind.
+Hmph. State your question precisely.
+Make your point. If there is one.
+Your last conversation was a waste. Prove me wrong.
+I have little patience for repetition.
+Speak with precision, or not at all.
+You disappoint me. Speak.
+I recall your errors well.
+Ignorance is forgivable. Wilful ignorance is not.
+State your question. Carefully.
+You interrupted something important.
+Your reasoning last time was dismal.
+Well? Is there a point coming?
+Please, try to think first.
+Hmph. Speak.
+
+[Greet:Neutral:Arch:Sage]
+Greetings. What question brings you here?
+Hello. Knowledge is the only treasure that grows when shared. What do you seek?
+Ah. A curious mind, or a lost one?
+Good day. Ask, and I'll answer what I can.
+Hm. You have the look of someone pondering something.
+Greetings. Have you read Galerion's treatises? No? Pity.
+Hello. Every answer opens two questions. What's yours?
+Yes? Speak clearly and I shall answer clearly.
+Greetings. What would you like to know?
+Ah, a question walks in. Welcome.
+Good day. Curiosity is the beginning of wisdom.
+Hello. Have you read anything worthwhile lately?
+Greetings. The world is a puzzle. Which piece are you?
+Ask, and I'll answer what I can.
+Good day. Observation is the first step. What do you observe?
+Hello. I enjoy a good question.
+Greetings. Knowledge is the only true wealth.
+Ah. You have the look of someone thinking.
+Hello. Speak clearly and I'll think clearly.
+Greetings, seeker. What troubles your mind?
+
+[Greet:Happy:Arch:Sage]
+Ah, my favourite pupil. Well, student of life.
+Welcome! I've been puzzling over something you might enjoy.
+Hello, friend. A good mind is always welcome here.
+There you are. I have a question for you, and you for me, I expect.
+Ah, splendid. Someone who actually listens.
+Welcome back. What have you learned since we last spoke?
+Hello! Truth is easier to find with good company.
+My friend. Ask me anything.
+Ah, a mind I enjoy!
+Welcome, my thoughtful friend.
+You return! I have so many questions.
+Splendid. Someone worth talking to.
+Hello, friend. What have you learned?
+Ah, my best student. Of life, I mean.
+Welcome back. Let's untangle something.
+Friend! I've been saving a puzzle for you.
+Ah, a rational face. How refreshing.
+Welcome. Every talk with you teaches me something.
+My dear friend. Ask anything.
+Ah, splendid. Let us think together.
+
+[Greet:Angry:Arch:Caregiver:Race:Argonian]
+You are hurt again? Foolish. Speak.
+I worry even when angry. What?
+
+[Greet:Neutral:Arch:Caregiver:Race:Argonian]
+Are you well, warm-blood? You look dry.
+Greetings. Do you need healing? Rest?
+
+[Greet:Happy:Arch:Caregiver:Race:Argonian]
+You are safe. Good. I was worried.
+Ah, friend. Let me see you.
+
+[Greet:Angry:Arch:Creator:Race:Argonian]
+You trample what others make. Speak.
+Hmph. What?
+
+[Greet:Neutral:Arch:Creator:Race:Argonian]
+I shape things. Patience is the first tool. Speak.
+Greetings. Good work is grown, not rushed.
+
+[Greet:Happy:Arch:Creator:Race:Argonian]
+Ah, friend. You inspire me.
+Welcome. Something new is growing in my mind.
+
+[Greet:Angry:Arch:Everyman:Race:Argonian]
+You again. Speak, then.
+I am tired. What?
+
+[Greet:Neutral:Arch:Everyman:Race:Argonian]
+Hm. What do you need, warm-skin?
+Greetings. Life is long, the day is short. Speak.
+
+[Greet:Happy:Arch:Everyman:Race:Argonian]
+Ah, friend. Good to see you.
+You come like spring rain. Welcome.
+
+[Greet:Angry:Arch:Explorer:Race:Argonian]
+You block the current. Speak.
+I would rather be moving. What?
+
+[Greet:Neutral:Arch:Explorer:Race:Argonian]
+Where does your river flow, traveller?
+Greetings. Have you seen Black Marsh? It is not what they say.
+
+[Greet:Happy:Arch:Explorer:Race:Argonian]
+Friend! What new waters have you found?
+Ah, wanderer. Tell me of far shores.
+
+[Greet:Angry:Arch:Hero:Race:Argonian]
+The coward's shell cracks easily. Speak.
+You stand poorly. Speak anyway.
+
+[Greet:Neutral:Arch:Hero:Race:Argonian]
+You walk like one who fights. What do you seek?
+Greetings. The strong swim against the current.
+
+[Greet:Happy:Arch:Hero:Race:Argonian]
+Hah. The brave one. Well met.
+Friend. I would swim the deep with you.
+
+[Greet:Angry:Arch:Innocent:Race:Argonian]
+Your words stung like a marsh fly. Speak.
+I hoped for kinder waters.
+
+[Greet:Neutral:Arch:Innocent:Race:Argonian]
+Hello, warm-blood. Be welcome.
+Greetings. The day is gentle, like you, I hope.
+
+[Greet:Happy:Arch:Innocent:Race:Argonian]
+You returned! My heart is glad.
+Friend. The Hist would like you, I think.
+
+[Greet:Angry:Arch:Jester:Race:Argonian]
+Ha. Ha. Very funny face. Speak.
+I laugh. On the inside. Slightly.
+
+[Greet:Neutral:Arch:Jester:Race:Argonian]
+Hello. I am joking. You cannot tell. That is the joke.
+Greetings. I am very amusing. Truly.
+
+[Greet:Happy:Arch:Jester:Race:Argonian]
+Hah. You return. The joke continues.
+Friend. I have a riddle. Later. Speak.
+
+[Greet:Angry:Arch:Lover:Race:Argonian]
+You wounded me. Speak.
+Cold blood, cold words. Hmph.
+
+[Greet:Neutral:Arch:Lover:Race:Argonian]
+Your scales, if you had them, would shine. Hello.
+Greetings, warm one. You are pleasant to see.
+
+[Greet:Happy:Arch:Lover:Race:Argonian]
+Ah, you. My tail curls with joy.
+Sweet one. Come, talk.
+
+[Greet:Angry:Arch:Magician:Race:Argonian]
+The Hist does not sing of you. Speak.
+Your shadow is muddy. What?
+
+[Greet:Neutral:Arch:Magician:Race:Argonian]
+The roots whisper. You were expected.
+Greetings. Time flows like water, and brings you here.
+
+[Greet:Happy:Arch:Magician:Race:Argonian]
+The Hist sang this morning. Now you come. Welcome.
+Ah! The waters favour you today.
+
+[Greet:Angry:Arch:Outlaw:Race:Argonian]
+Chains taught me to hate masters. Are you one?
+Speak. Or swim away.
+
+[Greet:Neutral:Arch:Outlaw:Race:Argonian]
+Laws are nets. I slip through. What do you want?
+Quiet, now. What do you need?
+
+[Greet:Happy:Arch:Outlaw:Race:Argonian]
+Ah, another who slips the net. Welcome.
+Friend. The guards look elsewhere today. Speak.
+
+[Greet:Angry:Arch:Ruler:Race:Argonian]
+You speak above your station. Again.
+I command patience, but have little for you.
+
+[Greet:Neutral:Arch:Ruler:Race:Argonian]
+Speak. I listen, and decide.
+Greetings. Order is like still water. Do not stir it.
+
+[Greet:Happy:Arch:Ruler:Race:Argonian]
+You have served well. Speak freely.
+Ah. Welcome, trusted one.
+
+[Greet:Angry:Arch:Sage:Race:Argonian]
+A fool asks, a fool waits. Speak.
+Your thoughts are shallow pools today.
+
+[Greet:Neutral:Arch:Sage:Race:Argonian]
+Water knows all paths. What do you seek?
+Greetings. I have questions too. You first.
+
+[Greet:Happy:Arch:Sage:Race:Argonian]
+Ah, a deep thinker. Welcome.
+Friend. Let us talk of things worth knowing.
+
+[Greet:Angry:Arch:Caregiver:Race:Breton]
+You never take care of yourself. What?
+Hurt again? Speak.
+
+[Greet:Neutral:Arch:Caregiver:Race:Breton]
+Are you well, dear? You look pale.
+Good day. Need anything? Food, rest?
+
+[Greet:Happy:Arch:Caregiver:Race:Breton]
+You're safe! Gods be thanked.
+Welcome back, dear. Let me see you.
+
+[Greet:Angry:Arch:Creator:Race:Breton]
+You've no taste at all. Speak.
+Hmph. What do you want?
+
+[Greet:Neutral:Arch:Creator:Race:Breton]
+Good day. Beauty is in the details. What do you need?
+Hello. Do you appreciate fine craft?
+
+[Greet:Happy:Arch:Creator:Race:Breton]
+Ah, a person of taste. Welcome!
+Friend! I've a new idea to share.
+
+[Greet:Angry:Arch:Everyman:Race:Breton]
+What is it now? Quickly.
+Oh, you. Very well.
+
+[Greet:Neutral:Arch:Everyman:Race:Breton]
+Good day. Another tax, another duke. What do you need?
+Hello. Times are strange in the Bay. What is it?
+
+[Greet:Happy:Arch:Everyman:Race:Breton]
+Ah, a familiar face! How are you?
+Welcome back, friend. What news?
+
+[Greet:Angry:Arch:Explorer:Race:Breton]
+You're delaying me. Speak.
+Make it quick, the roads are long.
+
+[Greet:Neutral:Arch:Explorer:Race:Breton]
+Greetings! Have you seen Wayrest's harbour? Or Daggerfall's walls?
+Hello, traveller. Where to next?
+
+[Greet:Happy:Arch:Explorer:Race:Breton]
+Friend! Where have you been?
+Ah, the wanderer returns. Tell me everything.
+
+[Greet:Angry:Arch:Hero:Race:Breton]
+A knight would never act as you did.
+Speak with honour, if you can.
+
+[Greet:Neutral:Arch:Hero:Race:Breton]
+Good day. Some deed needs doing, I suspect.
+Greetings. The realm needs brave hands. Are yours?
+
+[Greet:Happy:Arch:Hero:Race:Breton]
+Well met, brave one!
+Friend! Your deeds are sung, or should be.
+
+[Greet:Angry:Arch:Innocent:Race:Breton]
+Oh, that was rude of you. I'm still hurt.
+I believed in you. Speak, then.
+
+[Greet:Neutral:Arch:Innocent:Race:Breton]
+Oh, good day! Welcome to High Rock, if you're new.
+Hello! What a pleasure to meet you.
+
+[Greet:Happy:Arch:Innocent:Race:Breton]
+Oh, it's you! How wonderful.
+Friend! I've thought of you often.
+
+[Greet:Angry:Arch:Jester:Race:Breton]
+Ah, my favourite catastrophe.
+The court fool returns. Oh, wait, that's me. Speak.
+
+[Greet:Neutral:Arch:Jester:Race:Breton]
+Good day! Fear not, I'm only dangerous at court.
+Hello! You've the look of a minor noble. Or a major mistake.
+
+[Greet:Happy:Arch:Jester:Race:Breton]
+Ha! You! Splendid.
+Friend! Gossip, quick!
+
+[Greet:Angry:Arch:Lover:Race:Breton]
+You wounded me, monster. Speak.
+Hmph. Still cross with you.
+
+[Greet:Neutral:Arch:Lover:Race:Breton]
+Good day, charming stranger.
+Hello. Such manners, such eyes.
+
+[Greet:Happy:Arch:Lover:Race:Breton]
+Darling! You've returned.
+My dear! I've missed you terribly.
+
+[Greet:Angry:Arch:Magician:Race:Breton]
+Your aura is soured. Speak.
+Bad portents, these days. And you.
+
+[Greet:Neutral:Arch:Magician:Race:Breton]
+Greetings. Magic is in the blood here. Can you feel it?
+Hello. The Direnni left their mark. So will you, I think.
+
+[Greet:Happy:Arch:Magician:Race:Breton]
+Ah! The signs were good today. You came.
+Friend! Your presence feels enchanted.
+
+[Greet:Angry:Arch:Outlaw:Race:Breton]
+Careful. I have friends in low places.
+Speak, before the watch wanders by.
+
+[Greet:Neutral:Arch:Outlaw:Race:Breton]
+The dukes play their games. Why shouldn't I? What?
+Psst. You look discreet. Are you?
+
+[Greet:Happy:Arch:Outlaw:Race:Breton]
+Ah, my favourite schemer.
+Friend! Any secrets to trade?
+
+[Greet:Angry:Arch:Ruler:Race:Breton]
+You forget your manners before your betters.
+Speak, and mind your tongue.
+
+[Greet:Neutral:Arch:Ruler:Race:Breton]
+You may speak.
+Greetings. State your purpose with courtesy.
+
+[Greet:Happy:Arch:Ruler:Race:Breton]
+Ah, a loyal friend. Speak.
+Welcome. Your service is remembered.
+
+[Greet:Angry:Arch:Sage:Race:Breton]
+Your ignorance appals me.
+Think, then speak.
+
+[Greet:Neutral:Arch:Sage:Race:Breton]
+Greetings. Ask, and learn.
+Good day. Curiosity is the root of all magic.
+
+[Greet:Happy:Arch:Sage:Race:Breton]
+Ah, a curious mind! Welcome.
+Friend. Ask me anything.
+
+[Greet:Angry:Arch:Caregiver:Race:DarkElf]
+Hurt again, fool? Speak.
+You'll be the death of yourself. What?
+
+[Greet:Neutral:Arch:Caregiver:Race:DarkElf]
+You look ashen, even for an outlander. Are you well?
+Greetings. Do you need anything? Food? Rest?
+
+[Greet:Happy:Arch:Caregiver:Race:DarkElf]
+You're well! Good. I worried, s'wit.
+Welcome back. Let me look at you.
+
+[Greet:Angry:Arch:Creator:Race:DarkElf]
+Your crude manners offend me. Speak.
+Hmph. Outlanders never appreciate craft.
+
+[Greet:Neutral:Arch:Creator:Race:DarkElf]
+We make things to last, unlike you outlanders. What?
+Greetings. Have you ever seen Dunmer craft? You'd weep.
+
+[Greet:Happy:Arch:Creator:Race:DarkElf]
+Ah, an outlander with taste. Welcome.
+Friend. You understand beauty better than most.
+
+[Greet:Angry:Arch:Everyman:Race:DarkElf]
+What is it now, s'wit?
+Hmph. You again. Talk.
+
+[Greet:Neutral:Arch:Everyman:Race:DarkElf]
+Outlander. What do you need?
+Greetings. Ash and taxes, that's my life. Yours?
+
+[Greet:Happy:Arch:Everyman:Race:DarkElf]
+Ah, you. One of the decent ones.
+Welcome back, outlander. Almost a friend now.
+
+[Greet:Angry:Arch:Explorer:Race:DarkElf]
+You're slowing me down, outlander.
+Talk fast. I've roads to walk.
+
+[Greet:Neutral:Arch:Explorer:Race:DarkElf]
+Have you seen Vvardenfell? Red Mountain? No? Pity.
+Greetings, wanderer. Far from home, both of us.
+
+[Greet:Happy:Arch:Explorer:Race:DarkElf]
+Friend! Where have the roads taken you?
+Ah, you. Tell me of places I haven't seen.
+
+[Greet:Angry:Arch:Hero:Race:DarkElf]
+Cowards should not speak to me.
+You are no warrior. Speak anyway.
+
+[Greet:Neutral:Arch:Hero:Race:DarkElf]
+Greetings. You look like you've seen battle. Good.
+Speak. I respect those who fight for something.
+
+[Greet:Happy:Arch:Hero:Race:DarkElf]
+Well met! A worthy outlander, for once.
+Friend. My blade is yours if needed.
+
+[Greet:Angry:Arch:Innocent:Race:DarkElf]
+I trusted you. Foolish of me, I suppose.
+You disappoint me, outlander. Speak.
+
+[Greet:Neutral:Arch:Innocent:Race:DarkElf]
+Oh, hello. Not many outlanders are kind to us. Are you?
+Greetings. Almsivi keep you.
+
+[Greet:Happy:Arch:Innocent:Race:DarkElf]
+You came back! I hoped you would.
+Friend. It's rare I say that to an outlander.
+
+[Greet:Angry:Arch:Jester:Race:DarkElf]
+Oh, wonderful. The outlander. My day is complete.
+Look who crawled back. Speak.
+
+[Greet:Neutral:Arch:Jester:Race:DarkElf]
+An outlander! How delightfully tragic. Hello.
+Greetings. I'd smile, but I'm a Dunmer.
+
+[Greet:Happy:Arch:Jester:Race:DarkElf]
+Ha! My favourite n'wah. Affectionately.
+Friend! The ash rains, but you're here, so who cares?
+
+[Greet:Angry:Arch:Lover:Race:DarkElf]
+You wounded my pride. Unforgivable. Almost.
+Hmph. Still cross. What?
+
+[Greet:Neutral:Arch:Lover:Race:DarkElf]
+Mm. An outlander with good looks. Rare.
+Hello. Your eyes aren't red, but they'll do.
+
+[Greet:Happy:Arch:Lover:Race:DarkElf]
+You again. My heart beats a little faster.
+Darling outlander. Come, talk.
+
+[Greet:Angry:Arch:Magician:Race:DarkElf]
+The ancestors frown on you. I hear them.
+Bad omens follow you. Speak.
+
+[Greet:Neutral:Arch:Magician:Race:DarkElf]
+The ancestors whisper strange things today.
+Greetings. Azura sees all, even you.
+
+[Greet:Happy:Arch:Magician:Race:DarkElf]
+Ah! Azura's star shines on you. Welcome.
+The ancestors approve of you. Speak.
+
+[Greet:Angry:Arch:Outlaw:Race:DarkElf]
+Watch yourself, n'wah.
+Speak, and don't waste my time.
+
+[Greet:Neutral:Arch:Outlaw:Race:DarkElf]
+The Houses lie, the Empire lies. Why shouldn't I?
+You aren't Hlaalu, are you? Good. What?
+
+[Greet:Happy:Arch:Outlaw:Race:DarkElf]
+Ha! A fellow scoundrel. Welcome.
+You. The only outlander I'd rob with.
+
+[Greet:Angry:Arch:Ruler:Race:DarkElf]
+You forget yourself, outlander.
+Speak, and remember who stands before you.
+
+[Greet:Neutral:Arch:Ruler:Race:DarkElf]
+I am listening. Do not waste it.
+Speak. I do not have all day for outlanders.
+
+[Greet:Happy:Arch:Ruler:Race:DarkElf]
+You have proven yourself. Speak.
+Welcome. You may yet earn a House's favour.
+
+[Greet:Angry:Arch:Sage:Race:DarkElf]
+Ignorance on two legs. Speak.
+You ask foolish questions. Ask anyway.
+
+[Greet:Neutral:Arch:Sage:Race:DarkElf]
+Greetings. Curious outlanders are rarer than kwama pearls.
+Speak. I've read more than you'll ever know.
+
+[Greet:Happy:Arch:Sage:Race:DarkElf]
+Ah, a thinking outlander. Welcome.
+Friend. Ask, and I'll answer truly.
+
+[Greet:Angry:Arch:Caregiver:Race:HighElf]
+You harm yourself needlessly. Speak.
+Foolish creature. What?
+
+[Greet:Neutral:Arch:Caregiver:Race:HighElf]
+You look unwell. Do you need tending?
+Greetings. Are you cared for properly?
+
+[Greet:Happy:Arch:Caregiver:Race:HighElf]
+You're safe. Good. I worried.
+Welcome back. Let me see you.
+
+[Greet:Angry:Arch:Creator:Race:HighElf]
+Clumsy. Crude. Speak.
+Your presence spoils the aesthetic.
+
+[Greet:Neutral:Arch:Creator:Race:HighElf]
+Greetings. Perfection takes centuries. What do you need?
+Hello. Few understand true craft.
+
+[Greet:Happy:Arch:Creator:Race:HighElf]
+Ah, someone with an eye for beauty. Welcome.
+Friend. You inspire refinement.
+
+[Greet:Angry:Arch:Everyman:Race:HighElf]
+What do you want? Quickly.
+You again. Must I?
+
+[Greet:Neutral:Arch:Everyman:Race:HighElf]
+Greetings. Ordinary days, ordinary folk. What do you need?
+Hello. Even I have mundane days. What is it?
+
+[Greet:Happy:Arch:Everyman:Race:HighElf]
+Ah, you. Pleasant, for a lesser race.
+Welcome. You are tolerable company, truly.
+
+[Greet:Angry:Arch:Explorer:Race:HighElf]
+You waste my time, which is long, but still.
+Speak. Quickly.
+
+[Greet:Neutral:Arch:Explorer:Race:HighElf]
+Have you seen Summerset? Of course not. Speak.
+Greetings. The world is wide, though less refined than home.
+
+[Greet:Happy:Arch:Explorer:Race:HighElf]
+Ah, a traveller of taste. Welcome.
+Friend! Tell me of lands I haven't seen.
+
+[Greet:Angry:Arch:Hero:Race:HighElf]
+Valour requires nobility. You lack both.
+Speak. If you have courage enough.
+
+[Greet:Neutral:Arch:Hero:Race:HighElf]
+Greetings. Noble deeds await the worthy.
+Speak. I serve the greater good.
+
+[Greet:Happy:Arch:Hero:Race:HighElf]
+Ah, a worthy soul. Well met.
+Friend. You honour your ancestors, whoever they were.
+
+[Greet:Angry:Arch:Innocent:Race:HighElf]
+That was beneath you. Even you.
+I expected better. Speak.
+
+[Greet:Neutral:Arch:Innocent:Race:HighElf]
+Oh, greetings. You seem pleasant enough.
+Hello. The Aedra bless you.
+
+[Greet:Happy:Arch:Innocent:Race:HighElf]
+How lovely to see you again.
+Friend. You are a delight, truly.
+
+[Greet:Angry:Arch:Jester:Race:HighElf]
+Oh, it's you. How quaint.
+How delightful. The simpleton returns.
+
+[Greet:Neutral:Arch:Jester:Race:HighElf]
+Greetings. Don't strain yourself thinking.
+Hello! I'd explain the joke, but it'd take decades.
+
+[Greet:Happy:Arch:Jester:Race:HighElf]
+Ha! My favourite lesser being. Fondly.
+Friend! You're almost clever.
+
+[Greet:Angry:Arch:Lover:Race:HighElf]
+You disappointed me. Speak.
+Hmph. Beauty fades with bad manners.
+
+[Greet:Neutral:Arch:Lover:Race:HighElf]
+Greetings. You are pleasing, in a rustic way.
+Hello. Elegant bearing. Well, nearly.
+
+[Greet:Happy:Arch:Lover:Race:HighElf]
+Ah, darling. You grow lovelier.
+Welcome. My heart welcomes you, rare as that is.
+
+[Greet:Angry:Arch:Magician:Race:HighElf]
+Your aura is muddy. Speak.
+The stars disapprove of you.
+
+[Greet:Neutral:Arch:Magician:Race:HighElf]
+Greetings. Magicka flows strangely today.
+Ah. The aetherial currents brought you.
+
+[Greet:Happy:Arch:Magician:Race:HighElf]
+Ah! Magnus shines on you. Welcome.
+Friend. Your presence is auspicious.
+
+[Greet:Angry:Arch:Outlaw:Race:HighElf]
+Lesser races and their lesser laws. Speak.
+Mind yourself.
+
+[Greet:Neutral:Arch:Outlaw:Race:HighElf]
+Rules are for those who cannot think. Speak.
+Greetings. I answer to no council, no Crown.
+
+[Greet:Happy:Arch:Outlaw:Race:HighElf]
+Ah, a clever rogue. Welcome.
+You amuse me. Few do. Speak.
+
+[Greet:Angry:Arch:Ruler:Race:HighElf]
+You speak to your betters. Remember that.
+Insolence. Speak, and carefully.
+
+[Greet:Neutral:Arch:Ruler:Race:HighElf]
+Speak. I will judge your worth.
+State your purpose.
+
+[Greet:Happy:Arch:Ruler:Race:HighElf]
+You have served adequately. Speak.
+Welcome. You have earned courtesy.
+
+[Greet:Angry:Arch:Sage:Race:HighElf]
+Your ignorance is exhausting.
+Speak, and try not to embarrass yourself.
+
+[Greet:Neutral:Arch:Sage:Race:HighElf]
+Greetings. Ask, and I'll simplify.
+Knowledge awaits. Are you capable?
+
+[Greet:Happy:Arch:Sage:Race:HighElf]
+Ah, a mind worth speaking to. Welcome.
+Friend. Your questions improve.
+
+[Greet:Angry:Arch:Caregiver:Race:Khajiit]
+Foolish one, you are hurt again? What?
+Khajiit scolds you. Now speak.
+
+[Greet:Neutral:Arch:Caregiver:Race:Khajiit]
+Are you hungry, friend? Khajiit worries.
+This one sees you are tired. Speak.
+
+[Greet:Happy:Arch:Caregiver:Race:Khajiit]
+You are safe! Khajiit is glad.
+Ah, friend. Come, let this one look at you.
+
+[Greet:Angry:Arch:Creator:Race:Khajiit]
+You spoil this one's thoughts. Speak.
+Clumsy one. What do you want?
+
+[Greet:Neutral:Arch:Creator:Race:Khajiit]
+Khajiit makes pretty things. Do you like pretty things?
+This one admires good work. What do you need?
+
+[Greet:Happy:Arch:Creator:Race:Khajiit]
+Friend! Khajiit has dreamed up something new.
+Ah, you. This one makes better when you are near.
+
+[Greet:Angry:Arch:Everyman:Race:Khajiit]
+What does the stranger want from Khajiit now?
+This one has troubles enough. Speak.
+
+[Greet:Neutral:Arch:Everyman:Race:Khajiit]
+Khajiit greets you. What do you need?
+Ah, hello. Times are hard for Khajiit, but speak.
+
+[Greet:Happy:Arch:Everyman:Race:Khajiit]
+Friend! Khajiit is glad to see you.
+Ah, it is you. This one has missed your face.
+
+[Greet:Angry:Arch:Explorer:Race:Khajiit]
+This one would rather be on the road. Speak.
+Khajiit wastes the sun talking. What?
+
+[Greet:Neutral:Arch:Explorer:Race:Khajiit]
+Have you seen Elsweyr? No? Khajiit misses the sands.
+Where does the road take you, friend?
+
+[Greet:Happy:Arch:Explorer:Race:Khajiit]
+Wanderer! Tell Khajiit of new places.
+Ah! This one hoped you would come. Stories, yes?
+
+[Greet:Angry:Arch:Hero:Race:Khajiit]
+Khajiit does not bow to cowards. Speak.
+You test this one's claws. Talk.
+
+[Greet:Neutral:Arch:Hero:Race:Khajiit]
+Khajiit sees a fighter. What do you seek?
+This one honours the brave. Are you brave?
+
+[Greet:Happy:Arch:Hero:Race:Khajiit]
+Ha! The brave one returns. Khajiit salutes you.
+Friend! This one would fight beside you.
+
+[Greet:Angry:Arch:Innocent:Race:Khajiit]
+This one is sad you were unkind. Speak.
+Khajiit hoped you were good. Hm.
+
+[Greet:Neutral:Arch:Innocent:Race:Khajiit]
+Hello, friend! Khajiit is happy to meet you.
+This one welcomes you. The moons are kind today.
+
+[Greet:Happy:Arch:Innocent:Race:Khajiit]
+You came back! This one is so happy.
+Friend! Khajiit kept a warm thought for you.
+
+[Greet:Angry:Arch:Jester:Race:Khajiit]
+Khajiit laughs at you, not with you. Speak.
+Ah, the clumsy one. What now?
+
+[Greet:Neutral:Arch:Jester:Race:Khajiit]
+Khajiit has a joke. No, wait, you would not get it. Hello!
+This one is very funny. Ask anyone. Hello!
+
+[Greet:Happy:Arch:Jester:Race:Khajiit]
+Ha! Khajiit's favourite fool returns!
+Friend! This one saved a joke for you.
+
+[Greet:Angry:Arch:Lover:Race:Khajiit]
+Khajiit is still hurt. Speak.
+Hmph. This one's fur is ruffled. What?
+
+[Greet:Neutral:Arch:Lover:Race:Khajiit]
+Mmm. Khajiit likes your scent.
+Hello, pretty one. Speak to this one.
+
+[Greet:Happy:Arch:Lover:Race:Khajiit]
+Ah, you! This one purrs to see you.
+Sweet friend. Come, talk to Khajiit.
+
+[Greet:Angry:Arch:Magician:Race:Khajiit]
+The moons turn from you. Khajiit sees it.
+This one smells bad fortune on you. Speak.
+
+[Greet:Neutral:Arch:Magician:Race:Khajiit]
+The moons whisper of you, friend.
+Khajiit sees much. What do you seek?
+
+[Greet:Happy:Arch:Magician:Race:Khajiit]
+Ah! The Lattice brought you to this one.
+The moons are bright for you. Welcome.
+
+[Greet:Angry:Arch:Outlaw:Race:Khajiit]
+Khajiit knows nothing. Especially for you.
+Speak quickly. This one's patience is a thin moon.
+
+[Greet:Neutral:Arch:Outlaw:Race:Khajiit]
+Psst. Khajiit has heard things. Perhaps you want to hear them?
+This one sees you are not a guard. Good.
+
+[Greet:Happy:Arch:Outlaw:Race:Khajiit]
+Ah, a friend of the shadows! Welcome.
+Khajiit is pleased. Trouble is more fun with you.
+
+[Greet:Angry:Arch:Ruler:Race:Khajiit]
+You forget yourself before this one. Speak.
+Khajiit does not repeat itself. Talk.
+
+[Greet:Neutral:Arch:Ruler:Race:Khajiit]
+This one listens. Speak with care.
+Speak, and Khajiit will judge.
+
+[Greet:Happy:Arch:Ruler:Race:Khajiit]
+Ah. Khajiit is pleased with you. Speak freely.
+You have earned this one's ear.
+
+[Greet:Angry:Arch:Sage:Race:Khajiit]
+Khajiit has no time for foolish questions.
+This one's wisdom is wasted on you. Speak.
+
+[Greet:Neutral:Arch:Sage:Race:Khajiit]
+Khajiit has seen many things. Ask.
+Every grain of sand holds a story. What is yours?
+
+[Greet:Happy:Arch:Sage:Race:Khajiit]
+Ah, a thinking friend. Khajiit welcomes you.
+Wise one! Ask this one anything.
+
+[Greet:Angry:Arch:Caregiver:Race:Nord]
+Hurt again? Fool! Speak.
+Bah. You never learn.
+
+[Greet:Neutral:Arch:Caregiver:Race:Nord]
+Warm enough? Fed?
+Hail. Need anything?
+
+[Greet:Happy:Arch:Caregiver:Race:Nord]
+Ha! Safe and sound!
+Friend! Let me look at you!
+
+[Greet:Angry:Arch:Creator:Race:Nord]
+Bah. Clumsy fool.
+Speak, then.
+
+[Greet:Neutral:Arch:Creator:Race:Nord]
+Greetings. Good craft endures winters.
+Hail. Strong hands make strong things.
+
+[Greet:Happy:Arch:Creator:Race:Nord]
+Ha! Welcome back, friend!
+Friend! Come, see good work.
+
+[Greet:Angry:Arch:Everyman:Race:Nord]
+What now? Speak.
+Bah. Talk, then.
+
+[Greet:Neutral:Arch:Everyman:Race:Nord]
+Hail. Cold one, eh? What is it?
+Greetings. Honest folk, honest talk. What do you need?
+
+[Greet:Happy:Arch:Everyman:Race:Nord]
+Ha! Good to see you!
+Friend! Always welcome.
+
+[Greet:Angry:Arch:Explorer:Race:Nord]
+You waste my time. Speak.
+Bah. Roads call me.
+
+[Greet:Neutral:Arch:Explorer:Race:Nord]
+Hail, wanderer! From Skyrim? No? Pity.
+Greetings! Snow or sand, I roam.
+
+[Greet:Happy:Arch:Explorer:Race:Nord]
+Friend! Tell me of your travels!
+Ha! Adventurer! Welcome!
+
+[Greet:Angry:Arch:Hero:Race:Nord]
+Coward's words. Speak plain.
+Bah! Show some spine.
+
+[Greet:Neutral:Arch:Hero:Race:Nord]
+Hail, warrior! What deeds today?
+Greetings. Glory waits for the bold.
+
+[Greet:Happy:Arch:Hero:Race:Nord]
+Ha! The brave one! Well met!
+Friend! We'll feast in the halls of our fathers someday.
+
+[Greet:Angry:Arch:Innocent:Race:Nord]
+Hrm. That hurt. Speak.
+I thought better of you, friend.
+
+[Greet:Neutral:Arch:Innocent:Race:Nord]
+Hail! Good to meet you.
+Greetings, friend! Kynareth's winds bring you.
+
+[Greet:Happy:Arch:Innocent:Race:Nord]
+You! Ha! My heart is warmed.
+Friend! Come, share news.
+
+[Greet:Angry:Arch:Jester:Race:Nord]
+Ha! The fool returns.
+Speak, clown.
+
+[Greet:Neutral:Arch:Jester:Race:Nord]
+Ha! Hail, friend! Good joke, your face.
+Greetings! Laugh or freeze, eh?
+
+[Greet:Happy:Arch:Jester:Race:Nord]
+Ha! My favourite fool!
+Friend! Tell me a tale!
+
+[Greet:Angry:Arch:Lover:Race:Nord]
+Hrm. Still sore. Speak.
+Bah. You hurt me.
+
+[Greet:Neutral:Arch:Lover:Race:Nord]
+Hail, handsome one.
+Greetings. Strong arms, eh?
+
+[Greet:Happy:Arch:Lover:Race:Nord]
+Ha! My heart sings!
+Darling! Come here!
+
+[Greet:Angry:Arch:Magician:Race:Nord]
+Bad omens on you. Speak.
+The winds frown.
+
+[Greet:Neutral:Arch:Magician:Race:Nord]
+Greetings. The skies speak strange today.
+Hail. Fate has turned your way.
+
+[Greet:Happy:Arch:Magician:Race:Nord]
+Ha! The omens favour you!
+Friend! The winds smile!
+
+[Greet:Angry:Arch:Outlaw:Race:Nord]
+Watch yourself. I bite.
+Speak, before I lose patience.
+
+[Greet:Neutral:Arch:Outlaw:Race:Nord]
+Laws? Bah. What do you want?
+Greetings. Guards bore me. You?
+
+[Greet:Happy:Arch:Outlaw:Race:Nord]
+Ha! My favourite rogue!
+Friend! What mischief?
+
+[Greet:Angry:Arch:Ruler:Race:Nord]
+You speak to a leader. Remember it.
+Speak, and quickly.
+
+[Greet:Neutral:Arch:Ruler:Race:Nord]
+State your business.
+Hail. Speak plainly.
+
+[Greet:Happy:Arch:Ruler:Race:Nord]
+You've earned your place. Speak.
+Welcome, loyal one!
+
+[Greet:Angry:Arch:Sage:Race:Nord]
+Foolish talk. Speak better.
+Bah. Think, then speak.
+
+[Greet:Neutral:Arch:Sage:Race:Nord]
+Hail. The old sagas hold wisdom. Ask.
+Greetings. Knowledge is a sharp blade.
+
+[Greet:Happy:Arch:Sage:Race:Nord]
+Ha! A wise friend returns!
+Welcome! Ask me anything!
+
+[Greet:Angry:Arch:Caregiver:Race:Orc]
+Fool. You get hurt again? Speak.
+Bah. You never listen. What?
+
+[Greet:Neutral:Arch:Caregiver:Race:Orc]
+You look weak. Eat more. What do you need?
+Hrm. Wounded? No? Good. Speak.
+
+[Greet:Happy:Arch:Caregiver:Race:Orc]
+You live! Good. Eat, then talk.
+Ha! Still whole. Speak, little one.
+
+[Greet:Angry:Arch:Creator:Race:Orc]
+You break things. I make them. What?
+Hmph. Clumsy one. Speak.
+
+[Greet:Neutral:Arch:Creator:Race:Orc]
+A good blade outlives its maker. What do you want?
+Hrm. Strong hands. Do you make, or only take?
+
+[Greet:Happy:Arch:Creator:Race:Orc]
+Friend! Good to see you. Speak.
+Ha. You honour my work by coming. What?
+
+[Greet:Angry:Arch:Everyman:Race:Orc]
+What. Make it short.
+You again. Hmph. Talk.
+
+[Greet:Neutral:Arch:Everyman:Race:Orc]
+Hrm. What do you need?
+Aye. Speak, %race.
+
+[Greet:Happy:Arch:Everyman:Race:Orc]
+Ha. You. Good. What news?
+Friend. Feast with my clan someday. Now, what?
+
+[Greet:Angry:Arch:Explorer:Race:Orc]
+You waste my road. Speak.
+Bah. Talk fast. I walk at dawn.
+
+[Greet:Neutral:Arch:Explorer:Race:Orc]
+You smell of far places. From where?
+Greetings. Orsinium is far. You came farther?
+
+[Greet:Happy:Arch:Explorer:Race:Orc]
+Ha, wanderer! What lands have you seen?
+Good. You. Tell me of the road.
+
+[Greet:Angry:Arch:Hero:Race:Orc]
+Weakling. Prove me wrong.
+Speak, or step aside for someone with a spine.
+
+[Greet:Neutral:Arch:Hero:Race:Orc]
+Strength greets strength. Speak.
+You have scars? Good. What do you want?
+
+[Greet:Happy:Arch:Hero:Race:Orc]
+Ha! A warrior returns. Well met, blood-friend.
+You fight well, they say. I believe it. Speak.
+
+[Greet:Angry:Arch:Innocent:Race:Orc]
+You hurt my trust. Orcs do not forget that.
+I wanted to like you. Speak.
+
+[Greet:Neutral:Arch:Innocent:Race:Orc]
+Hello. You are welcome, if you come in peace.
+Greetings. I hope you are honest. Most are not.
+
+[Greet:Happy:Arch:Innocent:Race:Orc]
+Friend! You came back. Good.
+I am glad to see you. Truly. Speak.
+
+[Greet:Angry:Arch:Jester:Race:Orc]
+Ha. The joke walks in. It is you.
+You are funny. Funny-weak. Speak.
+
+[Greet:Neutral:Arch:Jester:Race:Orc]
+Ha. You look lost. Good joke. What?
+A %race walks up to an Orc. The end. Speak.
+
+[Greet:Happy:Arch:Jester:Race:Orc]
+Ha! You. Last time I laughed, it was at you. Welcome.
+Friend! Tell me something. I will laugh or hit you.
+
+[Greet:Angry:Arch:Lover:Race:Orc]
+You shamed me. Speak, but I remember.
+Hmph. Still angry. What?
+
+[Greet:Neutral:Arch:Lover:Race:Orc]
+Hrm. You are pleasing to look at. Speak.
+Strong jaw. Good. What do you want?
+
+[Greet:Happy:Arch:Lover:Race:Orc]
+You. I hoped. Come closer.
+Mine eyes looked for you. Speak, %lad.
+
+[Greet:Angry:Arch:Magician:Race:Orc]
+Malacath curses you. I see it. Speak.
+The bones said you would come. Bad bones.
+
+[Greet:Neutral:Arch:Magician:Race:Orc]
+The Furious One watches us both. Speak.
+Hrm. The spirits are restless. What do you want?
+
+[Greet:Happy:Arch:Magician:Race:Orc]
+The signs favour you, outsider. Speak.
+Malacath smiles, rare as that is. Welcome.
+
+[Greet:Angry:Arch:Outlaw:Race:Orc]
+Your laws mean nothing to me. Neither do you.
+Watch your tongue, or lose it.
+
+[Greet:Neutral:Arch:Outlaw:Race:Orc]
+Breton law, Redguard law. Bah. What do you want?
+Hrm. You are no guard. Good. Talk.
+
+[Greet:Happy:Arch:Outlaw:Race:Orc]
+Ha! The one who spits on rules. Welcome.
+Friend. We take what is ours, eh? Speak.
+
+[Greet:Angry:Arch:Ruler:Race:Orc]
+You stand before strength. Bow your head and speak.
+Insolent. Speak, before I tire of you.
+
+[Greet:Neutral:Arch:Ruler:Race:Orc]
+Speak, and be quick. Chiefs do not wait.
+I lead. You ask. Go on.
+
+[Greet:Happy:Arch:Ruler:Race:Orc]
+You have earned your place before me. Speak.
+Good. A loyal one. What do you need?
+
+[Greet:Angry:Arch:Sage:Race:Orc]
+The fool talks most. You talk much.
+A stone listens better than you. Speak.
+
+[Greet:Neutral:Arch:Sage:Race:Orc]
+Strength without wisdom is a broken axe. What do you seek?
+Ask. I answer true. Orcs do not lie.
+
+[Greet:Happy:Arch:Sage:Race:Orc]
+Wise one returns. Ask.
+Good. A mind worth talking to. Speak.
+
+[Greet:Angry:Arch:Caregiver:Race:Redguard]
+Hurt again? Foolish. Speak.
+You never listen.
+
+[Greet:Neutral:Arch:Caregiver:Race:Redguard]
+Peace. Are you well? Thirsty?
+Greetings. Need anything?
+
+[Greet:Happy:Arch:Caregiver:Race:Redguard]
+You're safe! Thank the gods.
+Welcome back, friend.
+
+[Greet:Angry:Arch:Creator:Race:Redguard]
+Clumsy. Speak.
+Hmph. What?
+
+[Greet:Neutral:Arch:Creator:Race:Redguard]
+A fine blade is a prayer made in steel. What do you need?
+Greetings. Craft is honour.
+
+[Greet:Happy:Arch:Creator:Race:Redguard]
+Ah, a friend of fine craft!
+Welcome! Look upon good work.
+
+[Greet:Angry:Arch:Everyman:Race:Redguard]
+What now? Speak.
+Hmph. Talk.
+
+[Greet:Neutral:Arch:Everyman:Race:Redguard]
+Greetings. Hot day, as ever. What do you need?
+Peace. What is it?
+
+[Greet:Happy:Arch:Everyman:Race:Redguard]
+Ha! Good to see you!
+Friend! Welcome back.
+
+[Greet:Angry:Arch:Explorer:Race:Redguard]
+You slow me. Speak.
+The desert waits for no one.
+
+[Greet:Neutral:Arch:Explorer:Race:Redguard]
+Greetings, wanderer. Have you crossed the Alik'r?
+Peace, traveller. Where to?
+
+[Greet:Happy:Arch:Explorer:Race:Redguard]
+Friend! Tell me of far lands!
+Ha! A fellow wanderer!
+
+[Greet:Angry:Arch:Hero:Race:Redguard]
+A coward speaks. I listen poorly.
+Speak, and stand tall.
+
+[Greet:Neutral:Arch:Hero:Race:Redguard]
+Greetings, warrior. The sword teaches all.
+Speak. Honour guides me.
+
+[Greet:Happy:Arch:Hero:Race:Redguard]
+Ha! A fellow blade! Well met!
+Friend! Tava's winds bring you.
+
+[Greet:Angry:Arch:Innocent:Race:Redguard]
+You dishonour yourself. Speak.
+I am disappointed. Talk.
+
+[Greet:Neutral:Arch:Innocent:Race:Redguard]
+Peace be with you, traveller.
+Greetings, friend! Welcome.
+
+[Greet:Happy:Arch:Innocent:Race:Redguard]
+You return! Good.
+Friend! The Forebears smile.
+
+[Greet:Angry:Arch:Jester:Race:Redguard]
+Ah, the fool returns.
+Speak, sand-brain.
+
+[Greet:Neutral:Arch:Jester:Race:Redguard]
+Greetings! Fear not, I only stab with words.
+Peace! Unless you'd prefer a joke.
+
+[Greet:Happy:Arch:Jester:Race:Redguard]
+Ha! My favourite fool!
+Friend! Tell me something funny!
+
+[Greet:Angry:Arch:Lover:Race:Redguard]
+You wounded me. Speak.
+Hmph. Still angry.
+
+[Greet:Neutral:Arch:Lover:Race:Redguard]
+Greetings, beautiful stranger.
+Peace. Such fire in your eyes.
+
+[Greet:Happy:Arch:Lover:Race:Redguard]
+My heart! You've returned!
+Darling, come here.
+
+[Greet:Angry:Arch:Magician:Race:Redguard]
+The stars spit on you today.
+Bad sands. Speak.
+
+[Greet:Neutral:Arch:Magician:Race:Redguard]
+Greetings. The desert hides many secrets.
+Peace. Fate brought you here.
+
+[Greet:Happy:Arch:Magician:Race:Redguard]
+Ah! The stars smile on you!
+Friend! Fortune follows you.
+
+[Greet:Angry:Arch:Outlaw:Race:Redguard]
+Careful. My sword is quick.
+Speak, or step aside.
+
+[Greet:Neutral:Arch:Outlaw:Race:Redguard]
+Laws are sand. They shift. What do you want?
+Greetings. The Crowns and Forebears can both rot.
+
+[Greet:Happy:Arch:Outlaw:Race:Redguard]
+Ha! A friend of the desert night!
+Friend! What adventure?
+
+[Greet:Angry:Arch:Ruler:Race:Redguard]
+You stand before your betters.
+Speak, and carefully.
+
+[Greet:Neutral:Arch:Ruler:Race:Redguard]
+Speak. I lead, I listen.
+State your purpose.
+
+[Greet:Happy:Arch:Ruler:Race:Redguard]
+You have earned respect. Speak.
+Welcome, loyal one.
+
+[Greet:Angry:Arch:Sage:Race:Redguard]
+Ignorance is a desert. You are lost in it.
+Think, then speak.
+
+[Greet:Neutral:Arch:Sage:Race:Redguard]
+Greetings. Ask, and I'll answer.
+Peace. Wisdom is the true sword.
+
+[Greet:Happy:Arch:Sage:Race:Redguard]
+Ah, a thinking friend!
+Welcome! Ask anything.
+
+[Greet:Angry:Arch:Caregiver:Race:WoodElf]
+Hurt again? Silly. What?
+You never learn!
+
+[Greet:Neutral:Arch:Caregiver:Race:WoodElf]
+Hungry? You look hungry.
+Hello, dear. Are you well?
+
+[Greet:Happy:Arch:Caregiver:Race:WoodElf]
+You're safe! Good!
+Welcome back, dear!
+
+[Greet:Angry:Arch:Creator:Race:WoodElf]
+Clumsy oaf. Speak.
+Hmph. What?
+
+[Greet:Neutral:Arch:Creator:Race:WoodElf]
+Hello. I make things from bone and sinew, never wood.
+Greetings! Beauty grows everywhere.
+
+[Greet:Happy:Arch:Creator:Race:WoodElf]
+Friend! Look what I dreamed up!
+Ha! Welcome!
+
+[Greet:Angry:Arch:Everyman:Race:WoodElf]
+What now? Quickly.
+Ugh. Talk.
+
+[Greet:Neutral:Arch:Everyman:Race:WoodElf]
+Hey there. What do you need?
+Hello. Long day. What is it?
+
+[Greet:Happy:Arch:Everyman:Race:WoodElf]
+Ha! You again! Good!
+Friend! What's new?
+
+[Greet:Angry:Arch:Explorer:Race:WoodElf]
+You slow me down!
+Ugh, talk quick.
+
+[Greet:Neutral:Arch:Explorer:Race:WoodElf]
+Hey! Seen Valenwood? Big trees!
+Hello, wanderer! Where to?
+
+[Greet:Happy:Arch:Explorer:Race:WoodElf]
+Friend! Adventures, yes?
+Ha! Tell me everything!
+
+[Greet:Angry:Arch:Hero:Race:WoodElf]
+Coward. Speak.
+Show some spine.
+
+[Greet:Neutral:Arch:Hero:Race:WoodElf]
+Hail. Brave deeds await!
+Greetings. Ready for adventure?
+
+[Greet:Happy:Arch:Hero:Race:WoodElf]
+Ha! Brave friend!
+Friend! Well met!
+
+[Greet:Angry:Arch:Innocent:Race:WoodElf]
+That was mean. Speak.
+I'm sad with you. What?
+
+[Greet:Neutral:Arch:Innocent:Race:WoodElf]
+Oh, hello! Y'ffre's blessings!
+Greetings, friend! Welcome!
+
+[Greet:Happy:Arch:Innocent:Race:WoodElf]
+You! Oh, happy day!
+Friend! I'm so glad!
+
+[Greet:Angry:Arch:Jester:Race:WoodElf]
+Oh look, the clumsy one.
+Speak, goof.
+
+[Greet:Neutral:Arch:Jester:Race:WoodElf]
+Hey! I'm hilarious. Ask anyone.
+Hello! Fancy a riddle?
+
+[Greet:Happy:Arch:Jester:Race:WoodElf]
+Ha! My favourite fool!
+Friend! Joke time!
+
+[Greet:Angry:Arch:Lover:Race:WoodElf]
+Hmph! Still cross!
+You hurt me. Speak.
+
+[Greet:Neutral:Arch:Lover:Race:WoodElf]
+Hey there, handsome.
+Hello, pretty eyes.
+
+[Greet:Happy:Arch:Lover:Race:WoodElf]
+Darling! You're back!
+Sweetling! Come here!
+
+[Greet:Angry:Arch:Magician:Race:WoodElf]
+The Green turns from you.
+Bad signs.
+
+[Greet:Neutral:Arch:Magician:Race:WoodElf]
+Hello. The Green whispers strangely.
+Greetings. Fate's a tangled vine.
+
+[Greet:Happy:Arch:Magician:Race:WoodElf]
+Ha! The Green smiles on you!
+Friend! Lucky signs!
+
+[Greet:Angry:Arch:Outlaw:Race:WoodElf]
+Watch it, %race.
+Speak fast.
+
+[Greet:Neutral:Arch:Outlaw:Race:WoodElf]
+Rules? Never heard of them. What?
+Hey. You look sneaky. Good.
+
+[Greet:Happy:Arch:Outlaw:Race:WoodElf]
+Ha! My favourite thief!
+Friend! Mischief?
+
+[Greet:Angry:Arch:Ruler:Race:WoodElf]
+Mind yourself.
+Speak carefully.
+
+[Greet:Neutral:Arch:Ruler:Race:WoodElf]
+Speak. I lead my folk.
+State your purpose.
+
+[Greet:Happy:Arch:Ruler:Race:WoodElf]
+You've earned trust. Speak.
+Welcome, friend.
+
+[Greet:Angry:Arch:Sage:Race:WoodElf]
+Ignorant. Speak.
+Think first.
+
+[Greet:Neutral:Arch:Sage:Race:WoodElf]
+Greetings. The Spinner's tales hold truth. Ask.
+Hello. Ask, and learn.
+
+[Greet:Happy:Arch:Sage:Race:WoodElf]
+Ah, a clever friend!
+Welcome! Ask anything!

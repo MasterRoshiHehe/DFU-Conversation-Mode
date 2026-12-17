@@ -1,0 +1,272 @@
+# Conversation Mode - who does what when you get busted staring (Immersive > Retaliation). v0.18.0
+# A loose copy in StreamingAssets/Mods/ConversationMode/RetaliationTable.txt overrides this one (no rebuild needed).
+#
+# Profiles are layered; later layers override earlier ones key by key:
+#   [Default] < [Social:<group>] < [Type:<faction type>] < [Guild:<guild group>] < [Deity:<god>] < [Faction:<id>]
+# Faction ids are checked along the NPC's faction chain, parent first, own faction last (so the own faction wins).
+# Names are DFU's FactionFile enums: Social = Commoners Merchants Scholars Nobility Underworld ...,
+# Type = Temple KnightlyGuard MagicUser Thieves Courts WitchesCoven VampireClan ..., Guild = FightersGuild MagesGuild
+# KnightlyOrder DarkBrotherHood Necromancers Witches Vampires Orsinium Prostitutes HolyOrder Bards ...
+# Deity = Akatosh Arkay Dibella Julianos Kynareth Mara Stendarr Zenithar.
+#
+# Keys:
+#   Ruthless  0-3   what the NPC may do at most (also capped by the MaxRuthlessness setting)
+#                   0 words, hit, Fee, Curse | 1 + Fine, ThrowOut | 2 + Spell | 3 + Drain, Warning (Brotherhood)
+#   Temper    -0.5..0.5  added to the NPC's anger chance
+#   Tolerance busts that only get words (0 = may act from the first bust)
+#   Dismiss   bust number at which the NPC ends the conversation and refuses you until tomorrow
+#   Hit       Slap | Punch | None
+#   Actions   what the NPC can do, the FIRST one is used on a first offence
+#             Hit, Fee, Fine, Curse, Spell, Drain, Warning, ThrowOut (ThrowOut = out of the building on dismissal),
+#             Arrest (v0.30.0: the NPC calls the guards and the conversation ends; then the game's own crime
+#             system: castle guards turn hostile, or city guards come; surrender leads to the game's court)
+#   Spells    for Spell/Curse: Shock, Burn, Frost (direct damage 5-10%) or any effect key
+#             (Paralyze, Silence, Damage-Fatigue, Drain-Intelligence, ...)
+#   Fee       base gold for Fee/Fine (scaled by player level, +-50%)
+#   LegalLoss regional legal reputation lost on a Fine (default 1)
+#   Crime     crime charged on an Arrest: Criminal_Conspiracy (default), Treason, High_Treason, Vagrancy, ...
+#             (the court and the legal reputation loss follow the game's rules for that crime)
+#   Deadly    Yes = the Warning ladder ends in a throat cut (60-90% of current health, never lethal unless
+#             DeadlyRetaliation is on)
+
+[Default]
+Ruthless = 0
+Temper = 0
+Tolerance = 0
+Dismiss = 3
+Hit = Slap
+Actions = Hit
+Fee = 10
+
+# ---- Social groups
+[Social:Commoners]
+Temper = 0.05
+Actions = Hit
+
+[Social:Merchants]
+Temper = -0.05
+Actions = Hit, Fee
+Fee = 15
+
+[Social:Scholars]
+Temper = -0.1
+Actions = Hit, ThrowOut
+
+[Social:Nobility]
+Ruthless = 1
+Temper = 0.1
+Actions = Hit, Fine, ThrowOut
+Fee = 40
+
+[Social:Underworld]
+Ruthless = 1
+Temper = 0.1
+Hit = Punch
+Actions = Hit, Fee
+Fee = 25
+
+# ---- Faction types
+[Type:KnightlyGuard]
+Ruthless = 1
+Temper = 0.1
+Hit = Punch
+Actions = Hit, Fine, ThrowOut
+Fee = 30
+
+[Type:Courts]
+Ruthless = 1
+Actions = Hit, Fine, ThrowOut
+Fee = 40
+
+[Type:MagicUser]
+Ruthless = 2
+Actions = Spell, Hit, ThrowOut
+Spells = Shock, Paralyze, Silence, Damage-Fatigue
+
+[Type:WitchesCoven]
+Ruthless = 2
+Temper = 0.1
+Actions = Spell, Curse
+Spells = Frost, Paralyze, Drain-Personality, Drain-Luck
+
+[Type:VampireClan]
+Ruthless = 3
+Temper = 0.1
+Hit = Punch
+Actions = Drain, Spell, Hit
+Spells = Paralyze, Damage-Fatigue
+
+# ---- Guild groups
+[Guild:FightersGuild]
+Ruthless = 1
+Hit = Punch
+Actions = Hit, ThrowOut
+
+[Guild:KnightlyOrder]
+Ruthless = 1
+Temper = 0.05
+Hit = Punch
+Actions = Hit, Fine, ThrowOut
+Fee = 30
+
+[Guild:Orsinium]
+Ruthless = 1
+Temper = 0.15
+Hit = Punch
+Actions = Hit, ThrowOut
+
+[Guild:MagesGuild]
+Ruthless = 2
+Temper = -0.05
+Hit = Slap
+Actions = Spell, ThrowOut, Hit
+Spells = Shock, Paralyze, Silence
+
+[Guild:Necromancers]
+Ruthless = 3
+Temper = 0.1
+Actions = Spell, Drain
+Spells = Frost, Paralyze, Damage-Fatigue, Drain-Strength
+
+[Guild:Witches]
+Ruthless = 2
+Temper = 0.1
+Actions = Curse, Spell
+Spells = Frost, Paralyze, Drain-Personality, Drain-Luck
+
+[Guild:Vampires]
+Ruthless = 3
+Hit = Punch
+Actions = Drain, Hit
+
+[Guild:DarkBrotherHood]
+Ruthless = 3
+Temper = 0
+Tolerance = 0
+Dismiss = 5
+Hit = Punch
+Actions = Warning, Hit, Drain
+Deadly = Yes
+
+[Guild:Bards]
+Temper = -0.1
+Actions = Hit
+
+# ---- Temples by deity: good-willed gods never hurt you. Default is "thrown out".
+[Temple:AlwaysThrowOut]
+Ruthless = 1
+Hit = None
+Actions = ThrowOut
+Dismiss = 2
+
+[Deity:Akatosh]
+Ruthless = 1
+Temper = 0.05
+Tolerance = 1
+Dismiss = 2
+Hit = None
+Actions = ThrowOut
+
+[Deity:Arkay]
+Ruthless = 1
+Tolerance = 1
+Dismiss = 3
+Hit = None
+Actions = Curse, ThrowOut
+Spells = Damage-Fatigue
+
+[Deity:Dibella]
+Ruthless = 0
+Temper = -0.3
+Tolerance = 3
+Dismiss = 6
+Hit = None
+Actions = Fee
+Fee = 20
+
+[Deity:Julianos]
+Ruthless = 1
+Tolerance = 1
+Dismiss = 3
+Hit = None
+Actions = Curse, ThrowOut
+Spells = Drain-Intelligence
+
+[Deity:Kynareth]
+Ruthless = 1
+Temper = -0.1
+Tolerance = 1
+Dismiss = 3
+Hit = None
+Actions = ThrowOut
+
+# v0.27.1: Mara's faithful are embarrassed, not angry: no hits, no fees, no throwing out; too much and they end the talk.
+[Deity:Mara]
+Ruthless = 0
+Temper = -0.35
+Tolerance = 3
+Dismiss = 4
+Hit = None
+Actions = None
+
+[Deity:Stendarr]
+Ruthless = 1
+Tolerance = 1
+Dismiss = 3
+Hit = None
+Actions = Fine, ThrowOut
+Fee = 30
+
+[Deity:Zenithar]
+Ruthless = 1
+Tolerance = 1
+Dismiss = 3
+Hit = None
+Actions = Fee, Fine, ThrowOut
+Fee = 30
+
+# ---- Single factions
+# Thieves Guild
+# ---- Royals (v0.30.0): kings, queens, princes and princesses (Individual Nobility factions named King/Queen/
+# Prince/Princess..., and Gortwog). Applied after deity, before [Faction:<id>]. No patience for ogling: big fines,
+# and an angry royal may call the guards on you.
+[Royal]
+Ruthless = 1
+Temper = 0.4
+Tolerance = 0
+Dismiss = 2
+Hit = None
+Actions = Fine, Arrest, ThrowOut
+Fee = 300
+LegalLoss = 5
+Crime = Criminal_Conspiracy
+
+[Faction:42]
+Ruthless = 1
+Hit = Punch
+Actions = Fee, Hit
+Fee = 30
+
+# Prostitutes and Red Lantern guild (always the same): a cheeky slap or a fee for the view.
+[Faction:512]
+Ruthless = 0
+Temper = -0.15
+Tolerance = 1
+Dismiss = 5
+Hit = Slap
+Actions = Fee, Hit
+Fee = 20
+
+[Faction:1300]
+Ruthless = 0
+Temper = -0.15
+Tolerance = 1
+Dismiss = 5
+Hit = Slap
+Actions = Fee, Hit
+Fee = 20
+
+# Archaeologists (mod faction)
+[Faction:1000]
+Temper = -0.1
+Actions = Hit, ThrowOut

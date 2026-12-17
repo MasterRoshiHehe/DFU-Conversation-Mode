@@ -1,0 +1,454 @@
+# Conversation Mode - LewdFactionLookLines.txt (NPC-initiated comments when a Red Lantern / Prostitute / Dibella NPC notices the player looking at the Lower portrait).
+# Kind: Notice. Sections: [Notice:<RedLantern|Dibella>:Cloth:<Clothed|Bare|Covering|Exposed>] and [Notice:<Faction>:Cloth:<Breasts|Butt|Crotch>:<State>] (state-only forms are the whole-portrait case),
+# each also with the high-disposition form ending ":Warm" (use at disposition >= 40, like Lewd:Warm). Prostitutes share RedLantern. Never Children. Adult, bawdy, no graphic detail.
+
+[Notice:RedLantern:Cloth:Exposed]
+Like what you see?
+See something you fancy, %sir?
+I dressed to be looked at. Go on.
+Window shopping, or do you mean business?
+Take a good look. It's free, for now.
+That's quite a stare. Care to make it worth my while?
+
+[Notice:RedLantern:Cloth:Bare]
+Like what you see?
+Nothing hidden here, %sir. Look your fill.
+You've seen the display. Now for the bargain.
+Plenty to see, and more to enjoy, for the right price.
+Take a long look. I'm not going anywhere.
+Bold of you to stare so openly. I like bold.
+
+[Notice:RedLantern:Cloth:Clothed]
+You can look, but you'll have to imagine the rest.
+Like what you see? There's more underneath.
+Fully dressed, and you're still staring. Flattering.
+You've a good imagination, I'll wager.
+Careful, %sir. Looking costs nothing, but undressing me does.
+I'm not going anywhere. Take your time.
+
+[Notice:RedLantern:Cloth:Covering]
+Shy today? Only for show.
+Don't mind my arms. Mind your manners, or don't.
+I am covering up for you, %sir. Or perhaps for me.
+You've made me blush. I like it more than I should.
+You can look, if you can find a way past my arms.
+
+[Notice:RedLantern:Cloth:Breasts:Clothed]
+Like what you see? My chest is for the right buyer, %sir.
+My chest? Take a good look. It costs more to touch.
+My chest has caught your eye, hasn't it?
+My chest, hm? You've good taste.
+I see you eyeing my chest. Go on, %sir.
+My chest is under cloth, but you can imagine, can't you?
+
+[Notice:RedLantern:Cloth:Breasts:Bare]
+Like what you see? My chest is for the right buyer, %sir.
+My chest? Take a good look. It costs more to touch.
+My chest has caught your eye, hasn't it?
+My chest, hm? You've good taste.
+I see you eyeing my chest. Go on, %sir.
+Nothing covering my chest. Nothing to stop you.
+
+[Notice:RedLantern:Cloth:Breasts:Covering]
+Like what you see? My chest is for the right buyer, %sir.
+My chest? Take a good look. It costs more to touch.
+My chest has caught your eye, hasn't it?
+My chest, hm? You've good taste.
+I see you eyeing my chest. Go on, %sir.
+My chest, covered, is half the fun. Look, if you dare.
+
+[Notice:RedLantern:Cloth:Breasts:Exposed]
+Like what you see? My chest is for the right buyer, %sir.
+My chest? Take a good look. It costs more to touch.
+My chest has caught your eye, hasn't it?
+My chest, hm? You've good taste.
+I see you eyeing my chest. Go on, %sir.
+I dressed for exactly this.
+
+[Notice:RedLantern:Cloth:Butt:Clothed]
+Like what you see? My backside is for the right buyer, %sir.
+My backside? Take a good look. It costs more to touch.
+My backside has caught your eye, hasn't it?
+My backside, hm? You've good taste.
+I see you eyeing my backside. Go on, %sir.
+My backside is under cloth, but you can imagine, can't you?
+
+[Notice:RedLantern:Cloth:Butt:Bare]
+Like what you see? My backside is for the right buyer, %sir.
+My backside? Take a good look. It costs more to touch.
+My backside has caught your eye, hasn't it?
+My backside, hm? You've good taste.
+I see you eyeing my backside. Go on, %sir.
+Nothing covering my backside. Nothing to stop you.
+
+[Notice:RedLantern:Cloth:Butt:Covering]
+Like what you see? My backside is for the right buyer, %sir.
+My backside? Take a good look. It costs more to touch.
+My backside has caught your eye, hasn't it?
+My backside, hm? You've good taste.
+I see you eyeing my backside. Go on, %sir.
+My backside, covered, is half the fun. Look, if you dare.
+
+[Notice:RedLantern:Cloth:Butt:Exposed]
+Like what you see? My backside is for the right buyer, %sir.
+My backside? Take a good look. It costs more to touch.
+My backside has caught your eye, hasn't it?
+My backside, hm? You've good taste.
+I see you eyeing my backside. Go on, %sir.
+I dressed for exactly this.
+
+[Notice:RedLantern:Cloth:Crotch:Clothed]
+Like what you see? What lies below my belt is for the right buyer, %sir.
+What lies below my belt? Take a good look. It costs more to touch.
+What lies below my belt has caught your eye, hasn't it?
+What lies below my belt, hm? You've good taste.
+I see you eyeing what lies below my belt. Go on, %sir.
+What lies below my belt is under cloth, but you can imagine, can't you?
+
+[Notice:RedLantern:Cloth:Crotch:Bare]
+Like what you see? What lies below my belt is for the right buyer, %sir.
+What lies below my belt? Take a good look. It costs more to touch.
+What lies below my belt has caught your eye, hasn't it?
+What lies below my belt, hm? You've good taste.
+I see you eyeing what lies below my belt. Go on, %sir.
+Nothing covering what lies below my belt. Nothing to stop you.
+
+[Notice:RedLantern:Cloth:Crotch:Covering]
+Like what you see? What lies below my belt is for the right buyer, %sir.
+What lies below my belt? Take a good look. It costs more to touch.
+What lies below my belt has caught your eye, hasn't it?
+What lies below my belt, hm? You've good taste.
+I see you eyeing what lies below my belt. Go on, %sir.
+Covering what lies below my belt is half the fun. Look, if you dare.
+
+[Notice:RedLantern:Cloth:Crotch:Exposed]
+Like what you see? What lies below my belt is for the right buyer, %sir.
+What lies below my belt? Take a good look. It costs more to touch.
+What lies below my belt has caught your eye, hasn't it?
+What lies below my belt, hm? You've good taste.
+I see you eyeing what lies below my belt. Go on, %sir.
+I dressed for exactly this.
+
+[Notice:RedLantern:Cloth:Exposed:Warm]
+Like what you see? I hoped you would.
+For you, I'd dress like this every day.
+You're looking at me like that again. I love it.
+Come closer, love. You may look as long as you like.
+I'm all yours tonight, if you want me.
+
+[Notice:RedLantern:Cloth:Bare:Warm]
+Like what you see? I want you to.
+Nothing hidden from you, love. Look all you like.
+I'm not shy with you. Look your fill.
+You're the only one I let stare this long.
+Come closer, love. I'm not going anywhere.
+
+[Notice:RedLantern:Cloth:Clothed:Warm]
+Like what you see? There's more, for you.
+You're imagining the rest. I can tell. Do go on.
+For you, I might undress a little. Ask nicely.
+I can feel you looking, love. It's welcome.
+I'm here all night, if you want to stay.
+
+[Notice:RedLantern:Cloth:Covering:Warm]
+Oh, you make me shy. Only you, love.
+I'm covering up, but only because you look so hungry.
+Only for you do I blush like this.
+Don't look away, love. Come closer.
+
+[Notice:RedLantern:Cloth:Breasts:Clothed:Warm]
+My chest? For you, love, I don't mind at all.
+You like my chest? I hoped you would.
+Look at my chest all you like. I'm yours tonight.
+My chest has been waiting for you to notice, love.
+My chest is covered, but you're welcome to imagine, love.
+
+[Notice:RedLantern:Cloth:Breasts:Bare:Warm]
+My chest? For you, love, I don't mind at all.
+You like my chest? I hoped you would.
+Look at my chest all you like. I'm yours tonight.
+My chest has been waiting for you to notice, love.
+Nothing covering my chest for you, love.
+
+[Notice:RedLantern:Cloth:Breasts:Covering:Warm]
+My chest? For you, love, I don't mind at all.
+You like my chest? I hoped you would.
+Look at my chest all you like. I'm yours tonight.
+My chest has been waiting for you to notice, love.
+I'm covering my chest only for you to ask me to stop, love.
+
+[Notice:RedLantern:Cloth:Breasts:Exposed:Warm]
+My chest? For you, love, I don't mind at all.
+You like my chest? I hoped you would.
+Look at my chest all you like. I'm yours tonight.
+My chest has been waiting for you to notice, love.
+I dressed just for your eyes, love.
+
+[Notice:RedLantern:Cloth:Butt:Clothed:Warm]
+My backside? For you, love, I don't mind at all.
+You like my backside? I hoped you would.
+Look at my backside all you like. I'm yours tonight.
+My backside has been waiting for you to notice, love.
+My backside is covered, but you're welcome to imagine, love.
+
+[Notice:RedLantern:Cloth:Butt:Bare:Warm]
+My backside? For you, love, I don't mind at all.
+You like my backside? I hoped you would.
+Look at my backside all you like. I'm yours tonight.
+My backside has been waiting for you to notice, love.
+Nothing covering my backside for you, love.
+
+[Notice:RedLantern:Cloth:Butt:Covering:Warm]
+My backside? For you, love, I don't mind at all.
+You like my backside? I hoped you would.
+Look at my backside all you like. I'm yours tonight.
+My backside has been waiting for you to notice, love.
+I'm covering my backside only for you to ask me to stop, love.
+
+[Notice:RedLantern:Cloth:Butt:Exposed:Warm]
+My backside? For you, love, I don't mind at all.
+You like my backside? I hoped you would.
+Look at my backside all you like. I'm yours tonight.
+My backside has been waiting for you to notice, love.
+I dressed just for your eyes, love.
+
+[Notice:RedLantern:Cloth:Crotch:Clothed:Warm]
+What lies below my belt? For you, love, I don't mind at all.
+You like what lies below my belt? I hoped you would.
+Look at what lies below my belt all you like. I'm yours tonight.
+What lies below my belt has been waiting for you to notice, love.
+What lies below my belt is covered, but you're welcome to imagine, love.
+
+[Notice:RedLantern:Cloth:Crotch:Bare:Warm]
+What lies below my belt? For you, love, I don't mind at all.
+You like what lies below my belt? I hoped you would.
+Look at what lies below my belt all you like. I'm yours tonight.
+What lies below my belt has been waiting for you to notice, love.
+Nothing covering what lies below my belt for you, love.
+
+[Notice:RedLantern:Cloth:Crotch:Covering:Warm]
+What lies below my belt? For you, love, I don't mind at all.
+You like what lies below my belt? I hoped you would.
+Look at what lies below my belt all you like. I'm yours tonight.
+What lies below my belt has been waiting for you to notice, love.
+I'm covering what lies below my belt only for you to ask me to stop, love.
+
+[Notice:RedLantern:Cloth:Crotch:Exposed:Warm]
+What lies below my belt? For you, love, I don't mind at all.
+You like what lies below my belt? I hoped you would.
+Look at what lies below my belt all you like. I'm yours tonight.
+What lies below my belt has been waiting for you to notice, love.
+I dressed just for your eyes, love.
+
+[Notice:Dibella:Cloth:Exposed]
+Dibella made us to be admired, friend. Admire away.
+Beauty is a gift. Enjoy it.
+You look as if you appreciate the goddess's work.
+Do you like what you see? The goddess does.
+Take your time. Dibella loves an admirer.
+
+[Notice:Dibella:Cloth:Bare]
+Dibella made us as we are. Look, and be glad.
+Nothing to hide in the goddess's eyes. Nor in mine.
+Beauty needs no cloth, friend. Admire it.
+The goddess approves of an honest stare.
+
+[Notice:Dibella:Cloth:Clothed]
+Fully dressed, and still you admire. Dibella smiles.
+The goddess's beauty shows even through cloth.
+You've an eye for beauty. That's a good start.
+Even covered, beauty shines. You see it. Good.
+
+[Notice:Dibella:Cloth:Covering]
+A little modesty adds charm, don't you think?
+Dibella loves modesty as she loves boldness. Look kindly.
+I cover myself, but I don't mind being admired.
+
+[Notice:Dibella:Cloth:Breasts:Clothed]
+My chest is the goddess's gift. Admire it freely.
+Dibella made my chest to be admired. Do admire.
+You like my chest? The goddess made it that way.
+Admire my chest gently, friend, and with joy.
+My chest is under cloth, but you can imagine, can't you?
+
+[Notice:Dibella:Cloth:Breasts:Bare]
+My chest is the goddess's gift. Admire it freely.
+Dibella made my chest to be admired. Do admire.
+You like my chest? The goddess made it that way.
+Admire my chest gently, friend, and with joy.
+Nothing covering my chest. Nothing to stop you.
+
+[Notice:Dibella:Cloth:Breasts:Covering]
+My chest is the goddess's gift. Admire it freely.
+Dibella made my chest to be admired. Do admire.
+You like my chest? The goddess made it that way.
+Admire my chest gently, friend, and with joy.
+My chest, covered, is half the fun. Look, if you dare.
+
+[Notice:Dibella:Cloth:Breasts:Exposed]
+My chest is the goddess's gift. Admire it freely.
+Dibella made my chest to be admired. Do admire.
+You like my chest? The goddess made it that way.
+Admire my chest gently, friend, and with joy.
+I dressed for exactly this.
+
+[Notice:Dibella:Cloth:Butt:Clothed]
+My backside is the goddess's gift. Admire it freely.
+Dibella made my backside to be admired. Do admire.
+You like my backside? The goddess made it that way.
+Admire my backside gently, friend, and with joy.
+My backside is under cloth, but you can imagine, can't you?
+
+[Notice:Dibella:Cloth:Butt:Bare]
+My backside is the goddess's gift. Admire it freely.
+Dibella made my backside to be admired. Do admire.
+You like my backside? The goddess made it that way.
+Admire my backside gently, friend, and with joy.
+Nothing covering my backside. Nothing to stop you.
+
+[Notice:Dibella:Cloth:Butt:Covering]
+My backside is the goddess's gift. Admire it freely.
+Dibella made my backside to be admired. Do admire.
+You like my backside? The goddess made it that way.
+Admire my backside gently, friend, and with joy.
+My backside, covered, is half the fun. Look, if you dare.
+
+[Notice:Dibella:Cloth:Butt:Exposed]
+My backside is the goddess's gift. Admire it freely.
+Dibella made my backside to be admired. Do admire.
+You like my backside? The goddess made it that way.
+Admire my backside gently, friend, and with joy.
+I dressed for exactly this.
+
+[Notice:Dibella:Cloth:Crotch:Clothed]
+What lies below my belt is the goddess's gift. Admire it freely.
+Dibella made what lies below my belt to be admired. Do admire.
+You like what lies below my belt? The goddess made it that way.
+Admire what lies below my belt gently, friend, and with joy.
+What lies below my belt is under cloth, but you can imagine, can't you?
+
+[Notice:Dibella:Cloth:Crotch:Bare]
+What lies below my belt is the goddess's gift. Admire it freely.
+Dibella made what lies below my belt to be admired. Do admire.
+You like what lies below my belt? The goddess made it that way.
+Admire what lies below my belt gently, friend, and with joy.
+Nothing covering what lies below my belt. Nothing to stop you.
+
+[Notice:Dibella:Cloth:Crotch:Covering]
+What lies below my belt is the goddess's gift. Admire it freely.
+Dibella made what lies below my belt to be admired. Do admire.
+You like what lies below my belt? The goddess made it that way.
+Admire what lies below my belt gently, friend, and with joy.
+Covering what lies below my belt is half the fun. Look, if you dare.
+
+[Notice:Dibella:Cloth:Crotch:Exposed]
+What lies below my belt is the goddess's gift. Admire it freely.
+Dibella made what lies below my belt to be admired. Do admire.
+You like what lies below my belt? The goddess made it that way.
+Admire what lies below my belt gently, friend, and with joy.
+I dressed for exactly this.
+
+[Notice:Dibella:Cloth:Exposed:Warm]
+You see the goddess's gift, and I see your delight. Welcome.
+Look all you like, love. Dibella blesses the honest admirer.
+For you, I am glad to be seen.
+Your eyes are kind. Dibella smiles on you.
+
+[Notice:Dibella:Cloth:Bare:Warm]
+Nothing hidden, nothing shamed. Dibella smiles on us both.
+Look, love. The goddess made me to be loved.
+You are welcome to look. You are welcome to stay.
+
+[Notice:Dibella:Cloth:Clothed:Warm]
+Dibella's beauty shows through anything. And so does your regard.
+Your eyes are kind, love. Dibella blesses them.
+Admire as you like. The goddess approves.
+
+[Notice:Dibella:Cloth:Covering:Warm]
+Oh, I'm shy with you, love. Dibella forgive me.
+I cover myself only to tease you, love.
+Come, love. Look at me properly, and I'll cover less.
+
+[Notice:Dibella:Cloth:Breasts:Clothed:Warm]
+My chest, love? Dibella smiles on your eye.
+For you, I'm glad to have my chest admired.
+Look at my chest all you like, love. The goddess approves.
+You make my chest feel adored. Thank you.
+My chest is covered, but you're welcome to imagine, love.
+
+[Notice:Dibella:Cloth:Breasts:Bare:Warm]
+My chest, love? Dibella smiles on your eye.
+For you, I'm glad to have my chest admired.
+Look at my chest all you like, love. The goddess approves.
+You make my chest feel adored. Thank you.
+Nothing covering my chest for you, love.
+
+[Notice:Dibella:Cloth:Breasts:Covering:Warm]
+My chest, love? Dibella smiles on your eye.
+For you, I'm glad to have my chest admired.
+Look at my chest all you like, love. The goddess approves.
+You make my chest feel adored. Thank you.
+I'm covering my chest only for you to ask me to stop, love.
+
+[Notice:Dibella:Cloth:Breasts:Exposed:Warm]
+My chest, love? Dibella smiles on your eye.
+For you, I'm glad to have my chest admired.
+Look at my chest all you like, love. The goddess approves.
+You make my chest feel adored. Thank you.
+I dressed just for your eyes, love.
+
+[Notice:Dibella:Cloth:Butt:Clothed:Warm]
+My backside, love? Dibella smiles on your eye.
+For you, I'm glad to have my backside admired.
+Look at my backside all you like, love. The goddess approves.
+You make my backside feel adored. Thank you.
+My backside is covered, but you're welcome to imagine, love.
+
+[Notice:Dibella:Cloth:Butt:Bare:Warm]
+My backside, love? Dibella smiles on your eye.
+For you, I'm glad to have my backside admired.
+Look at my backside all you like, love. The goddess approves.
+You make my backside feel adored. Thank you.
+Nothing covering my backside for you, love.
+
+[Notice:Dibella:Cloth:Butt:Covering:Warm]
+My backside, love? Dibella smiles on your eye.
+For you, I'm glad to have my backside admired.
+Look at my backside all you like, love. The goddess approves.
+You make my backside feel adored. Thank you.
+I'm covering my backside only for you to ask me to stop, love.
+
+[Notice:Dibella:Cloth:Butt:Exposed:Warm]
+My backside, love? Dibella smiles on your eye.
+For you, I'm glad to have my backside admired.
+Look at my backside all you like, love. The goddess approves.
+You make my backside feel adored. Thank you.
+I dressed just for your eyes, love.
+
+[Notice:Dibella:Cloth:Crotch:Clothed:Warm]
+What lies below my belt, love? Dibella smiles on your eye.
+For you, I'm glad to have what lies below my belt admired.
+Look at what lies below my belt all you like, love. The goddess approves.
+You make what lies below my belt feel adored. Thank you.
+What lies below my belt is covered, but you're welcome to imagine, love.
+
+[Notice:Dibella:Cloth:Crotch:Bare:Warm]
+What lies below my belt, love? Dibella smiles on your eye.
+For you, I'm glad to have what lies below my belt admired.
+Look at what lies below my belt all you like, love. The goddess approves.
+You make what lies below my belt feel adored. Thank you.
+Nothing covering what lies below my belt for you, love.
+
+[Notice:Dibella:Cloth:Crotch:Covering:Warm]
+What lies below my belt, love? Dibella smiles on your eye.
+For you, I'm glad to have what lies below my belt admired.
+Look at what lies below my belt all you like, love. The goddess approves.
+You make what lies below my belt feel adored. Thank you.
+I'm covering what lies below my belt only for you to ask me to stop, love.
+
+[Notice:Dibella:Cloth:Crotch:Exposed:Warm]
+What lies below my belt, love? Dibella smiles on your eye.
+For you, I'm glad to have what lies below my belt admired.
+Look at what lies below my belt all you like, love. The goddess approves.
+You make what lies below my belt feel adored. Thank you.
+I dressed just for your eyes, love.

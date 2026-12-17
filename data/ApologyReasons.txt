@@ -1,0 +1,709 @@
+# ApologyReasons.txt - excuses under Apologize (CM 0.40 contextual responses; keys in ContextKeys.md).
+# One [Excuse:<Id>] block per excuse: conditions, then Polite=/Normal=/Blunt= lines (repeat for variety).
+# SENTENCE RULE (user 2026-12-17): every excuse line CONTINUES the apology lead ("I'm so sorry, my lady, ..."),
+# so it starts in lower case (or I / a proper noun) and never restarts with Sorry / Forgive me.
+# Editable without a rebuild. The plain "I'm sorry" lines live in ContextLines.txt [Apology:Plain:<Ev>:<Tone>].
+
+
+[Excuse:Lantern]
+On = Peek
+WhenAny = Member:1300, Member:512, Rep:1300 >= 20, Rep:512 >= 20
+Fit = 1
+Lie = false
+Polite = I've spent so long among the Lantern's people that I forget where the eyes ought to go.
+Polite = where I work, looking is half the courtesy, and I forgot myself.
+Polite = Dibella's ways have made me careless with my gaze.
+Polite = old habits from the Lantern follow me everywhere.
+Normal = I've been working for the Lantern too long.
+Normal = where I work, people like being looked at.
+Normal = Lantern habits are hard to switch off.
+Normal = I forgot I wasn't at work.
+Blunt = Lantern habit, that's all.
+Blunt = looking's half the job where I work.
+Blunt = it's an occupational hazard.
+Blunt = I forget most folk don't want an audience.
+
+[Excuse:Tired]
+On = Any
+When = Fatigue < 30
+Fit = 1
+Lie = false
+Polite = I'm so tired I must have stared without seeing.
+Polite = I've barely slept, and my eyes went where they pleased.
+Polite = it was exhaustion, not rudeness, I promise.
+Polite = my mind wandered off without me.
+Normal = I must have zoned out for a moment there.
+Normal = I'm dead on my feet.
+Normal = I haven't slept properly in days.
+Normal = I was miles away.
+Blunt = I'm half dead on my feet.
+Blunt = I zoned out, that's all.
+Blunt = my brain's gone to bed without me.
+Blunt = I need sleep, not a lecture.
+
+[Excuse:Hurt]
+On = Any
+When = Health < 35
+Fit = 1
+Lie = false
+Polite = I took a bad blow earlier and I'm not quite myself.
+Polite = my head is still ringing from a fight.
+Polite = the pain has made me careless.
+Polite = I'm wounded, and my wits are wandering.
+Normal = I took a beating earlier and I'm not thinking straight.
+Normal = my head's still spinning.
+Normal = I'm hurt, and my eyes are all over the place.
+Normal = I took a knock and I'm not myself.
+Blunt = my head's ringing.
+Blunt = I'm barely standing.
+Blunt = I took a hit earlier.
+Blunt = I'm bleeding and dizzy, so give me a moment.
+
+[Excuse:Admiring]
+On = Peek
+When = PER >= 60, Cloth:Clothed
+Fit = 0
+Appeal = PER
+Lie = true
+Polite = I was simply admiring the pattern on your clothes.
+Polite = the cut of your garment caught my eye.
+Polite = that is exquisite needlework, and I was studying it.
+Polite = I've an eye for fine tailoring, and yours is very fine.
+Normal = I was looking at the pattern on your clothes.
+Normal = that cloth is lovely and I got distracted.
+Normal = I was just admiring the tailoring.
+Normal = I was wondering who made that, it's so well done.
+Blunt = I was looking at the cloth, not you.
+Blunt = nice garment, that's all.
+Blunt = it's the stitching, honestly.
+Blunt = I was looking at the tailoring.
+
+[Excuse:Covering]
+On = Peek
+When = Cloth:Covering
+Fit = 1
+Lie = false
+Polite = I can see I've made you uncomfortable, and I regret it.
+Polite = you shouldn't have to cover yourself because of me.
+Polite = I'll keep my eyes where they belong from now on.
+Polite = that was thoughtless of me.
+Normal = I didn't mean to make you cover up.
+Normal = that was out of line.
+Normal = I'll keep my eyes up.
+Normal = I made you uncomfortable and I know it.
+Blunt = I get it, I'll stop.
+Blunt = I've taken the point.
+Blunt = I'll look elsewhere.
+Blunt = that was out of line.
+
+[Excuse:Exposed]
+On = Peek
+When = Cloth:Exposed
+Fit = 1
+Lie = false
+Polite = your attire surprised me, and I stared like a fool.
+Polite = I should have had the grace to look elsewhere.
+Polite = I was caught by surprise and forgot my manners.
+Polite = I should have looked away at once.
+Normal = you caught me by surprise.
+Normal = I should've looked away faster.
+Normal = it surprised me, that's all.
+Normal = I wasn't expecting it.
+Blunt = it just surprised me.
+Blunt = it's a bit hard to miss.
+Blunt = I wasn't ready for that.
+Blunt = I should've looked away.
+
+[Excuse:Thinker]
+On = Peek
+When = INT >= 65
+Fit = 0
+Appeal = INT
+Lie = true
+Polite = I stare when I think, and it had nothing to do with you.
+Polite = my mind was elsewhere entirely.
+Polite = I was lost in a problem and my eyes simply rested there.
+Polite = I was deep in thought and saw nothing at all.
+Normal = my mind was somewhere else.
+Normal = I was thinking and forgot where I was looking.
+Normal = that's my thinking face, not my staring face.
+Normal = I was working something out in my head.
+Blunt = I was thinking, not staring.
+Blunt = my mind was elsewhere.
+Blunt = that was my thinking face, not my staring face.
+Blunt = I wasn't even seeing you.
+
+[Excuse:Dim]
+On = Peek
+When = INT < 35
+Fit = 0
+Lie = false
+Polite = I don't always know where my eyes should go.
+Polite = I didn't know that was rude.
+Polite = nobody ever taught me better.
+Polite = I'm not always quick about these things.
+Normal = I didn't know that was rude.
+Normal = I just didn't think.
+Normal = my head's empty today.
+Normal = I'm not very clever about these things.
+Blunt = I just didn't think.
+Blunt = I didn't know it was rude.
+Blunt = my head's empty today.
+Blunt = I wasn't thinking.
+
+[Excuse:Fighter]
+On = Peek
+WhenAny = MemberGroup:FightersGuild, MemberGroup:KnightlyOrder
+Fit = 0
+Appeal = STR
+Lie = true
+Polite = a fighter's habit makes me look for hidden blades.
+Polite = battle habits are hard to leave behind.
+Polite = I was checking for a weapon, nothing more.
+Polite = I watch how people stand, as any soldier would.
+Normal = I was checking for a weapon, honest.
+Normal = it's a combat habit to watch the body.
+Normal = old habits, you'd thank me in a fight.
+Normal = I was looking for a blade.
+Blunt = it's a combat habit.
+Blunt = I was looking for a weapon.
+Blunt = you'd thank me in a fight.
+Blunt = I've got an old soldier's eyes.
+
+[Excuse:Knight]
+On = Peek|Deflect|Dismiss
+When = MemberGroup:KnightlyOrder
+Fit = 1
+Appeal = Law
+Lie = false
+Polite = that was unworthy of my oath.
+Polite = chivalry failed me for a moment.
+Polite = a knight should never behave so.
+Polite = I forgot my vows, and I am ashamed.
+Normal = a knight shouldn't behave like that.
+Normal = I forgot my vows.
+Normal = that was beneath my order.
+Normal = my oath deserves better from me.
+Blunt = that was beneath me.
+Blunt = I let my oath slip.
+Blunt = that wasn't very knightly of me.
+Blunt = I forgot my vows.
+
+[Excuse:Thief]
+On = Peek
+When = MemberGroup:ThievesGuild
+Fit = -1
+Lie = true
+Polite = I notice where people keep their coin, a hazard of my past.
+Polite = old habits from the shadows die hard.
+Polite = my eyes go to purses before faces.
+Polite = I was only noting your purse, nothing more.
+Normal = my eyes go to the coin.
+Normal = I was looking at your purse, not you.
+Normal = it's an old habit from the shadows.
+Normal = it's a bad habit, watching purses.
+Blunt = I watch purses, it's an old habit.
+Blunt = I was looking at your coin.
+Blunt = it's an old habit.
+Blunt = I watch purses, not people.
+
+[Excuse:Mage]
+On = Peek
+When = MemberGroup:MagesGuild
+Fit = 0
+Appeal = INT
+Lie = true
+Polite = I sensed an enchantment and stared to place it.
+Polite = it was arcane curiosity, nothing improper.
+Polite = my magicka sight is hard to switch off.
+Polite = I was reading your aura, nothing more.
+Normal = I was looking at your aura.
+Normal = it's a mage thing.
+Normal = magicka sight, it's hard to switch off.
+Normal = I sensed something magical about you.
+Blunt = it's a mage thing.
+Blunt = I was reading your aura.
+Blunt = it's my magicka sight.
+Blunt = I sensed something magical.
+
+[Excuse:Pious]
+On = Peek|Dismiss
+WhenAny = MemberGroup:HolyOrder, MemberGroup:Temple
+Fit = 1
+Appeal = Piety
+Lie = false
+Polite = the gods saw that, and I'm ashamed.
+Polite = my devotion failed me.
+Polite = I will do penance for it.
+Polite = that was not worthy of my faith.
+Normal = that wasn't very devout of me.
+Normal = I'll take it up with the gods.
+Normal = I'll do penance.
+Normal = my faith deserves better from me.
+Blunt = I'll do penance.
+Blunt = that wasn't very holy of me.
+Blunt = the gods saw that.
+Blunt = I'll answer for it.
+
+[Excuse:Night]
+On = Peek
+When = Night
+Fit = 0
+Lie = true
+Polite = my eyes struggle at night, and I didn't mean to stare.
+Polite = it's hard to see anything properly at this hour.
+Polite = in this light I could hardly tell where I was looking.
+Polite = the dark plays tricks on my eyes.
+Normal = it's dark and I can hardly see.
+Normal = everything looks the same at night.
+Normal = the light is poor and I misjudged where I was looking.
+Normal = I couldn't tell where I was looking.
+Blunt = the light's bad.
+Blunt = it's too dark to see.
+Blunt = I can't see a thing.
+Blunt = my eyes are bad at night.
+
+[Excuse:Kin]
+On = Peek|Deflect|Dismiss
+When = SameGuild
+Fit = 1
+Appeal = Guild
+Lie = false
+Polite = I forgot myself, as one of our own never should.
+Polite = as one of our own to another, I hope you'll forgive it.
+Polite = I should know better among our kind.
+Polite = a sibling of the order ought to behave better.
+Normal = we're the same lot, and I should know better.
+Normal = one of us to another, it was a slip.
+Normal = I should know better around our own.
+Normal = you'd have done the same, being one of us.
+Blunt = we're the same lot.
+Blunt = it's one of us to another.
+Blunt = I should know better.
+Blunt = you'd have done the same.
+
+[Excuse:Famous]
+On = Deflect|Refused|Dismiss
+When = Level >= 15
+Fit = 0
+Appeal = Fame
+Lie = false
+Polite = my reputation has made me forget my manners.
+Polite = I presumed too much.
+Polite = I'm too used to being answered.
+Polite = fame has made me careless.
+Normal = my reputation went to my head.
+Normal = I'm too used to folk answering me.
+Normal = I presumed too much.
+Normal = I forgot I'm not owed anything.
+Blunt = I'm used to being answered.
+Blunt = my reputation went to my head.
+Blunt = I presumed too much.
+Blunt = I forgot myself.
+
+[Excuse:Stranger]
+On = Deflect|Refused
+When = Level < 5
+Fit = 0
+Lie = false
+Polite = where I'm from, that question is perfectly polite.
+Polite = I'm new here, and it shows.
+Polite = I'm still learning the customs here.
+Polite = I'm only a traveller and didn't know better.
+Normal = I'm not from here.
+Normal = I'm new around here.
+Normal = those are traveller's manners.
+Normal = I didn't know the custom.
+Blunt = I'm not from here.
+Blunt = I've got traveller's manners.
+Blunt = I'm new here.
+Blunt = I didn't know it was rude.
+
+[Excuse:Prying]
+On = Deflect
+Fit = 1
+Lie = false
+Polite = that was none of my business.
+Polite = I'll mind my own affairs.
+Polite = I shouldn't have pried.
+Polite = it was an impertinent question.
+Normal = that was none of my business.
+Normal = I shouldn't have asked.
+Normal = I pried where I shouldn't.
+Normal = you can forget I asked.
+Blunt = you can forget I asked.
+Blunt = none of my business.
+Blunt = I shouldn't have asked.
+Blunt = I pried where I shouldn't.
+
+[Excuse:Rude]
+On = Dismiss|Refused
+Fit = 1
+Lie = false
+Polite = I came across badly, and you didn't deserve it.
+Polite = I was short with you, and that was wrong.
+Polite = my manners failed me.
+Polite = I spoke without thinking.
+Normal = I came across badly.
+Normal = I was short with you.
+Normal = that came out wrong.
+Normal = I spoke without thinking.
+Blunt = that came out wrong.
+Blunt = I was short with you.
+Blunt = I was rude to you.
+Blunt = I spoke without thinking.
+
+[Excuse:Khajiit]
+On = Peek
+When = Race:Khajiit
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = among Khajiit, looking is no crime, and I forgot where I was.
+Polite = my eyes followed the movement, as Khajiit eyes do.
+Polite = I forgot that other folk take looks so seriously.
+Polite = I was only curious, as my people are.
+Normal = we Khajiit look, it's what we do.
+Normal = my eyes follow movement, it's in my blood.
+Normal = I forgot my manners among your kind.
+Normal = I was only curious.
+Blunt = it's just Khajiit eyes.
+Blunt = we cats look at everything.
+Blunt = I was only curious.
+Blunt = it's how my people are.
+
+[Excuse:Argonian]
+On = Peek
+When = Race:Argonian
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = I'm still learning which looks your kind find rude.
+Polite = I was studying, the way I study anything new.
+Polite = in the marsh, looking means nothing at all.
+Polite = your customs still confuse me.
+Normal = marsh manners, I'm afraid.
+Normal = your kind's rules confuse me.
+Normal = I was only studying.
+Normal = in the marsh nobody minds.
+Blunt = I've got marsh manners.
+Blunt = I was only studying you.
+Blunt = your rules confuse me.
+Blunt = I meant nothing by it.
+
+[Excuse:Orc]
+On = Peek
+When = Race:Orc
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = our Orsimer manners are plainer than yours.
+Polite = my eyes are blunter than my words.
+Polite = my people look at each other openly.
+Polite = we're a plain-spoken, plain-looking folk.
+Normal = we Orcs don't do subtle.
+Normal = it's how Orcs look at people.
+Normal = my eyes are blunt, like my words.
+Normal = my people look openly.
+Blunt = it's just Orc eyes.
+Blunt = we don't do subtle.
+Blunt = that's how Orcs look.
+Blunt = get used to it.
+
+[Excuse:Nord]
+On = Peek
+When = Race:Nord
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = a Nord's gaze is honest, if clumsy.
+Polite = my people stare openly and think nothing of it.
+Polite = we Nords are not subtle folk.
+Polite = where I'm from, a long look is no insult.
+Normal = we stare, it's a Nord thing.
+Normal = we Nords aren't subtle.
+Normal = my people just stare.
+Normal = it's a northern habit.
+Blunt = we Nords stare.
+Blunt = we Nords aren't subtle.
+Blunt = it's a northern habit.
+Blunt = that's how we look.
+
+[Excuse:Redguard]
+On = Peek
+When = Race:Redguard
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = in Hammerfell we read a body as we read a blade.
+Polite = I was reading your balance, not admiring.
+Polite = a sword-singer's eye watches how people stand.
+Polite = it's training, not leering.
+Normal = I was reading your stance.
+Normal = I read stances, it's training.
+Normal = it's a Hammerfell habit.
+Normal = I was watching your balance.
+Blunt = I read stances, that's all.
+Blunt = it's training, not leering.
+Blunt = I was reading your balance.
+Blunt = it's a Hammerfell habit.
+
+[Excuse:Breton]
+On = Peek
+When = Race:Breton
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = our Breton courts teach many things, but discretion apparently not.
+Polite = a courtier's eye wanders, and mine wandered too far.
+Polite = I've spent too long among nobles.
+Polite = courts are looser than here, I fear.
+Normal = it's a courtier's eye.
+Normal = the courts back home are looser than here.
+Normal = I've spent too long among nobles.
+Normal = those are Breton manners, I'm afraid.
+Blunt = I've got a courtier's eye.
+Blunt = I've spent too long among nobles.
+Blunt = it's Breton manners.
+Blunt = courts are looser where I'm from.
+
+[Excuse:DarkElf]
+On = Peek
+When = Race:DarkElf
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = our Dunmer eyes are hard to bear, I'm told.
+Polite = it's an old habit of a wary people.
+Polite = my people watch everything closely.
+Polite = red eyes always seem to stare, I know.
+Normal = it's a Morrowind habit.
+Normal = our Dunmer eyes look hard at everything.
+Normal = my people are wary.
+Normal = red eyes always look like staring.
+Blunt = it's the Dunmer stare.
+Blunt = those are Morrowind manners.
+Blunt = my eyes are just wary.
+Blunt = red eyes always look like staring.
+
+[Excuse:HighElf]
+On = Peek
+When = Race:HighElf
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = an Altmer's gaze is a scholar's gaze, nothing more.
+Polite = our Summerset manners are colder, and franker.
+Polite = I was assessing, as my people do.
+Polite = I study everything, as I was raised to.
+Normal = I was only assessing.
+Normal = it's a Summerset upbringing.
+Normal = I was studying you, nothing more.
+Normal = my people look closely at things.
+Blunt = I was only assessing.
+Blunt = it's a Summerset habit.
+Blunt = I was studying, nothing more.
+Blunt = I've got a scholar's eyes.
+
+[Excuse:WoodElf]
+On = Peek
+When = Race:WoodElf
+Fit = 0
+Appeal = Race
+Lie = false
+Polite = in Valenwood we watch everything that might bolt.
+Polite = forest instincts are hard to leave behind.
+Polite = a hunter's eye never rests.
+Polite = I track movement without thinking.
+Normal = it's a forest instinct.
+Normal = I've got a hunter's eye.
+Normal = I track things without thinking.
+Normal = those are Valenwood habits.
+Blunt = I've got a hunter's eye.
+Blunt = it's a forest instinct.
+Blunt = I track anything that moves.
+Blunt = it's a Valenwood habit.
+
+[Excuse:Dibella]
+On = Peek
+When = Rep:Dibella >= 20
+Fit = 1
+Appeal = Piety
+Polite = Dibella teaches that beauty should be seen, and I forgot where I was.
+Polite = the Lady's teachings make me look too long.
+Polite = I serve Dibella, and beauty catches my eye.
+Polite = the Lady's ways made me forget your custom.
+Normal = blame Dibella, beauty catches the eye.
+Normal = the Lady made me do it.
+Normal = Dibella's teachings make me look too long.
+Normal = I serve Dibella and forget myself.
+Blunt = you can blame Dibella.
+Blunt = it's the Lady's fault.
+Blunt = beauty catches the eye.
+Blunt = Dibella made me look.
+
+[Excuse:Curious]
+On = Talk
+When = INT >= 60
+Appeal = INT
+Polite = curiosity gets the better of me.
+Polite = I always want to know things.
+Polite = I ask more than I should.
+Polite = my curiosity outran my manners.
+Normal = I always want to know things.
+Normal = curiosity got the better of me.
+Normal = I ask too much.
+Normal = I was just curious.
+Blunt = I was only curious.
+Blunt = curiosity got me.
+Blunt = I ask too much.
+Blunt = I wanted to know.
+
+[Excuse:Thoughtless]
+On = Any
+When = INT < 40
+Polite = I wasn't thinking.
+Polite = I spoke before I thought.
+Polite = that was careless of me.
+Polite = I didn't stop to think.
+Normal = my mouth ran before my brain again.
+Normal = I wasn't thinking.
+Normal = that was careless of me.
+Normal = I just didn't think.
+Blunt = my mouth ran ahead of my brain.
+Blunt = I didn't think.
+Blunt = I was careless.
+Blunt = I wasn't thinking straight.
+
+[Excuse:Courtly]
+On = Any
+When = Etiquette >= 60
+Fit = 1
+Appeal = Law
+Polite = that was poorly done of me.
+Polite = that was discourteous of me.
+Polite = my conduct fell short of what you deserve.
+Polite = I forgot my manners entirely.
+Normal = that was rude of me.
+Normal = I forgot my manners.
+Normal = that was poorly done.
+Normal = I should know better.
+Blunt = that was rude of me.
+Blunt = that was poor form.
+Blunt = I forgot my manners.
+Blunt = those were bad manners.
+
+# ===== v0.43 garment excuses (sample). Lines complete "I am so sorry, %address..." as new sentences. =====
+[Excuse:GarmentTop]
+On = Peek
+When = PER >= 60, Cloth:Breasts:Clothed, Severity <= 2, !Children
+Fit = 1
+Appeal = PER
+Lie = true
+Polite = I was only admiring the needlework across your chest.
+Polite = the cut of your tunic caught my eye.
+Polite = the embroidery on your top is truly fine work.
+Polite = I was wondering who made your tunic.
+Normal = I was looking at the stitching on your top.
+Normal = that's a fine tunic, and I was admiring the work.
+Normal = the pattern on your top caught my eye.
+Normal = I was just looking at your tunic.
+Blunt = I was looking at your top, the stitching.
+Blunt = nice tunic, that's all.
+Blunt = it was the pattern on your top.
+Blunt = I was looking at the tunic.
+
+[Excuse:GarmentBack]
+On = Peek
+When = PER >= 60, Cloth:Butt:Clothed, Severity <= 2, !Children
+Fit = 0
+Appeal = PER
+Lie = true
+Polite = I was admiring the tailoring at the back.
+Polite = the cut of your breeches caught my eye.
+Polite = the drape of your clothes is very well made.
+Polite = I was studying how your clothes are cut.
+Normal = I was looking at how well your clothes are cut.
+Normal = the tailoring at the back is really good work.
+Normal = I was looking at the stitching on your breeches.
+Normal = your clothes fit well, and I noticed.
+Blunt = I was only noticing how well those clothes fit.
+Blunt = I was looking at the tailoring.
+Blunt = the stitching at the back, that's all.
+Blunt = I was looking at the cut of those breeches.
+
+[Excuse:GarmentWaist]
+On = Peek
+When = PER >= 60, Cloth:Crotch:Clothed, Severity <= 2, !Children
+Fit = 0
+Appeal = PER
+Lie = true
+Polite = I was only admiring your belt.
+Polite = the sash at your waist caught my eye.
+Polite = the way your clothes are gathered at the waist is very elegant.
+Polite = I was looking at the buckle work.
+Normal = I was looking at your belt.
+Normal = that sash caught my eye.
+Normal = it was the belt buckle.
+Normal = I was admiring the sash.
+Blunt = I was looking at your belt.
+Blunt = it was the sash.
+Blunt = I was looking at your buckle.
+Blunt = the belt, that's all.
+
+[Excuse:GarmentTopSober]
+On = Peek|Bust|Hit|Penalty|Dismiss|Silent
+When = PER >= 60, Cloth:Breasts:Clothed, Severity >= 3, !Children
+Fit = -1
+Appeal = PER
+Lie = true
+Polite = I truly was looking at the work on your tunic, but I see how it seemed.
+Polite = it was the embroidery that held my eye, yet I understand the offence.
+Polite = I was admiring your tunic, though I know how it looked.
+Polite = I was admiring the needlework, but that is no excuse.
+Normal = I was looking at your top, but I get how it looked.
+Normal = I was looking at the stitching, but I see why you're angry.
+Normal = it was the tunic, though that doesn't excuse it.
+Normal = I was admiring the work, but I know how it seemed.
+Blunt = I was looking at the tunic, but I know how it looked.
+Blunt = I was looking at the stitching, still my fault.
+Blunt = it was your top, but I get it.
+Blunt = tunic, honestly, but I see how it looked.
+
+[Excuse:GarmentBackSober]
+On = Peek|Bust|Hit|Penalty|Dismiss|Silent
+When = PER >= 60, Cloth:Butt:Clothed, Severity >= 3, !Children
+Fit = -1
+Appeal = PER
+Lie = true
+Polite = I was admiring the tailoring, but I understand how it must have seemed.
+Polite = it was the cut of your clothes, yet that is no excuse.
+Polite = I was looking at your breeches' tailoring, though I see the offence.
+Polite = it was the drape of your clothes, but I was rude.
+Normal = I was looking at the tailoring, but I see how it looked.
+Normal = I was looking at how your clothes were cut, but I was rude.
+Normal = it was the stitching, though that doesn't excuse it.
+Normal = I was admiring the fit, but I get why you're angry.
+Blunt = it was the tailoring, still my fault.
+Blunt = I was looking at the cut, but it looked bad.
+Blunt = I was looking at the stitching, but I get it.
+Blunt = it was the clothes, still rude.
+
+[Excuse:GarmentWaistSober]
+On = Peek|Bust|Hit|Penalty|Dismiss|Silent
+When = PER >= 60, Cloth:Crotch:Clothed, Severity >= 3, !Children
+Fit = -2
+Appeal = PER
+Lie = true
+Polite = it was your belt I was looking at, but I know how that seemed.
+Polite = the sash caught my eye, yet I should never have lingered.
+Polite = I was admiring the buckle, though I see the offence.
+Polite = I was admiring the sash, but that is no excuse.
+Normal = I was looking at the belt, but I see how it looked.
+Normal = I was looking at your sash, and that was a bad place to look.
+Normal = I was looking at the buckle, but I get why you're angry.
+Normal = it was the belt, though that doesn't excuse it.
+Blunt = I was looking at the belt, but I know it looked bad.
+Blunt = I was looking at the sash, bad idea.
+Blunt = the buckle, still my fault.
+Blunt = I was looking at the belt, but I get it.

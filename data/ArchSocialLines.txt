@@ -1,0 +1,5818 @@
+# ArchSocialLines.txt - archetype variants for SocialLines.txt (CM 0.37.0 Persuade, Bribe, Intimidate)
+# NPC answers: [Persuade:<Admire|Joke|Coerce|Boast>:<Success|Fail|Crit>:Arch:<A>], [Persuade:Result:<Won|Lost|Even>:Arch:<A>],
+# [Bribe:<Accept|Refuse|Offended>:Arch:<A>], [Intimidate:<Success|Fail|Brave|Scared>:Arch:<A>]. Race-lensed: :Arch:<A>:Race:<R>.
+# Success/Fail are mid-game round reactions; Crit = strong win. Scared = greeting on a later talk the same day after a successful intimidation.
+# Brave = NPC stands up to the player (likes them much less). No guards are ever called. No props, places or stage directions.
+
+[Persuade:Admire:Success:Arch:Innocent]
+Oh! You really think so? That's so kind.
+Nobody's ever said that to me before.
+I'm blushing. Thank you.
+You're very sweet. Go on.
+Really? Me? Oh, my.
+That's the nicest thing I've heard all week.
+Oh, you're making my heart flutter.
+I don't know what to say. Thank you!
+You mean it? I think you do.
+Oh, stop. No, don't stop.
+That's lovely of you.
+I'll remember that forever.
+You're kind. I like kind people.
+Gosh. I feel taller already.
+You see good in me. That's rare.
+Oh! Thank you, truly.
+I'm not that special. But thank you.
+You've made me smile.
+That's so nice. What else?
+Oh, I like you already.
+
+[Persuade:Admire:Fail:Arch:Innocent]
+I don't think that's true. You're teasing.
+Oh. Are you making fun of me?
+That sounds rehearsed. Sorry.
+I'm not that clever. You know that.
+Please don't say things you don't mean.
+I'm not sure I believe you.
+That's very grand. Too grand for me.
+Mother warned me about sweet talkers.
+Oh. That felt like a trick.
+I'd rather you were honest.
+Hm. You say that to everyone, don't you?
+I don't feel very admired.
+You don't even know me.
+That made me a bit uneasy.
+I'm not silly enough to fall for that. I hope.
+Oh. Was that meant to be nice?
+That's too much. I don't like it.
+I'm a little embarrassed now. Not the good way.
+Please just be plain with me.
+That didn't sound true.
+
+[Persuade:Admire:Crit:Arch:Innocent]
+Oh! That's the kindest thing anyone's ever said! Ask me anything!
+I'll never forget this. What do you need?
+You're wonderful! Truly wonderful!
+My heart's so full. How can I help?
+Oh, you've made my whole year!
+I think you're my favourite person now.
+I'd do anything for someone so kind!
+I'm going to cry. Happy tears. Ask!
+You see me. You really see me.
+That was beautiful. Anything you need.
+Nobody has ever been so kind to me. Please, ask me anything.
+I feel like I could float away. What can I do for you?
+You've made me so happy I could cry. Ask, please.
+I'll tell Mother about you. And I'll help you, of course.
+You're the nicest stranger I've ever met. Go on, ask.
+That's going in my heart forever. What do you need?
+I don't know how to thank you. Let me help.
+Oh, my whole face is warm. Yes, yes, ask!
+I trust you completely now. Anything.
+You make me feel special. I'll answer anything.
+I'll remember this day. Ask me whatever you like.
+
+[Persuade:Joke:Success:Arch:Innocent]
+Hehe! That's silly!
+Oh, that's funny! I'll tell that one.
+Ha! I didn't expect that.
+Oh, you're terrible. Hehe.
+That made me laugh. Thank you.
+Tee-hee. Again?
+Oh my, that's naughty. And funny.
+I love a good joke!
+Hehe, I don't fully get it, but it's funny.
+You're funny! I like funny people.
+Ha! Oh, my sides.
+That's wonderful. Hehe.
+Oh, you've got me giggling.
+I'll be laughing about that all day.
+Silly! I love it.
+Hehe. Poor skeever.
+Oh! Ha! Yes!
+You're very clever.
+That was a good one.
+Ha! Tell me another sometime.
+
+[Persuade:Joke:Fail:Arch:Innocent]
+I don't get it.
+Oh. Is that... a joke?
+That's a bit mean, isn't it?
+I didn't think that was funny. Sorry.
+Hm. I don't like jokes about people.
+Oh dear. That's rude.
+I'm sorry. I don't understand.
+That made me sad, actually.
+I don't laugh at that sort of thing.
+Oh. Mother wouldn't like that.
+Was I meant to laugh?
+That's not very nice.
+I think I missed the funny part.
+Hm. No.
+That's unkind to them.
+Oh. Um. Ha?
+I don't think that's right.
+Please don't joke like that.
+That felt cruel.
+I'm confused.
+
+[Persuade:Joke:Crit:Arch:Innocent]
+Hehe! Oh, I can't breathe! Ask me anything!
+That's the funniest thing I've ever heard!
+Oh, you're wonderful! Ha!
+I'll never stop laughing. What do you want?
+Hehe! You win! Anything!
+Oh, my tummy hurts! You're the best!
+Ha! I love you. As a friend!
+That's brilliant! I'll help you, gladly!
+You've made me so happy!
+Oh, stop, stop! Anything you need!
+I laughed so hard I snorted! Oh no. Ask me anything!
+That's the funniest thing anyone's ever told me! What do you need?
+I can't stop giggling! Yes, I'll help!
+I'm going to tell that to everyone! Ask, please!
+Hehe! My tummy aches! You're wonderful! Go on!
+I've never laughed like that! Anything for you!
+You're so funny! I want to be your friend! Ask!
+Oh, stop, I can't breathe! Ask me anything!
+I'll be giggling all week! What do you want to know?
+You're the best! Hehe! Ask away!
+Oh, that was perfect! I'll help, I promise!
+
+[Persuade:Coerce:Success:Arch:Innocent]
+Oh. All right. Please don't be angry.
+I'll help. I don't want trouble.
+Okay. I'm listening.
+Please, I'll do what you want.
+Oh dear. Fine.
+I don't want anyone to know. Fine.
+All right. You're scaring me a little.
+I'll cooperate. Truly.
+Oh. Yes. Of course.
+Please be kind about it.
+I'll do it. Just don't tell.
+Okay, okay.
+I'm frightened, but okay.
+Fine. Please don't hurt anyone.
+I'll listen. I promise.
+All right. You win.
+I don't want trouble. Ask.
+Oh. Well. Yes.
+I suppose I have to.
+Please be gentle.
+
+[Persuade:Coerce:Fail:Arch:Innocent]
+That's not nice. I won't.
+You're trying to scare me. It's working, but no.
+I've done nothing wrong!
+Please stop threatening me.
+I don't believe you'd do that.
+That's cruel. No.
+I'll tell someone if you keep this up.
+No. You're being a bully.
+I won't be pushed around.
+Mother taught me to stand up to bullies.
+That's wicked.
+No! That's horrible.
+Please be nicer. No.
+I don't like you very much right now.
+I'm not going to help someone like that.
+You're mean. No.
+I'll pray for you. But no.
+That's a horrible thing to say.
+No. Absolutely not.
+I'm upset now.
+
+[Persuade:Coerce:Crit:Arch:Innocent]
+All right! All right! Anything you want!
+Please, I'll tell you everything!
+I'll do whatever you say!
+Yes! Just don't do it!
+Oh gods, yes, anything!
+I'm so scared. Ask me.
+I'll help, I'll help!
+Please, I'll do it all!
+Whatever you need. Please!
+Yes. Yes. Anything.
+Please, please, I'll tell you everything! Just don't!
+I'm so scared! Ask me anything, I'll answer!
+Please don't tell anyone! I'll do whatever you say!
+Oh gods, yes, yes, whatever you need!
+I'll help! I'll help! Please stop!
+I'm shaking all over. Ask. I'll answer.
+Don't hurt anyone, please! Ask me!
+I'll do it! I'll do anything! Please!
+I'm so frightened. Whatever you want.
+Please, I'm sorry, I'll tell you!
+I'll answer everything. Just be calm.
+
+[Persuade:Boast:Success:Arch:Innocent]
+Really? You did that? Wow!
+That's amazing!
+You're so brave!
+I wish I had adventures like that.
+Oh my! Tell me more!
+You're a real hero!
+I'm so impressed!
+Wow. Just wow.
+You must be very strong.
+That's like a story!
+I believe you! Amazing.
+Gosh! Really?
+You're incredible.
+I'd be too scared.
+Ooh! What happened next?
+You're braver than anyone I know.
+Truly? Oh my.
+I'm in awe.
+I wish I could be as brave as you.
+That's like something out of a book!
+You must have so many stories.
+
+[Persuade:Boast:Fail:Arch:Innocent]
+That sounds made up.
+Oh. Are you sure?
+I don't think that's true.
+That's a bit much.
+You're showing off.
+I don't like bragging.
+Hm. I don't believe you.
+Mother says braggarts are hollow.
+That sounds like a tall tale.
+Oh. Well. Good for you.
+That's not very modest.
+I'm not impressed. Sorry.
+Hm. Really?
+You're puffing yourself up.
+That sounds scary, not impressive.
+I don't like boasting.
+Oh. Okay.
+That can't be true.
+I think you're teasing me.
+Boasting isn't nice.
+
+[Persuade:Boast:Crit:Arch:Innocent]
+You're a hero! A real one! Anything you need!
+I've never met anyone like you!
+Oh, I'll help you! You're amazing!
+Can I tell everyone I met you?
+You're the bravest person alive!
+I'm in awe! Ask me anything!
+Like a real legend! Yes!
+I'll do anything for a hero!
+You're incredible! Truly!
+Wow! Whatever you need!
+You're the bravest person in the whole world! Ask me anything!
+A real hero is talking to me! What do you need?
+I'll help a hero! Of course I will!
+Can I tell everyone I met you? And yes, ask!
+You're like the knights in the stories! Anything!
+I'm so honoured! Please, ask me anything!
+Wow! Oh, wow! What can I do for you?
+I'll never forget meeting you! Go on, ask!
+You've done so much good! I'll help!
+A real adventurer! Yes, yes, ask!
+I want to be just like you! Ask me anything!
+
+[Bribe:Accept:Arch:Innocent]
+Oh! For me? Thank you!
+I've never had so much. All right.
+Oh, my. I suppose that's fair.
+Thank you! What do you need?
+That's very generous.
+I don't usually... but thank you.
+Oh! I'll put it somewhere safe.
+Is that allowed? Well. Thank you.
+I'll buy something nice for Mother.
+That's lovely. I'll tell you.
+Oh, I feel naughty. Thank you.
+All right. I'll help.
+You're kind. I'll answer.
+Oh! Gold! Thank you!
+I'm a bit nervous, but yes.
+That's very sweet of you.
+I'll help. Thank you.
+Okay! What is it?
+Oh, gosh. Thank you.
+You didn't have to. But thank you.
+
+[Bribe:Refuse:Arch:Innocent]
+Oh, no. I couldn't.
+That's not right. Put it away.
+I don't want your money.
+No, thank you. That's wrong.
+Please, keep it.
+I'd feel bad taking that.
+Mother wouldn't like it.
+That's not how things should be.
+No. I'm sorry.
+I can't. It's wrong.
+Oh, no, please.
+That makes me uncomfortable.
+No, no.
+I'm not like that.
+Put it away, please.
+That's not fair to anyone.
+I'll help if I can. Not for coin.
+No. I'd feel dirty.
+I don't take bribes. I think.
+No, thank you.
+
+[Bribe:Offended:Arch:Innocent]
+You think I'd do that? I'm hurt.
+That's horrible! I'm honest!
+Oh! How could you?
+I'm not that sort of person!
+That's an insult! I'm upset.
+I'd never! Never!
+You've hurt my feelings.
+How dare you think that of me.
+That's wicked! No!
+I'm so offended.
+I'm a good person!
+I'll pretend you didn't do that.
+Oh! That's shameful!
+You should be ashamed.
+I feel sick.
+That's not who I am!
+Please never do that again.
+I'm hurt. Truly.
+That's an awful thing to offer.
+Oh, you've made me cry.
+
+[Intimidate:Success:Arch:Innocent]
+P-please! I'll tell you!
+Don't hurt me! Please!
+Okay! Okay! Anything!
+I'm sorry! Just ask!
+Please, I'm scared!
+I'll do what you want!
+Gods, please, yes!
+Don't! I'll answer!
+Please! I'll be good!
+I'll tell you everything!
+I'm shaking. Ask!
+Please, no! Yes, anything!
+Whatever you say!
+Don't hurt me! I'll talk!
+I'm sorry, I'm sorry!
+Okay! Please!
+Please, I'll help!
+I'll cooperate!
+I'm so frightened. Ask.
+Yes! Please, yes!
+
+[Intimidate:Fail:Arch:Innocent]
+You're scaring me, but no.
+I won't. You can't make me.
+Please stop. No.
+I'm not going to help a bully.
+I'm frightened. Still no.
+No! Go away.
+You don't frighten me. Much.
+I'll scream if you keep on.
+No. I won't.
+Please leave me alone.
+I'm braver than I look.
+No. That's my answer.
+I won't be bullied.
+Stop it. No.
+I'm shaking, but no.
+Mother taught me not to give in.
+No! Shoo!
+I'll not do it.
+You're mean. No.
+I won't help you.
+
+[Intimidate:Brave:Arch:Innocent]
+How dare you! I'm not afraid of you!
+You're a horrible person!
+I won't be bullied! Not by you!
+I thought you were nice! You're awful!
+Stand up to bullies, Mother said. I am!
+You don't scare me! Not one bit!
+I'll never speak kindly of you again!
+You're wicked! Wicked!
+I'm braver than you think!
+Go threaten someone else! Not me!
+I'll not cower. Never!
+I hate you! There!
+Shame on you!
+I'm not scared! I'm angry!
+You've shown your true colours!
+I won't forget this!
+You're a coward, picking on me!
+I'm done being nice to you!
+Bullies always lose!
+No! And I'm not sorry!
+
+[Intimidate:Scared:Arch:Innocent]
+Oh. It's you. P-please, I'll answer anything.
+You came back. I'll be good. Promise.
+Please don't be angry today.
+I-I'll tell you whatever you want.
+Hello. Please, be gentle.
+It's you. I'm shaking already.
+Please, I did what you asked.
+Oh no. What do you need?
+I'll cooperate. Truly.
+You again. I'll help, I'll help.
+Please don't hurt me. Ask.
+I've been good. I swear.
+Oh gods. Hello. Ask quickly.
+I'm frightened. What do you want?
+Please, I'll answer.
+It's you. I remember. I'll help.
+Please, be kind today.
+I'll do anything. Just ask.
+Oh. Please. Anything.
+I'm listening. Please.
+
+[Persuade:Result:Won:Arch:Innocent]
+You're wonderful. I'll help you!
+I like you! What do you need?
+You've won me over! Ask anything!
+Oh, I trust you now!
+You're my friend. I'll help.
+You made me so happy. Ask!
+I'll tell you everything I know!
+You're lovely. Yes!
+I'll help, gladly!
+You're kind. Ask away!
+I think we'll be good friends.
+Yes! I'll answer!
+You've made my day. Ask!
+Oh, of course I'll help!
+You're good. I can tell. Ask.
+I'm on your side now!
+Anything for you!
+You're special. I'll help.
+Yes, yes! Ask!
+I feel happy. Ask me anything.
+
+[Persuade:Result:Lost:Arch:Innocent]
+I don't like how that went.
+You made me feel bad.
+I thought you were nicer.
+I'm sad now.
+That wasn't kind.
+I don't trust you anymore.
+You've upset me.
+I'd rather you left me alone.
+Mother warned me about people like you.
+I'm hurt.
+That wasn't fair.
+I don't feel like talking now.
+You've made me nervous.
+That was horrible.
+I wish you'd been nicer.
+I'm disappointed.
+I don't want to help you now.
+You frightened me.
+That went badly.
+I feel silly for trusting you.
+
+[Persuade:Result:Even:Arch:Innocent]
+I'm not sure what to think of you.
+Hm. You're confusing.
+I don't know if I like you yet.
+That was odd.
+I'm still deciding.
+Maybe another day.
+I don't feel any different.
+Hm. All right.
+You're a puzzle.
+I'm not sure.
+That was neither nice nor mean.
+I'll think about it.
+Hm. Okay.
+I don't know.
+You're strange. Not bad. Strange.
+Nothing's changed, I think.
+Oh. Well.
+I'm still the same.
+Hm. Maybe.
+I'll have to think about you.
+
+[Persuade:Admire:Success:Arch:Everyman]
+Ha. Flattery. Works, though.
+Well, that's kind of you, friend.
+Ah, go on. I'm only ordinary.
+You've a nice way of putting things.
+Can't say I mind hearing that.
+Ha. You've made my day.
+Nice to be noticed, for once.
+Alright, you've got my ear.
+Ha. Keep that up.
+Kind words. Rare round here.
+You're alright, you are.
+Well, I do my best.
+Ha. Nobody at home ever says that.
+That's decent of you.
+Go on, then. What d'you need?
+You're a charmer.
+I'll take that compliment.
+Ha. Cheers.
+Not often someone says that.
+That's put a smile on my face.
+
+[Persuade:Admire:Fail:Arch:Everyman]
+Oh, come off it.
+Ha. Pull the other one.
+I'm just ordinary folk. Don't butter me up.
+Flattery's cheap.
+You after something?
+I know a sales pitch when I hear one.
+That's laying it on thick.
+Ha. No.
+I'm not daft, friend.
+Spare me.
+You don't even know me.
+Smells like a con.
+Right. And I'm the Emperor.
+I've heard better flattery from a merchant.
+That's a bit much.
+Nah. Try honest.
+You're a smooth one. Too smooth.
+Don't waste your breath.
+Hm. No sale.
+You don't need to butter me up, friend.
+
+[Persuade:Admire:Crit:Arch:Everyman]
+Ha! You've made my week, friend! Ask away!
+Well, aren't you a treasure. Anything you need.
+Nobody's ever said that to me. Truly. What d'you want?
+You're a good sort. I'll help.
+Ha! I like you. Go on.
+That's lovely, that is. Ask.
+You've got me grinning. What d'you need?
+Proper kind, you are. Anything.
+Right, friend. I'm yours. Ask.
+Ha! Best thing I've heard all year.
+Nobody says that to folk like me. Ask whatever you like.
+You've made an ordinary sort feel ten feet tall. Go on.
+Well, I'll be. That's put a spring in my step. Ask.
+You're alright, you are. Anything you need.
+Ha! I'll be grinning all day. What is it?
+That's the nicest thing I've heard since harvest. Ask.
+You've got a friend here now. Go on.
+Right, you've earned it. Ask me anything.
+Can't say no to someone that decent. Go on.
+I'll tell my mates about you. What do you need?
+
+[Persuade:Joke:Success:Arch:Everyman]
+Ha! That's a good one.
+Hah! I'll steal that.
+That's daft. I love it.
+Ha! Ain't that the truth.
+Heh. Good one, friend.
+Ha! Tell that at the tavern.
+That's funny, that is.
+Ha! Spot on.
+Heh. Nice.
+Ha! You're alright.
+Hah. Too true.
+That got me.
+Ha! Brilliant.
+Heh, heh. Yeah.
+Ha! I'll be laughing at that later.
+Good one!
+Ha. That's us all over.
+Ha! Love it.
+Heh. Proper funny.
+Ha! That's going round the tavern tonight.
+
+[Persuade:Joke:Fail:Arch:Everyman]
+Heard it.
+Eh. Not funny.
+That's an old one.
+Ha. No.
+Didn't land, friend.
+Bit off, that.
+Hm. Nope.
+My gran tells it better.
+Was that the joke?
+Not funny round here.
+That's a bit rude.
+Hm. Try again.
+Not my sort of humour.
+You lost me.
+No laugh there.
+Don't give up your day job.
+That one's got more grey hair than my gran.
+I've heard that one at every harvest festival.
+That's not a joke, that's a complaint.
+You'll want to work on that one, friend.
+
+[Persuade:Joke:Crit:Arch:Everyman]
+Ha! Oh, that's brilliant! Ask me anything!
+Hahaha! You're a laugh, you are! Go on!
+Ha! Best joke I've heard in years! What d'you need?
+You've made my day, friend! Ask away!
+Hah! I'm in stitches! Anything!
+Ha! I like you! Go on!
+Oh, that's priceless! Ask!
+Ha! Brilliant! What can I do?
+I'll be telling that one for years! Ask!
+Hah! You win, friend!
+Ha! Oh, I've got tears in my eyes! Ask me anything!
+That's the best I've heard in years, friend! Go on!
+Ha! I'm telling that to everyone I know! What d'you need?
+Oh, stop, my ribs! Anything you want!
+Hah! You've made my week! Ask away!
+That's a proper belly laugh, that is! Go on!
+Ha! I'll be chuckling at work tomorrow! Ask!
+You've a gift, friend! What is it?
+Ha! I like you! Ask me anything!
+Brilliant, that! Go on, ask!
+
+[Persuade:Coerce:Success:Arch:Everyman]
+Alright, alright. No need for that.
+Fine. I don't want trouble.
+Easy, friend. I'll help.
+Right. Let's not make it ugly.
+Okay. You win.
+Fine. What d'you need?
+No trouble, eh? Ask.
+Alright. Calm down.
+I've got a family. Fine.
+Point taken.
+Fine, fine.
+Okay. Keep your voice down.
+You've made your point.
+Alright. Ask.
+No need for threats. Go on.
+Fine. Just this once.
+Right. I'll help.
+I'll listen. Easy now.
+Alright, friend. What is it?
+Alright, no need to drag my family into it.
+
+[Persuade:Coerce:Fail:Arch:Everyman]
+Don't threaten me, friend.
+I've done nothing wrong.
+Nice try.
+That won't work on me.
+Go on, then. Do it.
+I'm not scared of you.
+Ha. No.
+Back off.
+You don't know anything.
+I've got nothing to hide.
+Don't push it.
+Not a chance.
+I'll not be bullied.
+Bluffing. I can tell.
+You'll have to do better.
+I know your type.
+Go threaten someone else.
+Go ahead and tell them. I've nothing to hide.
+I've worked too hard to be pushed around by you.
+You're bluffing, and badly.
+
+[Persuade:Coerce:Crit:Arch:Everyman]
+Alright! Alright! Whatever you want!
+Easy! I'll tell you everything!
+Please, I've got a family! Ask!
+Fine! Anything!
+Okay! No trouble! Ask!
+I'll talk! Just calm down!
+Gods, yes, alright!
+Anything, friend! Anything!
+Right! What d'you need?
+I'll help! I'll help!
+Alright! Leave my family out of it! Ask!
+Easy, friend! I'll tell you whatever you want!
+Please, I've got mouths to feed! Ask!
+Fine! Anything! Just keep it quiet!
+Gods, alright! What do you need?
+You've got me! I'll talk!
+No trouble, please! I'll answer!
+Alright, alright! Anything at all!
+I'll help! Just don't make a scene!
+Okay! You win! Go on!
+
+[Persuade:Boast:Success:Arch:Everyman]
+Ha! You've done all that?
+Blimey. Impressive.
+That's a tale!
+Well, I never.
+Ha! You're a hard one.
+Proper hero stuff, that.
+Wish I'd seen that.
+Ha! Good on you.
+Not bad, friend.
+That's something.
+You've lived, haven't you?
+Ha! I believe it.
+Well, that's a story.
+Respect, friend.
+Ha. More than I've done.
+Bet that's true, too.
+You're tougher than you look.
+Ha! Love it.
+That's quite something.
+More than I've done in my whole life, that.
+
+[Persuade:Boast:Fail:Arch:Everyman]
+Ha. Sure you did.
+Right. And I'm a king.
+Tall tale, that.
+Pull the other one.
+Ha. Bragging.
+I've heard bigger stories.
+Hm. Doubt it.
+Everyone's a hero in a tavern.
+Sure, friend.
+Big talk.
+That's a fib.
+You're stretching it.
+Hm. Prove it.
+Seen braggarts before.
+Hm. Bit much.
+Funny how nobody else was there to see it.
+Every drunk in the tavern has a story like that.
+And I once wrestled a bear. Sure.
+You'll want a witness for that one.
+That story grows every time, I bet.
+
+[Persuade:Boast:Crit:Arch:Everyman]
+Ha! A real hero! Ask me anything!
+Blimey! I'll help you, friend!
+That's the best story I've ever heard! Go on!
+Respect! Whatever you need!
+Ha! You're a legend! Ask!
+Proper impressive! I'm yours!
+I'll tell everyone about you! Ask!
+Ha! Brilliant! Anything!
+Well, I'll be! What d'you need?
+A real hero, here! Ask away!
+Ha! A real hero, talking to me! Ask me anything!
+Well, I never! You're the real thing! Go on!
+That's a tale for my grandkids! What d'you need?
+Blimey! I'll help a hero, course I will!
+I'm proper impressed, friend! Ask!
+Ha! Wait till the lads hear! Go on!
+Respect, friend! Anything you need!
+You've done more than the lot of us! Ask!
+That's a hero's story! What is it?
+Ha! Go on, ask! I'm all yours!
+
+[Bribe:Accept:Arch:Everyman]
+Ha. That'll do nicely.
+Cheers, friend. What d'you need?
+Well, I won't say no.
+Coin talks. I'm listening.
+That'll pay the rent. Go on.
+Fair enough. Ask.
+Ha. You know the way to a working man's heart.
+Right. What is it?
+Much obliged.
+Can't argue with gold.
+Alright. Quietly, mind.
+That's decent. Ask.
+Ha. Generous.
+Okay. Go on.
+Bless you. Ask.
+Right. I'm all ears.
+That'll buy a few ales.
+Fair trade. Go on.
+Lovely. What is it?
+You've got yourself a deal.
+
+[Bribe:Refuse:Arch:Everyman]
+Nah. Keep it.
+Not for that.
+I'm not that sort.
+Put it away, friend.
+It'll take more than that.
+No thanks.
+Bit insulting, that.
+I'm honest. Mostly.
+Not today.
+Keep your coin.
+Not worth the trouble.
+Hm. No.
+I'd rather not.
+Not for that much.
+Put it away before someone sees.
+Can't be bought. Not cheap, anyway.
+That's not how I do business, friend.
+I'd rather earn my coin honestly.
+Not worth the trouble it'd bring.
+Keep it. I'll sleep better.
+
+[Bribe:Offended:Arch:Everyman]
+I'm an honest worker! How dare you!
+You think I'm crooked?
+That's an insult!
+I work for my coin. Honestly.
+Get that away from me!
+Do I look bent to you?
+That's offensive, that is.
+I've never taken a bribe in my life!
+Shame on you!
+You've got some nerve.
+I'm decent folk!
+That's not how we do things here.
+Insulting.
+I'll pretend I didn't see that.
+Disgraceful.
+How dare you!
+I'm not for sale!
+My mother raised me right!
+Put it away! Shameful!
+You've insulted me.
+
+[Intimidate:Success:Arch:Everyman]
+Alright! Alright! What d'you want?
+Easy, friend! I'll talk!
+No trouble! Please!
+I've got a family! Ask!
+Okay, okay! Calm down!
+Fine! Whatever you say!
+Please! I'll help!
+Gods, alright!
+No need for that! Ask!
+I'll talk! Just back off!
+Alright! Anything!
+Please, don't!
+Yes, yes! Ask!
+I'm just ordinary folk! Please!
+Okay! I'll tell you!
+Calm down! Ask!
+Fine! I'll talk!
+Alright, friend! Easy!
+Whatever you need!
+Alright, alright! I've a family! What d'you want?
+
+[Intimidate:Fail:Arch:Everyman]
+You don't scare me.
+Ha. Try harder.
+I've seen tougher.
+Back off, friend.
+Not today.
+No.
+You're all talk.
+I'm not afraid.
+Go on, then.
+Nope.
+I've dealt with worse.
+Don't push me.
+Not a chance.
+You'll have to do better.
+I'm not budging.
+I've got my pride.
+I've dealt with rougher folk at the docks.
+You'll have to do better than that, friend.
+Puff yourself up all you like. I'm not budging.
+I've had worse threats from my landlord.
+
+[Intimidate:Brave:Arch:Everyman]
+You threaten me? Get lost, bully!
+I'll not be pushed around by the likes of you!
+You've made an enemy, friend!
+Big man, threatening ordinary folk!
+I'm not scared! And I don't like you!
+Shame on you!
+You want a fight? You picked wrong!
+I'll remember your face!
+Bully! Coward!
+Try that again!
+I've had enough of your sort!
+You're no better than a bandit!
+Not a chance! And I'm telling everyone!
+Back off!
+I'll stand my ground!
+You'll get nothing from me!
+Coward, picking on folk!
+Ha! Go on, then!
+I'm done with you!
+Never again, friend.
+
+[Intimidate:Scared:Arch:Everyman]
+Oh. It's you. Alright, what d'you need?
+You again. No trouble, please.
+Easy, friend. I'll answer.
+It's you. Alright. Ask.
+No trouble today, eh? What is it?
+I remember you. I'll help.
+Alright, alright. What now?
+You're back. Ask quickly.
+Please, no trouble. Ask.
+Oh. Right. What d'you want?
+Easy now. I'll talk.
+It's you. I'm listening.
+I've a family. Ask.
+Alright. Whatever you need.
+You again. Fine. Ask.
+No need for threats today. Ask.
+Right. I'll cooperate.
+It's you. Calm, eh? Ask.
+I'll answer. Just stay calm.
+Okay. What is it?
+
+[Persuade:Result:Won:Arch:Everyman]
+You're alright, friend. What d'you need?
+Ha. You've won me round. Ask.
+Fair enough. I'll help.
+You're good company. Go on.
+Right. I'm on your side.
+Ha. You've got a way with you. Ask.
+Alright, friend. Anything.
+You've earned it. Ask.
+I like you. What is it?
+Go on then. I'll help.
+You're decent. Ask away.
+Ha. You win. What d'you need?
+I'll tell you what I know.
+Fair play. Ask.
+You've talked me round.
+Right. What's the question?
+Cheers, friend. Ask.
+You're one of the good ones.
+Alright. I'll help.
+Ha. Go on.
+
+[Persuade:Result:Lost:Arch:Everyman]
+That didn't go well, friend.
+You've rubbed me the wrong way.
+Not impressed.
+I liked you better quiet.
+You've lost me.
+Bit of a mess, that.
+I think less of you now.
+Ha. No.
+You've soured my mood.
+Not your day.
+That was poor.
+I'm done with this.
+You've lost my goodwill.
+Try someone else.
+Hm. Bad show.
+That didn't help you.
+I'll remember that.
+Not great, friend.
+You've cooled me off.
+Nah.
+
+[Persuade:Result:Even:Arch:Everyman]
+Eh. Neither here nor there.
+Hm. Same as before.
+Can't say I'm moved.
+Fair enough. Nothing changed.
+Not bad, not good.
+Eh. Maybe.
+I'm not sure about you.
+Hm. We'll see.
+Nothing doing.
+It's a draw, I'd say.
+I'm still on the fence.
+Eh. Alright.
+No harm done.
+Middle of the road.
+Eh, maybe another day.
+I'll think on it.
+Can't say you've won me or lost me.
+We're about where we started, friend.
+I'll make up my mind about you later.
+Not bad, not great. Let's leave it.
+
+[Persuade:Admire:Success:Arch:Hero]
+You speak with respect. I appreciate it.
+Kind words, fairly spoken.
+Hm. I've earned some of that, I hope.
+You honour me. Continue.
+Respect, freely given. I return it.
+Well said. I'm listening.
+Few notice the burden. Thank you.
+I'll accept that, humbly.
+You've a good eye for character.
+That's generous. Go on.
+I try to live up to it.
+Your courtesy does you credit.
+Hm. You've a soldier's honesty.
+I'm grateful.
+Fair words. I'll hear you out.
+That's kind. Proceed.
+I serve. It's good to be seen.
+You've earned my attention.
+Spoken like a friend.
+Honour returned.
+
+[Persuade:Admire:Fail:Arch:Hero]
+Flattery is a coward's blade.
+Save your praise for those who need it.
+I don't need compliments. Speak plainly.
+Hollow words. I've heard them from traitors.
+Deeds, not flattery.
+You're trying to soften me. It won't work.
+Honour isn't won with sweet talk.
+I distrust silk tongues.
+That rings false.
+Speak honestly, or not at all.
+Hmph. Courtier's tricks.
+I'm not swayed by praise.
+Flattery insults us both.
+Enough. Plain words.
+I've no use for that.
+You overreach.
+That's beneath you.
+Praise from a stranger means little.
+I'll judge you by deeds.
+Hm. No.
+
+[Persuade:Admire:Crit:Arch:Hero]
+You've a true heart. I'll stand with you. Ask.
+Few understand duty as you do. What do you need?
+I'd fight beside you. Speak.
+Your words honour me. My aid is yours.
+I'm moved. Ask anything.
+A true comrade. I'm listening.
+You see what I strive for. Ask.
+On my honour, I'll help you.
+You've earned my trust. Fully.
+Ask, friend. I'll not refuse you.
+You honour me beyond words. My sword is yours. Ask.
+I've rarely been understood so well. Speak freely.
+You see the oath behind the armour. Ask anything.
+I'd stand with you in any battle. What do you need?
+Your words strengthen me. Ask, friend.
+That's the kindest thing a stranger's said to me. Speak.
+You've a true heart. I'll not refuse you.
+By the Eight, you've earned my trust. Ask.
+I'll remember your words in the next battle. Speak.
+You've moved me, comrade. Anything.
+
+[Persuade:Joke:Success:Arch:Hero]
+Ha! Soldiers' humour. I like it.
+Heh. That's a barracks joke if ever I heard one.
+Ha! Good one.
+That's sharp. Well told.
+Ha. I'll tell the garrison.
+Heh. Fair enough.
+Ha! True enough.
+You've wit. Good.
+Ha! That's honest humour.
+Heh. I needed that.
+Ha. Not bad.
+That's the spirit.
+Ha! Well done.
+Heh. Laughter keeps us sane.
+Ha! I'll remember that.
+That's clean humour. Good.
+Ha. You'd fit in at camp.
+Heh. Clever.
+Ha! Fine jest.
+That earned a laugh.
+
+[Persuade:Joke:Fail:Arch:Hero]
+That's a cruel jest.
+Mocking others isn't honourable.
+I don't laugh at that.
+Hm. Poor taste.
+That's beneath a decent person.
+No.
+Jokes at others' expense. Hmph.
+I've no humour for that.
+That was ill-judged.
+Hm. Not funny.
+I'd not laugh at that in front of my comrades.
+That's mean-spirited.
+Dishonourable humour.
+I'll not laugh.
+That shames you.
+Think before you speak.
+No laughter here.
+I've no laughter for mockery.
+A jest should lift people, not drag them down.
+I've heard better jokes at a funeral.
+
+[Persuade:Joke:Crit:Arch:Hero]
+Ha! Ha! That's the best I've heard in years! Ask!
+You've a warrior's wit! What do you need?
+Ha! I like you! Speak!
+That deserves a toast! Ask anything!
+Ha! I'd share a fire with you any night!
+Brilliant! I'm at your service!
+Ha! Ask, friend!
+You've lifted my spirits! Anything!
+Ha! You win! Speak!
+That's the finest jest! Ask away!
+Ha! That's the best I've heard since the barracks! Ask!
+Ha! You'd keep a whole company's spirits up! Speak!
+By the Eight, that's funny! What do you need?
+Ha! I'll tell that at the next campfire! Ask anything!
+You've lifted my heart, friend! Speak!
+Ha! A fine jest! My aid is yours!
+That's real wit! Ask, comrade!
+Ha! You've earned a friend! What is it?
+I've not laughed so hard since I took my oath! Ask!
+Ha! Splendid! Go on!
+
+[Persuade:Coerce:Success:Arch:Hero]
+Hm. Very well. Not because I fear you.
+I'll help. For the peace.
+Fine. But I'll remember this.
+Enough. Ask.
+I'll not fight over this. Ask.
+Very well. Speak.
+I yield. This once.
+Hm. You've made your point.
+For the sake of others, I'll help.
+Fine. Proceed.
+I'll not brawl here. Ask.
+Very well.
+Mark my patience. Ask.
+Hm. Go on.
+I'll allow it.
+I'll answer. Grudgingly.
+Fine. Mind yourself.
+For peace, yes.
+Hm. As you wish.
+I'll answer, to keep the peace. Not out of fear.
+
+[Persuade:Coerce:Fail:Arch:Hero]
+Threats? I've faced worse than you.
+I don't bend to threats.
+You dishonour yourself.
+Try that again and draw steel.
+I fear no one.
+No. Never to threats.
+My honour isn't for sale or seizure.
+You'll get nothing this way.
+Coward's tactics.
+I'll stand.
+Hmph. No.
+You mistake me for someone weak.
+I've held lines against armies.
+Threaten me again. I dare you.
+My oath forbids yielding to this.
+You'll regret that.
+I stand firm.
+No. And mark that.
+I've faced down warlords. You're nothing.
+Threaten me again and we settle it with steel.
+
+[Persuade:Coerce:Crit:Arch:Hero]
+Enough! I'll answer. Not for my sake. For others'.
+Very well! Speak. Leave the innocent out of it.
+I yield. For their sake. Ask.
+Fine! Whatever you need. Spare them.
+I'll answer. Leave it there.
+Hold! I'll help.
+Enough! Ask!
+You win. For now. Speak.
+I'll comply. For the peace.
+Ask. Quickly.
+Enough! I'll answer. Leave the innocent out of this!
+Very well! Speak, and leave others be!
+I yield, for their sake! Ask!
+Hold! I'll tell you what you want!
+You have me. For their safety, ask.
+I'll comply! No one else need suffer!
+Fine! Ask your questions!
+I'll answer. Just keep your word.
+Enough! Speak, and be done!
+For the peace, I yield. Ask.
+
+[Persuade:Boast:Success:Arch:Hero]
+A fine deed. Well done.
+You've fought well, it seems.
+Ha! That's courage.
+Impressive. Truly.
+I respect that.
+That's a warrior's tale.
+Well fought.
+You've earned your stories.
+Good. The realm needs folk like you.
+Hm. Brave.
+That's worth a toast.
+I salute that.
+A worthy deed.
+Ha! Well done, comrade.
+That's no small thing.
+I'd follow someone like that.
+You've proven yourself.
+Brave and true.
+That's a deed worth a song.
+A worthy feat, if true. I believe it is.
+
+[Persuade:Boast:Fail:Arch:Hero]
+Boasting dishonours deeds.
+A true warrior doesn't brag.
+Hm. Tall tale.
+I'll believe it when I see it.
+Deeds speak. Mouths lie.
+That's empty bragging.
+Braggarts die early.
+Hmph. Prove it.
+I've known liars who told it better.
+Humility serves better.
+Not impressed.
+Sounds embellished.
+Hm. No.
+Boasts are cheap.
+I doubt it.
+Talk less, fight more.
+That's not how heroes speak.
+Show me, don't tell me.
+True heroes let others tell their tales.
+I've seen braggarts die in their first real fight.
+
+[Persuade:Boast:Crit:Arch:Hero]
+A true hero! I'm honoured! Ask anything!
+By the Eight! I'd fight beside you! Speak!
+Your deeds inspire me! What do you need?
+You're a legend! My aid is yours!
+Ha! A champion! Ask!
+I salute you! Anything!
+On my honour, I'll help a hero like you!
+Remarkable! Ask, comrade!
+You're the real thing! Speak!
+Honoured! Truly!
+A true champion! I'm honoured to know you! Ask!
+By the Eight, what a deed! Speak, comrade!
+You'd lead armies! My aid is yours!
+That's a hero's tale! Ask anything!
+I salute you! What do you need?
+I'd follow you into any fight! Speak!
+Remarkable courage! Ask!
+You've done what legends do! Go on!
+On my honour, I'll help a hero! Ask!
+A true warrior! Speak freely!
+
+[Bribe:Accept:Arch:Hero]
+Hm. For a good cause, I'll accept.
+I'll put it to the widows' fund. Ask.
+Very well. Speak plainly.
+This once. Ask.
+For the barracks, then. Go on.
+Hm. Fine. What do you need?
+I'll accept. For others' sake.
+Coin for honest help. Very well.
+Fine. I'll answer.
+Hm. Proceed.
+I'll take it for the cause.
+Very well. Ask.
+For the orphans. Ask.
+I'll accept. Don't make it a habit.
+Fine. Speak.
+I'll use it well. Ask.
+Hm. Alright.
+Very well, then.
+For the good. Ask.
+I'll take it, and give it to those in need. Ask.
+
+[Bribe:Refuse:Arch:Hero]
+I'll not be bought.
+Keep your coin. My honour isn't for sale.
+No.
+Put it away.
+I serve, not for gold.
+Hmph. No.
+That's not how I work.
+I'll help if it's right. Not for coin.
+No bribes.
+Put that away.
+My oath forbids it.
+Not for gold.
+I'll refuse that.
+Not for sale.
+Gold won't move me.
+Put it away, friend.
+My honour isn't for sale at any price.
+Coin won't buy what I give freely to the just.
+Put it away. I'll judge your request on its merits.
+Gold doesn't sway my oath.
+
+[Bribe:Offended:Arch:Hero]
+You insult my honour!
+A bribe? To me? Shame!
+How dare you!
+I should strike you for that!
+I've cut down men for less insult.
+You think me corrupt?
+Dishonour!
+My oath! You spit on it!
+Never insult me so again.
+Put that away before I lose my temper!
+Disgraceful!
+You've shamed yourself.
+I am no hireling!
+That's an insult I won't forget.
+My honour isn't coin!
+Outrageous!
+Shame on you!
+You offend me deeply.
+I'll not forget this.
+You'd buy an oath-sworn soldier? Shameful!
+
+[Intimidate:Success:Arch:Hero]
+Hm. Very well. I yield. This once.
+Enough. I'll answer.
+You've made your point. Ask.
+I'll not fight here. Speak.
+Fine. For the peace.
+Hold. I'll talk.
+Very well. You win.
+I yield. Ask.
+Enough! Speak.
+I'll answer. Put that away.
+Hm. Alright.
+I'll not risk others. Ask.
+Very well.
+For their safety, I'll answer.
+Fine. Go on.
+I'll talk. Stand down.
+Hm. You win.
+I yield. Speak.
+Very well, then.
+Very well. I'll not spill blood over this. Ask.
+
+[Intimidate:Fail:Arch:Hero]
+I've faced trolls. You're nothing.
+I'll not be cowed.
+Try it.
+Threats don't move me.
+No.
+I fear no one.
+You'll regret this.
+Stand down.
+I've held worse lines.
+You don't frighten me.
+Draw, if you dare.
+Not a chance.
+I've buried braver.
+I won't yield.
+I've stood against trolls. You don't frighten me.
+Threats are the weapons of cowards.
+I've held a line against worse than you.
+You'll find no fear in me.
+Lower your voice, or draw your blade.
+My oath forbids yielding to bullies.
+
+[Intimidate:Brave:Arch:Hero]
+You threaten me? Then face me, coward!
+I'll not be bullied! Draw, or begone!
+You've dishonoured yourself before me!
+I'll remember this insult!
+Coward! Threatening the honest!
+I stand against your kind!
+You've made an enemy of me!
+Shame! You're no warrior!
+I'll not yield to a bully!
+You'll get nothing but steel!
+Coward's tactics!
+My honour forbids yielding!
+You disgust me!
+Stand and face me!
+I'll not forget this!
+You're beneath contempt!
+Never threaten me again!
+I'll stand against you!
+Dishonourable wretch!
+Begone, coward!
+
+[Intimidate:Scared:Arch:Hero]
+You again. I'll answer. Keep your peace.
+Hm. You've returned. Ask, and be done.
+I remember you. Speak.
+You. I'll not fight today. Ask.
+Very well. What do you want?
+I yield again. Ask.
+You've come back. Speak plainly.
+Hm. Ask, then.
+I'll answer. Mind yourself.
+You again. Very well.
+I'll not risk it. Ask.
+Speak. Quickly.
+Hm. What now?
+You. Ask.
+I'll talk. Keep calm.
+Very well. I'm listening.
+You return. Ask.
+I'll answer. For the peace.
+Hm. Go on.
+Ask, and leave it there.
+
+[Persuade:Result:Won:Arch:Hero]
+You've earned my trust. Ask.
+I'll stand with you. Speak.
+Well spoken. I'll help.
+You're honourable. Ask anything.
+I'll aid you. Gladly.
+You've won me over, comrade.
+Speak. I'll answer true.
+My aid is yours.
+You've proven yourself. Ask.
+I'll help. Honour demands it.
+Ask, friend.
+You've a good heart. Go on.
+I'll answer anything.
+Well done. Ask.
+You've earned it.
+I'm with you.
+Speak, comrade.
+Ask. I'll not refuse.
+You've my respect.
+Very well. Gladly.
+
+[Persuade:Result:Lost:Arch:Hero]
+You've lost my respect.
+That was poorly done.
+I think less of you now.
+You've dishonoured yourself.
+Hm. Disappointing.
+You've failed.
+I'll remember this.
+Not well done.
+You've lost my trust.
+Hmph.
+That was beneath you.
+I'll not help now.
+You've cooled my regard.
+You've lost me.
+You've lost my respect today.
+That was not well done. I think less of you.
+I'll not help someone who argues like that.
+You've shown me your true colours.
+You've cooled my regard considerably.
+Disappointing. I expected better.
+
+[Persuade:Result:Even:Arch:Hero]
+Hm. You neither impress nor offend.
+Even, I'd say.
+Nothing's changed.
+I'll reserve judgment.
+Neither here nor there.
+Hm. We'll see.
+Fair enough.
+You've not moved me.
+I'm undecided.
+I'll judge you by deeds.
+Neither better nor worse.
+We stand where we stood.
+Hm. Time will tell.
+You've neither won nor lost my regard.
+I'll judge you by your deeds instead.
+We stand where we stood. Fair enough.
+You've not moved me either way.
+Time will tell what you're made of.
+Neither better nor worse in my eyes.
+I'll reserve judgment, for now.
+
+[Persuade:Admire:Success:Arch:Outlaw]
+Ha. Smooth. I like smooth.
+Flattery. Works on me, apparently.
+Heh. You're a charmer.
+Alright, you've got my ear.
+Nice words. Rare in my circles.
+Heh. Go on.
+You know how to talk.
+Flattering a rogue. Bold.
+Ha. I'll take it.
+Sweet talk from a stranger. Fine.
+Nice. What's your angle?
+Heh. Keep talking.
+You're good. I'm listening.
+Ha. Not bad.
+I like a silver tongue.
+Alright. Interested now.
+Flattery's a con. Good one, though.
+Ha. You're alright.
+Smooth. What d'you want?
+Heh. Nicely done.
+
+[Persuade:Admire:Fail:Arch:Outlaw]
+Ha. I've run that con myself.
+Flattery? On me?
+Nice try, mark.
+I know a hustle.
+Save it.
+Spare me the honey.
+You're working me. Not happening.
+Ha. No.
+I'm not a mark.
+Smells like a setup.
+I invented that trick.
+Hm. Too sweet.
+What're you after?
+Not buying it.
+You're no good at this.
+Ha. Pathetic.
+I don't trust compliments.
+Sweet words, empty purse.
+Try honest. Ha.
+I've worked that con on fat merchants. Not on me.
+
+[Persuade:Admire:Crit:Arch:Outlaw]
+Ha! You're good! Real good! Ask!
+Alright, you've got me. What d'you need?
+Smooth as silk! I'm yours, partner.
+Ha! I like you! Go on!
+You could work a crowd. Ask!
+Heh! Best line I've heard. Anything.
+You're my kind of trouble. Ask.
+Ha! You win. What is it?
+Charmed, partner! Speak!
+Alright! Ask away!
+Ha! You could talk a guard out of his boots. Ask me anything.
+Smoothest tongue I've met in years. What d'you need?
+Alright, partner, you've got me. Speak.
+You'd do well in my line of work. Ask.
+I don't trust easy, but I trust you. Go on.
+Ha! I'm charmed. Don't tell anyone. Ask.
+That's real talent. Whatever you need.
+You've earned a favour from me. Name it.
+Heh. I'd share a job with you. Ask.
+Few get past my guard. You did. Speak.
+
+[Persuade:Joke:Success:Arch:Outlaw]
+Ha! That's a good one.
+Heh. True, that.
+Ha! Nice.
+Hah! I'll steal that.
+Ha! Love it.
+Heh. Good one, partner.
+Ha! That's dirty. Good.
+Heh. Classic.
+Ha! Brilliant.
+Heh. Right on.
+Ha! Spot on.
+Ha! You're alright.
+Heh. Nice one.
+Ha. Tell that in the dens.
+Heh. Dark. I like it.
+That got me.
+Ha! I'll tell that one in the dens.
+Heh. That's the sort of joke that gets you knifed. Love it.
+Ha! You've got a mouth on you.
+Heh. Dark. My kind of funny.
+
+[Persuade:Joke:Fail:Arch:Outlaw]
+Eh. Heard it.
+Not funny.
+Ha. No.
+That's tired.
+Bit lame, partner.
+I've heard better in a cell.
+Not my humour.
+That's for marks.
+I've heard funnier jokes from a hangman.
+That one died before it left your mouth.
+Even the rats wouldn't laugh at that.
+Don't quit your day job. Whatever it is.
+That's the kind of joke marks tell.
+Save that for the guards. They'll laugh.
+Heard that one in a cell. Didn't laugh then either.
+You're no good at this, partner.
+That joke's older than my criminal record.
+Not funny. Not even a little.
+Try that on a drunk. Maybe.
+Hah. No. Just no.
+
+[Persuade:Joke:Crit:Arch:Outlaw]
+Ha! Ha! That's brilliant! Ask!
+Hah! You're a riot! What d'you need?
+Ha! I'm in stitches! Anything!
+That's the best I've heard! Go on!
+Ha! You win, partner!
+Heh! Love it! Ask!
+Ha! I like you! Speak!
+Brilliant! Ask away!
+Ha! Gold! What is it?
+Hah! Partner! Ask!
+Ha! That's going round every den in the Bay! Ask!
+Hah! You're wasted on honest work! Speak!
+Ha! Best laugh I've had since my last escape! What d'you need?
+Partner, you're brilliant! Ask anything!
+Heh! I'm crying! Go on!
+Ha! You've got me! Whatever you want!
+That's gold, that is! Ask!
+Ha! I owe you one! Speak!
+You're my kind of trouble! Ask!
+Ha! Alright, alright! Anything!
+
+[Persuade:Coerce:Success:Arch:Outlaw]
+Alright, alright. No need to get nasty.
+Fine. You got me.
+Easy. I'll talk.
+Okay. Keep it quiet.
+Heh. You play rough. Fine.
+Alright. What d'you want?
+You know too much. Fine.
+Okay, okay.
+Respect. Ask.
+Fine. Don't spread it.
+Alright. Ask.
+Hm. You've got me.
+Fine. Keep your mouth shut, I keep mine.
+Easy now. Ask.
+Okay. Go on.
+Fine. Just this once.
+Heh. Fair play.
+You know too much. Fine. What d'you want?
+Heh. You play dirty. I respect that.
+Alright. Keep your mouth shut and I'll keep mine.
+
+[Persuade:Coerce:Fail:Arch:Outlaw]
+Threatening me? Cute.
+Ha. I've been threatened by better.
+You don't know anything.
+Go on, then. Tell.
+I'm not scared of you.
+Ha. No.
+Back off.
+Try that in an alley.
+You've got nothing.
+Bluff.
+I know your game.
+You'll regret that.
+I've friends too.
+Go on, tell them. See who they believe.
+I've been threatened by real killers, mark.
+You don't know half of what you think you know.
+Try blackmailing someone with something to lose.
+I've got friends who'd make you regret that.
+Threats? Cute. Real cute.
+You're out of your depth, friend.
+
+[Persuade:Coerce:Crit:Arch:Outlaw]
+Alright! Alright! What d'you want?
+Easy! I'll talk! Keep it quiet!
+Fine! Anything! Don't tell!
+Okay! Ask!
+You win! Speak!
+Gods, alright!
+I'll talk! Easy!
+Fine! What is it?
+Okay, okay! Anything!
+Alright! Deal!
+Alright! You've got me! Keep it quiet and ask!
+Easy! I'll talk! Don't go spreading that!
+Fine! Fine! What d'you need?
+You win, partner! Ask anything!
+Gods, alright! Just keep it between us!
+I'll tell you! Don't sell me out!
+Okay! Whatever you want! Quietly!
+Alright, alright! Speak!
+You've got the goods on me. Ask.
+Fine! Ask! Then forget my face!
+
+[Persuade:Boast:Success:Arch:Outlaw]
+Ha! Respect.
+That's a story.
+Heh. Not bad.
+You've lived, eh?
+Ha! Good one.
+Impressive. For a mark.
+Heh. Respect, partner.
+That's bold.
+Ha! I believe it.
+Nice.
+You've been around.
+Ha! Love it.
+Heh. Tough one.
+Not bad at all.
+Ha! You've got guts.
+That's a tale.
+Ha! Nice work.
+Heh. You've done some real work, then.
+Ha! Not bad for someone who isn't wanted.
+That takes nerve. I respect nerve.
+
+[Persuade:Boast:Fail:Arch:Outlaw]
+Ha. Sure.
+Tall tale.
+Bragging. Ha.
+Everyone's a legend in a tavern.
+Hm. Doubt it.
+I've heard bigger lies.
+Ha. Prove it.
+Seen braggarts before.
+Not buying it.
+Everyone's a legend after three ales.
+Funny, no wanted posters for someone so famous.
+I've robbed better liars than you.
+Sure. And I'm the Emperor's cousin.
+Talk's cheap. So are you.
+Bragging gets you noticed. And caught.
+I've heard that tale from six different drunks.
+Prove it or shut it.
+You'd last a day in my world.
+Every mark says that before they get robbed.
+Heh. Nice story. Didn't happen.
+
+[Persuade:Boast:Crit:Arch:Outlaw]
+Ha! A legend! Ask, partner!
+Respect! Whatever you need!
+Ha! You're the real thing! Speak!
+Brilliant! Anything!
+Ha! I like you! Go on!
+That's legend! Ask!
+Ha! You win! Speak!
+Respect, partner! Ask!
+Heh! Anything!
+Ha! Ask away!
+Ha! A real legend! I'd run a job with you any day! Ask!
+Partner, that's the stuff of songs! Speak!
+Ha! You've done more than any rogue I know! Ask!
+I'm impressed, and I'm hard to impress! Go on!
+That's legend! Ask anything!
+Ha! You're the real thing! What d'you need?
+Alright, hero! Speak!
+Heh! You've earned a friend in the shadows! Ask!
+Ha! Respect, partner! Anything!
+Ha! You'd be a legend in the dens! Speak!
+
+[Bribe:Accept:Arch:Outlaw]
+Now we're talking.
+Ha. Pleasure doing business.
+Coin talks. I listen.
+Heh. What d'you need?
+That'll do.
+Generous. Ask.
+Ha. My kind of language.
+Alright, partner.
+Deal. Go on.
+That's the spirit.
+Coin's coin. Ask.
+Right. What is it?
+Now you're speaking my language.
+Pleasure doing business, partner.
+Ha. Coin's the only honest thing in this world.
+That'll keep me fed a week. Ask.
+Heh. Smart. What d'you want to know?
+Gold talks. I'm all ears.
+Generous. I like generous marks. Friends. Ask.
+That's how it's done. Go on.
+
+[Bribe:Refuse:Arch:Outlaw]
+Ha. Not enough.
+That's an insult, that is.
+Keep it. Not worth it.
+More than that, partner.
+Ha. No.
+Cheap.
+Nope.
+Not for that.
+Ha. Pocket change.
+Put it away.
+You think I'm that cheap? Ha.
+I make more than that before breakfast.
+That's an insult to my profession.
+Keep your pocket change, partner.
+Double it, and we'll talk.
+That won't even buy my silence for an hour.
+I've been paid more to forget less.
+Not for that pittance.
+Ha. Try again with real money.
+Put it away before you embarrass us both.
+
+[Bribe:Offended:Arch:Outlaw]
+Ha. Me? Offended? Not likely.
+Bribe me? Cute. Still no.
+Hm. Insulting amount.
+You think I'm that cheap?
+Ha. Insult.
+No.
+Put it away. Insulting.
+Not for that.
+Ha. Offended. Barely.
+Cheap insult.
+You insult me.
+Not that cheap.
+That's an insult.
+Put it away.
+Offended. A bit.
+That's insulting. I've got standards, believe it or not.
+You think I'd sell out for that? Not a chance.
+Hah. I've got more pride than you think.
+Bribing a thief? With that? Bold. Insulting.
+I don't sell out my own. Ever.
+
+[Intimidate:Success:Arch:Outlaw]
+Alright! Easy! What d'you want?
+Okay! Okay! No need for that!
+Heh, alright. You win.
+Fine! I'll talk!
+Easy, partner!
+Alright! Ask!
+Okay! Keep calm!
+Fine, fine!
+I'll talk! Back off!
+Alright! What is it?
+Okay! Calm down!
+You win! Ask!
+Alright! No trouble!
+Easy now! Ask!
+Fine! I'll help!
+Alright! Easy! No need to get nasty!
+Heh. Fine, you win. What d'you want?
+Okay, okay! I'll talk!
+You've got the look of a killer. Fine. Ask.
+Alright, partner! No blades needed!
+
+[Intimidate:Fail:Arch:Outlaw]
+Ha. Threats? From you?
+I've been threatened by real killers.
+Try harder.
+You don't scare me.
+Ha. No.
+Back off.
+I bite back.
+You're all talk.
+Go on, then.
+I've seen worse.
+I've friends too.
+I've been threatened by real killers. You're not one.
+You'll have to do better than that, mark.
+I know every shadow in this town. You don't.
+Puff yourself up all you like.
+I've got friends who make people disappear.
+Try that again and see where you wake up.
+Ha. You don't scare me.
+Big talk from a little mark.
+I've survived worse than you.
+
+[Intimidate:Brave:Arch:Outlaw]
+Threaten me? You just made an enemy!
+I'll remember your face, mark!
+Big mistake, friend!
+You picked the wrong rogue!
+Ha! You'll pay for that!
+My friends'll hear about this!
+Coward! Back off!
+You're done in this town!
+Ha! Try that again!
+I don't scare! I bite!
+You've got nerve! Not for long!
+Wrong move!
+I'll get you back!
+Ha! Bring it!
+You've crossed me!
+Mark my words!
+Bad idea, friend!
+I'll see you in an alley!
+You'll regret this!
+Never cross me!
+
+[Intimidate:Scared:Arch:Outlaw]
+Oh. You. Alright, what d'you need?
+You again. Easy. I'll talk.
+Heh. You're back. Ask.
+Alright, alright. What now?
+You. Fine. Speak.
+No trouble today, eh? Ask.
+I remember you. Ask.
+Easy, partner. What is it?
+You again. I'll help.
+Alright. Ask, quick.
+Fine. You win again. Speak.
+You. Ask.
+Easy now. What d'you want?
+Heh. Alright.
+I'll talk. Calm.
+Okay. What is it?
+You're back. I'm listening.
+Alright. Ask.
+No need for threats. Speak.
+You again. Easy. I'll talk, no trouble.
+
+[Persuade:Result:Won:Arch:Outlaw]
+Alright, partner. Ask.
+Ha. You've got me. Speak.
+You're my sort. Go on.
+Fine. I'll help.
+You've earned it. Ask.
+Ha. You win.
+Alright. What d'you need?
+You're alright. Ask.
+Heh. Go on.
+Deal. Speak.
+Ha. Ask away.
+You've won me over.
+I'll tell you. Quietly.
+Alright, friend.
+Ha. Ask.
+You're good. Go on.
+I'll help. Keep it quiet.
+Alright, partner. You've earned it. Ask.
+You're my kind of people. Go on.
+Fine. I'll help. Keep it quiet.
+
+[Persuade:Result:Lost:Arch:Outlaw]
+Ha. That went badly.
+Not impressed.
+You've lost me.
+I liked you better quiet.
+Bad show.
+You're a mark after all.
+Hm. No.
+You've soured it.
+You've cooled me off.
+Try someone else.
+Not your day.
+Done with you.
+You've lost my goodwill.
+You've lost me, mark.
+That went about as well as a botched job.
+I liked you better before you opened your mouth.
+I'll remember this. Not fondly.
+You've soured things between us.
+Try that on someone dumber.
+Bad show, partner.
+
+[Persuade:Result:Even:Arch:Outlaw]
+Eh. Same as before.
+Hm. Even.
+Neither here nor there.
+Ha. Draw.
+Nothing changed.
+I'm not moved.
+Hm. We'll see.
+Not sure about you.
+Eh. Neither here nor there, partner.
+Can't say you've won me over. Or lost me.
+We're square. For now.
+I'll keep an eye on you.
+Didn't win, didn't lose. Typical.
+Hm. You're harder to read than most.
+I'll make up my mind about you later.
+Nothing gained, nothing lost.
+You're alright. Probably.
+We'll see what you're worth.
+Middle of the road. Like a guard's loyalty.
+Same as before, partner.
+
+[Persuade:Admire:Success:Arch:Explorer]
+Ha. Kind words for a wanderer.
+You've a traveller's charm.
+That's nice to hear on the road.
+Well! I do get around.
+Flattery from a fellow traveller? I'll take it.
+Ha. Go on.
+Nice. I'm listening.
+You're kind. Rare out here.
+That's warming.
+Heh. I like you.
+I've earned a bit of that, I hope.
+Kind of you.
+Ha. Thanks, friend.
+You've a good eye.
+Nice to be noticed.
+Well said.
+That's flattering. Go on.
+You're alright.
+That's kind to hear after a long road.
+You've the manners of a well-travelled soul.
+
+[Persuade:Admire:Fail:Arch:Explorer]
+Ha. I've heard that in every port.
+Flattery? I've met smoother merchants.
+Save it, stranger.
+That's a sales pitch.
+Hm. Not buying.
+I've been flattered in six provinces. Didn't work there either.
+Ha. No.
+Too sweet.
+You're after something.
+Spare me.
+I know that trick.
+Ha. Try honest.
+You've overdone it.
+That's a con.
+Sweet talk's cheap.
+I've heard that line in every harbour from Sentinel to Wayrest.
+Merchants in Elsweyr flatter better than that.
+You're selling something. I can smell it.
+Compliments are cheap on the road. Yours are cheaper.
+I don't trust a stranger who praises too quickly.
+
+[Persuade:Admire:Crit:Arch:Explorer]
+Ha! You've a gift! Ask me anything!
+Best thing I've heard on any road! Speak!
+You're good company! What do you need?
+Ha! I like you! Ask away!
+You've made my journey! Go on!
+A kindred spirit! Ask!
+Ha! Anything for a fellow traveller!
+That's lovely! Ask!
+You've won me! Speak!
+Ha! Go on, friend!
+You've the kindest words I've heard on any road. Ask me anything.
+A fellow traveller with a golden tongue! Speak!
+You've made this stop worth the journey. What do you need?
+Ha! I'll remember you in every town. Ask!
+I'd share a campfire with you any night. Go on.
+That's warmed me better than any inn. Ask.
+You see the wanderer in me. Anything you need.
+I've met kings less gracious. Speak freely.
+Ha! You've won a friend on the road. Ask.
+Alright, you've charmed me. What is it?
+
+[Persuade:Joke:Success:Arch:Explorer]
+Ha! That's true, I've met him!
+Ha! I've seen that happen!
+Heh. Good one.
+Ha! That's every Breton I know.
+Ha! I'll tell that on the road.
+Heh. Spot on.
+Ha! Love it.
+That's a traveller's joke.
+Ha! Brilliant.
+Heh. Nice.
+Ha! I've been there.
+That's funny.
+Ha! True everywhere.
+That's a good one.
+Ha! You've travelled.
+Heh. Nice one.
+That got me.
+Ha! I've met that exact Breton!
+That's every ferry captain I've ever known.
+Ha! I'll tell that in the next port.
+
+[Persuade:Joke:Fail:Arch:Explorer]
+Heard it in Sentinel.
+Eh. Old one.
+Not funny.
+Ha. No.
+Didn't land.
+I've heard better in Wayrest.
+Not my humour.
+I heard that one in a Sentinel tavern. It wasn't funny there either.
+That joke's travelled further than I have, and it's tired.
+I've heard better jokes from a seasick sailor.
+Every caravan guard tells that one. Badly.
+That's an old road, friend.
+That joke needs a map. I'm lost.
+Not funny in any province.
+Even the Bosmer wouldn't laugh at that.
+That died somewhere around the second line.
+You'll want new material for the next town.
+I've heard that in three languages. Still flat.
+Hm. Doesn't travel well, that one.
+Try that on someone who's never left home.
+
+[Persuade:Joke:Crit:Arch:Explorer]
+Ha! That's the best joke on any road! Ask!
+Ha! I'll carry that one across Tamriel! Speak!
+Hah! You're brilliant! Anything!
+Ha! I'm in stitches! What do you need?
+Ha! Ask away, friend!
+Brilliant! Ask!
+Ha! I love it! Go on!
+You win! Ask!
+Ha! Speak!
+Ha! Anything!
+Ha! I'll carry that one to every corner of Tamriel! Ask!
+That's the best joke on any road! Speak!
+Ha! I'm crying! What do you need?
+You've made the whole journey worth it! Ask anything!
+Ha! You'd keep a caravan laughing for weeks! Go on!
+Brilliant! I'll tell it in Elsweyr! Ask!
+Ha! You've earned a friend! What is it?
+That's gold, traveller! Speak!
+Ha! I can't breathe! Anything!
+You're good company! Ask away!
+
+[Persuade:Coerce:Success:Arch:Explorer]
+Alright. No need for that.
+Fine. I'll be gone soon anyway.
+Okay. Ask.
+Easy. I'll talk.
+Fine. You win.
+Alright, alright.
+No trouble. Ask.
+Hm. Fine.
+I'll help. Then I'm off.
+Alright. Go on.
+Okay. What is it?
+Fine. This once.
+No fuss. Ask.
+Okay. Go on.
+Fine. I'm moving on soon anyway. Ask.
+Alright, no need to make a scene. Go on.
+I'd rather leave town quietly. Ask.
+You've got me. Quickly, then.
+Alright. Keep it to yourself.
+Hm. I've no wish for trouble here. Ask.
+
+[Persuade:Coerce:Fail:Arch:Explorer]
+Threats? I've faced bandits.
+Ha. No.
+I'll just leave town.
+You don't scare me.
+I've crossed worse.
+Nope.
+Try it.
+I've outrun trolls.
+I've survived worse.
+I've outrun bandits. I can outrun your threats.
+Tell whoever you like. I'll be three towns away.
+I've survived worse in the Wrothgarians.
+You don't know anything about me, stranger.
+Threats don't carry far on the road.
+I'll just leave. Easy.
+I've talked my way past worse than you.
+Bluffing. I've seen better bluffs at a card table.
+Try that on someone with roots.
+Nobody here knows me well enough to care.
+You've picked the wrong wanderer.
+
+[Persuade:Coerce:Crit:Arch:Explorer]
+Alright! Alright! Ask!
+Easy! I'll talk!
+Fine! Anything!
+Okay! Speak!
+You win! Ask!
+Alright! What is it?
+Okay, okay! Ask!
+Fine! Go on!
+Easy! Anything!
+Alright! I'll talk! Then I'm gone!
+Easy! Whatever you need!
+Fine! Just let me leave quietly!
+You win! Ask, and I'll be off!
+Okay! Okay! Speak!
+Gods, alright! What is it?
+I'll answer! Keep it quiet!
+You've got me, stranger! Ask!
+Alright! Quickly, please!
+Easy now! I'll tell you!
+Fine! I'm gone tomorrow anyway! Ask!
+
+[Persuade:Boast:Success:Arch:Explorer]
+Ha! I've been there too!
+Impressive!
+That's a tale!
+Ha! Good on you!
+I'd love to hear more.
+You've travelled far!
+Respect.
+Ha! Brave!
+That's an adventure!
+That's quite a road.
+Ha! Love it.
+I believe it!
+Ha! Great story.
+That's a story for the road!
+You've seen more than most. I like that.
+Ha! I've heard of that place. Brave of you.
+I'd love to hear the whole tale sometime.
+That's a proper adventure.
+I envy you that journey.
+Ha! You've walked some dangerous roads.
+
+[Persuade:Boast:Fail:Arch:Explorer]
+Ha. I've heard taller tales.
+Sure.
+That's a stretch.
+Hm. Doubt it.
+Everyone's a hero in a tavern.
+Ha. No.
+Big story.
+I've done more.
+I've been to those ruins. That's not how they look.
+Every traveller has a tall tale. Yours is taller.
+I've heard that story told better in Daggerfall.
+Funny, nobody on the road ever mentioned you.
+That sounds like a ballad, not a memory.
+Sure, and I sailed to Akavir.
+You've never left this province, have you?
+Prove it. Draw me the map.
+That's a merchant's tale. Inflated.
+I've met real adventurers. You talk like a pamphlet.
+Hm. Doesn't add up.
+Tales grow with every mile. Yours has walked far.
+
+[Persuade:Boast:Crit:Arch:Explorer]
+Ha! A legend! Ask!
+Incredible! Anything!
+Ha! We must travel together! Speak!
+What a story! Ask!
+Ha! Respect! Go on!
+You're amazing! Ask!
+Ha! A real adventurer! Speak!
+Brilliant! Anything!
+Ha! Ask away!
+Wow! Ask!
+Ha! A real adventurer! We must travel together! Ask!
+That's legendary! Speak!
+I've dreamed of doing that! What do you need?
+You're the real thing! Ask anything!
+Ha! What a story! Go on!
+I'd follow you to the end of the map! Ask!
+Ha! You've lived! Speak!
+That's worth a thousand miles! Ask!
+Respect, traveller! Go on!
+Ha! I'd cross the Bay to hear more! Ask!
+
+[Bribe:Accept:Arch:Explorer]
+Ha. Travel money. Thanks.
+That'll buy a ferry ticket. Ask.
+Coin's always useful on the road.
+Alright. What do you need?
+Ha. Generous.
+Cheers. Go on.
+That'll do. Ask.
+Nice. Speak.
+Ha. Deal.
+Ha. Go on.
+Lovely. What is it?
+Deal. Go on.
+That'll pay for a ferry crossing. Ask.
+Coin's always welcome on the road. Go on.
+Ha. Travel money. What do you need?
+That'll buy a few nights at an inn. Speak.
+Fair trade. I'll tell you.
+That's generous. I'll answer.
+Thanks, stranger. What is it?
+Alright. My boots thank you. Ask.
+
+[Bribe:Refuse:Arch:Explorer]
+Keep it.
+Not for sale.
+Ha. No.
+Not enough.
+Put it away.
+Keep your coin.
+Try someone else.
+Not for that.
+Keep it, friend.
+I travel light. I don't need your coin.
+Keep it for your own journey.
+Not for that. Ask honestly.
+I've no use for bribes on the road.
+I'll help if I like. Not if I'm paid.
+That's not how I do things.
+Put it away, traveller.
+Not enough to make me forget my manners.
+I'd rather keep my road clean.
+Hm. No, thank you.
+Not today, friend.
+
+[Bribe:Offended:Arch:Explorer]
+A bribe? I'm honest, stranger!
+How dare you!
+That's insulting!
+I'm not for sale!
+Put that away!
+Shame!
+Offensive!
+You insult me!
+I'm no crook!
+Put it away!
+You think a wanderer's for sale? I'm free, not cheap.
+That's an insult to an honest traveller.
+I've walked a thousand miles without selling my word.
+A bribe? Out here? Shame on you.
+I don't take coin for my honesty.
+Put that away. I'm offended.
+That's how bandits start.
+I'll forget you tried that. Barely.
+That's no way to treat a stranger.
+How dare you, stranger.
+
+[Intimidate:Success:Arch:Explorer]
+Alright! Easy! I'll talk!
+Okay! What do you want?
+Fine! Ask!
+Easy, stranger!
+Alright! Calm down!
+Okay! Anything!
+Alright! What is it?
+Fine! Go on!
+Easy! I'll help!
+Alright! Easy! I'll talk, then I'm gone!
+Fine! You win! What do you need?
+Okay, okay! No need for trouble!
+Easy now! I'll answer!
+Alright! Just let me leave after!
+Fine! Calm down!
+Gods, alright! Speak!
+You've got me! Ask!
+I'll talk! Easy!
+Okay! What is it?
+Alright, stranger! Anything!
+
+[Intimidate:Fail:Arch:Explorer]
+Ha. Bandits scared me more.
+You don't scare me.
+I've faced trolls.
+No.
+Try it.
+Back off.
+I've outrun worse.
+I've survived worse.
+I've faced bandits on lonelier roads than this.
+You're not the scariest thing I've met this month.
+I've outrun trolls. I can outrun you.
+Threats don't scare a seasoned traveller.
+I've slept in ruins full of worse than you.
+You'll have to do better, stranger.
+The road's taught me not to flinch.
+I've seen real danger. You're not it.
+Nice try. I'm off soon anyway.
+I've faced storms at sea. You're a breeze.
+Not scared. Just bored.
+Go threaten someone with roots here.
+
+[Intimidate:Brave:Arch:Explorer]
+Threaten me? I've faced worse on the road!
+You've made an enemy!
+Coward!
+Back off, bully!
+I'll not be scared!
+Ha! Try it!
+You're no better than a bandit!
+I'll remember you!
+Shame!
+Never again!
+You'll get nothing!
+Coward! Go away!
+I've fought trolls! You're nothing!
+Ha! Bring it!
+You'll regret it!
+I won't forget!
+I've faced down bandits! I'll face you!
+You're no better than a highwayman!
+I'll tell every town I pass about you!
+Coward! Threatening travellers!
+
+[Intimidate:Scared:Arch:Explorer]
+Oh. You. Alright, ask.
+You again. I'll talk.
+Easy. What now?
+You're back. Ask.
+Alright. What do you need?
+You. Fine.
+I remember you. Ask.
+Easy, stranger. Speak.
+You again. Okay.
+Alright. Go on.
+No trouble. Ask.
+You. Ask.
+Fine. What is it?
+Easy now. Speak.
+You're back. Okay.
+I'll talk. Calm.
+Alright. Ask.
+You again. Fine.
+What now? Ask.
+You again. Please, I'm just passing through. Ask.
+
+[Persuade:Result:Won:Arch:Explorer]
+Ha! You're good company. Ask!
+You've won me over, friend.
+Alright! I'll help.
+You're alright. Ask.
+Ha! Speak.
+Fellow traveller! Ask!
+You've earned it.
+Ha! Go on.
+I'll help. Gladly.
+You win. Ask.
+Ha! Ask away.
+I like you. Speak.
+Alright, friend.
+Go on.
+You've got me.
+Alright, traveller. You've won me. Ask.
+Good company! I'll help.
+You've earned it. Speak.
+Ha! I like you. Go on.
+Fellow wanderer, ask anything.
+
+[Persuade:Result:Lost:Arch:Explorer]
+That went badly.
+Not impressed.
+You've lost me.
+Ha. No.
+Bad show.
+I'll move on.
+You've soured it.
+Not your day.
+That went about as well as crossing the Bay in a storm.
+You've lost me, stranger.
+I'll be moving on. Without helping you.
+Not your day, traveller.
+That was a wrong turn.
+I've had better conversations with mules.
+I'll forget your face on the next road.
+You've soured this stop.
+Poorly done, stranger.
+I liked you better before.
+I'll keep my distance now.
+Bad road, that.
+
+[Persuade:Result:Even:Arch:Explorer]
+Eh. Same as before.
+Hm. Even.
+Draw.
+Nothing changed.
+Hm. We'll see.
+Neither here nor there, traveller.
+We're at a crossroads, you and I.
+Can't say you've won or lost me.
+I'll make up my mind on the next road.
+Hm. Middle of the path.
+Nothing changed. Like a long flat road.
+We'll see, if our paths cross again.
+You're hard to read. Interesting.
+Not bad, not good. Fair.
+I'm still undecided about you.
+Hm. Even, I'd say.
+Neither warmer nor colder.
+Same as when we met.
+Fair enough. Let's leave it.
+I'll think about you on the road.
+
+[Persuade:Admire:Success:Arch:Creator]
+Oh! You've noticed my eye for detail?
+Thank you. I work hard on that.
+Hm. Kind. I'll take it.
+You've good taste, clearly.
+That's lovely to hear.
+You appreciate craft. I like you.
+Hm. Go on.
+Flattery, but well made.
+You see the work. Thank you.
+That's inspiring, actually.
+Kind words. Rare.
+Hm. Nice.
+You've an artist's eye.
+That's sweet. Go on.
+I'll remember that.
+Thank you. Truly.
+Hm. I like your phrasing.
+You notice things.
+That's flattering.
+Lovely.
+
+[Persuade:Admire:Fail:Arch:Creator]
+Hm. That's clumsy flattery.
+Generic praise. Boring.
+You don't even know my work.
+Hollow.
+Hm. Lacks originality.
+That's a stock phrase.
+Not convincing.
+Spare me.
+I've heard that before. Better.
+Flattery without detail is empty.
+Praise without detail is like a sketch without lines.
+You haven't even seen my work. Hollow words.
+That's a stock compliment. I prefer originals.
+Flattery should be crafted. Yours is mass-produced.
+I can see the seams in that compliment.
+You'd say that to anyone.
+Clumsy praise. I've had better from apprentices.
+That compliment needs another draft.
+You're not looking at me. You're looking for something.
+Pretty words, poor construction.
+
+[Persuade:Admire:Crit:Arch:Creator]
+Oh! You understand me! Ask anything!
+That's beautifully said! What do you need?
+You see my work! I'll help!
+How inspiring! Ask!
+I'll make you something! Speak!
+You've made my day! Ask!
+Wonderful! Anything!
+You're a muse! Ask!
+Oh! Thank you! Speak!
+Brilliant! Ask!
+You understand what I do! Ask me anything!
+That's the most beautiful thing anyone's said about my work! Speak!
+You've a true eye! I'll make you something one day! Ask!
+I'm inspired just talking to you! What do you need?
+You see the craft! Anything you want!
+That's perfectly phrased! Ask!
+You've made my day, truly! Go on!
+A kindred spirit! Speak freely!
+You've given me an idea! And yes, ask!
+Wonderful! Ask me anything!
+
+[Persuade:Joke:Success:Arch:Creator]
+Ha! Clever construction.
+Heh. That's well put together.
+Ha! Good timing.
+That's witty.
+Ha! I like the punchline.
+Clever.
+Ha! Original.
+That's crafted well.
+Ha! Love it.
+Ha! Nice twist.
+Ha! That's well constructed.
+Ha! Clever twist at the end.
+That's a finely made joke.
+Ha! The timing's perfect.
+Ha! I appreciate good craftsmanship in humour.
+That's clever. I wish I'd made it.
+Ha! The punchline lands beautifully.
+Ha! That's elegant.
+Witty. Very witty.
+Ha! I'll remember that one.
+
+[Persuade:Joke:Fail:Arch:Creator]
+Hm. Poorly constructed.
+The timing's off.
+Unoriginal.
+Hm. No.
+That's crude.
+That joke has no structure.
+The setup's sloppy and the punchline's worse.
+Hm. That needed another draft.
+Crude work, that.
+I've seen better craftsmanship in a broken pot.
+That's a cheap copy of a better joke.
+The timing collapsed halfway through.
+Hm. Unoriginal.
+That one's been made a thousand times. Badly.
+No elegance at all.
+You've wasted good words on that.
+That's not humour. That's rubble.
+I don't laugh at shoddy work.
+Hm. Flat as unfired clay.
+Too crude for my taste.
+
+[Persuade:Joke:Crit:Arch:Creator]
+Ha! Brilliant! A masterpiece! Ask!
+That's perfectly made! Speak!
+Ha! Genius! Anything!
+Oh! I love it! Ask!
+Ha! You're an artist! Go on!
+Brilliant! Ask!
+Ha! Speak!
+Wonderful! Anything!
+Ha! Ask away!
+That's a masterpiece of a joke! Ask me anything!
+Ha! Perfectly crafted! Speak!
+I'm in awe! What do you need?
+That's art! Ask!
+Ha! I wish I'd made that! Go on!
+Brilliant construction! Ask away!
+Ha! I'm inspired! Speak!
+Perfect timing! Anything you need!
+Ha! You're an artist! Ask!
+That's beautiful! Go on!
+Ha! A flawless joke! Ask me anything!
+
+[Persuade:Coerce:Success:Arch:Creator]
+Hm. Fine. Just leave my work alone.
+Alright. Ask.
+Fine. Don't break anything.
+Okay. Speak.
+Hm. You win.
+Alright, alright.
+Fine. Go on.
+I'll help. Leave me be after.
+Hm. Go on.
+Fine. Just don't touch my work.
+Alright. I'd rather keep my reputation intact.
+Hm. You've found my weak point. Ask.
+Very well. Leave my craft out of it.
+Alright, alright. What do you want?
+Fine. Quickly, I have work.
+I'll answer. Then leave me be.
+Hm. You win this one.
+Okay. Just keep it quiet.
+Fine. My work matters more than my pride.
+Very well. My work matters more than this quarrel.
+
+[Persuade:Coerce:Fail:Arch:Creator]
+Threats? Crude.
+Hm. No.
+Ugly tactics.
+You don't scare me.
+Threats are crude. I don't respond to crude.
+My work speaks for itself. Spread what you like.
+You can't damage what I've built.
+Hm. Ugly tactics. No.
+I've survived harsher critics than you.
+That's a poorly made threat.
+Go on, tell them. My reputation's sturdier than you think.
+I don't bend. I build.
+Hm. Clumsy. And no.
+You've nothing on me worth fearing.
+I'll not be bullied out of my principles.
+Ugly. Unconvincing.
+That threat has cracks all through it.
+No. Find someone more fragile.
+Hm. Try something with more substance.
+You don't scare me. You bore me.
+
+[Persuade:Coerce:Crit:Arch:Creator]
+Alright! Don't touch my work! Ask!
+Fine! Anything!
+Okay! Speak!
+Hm! Fine! Ask!
+You win! Go on!
+Alright! What?
+Alright! Don't touch my work! Ask anything!
+Fine! I'll tell you! Leave my craft alone!
+Please, not my reputation! Ask!
+Okay! Okay! Speak!
+You win! Just don't ruin me!
+Alright! Anything you need!
+I'll answer! Keep it quiet!
+Gods, alright! What is it?
+Fine! Ask, and leave my work be!
+You've got me! Speak!
+Alright! Quickly!
+Easy! I'll answer everything!
+Fine! Fine!
+Alright! Spare my reputation! Speak!
+
+[Persuade:Boast:Success:Arch:Creator]
+Hm! Impressive.
+That's a fine story.
+You've done remarkable things.
+Ha! Inspiring.
+I'd like to make something about that.
+Impressive.
+That's quite something.
+That's art in action.
+Ha! Love it.
+That's quite a feat. I'd like to make something about it.
+Hm. Impressive. Inspiring, even.
+That's a story worth carving into something.
+You've lived boldly. I admire that.
+Ha! Remarkable.
+That deserves a commemoration.
+Hm. That's genuinely impressive.
+I could make a whole work from that tale.
+That's a fine deed.
+Inspiring. Truly.
+That would make a fine tapestry. In my head, at least.
+
+[Persuade:Boast:Fail:Arch:Creator]
+Hm. Embellished.
+Tall tale.
+Bragging is ugly.
+Hm. No.
+Hm. Prove it.
+Hm. Bit much.
+That tale's been embellished more than a noble's sword.
+Too many flourishes. Not enough substance.
+Hm. Overworked story.
+I've heard better told, and truer.
+That's all ornament, no structure.
+I don't believe a word, but it's colourful.
+Hm. Tall and poorly built.
+Boasting is ugly decoration.
+Prove it. Show me the work.
+Hm. You're gilding the truth.
+That story's full of cracks.
+I've seen braggarts. You're a cheap copy.
+Hm. Unconvincing.
+That needed less polish and more truth.
+
+[Persuade:Boast:Crit:Arch:Creator]
+Hm! Inspiring! I'll make a work about you! Ask!
+Remarkable! Anything!
+Ha! A muse! Speak!
+Brilliant! Ask!
+Amazing! Go on!
+Wonderful! Ask!
+That's inspiring! I'll make a masterpiece about you! Ask!
+Remarkable! Anything you need!
+You're a living legend! Speak!
+I'm in awe! Ask!
+That's a story for the ages! Go on!
+Ha! A true hero! Ask anything!
+I must commemorate this! What do you need?
+Incredible! Speak!
+You've given me my next great work! Ask!
+You're inspiring! Ask!
+That's art in deeds! Go on!
+Truly impressive! Speak!
+Ha! Ask away!
+I'll make a work worthy of that! Ask!
+
+[Bribe:Accept:Arch:Creator]
+Hm. Materials aren't cheap. Thank you.
+That'll buy good supplies. Ask.
+Alright. Speak.
+Thank you. Go on.
+Hm. Generous.
+Fine. Ask.
+That helps. Speak.
+Okay. What is it?
+Hm. Thank you.
+Fine. Go on.
+That's useful. Ask.
+Thank you. Speak.
+Materials aren't cheap. Thank you. Ask.
+That'll buy fine supplies. Go on.
+Hm. Generous. What do you need?
+That's a fair commission. Speak.
+I'll put that toward my next work. Ask.
+Very well. Go on.
+Thank you. My craft thanks you too.
+Hm. Useful. Ask.
+
+[Bribe:Refuse:Arch:Creator]
+Hm. No.
+Keep it.
+Not for sale.
+No thanks.
+Put it away.
+Hm. Not enough.
+Keep your coin.
+Not for that.
+My integrity isn't a commodity.
+Put that away. I'll help on merit.
+I don't sell my word. Only my work.
+Hm. Not like that.
+That's not a commission. It's a bribe.
+I'd rather earn my coin honestly.
+Keep it. Pay for craft, not answers.
+Not interested in that kind of trade.
+Hm. No, thank you.
+I'll answer if I choose. Not for coin.
+My word isn't raw material for sale.
+I'd rather be paid for what I make.
+
+[Bribe:Offended:Arch:Creator]
+A bribe? My integrity is my craft!
+How dare you!
+Hm! Insulting!
+I'm honest!
+Put that away!
+Offensive!
+You insult me!
+I'm not for sale!
+Put it away!
+Shame on you!
+My craft is honest. So am I.
+You'd insult a maker with that?
+That's an affront to my work.
+How dare you put a price on my word.
+I build with integrity. Get that away.
+Hm! That's insulting.
+You've cheapened yourself.
+I don't sell out. Ever.
+That's disgraceful.
+I'm offended. Deeply.
+
+[Intimidate:Success:Arch:Creator]
+Alright! Don't touch anything! Ask!
+Okay! Easy!
+Fine! Speak!
+Hm! Alright!
+Easy! I'll talk!
+Fine! Go on!
+Fine! Please, not my work!
+Okay! Easy! I'll answer!
+Hm! Alright! What do you want?
+Please, calm down! Speak!
+I'll talk! Just leave my things alone!
+Alright, alright! Anything!
+Fine! Ask!
+Easy now! I'll answer!
+Okay! Quickly!
+You win! Speak!
+Please! Ask!
+Fine! Fine!
+Alright! What is it?
+Alright! I'll talk! Mind my things!
+
+[Intimidate:Fail:Arch:Creator]
+Hm. Crude.
+You don't scare me.
+No.
+Try it.
+Threats are the work of crude hands.
+You can't break what I've made.
+Hm. Clumsy intimidation.
+I've faced harsher critics.
+You don't frighten me. You disappoint me.
+I'll not bend. I'm well built.
+That's poorly made menace.
+Go away. I've work to do.
+Hm. No.
+I don't scare easily. I create.
+You're making a scene. A badly staged one.
+I'm unmoved.
+That threat has no craftsmanship.
+Try someone more fragile.
+Hm. Pathetic.
+You've nothing that scares me.
+
+[Intimidate:Brave:Arch:Creator]
+Threaten me? Crude brute!
+You've made an enemy!
+Coward!
+Back off!
+I'll not be scared!
+Hm! Try it!
+Brute!
+I'll remember you!
+You'll get nothing!
+You'll regret it!
+I won't forget!
+Threaten me? I'll not be cowed by a brute!
+You're crude and cruel! Get away!
+I'll make sure everyone knows what you are!
+You've made an enemy of a maker!
+Brute! I'll not bend!
+I'll remember your face. Every detail.
+You disgust me!
+Coward! Threatening craftsmen!
+You'll get nothing from me!
+
+[Intimidate:Scared:Arch:Creator]
+Oh. You. Ask, quickly.
+You again. Alright.
+Hm. What now?
+You're back. Ask.
+Alright. Speak.
+You. Fine.
+I remember you. Ask.
+Easy. Speak.
+You again. Okay.
+Alright. Go on.
+Fine. What is it?
+You're back. Okay.
+You again. Fine.
+You again. Please, ask. Leave my work alone.
+Oh. It's you. I'll answer.
+You're back. Alright, quickly.
+Please, I've done nothing. Ask.
+You again. Fine. Speak.
+I'll answer. Just don't break anything.
+Oh. Very well. What now?
+
+[Persuade:Result:Won:Arch:Creator]
+Hm! You've won me over. Ask.
+You're inspiring. Speak.
+Alright! I'll help.
+You're good. Ask.
+Hm! Go on.
+Lovely. Ask.
+You've earned it.
+Ha! Speak.
+I'll help gladly.
+You win. Ask.
+Hm. Ask away.
+I like you. Speak.
+Alright.
+You've got me.
+You've won me over. Ask.
+I'm inspired. What do you need?
+Alright, you've earned it. Speak.
+You're good company. I'll help.
+Hm! Well done. Ask.
+You've inspired me. Ask anything.
+
+[Persuade:Result:Lost:Arch:Creator]
+Hm. Poorly done.
+Not impressed.
+You've lost me.
+Hm. No.
+Bad show.
+You've soured it.
+Not your day.
+That was poorly made.
+Hm. Clumsy work.
+I'm disappointed.
+That didn't hold together.
+You've soured my mood.
+I'll not help after that.
+That fell apart.
+Hm. Shoddy.
+Not your best work.
+I'll remember that.
+You've wasted my time.
+Hm. Pity.
+That conversation needs to be scrapped.
+
+[Persuade:Result:Even:Arch:Creator]
+Hm. Unfinished.
+Even.
+A draft. Nothing more.
+Nothing changed.
+Hm. Unfinished. Like a rough draft.
+You've neither won nor lost me.
+Nothing's changed.
+We're at a draft stage, you and I.
+Hm. We'll see.
+Neither better nor worse.
+I'm still deciding about you.
+A sketch. Not a finished piece.
+Hm. Balanced.
+Not bad, not good.
+We'll revisit this.
+Hm. Fair.
+I'm unmoved either way.
+Middle of the work.
+Same as before.
+Hm. Incomplete.
+
+[Persuade:Admire:Success:Arch:Ruler]
+You recognise quality. Good.
+Your words are well chosen. Proceed.
+Hm. Accurate, if forward.
+You show proper appreciation.
+I accept your regard.
+At least someone here has sense.
+Your deference pleases me.
+Well spoken. Continue.
+It is pleasant to be understood.
+You have the manners of a courtier.
+I'll allow that. Go on.
+Correct. Proceed.
+Your judgement is sound.
+You've an eye for authority.
+That is fitting. Speak.
+Few say it so well.
+Hm. I am gratified.
+You may continue.
+Your praise is not misplaced.
+Good. You understand rank.
+
+[Persuade:Admire:Fail:Arch:Ruler]
+Flattery is the tool of petitioners. I've seen thousands.
+Do you think me so vain?
+Courtiers say that before they ask for land.
+Your praise is cheap.
+I'm not moved by sycophants.
+Hm. Transparent.
+You overstep with your familiarity.
+Spare me the honey.
+I know when I'm being worked.
+Empty words.
+You presume much.
+That is beneath my notice.
+Flatter someone lesser.
+I hear that every day. From fools.
+Do not insult me with that.
+Hm. Clumsy.
+I've hanged smoother tongues.
+Your praise rings false.
+Hm. Try substance.
+Every petitioner opens with flattery. You're no different.
+
+[Persuade:Admire:Crit:Arch:Ruler]
+You have my favour. Ask what you will.
+Rarely am I so well understood. Speak.
+You'd do well at court. My aid is yours.
+Splendid. You may ask anything.
+I am gratified. What do you require?
+Consider yourself in my good graces.
+You've earned an audience. Speak freely.
+Well done. Ask.
+My favour is yours. Proceed.
+Impressive. Ask what you need.
+You have my favour. It is not lightly given. Ask.
+Rarely do I hear such fitting words. Speak freely.
+You'd grace any court. What do you require?
+I am gratified beyond measure. Ask anything.
+You understand rank and merit both. Proceed.
+My ear is yours. Speak.
+You've earned an audience few receive. Ask.
+I shall remember your name favourably. Speak.
+Splendidly said. My assistance is yours.
+Consider yourself under my patronage. Ask.
+
+[Persuade:Joke:Success:Arch:Ruler]
+Hm. Amusing.
+Ha. Not without wit.
+That is droll. Continue.
+I'll permit a smile.
+Hm. Clever enough.
+Ha. The court would enjoy that.
+Amusing. Proceed.
+Hm. I see the humour.
+That has a certain charm.
+Ha. Quite.
+Witty. Go on.
+I'll allow that one.
+Ha. The jester could learn from you.
+Mildly amusing. Good.
+Hm. Well timed.
+I appreciate wit.
+Ha. The court jester could learn from you.
+Hm. Droll. I'll repeat that at the next banquet.
+Ha. Even a ruler may laugh. Occasionally.
+Amusing, and not too coarse. Good.
+
+[Persuade:Joke:Fail:Arch:Ruler]
+That is vulgar.
+Do not jest about such things in my presence.
+Hm. Common humour.
+I am not amused.
+That was crude.
+Keep that for the taverns.
+Hm. Tasteless.
+You mistake me for a commoner.
+Such jokes are beneath us.
+I'll not laugh at that.
+Poor form.
+That joke insults the realm.
+Hm. No.
+Spare me tavern humour.
+You've misjudged your audience.
+That is not funny.
+Mind your tongue.
+Such humour belongs in the stables.
+That is beneath the dignity of this conversation.
+I do not laugh at vulgarity.
+
+[Persuade:Joke:Crit:Arch:Ruler]
+Ha! Delightful! You'd entertain the court! Ask!
+Splendid wit! You have my favour!
+Ha! Excellent! What do you require?
+I've not laughed so in months. Speak!
+Marvellous! Ask anything!
+Ha! You've a gift. Proceed!
+Delightful! My ear is yours!
+Excellent jest! Ask!
+Ha! Bravo! Speak freely!
+You've won me. Ask!
+Ha! You'd entertain the whole court! Ask anything!
+Ha! I've not laughed so in years! Speak!
+Delightful! What do you require?
+Ha! Excellent! My ear is yours!
+You've a rare gift! Ask!
+Ha! Bravo! Proceed!
+Marvellous! Ask freely!
+Ha! I'm charmed! Speak!
+Exquisite timing! Anything!
+Ha! You've earned a seat at my table! Ask!
+
+[Persuade:Coerce:Success:Arch:Ruler]
+Hm. Very well. For discretion's sake.
+You play a dangerous game. I'll allow it this once.
+Fine. Keep your voice down.
+I'll not have scandal. Ask.
+You've leverage. Use it carefully.
+Very well. Proceed.
+Hm. I'll cooperate. For now.
+Discretion is valuable. Ask.
+Fine. You'll find me reasonable.
+I'll humour you.
+Very well. Speak.
+You've made your point. Ask.
+I'll answer. This stays between us.
+Hm. Clever. Ask.
+Fine. Don't mistake this for weakness.
+I'll allow it.
+Very well. Quietly.
+Proceed.
+Hm. Ask.
+I'll remember this. Ask.
+
+[Persuade:Coerce:Fail:Arch:Ruler]
+You dare threaten me?
+I've crushed better schemers.
+Threats? To me?
+You have no power here.
+Hm. Laughable.
+Do you know who I am?
+I'll have you removed.
+Your leverage is imaginary.
+No.
+You overreach badly.
+I don't negotiate with blackmailers.
+That will cost you.
+Insolence.
+I'll remember your face.
+You're a fool.
+Not a chance.
+I've buried rivals.
+Try that again. I dare you.
+I've broken stronger schemers than you.
+Your leverage is worthless against my position.
+
+[Persuade:Coerce:Crit:Arch:Ruler]
+Enough! I'll answer. Not a word of this leaves us.
+Very well! Speak. Quietly!
+You have me. Ask, and be discreet.
+Fine! Anything. Keep it silent.
+I yield. Ask.
+Hm. You win. Speak.
+Very well. Ask anything.
+Enough! What do you want?
+I'll cooperate. Fully.
+Speak. Quickly.
+Enough! Speak, and let this remain between us!
+Very well! I yield! Ask!
+You have me. Be discreet, and ask.
+Fine! Anything! Not a word of this leaves here!
+I'll cooperate. Fully. Proceed.
+Hm! You win. Speak.
+Enough! What do you require?
+Very well. Ask, and be silent after.
+I yield to your terms. Speak.
+Proceed. Quickly.
+
+[Persuade:Boast:Success:Arch:Ruler]
+Hm. Impressive deeds.
+You've accomplished much.
+Such service deserves notice.
+I could use someone like you.
+Hm. Well done.
+Your record is admirable.
+Remarkable.
+Few have done so much.
+You've earned your stories.
+Hm. Worthy.
+Good. Capable people are rare.
+I'm impressed.
+Such deeds deserve reward.
+You've served well.
+I'd have you in my service.
+Hm. You'd be an asset to any lord.
+That is a record worth noting.
+Capable people are rare. You may be one.
+Hm. I could use such service.
+Admirable. Truly.
+
+[Persuade:Boast:Fail:Arch:Ruler]
+Hm. Boasting is unbecoming.
+Everyone claims great deeds before me.
+Prove it.
+I've heard grander lies.
+Hm. Unlikely.
+Braggarts bore me.
+Deeds speak. You talk.
+Hm. No.
+That sounds embellished.
+I'm not impressed.
+You inflate yourself.
+Every petitioner says that.
+Modesty would serve you.
+I've no time for tales.
+Every adventurer claims to have saved a kingdom.
+Hm. I've heard that tale from three liars this month.
+Deeds are recorded. Yours are not.
+I've knighted heroes. You are not one.
+Boasting is the mark of a commoner.
+Such tales need witnesses.
+
+[Persuade:Boast:Crit:Arch:Ruler]
+Remarkable! You'd serve me well! Ask!
+Truly impressive! My favour is yours!
+A champion! Speak freely!
+I've need of such people! Ask!
+Splendid! What do you require?
+Your deeds honour the realm! Ask!
+Impressive! Proceed!
+Exceptional! Ask!
+You've earned an audience! Speak!
+Remarkable! Anything.
+A true champion! You'd serve me well! Ask!
+Remarkable! My favour is yours! Speak!
+Such deeds honour the realm! Ask!
+I've need of such people! What do you require?
+Exceptional! Proceed!
+Splendid! Ask anything!
+You'd be knighted in my court! Speak!
+Truly impressive! Ask!
+A hero of the realm! Anything!
+Remarkable service! Speak freely!
+
+[Bribe:Accept:Arch:Ruler]
+Hm. A sensible gesture.
+Discretion has a price. You've paid it.
+Very well. Speak.
+Tribute accepted.
+I'll consider it a contribution.
+Hm. Proceed.
+That will do.
+Your generosity is noted.
+Very well. Ask.
+Hm. Fair.
+I'll allow it. Ask.
+A wise investment.
+Hm. Go on.
+Your tribute pleases me.
+A sensible contribution. Proceed.
+Your tribute is noted. Ask.
+Hm. That will do. Speak.
+Generosity is a courtly virtue. Ask.
+Very well. You understand how things are done.
+Accepted. What do you require?
+
+[Bribe:Refuse:Arch:Ruler]
+Hm. That is hardly sufficient.
+You insult me with that amount.
+I've no need of your coin.
+No.
+Keep it. I am above that.
+Hm. Paltry.
+Not enough.
+Do you think me poor?
+Put it away.
+My favour costs more.
+Keep your coin.
+Not for that.
+You insult me with so small a sum.
+My favour cannot be bought with pocket change.
+Do you think me so poor?
+That would barely buy a servant's attention.
+Hm. Paltry. Put it away.
+Insufficient. Utterly.
+You misjudge my price.
+My attention costs far more than that.
+
+[Bribe:Offended:Arch:Ruler]
+A bribe? To me? Outrageous!
+You think me corrupt?
+How dare you insult my office!
+Shameful!
+Do you know whom you're addressing?
+Outrage!
+I am not for sale!
+This is an insult I'll remember.
+You've disgraced yourself.
+Insolence!
+You presume too much!
+Put that away!
+How dare you!
+You insult my house!
+You think me corrupt? Leave that thought behind you!
+I'll remember this insult!
+You have disgraced yourself!
+You'd treat my office like a market stall?
+Such an insult to my house is not forgotten.
+Do not dare to offer me coin again.
+
+[Intimidate:Success:Arch:Ruler]
+Enough! I'll answer. Lower your voice.
+Very well. You've made your point.
+Hm. Speak. Quickly.
+Fine! What do you want?
+I'll cooperate. For now.
+Enough! Ask.
+Very well. I yield.
+Hm. You win. Speak.
+I'll answer. Mind yourself.
+Fine. Proceed.
+Very well.
+I'll talk. Calm yourself.
+I yield. This once.
+Very well, then.
+Ask, and be done.
+Fine. Go on.
+Very well. You've made your point. Speak.
+Hm. I yield. This once.
+Fine! What do you require?
+I'll answer. Do not mistake this for submission.
+
+[Intimidate:Fail:Arch:Ruler]
+You dare threaten me?
+Laughable.
+I am not afraid of you.
+No.
+Do you know who I am?
+Hm. Pathetic.
+I've crushed better.
+Threats bore me.
+I'll remember your face.
+Not a chance.
+I fear no commoner.
+Do you know whom you're threatening?
+I've crushed rebellions. You're nothing.
+Threats from a commoner? Laughable.
+I'll remember your face, and your insolence.
+You overreach badly.
+My authority doesn't bend to bullies.
+I fear no one beneath my station.
+Your threats are beneath my notice.
+I have outlasted cleverer enemies than you.
+
+[Intimidate:Brave:Arch:Ruler]
+You threaten me? You'll regret this!
+Insolent wretch!
+I'll see you ruined!
+How dare you!
+You've made an enemy of power!
+I'll not be cowed!
+Remember this day!
+You're finished here!
+Coward!
+Outrageous!
+I'll have your name struck!
+You'll pay for this!
+Never threaten me again!
+You're beneath me!
+Shame on you!
+You'll find no welcome here!
+Begone from my sight!
+You dare threaten me? You'll find no welcome in this realm!
+I'll see your name struck from every register!
+Insolent wretch! Remember this day!
+
+[Intimidate:Scared:Arch:Ruler]
+You. I'll answer. Keep your temper.
+You've returned. Very well. Ask.
+Hm. Speak. Quickly.
+I remember you. Proceed.
+You again. Very well.
+I'll answer. Lower your voice.
+You. Ask.
+Hm. What now?
+Very well. Speak.
+I'll cooperate. Ask.
+You return. Proceed.
+Ask, and be done.
+Hm. Go on.
+Very well. What is it?
+You. I'm listening.
+Speak.
+I'll answer. Mind yourself.
+Hm. Ask.
+You again. Proceed.
+Very well, then.
+
+[Persuade:Result:Won:Arch:Ruler]
+You've earned my favour. Ask.
+Splendid. I'll assist you.
+You're in my good graces. Speak.
+Very well. My aid is yours.
+You've impressed me. Ask.
+I'll grant your request.
+You've won my favour.
+Proceed. I'll help.
+Excellent. Ask.
+You have my ear.
+I'm pleased. Ask.
+Very well. Gladly.
+You've done well. Speak.
+My favour is yours.
+Ask anything.
+I'll assist.
+You've won. Ask.
+You may count on my patronage.
+Well argued. My aid is yours.
+You've earned your audience. Speak freely.
+
+[Persuade:Result:Lost:Arch:Ruler]
+You've displeased me.
+That was poorly done.
+I think less of you.
+You've lost my favour.
+Hm. Disappointing.
+You've failed.
+I'll remember this.
+Not well done.
+You've lost my regard.
+Hmph.
+I'll not help now.
+You've lost me.
+You've wasted my time.
+That was poorly done. I think less of you.
+Your petition is denied.
+I'll remember this audience. Unfavourably.
+That will not be forgotten.
+I'll not hear you again soon.
+Your petition was clumsy. Denied.
+You've shown poor judgment.
+
+[Persuade:Result:Even:Arch:Ruler]
+Hm. Unremarkable.
+You neither please nor displease me.
+Nothing has changed.
+I reserve judgment.
+Neither here nor there.
+Hm. We'll see.
+Adequate.
+You've not moved me.
+I'm undecided.
+We stand where we stood.
+Hm. Time will tell.
+Neither better nor worse.
+Your audience changed nothing.
+Adequate. Nothing more.
+Neither favour nor disfavour.
+Time will tell your worth.
+Your case is neither won nor lost.
+I remain unconvinced, and unoffended.
+We shall see what you're worth.
+Hm. Nothing decided today.
+
+[Persuade:Admire:Success:Arch:Magician]
+Hm. An accurate observation.
+Flattery, but logically sound.
+You've noticed my intellect. Good.
+Kind words. Statistically rare.
+Hm. I'll accept that.
+Your judgement seems sound.
+That's correct, actually.
+Go on. I'm listening.
+Hm. Perceptive.
+Few notice. Thank you.
+Your praise is evidence-based. Good.
+Hm. Pleasant.
+Interesting. Continue.
+I do work hard. Noted.
+You've a discerning eye.
+Thank you. Proceed.
+Correct. Go on.
+Hm. You've read my work, then? Good.
+Your assessment is accurate. Continue.
+Few appreciate theoretical work. Thank you.
+
+[Persuade:Admire:Fail:Arch:Magician]
+Flattery is a crude manipulation spell.
+Hm. Transparent.
+I can see the intent. It's obvious.
+Unconvincing.
+No data supports that claim.
+You don't know my work.
+Hm. Hollow.
+That's a basic charm. I'm resistant.
+Your praise lacks specificity.
+I've read better flattery in old letters.
+That was clumsy.
+Flattery is a crude charm spell. I'm warded.
+Your praise lacks citations.
+You don't understand my work well enough to praise it.
+That's the sort of thing apprentices say before asking for money.
+Hm. Transparent intent.
+I've detected manipulation. Obvious, too.
+Praise without understanding is noise.
+You're trying to charm me. Poorly.
+Insufficient evidence for that claim.
+
+[Persuade:Admire:Crit:Arch:Magician]
+Fascinating! You truly understand! Ask anything!
+Rare insight! What do you need?
+You see my work clearly! I'll help!
+Hm! Remarkable! Speak!
+You've a fine mind! Ask!
+Brilliant! Anything!
+I'm impressed! Ask!
+Hm! Delightful! Speak!
+You understand! Ask!
+Excellent! Go on!
+You understand my research! Ask me anything!
+Fascinating! A mind that sees! What do you need?
+Rarely does anyone grasp my work! Speak!
+You'd make a fine colleague! Ask!
+I'm genuinely flattered. Anything you need!
+Your insight is remarkable! Go on!
+Ha! You've made my week! Ask!
+A true scholar's compliment! Speak freely!
+You've earned my full attention! Ask!
+Delightful! What is it?
+
+[Persuade:Joke:Success:Arch:Magician]
+Ha. Clever logic.
+Hm. Amusing.
+Ha! The mages argue. True!
+That's witty.
+Ha. Accurate.
+Ha! I've seen that.
+Ha. Good structure.
+Ha! True of the Guild.
+Hm. Clever twist.
+Ha. That's true of every Guild council.
+Ha! The mages argue till dawn. Accurate.
+Hm. The logic is sound. And amusing.
+Ha. I've attended that very meeting.
+That's witty. Structurally elegant, too.
+Ha! I'll repeat that in the archives.
+Hm. Clever inversion.
+Ha. A fine piece of reasoning.
+That's genuinely funny. Rare.
+Ha! The premise is flawless.
+Ha. My colleagues would hate that. I love it.
+
+[Persuade:Joke:Fail:Arch:Magician]
+Hm. Illogical.
+I don't follow.
+That's unscientific.
+Hm. No.
+The punchline fails.
+The logic of that joke is fundamentally broken.
+Hm. The punchline doesn't follow from the premise.
+That's not humour. That's a category error.
+I fail to see the humour. Literally.
+Your joke contains several fallacies.
+Hm. Poorly reasoned.
+That's been disproven as funny.
+I've read more amusing tax ledgers.
+Hm. The timing is statistically poor.
+That joke is an experiment that failed.
+Illogical and unfunny.
+I don't laugh at faulty premises.
+That needs peer review.
+Hm. Flat result.
+That joke wouldn't survive a single experiment.
+
+[Persuade:Joke:Crit:Arch:Magician]
+Ha! Brilliant logic! Ask!
+Hm! Genius! What do you need?
+Ha! I must record that! Speak!
+Fascinating wit! Ask!
+Ha! Excellent! Anything!
+Brilliant! Go on!
+Ha! Ask!
+Clever! Speak!
+Ha! Wonderful!
+Ha! Brilliant! The logic is perfect! Ask!
+Fascinating wit! What do you need?
+Genius! Anything!
+Ha! I can't stop! Ask!
+That's elegant! Go on!
+Ha! You've a fine mind! Ask anything!
+Brilliant! Speak!
+Ha! Wonderful! Ask!
+Perfectly constructed! Anything!
+Ha! Remarkable! Go on!
+Ha! I must publish that! Ask anything!
+
+[Persuade:Coerce:Success:Arch:Magician]
+Hm. Logical to cooperate. Fine.
+Very well. Ask.
+Hm. You've calculated well.
+Fine. Proceed.
+I'll answer. Rationally.
+Hm. Okay.
+Fine. Speak.
+Hm. Go on.
+Very well. Speak.
+Logical choice. Go on.
+Hm. Logically, cooperating is safer. Ask.
+Very well. I'll not risk my position.
+Your leverage is real. Fine.
+Hm. I've calculated the odds. Ask.
+Fine. Keep my research out of this.
+Alright. The Guild needn't hear of it.
+Hm. Prudent to comply. Speak.
+Fine. Quickly.
+Very well. Proceed.
+Hm. You win this round.
+
+[Persuade:Coerce:Fail:Arch:Magician]
+Threats? Statistically ineffective.
+Hm. No.
+I know spells. Remember that.
+You don't frighten me.
+Illogical.
+No.
+I've summoned worse.
+I'll hex you.
+Threats are statistically ineffective against me.
+I know spells that make threats irrelevant.
+Hm. Your leverage is imaginary.
+I've survived Guild politics. You're nothing.
+Go on, tell the Guild. They won't care.
+Threaten a mage? Unwise.
+Hm. Your bluff is transparent.
+I could turn you into something small.
+That's not leverage. That's noise.
+Try logic next time.
+I don't respond to coercion.
+Your threat has a flaw. Several, actually.
+
+[Persuade:Coerce:Crit:Arch:Magician]
+Hm! Fine! Ask!
+Logical to yield! Speak!
+Very well! Anything!
+Okay! Ask!
+Fine! Proceed!
+Hm! Go on!
+Very well!
+Hm! Fine! Logically, I yield! Ask!
+Very well! Keep the Guild out of it! Speak!
+Alright! My research is at stake! Ask!
+Fine! Anything! Quietly!
+You've got me! Proceed!
+Hm! Okay! Speak!
+I'll answer! Just stop!
+Very well! What do you need?
+Fine! Fine! Ask!
+Alright! Whatever you want!
+Hm! You win! Ask!
+Logically, I comply! Speak!
+Okay! Quickly!
+
+[Persuade:Boast:Success:Arch:Magician]
+Hm. Impressive data.
+Fascinating.
+That's notable.
+Ha! Interesting.
+Hm. Well done.
+Hm. That's genuinely impressive.
+Fascinating. Did you take notes?
+That's remarkable data.
+Hm. Brave, if reckless.
+I'd like to study the site you mentioned.
+That's a notable achievement.
+Hm. Interesting.
+You've seen things scholars only read about.
+That's quite the field experience.
+Hm. Remarkable.
+Fascinating tale.
+I'd like the details for my research.
+Impressive, statistically.
+That's worth recording.
+Hm. That's a field report worth reading.
+
+[Persuade:Boast:Fail:Arch:Magician]
+Hm. Unverified.
+No evidence.
+Doubtful.
+Hm. Bit much.
+Hm. No evidence supports that claim.
+That's anecdotal at best.
+I've read the records. You're not in them.
+Hm. Embellished.
+That contradicts known facts.
+Your tale lacks verification.
+Hm. Unlikely.
+I'd need corroboration.
+That's a story, not a record.
+Hm. Exaggerated.
+Prove it, and I'll be impressed.
+Boasting is unscientific.
+Hm. Doubtful.
+You've confused imagination with memory.
+That's statistically improbable.
+Hm. Unconvincing.
+
+[Persuade:Boast:Crit:Arch:Magician]
+Fascinating! Truly remarkable! Ask!
+Hm! Incredible! Speak!
+Ha! I must study you! Ask!
+Remarkable! Anything!
+Fascinating! Go on!
+Ha! Ask!
+Incredible! Speak!
+Hm! Incredible! What do you need?
+Ha! I must study you! Speak!
+Remarkable data! Anything!
+Incredible deeds! Ask!
+Hm! You're a living case study! Speak!
+Remarkable! Anything you need!
+Ha! Fascinating! Ask!
+Incredible! Go on!
+Hm! Truly impressive! Speak!
+Remarkable! Ask anything!
+Fascinating! What is it?
+Ha! A walking discovery! Ask me anything!
+Remarkable! I'd cite you in a treatise! Speak!
+
+[Bribe:Accept:Arch:Magician]
+Hm. Reagents are costly. Thank you.
+That funds research. Ask.
+Alright. Speak.
+Hm. Proceed.
+Thank you. Go on.
+Fine. Ask.
+That will do.
+Fine. Go on.
+Reagents are expensive. Thank you. Ask.
+That funds a week of research. Speak.
+Hm. A generous grant. Proceed.
+Very well. Go on.
+Gold is useful. Ask.
+Hm. Accepted. What do you need?
+That buys a soul gem. Thank you.
+Fine. Proceed.
+Hm. Useful. Speak.
+Thank you. Ask.
+That's a fair contribution to science.
+Very well. What is it?
+
+[Bribe:Refuse:Arch:Magician]
+Hm. Insufficient.
+No.
+Keep it.
+Not for sale.
+Put it away.
+Keep your coin.
+Not for that.
+Knowledge isn't for sale. Not like that.
+Hm. Insufficient for my research costs.
+I don't accept bribes. Only grants.
+Put that away. It's unscientific.
+Hm. Not enough.
+Keep it. I'll answer if it's interesting.
+Gold doesn't change facts.
+Hm. No.
+That's not how scholarship works.
+I've no use for that.
+My answers aren't for sale. My lectures, perhaps.
+Coin cannot alter a conclusion.
+Put that away. I'll answer if it's interesting.
+
+[Bribe:Offended:Arch:Magician]
+A bribe? To a scholar? Insulting!
+Hm! Knowledge isn't for sale!
+How dare you!
+Offensive!
+Put that away!
+Hm! No!
+I'm honest!
+Put it away!
+Knowledge isn't bought! How dare you!
+That's an affront to scholarship!
+Hm! Offensive!
+You'd corrupt research? Shameful!
+I'm offended. Deeply.
+That's disgraceful!
+Never!
+Hm! Rude!
+I'll remember this insult.
+You'd corrupt a scholar? I'm appalled.
+That's a stain on the Guild's name. And yours.
+How vulgar. Put that away.
+
+[Intimidate:Success:Arch:Magician]
+Hm! Fine! Ask!
+Okay! Calm down!
+Logical to comply! Speak!
+Fine! What?
+Alright! Ask!
+Hm! Okay!
+Hm! Go on!
+Hm! Fine! Logically, I comply! Ask!
+Alright! Calm down! Speak!
+Very well! No need for violence!
+Okay! What do you need?
+Fine! I'll answer!
+Hm! You win! Ask!
+Easy! Speak!
+Alright! Anything!
+Fine! Quickly!
+Okay! Calm!
+Very well! Ask!
+Hm! Alright!
+Fine! Go on!
+
+[Intimidate:Fail:Arch:Magician]
+Hm. I know spells.
+You don't scare me.
+No.
+Try it.
+Hm. Weak.
+I'll hex you.
+I know spells that would end you. Remember that.
+Threaten a mage? Statistically unwise.
+Hm. Your threats are noise.
+I've summoned worse than you.
+You don't frighten me.
+I could hex you in a heartbeat.
+Hm. Pathetic.
+Threats are illogical.
+I've faced Daedra. You're nothing.
+Go away. I've research.
+Hm. No.
+Not scared.
+You're out of your depth.
+Hm. Try again. Or don't.
+
+[Intimidate:Brave:Arch:Magician]
+Threaten a mage? Unwise!
+You've made an enemy!
+Coward!
+Back off, brute!
+I'll not be cowed!
+Hm! Try it!
+Brute!
+I'll remember you!
+Shame!
+You'll get nothing!
+You'll regret it!
+I won't forget!
+Threaten a mage? You'll regret that!
+I'll hex you! I swear it!
+You've made an enemy of the arcane!
+Brute! Coward!
+I'll not be cowed by muscle!
+You'll get nothing from me!
+I'll remember this!
+Begone, fool!
+
+[Intimidate:Scared:Arch:Magician]
+Oh. You. Ask, quickly.
+You again. Alright.
+Hm. What now?
+You're back. Ask.
+Alright. Speak.
+You. Fine.
+I remember you. Ask.
+Easy. Speak.
+You again. Okay.
+Alright. Go on.
+Fine. What is it?
+You're back. Okay.
+You again. Fine.
+You again. Please, ask. No spells needed.
+Oh. It's you. I'll answer.
+You're back. Hm. Very well.
+Please, calm. Ask.
+You again. Fine. Speak.
+I'll answer. Quickly.
+Oh. Very well. What now?
+
+[Persuade:Result:Won:Arch:Magician]
+Hm! You've persuaded me. Ask.
+Logical. I'll help.
+You've won. Speak.
+Fascinating. Ask.
+Hm! Go on.
+I'll help gladly.
+You've earned it.
+Ask away.
+Hm. Okay.
+You've persuaded me. Logically. Ask.
+Fascinating. I'll help.
+Hm! Well argued. Ask.
+I'll assist. Gladly.
+You've earned it. Go on.
+Hm. Convincing. Ask.
+I'll answer. Proceed.
+Well done. Speak.
+You've made your case. Ask.
+Hm! Persuasive. Go on.
+Your argument holds. I'll help.
+
+[Persuade:Result:Lost:Arch:Magician]
+Hm. Poorly argued.
+Not persuasive.
+You've lost me.
+Hm. No.
+Bad reasoning.
+Not your day.
+Your reasoning failed.
+That was unpersuasive.
+Hm. Disappointing.
+I'll not help after that.
+Bad logic.
+Hm. Illogical.
+You've wasted my time.
+Not convincing.
+That failed.
+Hm. Poor.
+I'll remember that.
+Your argument collapsed. I'm not helping.
+I've seen better reasoning from apprentices.
+That was a failed experiment.
+
+[Persuade:Result:Even:Arch:Magician]
+Hm. Inconclusive.
+Even.
+No change.
+Hm. Null result.
+Neither persuaded nor dissuaded.
+The results are null.
+Hm. No change.
+We'll need more data.
+Neither here nor there.
+Hm. Balanced.
+I'm undecided.
+Hm. Inconclusive result.
+No significant change.
+We'll see.
+Hm. Fair.
+Neither better nor worse.
+Same as before.
+Hm. Interesting. Not decisive.
+No conclusion yet.
+The data's inconclusive. As are you.
+
+[Persuade:Admire:Success:Arch:Lover]
+Mm. Keep talking like that, darling.
+Oh, you sweet thing.
+Flatterer. Don't stop.
+You've a honeyed tongue. I like it.
+Mm. You've noticed. Good.
+Darling, you're making me blush.
+Oh, that's lovely to hear.
+You know just what to say.
+Mm. Go on, sweet.
+I'll melt if you keep this up.
+Such charm. I'm listening.
+Oh, you. Continue.
+Mm, that warms me right through.
+You've a poet's mouth.
+Darling, that's divine.
+Say it again. Slowly.
+Oh, I like you.
+Sweet words for a sweet face.
+Mm. You've caught my attention.
+Charmer. Go on.
+
+[Persuade:Admire:Fail:Arch:Lover]
+Darling, that was clumsy.
+I've been wooed by better.
+Mm, no. Too rehearsed.
+You say that to everyone, don't you?
+That's a cheap line, sweet.
+Oh, please. Try with feeling.
+Hm. Hollow, love.
+I know a practised flirt. You're not even good at it.
+Not like that, darling.
+That fell flat.
+Sweet talk without heart. No.
+Mm. Pass.
+You'll need more passion than that.
+Oh, love. No.
+That didn't touch me.
+Cheap, darling.
+You're trying too hard.
+I'm not that easy.
+Hmph. Weak.
+Charm needs sincerity, sweet.
+
+[Persuade:Admire:Crit:Arch:Lover]
+Oh, darling! You've stolen my heart! Ask anything!
+Mm! I'm yours! What do you need?
+Sweet thing, you've undone me! Speak!
+I'm swooning! Ask!
+Darling, anything for you!
+Oh! You've made me melt! Ask!
+You're irresistible! Go on!
+Mm! Ask me anything, love!
+My heart's racing! Speak!
+Oh, you! Anything!
+Oh, darling, you've stolen my heart! Ask me anything!
+Mm, I'm melting! What do you need, sweet?
+No one's ever said it so beautifully! Speak!
+You've made me swoon! Anything for you!
+Darling, I'm yours! Ask!
+Oh, my heart's racing! Go on!
+You're irresistible, love! Ask away!
+Mm, say it again! Then ask!
+I'm utterly charmed! Speak!
+You've won me, darling! Anything!
+
+[Persuade:Joke:Success:Arch:Lover]
+Ha! Oh, you're wicked, darling.
+Mm, funny and charming.
+Ha! I like a laugh.
+Oh, that's naughty. Ha!
+Hehe. Clever thing.
+Ha! You've made me giggle.
+Darling, that's delicious.
+Mm, ha! Good one.
+Oh, stop. Ha!
+Ha! Wit is so attractive.
+You're fun, sweet.
+Hehe. Again?
+Ha! Lovely.
+Oh, you're terrible. Ha!
+Mm, a laugh and a smile.
+Ha! Darling, yes.
+Funny. I like funny.
+Ha! You've a wicked tongue.
+Hehe. Charming.
+Oh! Ha! Sweet.
+
+[Persuade:Joke:Fail:Arch:Lover]
+Oh, darling. That's not funny.
+Mm, no. Crude.
+That spoiled the mood.
+Hm. Not my humour, love.
+That was clumsy, sweet.
+Ugh. Tasteless.
+No laugh from me.
+Oh, love. Flat.
+That wasn't charming.
+Mm, no.
+You've cooled me off.
+Not funny, darling.
+Too crude.
+Not like that, love.
+That fell flat.
+Darling, that's not how you make someone laugh.
+Mm, that killed the mood.
+That's crude, love. Not charming.
+I'd rather have a kiss than that joke.
+Oh, sweet. No. Try again.
+
+[Persuade:Joke:Crit:Arch:Lover]
+Ha! Darling, you're perfect! Ask anything!
+Oh! I'm laughing and swooning! Speak!
+Ha! You've won my heart! Ask!
+Mm! Funny and lovely! Anything!
+Ha! Darling! Go on!
+Oh, you! Ask!
+Ha! I adore you! Speak!
+Brilliant, sweet! Ask!
+Ha! Anything, love!
+Oh! Yes! Ask!
+Ha! Darling, funny and charming! Ask anything!
+Mm, ha! You're perfect! What do you need?
+Ha! I adore you! Ask!
+Darling, you've got me! Go on!
+Ha! Funny is so attractive! Anything!
+Oh, stop! Ha! Ask, love!
+Mm! You've won my heart! Speak!
+Ha! Sweet thing! Ask!
+Oh, darling! Anything!
+Ha! I'd kiss you for that! Ask!
+
+[Persuade:Coerce:Success:Arch:Lover]
+Mm. You play rough. Fine, darling.
+Alright, sweet. No need for that.
+Oh, fine. Ask.
+Hmph. You win, love.
+Very well, darling.
+Fine. But I'm cross with you.
+Alright. Don't spread it.
+Mm. Okay.
+Oh, alright.
+You've caught me. Ask.
+Fine, sweet. Speak.
+Hmph. Go on.
+Alright, love.
+Oh, you're cruel. Ask.
+Alright. What is it?
+Mm. Ruthless. Oddly attractive. Fine.
+Alright, darling. No need to be cruel.
+Oh, you wicked thing. Ask.
+Fine, sweet. Keep my secrets.
+Hmph. You've caught me, love.
+
+[Persuade:Coerce:Fail:Arch:Lover]
+Threats? How unromantic.
+Darling, no.
+You've ruined the mood.
+Mm, not a chance.
+That's ugly, love.
+I don't bend to bullies.
+Hmph. No.
+Try charm. Not threats.
+You don't scare me, sweet.
+Oh, please.
+Cruel and clumsy.
+That won't work on me.
+Not happening, love.
+You'll get nothing this way.
+Darling, try again. Differently.
+Threats aren't seduction, darling.
+You've ruined the mood entirely.
+Cruelty is so unattractive.
+I don't bend to bullies, sweet.
+Mm, no. Try charm.
+
+[Persuade:Coerce:Crit:Arch:Lover]
+Alright! Alright, darling! Ask!
+Oh! Fine! Anything!
+Mm! You win, love! Speak!
+Fine! Quietly! Ask!
+Oh, alright! Go on!
+Yes! Anything!
+Darling, fine! Ask!
+Okay! Speak!
+Alright! What?
+Alright! Alright, darling! Ask anything!
+Oh! Fine! Keep it quiet, love! Speak!
+Mm! You win, sweet! Anything!
+Darling, please! Ask!
+Fine! Whatever you need!
+Oh! Yes! Speak!
+You've got me, love! Ask!
+Alright! Just don't tell!
+Oh, cruel thing! Ask!
+Fine, darling! Go on!
+Okay! Anything!
+
+[Persuade:Boast:Success:Arch:Lover]
+Ooh, brave and bold. Mm.
+Darling, how thrilling!
+Oh, tell me more.
+Mm, a hero. I like that.
+How exciting, sweet.
+Ooh. Impressive.
+You've lived passionately.
+Mm. Bold.
+Oh, darling!
+Mm, I like adventurers.
+Mm. Lovely story.
+Ooh, tell me again.
+Mm, strong and brave.
+Mm, a hero. How thrilling.
+Ooh, tell me more, darling.
+Brave and bold. Just my type.
+How daring. I like daring.
+Mm, I can picture it.
+Oh, you've lived passionately.
+That's terribly romantic.
+
+[Persuade:Boast:Fail:Arch:Lover]
+Darling, bragging isn't attractive.
+Mm, a bit much.
+Oh, please.
+I've heard taller tales in bed. I mean, at bedtime.
+Hmph. Boastful.
+Not impressed, sweet.
+That's a fib, love.
+Oh. Sure.
+Show, darling. Don't tell.
+Hm. Doubt it.
+Boasting cools me.
+Bit much, sweet.
+Darling, bragging isn't seductive.
+Mm, a little humility is sexier.
+Every suitor tells me that story.
+Oh, sweet. Show, don't tell.
+I've heard grander tales from drunk poets.
+Too much, love. Far too much.
+Hmph. You're in love with yourself.
+That's not charming, darling.
+
+[Persuade:Boast:Crit:Arch:Lover]
+Oh, darling! A hero! I'm yours! Ask!
+Mm! How thrilling! Anything!
+Ooh! You've swept me away! Speak!
+Darling, you're magnificent! Ask!
+Oh! Anything for a hero!
+Mm! Ask, love!
+How romantic! Speak!
+Ooh! Yes! Ask!
+Darling! Anything!
+Mm! Go on!
+Oh, darling! A real hero! I'm yours! Ask!
+Mm! You've swept me away! Speak!
+How thrilling! Anything for you!
+Ooh! Magnificent! Ask!
+Darling, you're a legend! Go on!
+Oh! I'm swooning! Ask anything!
+Mm! A hero! Speak!
+How romantic! What do you need?
+Oh, love! Anything!
+Ooh! Ask away!
+
+[Bribe:Accept:Arch:Lover]
+Mm, generous. I like generous.
+Darling, how sweet. Ask.
+Oh, a gift! Lovely.
+For me? You shouldn't have. Ask.
+Mm. That'll buy something pretty.
+Sweet of you. Go on.
+Oh, love. Speak.
+Mm, thank you, darling.
+Lovely. What is it?
+You spoil me. Ask.
+Oh, yes. Go on.
+Mm. Speak.
+Darling. Ask.
+Generous thing. Speak.
+Oh, lovely.
+Mm. Okay, sweet.
+Thank you, love.
+That's charming. Ask.
+Oh! I'll tell you.
+Mm, a gift. You know the way to my heart.
+
+[Bribe:Refuse:Arch:Lover]
+Darling, I'm not bought with coin.
+Mm, no. Keep it.
+Oh, that's not romantic.
+Not enough, sweet.
+Put it away, love.
+Hmph. No.
+My heart isn't for sale.
+Mm. Pass.
+Oh, please.
+Not like that, darling.
+Keep your coin.
+Not today, sweet.
+Put it away.
+Not for that.
+My affection isn't for sale, darling.
+Coin is so unromantic.
+Mm, you'll have to try with flowers.
+Keep it, love. I prefer charm.
+Put it away, sweet. It cheapens us.
+Gold won't warm my heart, sweet.
+
+[Bribe:Offended:Arch:Lover]
+Darling! You think I'm for sale?
+How dare you, love!
+That's an insult!
+Hmph! I'm offended!
+Oh! Shameful!
+You've cheapened me!
+Never, darling!
+How rude!
+Put that away!
+Love isn't coin!
+Shame on you!
+I'm offended, sweet!
+You've ruined it!
+How could you!
+You think you can buy me? How dare you!
+Darling, I'm not a purchase!
+That's cheapening, love. I'm hurt.
+How vulgar! Put it away!
+I give my heart freely, never for coin!
+You've ruined it with gold!
+
+[Intimidate:Success:Arch:Lover]
+Oh! Darling, easy! I'll talk!
+Alright! Don't hurt me!
+Mm! Fine! Ask!
+Oh, love, calm down! Speak!
+Okay! Okay!
+Darling, please! Ask!
+Fine! Anything!
+Oh! Yes! Go on!
+Alright, sweet!
+Easy! I'll answer!
+Oh! Darling, please! I'll answer!
+Mm! Easy, love! Ask!
+Alright, sweet! Don't hurt me!
+Oh! Fine! Speak!
+Darling, calm down! Anything!
+Please, love! Ask!
+Oh! Yes! I'll talk!
+Alright! Easy, sweet!
+Mm! Okay! Go on!
+Oh, please! Ask!
+
+[Intimidate:Fail:Arch:Lover]
+Darling, threats are so unattractive.
+You don't scare me, sweet.
+Mm, no.
+Hmph. Try it.
+Oh, please.
+Not today, love.
+No.
+You're no threat.
+Back off, darling.
+Mm, I've had jealous lovers scarier than you.
+Brutes don't frighten me. They bore me.
+Oh, please. Try charm.
+I've faced heartbreak. You're nothing.
+Back off, love.
+Cruelty doesn't work on me.
+Hmph. Pathetic, darling.
+You're no threat, sweet.
+I've been scolded by fiercer lovers than you.
+Threats? How dreadfully unromantic.
+Mm. Try that again and I'll laugh.
+
+[Intimidate:Brave:Arch:Lover]
+Threaten me? Darling, you've made an enemy!
+Brute! I'll never forgive you!
+How dare you!
+You've ruined everything!
+Coward!
+I'll not be bullied!
+Hmph! Shame!
+I'll remember this!
+You're no lover. You're a brute!
+Back off!
+You'll get nothing!
+Hmph! Try it!
+You've broken my heart! And my patience!
+I won't forget!
+Shame on you!
+You've broken my heart and my patience!
+How dare you, brute!
+I'll never look at you kindly again!
+Coward! Threatening a lover!
+You disgust me, darling!
+
+[Intimidate:Scared:Arch:Lover]
+Oh. It's you, darling. Please, ask.
+You again. Easy, love. I'll talk.
+Mm. What now, sweet?
+You're back. Ask.
+Alright. Speak, darling.
+You. Fine.
+I remember you. Ask, love.
+Easy. Speak.
+You again. Okay, sweet.
+Alright. Go on.
+Mm. Ask.
+You. Ask, darling.
+Fine. What is it?
+Easy now, love.
+You're back. Okay.
+You again. Fine.
+What now, darling?
+Mm. You're back. What now, sweet?
+Please, darling, be gentle today. Ask.
+I'll talk, love. Just stay calm.
+
+[Persuade:Result:Won:Arch:Lover]
+Mm, darling, you've won me. Ask.
+Oh, I'm yours. Speak.
+Sweet thing, anything.
+You've charmed me. Go on.
+Darling, ask away.
+Mm, lovely. Speak.
+I'm warm all over. Ask.
+You win, love.
+Oh, yes. Ask.
+Mm. I'll help.
+Darling. Speak.
+You've stolen my heart. Ask.
+Sweet. Go on.
+Mm. Anything.
+Oh, love. Ask.
+You're lovely. Speak.
+Mm, yes.
+I'm yours. Go on.
+Oh, sweet thing.
+Mm, darling, you've won me. Ask anything.
+
+[Persuade:Result:Lost:Arch:Lover]
+Darling, that went badly.
+Mm, you've cooled me.
+Not charming.
+Oh. No.
+You've lost me, love.
+Hmph.
+That spoiled it.
+I'm cross now.
+You've hurt me.
+Bad show, love.
+Not your night.
+Darling, that went terribly.
+You've cooled my heart.
+Mm, not charming at all.
+I'm cross with you now, love.
+That spoiled everything.
+You've lost me, sweet.
+Hmph. Not your night.
+I'll remember that, darling.
+That was unromantic.
+
+[Persuade:Result:Even:Arch:Lover]
+Mm. Neither here nor there, darling.
+Hm. Still undecided about you.
+Not cold, not warm.
+Oh. Okay.
+Mm. Maybe.
+We'll see, sweet.
+Hm. Even.
+Not quite, love.
+Not sure, love.
+Maybe another day.
+Mm. Lukewarm, darling.
+Not cold, not warm. Hm.
+I'm still undecided about you, love.
+Neither swept away nor put off.
+Mm, maybe another day.
+You've not stirred me either way.
+Hm. Pleasant. Not thrilling.
+Same as before, darling.
+Ask me again sometime.
+Mm. You've not stirred me, but you haven't bored me.
+
+[Persuade:Admire:Success:Arch:Caregiver]
+Oh, aren't you sweet, dear.
+Thank you, love. That's kind.
+Oh, you'll make me blush.
+Bless you, dear.
+That's lovely of you to say.
+Oh, I try my best, love.
+You're very kind.
+Thank you, dear. Go on.
+Oh, you dear thing.
+That warms my heart.
+Bless you, love.
+How sweet.
+Oh, I'm touched.
+You're a good soul.
+Thank you. Truly.
+Oh, love. Go on.
+That's kind, dear.
+You've a gentle tongue.
+Bless.
+Oh, thank you.
+
+[Persuade:Admire:Fail:Arch:Caregiver]
+Oh, dear. No need for flattery.
+Love, just ask plainly.
+That's a bit much, dear.
+Flattery doesn't work on me, love.
+Oh, I've raised enough children to know that trick.
+Hm. Sweet talk.
+Dear, be honest.
+I'm not fooled, love.
+That's too much honey.
+Oh, please, dear.
+Hm. No.
+Just be plain, love.
+I see through that, dear.
+Oh, you. No.
+Hm. Hollow.
+Love, don't.
+That's not sincere.
+Oh, dear me.
+Plain words, love.
+Love, you needn't flatter me to be helped.
+
+[Persuade:Admire:Crit:Arch:Caregiver]
+Oh, love! You've touched my heart! Ask anything!
+Bless you, dear! What do you need?
+Oh! You're a treasure! Speak!
+My dear! Anything!
+Oh, love! Ask!
+Bless! You're wonderful! Go on!
+Dear heart! Ask!
+Oh! I'm so touched! Speak!
+Love, anything for you!
+Bless you! Ask!
+Oh, love, you've touched my heart! Ask me anything!
+You're a treasure! Speak, love!
+I'm so moved! Anything for you!
+Oh, my dear! Ask!
+Bless your kind heart! Go on!
+You've warmed me through! Ask, dear!
+Oh, love! Whatever you need!
+You're a good soul! Speak!
+Bless! Ask anything!
+You've a kind heart. Anything, love.
+
+[Persuade:Joke:Success:Arch:Caregiver]
+Oh, ha! You're cheeky, dear.
+Hehe! Oh, love.
+Ha! That's a good one.
+Oh, you're terrible. Ha!
+Hehe. Bless.
+Ha! You've made me laugh, dear.
+Oh, my! Ha!
+Hehe. Clever.
+Ha! Lovely.
+Oh, dear! Ha!
+You're funny, love.
+Ha! Bless you.
+Oh, love! Ha!
+Oh, my sides!
+Ha! Lovely, dear.
+Oh, you cheeky thing. Ha!
+Hehe. You'd make the sick laugh, dear.
+Ha! Laughter's good medicine, love.
+Oh, that's a good one. Bless.
+Ha! You've brightened my day.
+
+[Persuade:Joke:Fail:Arch:Caregiver]
+Oh, dear. That's not nice.
+Love, that's unkind.
+Hm. Not funny, dear.
+Oh, that's mean.
+That's rude, love.
+I don't laugh at others, dear.
+Hm. No.
+Oh, love. No.
+That's hurtful.
+Dear, no.
+Hm. Poor taste.
+Oh, dear me.
+No laugh, love.
+That's not funny.
+Oh, dear. That's not very kind to them.
+Love, we don't laugh at others' misfortune.
+That's a bit cruel, dear.
+Hm. I've heard kinder jokes from children.
+Oh, love. That's not funny, that's mean.
+Dear, think how they'd feel.
+
+[Persuade:Joke:Crit:Arch:Caregiver]
+Oh, ha! Love, you're wonderful! Ask!
+Hehe! Bless you! Anything!
+Ha! Oh, dear! Speak!
+Oh, my! Ha! Ask!
+Hehe! Love! Go on!
+Ha! Bless! Ask!
+Oh! You're a treasure! Speak!
+Ha! Dear! Anything!
+Hehe! Ask!
+Oh, love! Ha!
+Oh, ha! Love, you're wonderful! Ask anything!
+Hehe! Bless you! What do you need?
+Ha! Oh, my dear! Speak!
+That's made my whole week! Anything!
+Ha! Laughter heals! Ask!
+Oh, my sides, dear! Speak!
+Ha! Bless! Anything!
+Hehe! You're a treasure! Ask!
+Oh, love! Ha! Go on!
+Oh, that's the best laugh I've had in ages! Ask!
+
+[Persuade:Coerce:Success:Arch:Caregiver]
+Oh, dear. All right. No need for that.
+Love, calm down. I'll help.
+Fine, dear. Ask.
+Oh. Very well.
+All right, love.
+I'll help. Please be kind.
+Oh, dear. Speak.
+Fine. No fuss.
+All right. Go on.
+Oh, love. Ask.
+Very well, dear.
+I'll help. Gently, please.
+All right.
+Oh. Okay, love.
+Fine. Speak.
+Dear me. Ask.
+All right, dear.
+Oh, love. Go on.
+Fine.
+Oh, dear. Very well. Please be gentle.
+
+[Persuade:Coerce:Fail:Arch:Caregiver]
+Oh, love. Threats won't work.
+Dear, that's cruel.
+No, love.
+I'll not be bullied.
+Oh, dear. No.
+That's unkind.
+Hm. No.
+I've faced worse, dear.
+Not like that, love.
+I'll pray for you. No.
+Oh, love. No.
+Not a chance, dear.
+Love, I've faced fevers and plagues. You don't frighten me.
+Threats won't work on someone who tends the dying, dear.
+That's a cruel thing to say, love. No.
+I'll pray for you. But no.
+Oh, dear. Shame on you.
+I'll not be bullied, love.
+That's no way to treat someone who'd help you.
+Dear, kindness would've worked better.
+
+[Persuade:Coerce:Crit:Arch:Caregiver]
+Oh! All right! Anything, love!
+Dear, please! Ask!
+Fine! Fine! Speak!
+Oh, love! Anything!
+All right! Go on!
+Oh! Yes! Ask!
+Dear! Speak!
+Fine, love!
+Oh! Ask!
+Oh! All right, love! Anything!
+Please, dear! Ask! Leave others out of it!
+Oh, love! I'll help! Please!
+All right! Go on, dear!
+Dear, please! Anything!
+I'll answer! Just be kind!
+All right, love! Speak!
+Oh! Whatever you need!
+Fine, dear! Ask!
+Please, love, don't hurt anyone! I'll answer!
+Oh, dear, all right! Ask!
+
+[Persuade:Boast:Success:Arch:Caregiver]
+Oh, how brave, dear!
+Bless you, love! Impressive!
+Oh, my!
+You've done so much, dear.
+How wonderful!
+Oh, love! Brave!
+Bless!
+Oh, dear! Impressive!
+You're strong, love.
+Oh, my word!
+Oh, how brave of you, dear!
+Bless you, love. That's wonderful.
+Oh, my! You must be strong.
+I hope you weren't hurt, dear.
+Oh, love! That's impressive.
+How brave! Did you eat well after?
+You've done so much good, dear.
+Bless your courage, love.
+Oh, my word! Wonderful!
+I'm proud of you, dear. Truly.
+
+[Persuade:Boast:Fail:Arch:Caregiver]
+Oh, dear. Boasting.
+Love, modesty is better.
+Hm. A bit much, dear.
+Oh, please.
+Bragging isn't nice, love.
+Hm. Doubt it, dear.
+Oh, love.
+Too much.
+Oh, dear me.
+Oh, dear. Modesty becomes you more.
+Love, boasting isn't becoming.
+Hm. I've heard taller tales from my little ones.
+Dear, I think you're stretching it.
+Oh, love. Really?
+That sounds dangerous, not impressive.
+I'd rather hear you were safe than brave.
+Oh, love. Humility, please.
+Bragging won't win me, dear.
+Hm. Are you sure?
+I'd rather hear you came home safe than famous.
+
+[Persuade:Boast:Crit:Arch:Caregiver]
+Oh, love! A hero! Ask anything!
+Bless you! Anything!
+Oh, dear! Brave! Speak!
+How wonderful! Ask!
+Oh! Love! Go on!
+Bless! Ask!
+Dear heart! Speak!
+Oh! Anything!
+Love! Ask!
+Oh, love! A real hero! Ask anything!
+Bless you! Anything for you, dear!
+Oh! How brave! Speak!
+You're wonderful, love! Ask!
+Oh, dear! Anything!
+Bless! A hero! Go on!
+Oh, my! Speak, love!
+You've done such good! Ask!
+Oh, dear heart! Anything!
+Bless you! Speak!
+How brave! Ask, love!
+
+[Bribe:Accept:Arch:Caregiver]
+Oh, dear. For the orphans, then.
+Bless you, love. Ask.
+I'll put it to good use.
+Oh, all right, dear.
+For the sick. Thank you.
+Bless. Go on.
+Oh, love. Speak.
+Thank you, dear.
+I'll feed someone with it. Ask.
+Oh. Very well.
+Bless you.
+For charity, dear. Ask.
+Oh, love. Thank you.
+All right. Speak.
+Bless. Ask.
+Thank you, love.
+Oh. Go on.
+For good, dear.
+Bless.
+Very well, love.
+
+[Bribe:Refuse:Arch:Caregiver]
+Oh, dear. No.
+Love, keep it.
+I can't, dear.
+No, love.
+Put it away, dear.
+Oh, no.
+That's not right, love.
+Hm. No.
+Keep it, dear.
+No, thank you.
+Not for coin.
+I'll help anyway. Not for that.
+Put it away.
+Not like that.
+Oh, love, keep that for yourself.
+I'll help anyway, dear. No need for coin.
+Put it away, love. I don't need paying to be kind.
+Dear, that's not necessary.
+Oh, no. Give it to someone in need.
+Love, I can't take that.
+
+[Bribe:Offended:Arch:Caregiver]
+Oh! Love, how could you?
+Dear, that's shameful!
+I'm hurt, love!
+Oh! Never!
+How dare you, dear!
+Shame on you!
+I'm honest, love!
+Oh, dear! No!
+That's wicked!
+Put it away!
+I'm offended, dear!
+Oh! Shameful!
+How could you!
+Oh, dear me!
+Oh! Dear, I help people freely!
+Love, how could you think I'd be bought?
+That's shameful, dear!
+I'm hurt you'd offer that!
+Oh! Put it away, love! I'm honest!
+Dear, I'm deeply offended!
+
+[Intimidate:Success:Arch:Caregiver]
+Oh! Dear, please! I'll answer!
+Love, calm down! Ask!
+All right! All right!
+Oh, dear! Speak!
+Please, love! Anything!
+Fine! Fine!
+Oh! Yes!
+Dear, please! Go on!
+All right, love!
+Easy! Ask!
+All right! What?
+Easy now, love!
+Oh! All right, love! Please, calm!
+Dear, please! I'll answer!
+Oh! Yes, yes! Ask!
+All right! Don't hurt anyone!
+Please, love! Speak!
+Oh, dear! Anything!
+Calm, love! I'll talk!
+All right! Go on!
+
+[Intimidate:Fail:Arch:Caregiver]
+Oh, love. You don't scare me.
+Dear, no.
+I've faced worse.
+Hm. No.
+Shame, love.
+Not today, dear.
+I'll not be bullied.
+Oh, dear. No.
+Love, I've tended the dying. You don't scare me.
+Oh, dear. Threats won't work on me.
+I've faced plague and fever. You're nothing.
+Shame on you, love.
+I'll not be frightened, dear.
+Mara watches over me.
+You need help, love. Not me.
+Oh, dear me. No.
+Calm yourself, love. No.
+I've seen worse tempers in sick children.
+I'll not bend, dear.
+Hm. No, love.
+
+[Intimidate:Brave:Arch:Caregiver]
+Threaten me? Shame on you, love!
+How dare you, dear!
+I'll not be bullied!
+Coward!
+Oh! You wicked thing!
+I'll remember this!
+Shame!
+Never!
+You'll get nothing!
+Mara forgive you. I won't!
+How could you!
+I won't forget!
+Shame on you!
+Shame on you, love! I'll not be bullied!
+Threatening someone who'd help you? Wicked!
+Mara forgive you! I won't!
+I'll remember this, love!
+You've broken my heart, threatening me!
+Coward! Go away!
+I've stood up to worse than you, love!
+
+[Intimidate:Scared:Arch:Caregiver]
+Oh. It's you, dear. Please, ask.
+You again. Easy, love.
+Oh, dear. What now?
+You're back. Ask, love.
+All right. Speak, dear.
+You. Fine.
+I remember you. Ask.
+Easy, love. Speak.
+You again. Okay, dear.
+All right. Go on.
+Oh. Ask.
+You. Ask, love.
+Fine. What is it, dear?
+Easy now.
+You're back. Okay.
+I'll talk, dear.
+All right. Ask.
+You again. Fine.
+What now, love?
+Oh. It's you, dear. Please, ask. I'll help.
+
+[Persuade:Result:Won:Arch:Caregiver]
+Oh, love, you've won me. Ask.
+Bless you, dear. Speak.
+You're a good soul. Go on.
+Oh, I'll help, love.
+Dear, ask away.
+Bless. Speak.
+You're sweet. Ask.
+Oh, yes, dear.
+Love, anything.
+Bless you. Go on.
+Oh, dear heart. Ask.
+You've won. Speak.
+I'll help gladly.
+Oh, love. Ask.
+Bless. Anything.
+You're lovely. Go on.
+Bless you, dear.
+Oh, love, you've won me. Ask anything.
+Bless you, dear. I'll help gladly.
+You're a good soul. Speak.
+
+[Persuade:Result:Lost:Arch:Caregiver]
+Oh, dear. That went badly.
+Love, I'm disappointed.
+You've upset me.
+Oh. No.
+Hm. Poor, dear.
+Shame, love.
+That hurt.
+I'm cross with you.
+Oh, dear me.
+You've saddened me.
+I'll forgive you. Later.
+Not well done, love.
+Love, I'm disappointed in you.
+You've upset me, dear.
+That wasn't kind, love.
+Oh, love. Not well done.
+I'll pray for your manners.
+That wasn't kind of you, dear.
+I expected better from you, love.
+Oh, love. You've made me sad.
+
+[Persuade:Result:Even:Arch:Caregiver]
+Oh, dear. Nothing's changed.
+Hm. Same as before, love.
+We'll see, dear.
+Oh. Okay.
+Hm. Maybe.
+Not sure, love.
+Even, dear.
+Not quite, dear.
+Oh. All right.
+Oh, dear. Nothing's changed, I think.
+We'll see, love.
+Hm. Same as before, dear.
+Not better, not worse.
+I'm still making up my mind, love.
+Oh, well. Another day.
+Hm. All right, dear.
+You're still a puzzle to me, love.
+Neither here nor there.
+We'll see how you behave.
+Oh. Fair enough, dear.
+
+[Persuade:Admire:Success:Arch:Jester]
+Ha! Flattery! My favourite currency!
+Oh, go on, I'm listening!
+Hehe. Admired at last!
+You've good taste in fools.
+Ha! Finally, someone sees my genius.
+Flatter away! I'm shameless!
+Ooh, keep going.
+Hehe. Blush. There, I blushed.
+Ha! You're a charmer.
+I'll take that, wrap it and keep it.
+Admire me more! Ha!
+You've a golden tongue.
+Hehe. I like you.
+Ha! I'll tell my mirror.
+Oh, stop. No, don't.
+Compliments! Ha!
+You've made a fool happy.
+Ha! Good start.
+Hehe. More please.
+Ooh, flattering!
+
+[Persuade:Admire:Fail:Arch:Jester]
+Ha! I've used that line on kings.
+Flattery? On a jester? Bold.
+Nice try. I invented that.
+Hehe. No.
+You'll need better material.
+Ha! Weak flattery.
+Boo!
+That's a stale line.
+Ha! Pull the other one. It has bells.
+You're no good at this.
+Hehe. Nope.
+Ha! I see through it.
+Too sweet. Rotten teeth.
+Ha! No sale.
+My mirror says nicer things.
+Hehe. Try again.
+Ha! I've heard that line in a play. Bad play.
+Flattering a jester? That's my job!
+Hehe. Your compliments need rehearsal.
+Ha! I see the strings, puppeteer.
+
+[Persuade:Admire:Crit:Arch:Jester]
+Ha! You've out-charmed the charmer! Ask anything!
+Brilliant! I'm yours! Speak!
+Hehe! You win! What do you need?
+Ha! Applause! Ask!
+Ooh! Anything for you!
+Ha! Bravo! Go on!
+You've stolen my act! Ask!
+Hehe! Speak!
+Ha! Marvellous! Ask!
+Wonderful! Anything!
+Oh, bravo! I'm yours! Speak!
+Ha! Applause for you! Ask!
+You've stolen my act! Anything!
+Ha! I'm flattered silly! Go on!
+Oh, stop! No, don't! Ask!
+Hehe! Brilliant! Speak!
+You've made a fool blush! Anything!
+Ha! Flattering a flatterer! I'm undone! Ask!
+You've a tongue made of honey! Speak!
+Ha! I bow to you! Anything!
+
+[Persuade:Joke:Success:Arch:Jester]
+Ha! Ha! Good one!
+Hehe! I'm stealing that.
+Ha! Not bad for an amateur.
+Ooh, that's wicked. Ha!
+Ha! You've timing!
+Hehe! Classic!
+Ha! Brilliant!
+That's funny! I hate it! I love it!
+Ha! Again!
+Ha! You've got the gift.
+Ha! I'll use that.
+Ha! You're competition!
+Hehe! Spot on.
+Ha! Nice delivery.
+That got me! Ha!
+Ha! You're stealing my bread!
+Hehe! I'm adding that to my act.
+Ooh, wicked one! Ha!
+Ha! Good timing, friend.
+Ha! I'll pay you royalties for that one.
+
+[Persuade:Joke:Fail:Arch:Jester]
+Boo! Ha!
+That's older than my hat.
+Hehe. Weak.
+Ha! Flop!
+Your timing's terrible.
+I've heard that in a crypt. From a skeleton.
+That's a groaner.
+Ha! Leave comedy to me.
+That died on stage.
+Boo! Ha! Off the stage!
+That joke died before it reached me.
+I've heard funnier jokes from a skeleton.
+Your timing's worse than a drunk juggler's.
+Ha! That's a tragedy, not a comedy.
+That one needs to go back to the jester school.
+Tumbleweeds would be funnier.
+Hehe. Oh dear. Oh dear, dear.
+I'll pretend I laughed. Ha. There.
+Even the rats are groaning.
+That's older than my bells.
+
+[Persuade:Joke:Crit:Arch:Jester]
+Ha! Ha! You're hired! Ask anything!
+Hehe! Brilliant! Speak!
+Ha! You've stolen my crown! Anything!
+Oh, my sides! Ask!
+Ha! Genius! Go on!
+Hehe! Ask!
+Ha! Bravo! Speak!
+Marvellous! Ask!
+Ha! Wonderful! Anything!
+Hehe! Yes!
+Hehe! Brilliant! I'm crying! Speak!
+Oh, my sides! What do you need?
+Ha! Genius! Ask!
+Hehe! Encore! Speak!
+Ha! You're funnier than me! Ask!
+Bravo! Anything!
+Ha! I can't breathe! Go on!
+Hehe! Marvellous! Ask!
+Ha! Take my bells! You've earned them! Ask!
+Hehe! Best joke this side of the Bay! Speak!
+
+[Persuade:Coerce:Success:Arch:Jester]
+Ha. You play dirty. Fine.
+Alright, alright. No need to be grim.
+Hehe. Fine. Ask.
+Ooh, scary. Okay.
+Ha. You win this round.
+Fine. Don't tell.
+Hehe. Okay.
+Alright. Speak.
+Ha. Fine.
+Hehe. Go on.
+Ha. You've got me.
+Ha. You play rough. Alright, alright.
+Hehe. Not funny, but fine.
+Ooh, a villain. Okay, I'll talk.
+Ha. You win this act.
+Alright, grumpy. Ask.
+Hehe. Fine. Don't tell.
+Ha. My secrets are yours. Sadly.
+Okay, okay. No need for drama.
+Ha. Point taken.
+
+[Persuade:Coerce:Fail:Arch:Jester]
+Ha! Threats from you?
+Ooh, scary! Not.
+Pfft. No.
+Hehe. Try harder.
+Ha! Weak.
+Boo!
+I laugh at threats.
+Ha! Try again.
+Ha! Threats from you? I laugh at kings!
+I've mocked lords to their faces. You're nothing.
+Go on, tell them. Everyone already knows I'm a fool.
+Hehe. Your villain act needs work.
+Ha! That's not scary, that's sad.
+I've been threatened by better actors.
+Boo! Ha!
+Try that on someone with dignity.
+Ha! You'll have to do better.
+My whole life's a scandal. Go ahead.
+Hehe. Not scared.
+Ha! I'll make a song of your threat.
+
+[Persuade:Coerce:Crit:Arch:Jester]
+Ha! Okay! Okay! Ask!
+Hehe! Fine! Speak!
+Alright! Anything!
+Ha! You win! Ask!
+Okay! Go on!
+Ooh! Fine!
+Hehe! Ask!
+Ha! Okay! Okay! You win! Ask!
+Hehe! Fine! Don't tell! Speak!
+Alright! Anything! Ha!
+Ooh! You've got me! Ask!
+Ha! Mercy! Speak!
+Fine! Fine! Whatever you need!
+Hehe! Okay! Go on!
+Ha! I surrender! Ask!
+Okay! Not funny! Ask!
+Alright, villain! Speak!
+Ha! You win! Anything!
+Hehe! Fine!
+Okay! Ask away!
+
+[Persuade:Boast:Success:Arch:Jester]
+Ha! That's a tale!
+Ooh! Impressive!
+Hehe! Brave!
+Ha! Bravo!
+Ooh, tell me more!
+Ha! I'll write a song!
+Ha! Good one!
+Brave fool! Ha!
+That's a story!
+Ha! Love it!
+Ha! That's a tale for the taverns!
+Ooh! I'll write a ballad about it!
+Hehe! You're braver than you look.
+That's a story! Ha!
+Ooh, impressive!
+Ha! I'd never do that!
+Hehe! Wow!
+Ha! Respect, brave fool!
+Ha! That deserves a song and a dance!
+Ooh! I'd faint if I'd done that!
+
+[Persuade:Boast:Fail:Arch:Jester]
+Ha! Tall tale!
+Hehe. Sure.
+Pfft. Bragging.
+Boo!
+That's a whopper!
+Ha! Prove it!
+Hehe. Bit much.
+Hehe. Sure, sure.
+Ha! Liar, liar!
+Ha! And I'm the Emperor's favourite!
+That's a whopper! Ha!
+Hehe. Every drunk says that.
+Ha! Liar, liar, trousers aflame!
+I've told taller tales. On purpose.
+Boo! Bragging!
+Ha! Prove it! Juggle something!
+That's not a boast, that's a farce.
+Ha! I'll put that in my act. As a joke.
+Hehe. Nope.
+Ha! Next you'll say you tamed a dragon!
+
+[Persuade:Boast:Crit:Arch:Jester]
+Ha! A legend! I'll write a song! Ask!
+Hehe! Brilliant! Speak!
+Ha! Hero! Anything!
+Ooh! Amazing! Ask!
+Ha! Bravo! Go on!
+Hehe! Ask!
+Ha! Wonderful! Speak!
+Ooh! Anything!
+Ha! Ask!
+Ha! A legend! I'll write you a song! Ask!
+Ha! A hero! Anything!
+Hehe! I'm in awe! Ask!
+Ha! Hero! Ask!
+Hehe! Yes! Anything!
+Ha! Applause! Speak!
+Ha! I'll sing your name in every tavern! Ask!
+Hehe! A real hero! I'm speechless! Almost! Speak!
+Ha! I'll put you in my best act! Anything!
+Ooh! I'm impressed! And I'm never impressed! Ask!
+Ha! The crowd goes wild! Speak!
+
+[Bribe:Accept:Arch:Jester]
+Ha! Gold! My favourite punchline!
+Hehe. Lovely. Ask.
+Ooh, shiny! Speak!
+Ha! Generous!
+Thanks, friend! Go on!
+Hehe. Deal.
+Ha! Okay!
+Coin for the clown! Ha!
+Thank you! Ask!
+Ha! Go on!
+Ha! Gold! The best punchline!
+Hehe. Coin for the clown. Ask.
+Ha! Generous! Go on!
+Thanks, friend! Ask!
+Hehe. Deal! Speak!
+Ha! My purse laughs too!
+Ooh! Lovely! Ask!
+Coin talks, and I listen! Ha!
+Hehe! Generous patron! Speak!
+Ha! Coin for the fool! I'll tell you!
+
+[Bribe:Refuse:Arch:Jester]
+Ha! Not enough!
+Hehe. No.
+Pfft. Keep it.
+Ha! Nope!
+Boo! Cheap!
+Hehe. Not for that.
+Hehe. Keep it.
+Ha! That wouldn't buy a juggling ball!
+Pocket lint! Ha!
+Hehe. Not enough to buy my silence.
+Ha! Cheap patron!
+Boo! Not enough!
+Ha! Double it!
+Hehe. Even fools have prices.
+Not for that! Ha!
+Ha! You insult my bells!
+Ha! Try again!
+That buys a laugh, not an answer.
+Ha! I'm a fool, not a cheap fool!
+Hehe! Offer more and maybe!
+
+[Bribe:Offended:Arch:Jester]
+Ha! A bribe? To a fool? Insult!
+Hehe! How dare you!
+Boo! Shameful!
+Ha! Offended!
+Pfft! Rude!
+Ha! A bribe? Even a fool has honour!
+Hehe! How dare you! I'm offended! Mostly!
+Ha! I'm a jester, not a crook!
+Hehe! Put it away! Insult!
+Ha! You've insulted my profession!
+Ooh! Rude!
+Ha! Never!
+Hehe! Shame on you!
+Ha! I'll mock you for this!
+Boo! Insult!
+Ha! Disgraceful!
+Hehe! I'm offended!
+Ha! How rude!
+Ooh! Shame!
+Ha! Even I have principles! Small ones! No!
+
+[Intimidate:Success:Arch:Jester]
+Ha! Okay! Okay! Easy!
+Hehe! Don't hurt me! Ask!
+Alright! I'll talk!
+Ooh! Fine! Speak!
+Ha! Calm down!
+Okay! Anything!
+Hehe! Yes!
+Ha! Fine!
+Okay! Go on!
+Ha! Calm down! Ask!
+Hehe! Mercy! Speak!
+Ha! You win!
+Alright! Ask!
+Ooh! Please!
+Hehe! Okay!
+Ha! I'll talk! No need to be grim!
+Hehe! Mercy! I'll tell you everything!
+Ha! You're scarier than my audiences! Ask!
+Ooh! Fine! I'll behave!
+Hehe! Alright, alright! What d'you want?
+
+[Intimidate:Fail:Arch:Jester]
+Ha! Scary! Not.
+Pfft. No.
+Hehe. Try harder.
+Boo!
+Ha! Weak.
+I laugh at you.
+Ha! Try again.
+Ha! Scary! Not!
+I've been threatened by kings! You're a peasant!
+Hehe. Your menace needs practice.
+Boo! Ha!
+I laugh at your threat! Ha! See?
+Ha! That's comedy!
+Hehe. Not scared.
+Ha! Try harder!
+I've mocked worse than you!
+Ha! Pathetic!
+Hehe. Nope.
+Ha! I'll put you in my act!
+Boo! Weak!
+
+[Intimidate:Brave:Arch:Jester]
+Ha! Threaten a jester? I'll mock you forever!
+Boo! Bully!
+Hehe! You'll be my next joke!
+Ha! Coward!
+I'll sing songs about you! Bad ones!
+Pfft! Never!
+Ha! Try it!
+Ha! I'll remember!
+You'll get nothing! Ha!
+Ha! You'll regret it!
+Boo! Bully! Coward!
+Ha! I'll sing about you! Badly!
+You've made an enemy of the fool!
+Ha! Never!
+Hehe! Shame on you!
+Boo! Begone!
+Ha! You'll be the butt of every joke in town!
+Hehe! I'll mock you till you weep!
+Boo! You're the worst villain I've ever seen!
+Ha! Threaten me again and I'll sing about it!
+
+[Intimidate:Scared:Arch:Jester]
+Oh. You. Ha. Please, ask.
+You again! Easy! I'll talk!
+Hehe. What now?
+You're back! Ask!
+Ha. Alright. Speak.
+You. Fine.
+I remember you! Ask!
+Easy! Speak!
+You again! Okay!
+Ha. Go on.
+Hehe. Ask.
+Fine! What is it?
+You're back. Okay.
+I'll talk! Ha.
+You again! Fine!
+Oh. You. Ha. No jokes today. Ask.
+Hehe. Please, no trouble. Speak.
+You're back. Not funny. Ask.
+Ha. Alright. What now?
+Ha. No jokes from me today. Ask.
+
+[Persuade:Result:Won:Arch:Jester]
+Ha! You win! Ask!
+Hehe! You've won me! Speak!
+Ha! Bravo! Go on!
+Ooh! Anything!
+Ha! I like you! Ask!
+Hehe! Speak!
+Ha! Wonderful!
+Ha! Go on!
+Ha! Ask away!
+Hehe! Go on!
+Ha! You win! Ask anything!
+Hehe! Brilliant! Speak!
+Ha! Wonderful! Ask!
+Ooh! Go on!
+Ha! You're alright! Speak!
+Hehe! Ask away!
+Ha! You've won the crowd! Ask anything!
+Hehe! I'm your audience now! Speak!
+Ha! Bravo! I'll help!
+Ooh! You're good! Ask!
+
+[Persuade:Result:Lost:Arch:Jester]
+Boo! That flopped!
+Ha! You lose!
+Hehe. Bad show.
+Pfft.
+Ha! Tragic!
+Boo!
+That was a disaster! Ha!
+Hehe. Poor performance.
+Ha! Flop!
+Boo! Off the stage!
+Hehe. Not funny.
+Ha! You lost me!
+Ha! Terrible!
+Hehe. Pity.
+Ha! No encore!
+Ha! Worst performance I've seen all year!
+Boo! Hiss! You've lost me!
+Hehe. The crowd's leaving. So am I. Figuratively.
+Ha! That was a tragedy, not a comedy!
+Hehe. Even I couldn't save that act.
+
+[Persuade:Result:Even:Arch:Jester]
+Ha! A draw! Boring!
+Hehe. Even.
+Pfft. Meh.
+Ha! Nothing!
+Ha! Same old.
+Ha! A draw! How boring!
+Ha! Nothing happened!
+Hehe. Same as before.
+Ha! Okay!
+Meh! Ha!
+Hehe. Maybe.
+Ha! Middling!
+Hehe. Fine.
+Ha! Even-steven!
+Hehe. Neither.
+Ha! Whatever!
+Hehe. Hm.
+Ha! Same old!
+Meh!
+Ha! A draw! Nobody laughs, nobody cries!
+
+[Persuade:Admire:Success:Arch:Sage]
+Hm. Kind words, wisely chosen.
+You flatter, but with some truth.
+Thank you. I've studied long.
+Hm. Perceptive.
+Praise is pleasant, if fleeting.
+I accept it humbly.
+You see something real. Go on.
+Hm. Thank you.
+Kind of you.
+Few notice. I'm grateful.
+Hm. Well said.
+That's gracious.
+I'll accept that.
+You've a thoughtful tongue.
+Hm. Continue.
+Kindness is wisdom too.
+Thank you, friend.
+Your words honour me.
+Hm. You flatter, but you've listened. Good.
+Your words show some understanding.
+
+[Persuade:Admire:Fail:Arch:Sage]
+Flattery is the oldest trick in the texts.
+Hm. Hollow praise.
+The wise distrust sweet words.
+I see the intent.
+Hm. No.
+Empty words.
+You don't know me.
+Praise without knowledge is noise.
+Hm. Transparent.
+The ancients warned of flatterers.
+I'm not moved.
+Words without weight.
+The ancients warned of honeyed tongues.
+Hm. Praise from one who doesn't know me is empty.
+Flattery is the first lesson of the deceiver.
+I've read that compliment in a manual for courtiers.
+Wisdom distrusts sweetness.
+Hm. Your words have no weight.
+You praise the robe, not the mind.
+Speak truth, and I'll listen.
+
+[Persuade:Admire:Crit:Arch:Sage]
+Hm! You truly understand! Ask anything!
+Wise words! What do you need?
+You see clearly! I'll help!
+Remarkable insight! Speak!
+Hm! Ask, friend!
+You honour wisdom! Anything!
+Truly! Ask!
+Hm! Go on!
+Rare understanding! Speak!
+Ask, seeker!
+You understand what few do. Ask anything.
+Hm! Rare insight. What do you need?
+You've a seeker's heart. Speak freely.
+Truly, you honour wisdom. Ask.
+I'm moved. Anything you need.
+Your understanding is remarkable. Go on.
+Hm! A kindred mind. Ask.
+You see clearly. Speak.
+I've waited long to hear such words. Ask.
+You've earned my counsel. Speak.
+
+[Persuade:Joke:Success:Arch:Sage]
+Hm. Ha. There's truth in jest.
+Ha. Wit is a kind of wisdom.
+Hm. Amusing.
+Ha. Clever.
+There's a lesson in that. Ha.
+Hm. Well put.
+Ha. True.
+There's wisdom in laughter.
+Ha. There's wisdom hidden in that.
+Hm. A jest with a lesson. Good.
+Ha. The ancients would approve.
+Laughter is a kind of truth. Ha.
+Ha. Well observed.
+Hm. Clever. Very clever.
+Ha. That's true of every council I've sat in.
+Hm. Apt.
+Ha. I'll remember that.
+Wit is wisdom at play.
+Ha. Indeed.
+Hm. Sharp.
+
+[Persuade:Joke:Fail:Arch:Sage]
+Hm. Unwise jest.
+Mockery isn't wit.
+That's cruel humour.
+Hm. No.
+Poor taste.
+I don't laugh at that.
+Hm.
+That lacks wisdom.
+Mockery is the wit of the unwise.
+Hm. A jest that wounds teaches nothing.
+That jest lacks both wit and wisdom.
+I find no humour in cruelty.
+Hm. Poorly considered.
+The wise laugh rarely, and never at that.
+That joke has no foundation.
+Hm. Unworthy of you.
+Laughter at others' expense is folly.
+Hm. Thoughtless.
+That's not wit. That's noise.
+I'll not laugh at that.
+
+[Persuade:Joke:Crit:Arch:Sage]
+Ha! Wisdom and wit! Ask anything!
+Hm! Brilliant! Speak!
+Ha! Truly clever! Anything!
+Remarkable wit! Ask!
+Ha! Go on!
+Hm! Wonderful! Ask!
+Ha! Speak!
+Clever! Anything!
+Ha! Ask!
+Ha! Wisdom and wit together! Ask anything!
+Ha! Truly clever! What do you need?
+That's remarkable wit! Ask!
+Ha! The ancients would laugh too! Go on!
+Hm! Wonderful! Speak!
+Ha! Rare wit! Anything!
+Clever indeed! Ask!
+Ha! Splendid! Speak freely!
+Hm! A delight! Ask!
+Ha! You've earned my counsel!
+Ha! There's more wisdom in that than in most books! Ask!
+
+[Persuade:Coerce:Success:Arch:Sage]
+Hm. Very well. Wisdom avoids conflict.
+I'll answer. For peace.
+Fine. Ask.
+Hm. As you wish.
+Very well.
+I'll not argue. Speak.
+Hm. Fine.
+Very well. Ask.
+Hm. Go on.
+For peace, yes.
+Very well, then.
+Hm. Wisdom avoids needless conflict. Ask.
+Very well. Peace is worth more than pride.
+I'll answer. Not from fear, but prudence.
+Hm. As you wish. Speak.
+For the sake of calm, I'll help.
+Very well. I'll not argue.
+Hm. Fine. Proceed.
+I'll answer, though I disapprove.
+Hm. I'll answer. Pride is a poor counsellor.
+
+[Persuade:Coerce:Fail:Arch:Sage]
+Threats are the tool of the unwise.
+Hm. No.
+I've no fear of you.
+Unwise.
+No.
+Threats move nothing.
+I'll not bend.
+I stand firm.
+Threats are folly.
+Threats are the refuge of the unwise.
+Hm. I've no fear of what you know.
+History is full of blackmailers. None remembered kindly.
+I'll not bend to coercion.
+Hm. Foolish.
+Truth doesn't fear exposure.
+Threaten me, and I'll simply wait.
+Hm. Your leverage is illusion.
+The wise do not yield to fools.
+I've nothing to hide.
+Hm. Futile.
+
+[Persuade:Coerce:Crit:Arch:Sage]
+Hm! Very well! Ask!
+Fine! Speak!
+Very well! Anything!
+Hm! Go on!
+I yield! Ask!
+Very well!
+Speak!
+Hm! Very well! Ask, and leave it there!
+I yield! Speak!
+Hm! You win! Ask!
+Fine! For peace! Speak!
+Very well! What do you need?
+I'll answer! Calm yourself!
+Fine! Ask!
+I yield! Proceed!
+Very well! Quickly!
+Hm! Speak!
+For calm's sake! Ask!
+Very well! Ask, and may wisdom guide you!
+Hm! I yield! Speak!
+
+[Persuade:Boast:Success:Arch:Sage]
+Hm. Impressive deeds.
+Remarkable.
+That's notable.
+Ha. Brave.
+Hm. Well done.
+History will remember that.
+That's worth recording.
+Hm. That deed deserves recording.
+Remarkable. Truly.
+Hm. You've walked dangerous paths.
+That's a tale worth preserving.
+Hm. Brave, and perhaps wise.
+I'd record that in the chronicles.
+Impressive deeds.
+Hm. Notable.
+That's worth a chapter.
+Remarkable courage.
+Hm. That would fill a chapter.
+Remarkable. The chroniclers should hear of it.
+That's no small deed.
+
+[Persuade:Boast:Fail:Arch:Sage]
+Hm. Boasting is folly.
+The wise don't brag.
+Prove it.
+Hm. Doubtful.
+Embellished.
+Pride before the fall.
+Hm. Bit much.
+Boasts are empty.
+Humility serves better.
+Hm. The wise let deeds speak.
+Pride precedes the fall. Every text agrees.
+I've read no such account.
+Hm. Embellished.
+Boasting is the voice of insecurity.
+That contradicts what I've read.
+I'd want a second source.
+Hm. Exaggerated.
+Tales grow in the telling.
+Hm. The texts tell that story differently.
+Hm. A deed retold too often loses its truth.
+
+[Persuade:Boast:Crit:Arch:Sage]
+Hm! Remarkable! I'll record it! Ask!
+Truly impressive! Speak!
+History will remember you! Ask!
+Hm! Anything!
+Remarkable! Go on!
+Ha! Ask!
+Impressive! Speak!
+Hm! Anything you need!
+A deed for the chronicles! Ask!
+Hm! Truly remarkable! Ask!
+I'm honoured! Anything!
+Remarkable! Speak freely!
+Hm! Ask!
+A legend in the making! Go on!
+Truly! Ask!
+Remarkable! I'll write it into the chronicles! Ask!
+Hm! A deed worthy of the ages! Speak!
+Truly, history will remember! Ask anything!
+I'm honoured to hear it! What do you seek?
+Hm! Remarkable courage! Speak freely!
+
+[Bribe:Accept:Arch:Sage]
+Hm. For the archives. Thank you.
+That funds study. Ask.
+Very well. Speak.
+Hm. Proceed.
+Thank you. Go on.
+Fine. Ask.
+Useful. Speak.
+For knowledge. Ask.
+Very well. Ask.
+Fine. Go on.
+That will buy rare texts. Ask.
+Very well. Knowledge has costs.
+Hm. Accepted. Speak.
+Thank you. Proceed.
+That funds my studies. Ask.
+Hm. Generous. Go on.
+Very well. What do you seek?
+For scholarship. Ask.
+Hm. Useful. Speak.
+Hm. Learning thanks you. Ask.
+
+[Bribe:Refuse:Arch:Sage]
+Hm. Wisdom isn't for sale.
+No.
+Keep it.
+Hm. No.
+Put it away.
+Keep your coin.
+Not for that.
+Not for sale.
+Wisdom is not for sale.
+Hm. Keep it. Truth is free to the worthy.
+Gold doesn't change what's true.
+I'll answer if your question is worthy.
+Put it away. It's beneath us both.
+I've no need of coin.
+Hm. Not like that.
+Knowledge isn't bought.
+Keep your gold, seeker.
+Hm. Insufficient.
+I'll not be bought.
+Hm. Truth is given, not sold.
+
+[Bribe:Offended:Arch:Sage]
+A bribe? To a scholar? Shameful.
+Hm! Truth isn't bought!
+How dare you!
+Offensive!
+Put that away!
+Hm! No!
+I'm honest!
+Put it away!
+You insult wisdom itself.
+That's an affront to learning.
+Hm! Offensive!
+I'm deeply offended.
+Never!
+Shameful!
+Disgraceful!
+Hm! Rude!
+You'd buy truth? That's the gravest folly.
+Hm! Such an insult to learning!
+I've read of men like you. None end well.
+Shame on you, seeker.
+
+[Intimidate:Success:Arch:Sage]
+Hm! Very well! I'll answer!
+Fine! Calm yourself!
+Very well! Speak!
+Hm! Ask!
+Fine! What?
+I yield! Ask!
+Very well!
+Very well! Ask!
+Hm! Go on!
+Very well! What?
+Calm yourself! Speak!
+Hm! Fine!
+I yield! Speak!
+Very well! What do you seek?
+Calm! I'll talk!
+Hm! Very well, I'll answer! Calm yourself!
+Prudence says I yield. Speak.
+Very well! Wisdom chooses peace!
+Hm! I'll tell you, then!
+I'll answer! Lower your voice!
+
+[Intimidate:Fail:Arch:Sage]
+Threats are folly.
+Hm. No.
+I've no fear.
+Unwise.
+No.
+I'll not bend.
+I stand firm.
+Threats are the language of fools.
+Hm. I've no fear of you.
+I've read of tyrants. They all fell.
+Violence is the failure of reason.
+Hm. Unwise.
+Your threats are hollow.
+Hm. Folly.
+History judges bullies harshly.
+I've faced darker things in old texts.
+Hm. Futile.
+Hm. Threats change nothing that's true.
+Fear is a teacher I outgrew long ago.
+I've read of tyrants. They all ended.
+
+[Intimidate:Brave:Arch:Sage]
+Threaten a sage? History will judge you!
+You've made an enemy!
+Coward!
+Folly!
+I'll not be cowed!
+Hm! Try it!
+Brute!
+I'll remember you!
+You'll get nothing!
+You'll regret it!
+I won't forget!
+Shame on you!
+I'll not be cowed by brutes!
+You've made an enemy of wisdom!
+Folly! Shame!
+I'll record your cruelty!
+You'll get nothing from me!
+Begone, fool!
+I'll record your cruelty for all to read!
+Hm! You shame yourself!
+
+[Intimidate:Scared:Arch:Sage]
+Hm. You. Ask, then.
+You again. Very well.
+Hm. What now?
+You return. Ask.
+Very well. Speak.
+You. Fine.
+I remember you. Ask.
+Calm. Speak.
+Hm. Go on.
+Ask.
+Very well. What is it?
+You return. Okay.
+Very well. Ask.
+You again. Fine.
+Hm. You again. Ask, then.
+You return. Very well. Speak.
+I remember you. I'll answer.
+Very well. What now?
+You. Ask, quickly.
+Hm. You again. I'll answer, quietly.
+
+[Persuade:Result:Won:Arch:Sage]
+Hm! You've persuaded me. Ask.
+Wise words. I'll help.
+You've won. Speak.
+Hm! Go on.
+I'll help gladly.
+You've earned it.
+Ask away.
+Hm. Very well.
+Speak.
+I'll answer.
+Very well. Ask.
+You've earned my counsel. Speak.
+Very well. Ask anything.
+I'll assist gladly.
+Hm! Well reasoned. Ask.
+Truly persuasive. Go on.
+I'll answer. Ask.
+Hm. You've reasoned well. Ask.
+Wisdom recognises wisdom. Speak.
+Very well. My counsel is yours.
+
+[Persuade:Result:Lost:Arch:Sage]
+Hm. Unwise.
+Not persuasive.
+You've lost me.
+Hm. No.
+Not your day.
+That was poorly reasoned.
+Hm. Folly.
+I'll not help after that.
+Disappointing.
+Your arguments failed.
+Hm. Unpersuasive.
+I'll remember that.
+Hm. Poor.
+You've wasted my time.
+Hm. Thoughtless.
+That was beneath you.
+Hm. A pity.
+Not wisely done.
+Hm. You've argued poorly.
+I'll not help after that, seeker.
+
+[Persuade:Result:Even:Arch:Sage]
+Hm. Unchanged.
+Even.
+No change.
+Hm. Time will tell.
+Balance, I'd say.
+Neither persuaded nor dissuaded.
+Hm. We'll see.
+Time will tell.
+Hm. Even.
+Neither better nor worse.
+I'm undecided.
+Hm. No change.
+We stand where we began.
+Hm. Fair.
+I'll consider you further.
+Neither here nor there.
+Hm. Uncertain.
+Same as before.
+Hm. Balanced.
+Hm. Balance. Neither won nor lost.

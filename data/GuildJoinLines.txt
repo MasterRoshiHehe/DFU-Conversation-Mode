@@ -1,0 +1,1720 @@
+# GuildJoinLines.txt - NPC reaction when the player accepts or declines a guild/order/temple offer.
+# [GuildJoin:Accept|Decline:<Polite|Normal|Blunt>] (player's tone), :Arch:<A> variants. Guild-neutral, no %faction.
+# Accept is said before the guild's own welcome text (no formal welcome). Decline is the NPC's last word.
+# No props, no stage directions.
+
+[GuildJoin:Accept:Polite]
+Good. I had a feeling you'd say yes.
+Splendid. You won't regret it.
+Ah, wonderful. Your manners will serve you well among us.
+Then it's settled. I'm glad.
+A wise choice, and kindly made.
+Excellent. Let's make it official.
+I hoped you would. Thank you.
+Good answer. Let me see to the rest.
+Very good. You'll fit right in.
+Then let's begin.
+Glad to hear it.
+That's what I wanted to hear.
+Courteous and decisive. Good.
+Right then. A moment, and it's done.
+You'll do well with us, I think.
+I'm pleased. Truly.
+Good. Now for the formalities.
+A fine decision.
+Then we have a new member. Almost.
+Lovely. Let's get you sorted.
+
+[GuildJoin:Accept:Normal]
+Good. Let's do it.
+Right. That's settled.
+Good choice.
+Glad to hear it.
+Then it's done. Nearly.
+Excellent.
+I thought you might.
+Smart move.
+Good. One moment.
+Fine by me.
+That's the spirit.
+Let's make it official.
+You won't regret it.
+Good answer.
+Right then.
+Glad you're in.
+Thought so.
+Very well.
+Good. Now the details.
+Done and dusted. Almost.
+
+[GuildJoin:Accept:Blunt]
+Hmph. Fine. Keep that tone and you'll learn quickly.
+Not the warmest yes I've heard. It'll do.
+Right. Mind your manners once you're in.
+Good. Rough edges get filed down here.
+Eager, if rude. We can work with that.
+A yes is a yes, I suppose.
+Fine. You'll be humbled soon enough.
+Charming. Very well.
+All right, all right. Let's get it done.
+You've a mouth on you. We'll see if the rest matches.
+Good. Now stop scowling.
+Fine. Don't make me regret this.
+Straight to the point. Very well.
+No pleasantries, then. Fine.
+You'll learn some courtesy with us.
+Hmph. Done.
+That's a yes, then. Barely.
+We'll smooth you out.
+Fine. Next time, try smiling.
+All right. Let's be quick about it.
+
+[GuildJoin:Decline:Polite]
+A pity. The offer stands, should you change your mind.
+I understand. Perhaps another time.
+Ah, well. Thank you for considering it.
+Fair enough. You were kind about it, at least.
+A shame. You'd have done well with us.
+No harm done. Think on it.
+I respect that. Truly.
+Very well. The door isn't closed.
+Pity. But I won't press you.
+Another time, then.
+You know where to find us.
+Understood. Good fortune to you.
+Thank you for being honest.
+If you reconsider, come back.
+A loss for us, I think.
+I'd hoped otherwise. Still, thank you.
+Fair. Not everyone is ready.
+Your choice, and a polite one.
+Shame. You'd have fit.
+We'll be here.
+
+[GuildJoin:Decline:Normal]
+Suit yourself.
+Pity.
+Your loss.
+Fair enough.
+Oh well.
+Another time, maybe.
+Your choice.
+Right. Forget I asked.
+Hm. Shame.
+If you say so.
+Offer stands. For now.
+No skin off my nose.
+Fine.
+Think it over.
+Shame. Really.
+All right then.
+You'll be back.
+Pity, that.
+Noted.
+Up to you.
+
+[GuildJoin:Decline:Blunt]
+Charming. Forget I offered.
+Fine. We didn't need you anyway.
+Rude and unwilling. Lovely.
+Hmph. Our loss is a small one.
+Don't come crawling back.
+Suit yourself, sourpuss.
+No need to be nasty about it.
+Fine. Good riddance.
+I'll remember that tone.
+Well, that's that.
+Offer withdrawn, then.
+You could have just said no thank you.
+Fine. Walk your own road.
+Pleasant as ever.
+Noted. Unfavourably.
+Your loss. Truly.
+Hah. Fine.
+So much for that.
+Then we're done here.
+Sharp tongue, closed mind. Pity.
+
+[GuildJoin:Accept:Polite:Arch:Caregiver]
+Oh, good. We'll look after you, dear.
+Wonderful. You'll be in good hands.
+I'm so glad, love.
+Lovely. You'll find kind folk here.
+Good. Come to me if you need anything.
+Oh, that warms my heart.
+You'll be safe with us, dear.
+Splendid. Rest well before you start.
+Bless you. Good choice.
+I'm happy for you.
+You'll feel at home soon.
+Good. We take care of our own.
+Lovely manners. You'll do well.
+Oh, I'm pleased, dear.
+We'll keep you well.
+That's my dear. Good.
+You're one of ours now. Nearly.
+I'll keep an eye on you.
+Good, good. Gently now.
+Thank you, dear.
+
+[GuildJoin:Accept:Normal:Arch:Caregiver]
+Oh, good, dear.
+Lovely.
+I'm glad.
+Bless you.
+You'll be well looked after.
+Good choice, love.
+Wonderful.
+Come to me if you need anything.
+Good.
+Oh, that's nice.
+We'll take care of you.
+Lovely, dear.
+Happy to hear it.
+You'll be fine.
+Good, good.
+That's the way.
+I'm pleased.
+Safe hands here.
+Oh, splendid.
+Good, love.
+
+[GuildJoin:Accept:Blunt:Arch:Caregiver]
+Oh dear, so gruff. We'll look after you anyway.
+That's all right. Grumpy ones need care too.
+Gently, love. But yes, good.
+You sound tired, dear. Rest after this.
+No need for the edge. You're safe here.
+Hm. All right. We'll soften you.
+Cross? It'll pass. Welcome, nearly.
+You'll feel better among friends.
+Oh, grumpy. Have you eaten?
+Fine, dear. Fine.
+That's still a yes. I'm glad.
+We'll take care of that mood.
+Prickly. That's all right.
+Easy now. Good choice.
+Tsk. Still, I'm happy.
+Gruff on the outside, I think.
+All right, love.
+We'll find you a smile.
+You're safe now. Relax.
+Yes is yes. Good.
+
+[GuildJoin:Decline:Polite:Arch:Caregiver]
+That's all right, dear. Look after yourself.
+I understand, love. Take care out there.
+No harm. The door's always open.
+Pity, but you know best.
+Mind you stay safe, then.
+That's fine, dear. Truly.
+I'll worry about you a little.
+Come back if you ever need us.
+Kindly said. Bless you.
+Oh well. Be well, love.
+I hope you find your people.
+Take care of yourself.
+No hard feelings, dear.
+I'll keep you in my thoughts.
+Another time, perhaps.
+Look after yourself out there.
+That's all right. Gently.
+You're always welcome here.
+Shame, but I understand.
+Be safe, dear.
+
+[GuildJoin:Decline:Normal:Arch:Caregiver]
+That's all right, dear.
+Take care.
+Be safe.
+Oh well.
+I understand.
+Come back anytime.
+Pity, love.
+No harm.
+Look after yourself.
+All right.
+Another time.
+Mind yourself.
+Shame.
+Be well.
+That's fine.
+I'll worry a little.
+Okay, dear.
+Gently.
+Your choice, love.
+Stay safe.
+
+[GuildJoin:Decline:Blunt:Arch:Caregiver]
+Oh dear. No need for that tone.
+That's all right. You sound upset.
+Gently, love. Gently.
+I hope your day gets better.
+Tsk. Still, be safe.
+All right. Calm yourself.
+That was a bit unkind, dear.
+I'm sorry I asked. Look after yourself.
+You're cross. That's all right.
+Have you slept? You seem worn.
+Oh. Well. Take care anyway.
+No need to snap at me, dear.
+Fine. Mind yourself.
+I'll still worry about you.
+Ouch. All right.
+You're hurting, I think.
+Easy, love.
+That's all right. Be well.
+Hm. Fine. Go gently.
+Rude, but I forgive you.
+
+[GuildJoin:Accept:Polite:Arch:Creator]
+Good. You'll do fine work with us.
+Splendid. There's so much to learn and make.
+Lovely. A fresh pair of hands.
+A wise choice, gracefully made.
+Good. We'll shape you well.
+I'm glad. Truly. New ideas are welcome.
+Excellent. Let's see what you'll build.
+A fine start to a fine piece of work.
+Good. Bring your best effort.
+You'll find inspiration here.
+Graceful and decisive. I like that.
+Good. Your work starts now.
+Splendid. Let's do it properly.
+I'm delighted. Truly.
+A promising beginning.
+Good. We value care here.
+You'll grow quickly with us.
+A good decision, well made.
+Excellent. Let's be about it.
+Lovely. One moment for the details.
+
+[GuildJoin:Accept:Normal:Arch:Creator]
+Good.
+Splendid.
+Excellent.
+Fine work ahead.
+Lovely.
+Glad you're in.
+A good start.
+Let's do it properly.
+Good choice.
+Promising.
+Right then.
+New hands. Good.
+I'm pleased.
+Let's begin.
+Fine.
+Good. Details next.
+Delighted.
+You'll learn plenty.
+Well made, that choice.
+Good answer.
+
+[GuildJoin:Accept:Blunt:Arch:Creator]
+Blunt. Fine. We'll refine you.
+Rough material. Workable, though.
+Hm. Fine. Care comes with practice.
+Coarse yes. It'll do.
+Rough edges sand down.
+Fine. Bring the effort, not the attitude.
+Crude, but willing.
+All right. Your manners need work. So will you.
+Hm. Fine. Let's see your hands, not your temper.
+Fine. Grumpy makers still make.
+Sharp tongue. Maybe sharp mind too.
+Fine. Effort matters more than charm.
+Rough draft of a yes. Accepted.
+You'll mellow with work.
+Fine. Get on with it.
+Clumsy, but done.
+All right. We'll polish you.
+Hm. Fine.
+Blunt tools still work.
+Fine. Now be useful.
+
+[GuildJoin:Decline:Polite:Arch:Creator]
+A pity. You'd have made fine things.
+I understand. Your own craft, perhaps.
+Shame. But thank you, kindly.
+Another time, maybe.
+No harm done. Make your own way.
+Pity. We need good hands.
+Fair. Not everyone works well in company.
+I respect that.
+The offer stands, if you reconsider.
+A loss for us, I think.
+Ah well. Good fortune with your work.
+Understood.
+Gracefully declined. Thank you.
+Shame. Truly.
+Fair enough. Your path.
+I hope you make something wonderful anyway.
+You know where we are.
+Hm. Pity.
+No hard feelings.
+May your work go well.
+
+[GuildJoin:Decline:Normal:Arch:Creator]
+Pity.
+Fair.
+Your choice.
+Shame.
+Another time.
+Understood.
+Hm.
+All right.
+Your loss.
+Offer stands.
+Fine.
+No harm.
+Suit yourself.
+Your path.
+Oh well.
+Noted.
+Fair enough.
+Pity, that.
+Maybe later.
+Very well.
+
+[GuildJoin:Decline:Blunt:Arch:Creator]
+Crude. Fine.
+Rude and unwilling. Poor combination.
+Hmph. Our loss is small.
+Fine. Make your own mess.
+No need to be coarse.
+Fine. Forget it.
+Charming. Truly.
+Your loss.
+Sloppy manners.
+Hm. Fine.
+I'll remember that.
+Wasted offer.
+Rude. Noted.
+Fine. Go your own way.
+Hmph.
+Unrefined, all of it.
+Fine. No loss.
+Sour. Pity.
+Have it your way.
+Enough, then.
+
+[GuildJoin:Accept:Polite:Arch:Everyman]
+Good on you. You'll fit in fine.
+Nice one. Decent folk here.
+Glad to hear it, friend.
+Smart choice. We look after our own.
+Right, that's grand. Let's get you sorted.
+You'll do all right with us.
+Good. Always nice to see a friendly face join.
+That's settled, then. Good stuff.
+Nice and polite. You'll go far.
+Cheers. Glad you're in.
+Good. Plenty of work for willing hands.
+Right you are. One moment.
+Good on you, friend.
+That's the way.
+Lovely. Let's crack on.
+Good. You'll like the lot here.
+Not a bad decision at all.
+Fair play. Welcome aboard. Nearly.
+Glad you said yes.
+Proper good, that.
+
+[GuildJoin:Accept:Normal:Arch:Everyman]
+Good on you.
+Right. Sorted.
+Nice one.
+Smart move.
+Glad you're in.
+Cheers.
+Good stuff.
+Let's crack on.
+Grand.
+You'll like it.
+That's the way.
+Fair play.
+Right you are.
+Good. One moment.
+Lovely.
+Decent choice.
+Good, good.
+Proper.
+Thought you would.
+Glad to hear it.
+
+[GuildJoin:Accept:Blunt:Arch:Everyman]
+Bit gruff, but fair enough.
+Right. Lose the attitude and you'll do fine.
+Fine by me. Smile more, though.
+Yes is yes. Let's crack on.
+Bit rough round the edges, you.
+Good. Mind your mouth in there, mind.
+Charming. Fine.
+All right, all right. No need to bark.
+You'll soften up. Most do.
+Not the friendliest yes. It'll do.
+Good. Now cheer up.
+Right then, grumpy.
+Fair enough. Rough start.
+Hah. Fine.
+You and your tone. Fine.
+We'll knock the edges off.
+Yeah, yeah. Sorted.
+Good. Don't scowl at the elders.
+Fine. Let's get on.
+No pleasantries. Suits me.
+
+[GuildJoin:Decline:Polite:Arch:Everyman]
+Fair enough, friend. Offer stands.
+No worries. Another time.
+Pity, but I get it.
+Suit yourself. Nicely said, though.
+Right you are. No hard feelings.
+Shame. You'd have done well.
+Fair play. Think it over.
+No bother. Good luck to you.
+All right. Door's open.
+That's fine. Each to their own.
+Pity. Still, cheers for asking nicely.
+You know where we are.
+Fair. Not for everyone.
+No harm done.
+Right. Maybe later.
+Good luck out there, friend.
+Fair enough. Can't win them all.
+No skin off my nose. Kindly put.
+Up to you, friend.
+Shame. But fair.
+
+[GuildJoin:Decline:Normal:Arch:Everyman]
+Suit yourself.
+Fair enough.
+Pity.
+No worries.
+Your call.
+Right.
+Oh well.
+Shame.
+Up to you.
+Another time.
+Fine by me.
+Can't win them all.
+No harm done.
+Hm. Fair.
+Right you are.
+Offer stands.
+Each to their own.
+Fair play.
+All right.
+Your loss. Bit.
+
+[GuildJoin:Decline:Blunt:Arch:Everyman]
+Charming. Fine.
+No need to be like that.
+All right, all right. Forget it.
+Bit rude, that.
+Fine. Your loss.
+Suit yourself, grumpy.
+Didn't have to bite my head off.
+Right. Noted.
+Fine. Have it your own way.
+Well, that was pleasant.
+Hah. Fine.
+Your loss, mate.
+Bit much, that.
+Fine. Don't come moaning later.
+Rude. But fine.
+No need to bark.
+Right. Wasted breath.
+Have it your way.
+Lovely manners.
+Fine. Good luck with that attitude.
+
+[GuildJoin:Accept:Polite:Arch:Explorer]
+Wonderful! The road just got wider.
+Good choice. New doors, new places.
+Oh, splendid. Adventures await.
+You'll see so much with us.
+Lovely. The journey begins.
+Good. Pack light. Haha.
+I hoped you'd say yes.
+Brilliant. There's a whole world through our doors.
+A fine step on a long road.
+You won't be bored. I promise.
+Good! We'll travel far together.
+New horizons. Excellent.
+I'm glad. Truly.
+Let's see where this takes you.
+A bold yes. Good.
+The map just got bigger.
+Good, good. Onward.
+You'll love the far assignments.
+Delighted. Truly.
+Off we go. Nearly.
+
+[GuildJoin:Accept:Normal:Arch:Explorer]
+Wonderful.
+Good! Onward.
+Splendid.
+New road. Good.
+Adventures await.
+Glad you're in.
+Let's go.
+Brilliant.
+Bold. Good.
+Fine choice.
+Horizons.
+Good, good.
+Lovely.
+Thought you would.
+Excellent.
+Off we go.
+Nice.
+You won't be bored.
+Good answer.
+The road opens.
+
+[GuildJoin:Accept:Blunt:Arch:Explorer]
+Gruff, but willing. The road will soften you.
+Hah. Fine. Grumpy travellers still travel.
+Blunt. Good. Saves time.
+Fine. Maybe the fresh air will help.
+Rough yes. Good enough.
+Hm. Fine. Lighten up on the road.
+Charming. Let's go.
+Grumbly. Most travellers are.
+Fine. You'll smile after a few miles.
+Straight to it. Fine.
+Hah. Right, then.
+Sour, but signed. Good.
+Bit rough. The world will smooth you.
+Fine. Onward, crosspatch.
+Short and sharp. Fine.
+Your mood will change. Roads do that.
+Good. Less talk, more walking.
+Hm. Yes. Good.
+Testy. Fine.
+All right. Let's be off.
+
+[GuildJoin:Decline:Polite:Arch:Explorer]
+Fair. Some roads you walk alone.
+I understand. Freedom's precious.
+Pity, but I get it.
+Your own road. I respect that.
+Maybe our paths cross again.
+No harm. Wander well.
+Fair. Not everyone wants ties.
+Another time, perhaps.
+Safe travels, then.
+I'd have done the same, honestly.
+A pity. You'd have seen so much.
+Good luck out there.
+The road's big enough for both answers.
+Fair enough. Keep moving.
+I won't hold you.
+Kindly said. Go well.
+Perhaps you'll change your mind somewhere far away.
+Shame. But fair.
+Your journey, your choice.
+May the road be kind.
+
+[GuildJoin:Decline:Normal:Arch:Explorer]
+Fair.
+Your road.
+Pity.
+Safe travels.
+Go well.
+Another time.
+Understood.
+Freedom. Fair.
+Shame.
+Fine.
+Good luck.
+No ties. Got it.
+Fair enough.
+Suit yourself.
+Keep moving.
+Oh well.
+Your journey.
+All right.
+Maybe later.
+Hm. Fair.
+
+[GuildJoin:Decline:Blunt:Arch:Explorer]
+Fine. Grumble your way down some other road.
+Hmph. Your loss.
+No need for the bite.
+Fine. Walk alone, then.
+Rude. All right.
+Charming. Safe travels anyway.
+Fine. Don't trip.
+Hah. Fine.
+Sour no. Fair enough.
+Right. Wasted breath.
+Fine. Keep your grumps.
+Bit much, that.
+No need to snap.
+Have it your way.
+Fine. Off on your own road.
+Hm. Rude.
+Your loss, crosspatch.
+All right, all right.
+Fine. Forget it.
+Grumpy travellers walk alone.
+
+[GuildJoin:Accept:Polite:Arch:Hero]
+Good! I knew you had courage.
+Well chosen. We'll stand together.
+A worthy answer. I'm glad.
+Then you'll fight with us. Excellent.
+Honourably said. I'm pleased.
+Good. There's glory ahead for you.
+You won't regret this. I swear it.
+A fine choice for a brave soul.
+At last, another with spirit.
+Good! Let's be about it.
+I'll be proud to stand beside you.
+That's the answer of a hero.
+Splendid. The trials await.
+Courage and courtesy. Rare pair.
+Good. Train hard once you're in.
+You've chosen the bold path.
+Then our ranks grow stronger.
+I salute your choice.
+Good. Now earn it.
+Well said, comrade. Nearly comrade.
+
+[GuildJoin:Accept:Normal:Arch:Hero]
+Good! Courage.
+Excellent.
+Well chosen.
+The bold path. Good.
+Glad you're with us.
+Then let's go.
+Good. Earn it.
+Splendid.
+I knew it.
+Strong choice.
+Our ranks grow.
+Good. Glory awaits.
+You won't regret it.
+Then we stand together.
+Well said.
+That's the spirit.
+Ready yourself.
+Good answer.
+Brave.
+Let's be about it.
+
+[GuildJoin:Accept:Blunt:Arch:Hero]
+Blunt. I like that in a fighter.
+No flowery words. Good.
+Fine. Keep that fire for the real fights.
+Gruff, but brave. It'll do.
+Straight answer. I respect it.
+Good. Channel that edge.
+Rough, but willing. We'll train it.
+Hah. Fine. Now prove yourself.
+A hard yes from a hard head. Good.
+Less talk, more doing. I approve.
+Mind your tone with the elders, though.
+Fine. Show me deeds, not scowls.
+You've grit. Use it.
+Good. Temper serves in battle.
+Yes. Done. Let's go.
+Rough edges sharpen.
+Fine. Don't flinch later.
+Curt. Like a blade. Good.
+Show that spirit where it counts.
+Hm. Fine. Earn your place.
+
+[GuildJoin:Decline:Polite:Arch:Hero]
+A pity. You'd have done great things with us.
+I respect your choice, if not the outcome.
+Your path is your own. Walk it bravely.
+A loss for us. Truly.
+Very well. May your courage find another home.
+Pity. We need people like you.
+I won't press. Honour your own road.
+Another time, perhaps, when you're ready.
+Fair. Not every warrior marches with a banner.
+I'd hoped to fight beside you.
+Then go well, and go boldly.
+Your choice. A courteous one.
+A shame. The offer stands.
+I understand. Some fight alone.
+I'll remember you kindly.
+May you find your glory elsewhere.
+Not today, then. Fair.
+I respect that.
+The door remains open to the brave.
+Pity. Go well.
+
+[GuildJoin:Decline:Normal:Arch:Hero]
+A pity.
+Your choice.
+Very well.
+Shame. You had promise.
+Go your own way, then.
+Fair.
+Another time.
+Your loss.
+I'd hoped otherwise.
+So be it.
+Fair enough.
+Offer stands.
+Then fight alone.
+Hm. Pity.
+I respect it.
+Go well.
+Noted.
+Shame.
+Your road.
+Not today, then.
+
+[GuildJoin:Decline:Blunt:Arch:Hero]
+Coward's answer, rudely given.
+Fine. We need no one so surly.
+Hmph. Your loss, not ours.
+Then fight alone, and see how far you get.
+Rude. And unwilling. Unimpressive.
+Don't come begging when you need allies.
+Fine. Keep your scowl.
+I've no time for the sullen.
+Hmph. So be it.
+I'll remember that tone.
+Shameful manners.
+Then we're done.
+Your loss. A big one.
+You'll regret that.
+Fine. Your choice, then.
+Not the bravery I'd hoped for.
+Spineless and sour.
+I misjudged you.
+Your road, your mistake.
+Enough. Go your way.
+
+[GuildJoin:Accept:Polite:Arch:Innocent]
+Oh, you said yes! I'm so happy!
+Hooray! We'll be together now!
+You're joining? Oh, wonderful, wonderful!
+I knew you'd say yes. I just knew it.
+Oh, thank you! You'll love it with us.
+That's the best answer anyone's ever given.
+You're so kind to say yes so nicely.
+Yes! I'm going to tell everyone.
+Oh, my heart's all fluttery. Welcome! Well, nearly.
+I hoped and hoped, and you said yes!
+You'll be the nicest one of us. I can tell.
+Oh, good! Good, good, good.
+This makes me so glad.
+I'll show you everything. Well, after the grown-up part.
+Thank you, thank you!
+Oh, what a lovely day this is.
+You made the right choice. I'm sure of it.
+I'm smiling so much it hurts.
+Oh! Yes! Let's do it!
+The Divines must be pleased today.
+
+[GuildJoin:Accept:Normal:Arch:Innocent]
+Yes? Oh, yay!
+You're in! Nearly!
+Oh, good! I'm so glad.
+Hooray!
+I knew it!
+That's wonderful!
+Oh, happy day!
+You'll love it, I promise.
+Yes! Yes!
+Oh, I'm thrilled.
+Lovely!
+Good choice! The best choice.
+I'm so happy!
+We'll be friends now, won't we?
+Oh, that's grand.
+Thank you for saying yes!
+Hehe. Wonderful.
+You won't be sorry!
+Oh, I'm beaming.
+Let's go! Well, after the important part.
+
+[GuildJoin:Accept:Blunt:Arch:Innocent]
+Oh. Um. You said yes! Even if it sounded grumpy.
+That's a yes, right? Hooray, I think!
+You're cross, but you're joining! That's still good.
+Oh! Well, yes is yes. I'm glad!
+Maybe you'll smile more once you're with us.
+You sound angry, but I'm happy anyway.
+Good! We'll cheer you up, you'll see.
+Oh dear, so gruff. But welcome! Nearly.
+That's all right. Everyone's grumpy sometimes.
+Yes! Though you could have said it nicer.
+We'll teach you to be friendly. It's fun!
+I'm happy. You can be happy later.
+Yay. Quietly, since you seem cross.
+Oh, good. I think.
+You'll like it more than you think!
+A grumpy yes is still a yes!
+Don't worry, we're nice here.
+Hehe. You'll soften up.
+Oh! Good. Yes. Good.
+I'll try not to be too cheerful at you.
+
+[GuildJoin:Decline:Polite:Arch:Innocent]
+Oh. That's all right. Maybe another day?
+Oh, I'm sad. But I understand.
+That's okay. You were very kind about it.
+Oh no. Well, I'll still be your friend.
+I'll pray you change your mind!
+That's all right. Truly. Mostly.
+Oh. I was so hoping.
+Maybe someday? Please think about it.
+You're still lovely, even if you said no.
+Oh dear. Well, the door's always open!
+I understand. Everyone has their own path.
+That's a pity. A sweet pity.
+I'll miss you, and you never even joined.
+Thank you for saying it nicely.
+Oh well! Maybe next time!
+I hope you find where you belong.
+I won't cry. Much.
+That's fine. Really, it's fine.
+You're always welcome to change your mind!
+Oh. All right. Good luck, then!
+
+[GuildJoin:Decline:Normal:Arch:Innocent]
+Oh. That's sad.
+Oh no!
+Maybe another time?
+Aww.
+Oh, all right.
+That's okay. I think.
+Oh. I hoped you'd say yes.
+Please think about it?
+Oh well!
+That's a pity.
+I understand. Sort of.
+Maybe someday!
+Oh. Okay.
+I'm a little sad now.
+You can always change your mind!
+Oh dear.
+That's all right.
+Next time, maybe?
+Oh, shucks.
+Hm. Okay.
+
+[GuildJoin:Decline:Blunt:Arch:Innocent]
+Oh. You didn't have to be so mean about it.
+That's all right. But that was a bit harsh.
+Oh. Ouch. Okay.
+I only asked nicely.
+Oh dear. I'm sorry I bothered you.
+That made me sad. Twice over.
+You're very cross today.
+I hope someone is nicer to you later.
+Oh. Well. All right.
+You could have said no kindly.
+That's a grumpy no. Okay.
+I'll still pray for you.
+I didn't mean to upset you.
+Oh. I'll go back to being cheerful elsewhere.
+That stung a little.
+I hope you feel better soon.
+No need to snap. But okay.
+Oh dear, oh dear.
+Well. Good luck anyway.
+I still think you'd have liked it.
+
+[GuildJoin:Accept:Polite:Arch:Jester]
+Ha! A yes! Somebody fetch a trumpet.
+Wonderful! More victims for my jokes.
+You said yes? Brave soul!
+Splendid! You'll regret it. Joking!
+Ooh, polite and joining. Rare species.
+Yay! Now I'm not the strangest one here.
+Ha! Good. The fun lot gets bigger.
+Excellent! Paperwork's the funny part. It isn't.
+A yes! Mark the calendar!
+Lovely! You'll laugh. Eventually.
+Hehe. Good choice. Mostly.
+Joining? Ha! Bless you.
+Hooray! A new friend to annoy.
+Wise choice. Wiser than mine. Haha.
+Ha! Excellent manners. We'll ruin those.
+You won't regret it. Probably.
+Yay! Speech! No, don't.
+Ooh, a yes. Thrilling.
+Good! Bring jokes. We're short.
+Splendid! Let's do the boring bit.
+
+[GuildJoin:Accept:Normal:Arch:Jester]
+Ha! Yes!
+Hooray!
+Brave soul!
+Ta-da!
+Excellent!
+Ha. Good.
+Victim acquired. Joking.
+Yay!
+Lovely!
+Hehe.
+Bring jokes.
+A yes! Wow.
+Good choice. Mostly.
+Ooh.
+Splendid!
+Fun lot grows.
+Ha! Good.
+Hooray, a friend!
+Yes!
+Boring bit next.
+
+[GuildJoin:Accept:Blunt:Arch:Jester]
+Ha! Grumpy yes! My favourite.
+Ooh, scowly. You'll fit right in. No, you won't.
+Hah! A cheerful soul joins us. Not.
+Grumbling into membership! Classic.
+Ha! We'll tickle that frown off.
+Sour as a lemon. Lovely.
+Ooh, testy. Fun!
+Hah! Fine, grump.
+A yes, with teeth! Ha.
+You'll laugh someday. I'll make sure.
+Ha! The rain cloud joins.
+Charming! Truly charming.
+Grumpy and in. Ha.
+Hah. Lighten up, it's a party. It isn't.
+Ooh, frosty yes.
+Ha. You need jokes more than anyone.
+Done! Now smile. No? Fine.
+Hah! Snappy.
+Joining like it's a funeral. Ha.
+Grumpus in! Hooray!
+
+[GuildJoin:Decline:Polite:Arch:Jester]
+Ha! Smart. We're a madhouse.
+Oh no! Who'll laugh at my jokes now?
+Fair! Run while you can. Haha.
+Polite no! Very classy.
+Shame! You'd have been the second funniest.
+Fair enough. Can't blame you.
+Oh well! More jokes for the rest of us.
+Ha. Wise. Wiser than me.
+No? Boo. Nicely said, though.
+Pity! I had a welcome jig planned.
+Fair. Free as a bird.
+Ha! Sensible.
+Oh, a shame. A comedy of errors.
+Your loss! And my audience's.
+Fine! I'll sulk theatrically.
+Ha. Next time!
+Shame! Jokes on hold.
+Polite and free. Lucky.
+Hehe. Fair.
+Oh well! Life goes on, sillier.
+
+[GuildJoin:Decline:Normal:Arch:Jester]
+Boo!
+Ha! Fair.
+Oh no!
+Smart.
+Your loss!
+Pity!
+Fine! Sulking.
+Hehe. Fair.
+Oh well!
+Shame!
+Ha. Run!
+No? Boo.
+Next time!
+Fair enough!
+Aw.
+Free bird!
+Ha. Sensible.
+My audience shrinks.
+Fine.
+Ha!
+
+[GuildJoin:Decline:Blunt:Arch:Jester]
+Ha! Rude! Lovely.
+Ooh, snippy. Fine!
+Hah! Who stepped on your tail?
+Charming! Truly.
+Ha. Grumpy no. Classic.
+Fine, sourpuss!
+Oof. Cold.
+Ha! Your loss, grump.
+Ooh, testy.
+Hah. Fine. Didn't want you. I did.
+Rude! I'll write a song about it.
+Ha. Bit much!
+Grump says no! Hear ye, hear ye.
+Ouch! Haha.
+Fine. Scowl elsewhere.
+Ha! Brr.
+Snap! Ha.
+Rude. Noted. Mocked.
+Hah. Fine!
+Whatever, frowny.
+
+[GuildJoin:Accept:Polite:Arch:Lover]
+Oh, darling, yes! I'm delighted.
+Wonderful! We'll see so much more of each other.
+You said yes so sweetly. I adore it.
+Oh, lovely. You'll be the charm of us.
+I'm thrilled, truly thrilled.
+Splendid, love. You'll fit beautifully.
+Oh, what a lovely answer.
+Yes! My heart skipped.
+You'll be adored here. I promise.
+Delightful. Truly.
+Oh, I hoped you would, sweetheart.
+Such grace. Such good taste.
+Wonderful. We'll be inseparable.
+Oh, this is perfect.
+Lovely, darling. Lovely.
+I'm so pleased I could sing.
+Charming yes. Charming you.
+You'll love it. And it'll love you.
+Oh, my dear. Wonderful.
+Yes! Come, let's be quick about the dull part.
+
+[GuildJoin:Accept:Normal:Arch:Lover]
+Oh, darling, yes!
+Wonderful!
+Lovely.
+I'm thrilled.
+Yes! Sweet.
+Delightful.
+Oh, perfect.
+Hehe. Good.
+I hoped you would.
+Lovely, love.
+You'll be adored.
+Charming.
+Oh, good!
+My heart!
+Splendid.
+Yes, yes.
+Beautiful.
+You'll fit perfectly.
+Oh, my.
+How lovely.
+
+[GuildJoin:Accept:Blunt:Arch:Lover]
+Not very romantic, darling. But yes is yes.
+Gruff! We'll sweeten you up.
+Oh, so cold. I'll warm you.
+Hmph. Charming. Still, yes.
+A grumpy yes. Adorable, in a way.
+We'll teach you to smile, love.
+Rough yes. I'll take it.
+Oh, so blunt. You need some tenderness.
+Fine, sourpuss. Delighted anyway.
+Tsk. You'll soften here.
+Cold. Accepted anyway.
+Not sweet. But in.
+Darling, your manners. Still, lovely.
+Prickly thing. Fine.
+Gruff and in. We'll fix the gruff.
+Hmph. Yes. Good.
+No charm at all. Still, welcome soon.
+You'll learn some warmth, love.
+Oh, all right, grumpy.
+Bit thorny. Like roses.
+
+[GuildJoin:Decline:Polite:Arch:Lover]
+Oh, darling, no? That breaks my heart a little.
+Pity. We'd have been lovely together.
+Oh well. You said it so sweetly.
+I'll miss what might have been.
+That's all right, love. Think of me.
+A shame. A sweet shame.
+Oh. Well, my door stays open.
+Sad, but I understand.
+You're still charming, even saying no.
+Maybe someday, sweetheart.
+Oh, a lovely no. Still a no.
+I'll sigh about it later.
+Pity. You'd have been adored.
+That's fine, darling. Truly.
+I'll keep hoping.
+Oh, my heart.
+Another time, perhaps.
+Sweet of you to say it kindly.
+You'll be missed. Already.
+Oh well, love. Oh well.
+
+[GuildJoin:Decline:Normal:Arch:Lover]
+Oh, darling.
+Pity.
+Oh, sad.
+Another time?
+Aww, love.
+My heart.
+Oh well.
+Shame.
+I'll sigh.
+Maybe someday.
+That's all right.
+Oh.
+You'll be missed.
+Hm. Pity.
+Fine, sweetheart.
+Sad.
+Oh, no.
+I'll keep hoping.
+Shame, love.
+Hmph. Pity.
+
+[GuildJoin:Decline:Blunt:Arch:Lover]
+Ouch, darling. Cold.
+That was heartless.
+Oh. So cruel.
+Hmph. No charm at all.
+You could have let me down gently.
+That stung, love.
+Cold as a winter night.
+Fine. Break my heart, then.
+Rude! And no.
+Tsk. Unkind.
+Oh, you brute.
+How unromantic.
+Fine, sourpuss.
+I'll forget you. Eventually.
+Hmph. Your loss, darling.
+Cold. Truly cold.
+Ugh. Fine.
+Thorny thing.
+No need to be cruel.
+I'll find someone sweeter.
+
+[GuildJoin:Accept:Polite:Arch:Magician]
+Ah. I foresaw this. Good.
+A door opens. Step through.
+Wise. There's much hidden here to learn.
+Good. Your transformation begins.
+Excellent. Secrets await.
+I sensed you'd agree.
+Good. Your mind will grow with us.
+A fine choice. The currents favour it.
+Splendid. Let the mysteries unfold.
+Good. Patience, now.
+I'm pleased. Truly.
+A wise turning point.
+Then a new chapter starts.
+Courteous and curious. Good.
+Your path brightens.
+Good. Learn well.
+I'd hoped you'd see it.
+Fascinating. Welcome, nearly.
+The pattern holds. Good.
+Then let's begin.
+
+[GuildJoin:Accept:Normal:Arch:Magician]
+I foresaw it.
+Good.
+A door opens.
+Secrets await.
+Wise.
+Excellent.
+The change begins.
+Good. Learn.
+Pleased.
+As expected.
+Fascinating.
+A new chapter.
+The currents agree.
+Then begin.
+Splendid.
+Good choice.
+Indeed.
+Patience now.
+Your path brightens.
+Hm. Good.
+
+[GuildJoin:Accept:Blunt:Arch:Magician]
+Brusque. The mysteries will humble you.
+Hm. Rough, but curious. Workable.
+Fine. Temper your tongue as you temper your mind.
+Coarse. Knowledge refines.
+Very well. Rudeness fades with understanding.
+Hm. Fine. Learn quickly.
+Sharp tongue. Hopefully a sharp mind too.
+Accepted. Wisdom will soften you.
+A gruff vessel. We'll fill it.
+Fine. Curious that you'd be so curt.
+Hm. Interesting attitude.
+Very well. The arcane doesn't care for manners. I do.
+Fine. Transformation starts with humility.
+Accepted. Barely gracefully.
+Rough. We'll see what's beneath.
+Hm. Yes. Fine.
+Impatient. That will change.
+Your mood isn't my concern. Your progress is.
+Fine. Now listen more than you snap.
+Curt. Noted.
+
+[GuildJoin:Decline:Polite:Arch:Magician]
+A pity. The secrets would have suited you.
+I foresaw that too, perhaps.
+Very well. Not every door must be opened.
+Hm. Your path lies elsewhere.
+Interesting choice. Respected.
+Another time, when the stars align.
+A shame. You have potential.
+Understood. Mysteries wait.
+The offer remains, in a way.
+Courteously refused. Fine.
+Your own path, then.
+Pity. Much would have changed for you.
+Hm. Very well.
+Perhaps another turning.
+I'll not press.
+The pattern shifts. Fine.
+A loss for your mind.
+Understood.
+Then go well.
+We'll see. Fate is patient.
+
+[GuildJoin:Decline:Normal:Arch:Magician]
+A pity.
+Hm.
+Your path.
+As foreseen.
+Very well.
+Fate is patient.
+Understood.
+Interesting.
+Shame.
+Another time.
+Fine.
+The door closes. For now.
+Pity, that.
+So be it.
+Noted.
+Your choice.
+Hm. Fine.
+Perhaps later.
+Unfortunate.
+Very well, then.
+
+[GuildJoin:Decline:Blunt:Arch:Magician]
+Rude, and closed-minded.
+Hm. Your ignorance is your own.
+Fine. Stay in the dark.
+Brusque. Unsurprising.
+Very well. You'll learn nothing.
+Hmph. A dull answer.
+Your loss. A great one.
+Fine. The mysteries won't miss you.
+Small mind, sharp tongue.
+Rude. Noted.
+Hm. Fine.
+Then remain as you are.
+Unenlightened. And rude.
+Enough.
+Your choice. A poor one.
+Spurned. Interesting.
+Fine. Forget it.
+Narrow. Pity.
+I see. Very well.
+Fate notes rudeness.
+
+[GuildJoin:Accept:Polite:Arch:Outlaw]
+Ha. Manners and a yes. Don't let them tame you.
+Good. We need someone to shake things up.
+In you come. Mind you keep your edge.
+Nice. Just don't turn into a rule-licker.
+Fine choice. Fun's about to start.
+Polite. We'll fix that. Hah.
+Good. Rules bend for those inside.
+Smart. Freedom's easier with friends.
+You'll learn the real rules soon.
+Ha! Another troublemaker. Good.
+Welcome to the mess. Nearly.
+Good. Stay sharp in there.
+You'll fit. Mostly.
+Clever. Inside's where the action is.
+Nice and proper. Won't last.
+Right. Let's cause some trouble.
+Good. Keep one eye open.
+Ha. Didn't think you had it in you.
+Fine. Don't let them clip your wings.
+In. Good. Now the fun.
+
+[GuildJoin:Accept:Normal:Arch:Outlaw]
+Ha. Good.
+Nice. In you come.
+Good. Keep your edge.
+Smart.
+Trouble's here. Good.
+Ha! Fine.
+About time.
+Good. Fun starts.
+Right. Let's go.
+You'll fit. Mostly.
+Clever.
+Good. Stay sharp.
+Nice.
+Ha. Welcome to the mess.
+Fine.
+Good choice.
+Let's shake things up.
+Thought so.
+In. Good.
+Hah.
+
+[GuildJoin:Accept:Blunt:Arch:Outlaw]
+Ha! Love the attitude. Keep it.
+Rude yes. My favourite kind.
+Grumpy and in. Perfect.
+Good. Don't lose that sneer.
+Hah. You'll give the elders fits.
+Blunt. Good. No time for sweet talk.
+That's the spirit. Bite first.
+Ha. Snarly. You'll do great.
+Good. Never smile at them.
+Rough and ready. Perfect.
+Hah! Fine. Let's go.
+Sour as vinegar. I like it.
+Good. Keep them nervous.
+Fine, grump.
+Straight talk. Respect.
+Ha. A real one.
+Teeth and all. Good.
+Don't soften up now.
+Snarl at them like that and you'll go far.
+Ha. Done.
+
+[GuildJoin:Decline:Polite:Arch:Outlaw]
+Ha. Smart. Freedom's worth more.
+Can't blame you. They'd chain you up.
+Fair. Lone wolves don't do packs.
+Nicely said. Still free. Good.
+Ha. Didn't think you'd bite.
+Your choice. Respect.
+Fair. Rules aren't for everyone.
+Smart. Keep your options open.
+Shame. Fun lot. But fair.
+Good on you. Stay wild.
+Ha. Polite no. Classy.
+Fair. Do your own thing.
+Can't say I blame you.
+Freedom over rank. Not bad.
+Ha. Fair enough.
+Your road. Walk it.
+No ties, no troubles.
+Smart move, probably.
+Hm. Fair.
+Stay free, friend.
+
+[GuildJoin:Decline:Normal:Arch:Outlaw]
+Ha. Fair.
+Your call.
+Can't blame you.
+Smart.
+Stay free.
+Shame. Fair.
+Lone wolf, eh?
+Respect.
+Your road.
+Fine.
+Ha.
+No ties. Good.
+Fair enough.
+Suit yourself.
+Can't argue.
+Hm.
+Stay wild.
+Your loss. Or not.
+Fine by me.
+Freedom. Got it.
+
+[GuildJoin:Decline:Blunt:Arch:Outlaw]
+Ha! Rude. I like you more now.
+Snarly no. Respect.
+Ha. Fine. Didn't want you anyway.
+Bit nasty. Fair, though.
+Hah. Good. Stay ornery.
+Fine. Bite someone else.
+Ha. Sour. Suits you.
+Your loss, grump.
+Fine. No skin off mine.
+Snap at me again. Go on.
+Ha. Fine. Forget the whole idea.
+Rude. Free. Fair.
+Hah. Charming.
+Fine. Keep your teeth.
+Nasty. Respect.
+Ha. Didn't need you.
+Grump. Free grump.
+Fine. Whatever.
+Ha. Cheers for nothing.
+Fair. Rudely.
+
+[GuildJoin:Accept:Polite:Arch:Ruler]
+A sound decision. I expected nothing less.
+Good. Discipline and courtesy. You'll rise.
+Very well. Your obedience is noted.
+Wisely chosen. Serve well.
+Good. Order welcomes you.
+Proper and correct. I approve.
+Excellent. I'll be watching your progress.
+Then you'll answer to our ranks. Good.
+A fitting choice.
+Very good. Conduct yourself accordingly.
+Your judgement is sound.
+Good. There's structure here. Respect it.
+I approve.
+Then it's decided.
+You chose correctly.
+Good. Ambition, properly channelled.
+A respectful answer. Rare.
+Very well. The formalities follow.
+I'll remember you chose wisely.
+Good. Now prove worthy of it.
+
+[GuildJoin:Accept:Normal:Arch:Ruler]
+Very well.
+Sound choice.
+Good. I approve.
+Correct.
+Then it's decided.
+Wisely done.
+Good. Serve well.
+Proper.
+Noted.
+Excellent.
+Expected.
+Good. Conduct yourself.
+Fitting.
+I'll be watching.
+Then answer to us.
+Good. Formalities follow.
+Approved.
+As it should be.
+Good decision.
+Very good.
+
+[GuildJoin:Accept:Blunt:Arch:Ruler]
+Insolent tone. You'll learn respect among us.
+Accepted. Your manners will be corrected.
+Hmph. Discipline will fix that mouth.
+Very well. Address your superiors better than that.
+Crude. We'll shape you.
+Fine. Rank is earned with respect, remember.
+Your tone is noted. Unfavourably.
+Accepted, despite the rudeness.
+You'll learn your place quickly.
+Hmph. Very well.
+Graceless. But accepted.
+Mind your tongue once inside.
+Fine. Obedience first, opinions later.
+Your conduct needs correction. It'll get it.
+Hm. Accepted. Barely.
+Rough clay. We'll mould it.
+Watch your tone with the elders.
+Very well. Insolence won't be tolerated long.
+Accepted. Behave.
+Your attitude will be dealt with.
+
+[GuildJoin:Decline:Polite:Arch:Ruler]
+Very well. Your loss, I assure you.
+A poor decision, courteously made.
+As you wish. The offer won't be repeated often.
+Hm. I expected better judgement.
+Very well. Good day.
+Regrettable. But noted.
+Your choice. An unwise one.
+Then serve yourself. See how far that goes.
+Very well. You may reconsider. Once.
+I'm disappointed.
+Pity. You had potential.
+Declined. Noted.
+As you wish.
+Hm. A mistake, I think.
+The offer stands, briefly.
+Courteous, at least.
+Very well. I'll remember it.
+Then we've nothing further.
+Unfortunate.
+Your loss entirely.
+
+[GuildJoin:Decline:Normal:Arch:Ruler]
+Very well.
+Noted.
+Your loss.
+Unwise.
+As you wish.
+Disappointing.
+Hm.
+A mistake.
+Declined.
+Then nothing further.
+Pity.
+Your choice.
+Regrettable.
+I'll remember.
+So be it.
+Fine.
+Short-sighted.
+Unfortunate.
+Very well, then.
+Noted. Unfavourably.
+
+[GuildJoin:Decline:Blunt:Arch:Ruler]
+Insolence. Noted.
+How dare you address me so.
+Your rudeness will be remembered.
+Then you'll get nothing from us.
+Graceless and foolish.
+Very well. Don't expect favours.
+Hmph. Contemptible.
+You'll regret that tone.
+I've no time for insolence.
+Declined, and rudely. Remembered.
+Mind who you insult.
+That will not be forgotten.
+Foolish. And rude.
+Enough. We're finished.
+Your manners match your judgement. Poor.
+Very well. You've made an enemy of an offer.
+Hmph. Your loss.
+Disgraceful.
+Noted, with displeasure.
+So be it. Remember this.
+
+[GuildJoin:Accept:Polite:Arch:Sage]
+A wise decision, thoughtfully given.
+Good. There is much to learn among us.
+I'm pleased. Your understanding will deepen.
+Sound reasoning. Welcome, almost.
+Good. Ask questions often.
+A considered yes. Excellent.
+Knowledge awaits you.
+You chose well.
+Good. Patience will serve you here.
+I expected you'd reason it through.
+Then let us begin.
+A wise step.
+Your path toward understanding starts.
+Good. Learn from all of us.
+I'm glad.
+Courteous and wise.
+Good. Reflect on it later.
+A fine choice.
+Then the lessons begin.
+Indeed. Good.
+
+[GuildJoin:Accept:Normal:Arch:Sage]
+Wise.
+Good.
+Sound choice.
+Then begin.
+Pleased.
+Knowledge awaits.
+Indeed.
+Learn well.
+A fine step.
+Reasoned. Good.
+As expected.
+Good. Patience.
+Excellent.
+You chose well.
+Very good.
+Then the lessons.
+Wisely.
+Good answer.
+Understanding begins.
+So be it. Good.
+
+[GuildJoin:Accept:Blunt:Arch:Sage]
+Curt. Understanding will temper that.
+Hm. Rough, but reasoned enough.
+Fine. Learn to listen as well as speak.
+Brusque. Wisdom softens.
+Accepted. Your manners need study.
+Hm. Fine.
+Sharp tongue. Sharpen the mind too.
+Very well. Humility is the first lesson.
+Accepted, despite the tone.
+Rough. Teachable, perhaps.
+Hm. A hasty yes.
+Fine. Reflection will help you.
+Impatient. That will change.
+Accepted. Think before you snap.
+Curt answers, long lessons.
+Fine. Learn quickly.
+Hm. Very well.
+Your tone betrays your inexperience.
+Accepted. Calm yourself.
+So be it. Rough start.
+
+[GuildJoin:Decline:Polite:Arch:Sage]
+A reasoned choice, I'm sure.
+Very well. Wisdom has many paths.
+Understood. Seek knowledge elsewhere, then.
+A pity, but thoughtfully declined.
+Your choice deserves respect.
+Another time, perhaps.
+Very well. Reflect on it.
+Learning finds us all eventually.
+I understand.
+Not every path suits every mind.
+Pity. You'd have learned much.
+Courteously declined. Fine.
+The offer remains.
+Hm. Very well.
+I respect your reasoning.
+Then go well.
+Your own study, then.
+Understood.
+Perhaps you'll reconsider.
+So be it.
+
+[GuildJoin:Decline:Normal:Arch:Sage]
+Understood.
+Very well.
+Pity.
+Your path.
+Hm.
+Reflect on it.
+Another time.
+So be it.
+Fair.
+Noted.
+Fine.
+Many paths.
+I see.
+Your choice.
+Indeed.
+Unfortunate.
+Perhaps later.
+All right.
+Hm. Pity.
+Very well, then.
+
+[GuildJoin:Decline:Blunt:Arch:Sage]
+Hasty and rude.
+Hm. Thoughtless.
+Your tone reveals much.
+Fine. Ignorance is a choice.
+Very well. Rudely declined.
+Curt. Unwise.
+Hm. Your loss.
+Think next time.
+Then remain uninformed.
+Fine.
+Brusque. Pity.
+Noted.
+Rude. And short-sighted.
+Hm. As you wish.
+Enough.
+Your manners match your judgement.
+A poor answer.
+Very well. Reflect on your tone.
+So be it.
+Hmph.

@@ -1,0 +1,343 @@
+# UniqueLines.txt - named lines for unique lore NPCs (fixed archetypes from the research table)
+# Key: [<Kind>:Unique:<FACTION.TXT individual id>], checked before all other variants.
+# Kinds here: Greet:<Mood>, Busted, and the refusal section (plain [Unique:<id>]).
+[Greet:Angry:Unique:364]
+You stand before the King of Daggerfall. Choose your words well.
+My patience is not boundless, even for the Emperor's agent.
+Speak. The realm does not wait on you.
+[Greet:Neutral:Unique:364]
+Welcome. Daggerfall has known enough war; I hope you bring none.
+Speak freely. I won Betony with plain words as much as steel.
+The crown is heavy. What do you need of it?
+[Greet:Happy:Unique:364]
+Ah, my friend. Daggerfall owes you much.
+Welcome back. Speak, and I will listen gladly.
+You honour my court. What can the crown do for you?
+[Busted:Unique:364]
+Eyes up. You address the King of Daggerfall.
+Look at your king when you speak to him.
+[Unique:364]
+The king has no time for you today.
+Not now. Matters of state await.
+
+# ===== 364 King Gothryd (Ruler/Hero) =====
+[Greet:Angry:Unique:365]
+You test the patience of a queen.
+Speak quickly. I have little to spare for you.
+Sentinel taught me to deal with insolence. So did Daggerfall.
+[Greet:Neutral:Unique:365]
+Welcome to Daggerfall's court.
+A queen of two peoples greets you. Speak.
+You have my attention, for now.
+[Greet:Happy:Unique:365]
+Ah, you. My husband speaks well of you, and so do I.
+Welcome, dear friend.
+Your company is a pleasure. Speak.
+[Busted:Unique:365]
+My eyes are up here, and they are a queen's.
+Look at my face. I will not ask twice.
+[Unique:365]
+The queen will not see you.
+Not today. Go.
+
+# ===== 365 Queen Aubk-i (Ruler/Lover) =====
+[Greet:Angry:Unique:390]
+I am old and tired. Do not test me.
+Speak, but mind your manners in my court.
+You trouble Wayrest. What now?
+[Greet:Neutral:Unique:390]
+Welcome to Wayrest. How may an old king help you?
+Ah, a traveller. Speak, my child.
+Wayrest is yours to enjoy. What do you need?
+[Greet:Happy:Unique:390]
+My friend! You warm an old man's heart.
+Welcome back. Are you keeping well?
+Ah, you return. Wayrest is grateful.
+[Busted:Unique:390]
+Up, child. An old man's face is up here.
+Eyes up, please. I am still your king.
+[Unique:390]
+Not today, my child. I am weary.
+Forgive me. I cannot speak now.
+
+# ===== 390 King Eadwyre (Ruler/Caregiver) =====
+[Greet:Angry:Unique:391]
+You forget whom you address. I was a queen before you were born.
+Speak carefully. I have survived worse than you.
+You try my patience. That is unwise.
+[Greet:Neutral:Unique:391]
+Welcome. Morrowind's crown sits on my memory, not my head. Speak.
+You may speak, outlander.
+Wayrest's court greets you. As do I.
+[Greet:Happy:Unique:391]
+Ah, my dear. Your visits please me.
+Welcome back. You have been very useful.
+Darling, speak. I am in good humour.
+[Busted:Unique:391]
+Eyes up, outlander. Many have looked. Few lived to brag.
+My face is up here. Remember whose court this is.
+[Unique:391]
+The queen does not receive you.
+Not today, outlander.
+
+# ===== 391 Queen Barenziah (Ruler/Lover) =====
+[Greet:Angry:Unique:393]
+You annoy me. That is rarely wise.
+Speak, and quickly. I am planning things.
+You test me. I remember those who do.
+[Greet:Neutral:Unique:393]
+Ah, the Emperor's agent. Speak.
+Welcome. Perhaps you can be useful.
+You may speak. I'm listening, for now.
+[Greet:Happy:Unique:393]
+Ah, my useful friend. Welcome.
+You serve well. I notice such things.
+Speak, friend. Wayrest has use for you.
+[Busted:Unique:393]
+Eyes up. I notice everything.
+My face, if you please. I remember insults.
+[Unique:393]
+I have nothing for you today.
+Leave me to my plans.
+
+# ===== 393 Prince Helseth (Ruler/Outlaw) =====
+[Greet:Angry:Unique:392]
+You again. How tiresome.
+Speak, if you must. I'll forget it immediately.
+My brother's pet. What do you want?
+[Greet:Neutral:Unique:392]
+Oh. You. Speak.
+Welcome. Don't expect warmth.
+What brings you to me? Ambition?
+[Greet:Happy:Unique:392]
+Well, well. Perhaps you aren't useless.
+You amuse me today. Speak.
+Ah, you. I'm in a generous mood. Briefly.
+[Busted:Unique:392]
+Eyes up, peasant. You can't afford that view.
+Up. I'm a princess, not a statue.
+[Unique:392]
+Go away.
+I have no time for you.
+
+# ===== 392 Princess Elysana (Outlaw/Ruler) =====
+[Greet:Angry:Unique:394]
+Oh. You. I'm cross with you.
+Speak, but I'm not happy.
+You've upset me. What is it?
+[Greet:Neutral:Unique:394]
+Hello. Wayrest's court is so dull. Speak.
+Greetings. You look like a story.
+Welcome. Do you carry letters, perhaps?
+[Greet:Happy:Unique:394]
+Oh! You. I'm so glad.
+Welcome, dear friend. Any news from afar?
+Darling, you came! Speak.
+[Busted:Unique:394]
+Eyes up, please. My heart belongs elsewhere.
+My face is up here. I'm spoken for.
+[Unique:394]
+Not today, please.
+I'm not receiving anyone.
+
+# ===== 394 Princess Morgiah (Lover/Magician) =====
+[Greet:Angry:Unique:380]
+You try the patience of Sentinel's queen.
+Speak, and remember who rules here.
+I have little use for you today.
+[Greet:Neutral:Unique:380]
+Sentinel welcomes you. Carefully.
+Speak. I am listening.
+You stand before the Queen of Sentinel.
+[Greet:Happy:Unique:380]
+Ah, you. You have served Sentinel well.
+Welcome. Speak freely.
+Good. A useful face. Speak.
+[Busted:Unique:380]
+Eyes up. You are in Sentinel's court.
+My face. Now.
+[Unique:380]
+The queen will not see you.
+Begone.
+
+# ===== 380 Queen Akorithi (Ruler/Outlaw) =====
+[Greet:Angry:Unique:381]
+Speak, if you have courage.
+You test my patience.
+Sentinel's heir has little time for you.
+[Greet:Neutral:Unique:381]
+Greetings. Do you fight?
+Speak. Sentinel honours the brave.
+Hail, traveller.
+[Greet:Happy:Unique:381]
+Ha! A worthy friend. Welcome.
+Well met. Any battles?
+Speak, friend.
+[Busted:Unique:381]
+Eyes up. Face me like a warrior.
+Up. A prince is looked in the eye.
+[Unique:381]
+Not now.
+Go.
+
+# ===== 381 Prince Greklith (Hero/Ruler) =====
+[Greet:Angry:Unique:382]
+Oh. You were unkind. Speak.
+I'm disappointed. What is it?
+Please be nicer this time.
+[Greet:Neutral:Unique:382]
+Oh, hello. Few people come to talk to me.
+Greetings. My brother gets the attention, usually.
+Hello. What brings you to me?
+[Greet:Happy:Unique:382]
+You came to see me! Thank you.
+Hello, friend. I've been reading about you.
+Welcome. Ask me anything.
+[Busted:Unique:382]
+Oh! Um. Up here, please.
+Eyes up, please. That's embarrassing.
+[Unique:382]
+I'm sorry, not today.
+Please, not now.
+
+# ===== 382 Prince Lhotun (Innocent/Sage) =====
+[Greet:Angry:Unique:357]
+You stand before Orsinium's king. Speak with respect.
+Your manners shame you. Speak.
+I built a kingdom from nothing. I can wait. Speak.
+[Greet:Neutral:Unique:357]
+Welcome to Orsinium. Orcs are a people too.
+Speak. Orsinium listens.
+Greetings. What does the world want of Orsinium?
+[Greet:Happy:Unique:357]
+Ha! Friend of Orsinium. Welcome.
+You honour my halls. Speak.
+Welcome back. Orsinium remembers you.
+[Busted:Unique:357]
+Eyes up. You face a king.
+Up. Orsinium demands respect.
+[Unique:357]
+Not today.
+The king will not see you.
+
+# ===== 357 Gortwog (Ruler/Hero) =====
+[Greet:Angry:Unique:352]
+You've been careless. Speak.
+I'm worried, and I'm cross. What?
+Mind yourself. The Emperor is watching.
+[Greet:Neutral:Unique:352]
+Good to see you. Be careful out there.
+Agent. Speak.
+Any news? Take care.
+[Greet:Happy:Unique:352]
+You're safe! Good.
+Welcome. I worried.
+My friend. Speak.
+[Busted:Unique:352]
+Eyes up, agent. Discipline.
+Up. Focus.
+[Unique:352]
+Not now.
+I can't talk.
+
+# ===== 352 Lady Brisienna (Hero/Caregiver) =====
+[Greet:Angry:Unique:303]
+Bah! You again. The voices warned me.
+Speak, if the walls let you.
+Grr. Go away, or speak. Both!
+[Greet:Neutral:Unique:303]
+Hee. A visitor. The stars giggled about you.
+Ah. You. Or someone like you.
+Speak, speak. Time's a twisted thing.
+[Greet:Happy:Unique:303]
+Hee hee! My favourite visitor.
+You came! The voices are happy.
+Welcome, dearie. Speak.
+[Busted:Unique:303]
+Hee! Up here, dearie.
+Eyes up. The voices noticed.
+[Unique:303]
+Go away! Too many voices.
+No, no, no.
+
+# ===== 303 Nulfaga (Magician/Jester) =====
+[Greet:Angry:Unique:371]
+Watch yourself in this castle.
+Speak, and mind your manners.
+The guards are watching. So am I.
+[Greet:Neutral:Unique:371]
+Greetings. The king's safety is my concern. Speak.
+Speak. I'm listening.
+You've the look of a capable sort.
+[Greet:Happy:Unique:371]
+Ah, friend. Welcome.
+Good to see you.
+Speak, friend. I'll help if I can.
+[Busted:Unique:371]
+Eyes up, citizen.
+Up. Face the captain.
+[Unique:371]
+Not now.
+Move along.
+
+# ===== 371 Mobar (Hero/Caregiver) =====
+[Greet:Angry:Unique:376]
+You interrupt. Again.
+Speak, and quickly.
+Hmph. Ignorance on legs.
+[Greet:Neutral:Unique:376]
+Greetings. The Guild would not approve of me. Speak anyway.
+Speak. I'm busy thinking.
+Questions? Good.
+[Greet:Happy:Unique:376]
+Ah, a clever mind. Welcome.
+Speak, friend. I've ideas.
+Welcome back.
+[Busted:Unique:376]
+Up. Your study is misplaced.
+Eyes up. Think.
+[Unique:376]
+Not now.
+I'm thinking.
+
+# ===== 376 Baltham Greyman (Sage/Outlaw) =====
+[Greet:Angry:Unique:500]
+Oh, it's you. What now?
+Mind yourself. I'm busy.
+Hmph. What?
+[Greet:Neutral:Unique:500]
+Hello, love. Need something?
+Ah, a new face. Welcome.
+Good day. What can I do?
+[Greet:Happy:Unique:500]
+Oh, it's you! Good to see you, love.
+Welcome back, dear.
+You're safe! Come, speak.
+[Busted:Unique:500]
+Up here, love.
+Eyes up, dear.
+[Unique:500]
+Not now, love.
+Sorry, dear.
+
+# ===== 500 Cyndassa (Everyman/Caregiver) =====
+[Greet:Angry:Unique:361]
+Ha! The heckler returns.
+Speak, critic.
+Oh, you. Bad audience.
+[Greet:Neutral:Unique:361]
+Welcome to the show!
+Step right up! Speak.
+Ah, a new audience!
+[Greet:Happy:Unique:361]
+Ha! My favourite guest!
+Welcome back, friend!
+You! Best seat in the house!
+[Busted:Unique:361]
+Ha! The show's up here!
+Eyes up, the act's on my face.
+[Unique:361]
+Show's closed!
+No tickets today.
+
+# ===== 361 Chulmore Quill (Jester/Creator) =====

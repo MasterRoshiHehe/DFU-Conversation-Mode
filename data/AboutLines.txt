@@ -1,0 +1,1223 @@
+# Conversation Mode - AboutLines.txt (Expanded Talk: ask NPCs about themselves). Writer draft v1.
+# Format: [Section] then one line per row, # comments. Variant keys appended to the section name exactly like EyesUpLines/SocialLines
+# (deity, Temple, guild group, then RedLantern|Sly|Noble, Social:<x>, Race:<x> (NPC), Gender:<x>, Rep:<x>, PlayerRace:<x>, Player:<Male|Female>, PlayerClass:<x>). One variant per line.
+# Rows: Who (Who are you?), Role (What do you do here?), Guild (Which guild do you serve?), Race (What are you?), Opinion (What do you think of <race>?).
+# Moods: Angry | Neutral | Happy (the NPC's current disposition mood). Tones: Polite | Normal | Blunt (the player's chosen tone).
+# Placeholders: player %race %class %man %lad %boy %sir %he %him %his; NPC %npc (their first name) and %target (the race asked about).
+# NPC wording is gender-neutral except inside Gender: variants. No props, places, postures or stage directions.
+
+# ======================================================================
+# PLAYER QUESTIONS: [About:Question:<Row>:<Tone>]
+# ======================================================================
+[About:Question:Who:Polite]
+Pardon me, might I ask who you are?
+Forgive the intrusion. May I know your name?
+If it is no trouble, who might you be?
+Good day. Would you tell me your name?
+Excuse me, I don't believe we've been introduced.
+May I ask who I have the honour of speaking with?
+[About:Question:Who:Normal]
+Who are you?
+What's your name?
+And you are?
+Tell me about yourself. Who are you?
+I don't think I caught your name.
+Who am I talking to?
+[About:Question:Who:Blunt]
+Who the Oblivion are you?
+Name. Now.
+You have a name, don't you?
+Out with it. Who are you?
+I want a name. Give me one.
+So who are you, then?
+
+[About:Question:Role:Polite]
+Pardon me, what is it that you do here?
+If I may ask, what is your trade?
+Forgive my curiosity, but what is your work?
+May I ask how you spend your days?
+What is it you do, if I may be so bold?
+Tell me, friend, what brings you to this life?
+[About:Question:Role:Normal]
+What do you do here?
+What's your line of work?
+What do you do for a living?
+What's your trade?
+How do you make your coin?
+What is it you do?
+[About:Question:Role:Blunt]
+So what do you do around here?
+What's your game, then?
+What exactly do you do?
+What's your business?
+Make yourself useful. What do you do?
+What do you actually do?
+
+[About:Question:Guild:Polite]
+Pardon me, which order do you serve?
+If I may ask, are you sworn to any guild?
+Forgive me, do you serve any particular house or guild?
+May I ask who you answer to?
+Are you affiliated with any order, if I may ask?
+I hope it is not impertinent. Whom do you serve?
+[About:Question:Guild:Normal]
+Which guild are you with?
+Who do you serve?
+Are you part of any guild?
+Who do you work for?
+Which order do you belong to?
+Do you answer to anyone?
+[About:Question:Guild:Blunt]
+You with a guild or what?
+Who are you with?
+Who's your master?
+Who pays you, then?
+Whose side are you on?
+Which crowd do you run with?
+
+[About:Question:Race:Polite]
+Pardon me, may I ask what people you belong to?
+If I may ask, what is your race?
+Forgive my curiosity. What folk are you?
+I hope you won't mind me asking: what are you?
+May I ask where your people come from?
+Forgive me, I'm trying to place you. What are you?
+[About:Question:Race:Normal]
+What are you?
+What race are you?
+Where are your people from?
+What folk are you?
+You're not from around here, are you?
+What are you, exactly?
+[About:Question:Race:Blunt]
+What are you, anyway?
+Never seen your kind before. What are you?
+You some sort of mer? Beastfolk? What?
+What's your kind?
+Don't tell me. What are you?
+So what are you, then?
+
+[About:Question:Opinion:Polite]
+If I may ask, what do you think of %target folk?
+Pardon me, what is your opinion of the %target people?
+May I ask what you make of %target folk, in general?
+Forgive me, what are your thoughts on the %target?
+I'm curious, what do you think of %target folk?
+Might I hear your view of the %target?
+[About:Question:Opinion:Normal]
+What do you think of %target folk?
+What's your opinion of the %target?
+How do you feel about %target folk?
+What do you make of the %target?
+What's your view on the %target?
+Do you like %target folk?
+[About:Question:Opinion:Blunt]
+Be honest. What do you think of %target folk?
+What do you really think of the %target?
+Got a problem with %target folk?
+Straight answer: you like the %target or not?
+Spit it out. What do you think of the %target?
+Well? The %target. Good or bad?
+
+# ======================================================================
+# WHO ARE YOU?  [About:Who:<Mood>]
+# ======================================================================
+[About:Who:Angry]
+%npc. Is that all you wanted?
+I'm %npc. Satisfied?
+%npc, and I'd rather not have been asked.
+They call me %npc. Now leave it be.
+%npc. Remember it, and stop pestering me.
+Name's %npc. That's all you're getting.
+[About:Who:Neutral]
+I'm %npc.
+%npc is my name.
+They call me %npc.
+%npc. And you?
+Name's %npc. Pleased to meet you, I suppose.
+You may call me %npc.
+[About:Who:Happy]
+I'm %npc! A pleasure to meet you!
+%npc, at your service, friend!
+Ah, you ask! %npc is my name, and glad of it.
+I'm %npc. Always glad to meet a friendly face.
+Call me %npc, and I'll call you friend.
+%npc! Well met, friend!
+[About:Who:Angry:Social:Nobility]
+I am %npc. It should not require explaining.
+%npc. You will address me accordingly.
+[About:Who:Neutral:Social:Nobility]
+I am %npc, of a house you will know of.
+%npc. Be brief about it.
+[About:Who:Happy:Social:Nobility]
+I am %npc. Delighted to make your acquaintance.
+%npc, and charmed to meet you.
+[About:Who:Angry:Social:Merchants]
+%npc, and time is coin. Next question.
+I'm %npc. Buy or move along.
+[About:Who:Neutral:Social:Merchants]
+%npc. A fair dealer, whatever they say.
+They call me %npc. Honest as the day is long.
+[About:Who:Happy:Social:Merchants]
+%npc! A friend to every honest buyer!
+I'm %npc. You'll hear good things about me, I hope.
+[About:Who:Angry:Social:Scholars]
+%npc. Do try to remember it.
+I am %npc. Surely that is not a difficult name.
+[About:Who:Neutral:Social:Scholars]
+I am %npc. And you seem a curious sort.
+%npc. A student of this and that.
+[About:Who:Happy:Social:Scholars]
+%npc! A delight to meet an inquisitive mind.
+I am %npc. Ask me anything, friend.
+[About:Who:Angry:Social:Commoners]
+%npc. Nobody important, so stop staring.
+Name's %npc. Don't wear it out.
+[About:Who:Neutral:Social:Commoners]
+%npc. Just plain %npc.
+I'm %npc. Nothing grand about it.
+[About:Who:Happy:Social:Commoners]
+%npc! Plain folk, but friendly!
+I'm %npc. Nice of you to ask.
+[About:Who:Angry:Social:Underworld]
+Names are for people with nothing to hide.
+%npc, if that's what you want to hear.
+[About:Who:Neutral:Social:Underworld]
+Let's say it's %npc. Good enough?
+Call me %npc. Or don't. Whatever.
+[About:Who:Happy:Social:Underworld]
+Between friends, %npc is the name.
+%npc. And you've got a face I like.
+[About:Who:Angry:ThievesGuild]
+Why does it matter who I am?
+You didn't hear it from me. %npc, and that's all.
+[About:Who:Neutral:ThievesGuild]
+Call me %npc. Today, at least.
+%npc, for now. Names change.
+[About:Who:Happy:ThievesGuild]
+I'm %npc. A fine name for a fine day.
+[About:Who:Angry:DarkBrotherHood]
+A name is a weakness. %npc will do.
+%npc. Forget it quickly.
+[About:Who:Neutral:DarkBrotherHood]
+%npc. That is all you need to know.
+They call me %npc. Make of that what you will.
+[About:Who:Happy:DarkBrotherHood]
+%npc. You may speak it, quietly.
+[About:Who:Neutral:Witches]
+%npc. And you've the look of someone who asks too many questions.
+[About:Who:Neutral:Necromancers]
+%npc. You ask, and the dead may listen.
+[About:Who:Neutral:Temple]
+I am %npc, a humble servant of the gods.
+[About:Who:Happy:Temple]
+I am %npc. The gods bless you for asking.
+[About:Who:Angry:Temple]
+I am %npc, though patience is a virtue I'm testing.
+[About:Who:Neutral:KnightlyOrder]
+I am %npc, sworn and honour-bound.
+[About:Who:Neutral:FightersGuild]
+%npc. Come at me and you'll remember it.
+[About:Who:Neutral:MagesGuild]
+I am %npc. A mage's patience is not endless.
+[About:Who:Neutral:Bards]
+%npc, sometimes known in song.
+[About:Who:Happy:Bards]
+%npc! You'll hear my name in a ballad one day.
+[About:Who:Neutral:RedLantern]
+Call me %npc, darling. Everyone does.
+[About:Who:Happy:RedLantern]
+%npc, sweetheart. You ask so nicely.
+
+# ======================================================================
+# WHAT DO YOU DO HERE?  [About:Role:<Mood>]  (never name the place or props)
+# ======================================================================
+[About:Role:Angry]
+I get by. Why do you care?
+That is my business, not yours.
+I do what needs doing. Next question.
+I work. Same as everyone. Leave it.
+Nothing that concerns you.
+Enough to keep me busy, and you're not helping.
+[About:Role:Neutral]
+I get by, like most folk.
+I do my part and mind my business.
+A bit of this, a bit of that.
+Whatever needs doing, I do it.
+Nothing grand. I do my work.
+Honest living, nothing more.
+[About:Role:Happy]
+I do what I love, and it pays enough!
+Oh, a bit of everything! It keeps me happy.
+I do all right! Never a dull day.
+A good living, a good life. Can't complain!
+I keep busy, and I'm glad of it.
+Ask me anything about my work. I enjoy talking about it!
+[About:Role:Angry:Social:Merchants]
+I trade. Buy something or stop wasting my time.
+I sell. What did you think?
+[About:Role:Neutral:Social:Merchants]
+I buy and I sell. It's an honest living.
+Trade. Fair prices, fair dealings.
+[About:Role:Happy:Social:Merchants]
+I trade, and business is good! Do come back!
+Buying, selling, bargaining. I love every minute!
+[About:Role:Angry:Social:Commoners]
+I work for my bread. Is that a crime?
+I do honest work for scant coin. And you?
+[About:Role:Neutral:Social:Commoners]
+Honest work for honest wages.
+I get my hands dirty so others don't have to.
+[About:Role:Happy:Social:Commoners]
+Plain work, but it's mine, and I'm glad of it!
+I keep things running. Someone has to!
+[About:Role:Angry:Social:Scholars]
+I study. And I'd study better without interruptions.
+Learning. Something you could try.
+[About:Role:Neutral:Social:Scholars]
+I study, and I teach what I learn.
+Scholarship, mostly. Old texts and older questions.
+[About:Role:Happy:Social:Scholars]
+I study! Every day brings something new to learn!
+Books, theories, and the pleasure of a good question!
+[About:Role:Angry:Social:Nobility]
+I manage my family's affairs. Not yours.
+My duties are not for the likes of you.
+[About:Role:Neutral:Social:Nobility]
+I manage my family's affairs and uphold its name.
+Duties of rank, and a few of my own.
+[About:Role:Happy:Social:Nobility]
+I tend my family's interests, with grace, I hope.
+Duty and honour, and the occasional pleasure.
+[About:Role:Angry:Social:Underworld]
+I do what pays. Mind your own.
+None of your business, friend.
+[About:Role:Neutral:Social:Underworld]
+This and that. Odd jobs. Nothing you'd miss.
+I help people with problems. For a price.
+[About:Role:Happy:Social:Underworld]
+I'm a facilitator. Between friends, anyway.
+Let's say I solve problems. Profitably.
+[About:Role:Angry:FightersGuild]
+I fight, and I get paid. Any more questions?
+I do the dirty work. That's all you need to know.
+[About:Role:Neutral:FightersGuild]
+I take contracts. Monsters, bandits, whatever pays.
+I fight for coin and keep folk safe, more or less.
+[About:Role:Happy:FightersGuild]
+I fight, I win, I get paid. A grand life!
+Contracts, glory, and the occasional broken bone!
+[About:Role:Angry:MagesGuild]
+I study magic. Please do not ask me to explain it.
+I work with forces you would not understand.
+[About:Role:Neutral:MagesGuild]
+I study and practise the magical arts.
+Magic, research, and the occasional favour for the guild.
+[About:Role:Happy:MagesGuild]
+I study magic! There's no finer pursuit in Tamriel!
+Spells, research, discovery! I couldn't ask for more!
+[About:Role:Neutral:HolyOrder]
+I serve the faithful as I am able.
+I carry out my vows and help where I can.
+[About:Role:Neutral:KnightlyOrder]
+I serve my order and uphold my oath.
+I protect the weak and honour my vows.
+[About:Role:Neutral:ThievesGuild]
+Odd jobs. Nothing worth remembering.
+I'm a courier. Of sorts.
+[About:Role:Neutral:DarkBrotherHood]
+I do what I am asked. Quietly.
+That is not a question you should ask again.
+[About:Role:Neutral:Witches]
+I tend old ways and older cures. Why do you ask?
+Herbs, charms, and the occasional favour.
+[About:Role:Neutral:Necromancers]
+I study what lies beyond. And what returns from it.
+Research. Of a rather particular kind.
+[About:Role:Neutral:Bards]
+I make music and tell tales. It pays, sometimes.
+Stories and songs. Occasionally, even for coin.
+[About:Role:Happy:Bards]
+I sing, I play, I tell tales! What's better?
+I make people smile! Just look at them!
+[About:Role:Neutral:RedLantern]
+I give people what they want, for a price, darling.
+Let's say I make people happy. For a fee.
+[About:Role:Neutral:Orsinium]
+I serve my clan, and my clan serves Orsinium.
+I fight, build, and keep my honour.
+[About:Role:Neutral:Temple]
+I serve the gods and their faithful.
+I tend to the needs of the temple's flock.
+[About:Role:Neutral:Akatosh]
+I serve the Dragon God, and keep order where I can.
+[About:Role:Neutral:Arkay]
+I tend the passage between life and death.
+[About:Role:Neutral:Dibella]
+I serve beauty, and help others see it.
+[About:Role:Neutral:Julianos]
+I teach wisdom and keep the law of the mind.
+[About:Role:Neutral:Kynareth]
+I tend the faithful and the winds that bless them.
+[About:Role:Neutral:Mara]
+I tend hearths and hearts, and bless those who love.
+[About:Role:Neutral:Stendarr]
+I bring mercy to the suffering and justice to the wicked.
+[About:Role:Neutral:Zenithar]
+I teach honest labour and fair trade.
+[About:Role:Happy:Dibella]
+I serve beauty and joy! What could be finer?
+[About:Role:Happy:Mara]
+I bless love and kindness! Every day is a gift!
+[About:Role:Happy:Kynareth]
+I tend the faithful, and the wind sings along!
+[About:Role:Happy:Stendarr]
+I help the suffering, and it brings me peace.
+[About:Role:Happy:Julianos]
+I teach wisdom, and the learning never ends!
+[About:Role:Happy:Zenithar]
+I teach honest trade, and honest trade is good!
+[About:Role:Happy:Arkay]
+I tend the cycle, and I am at peace with it.
+[About:Role:Happy:Akatosh]
+I serve the Dragon God. What honour could be higher?
+[About:Role:Angry:Temple]
+I serve the gods. Show some respect.
+[About:Role:Angry:KnightlyOrder]
+I serve my oath, and you are testing it.
+
+# ======================================================================
+# WHICH GUILD DO YOU SERVE?  [About:Guild:<Style>:<Mood>]   Style: Proud | Neutral | Secretive
+#   Truth versions (high disposition / rank): [About:Guild:Truth]
+# ======================================================================
+[About:Guild:Proud:Angry]
+I serve my order, and you would do well to respect it.
+I am sworn to a cause greater than your curiosity.
+My allegiance is no business of yours, but I am proud of it.
+I serve with honour. That is all you need to know.
+Is it not obvious? I am proud of my allegiance.
+You would need a long lifetime to deserve an answer, but fine: I serve.
+[About:Guild:Proud:Neutral]
+I serve my order proudly.
+I am sworn to my guild and I wear it with pride.
+Isn't that rather obvious?
+Take a guess.
+You tell me, friend.
+I carry my order's name with honour.
+[About:Guild:Proud:Happy]
+I serve with pride, and I am glad you asked!
+My order is the finest there is, I say!
+Gladly! I am proud to serve!
+Ask me anything about my guild. I never tire of it!
+Honour and duty, friend. That is what I serve.
+Ah, you ask about my home! Nothing makes me prouder!
+[About:Guild:Neutral:Angry]
+I work for a living. That's all you need to know.
+My employer is not your concern.
+I answer to myself, mostly. Next.
+I get paid. Who pays doesn't matter.
+Why, do you want a job? Ask someone else.
+I serve no one worth mentioning.
+[About:Guild:Neutral:Neutral]
+I work for myself, mostly.
+I'm not sworn to any guild.
+I answer to no one in particular.
+No guild, no master. Just honest work.
+I do my part and keep to myself.
+Nobody grand, I'm afraid.
+[About:Guild:Neutral:Happy]
+I work for myself, and I wouldn't have it any other way!
+No guild for me, friend. Free as the wind!
+I answer to my own good sense. Most days.
+Not one for guilds, but I'm happy enough!
+I serve myself, and I'm in good company!
+Nobody tells me what to do, and that suits me fine!
+[About:Guild:Secretive:Angry]
+Never heard of one. Move along.
+I serve no one. Stop asking.
+What guild? You're imagining things.
+You ask too many questions. Be careful.
+That's none of your business.
+Keep this up and you'll regret it.
+[About:Guild:Secretive:Neutral]
+Guild? I don't know what you mean.
+I'm a simple courier. Nothing more.
+I'm a cook. That's all.
+I do odd jobs. No guild, no gold.
+Never heard of such a thing.
+You've mistaken me for someone else.
+[About:Guild:Secretive:Happy]
+Ha! A guild? Me? You're too kind.
+I just do honest work. Nothing secret about it.
+I serve myself. Don't spread it around.
+Between us? Nothing worth knowing.
+What guild? I'm just a friendly face.
+I'm a courier. A friendly one!
+[About:Guild:Truth]
+Very well. You've earned it. I serve a guild that does not advertise.
+You are no fool. Aye, I belong to a guild. Do not speak of it.
+I'll trust you with this. I am sworn to a guild you have not heard of.
+You've proven yourself. I serve, and I serve quietly.
+Fine. I am with a guild, and if you value your tongue, keep it quiet.
+You've the right to know. I carry a guild's mark, hidden.
+[About:Guild:Proud:Angry:MagesGuild]
+I serve the Mages Guild. Is that not evident?
+The Mages Guild. And no, I will not demonstrate.
+[About:Guild:Proud:Neutral:MagesGuild]
+I serve the Mages Guild. We study. We cast. We... teach.
+The Mages Guild, of course. Isn't that rather obvious?
+[About:Guild:Proud:Happy:MagesGuild]
+The Mages Guild! The finest scholars in Tamriel!
+I serve the Mages Guild, and I'm glad to!
+[About:Guild:Proud:Angry:FightersGuild]
+I serve the Fighters Guild. Test me and see.
+The Fighters Guild. Any more questions?
+[About:Guild:Proud:Neutral:FightersGuild]
+I serve the Fighters Guild. Contracts and courage.
+The Fighters Guild. Take a guess.
+[About:Guild:Proud:Happy:FightersGuild]
+The Fighters Guild! The best blades for hire!
+I serve the Fighters Guild, and I'd do it for free!
+[About:Guild:Proud:Angry:KnightlyOrder]
+I serve a knightly order. Your tone is not befitting.
+My order is sacred. Mind your words.
+[About:Guild:Proud:Neutral:KnightlyOrder]
+I serve a knightly order, sworn to honour.
+My order is my life. I serve it proudly.
+[About:Guild:Proud:Happy:KnightlyOrder]
+I serve a knightly order! There is no finer calling!
+Honour and duty! And glad to say it!
+[About:Guild:Proud:Neutral:HolyOrder]
+I serve a holy order. May the gods guide you.
+I am sworn to the faith and the faithful.
+[About:Guild:Proud:Neutral:Temple]
+I serve the temple and the gods who dwell beyond.
+I am sworn to the gods, and honoured by it.
+[About:Guild:Proud:Neutral:Akatosh]
+I serve Akatosh, the Dragon God and father of time.
+[About:Guild:Proud:Neutral:Arkay]
+I serve Arkay, lord of the cycle of life and death.
+[About:Guild:Proud:Neutral:Dibella]
+I serve Dibella, goddess of beauty and love.
+[About:Guild:Proud:Neutral:Julianos]
+I serve Julianos, god of wisdom and law.
+[About:Guild:Proud:Neutral:Kynareth]
+I serve Kynareth, goddess of the wind and the sky.
+[About:Guild:Proud:Neutral:Mara]
+I serve Mara, goddess of love and the hearth.
+[About:Guild:Proud:Neutral:Stendarr]
+I serve Stendarr, god of mercy and righteous rule.
+[About:Guild:Proud:Neutral:Zenithar]
+I serve Zenithar, god of work and trade.
+[About:Guild:Proud:Happy:Akatosh]
+I serve Akatosh! There is no greater honour!
+[About:Guild:Proud:Happy:Arkay]
+I serve Arkay, and I am at peace with it.
+[About:Guild:Proud:Happy:Dibella]
+I serve Dibella, and my heart is glad of it!
+[About:Guild:Proud:Happy:Julianos]
+I serve Julianos, and every day is a lesson!
+[About:Guild:Proud:Happy:Kynareth]
+I serve Kynareth, and the wind carries me!
+[About:Guild:Proud:Happy:Mara]
+I serve Mara, and love is my guide!
+[About:Guild:Proud:Happy:Stendarr]
+I serve Stendarr, and mercy is my joy!
+[About:Guild:Proud:Happy:Zenithar]
+I serve Zenithar, and work is my pleasure!
+[About:Guild:Proud:Angry:Temple]
+I serve the gods. Mind your tone.
+[About:Guild:Proud:Neutral:Noble]
+I serve my house and my liege. Is that not clear?
+[About:Guild:Proud:Neutral:Orsinium]
+I serve Orsinium and my clan, with honour.
+[About:Guild:Proud:Happy:Orsinium]
+I serve Orsinium! The strong shall prevail!
+[About:Guild:Neutral:Neutral:Social:Merchants]
+I trade independently, though I respect the merchants' guilds.
+No guild for me. I deal on my own terms.
+[About:Guild:Neutral:Neutral:Social:Commoners]
+No guild for me. I just work for my bread.
+I belong to nobody but my family.
+[About:Guild:Neutral:Neutral:Social:Scholars]
+I belong to no guild, only to my books.
+I am sworn to knowledge, nothing more.
+[About:Guild:Secretive:Neutral:ThievesGuild]
+Thieves? Me? Perish the thought.
+I am a humble courier, and I don't know any thieves.
+[About:Guild:Secretive:Angry:ThievesGuild]
+Don't play games with me. Move along.
+Another word and I may forget my manners.
+[About:Guild:Secretive:Happy:ThievesGuild]
+Ha! A guild? You do tell a good joke.
+[About:Guild:Secretive:Neutral:DarkBrotherHood]
+There is no such guild. Ask no more.
+You have not asked this question. We have not spoken.
+[About:Guild:Secretive:Angry:DarkBrotherHood]
+Ask again, and you will not ask a third time.
+[About:Guild:Secretive:Neutral:Witches]
+I am a healer. Of a sort.
+Herbs are my trade. And my secret.
+[About:Guild:Secretive:Neutral:Necromancers]
+I study history. The oldest sort.
+Nothing you need concern yourself with.
+[About:Guild:Secretive:Neutral:Underworld]
+Guild? I'm a courier, nothing more.
+I deal in odds and ends. Nothing to speak of.
+[About:Guild:Secretive:Neutral:RedLantern]
+Let's just say I make friends. For a price.
+Guild? What a funny notion.
+[About:Guild:Truth:ThievesGuild]
+Aye, the Thieves Guild. I'll deny it if asked.
+You've the look of someone I can trust. Thieves Guild, friend. Keep it quiet.
+[About:Guild:Truth:DarkBrotherHood]
+I serve the Dark Brotherhood. You will tell no one.
+You have earned the answer. I serve the Brotherhood. Do not speak of it.
+[About:Guild:Truth:Witches]
+Aye, I belong to a coven. You'll keep that to yourself.
+I walk with a coven, and I trust you to be silent.
+[About:Guild:Truth:Necromancers]
+I follow the necromantic arts. Do not speak it aloud.
+You are discreet, I hope. I am a necromancer.
+
+# ======================================================================
+# WHAT ARE YOU?  [About:Race:<NPC race>:<Mood>]  (obvious races answer "you can see for yourself")
+# Kinship (same race as the player): [About:Race:<Race>:<Mood>:PlayerRace:<Race>]
+# ======================================================================
+[About:Race:Breton:Angry]
+A Breton. Are your eyes broken?
+I am Breton. Surely you can tell.
+Breton, as it happens. Satisfied?
+[About:Race:Breton:Neutral]
+I'm a Breton, from High Rock. You can tell, can't you?
+Breton. Born of the old blood of Men and Mer.
+High Rock raised me. Does it show?
+[About:Race:Breton:Happy]
+Breton, and proud of it! High Rock is a fine land!
+I'm a Breton! Men and Mer in one, they say!
+Breton, friend! Can't hide a good heritage!
+[About:Race:Redguard:Angry]
+Redguard. You can see that for yourself.
+Hammerfell raised me. Don't make me explain.
+Redguard. Is that a difficulty for you?
+[About:Race:Redguard:Neutral]
+I am a Redguard, of Hammerfell.
+Redguard. The sands of Hammerfell shaped me.
+A Redguard. Take a look and you'll know.
+[About:Race:Redguard:Happy]
+Redguard, and proud! Hammerfell's finest!
+I'm a Redguard! Born to the sword and the sun!
+Redguard, friend! You may have heard of us!
+[About:Race:Nord:Angry]
+Nord. Can't you tell?
+Skyrim bred me. Don't make it a long story.
+Nord. Does that bother you?
+[About:Race:Nord:Neutral]
+I'm a Nord, of Skyrim.
+Nord. The cold bred me strong.
+A Nord. You can see it, can't you?
+[About:Race:Nord:Happy]
+Nord, and glad of it! Skyrim for ever!
+I'm a Nord! The land of heroes!
+Nord, friend! Born under the northern sky!
+[About:Race:DarkElf:Angry]
+A Dunmer. Are you blind?
+Dark Elf. Take a good look.
+Dunmer. Do not make me say it twice.
+[About:Race:DarkElf:Neutral]
+I am a Dunmer, from Morrowind.
+Dark Elf, as you see. Ash and fire made me.
+A Dunmer. The red eyes say it all.
+[About:Race:DarkElf:Happy]
+Dunmer, and proud! Morrowind is my home!
+I'm a Dark Elf! The red eyes are no mystery!
+Dunmer, friend! Ashlander or Great House, I'm happy to tell you!
+[About:Race:HighElf:Angry]
+An Altmer. That ought to be obvious.
+High Elf. Look at me properly.
+Altmer. And you are?
+[About:Race:HighElf:Neutral]
+I am an Altmer, of Summerset.
+High Elf, from the Isle of Summerset.
+An Altmer. The height and the gold skin give it away.
+[About:Race:HighElf:Happy]
+Altmer, and delighted to be! Summerset is beautiful!
+I'm a High Elf! Do the golden eyes not tell you?
+Altmer, friend! The fairest people of Tamriel, some say!
+[About:Race:WoodElf:Angry]
+Bosmer. Are you serious?
+Wood Elf. It's not hard to tell.
+Bosmer. Is that a problem?
+[About:Race:WoodElf:Neutral]
+I'm a Bosmer, from Valenwood.
+Wood Elf. The forest raised me.
+Bosmer. The Green Pact and I are old friends.
+[About:Race:WoodElf:Happy]
+Bosmer, and glad of it! Valenwood is a wonder!
+I'm a Wood Elf! A child of the forest!
+Bosmer, friend! The trees speak well of me!
+[About:Race:Khajiit:Angry]
+Khajiit. Can you not see this?
+Khajiit is Khajiit. What more is there?
+Khajiit, as you see. Do not stare.
+[About:Race:Khajiit:Neutral]
+Khajiit are the cat-folk of Elsweyr.
+Khajiit. Of Elsweyr, where the moons dance.
+This one is Khajiit. You can see the whiskers.
+[About:Race:Khajiit:Happy]
+Khajiit, and happy to say so! The moons guide us!
+This one is Khajiit! Walk in warmth, friend!
+Khajiit, friend! Soft of paw and sharp of claw!
+[About:Race:Argonian:Angry]
+Argonian. Are you slow?
+I am Argonian. What did you expect?
+Argonian. Is it not obvious?
+[About:Race:Argonian:Neutral]
+I'm an Argonian, from Black Marsh.
+Argonian. The Hist and the marsh made me.
+An Argonian. Scales and all.
+[About:Race:Argonian:Happy]
+Argonian, and glad of it! Black Marsh is a marvel!
+I'm Argonian! Child of the Hist!
+Argonian, friend! The marsh welcomes you!
+[About:Race:Orc:Angry]
+Orc. Can't you tell?
+I am an Orc. Do not make me prove it.
+Orc. Say what you will about it.
+[About:Race:Orc:Neutral]
+I'm an Orc, of Orsinium.
+Orc. Strong in arm and proud in clan.
+An Orc. You'll know us by our tusks.
+[About:Race:Orc:Happy]
+Orc, and proud! Malacath's children are strong!
+I am an Orc! Join the feast if you dare!
+Orc, friend! We keep our word and our honour!
+[About:Race:Breton:Neutral:PlayerRace:Breton]
+Another Breton! High Rock has friends in strange places.
+[About:Race:Breton:Happy:PlayerRace:Breton]
+Breton! Kin, then! We share the same blood!
+[About:Race:Redguard:Neutral:PlayerRace:Redguard]
+A fellow Redguard! Hammerfell lives in us both.
+[About:Race:Redguard:Happy:PlayerRace:Redguard]
+Redguard! Brother or sister of the sands! Well met!
+[About:Race:Nord:Neutral:PlayerRace:Nord]
+A fellow Nord! Skyrim is wherever we stand.
+[About:Race:Nord:Happy:PlayerRace:Nord]
+Nord! Kin! The north is strong in us both!
+[About:Race:DarkElf:Neutral:PlayerRace:DarkElf]
+A fellow Dunmer. Morrowind remembers us both.
+[About:Race:DarkElf:Happy:PlayerRace:DarkElf]
+Dunmer! Kin, then! May Azura guide our ways!
+[About:Race:HighElf:Neutral:PlayerRace:HighElf]
+Another Altmer. Summerset is nearer than I thought.
+[About:Race:HighElf:Happy:PlayerRace:HighElf]
+Altmer! Kin of the old lineage! Well met!
+[About:Race:WoodElf:Neutral:PlayerRace:WoodElf]
+A fellow Bosmer. The forest has us both.
+[About:Race:WoodElf:Happy:PlayerRace:WoodElf]
+Bosmer! Kin of the trees! Well met!
+[About:Race:Khajiit:Neutral:PlayerRace:Khajiit]
+A fellow Khajiit. Moon-blessed and well met.
+[About:Race:Khajiit:Happy:PlayerRace:Khajiit]
+Khajiit! Kin of the moons! Walk in warmth!
+[About:Race:Argonian:Neutral:PlayerRace:Argonian]
+A fellow Argonian. The Hist remembers us.
+[About:Race:Argonian:Happy:PlayerRace:Argonian]
+Argonian! Kin of the marsh! Well met!
+[About:Race:Orc:Neutral:PlayerRace:Orc]
+A fellow Orc. Malacath's blood runs in us both.
+[About:Race:Orc:Happy:PlayerRace:Orc]
+Orc! Kin! The clan is stronger with you!
+
+# ======================================================================
+# WHAT DO YOU THINK OF <race>?  [About:Opinion:<Mood>]  and by NPC race [About:Opinion:<Mood>:Race:<Race>]
+# Mild, mood-gated, never abusive. %target = the race asked about.
+# ======================================================================
+[About:Opinion:Angry]
+%target folk? I've no patience for any of them.
+They are as bad as the rest. Next.
+Why do you ask? I've no kind words for them.
+What does it matter what I think?
+Plenty to say. None of it kind.
+I'd rather not, but if you insist: not much.
+[About:Opinion:Neutral]
+The %target? Some are good, some not. Like anyone.
+I've met a few. They were all right.
+I take each as I find them.
+Nothing in particular. They are people like any others.
+Depends on the person, really.
+I've no strong feelings about the %target.
+[About:Opinion:Happy]
+The %target? Good company, in my experience!
+Fine folk, the %target! I've many a friend among them.
+I've nothing but good to say about them!
+Lovely people, mostly! You'll do well among them.
+Admirable! There's much to learn from the %target.
+I like them well enough, and they've a good heart.
+[About:Opinion:Angry:Race:Nord]
+%target? Keep them out of Skyrim's business, I say.
+[About:Opinion:Neutral:Race:Nord]
+The %target? Some are strong, some are not. Like any.
+[About:Opinion:Happy:Race:Nord]
+The %target? Good drinking companions, I hear!
+[About:Opinion:Angry:Race:Breton]
+%target folk? Their politics are tiresome.
+[About:Opinion:Neutral:Race:Breton]
+The %target? Clever enough. Keep your purse close.
+[About:Opinion:Happy:Race:Breton]
+The %target? Delightful, with a clever tongue!
+[About:Opinion:Angry:Race:Redguard]
+%target folk? They'd best keep to themselves.
+[About:Opinion:Neutral:Race:Redguard]
+The %target? Honourable, some of them. Fair enough.
+[About:Opinion:Happy:Race:Redguard]
+The %target? Good people, with good blades!
+[About:Opinion:Angry:Race:DarkElf]
+%target folk? Not worth my time.
+[About:Opinion:Neutral:Race:DarkElf]
+The %target? I judge them by their deeds, not their names.
+[About:Opinion:Happy:Race:DarkElf]
+The %target? Not so bad, if you earn their trust.
+[About:Opinion:Angry:Race:HighElf]
+%target folk? Not worthy of my breath.
+[About:Opinion:Neutral:Race:HighElf]
+The %target? Interesting. Occasionally enlightening.
+[About:Opinion:Happy:Race:HighElf]
+The %target? A pleasure, truly! There's much to admire.
+[About:Opinion:Angry:Race:WoodElf]
+%target folk? They'd best tread lightly.
+[About:Opinion:Neutral:Race:WoodElf]
+The %target? Fine enough. Everyone has a place.
+[About:Opinion:Happy:Race:WoodElf]
+The %target? Good folk! I've no complaint.
+[About:Opinion:Angry:Race:Khajiit]
+%target folk? Do not make me say more.
+[About:Opinion:Neutral:Race:Khajiit]
+The %target? Plenty of good among them. Plenty of mischief too.
+[About:Opinion:Happy:Race:Khajiit]
+The %target? Delightful company, this one believes!
+[About:Opinion:Angry:Race:Argonian]
+%target folk? I would rather not discuss it.
+[About:Opinion:Neutral:Race:Argonian]
+The %target? Patient and sharp. I respect that.
+[About:Opinion:Happy:Race:Argonian]
+The %target? Good and loyal, in my experience!
+[About:Opinion:Angry:Race:Orc]
+%target folk? Strength is no substitute for sense.
+[About:Opinion:Neutral:Race:Orc]
+The %target? Honourable folk, when they're not roaring.
+[About:Opinion:Happy:Race:Orc]
+The %target? Strong in heart and in arm! I like them!
+[About:Opinion:Neutral:Social:Nobility]
+The %target? Let us say they have their place.
+[About:Opinion:Neutral:Social:Underworld]
+The %target? They pay, and I don't ask questions.
+[About:Opinion:Neutral:Social:Scholars]
+The %target? A rich subject of study, truly.
+[About:Opinion:Neutral:Social:Merchants]
+The %target? Good customers, mostly. Poor haggling, though.
+[About:Opinion:Neutral:Temple]
+The gods made all the %target as they made us. I judge by deeds.
+[About:Opinion:Neutral:KnightlyOrder]
+The %target? Honour is not bound by race.
+[About:Opinion:Neutral:DarkBrotherHood]
+The %target? Everyone bleeds. That is enough.
+[About:Opinion:Neutral:ThievesGuild]
+The %target? Their pockets are as deep as anyone's.
+
+# ======================================================================
+# REPEAT ASKS  [About:Repeat:<Mood>]   ("As I said...")
+# ======================================================================
+[About:Repeat:Angry]
+As I said, that's all you're getting.
+I already told you. Are you deaf?
+As I said. Do not make me repeat it again.
+Again? I answered that already.
+Asked and answered. Move on.
+Same answer as before. Same patience, too: none.
+[About:Repeat:Neutral]
+As I said before.
+I've already told you.
+Same as I said a moment ago.
+As I told you. Nothing has changed.
+You ask the same thing twice, friend.
+Let me repeat myself, then.
+[About:Repeat:Happy]
+As I said, friend! Happy to say it again!
+Same answer as before, and glad to give it!
+You like to be sure, I see! As I said!
+Ha! As I said, friend!
+Once more, just for you!
+No harm in hearing it twice! As I said!
+[About:Repeat:Angry:Social:Nobility]
+As I said. I do not repeat myself for commoners.
+[About:Repeat:Angry:Social:Merchants]
+As I said. Asking twice does not lower the price.
+[About:Repeat:Neutral:Social:Scholars]
+As I said. Do try to take notes.
+[About:Repeat:Neutral:Social:Underworld]
+As I said. Don't push it.
+[About:Repeat:Angry:ThievesGuild]
+Same as I told you. And it stays that way.
+[About:Repeat:Angry:DarkBrotherHood]
+I do not repeat myself.
+[About:Repeat:Neutral:Temple]
+As I said, child. The gods are patient, and so am I.
+[About:Repeat:Neutral:KnightlyOrder]
+As I said. An oath does not change with repetition.
+[About:Repeat:Neutral:Bards]
+As I said! A good verse bears repeating!
+[About:Repeat:Neutral:RedLantern]
+As I said, darling. Don't wear it out.
+
+# ======================================================================
+# POLITE EXITS for refused questions  [About:Exit]  (the NPC declines; the player is not left at a dead end)
+# ======================================================================
+[About:Exit]
+I would rather not say. Ask me something else.
+That's not something I speak of. Another question, perhaps.
+I'd prefer to keep that to myself. Anything else?
+Some other time, perhaps. What else is on your mind?
+I'd rather not go into it. Ask what you like, otherwise.
+Forgive me, I can't answer that. Is there anything else?
+Let's talk about something else, shall we?
+Never mind that. What else did you want to know?
+[About:Exit:Social:Nobility]
+That is not a matter I discuss. Another topic.
+I do not answer such questions. Ask something else.
+[About:Exit:Social:Merchants]
+That's not for sale. Ask me something else.
+Trade secrets, you understand. What else?
+[About:Exit:Social:Commoners]
+Not my place to say. Ask me something else.
+I'd rather not, if it's all the same to you.
+[About:Exit:Social:Scholars]
+That is not a matter I care to discuss. Another question, perhaps.
+I would rather not say. What else interests you?
+[About:Exit:Social:Underworld]
+Not telling. Ask something else, or don't.
+Some things stay between me and the shadows. Next.
+[About:Exit:ThievesGuild]
+I don't talk about that. Ask something I can answer.
+[About:Exit:DarkBrotherHood]
+That is not a question you should ask. Choose another.
+[About:Exit:Witches]
+Some things are not for sharing, dear. Ask me something else.
+[About:Exit:Necromancers]
+That is not for the living to know. Ask something else.
+[About:Exit:Temple]
+That is a matter between me and the gods. Is there anything else?
+[About:Exit:KnightlyOrder]
+My oath forbids it. Ask me something else.
+[About:Exit:MagesGuild]
+That is not something I may discuss. Another question, perhaps.
+[About:Exit:FightersGuild]
+That's not for you to know. What else?
+[About:Exit:RedLantern]
+A girl must keep a few secrets, darling. Ask me something else.
+[About:Exit:Bards]
+Some songs are best left unsung. Ask me something else.
+
+# ======================================================================
+# CURT: low disposition, never abusive  [About:Curt]
+# ======================================================================
+[About:Curt]
+No.
+Not to you.
+I'd rather not.
+That's all you get.
+Ask someone else.
+I'm done answering.
+You've had your answer.
+Not now.
+[About:Curt:Social:Nobility]
+I do not discuss myself with strangers.
+That is not for you to know.
+[About:Curt:Social:Merchants]
+Not unless you're buying.
+That's my business, friend.
+[About:Curt:Social:Commoners]
+Not telling you that.
+Ask someone who cares.
+[About:Curt:Social:Scholars]
+I find that question tiresome. Another, or none.
+[About:Curt:Social:Underworld]
+Nope. Not in your life.
+Forget it.
+[About:Curt:Temple]
+I will not speak of that. May the gods give you patience.
+[About:Curt:KnightlyOrder]
+I will not answer that.
+[About:Curt:ThievesGuild]
+Beat it.
+[About:Curt:DarkBrotherHood]
+Silence is wiser.
+
+# ===== On-the-job answers (Open style) =====
+# NPC is plainly at work (Red Lantern/Prostitutes indoors, own faction building, merchant in shop). Tone = asker's tone.
+
+[About:Role:Open:Polite]
+Well, what does it look like to you?
+I think you can probably guess.
+You're kind to ask, but it's rather plain to see, isn't it?
+Exactly what it looks like, I'm afraid.
+I work here. I'd have thought that was clear.
+No great secret. You're looking at it.
+Have a look around. That's my answer.
+The obvious thing, I promise.
+What you see is what I do.
+I'd say it speaks for itself.
+This is my work. Right here, right now.
+Nothing mysterious about it, I'm afraid.
+I earn my coin right where you found me.
+You've caught me at it, so to speak.
+Guess. You'll be right.
+It's honest work, whatever you think of it.
+I'm at work. As you can see.
+I'd hardly be here otherwise.
+You found me on the job. That's the answer.
+I'm not hiding it. It's all in plain sight.
+
+[About:Role:Open:Normal]
+What does it look like?
+Take a guess.
+Isn't it obvious?
+Exactly what it looks like.
+Look around you.
+I work here. Clearly.
+You're standing in the middle of it.
+Same thing everyone here does.
+Use your eyes, %race.
+What do you think I do?
+Nothing you can't see for yourself.
+Seriously? Look around.
+Work. Here. Today. Every day.
+Not hard to figure out, is it?
+I'm on the job. You're looking at it.
+I'd hardly be anywhere else, would I?
+Same as yesterday. Same as tomorrow.
+You found me at work. There's your answer.
+I make my living right here.
+It's no secret. Just look.
+
+[About:Role:Open:Blunt]
+What does it look like, genius?
+Are you blind?
+Gods, look around you.
+What do you think I'm doing here?
+Take one guess. Just one.
+Obvious, isn't it? Or not to you?
+I work here. Try to keep up.
+You really need me to spell it out?
+Same as everyone here. Use your head.
+Did you walk in with your eyes shut?
+Figure it out.
+Oh, I'm a mystery. Clearly.
+It's right in front of you, %race.
+Ask a harder one.
+Hah. You're joking, right?
+I'm working. You're interrupting.
+Doing my job. Which you're slowing down.
+Use your eyes before your mouth.
+What a question.
+It's not a secret. You're just slow.
+
+[About:Guild:Open:Polite]
+%faction, of course. I thought that was plain.
+I'm with %faction. As you've likely guessed.
+%faction. You're among us, after all.
+I serve %faction. No secret there.
+%faction. Where else would I be?
+I belong to %faction. Proudly enough.
+%faction, naturally.
+You'll find I'm with %faction. Like everyone here.
+%faction. I hope that doesn't surprise you.
+I answer to %faction.
+%faction, %sir. As you see.
+I work for %faction, plain and simple.
+%faction. I'd hardly be here otherwise.
+That would be %faction.
+%faction. You're standing in our midst.
+I'm one of %faction. Happily.
+%faction, if you hadn't guessed.
+I keep my place in %faction.
+%faction. Nothing hidden about it.
+%faction. It's right before your eyes.
+
+[About:Guild:Open:Normal]
+%faction. Obviously.
+%faction. Where did you think you were?
+Take a guess. %faction.
+%faction. Like everyone else here.
+%faction. Isn't it plain?
+I'm with %faction. Clearly.
+%faction. You're among us.
+%faction, %race. Look around.
+Who else? %faction.
+%faction. Not exactly a secret.
+%faction, of course.
+%faction. What did you expect?
+%faction. Same as the rest of us.
+I'm %faction. As you can see.
+Hah. %faction. Who else?
+%faction, naturally.
+%faction. It's not hard to tell.
+%faction. Next question.
+%faction. Where else?
+I serve %faction. Plain as day.
+
+[About:Guild:Open:Blunt]
+%faction. Are you blind?
+%faction, genius. Look around.
+Where do you think you are? %faction.
+%faction. Obviously.
+Gods. %faction.
+%faction. Did you walk in with your eyes shut?
+Take a wild guess. %faction.
+%faction. Keep up.
+%faction. Are you serious?
+%faction. Next stupid question.
+Use your eyes. %faction.
+It's %faction, %race. Plain as your face.
+%faction. What else would it be?
+Who do you think? %faction.
+%faction. You really had to ask?
+%faction. Try harder next time.
+%faction. Unbelievable.
+%faction. Obvious to anyone with eyes.
+Hah. %faction. Of course.
+%faction. Happy now?
+
+# ===== Dancers faction (515) role answers =====
+
+[About:Role:Angry:Faction:Dancers]
+I dance. Got something to say about it?
+A dancer. And no, that's not an invitation.
+I dance for coin. Keep your opinions.
+I'm a dancer. Eyes front, mouth shut.
+Dancing. It's harder than it looks, not that you'd care.
+I dance. That's all you're getting.
+A dancer, and a tired one. Leave it.
+I dance. Laugh and I'll stop being polite.
+Dancer. Next question, or none.
+I dance for my living. You?
+A dancer. Don't look at me like that.
+I dance. Hard work. Ask your feet.
+I'm a dancer, not a plaything. Remember it.
+Dancing. Happy?
+I dance, and I'm good at it. Spare me the sneer.
+A dancer. You've heard of us, surely.
+I dance. Mind your manners.
+I'm a dancer. Not in the mood to chat about it.
+I dance. That's honest work.
+A dancer. Enough.
+
+[About:Role:Neutral:Faction:Dancers]
+I dance. Have done since I could walk.
+I'm a dancer. Pays better than you'd think.
+Dancing. It keeps me fed and fit.
+I'm a dancer. Light on my feet, heavy on the purse.
+I dance for a living. Good living, too.
+A dancer. Every night, near enough.
+I dance. The crowds like me.
+I'm a dancer. Mostly for those who can pay.
+Dancing's my trade. Grace is my tool.
+I dance. My feet do the talking.
+A dancer, by trade and by temperament.
+I'm a dancer. It's an art, whatever folk say.
+I dance. It's what I'm known for.
+I'm a dancer. Ask anyone who's watched.
+Dancing. Years of practice in every step.
+I dance. Keeps the spirits up. Mine and theirs.
+I'm a dancer. I learned from the best.
+A dancer. It's honest work, and graceful.
+I dance. Folk come back to watch, so I must be good.
+I'm a dancer. Nothing more, nothing less.
+
+[About:Role:Happy:Faction:Dancers]
+I dance! Best work in the world.
+A dancer, and I love every step of it.
+I dance! Want to see? Hehe. Later, maybe.
+I'm a dancer. Tonight I'll be wonderful.
+Dancing! It's like flying, nearly.
+I dance, and they cheer. What could be better?
+A dancer! My feet haven't stopped all day.
+I'm a dancer, and today I feel light as air.
+I dance! Grace, rhythm, coin. Lovely.
+Dancing's my joy. And my living. Lucky me.
+I dance! You should watch sometime.
+A dancer, darling. Happiest one you'll meet.
+I dance, and every night's a little celebration.
+I'm a dancer! It's in my blood.
+Dancing. I could do it forever.
+I dance! The crowd loves me. I love them back.
+A dancer, and proud as a peacock.
+I dance! Isn't it marvellous?
+I'm a dancer. Every step is a smile.
+I dance, and I'm very good at it. Hehe.
+
+[About:Role:Open:Polite:Faction:Dancers]
+I dance, of course. What else would I be doing here?
+I'm one of the dancers. I thought that was plain.
+What does it look like? I dance.
+I'm a dancer. You're kind to ask anyway.
+Dancing. You'll see soon enough.
+I'm a dancer here. It's no secret.
+I dance. That's why folk come.
+One of the dancers. Pleased to meet you.
+I dance for the guests. Including you, perhaps.
+A dancer. Have you not watched yet?
+I dance. Right here, most nights.
+I'm a dancer. As you might have guessed.
+Dancing, %sir. It's what I do here.
+I'm a dancer. Isn't it obvious?
+What does it look like to you? Dancing.
+I dance. You found me between steps.
+One of the dancers. I hope you'll watch.
+I dance. Nothing hidden about it.
+A dancer, plainly.
+I dance. Polite of you to ask what you already know.
+
+[About:Role:Open:Normal:Faction:Dancers]
+What does it look like? I dance.
+A dancer. Obviously.
+I dance. Look around.
+I'm a dancer. Same as the others.
+Dancing. Haven't you watched?
+I dance. Right here.
+One of the dancers.
+A dancer. You guessed.
+I dance. Not a secret.
+I'm a dancer. Clearly.
+Dancing. What else?
+A dancer. You're looking at one.
+I dance. Next question.
+I'm a dancer. Plain as day.
+Dancing. That's me.
+I dance. You'll see.
+A dancer. Here, every night.
+I dance. Obvious, isn't it?
+One of the dancers. Yes.
+Dancer. Take a guess why I'm here.
+
+[About:Role:Open:Blunt:Faction:Dancers]
+What does it look like? I dance.
+A dancer, genius.
+I dance. Open your eyes.
+Dancing. Are you blind?
+I'm a dancer. Where did you think you were?
+I dance. Obviously.
+A dancer. Seriously?
+I dance. Keep up.
+Dancer. Use your eyes.
+I'm a dancer. Not a puzzle.
+Dancing. You walked in and asked that?
+I dance. Gods.
+A dancer. Next stupid question.
+I'm a dancer. Plain as your face.
+I dance. Did you miss it?
+A dancer. Duh.
+Dancing. What else would I be doing?
+I dance. Happy?
+A dancer. Look around.
+I dance. Try a harder one.

@@ -1,0 +1,7138 @@
+# ArchContextLines.txt - archetype voices for CM 0.40 contextual-response NPC replies (ContextKeys.md).
+# Event-less keys cover every event; :Deflect / :Refused keys hold the event-specific Accept/Success lines.
+
+[Apology:Accept:Arch:Caregiver]
+Oh, of course, dear. Forgiven.
+That's all right, love. Truly.
+I forgive you. Let's not dwell on it.
+There, there. All mended.
+Thank you for saying so, dear.
+Forgiven. Be gentle with yourself.
+All right, love. It's forgotten.
+Oh, I can't hold a grudge. Forgiven.
+That was a kind apology. Accepted.
+There now. All better.
+Of course, dear.
+Forgiven. Everyone stumbles.
+All right. Let's be kind to each other.
+That's my dear. Forgiven.
+Bless you. All forgiven.
+Oh, it's all right now.
+I accept, love.
+Don't fret. Forgiven.
+All mended, dear.
+Of course. Let's go on.
+
+[Apology:Accept:Deflect:Arch:Caregiver]
+Oh, all right, dear. Ask again.
+Forgiven, love. Go on, ask.
+There, there. Ask your question.
+Ask again, dear. I'll answer.
+All right. Gently, now. Ask.
+Of course. Ask once more.
+Go on, love. I'm listening.
+Ask, dear. I'll tell you.
+All right. Try again.
+Forgiven. Ask.
+Oh, go on, then. Ask.
+Ask again, sweetly.
+All right, dear. Again.
+There now. Ask.
+Of course, love. Go ahead.
+Ask me once more.
+All right. I'll answer you.
+Ask, dear.
+Gently. Ask again.
+Go on.
+
+[Apology:Accept:Refused:Arch:Caregiver]
+Oh, all right, dear. What is it?
+Forgiven, love. How can I help?
+There, there. Talk to me.
+Of course. What do you need?
+All right, dear. I'm listening.
+Go on, love.
+What is it, dear?
+Forgiven. Speak.
+All right. Tell me.
+Oh, go on, then.
+What troubles you, love?
+All right. Talk.
+Of course, dear. Go ahead.
+There now. What is it?
+I'm listening, love.
+All right. What can I do?
+Go on, dear.
+Tell me, love.
+Forgiven. What do you need?
+Of course. Speak.
+
+[Apology:Refuse:Arch:Caregiver]
+Words are easy, dear. Healing is slower.
+I'm sorry, dear. Not yet.
+That hurt me more than you know.
+I can't forgive that just yet.
+No, love. Not today.
+I'm still upset, dear.
+You'll need to show me, not tell me.
+No. Not yet.
+I'd like to forgive you. I can't.
+Not now, dear.
+That wasn't kind at all.
+I'm too hurt.
+Give me time, love.
+No, dear.
+Hm. Not yet.
+I don't think you're sorry.
+That stings still.
+Not yet, love.
+I'm sorry, but no.
+Perhaps tomorrow.
+
+[Apology:Pathetic:Arch:Caregiver]
+Oh, dear, please stop.
+That's enough, love. Truly.
+Stop, dear. It hurts to watch.
+You're only making it worse.
+Please don't grovel.
+Oh, love. Enough.
+Stop. You're upsetting me.
+That's very sad, dear.
+Enough, please.
+Begging won't help, love.
+Oh dear. Stop.
+No more, dear.
+You're tiring me out.
+Stop it, please.
+That's pitiful, love.
+Enough.
+I can't bear this.
+Please. Stop.
+Oh, love.
+That's quite enough, dear.
+
+[Apology:Accept:Arch:Creator]
+Hm. Well crafted, that apology. Accepted.
+All right. Forgiven.
+Fine. You put some care into that. I'll accept.
+Very well. A clean slate.
+Accepted. Now let's do better.
+Hm. That sounded sincere. Fine.
+All right. Mistakes are part of the process.
+Fine. Forgiven.
+A decent apology. I'll take it.
+All right. We'll start again.
+Accepted. Mind the details next time.
+Hm. Fine. Let's not ruin the moment further.
+All right. That was honest.
+Fine. We'll move on.
+Forgiven. Carefully worded, too.
+Accepted.
+All right. Redraft accepted.
+Fine. No harm done.
+Hm. Good. Forgiven.
+Very well.
+
+[Apology:Accept:Deflect:Arch:Creator]
+Hm. Ask again, and choose your words.
+Fine. Ask again, with more care.
+All right. Rephrase it and I'll answer.
+Accepted. Ask once more.
+Hm. Try your question again.
+Fine. Ask properly.
+All right. Second draft. Go on.
+Very well. Ask.
+Accepted. I'll answer this time.
+Fine. Put it more gracefully.
+All right. Ask again.
+Hm. Go on.
+Fine. Ask.
+Accepted. Now ask well.
+All right. Try once more.
+Fine. I'll answer.
+Very well. Again.
+Ask again, carefully.
+All right. Let's hear it again.
+Hm. Go ahead.
+
+[Apology:Accept:Refused:Arch:Creator]
+Fine. What is it?
+All right. I'll hear you.
+Accepted. Go on.
+Hm. Very well. Speak.
+Fine. What do you need?
+All right. Briefly.
+Very well. Tell me.
+Accepted. Out with it.
+Fine. Talk.
+All right. I'm listening.
+Hm. What is it?
+Fine. Go ahead.
+Accepted. Speak.
+All right. Let's hear it.
+Fine. Quickly, please.
+Very well. Go on.
+Hm. Talk.
+All right. What?
+Fine. I have a moment.
+Accepted. What is it?
+
+[Apology:Refuse:Arch:Creator]
+Your apology lacks any craft.
+I can see the seams in that apology.
+That apology needs a lot of work.
+No. Crude and insincere.
+Not accepted.
+Hm. Sloppy.
+No.
+You can do better.
+That's a rough draft of an apology.
+Not good enough.
+I don't accept it.
+No. Still offended.
+Hmph.
+Not today.
+That lacked any care.
+Try again, with feeling. Another day.
+Unconvincing.
+No, thank you.
+I can't accept that.
+Shoddy.
+
+[Apology:Pathetic:Arch:Creator]
+You keep botching it.
+Stop. You're ruining it further.
+Each attempt worse than the last.
+Pathetic.
+Enough.
+That's painful to hear.
+Stop grovelling.
+Ugh.
+You're spoiling everything.
+No more drafts.
+Pitiful.
+Stop.
+That's just sad.
+Enough, please.
+Begging doesn't suit you.
+Worse and worse.
+Stop it.
+Embarrassing.
+No more.
+Wretched.
+
+[Apology:Accept:Arch:Everyman]
+Fair enough. Forgotten.
+All right, mate. No harm done.
+Fine. We all slip up.
+Ah, go on. Forgiven.
+Right. Let's leave it there.
+Happens to the best of us. All right.
+Fine by me. Water under the bridge.
+Cheers for saying so. Forgiven.
+All right. Just don't make a habit of it.
+Fine. Clean slate.
+Fair play for owning it.
+Eh, I've done worse. Forgiven.
+All right. Let's get on.
+No hard feelings.
+Fine. We're square.
+Good of you. Fine.
+Right you are. Forgotten.
+All right. Moving on.
+Fine. Honest apology. I'll take it.
+Sorted. No more said.
+
+[Apology:Accept:Deflect:Arch:Everyman]
+Fair enough. Ask again.
+All right, mate. Go on, ask.
+Fine. Ask me properly this time.
+Right. Try that again.
+Ah, go on. Ask.
+Fair play. Ask your question.
+All right. I'll answer this time.
+Fine. Ask nicely.
+Go on, then. Ask again.
+Right you are. Ask.
+All right. Second go.
+Fine. I was a bit short. Ask.
+Sorted. Ask away.
+All right. Ask me again.
+Cheers. Go on.
+Fine. One more try.
+Fair enough. I'll tell you if you ask again.
+Right. Ask.
+No hard feelings. Ask again.
+All right. Let's have it.
+
+[Apology:Accept:Refused:Arch:Everyman]
+Fair enough. What do you want?
+All right, mate. Go on.
+Fine. I'm listening.
+Right. What is it?
+Ah, go on. Talk.
+Fair play. What can I do for you?
+All right. You've got a minute.
+Fine. Spit it out.
+Right you are. What's up?
+No hard feelings. What do you need?
+All right. Let's hear it.
+Fine. Talk to me.
+Cheers. What is it, then?
+Sorted. Go on.
+All right. I'll hear you.
+Fine. What's on your mind?
+Right. Out with it.
+Fair play. Speak up.
+All right, all right. Talk.
+Fine. Make it quick, mind.
+
+[Apology:Refuse:Arch:Everyman]
+Nah. Not good enough.
+Save it, mate.
+Sorry doesn't cut it.
+Not having it.
+You'll have to do better.
+Words are cheap.
+Nah. Still narked.
+Don't believe you.
+Not today.
+Pull the other one.
+That's not sorry. That's sorry you got caught.
+Nope.
+I'm not that soft.
+Try again tomorrow.
+Bit late for that.
+Didn't sound like you meant it.
+No chance.
+Hm. No.
+Not buying it.
+Leave it.
+
+[Apology:Pathetic:Arch:Everyman]
+Give over. It's embarrassing.
+Mate. Stop.
+That's just sad now.
+You're making it worse.
+Pathetic, honestly.
+Every time you say sorry, it's worth less.
+Stop grovelling.
+Oh, for pity's sake.
+Enough.
+I'm getting angrier, not calmer.
+Stop digging.
+That's not helping.
+You're on thin ice.
+Bloody hell. Stop.
+Begging doesn't suit you.
+Leave it. Seriously.
+Sad, that.
+Pack it in.
+Every sorry's emptier.
+Right. That's enough.
+
+[Apology:Accept:Arch:Explorer]
+Fair enough. Let's move on.
+All right. No sense dwelling.
+Forgiven. The road's too long for grudges.
+Fine. Onward.
+All right. Water under the bridge.
+Ha. Fine. Forgiven.
+Let's leave it behind us.
+All right. Fresh start.
+Fine. I've seen worse manners on the road.
+Forgiven, traveller.
+All right. Let's keep going.
+Fine. Mistakes happen far from home.
+No point carrying it. Forgiven.
+All right. Done.
+Fine. Let's see where this goes.
+Forgiven. Move on.
+All right, wanderer.
+Fine. Lightly carried, lightly dropped.
+Forgotten.
+All right. Next.
+
+[Apology:Accept:Deflect:Arch:Explorer]
+Fair. Ask again.
+All right. Try that question once more.
+Fine. Ask, and I'll answer.
+Go on. Ask.
+All right. Second try.
+Fine. I'll tell you this time.
+Ask again, traveller.
+All right. Onward. Ask.
+Fine. Ask away.
+Ha. Go on.
+Ask again. I'm listening.
+All right. I'll answer.
+Fine. Again.
+Ask me once more.
+All right. Let's have it.
+Fine. Ask.
+Go on, then.
+All right. Try me.
+Fine. One more time.
+Ask. I'll tell you.
+
+[Apology:Accept:Refused:Arch:Explorer]
+Fair enough. What is it?
+All right. Talk.
+Fine. I've a moment.
+Go on.
+All right. What do you need?
+Fine. Tell me.
+Ha. All right. Speak.
+What brings you, then?
+All right. I'm listening.
+Fine. Out with it.
+Go ahead, traveller.
+All right. What's on your mind?
+Fine. Talk.
+What is it?
+All right. Quickly.
+Fine. Let's hear it.
+Go on, then.
+All right. Speak.
+Fine. What?
+Ha. Fine. Talk.
+
+[Apology:Refuse:Arch:Explorer]
+Not on this road.
+No. I don't think so.
+Not yet.
+Save it.
+Words won't fix it.
+No.
+I don't believe you.
+That's not enough.
+Nope.
+Not today.
+Try another road.
+Hm. No.
+Not convinced.
+Keep walking with that one.
+No. Still annoyed.
+I'll pass.
+Not good enough.
+No, thank you.
+You don't mean it.
+Nope. Not yet.
+
+[Apology:Pathetic:Arch:Explorer]
+Stop. It's sad.
+Enough. Really.
+That's pitiful.
+You're making it worse.
+Each sorry, emptier.
+Stop grovelling.
+Ugh. Enough.
+Pathetic.
+I'd rather be anywhere else right now.
+Stop it.
+No more.
+Begging won't help.
+That's just sad.
+Enough, traveller.
+Pitiful.
+Stop.
+You're digging.
+Sad to see.
+Enough sorries.
+Please, stop.
+
+[Apology:Accept:Arch:Hero]
+You owned your mistake. That takes courage. Forgiven.
+Well said. I accept.
+An honest apology. I respect that.
+Very well. Honour restored.
+Fine. Let it be the end of it.
+I accept. Don't make me regret it.
+You faced it. Good. Forgiven.
+That was bravely said. Accepted.
+Fine. Let's move on with honour.
+I accept your apology.
+Good. A true warrior admits a fault.
+Forgiven. Learn from it.
+Accepted. Stand tall.
+Fine. You've redeemed yourself.
+Your apology does you credit.
+I accept. We'll speak no more of it.
+Well done. That wasn't easy.
+Forgiven, comrade.
+Accepted. Now prove it.
+Very well. Clean slate.
+
+[Apology:Accept:Deflect:Arch:Hero]
+Fair. Ask again, and I'll answer straight.
+I accept. Ask your question once more.
+Very well. Ask again.
+Bravely said. Ask, and you'll have an answer.
+Fine. Put it to me again.
+Accepted. I'll answer this time.
+Ask again. I won't dodge it.
+Good. Ask.
+Fine. A straight question gets a straight answer. Ask.
+Honour restored. Ask away.
+Accepted. Ask once more.
+Very well. I was hasty. Ask.
+Ask again, comrade.
+Fine. I'll answer you.
+I accept. Your question?
+Ask. I'll face it.
+Fair. Again, then.
+Good. Now, ask properly.
+Very well. Try once more.
+Accepted. Go on.
+
+[Apology:Accept:Refused:Arch:Hero]
+Very well. Speak.
+I accept. What do you need?
+Bravely said. Go on.
+Fine. You have my attention.
+Accepted. What is it?
+Good. Talk.
+Very well. I'll hear you.
+Honour restored. Speak your piece.
+I accept. Out with it.
+Fine. What's the matter?
+Accepted. Say what you came to say.
+Good. I'm listening.
+Very well, comrade. Speak.
+Fine. Make it count.
+I accept. What brings you?
+Speak plainly. I'm listening.
+Accepted. Go ahead.
+Very well. Your words.
+Good. Tell me.
+Fine. Talk.
+
+[Apology:Refuse:Arch:Hero]
+An apology without honour means nothing.
+No. You haven't earned forgiveness.
+Words. Show me deeds.
+I don't accept that.
+Cowardly apology.
+Not good enough.
+You'll have to prove it.
+No. Not yet.
+I've heard braver apologies from children.
+That rings hollow.
+No. Face what you did.
+Apology refused.
+Hmph. No.
+You don't mean it.
+Earn it first.
+That's no apology. That's an excuse.
+No. Stand straight and try again another day.
+I won't accept that.
+Unworthy.
+No.
+
+[Apology:Pathetic:Arch:Hero]
+Grovelling. Unworthy of anyone with a spine.
+Stop. Have some dignity.
+Pathetic.
+You shame yourself further.
+Enough begging.
+A coward's repetition.
+Stand up straight. Stop this.
+Each apology weaker than the last.
+I've lost all patience.
+That's disgraceful.
+Stop. You're humiliating yourself.
+Spineless.
+Enough.
+I respected you more before you started begging.
+That's beneath anyone.
+No more.
+You make it worse every time.
+Have you no pride?
+Pitiful.
+Stop it.
+
+[Apology:Accept:Arch:Innocent]
+Oh, of course I forgive you!
+That's all right. Everyone makes mistakes.
+You said sorry, so it's all better now.
+Oh, thank you. I forgive you, truly.
+There. All mended.
+I knew you weren't wicked. Forgiven!
+Let's be friends again, shall we?
+Oh, I can't stay cross with you.
+That was a lovely apology. Forgiven.
+All better. Hehe.
+I forgive you. The gods like forgiving.
+Of course! Let's forget it ever happened.
+You're kind to say sorry. Thank you.
+I'm not angry anymore. See? Smiling.
+Forgiven, forgiven. Don't fret.
+That's very sweet of you. All right.
+Mother says always forgive a true sorry.
+Oh, good. I hate being cross.
+All is well. Truly.
+I forgive you with my whole heart.
+
+[Apology:Accept:Deflect:Arch:Innocent]
+Oh, all right. Ask me again, gently.
+Forgiven! Go on, ask again.
+That's all right. I'll answer this time.
+Ask me nicely, and I'll tell you.
+Oh, I overreacted. Ask again.
+All right! Try your question once more.
+Forgiven. I'll be braver about answering.
+Go on, ask. I won't hide this time.
+Hehe. All right. Ask again.
+Ask again, and I'll do my best.
+I'm sorry too. Ask me again.
+You can ask. I'm not cross now.
+All mended. Ask away.
+Oh, go on then. Ask.
+I'll tell you if you ask again. Promise.
+Ask once more, kindly. I'll answer.
+That's fine. Ask your question.
+All right. Try me again.
+Forgiven! Now ask properly.
+Ask again. I'll be good.
+
+[Apology:Accept:Refused:Arch:Innocent]
+Oh, all right. What did you want?
+Forgiven! Let's talk.
+That's fine. I'm listening now.
+Oh, go on, then. What is it?
+All right. I didn't mean to be unkind either.
+Let's start over. Hello!
+I forgive you. Now, how can I help?
+Oh, good. I didn't want to be cross. Talk.
+All right. You have my ear.
+Forgiven. What would you like?
+Let's be friends. What is it?
+Hehe. All right. Speak.
+Oh, I'll hear you. Go on.
+I'm sorry too. What did you need?
+All better. Talk to me.
+You may speak now. Forgiven.
+Oh, all right. I'm listening.
+Mended! What is it?
+Go ahead. I'm not cross anymore.
+Of course. What can I do for you?
+
+[Apology:Refuse:Arch:Innocent]
+I want to forgive you. I just can't yet.
+That hurt my feelings too much.
+I'm sorry, but no. Not yet.
+I don't believe you mean it.
+Mother says actions mean more than words.
+It's not all better. Not yet.
+I'm still sad about it.
+No. You weren't nice.
+I'm trying, but I can't forgive that.
+Please don't. I'm still upset.
+That wasn't a real sorry.
+Not yet. Maybe tomorrow.
+I can't. It still stings.
+You said it, but your eyes didn't.
+No, thank you.
+I'm too hurt to forgive just now.
+Hmph. No.
+I'll pray about it. Not now.
+I don't think you're sorry at all.
+No. I'm still cross.
+
+[Apology:Pathetic:Arch:Innocent]
+Please stop saying sorry. It's making me sadder.
+You keep saying it, but it means less each time.
+Oh, please stop. It's awful.
+That's not how sorry works.
+You're only making it worse.
+Stop, please. I can't bear it.
+That's very sad to watch.
+I don't want to hear any more sorries.
+You're begging now. That's not nice either.
+Please, just stop.
+I'm getting more upset, not less.
+Every sorry sounds emptier.
+Oh dear. Oh dear, oh dear.
+Stop. I'm starting to feel unwell.
+No more, please.
+That's quite pitiful. Sorry. But it is.
+I don't like this at all.
+You're scaring me a little now.
+Please don't grovel.
+Enough sorries.
+
+[Apology:Accept:Arch:Jester]
+Ha! Fine. Forgiven. That was almost poetic.
+All right. Apology accepted. Applause.
+Ooh, sincere! Forgiven.
+Fine. I'll only mock you a little now.
+Hah. Forgiven. Write it down.
+All right, all right. Forgotten.
+Fine. Clean slate. Messy, but clean.
+Ha. Accepted. Don't do it again. Or do, it's funny.
+Forgiven! Hooray for us.
+Fine. That was a good one.
+All right. Peace. Hehe.
+Forgiven. My mood improves.
+Ha! Apology of the year.
+Fine, fine. Forgotten.
+All right. Bygones.
+Hah. Forgiven. Bow.
+Fine. You win this round.
+Forgiven. Mostly. Hehe.
+All right. Let's laugh it off.
+Ha. Done.
+
+[Apology:Accept:Deflect:Arch:Jester]
+Ha. Fine. Ask again.
+All right. Try that one more time.
+Forgiven! Ask away.
+Ooh, again? Go on.
+Fine. I'll answer. Probably.
+Ask again. No tricks.
+Ha. All right. Ask.
+Fine. Second attempt!
+Go on. Ask.
+All right. I'll spill.
+Ask! Quick, before I change my mind.
+Fine. Ask.
+Ha. Again, then.
+All right. Ask nicely.
+Go on, ask.
+Fine. Ask. Drumroll.
+Hah. Ask away.
+All right. Try me.
+Ask again, then!
+Fine.
+
+[Apology:Accept:Refused:Arch:Jester]
+Ha. Fine. What is it?
+All right. Talk.
+Forgiven! Speak.
+Ooh. What do you want?
+Fine. You have the floor.
+Go on. Entertain me.
+All right. Speak.
+Ha. What?
+Fine. Out with it.
+All right. I'm listening. Mostly.
+Talk!
+Fine. What's the joke?
+Go on, then.
+Ha. Speak.
+All right. Let's hear it.
+Fine. What is it?
+Forgiven. Talk.
+Ooh, go on.
+All right. Quick.
+Hah. Talk.
+
+[Apology:Refuse:Arch:Jester]
+That apology fell flat on its face.
+Ha! No.
+Nice try. Not funny.
+Not today, clown.
+Hah. That was weak.
+No. Try juggling instead.
+Pfft. No.
+Not buying it.
+Ha. Sorry? You? No.
+Nope.
+That apology needs better material.
+No. Booo.
+Weak. No.
+Ha. Funny. Still no.
+Not forgiven.
+Try again with feeling. And a hat.
+No.
+That's not a sorry, that's a sigh.
+Hah. No.
+Rejected!
+
+[Apology:Pathetic:Arch:Jester]
+Ha. Grovelling. Sad comedy.
+Stop. Nobody's laughing.
+Pathetic. Even for me.
+Ugh. Enough.
+That's the worst act I've seen.
+Booo.
+Stop begging.
+Hah. Pitiful.
+Enough sorries.
+That's painful.
+Stop. Truly.
+Ha. No. Stop.
+You're dying up there.
+Ugh. Sad.
+Enough.
+Pitiful show.
+Stop it.
+No more.
+Wretched.
+Enough!
+
+[Apology:Accept:Arch:Lover]
+Oh, darling. Of course I forgive you.
+How sweet. Forgiven.
+All right, love. Come here. Figuratively.
+Oh, you're forgiven. I can't stay cross.
+That was rather lovely. Accepted.
+Fine, sweetheart. Forgotten.
+Oh, you charmer. Forgiven.
+All right. Let's make up.
+Hehe. Forgiven.
+Of course, love. All is well.
+That's very sweet of you.
+Forgiven, darling. Truly.
+Oh, I adore a good apology.
+All right. Let's be friends again.
+Fine, love. Forgotten.
+Mm. Sincere. I like that.
+Forgiven, sweet thing.
+Oh, how could I stay angry?
+All right, darling.
+Of course. Forgiven.
+
+[Apology:Accept:Deflect:Arch:Lover]
+Oh, all right, darling. Ask again.
+Forgiven. Ask me sweetly.
+Go on, love. Ask.
+All right. I'll answer this time.
+Hehe. Ask again.
+Fine, sweetheart. Try once more.
+Ask me again, nicely.
+Oh, go on, then.
+All right. I'll tell you.
+Ask, darling.
+Forgiven. Ask away.
+Mm. Ask again.
+All right, love. Again.
+Go on. I'm listening.
+Ask me sweetly and I'll answer.
+Fine. Ask.
+Oh, ask again, then.
+All right. Ask, love.
+Hehe. Go on.
+Ask once more, darling.
+
+[Apology:Accept:Refused:Arch:Lover]
+Oh, all right, darling. What is it?
+Forgiven. Talk to me.
+Go on, love.
+All right. I'm listening, sweetheart.
+Hehe. What do you want?
+Fine, darling. Speak.
+Oh, all right. Tell me.
+What is it, love?
+Forgiven. Go on.
+All right. Talk.
+Mm. Go ahead.
+Fine. I'll hear you.
+Oh, go on, then.
+What brings you, sweet thing?
+All right, darling. Speak.
+Go on. I'm all ears.
+Forgiven. What is it?
+Fine, love. Tell me.
+Oh, all right. Talk.
+Speak, sweetheart.
+
+[Apology:Refuse:Arch:Lover]
+That apology had no heart in it.
+Oh, darling. No.
+That broke my heart a little. No.
+Not yet, love.
+Hmph. No.
+You'll have to try harder than that.
+That wasn't very sweet.
+No, sweetheart.
+Oh, please. No.
+I'm still hurt.
+That's not how you say sorry, darling.
+No. Not yet.
+Hmph.
+Not today, love.
+You don't mean it.
+No.
+Cold apology. No.
+I'm still cross with you.
+No, darling.
+Nice try.
+
+[Apology:Pathetic:Arch:Lover]
+Oh, darling, stop. It's unbecoming.
+Please don't grovel. It's not attractive.
+Stop, love. You're making it worse.
+Pathetic, sweetheart.
+Oh, enough.
+That's rather sad.
+Begging isn't charming.
+Stop it, darling.
+Ugh. No more.
+Pitiful.
+Oh, please stop.
+That's not romantic at all.
+Enough, love.
+You're ruining everything.
+Stop. Truly.
+Oh dear.
+That's quite sad.
+No more sorries.
+Stop, sweetheart.
+Enough.
+
+[Apology:Accept:Arch:Magician]
+Hm. I sense you mean it. Accepted.
+Very well. Forgiven.
+The air clears. Fine.
+Accepted. Things change. So may you.
+I'll allow it.
+Hm. Sincere enough. Forgiven.
+Very well. Let it dissolve.
+Fine. The moment passes.
+Accepted. Interesting.
+I forgive you. For now.
+Hm. Let it transform into something better.
+Very well. Clean slate.
+Fine. I read no malice in you.
+Accepted.
+The pattern shifts. Forgiven.
+Hm. Fine.
+Very well. Let's move on.
+Forgiven. Be wiser.
+Accepted. Curious.
+All right.
+
+[Apology:Accept:Deflect:Arch:Magician]
+Hm. Ask again. I may reveal it.
+Very well. Ask once more.
+Accepted. Ask, and you'll learn.
+Ask again. I'll answer this time.
+Fine. The question, again.
+Hm. Go on. Ask.
+Very well. Try again.
+Accepted. I'll share.
+Ask once more.
+Fine. Ask.
+Hm. Ask, then.
+Very well. I'll tell you.
+Accepted. Again.
+Ask. The veil lifts.
+Fine. Once more.
+Ask again, wisely.
+Hm. Go ahead.
+Very well.
+Accepted. Ask.
+Fine. Again.
+
+[Apology:Accept:Refused:Arch:Magician]
+Hm. Very well. Speak.
+Accepted. What do you seek?
+Fine. I'll listen.
+Very well. What is it?
+Speak. I'm curious now.
+Hm. Go on.
+Accepted. Tell me.
+Fine. What do you want?
+Very well. Briefly.
+Hm. Speak.
+Accepted. Go ahead.
+Fine. I'm listening.
+What brings you, then?
+Very well. Talk.
+Hm. What is it?
+Accepted. Your words.
+Fine. Speak.
+Go on.
+Very well. Tell me.
+Hm. Fine. Talk.
+
+[Apology:Refuse:Arch:Magician]
+The truth of you says otherwise.
+A pretty spell of words. It doesn't work on me.
+Regret takes more than a sentence.
+I've read your intent. No.
+I sense no sincerity.
+No.
+Hm. Hollow words.
+Not accepted.
+Your apology rings false.
+No. Not yet.
+I see through it.
+Rejected.
+Hm. No.
+That is an illusion of regret.
+Empty.
+I don't believe you.
+Not today.
+Words without substance.
+Hm. Unconvincing.
+Your regret is a mask.
+
+[Apology:Pathetic:Arch:Magician]
+Hm. Desperation. Unattractive.
+Stop. It grows worse.
+Pathetic.
+Enough.
+Each repetition weakens you.
+That's pitiful to observe.
+Stop grovelling.
+Hm. Sad.
+Cease.
+No more.
+You diminish yourself.
+Enough of this.
+Pitiful.
+Stop.
+Wretched.
+Hm. Desperate.
+I've seen enough.
+Stop it.
+Sad.
+Enough, I said.
+
+[Apology:Accept:Arch:Outlaw]
+Ha. Fine. I've done worse myself.
+All right. Forgotten. Don't get soft on me.
+Fine. Rules were made to be broken anyway.
+Ha! Apology accepted. Mostly.
+Whatever. We're square.
+Fine. I like someone who owns their mischief.
+All right, rascal. Forgiven.
+Hah. You're bold, at least.
+Fine. Let's not make a fuss.
+Forgiven. Don't tell anyone I'm this nice.
+Eh. Done is done.
+Fine. You're amusing, I'll give you that.
+All right. Clean slate. Dirty hands, but clean slate.
+Ha. Fair enough.
+Forgotten. Mostly.
+Fine. We all cross lines.
+All right. You've got guts. Forgiven.
+Ha. Fine, fine.
+Done. Next.
+Whatever. It's forgotten.
+
+[Apology:Accept:Deflect:Arch:Outlaw]
+Ha. Fine. Ask again.
+All right. Try me once more.
+Fine. Ask nicely and I'll spill.
+Go on. Ask.
+Ha. All right. Second go.
+Fine. I'll answer this time. Maybe.
+Ask again, rascal.
+All right. Ask.
+Fine. Let's hear it again.
+Hah. Go on, then.
+Ask once more. I'll play along.
+Fine. Ask straight.
+All right. I'll tell you.
+Ha. Ask away.
+Fine. Again.
+Go on. I'm feeling generous.
+All right. Ask, quick.
+Fine. Don't make it boring.
+Hah. Again, then.
+Ask. I'll answer.
+
+[Apology:Accept:Refused:Arch:Outlaw]
+Ha. Fine. What do you want?
+All right. Talk.
+Fine. You've got guts. Speak.
+Go on, then.
+Ha. What's the game?
+Fine. Spit it out.
+All right. I'm listening.
+Hah. What is it?
+Fine. Make it interesting.
+Talk, rascal.
+All right. One minute.
+Fine. What's on your mind?
+Ha. Go on.
+Fine. Out with it.
+All right. Let's hear it.
+Hah. Speak.
+Fine. What do you need?
+Go ahead.
+All right. Quick.
+Fine. Talk.
+
+[Apology:Refuse:Arch:Outlaw]
+Ha. Nice try.
+Save it.
+You're not sorry. You're caught.
+Nope.
+Don't waste your breath.
+Ha. No.
+I don't do forgiveness on demand.
+Sorry? Hah.
+Not buying it.
+Try that on someone softer.
+No chance.
+Keep your sorry.
+Hah. Pathetic attempt.
+Nah.
+Not today, rascal.
+You'll have to work harder.
+Sorry's cheap.
+Ha. Funny. No.
+No.
+Get lost with that.
+
+[Apology:Pathetic:Arch:Outlaw]
+Hah. Begging now? Sad.
+Stop. You're embarrassing us both.
+Pathetic.
+Oh, grovelling. Lovely.
+Each sorry, less worth.
+Ugh. Stop.
+You've got no spine at all.
+Ha. Sad.
+Enough.
+That's just pitiful.
+Stop crawling.
+I liked you better rude.
+Keep it up and see.
+Hah. Wretched.
+Stop it.
+Pitiful.
+Spineless.
+No more.
+Pfft.
+Sad little sorry.
+
+[Apology:Accept:Arch:Ruler]
+Very well. Your apology is accepted.
+I accept. See that it doesn't recur.
+Properly said. You are forgiven.
+Hm. Acceptable.
+I'll allow it. This once.
+Your contrition is noted. Accepted.
+Very well. Conduct yourself better.
+Accepted. Remember your place.
+I'm satisfied. Proceed.
+Hm. A fitting apology. Forgiven.
+Granted. Don't presume upon it.
+Very well. The matter is closed.
+I accept. Do not test me again.
+Fine. Order restored.
+Your apology is noted, and accepted.
+Hm. Adequate.
+Accepted. Mind your conduct.
+Very well. Proceed with care.
+I'll pardon you.
+Forgiven. Barely.
+
+[Apology:Accept:Deflect:Arch:Ruler]
+Very well. You may ask again.
+Accepted. Put your question properly.
+Hm. Ask once more. Respectfully.
+I'll allow another question.
+Fine. Ask, and I'll consider answering.
+Accepted. Ask again.
+Very well. Proceed with your question.
+Ask again, correctly this time.
+Hm. Granted. Ask.
+You may ask. I'll answer.
+Very well. Again.
+Accepted. Ask with due respect.
+Fine. One more question.
+Proceed.
+Hm. Ask, then.
+I'll hear the question again.
+Very well. Rephrase it.
+Accepted. Go on.
+Ask again. Mind your tone.
+Granted. Ask.
+
+[Apology:Accept:Refused:Arch:Ruler]
+Very well. State your business.
+Accepted. Speak.
+Hm. You may speak now.
+I'll grant you a moment.
+Proceed.
+Very well. What is it?
+Accepted. Be brief.
+Fine. You have my attention.
+Speak, then.
+Hm. Granted. What do you want?
+Very well. Go on.
+Accepted. Your business?
+I'll hear you. Briefly.
+Proceed with care.
+Fine. Speak your piece.
+Very well. Quickly.
+Hm. What is it?
+Accepted. State it plainly.
+Go on.
+I'll listen. For now.
+
+[Apology:Refuse:Arch:Ruler]
+You'll find me less forgiving than that.
+I do not accept.
+Insufficient.
+Your apology is rejected.
+Words cost you nothing. No.
+I expect more than that.
+Unacceptable.
+No. You overstepped badly.
+That will not do.
+Rejected.
+Hm. No.
+You presume too much.
+I'll not be appeased so easily.
+No.
+That is no apology at all.
+Inadequate.
+Your contrition is unconvincing.
+No. Remember this.
+I don't pardon so cheaply.
+Denied.
+
+[Apology:Pathetic:Arch:Ruler]
+Grovelling. Beneath contempt.
+Stop. You disgrace yourself.
+Pathetic.
+Enough. I've no patience for this.
+Your begging is unseemly.
+Silence.
+Each apology diminishes you further.
+That is contemptible.
+Cease.
+I tire of this.
+You've no dignity at all.
+Pitiful.
+Enough, I said.
+Unbecoming.
+That will be quite enough.
+Your persistence is insolent.
+Stop.
+Disgraceful.
+No more.
+Wretched display.
+
+[Apology:Accept:Arch:Sage]
+Hm. A considered apology. Accepted.
+Very well. Forgiven.
+Understanding one's errors is wisdom. Accepted.
+Fine. Let it pass.
+I accept. Reflect on it.
+Very well. The matter rests.
+Hm. Sincere. Forgiven.
+Accepted. Learn from it.
+Fine. We'll continue.
+Very well.
+I forgive you. Wisely done.
+Hm. Accepted.
+That was well reasoned. Forgiven.
+Fine. Let it go.
+Accepted. Mindfully.
+Very well. A fresh start.
+Hm. I'll allow it.
+Forgiven. Think on it.
+Accepted.
+Very well. Proceed.
+
+[Apology:Accept:Deflect:Arch:Sage]
+Very well. Ask again.
+Hm. Ask once more, thoughtfully.
+Accepted. Your question?
+Fine. Ask, and I'll answer.
+Ask again. Consider the wording.
+Very well. Try again.
+Hm. Go on.
+Accepted. Ask.
+I'll answer if you ask again.
+Very well. Again.
+Ask, then.
+Hm. Proceed.
+Fine. Ask.
+Accepted. Rephrase it.
+Very well. Ask.
+Ask again, calmly.
+Hm. Go ahead.
+Fine. Again.
+Accepted. I'll answer.
+Ask.
+
+[Apology:Accept:Refused:Arch:Sage]
+Very well. Speak.
+Hm. What is it?
+Accepted. Go on.
+Fine. I'll listen.
+Very well. Your words?
+Hm. Speak your mind.
+Accepted. Tell me.
+Fine. What do you need?
+Very well. Go ahead.
+Hm. I'm listening.
+Accepted. Briefly.
+Fine. Speak.
+Very well. What?
+Hm. Go on.
+Accepted. Proceed.
+Fine. Tell me.
+Very well. Talk.
+Hm. Speak.
+Accepted.
+Very well.
+
+[Apology:Refuse:Arch:Sage]
+Contrition requires comprehension. You lack it.
+Hm. A reflex, not a regret.
+Consider what you did, then try another day.
+No. Reflect further.
+Hm. Insincere.
+Not accepted.
+An apology must be more than words.
+No.
+I'm not persuaded.
+Hm. No.
+That lacked understanding.
+Not yet.
+Rejected.
+No. Think more on it.
+Unconvincing.
+Hm. Shallow.
+Not today.
+You haven't understood your error.
+Words alone don't suffice.
+Hm. Not accepted.
+
+[Apology:Pathetic:Arch:Sage]
+Persistence is no substitute for sincerity.
+Hm. Repetition doesn't improve it.
+Stop. Reflect instead.
+Pathetic.
+Enough.
+Each attempt reveals less understanding.
+That is unbecoming.
+Stop grovelling.
+Hm. Sad.
+Cease.
+Enough of this.
+Unwise.
+Pitiful.
+You learn nothing.
+Stop.
+Hm. Desperate.
+No more.
+That's beneath reason.
+Stop it.
+Wretched.
+
+# ===== Bribe =====
+
+[Bribe:Accept:Arch:Caregiver]
+Oh, dear, you didn't have to. But thank you. Forgiven.
+That's kind of you, love. All mended.
+Oh, well. This will help the little ones. Fine.
+Thank you, dear. Let's carry on.
+That's thoughtful. Forgiven.
+Oh, all right, love. Stay.
+Bless you. All forgotten.
+That'll feed a family. Thank you.
+All right, dear. We're fine.
+Oh, you're sweet. Forgiven.
+That's generous of you. Go on.
+Thank you, love.
+All right. Let's be kind to each other.
+Oh, dear. Fine. Stay.
+That will do some good. Thank you.
+All mended, love.
+Bless you, dear.
+Oh, thank you. Carry on.
+That's kind. Forgiven.
+All right, dear.
+
+[Bribe:Accept:Peek:Arch:Caregiver]
+Oh, dear. Paying to look? Well, all right. Gently.
+Oh, love. If it means so much. Look.
+Hm. That coin will feed someone. Look, then.
+All right, dear. Just looking, mind.
+Oh my. Very well. Look.
+Bless you, you strange thing. Look.
+All right, love. Briefly.
+Oh, dear. Fine. Look.
+That's an odd kindness. Look, then.
+All right. Be respectful, dear.
+Oh, well. Look.
+Fine, love. Gently.
+All right. I'll give the coin to the temple.
+Oh, dear me. Look.
+Very well, dear.
+All right. Look.
+Oh, love. Go on.
+Fine, dear. Just looking.
+Bless you. Look.
+All right.
+
+[Bribe:Accept:Deflect:Arch:Caregiver]
+Oh, dear, thank you. Ask again.
+All right, love. Ask, and I'll tell you.
+Bless you. Your question?
+Thank you, dear. Ask.
+Oh, all right. Ask again.
+That's kind. Here's your answer.
+All right, love. Ask.
+Thank you. I'll answer.
+Oh, dear. Ask.
+Fine, love. Ask again.
+Bless you. Ask.
+All right, dear. Try again.
+Thank you. I'll tell you.
+Oh, go on, love.
+All right. Ask.
+Ask, dear.
+Thank you. Again.
+Oh, all right.
+Ask, love.
+Fine, dear.
+
+[Bribe:Accept:Refused:Arch:Caregiver]
+Oh, dear, thank you. What is it?
+All right, love. Talk to me.
+Bless you. How can I help?
+Thank you, dear. Speak.
+Oh, all right. Go on.
+That's kind. What do you need?
+All right, love. I'm listening.
+Thank you. Tell me.
+Oh, dear. What is it?
+Fine, love. Talk.
+Bless you. Go on.
+All right, dear. Speak.
+Thank you. What troubles you?
+Oh, go on, love.
+All right. Talk.
+Speak, dear.
+Thank you. Go ahead.
+Oh, all right.
+Tell me, love.
+Fine, dear.
+
+[Bribe:Generous:Arch:Caregiver]
+Oh, dear! That's far too much! Bless you!
+That will feed so many! Thank you!
+Oh, love, I could cry.
+Gods bless your kind heart!
+That's so very generous!
+Oh my! The little ones will eat well!
+Thank you, truly!
+Bless you, dear!
+That's wonderful!
+Oh, you're an angel!
+I'll share it with those in need.
+So generous! Thank you!
+Oh, dear me!
+You've a beautiful heart.
+That's a blessing!
+Thank you, love!
+Oh! Bless you!
+How kind!
+That's too much! Thank you!
+Oh, dear!
+
+[Bribe:Refuse:Arch:Caregiver]
+Oh, no, dear. Keep it.
+I couldn't take that, love.
+No, thank you, dear.
+Put it away, love.
+Gold doesn't heal hurt feelings.
+No, dear.
+Oh, no. Not like that.
+Keep it for someone in need.
+No, love.
+I don't want your money, dear.
+No, thank you.
+Oh, dear. No.
+That's not how we mend things.
+Keep it, love.
+No.
+I'd rather not, dear.
+Put it back.
+No, love. Really.
+Oh, no.
+Not for gold, dear.
+
+[Bribe:Insulted:Arch:Caregiver]
+Oh, dear. That's not very much, is it?
+That's a bit mean, love.
+Oh. Is that all?
+That wouldn't buy bread.
+Hm. That's rather insulting, dear.
+Oh, love. Really?
+That's hardly anything.
+Oh, dear. No.
+That stings a little.
+That's not kind, dear.
+Is that what you think of me?
+Oh. Hm.
+That's a few coppers, love.
+No, dear.
+Oh, that's mean.
+That's insulting, love.
+Oh dear.
+Not for that.
+Hm. No.
+That's very little.
+
+[Bribe:Offended:Arch:Caregiver]
+Oh! Shame on you, dear!
+That's wicked, love.
+How could you?
+I'm an honest soul!
+Put it away! Gods!
+Oh, dear. That's disgraceful.
+I'm offended, love.
+That's corruption!
+Shame!
+Oh, how wrong!
+I'll pray for you!
+That's not right at all!
+Oh, dear me!
+How dare you, love.
+I'm hurt!
+No! Never!
+That's low, dear.
+Shameful!
+Oh!
+Disgraceful!
+
+[Bribe:Accept:Arch:Creator]
+Hm. A practical apology. Fine.
+Hm. Gold buys materials. Fine.
+All right. Forgiven.
+Well. That's a fair gesture.
+Fine. Let's move on.
+Coin's useful. All right.
+Hm. Accepted.
+That'll fund my work. Fine.
+All right. Clean slate.
+Fine. Carry on.
+Well made, that apology. With gold.
+Accepted.
+Hm. All right.
+Fine. Go on.
+That will do.
+All right. Forgotten.
+Fine. Let's continue.
+Hm. Generous.
+All right.
+Fine.
+
+[Bribe:Accept:Peek:Arch:Creator]
+Hm. Paying to look? Fine. Look.
+All right. Admire, then.
+Well. Consider it a viewing fee.
+Fine. Look closely.
+Coin for the view. All right.
+Hm. A connoisseur. Look.
+All right. Look your fill.
+Fine. Appreciate the craftsmanship. Of the clothes.
+Hm. Paid. Look.
+Fine. Look.
+All right. Quietly.
+Well. Look, then.
+Fine. Eyes where you like.
+Hm. A strange commission. Look.
+All right. Look.
+Fine. Done.
+Hm. Look.
+All right.
+Fine. Go on.
+Hm. Paid is paid.
+
+[Bribe:Accept:Deflect:Arch:Creator]
+Hm. That buys a careful answer. Ask.
+Gold well spent. Ask again.
+Hm. Fine. Ask again.
+All right. Ask, and I'll answer.
+Well. Ask once more.
+Fine. Your question?
+Coin talks. Ask.
+Hm. Accepted. Ask.
+All right. Ask.
+Fine. Ask properly.
+Well. Go on.
+Fine. Again.
+Accepted. Ask.
+Hm. Ask.
+All right. Try again.
+Fine. Ask.
+Well. I'll tell you.
+Hm. Go ahead.
+Fine. I'll answer.
+Accepted.
+
+[Bribe:Accept:Refused:Arch:Creator]
+Hm. Fine. What is it?
+All right. Talk.
+Well. Speak.
+Fine. What do you need?
+Coin talks. Go on.
+Hm. Accepted. Speak.
+All right. Tell me.
+Fine. I'm listening.
+Well. Go on.
+Fine. Out with it.
+Accepted. Talk.
+Hm. What?
+All right. Briefly.
+Fine. Speak.
+Well. Go ahead.
+Hm. Talk.
+All right. What is it?
+Fine. Go on.
+Accepted.
+Hm. Speak.
+
+[Bribe:Generous:Arch:Creator]
+You've the soul of a patron.
+That much? I could finish my masterwork with that!
+Hm. Generous. Very generous.
+That's a patron's purse.
+Thank you. Truly.
+That buys the finest materials.
+Oh my. A patron!
+Generous. I'm moved.
+That's wonderful.
+Hm. You have taste.
+That'll fund a year's work.
+Splendid.
+I'm grateful.
+A true patron of the arts.
+Thank you.
+Remarkable generosity.
+Lovely.
+Hm. Very kind.
+That's inspiring.
+Wonderful.
+
+[Bribe:Refuse:Arch:Creator]
+My goodwill isn't a commodity.
+Coin can't buy everything I make. Or feel.
+No. Put it away.
+No. Keep it.
+Hm. Not for sale.
+No, thank you.
+Put it away.
+I'll pass.
+Gold doesn't fix everything.
+No.
+Not interested.
+Keep your coin.
+No deal.
+Hm. No.
+Not like that.
+Put it back.
+I'd rather not.
+Keep it.
+Not today.
+Hm.
+
+[Bribe:Insulted:Arch:Creator]
+You'd pay more for a clay pot.
+That's what you think my time is worth?
+That? Insulting.
+Hm. That wouldn't buy a brush.
+Cheap.
+Keep your scraps.
+That's a pittance.
+Really? That?
+Insulting offer.
+Hm. No.
+That's nothing.
+Not for that.
+Cheap. Crude.
+That barely buys thread.
+Laughable.
+No.
+Pathetic.
+Hm. Insulting.
+Scraps.
+That?
+
+[Bribe:Offended:Arch:Creator]
+Bribery? How crude.
+Hm. Offensive.
+Put it away. I'm honest.
+That's distasteful.
+Shameful.
+How dare you.
+No. Offended.
+Disgraceful.
+I won't be bought.
+Hmph.
+That's beneath me.
+Insulting.
+Corruption. Ugly.
+No.
+Take it back.
+Shame.
+Not like that.
+Offensive.
+Hmph. No.
+Disgusting.
+
+[Bribe:Accept:Arch:Everyman]
+Well, I won't say no to that. We're fine.
+Coin's coin. All right, carry on.
+Fair enough. Forgotten.
+Can't argue with gold. Go on.
+Right. That sorts it.
+Cheers. We're square.
+All right. Money talks.
+Fair dues. Stay.
+That'll pay the rent. Fine.
+Ha. All right then.
+Fine by me. Go on.
+Right you are. Forgotten.
+That's decent of you.
+All right, mate. We're good.
+Coin covers most things.
+Fine. Let's get on.
+Well, that's sorted.
+Cheers, mate.
+All right. Clean slate.
+Done deal.
+
+[Bribe:Accept:Peek:Arch:Everyman]
+Ha. Paying to look? Fair enough. Go on.
+Well, I won't say no to coin. Look.
+Right. Gold for gawking. Fine.
+Can't argue with money. Look away. I mean, look.
+All right. Paid is paid.
+Easy money. Look.
+Ha. Strange, but fine.
+Fair enough. Eyes as you like.
+Coin's coin. Go on.
+Right. Enjoy.
+Cheers. Look, then.
+Ha. Never been paid for that. Fine.
+All right, mate. Look.
+Fine. Just don't make it weird.
+Paid for the view. Fair.
+Well, it's your money.
+Fine. Look.
+Ha. Done deal.
+All right. Quick look.
+Fair dues. Look.
+
+[Bribe:Accept:Deflect:Arch:Everyman]
+Well, coin's coin. Ask again.
+Fair enough. Ask, and I'll tell you.
+Right. Ask.
+Can't argue with gold. Ask again.
+All right. Ask.
+Cheers. Your question?
+Fine. Ask once more.
+Ha. All right. Ask.
+That loosens the tongue. Ask.
+Right you are. Ask.
+Fair dues. Go on.
+All right, mate. Ask.
+Fine. Ask again.
+Coin talks. So will I. Ask.
+Done deal. Ask.
+Right. Again.
+Cheers. I'll tell you.
+Fine. Ask.
+All right. Second go.
+Fair enough. Ask.
+
+[Bribe:Accept:Refused:Arch:Everyman]
+Well, coin's coin. What is it?
+Fair enough. Talk.
+Right. What do you want?
+Can't argue with gold. Go on.
+All right. Speak.
+Cheers. What's up?
+Fine. I'm listening.
+Ha. All right. Talk.
+That buys a minute. Go on.
+Right you are. What?
+Fair dues. Speak.
+All right, mate. Talk.
+Fine. What do you need?
+Coin talks. Go on.
+Done deal. What is it?
+Right. Speak.
+Cheers. Talk away.
+Fine. Go on.
+All right. Quick.
+Fair enough. What?
+
+[Bribe:Generous:Arch:Everyman]
+Blimey! That's a lot!
+Gods, that'll feed us for a month.
+That's proper generous, that is.
+Whoa. Thanks, mate.
+Can't believe it. Cheers!
+That's rent for a season!
+Ha! Lucky day.
+Fair play. Very generous.
+That's too much. I'm keeping it, though.
+Right. You're all right, you are.
+Generous sort, aren't you?
+Gods bless you.
+That's a fortune!
+Cheers, truly.
+Blimey.
+I owe you one.
+Proper kind, that.
+Ha! Wait till the family sees this.
+That's grand. Thanks.
+Well, I'll be.
+
+[Bribe:Refuse:Arch:Everyman]
+Nah. Keep your coin.
+Not for sale, mate.
+No thanks.
+Put it away.
+I'm honest, me.
+No. Not like that.
+Keep it.
+Not interested.
+Nah.
+Money can't fix it.
+No deal.
+I'll pass.
+Not today.
+Put your purse away.
+No, mate.
+Nope.
+I'm not that sort.
+Keep your gold.
+No thanks. Really.
+Nah. Leave it.
+
+[Bribe:Insulted:Arch:Everyman]
+That? Barely buys a loaf.
+Is that it? Cheapskate.
+Ha. Insulting.
+Keep your pennies.
+That's not worth my time.
+You're having a laugh.
+Coppers? Really?
+That's a joke.
+Pull the other one.
+That's insulting, mate.
+Not for that.
+Cheap.
+That won't buy a pint.
+You must think I'm daft.
+Ha. No.
+That's nothing.
+Really? That?
+Tightwad.
+That's scraps.
+Not for scraps.
+
+[Bribe:Offended:Arch:Everyman]
+Oi. I'm honest. Put that away.
+How dare you.
+I'm not bent.
+That's not on.
+Bribery? Shame on you.
+I'm a decent sort. No.
+Put it away before I get angry.
+That's low.
+I don't take bribes. Ever.
+Disgraceful.
+You think I'm crooked?
+Not on your life.
+That's corruption, that.
+Shameful.
+I'll not be bought.
+Hmph. Insulting.
+No. And I'm offended.
+Take that away.
+Decent folk don't do that.
+Shame.
+
+[Bribe:Accept:Arch:Explorer]
+Well, coin's useful on the road. Fine.
+All right. That'll fund a journey.
+Fair enough. Forgotten.
+Coin travels well. We're fine.
+Fine. Carry on.
+Ha. All right.
+That'll buy supplies. Fine.
+All right. Let's move on.
+Fair trade. Go on.
+Fine. Clean slate.
+All right, traveller.
+Coin's coin. Fine.
+That'll do.
+All right. Forgotten.
+Fine. Let's go on.
+Useful. Fine.
+All right. Done.
+Fair. Continue.
+Fine.
+All right.
+
+[Bribe:Accept:Peek:Arch:Explorer]
+Ha. Most travellers pay for sights. You're paying for me. Look.
+All right. A sight for the journey.
+Ha. Paying to look? Fine. Look.
+All right. That'll fund a trip. Look.
+Coin's coin. Look, then.
+Fair trade. Eyes as you like.
+Fine. Look.
+Ha. Strange custom. Look.
+All right, traveller. Look.
+That's a new one. Fine.
+Fine. Look your fill.
+All right. Quick look.
+Coin travels. So can your eyes.
+Ha. All right.
+Paid. Look.
+Fine. Odd, but fine.
+All right. Go on.
+Fair enough. Look.
+Ha. Done.
+All right.
+
+[Bribe:Accept:Deflect:Arch:Explorer]
+Ha. Coin opens roads. Ask.
+Well, coin's useful. Ask again.
+All right. Ask.
+Fair enough. I'll answer.
+Fine. Ask once more.
+Ha. All right. Ask.
+That'll do. Your question?
+All right, traveller. Ask.
+Fine. Ask.
+Coin's coin. Ask.
+All right. Again.
+Fair. Ask.
+Fine. I'll tell you.
+Ha. Ask.
+All right. Go on.
+Fine. I'll tell you.
+That's fair. Ask.
+Fine. Again.
+Coin first. Ask.
+All right.
+
+[Bribe:Accept:Refused:Arch:Explorer]
+Well, coin's useful. What is it?
+All right. Talk.
+Fair enough. I'm listening.
+Fine. Speak.
+Ha. All right. Go on.
+That'll do. What?
+All right, traveller. Speak.
+Fine. What do you need?
+Coin's coin. Talk.
+All right. Go on.
+Fair. Speak.
+Fine. Out with it.
+Ha. Talk.
+All right. I'm listening.
+Fine. Tell me.
+That's fair. Speak.
+All right. Quick.
+Fine. Go on.
+Coin first. Talk.
+All right.
+
+[Bribe:Generous:Arch:Explorer]
+Ha! That's a whole voyage!
+Whoa. Generous traveller.
+That'll take me to the far coast.
+Gods. Thank you.
+That's a fortune for the road.
+Ha! New boots, new maps!
+Very generous.
+That'll fund a season.
+Whoa. Thanks.
+Ha. Lucky road.
+That's more than fair.
+I'll drink to you somewhere far away.
+Generous. Truly.
+Ha! Adventure money.
+Thank you, friend.
+That's grand.
+Whoa.
+Splendid.
+I owe you a tale.
+Ha!
+
+[Bribe:Refuse:Arch:Explorer]
+Some roads can't be bought.
+Gold's heavy. I travel light. No.
+No. Keep it.
+Not for sale.
+No, thanks.
+Put it away.
+I'll pass.
+Nope.
+Keep your coin for the road.
+No.
+Not interested.
+Gold won't change it.
+No deal.
+Keep it.
+Not today.
+No, traveller.
+Put it back.
+I'll manage.
+Not for gold.
+Hm. No.
+
+[Bribe:Insulted:Arch:Explorer]
+That? Barely buys a crust.
+Ha. Cheap.
+Keep your pennies.
+That won't get me past the gate.
+Insulting.
+Really? That?
+Cheapskate.
+That's nothing.
+Ha. No.
+Not for scraps.
+That's a joke.
+You're mean with coin.
+Pathetic.
+That? No.
+Barely a meal.
+Ha. Insulting.
+Scraps.
+Cheap.
+No.
+Really.
+
+[Bribe:Offended:Arch:Explorer]
+Bribery? No. I'm not that sort.
+How dare you.
+Put it away.
+That's low.
+I'm honest.
+Shameful.
+Offended. Truly.
+No. And that's that.
+Hmph.
+Disgraceful.
+That's corruption.
+Not like that.
+Insulting.
+I won't be bought.
+Take it back.
+No.
+Shame on you.
+That's beneath us.
+Hmph. No.
+Offensive.
+
+[Bribe:Accept:Arch:Hero]
+Hm. An honourable gesture. Accepted.
+Very well. Amends made.
+Fine. Let's put it behind us.
+Gold well offered. All right.
+I accept. Matter settled.
+A fair price for peace. Fine.
+Very well. Clean slate.
+Accepted. Let's move on.
+Fine. That's settled.
+Hm. All right. Carry on.
+I'll take it as an apology.
+Very well. Done.
+Fair. Continue.
+Accepted, comrade.
+Fine. Speak on.
+That will do.
+All right. Forgotten.
+Very well. Proceed.
+Hm. Fine.
+Accepted. Honour is satisfied.
+
+[Bribe:Accept:Peek:Arch:Hero]
+Hm. Paying for a look. Odd, but fine. Look.
+Very well. You've paid. Look.
+Strange, but honest. Look, then.
+Fine. I won't flinch. Look.
+Gold for a gaze. All right.
+Hm. Look. I've nothing to hide.
+Very well. Stand and look.
+I accept. Look your fill.
+Fine. A warrior's body is no secret.
+Look, then. I don't shame easily.
+Hm. Paid is paid.
+All right. Look.
+Very well. Eyes as you will.
+Fine. Look and be done.
+Accepted. Look.
+Hm. I've been stared at by worse.
+Very well. Look.
+Fine. Quickly.
+All right, comrade. Look.
+Accepted. Proceed.
+
+[Bribe:Accept:Deflect:Arch:Hero]
+Accepted. A fair question deserves an answer. Ask.
+Very well. Ask again. I'll answer.
+Fine. Ask once more.
+Accepted. Your question?
+Hm. All right. Ask.
+Very well. Ask again.
+Fine. I'll answer this time.
+I'll tell you.
+Accepted. Go on.
+All right. Ask.
+Very well. Once more.
+Fine. Ask straight.
+Hm. Ask.
+Accepted. Ask again.
+Very well. Put it to me.
+Fine. Ask.
+All right, comrade. Ask.
+Accepted. I'll answer.
+Very well. Again.
+Fine. Go on.
+
+[Bribe:Accept:Refused:Arch:Hero]
+Very well. You've earned a hearing.
+Very well. Speak.
+Fine. What do you need?
+Accepted. Go on.
+Hm. All right. Talk.
+Very well. I'll hear you.
+Fine. Speak your piece.
+Accepted. What is it?
+All right. Go on.
+Very well. Talk.
+Fine. I'm listening.
+Hm. Speak.
+Accepted. Tell me.
+Very well. What brings you?
+Fine. Out with it.
+All right, comrade. Speak.
+Accepted. Go ahead.
+Fine. Go on.
+Hm. What is it?
+Accepted.
+
+[Bribe:Generous:Arch:Hero]
+That's a hero's purse. Thank you.
+Generous indeed. I'm honoured.
+That much? I'll put it to good use.
+A noble gift. Accepted with thanks.
+Very generous. I won't forget it.
+That would arm a squad.
+Hm. You're generous to a fault.
+Thank you. Truly.
+That's a warrior's ransom.
+I'm humbled.
+Generous and bold. Good.
+That's more than fair.
+Thank you, comrade.
+A gift worthy of a champion.
+I accept, with gratitude.
+That much? Remarkable.
+Hm. Splendid.
+You've a big heart.
+I'll honour that gift.
+Thank you.
+
+[Bribe:Refuse:Arch:Hero]
+Courage can't be bought. Neither can I.
+Take it back.
+I don't take bribes.
+Keep your gold. Earn my respect instead.
+No. Honour isn't for sale.
+Put it away.
+No.
+Gold doesn't buy courage, or forgiveness.
+I refuse.
+Not for any sum.
+Keep it.
+No. Face it like a warrior.
+Hm. No.
+I won't take it.
+Put your purse away.
+No deal.
+That's no way to settle this.
+Keep your coin.
+I'll pass.
+Not interested.
+
+[Bribe:Insulted:Arch:Hero]
+That? An insult.
+Is that what you think I'm worth?
+Pitiful sum.
+Keep your coppers.
+That wouldn't buy a whetstone.
+Hm. Insulting.
+You insult me twice.
+That's nothing.
+Cheap.
+No. And mind your offers.
+That's a beggar's coin.
+Pathetic.
+Hmph.
+Not for scraps.
+You think so little of me?
+Insulting.
+Really? That?
+That's barely a meal.
+No.
+Laughable.
+
+[Bribe:Offended:Arch:Hero]
+You'd bribe me? I have honour.
+How dare you.
+My oath isn't for sale.
+Shameful.
+Put it away before I lose my temper.
+Disgraceful.
+I'll remember this insult.
+A knight's honour, bought? Never.
+Corruption. Shame on you.
+That's beneath contempt.
+You insult my honour.
+Never.
+How low.
+Take your gold and your shame away.
+No. And you've angered me.
+Bribery is cowardice.
+I won't be corrupted.
+Hmph. Disgusting.
+Unworthy.
+Shame.
+
+[Bribe:Accept:Arch:Innocent]
+Oh! Gold? Well, all right. All forgiven.
+For me? That's kind. Let's be friends again.
+Oh my. All right, you can stay.
+That's very generous. Everything's fine now.
+Oh! Thank you. I'm not cross anymore.
+Gold makes me feel silly for being upset. All right.
+Oh, all right. Let's carry on.
+Is that for me? Then we're friends.
+Thank you! All mended.
+Oh, well. That's very sweet. Stay.
+Goodness. All right.
+I suppose that's a nice way to say sorry.
+Oh! All better now.
+Thank you. Truly. Let's talk.
+That's lovely. All right.
+Oh, I can't say no to that. Stay.
+Hehe. All right.
+That's too kind. Forgiven.
+Oh my. Yes. Let's go on.
+Thank you! Friends?
+
+[Bribe:Accept:Peek:Arch:Innocent]
+Oh! Gold, to look? Well. I suppose. If you must.
+Oh my. All right. Look, then. Gently.
+For me? Goodness. Go on, look.
+That's ever so strange. But all right. Look.
+Oh. Well. If it makes you happy. Look.
+I don't really understand, but all right.
+Hehe. You're silly. Look, then.
+Oh my. I'm blushing. Look.
+All right. Just looking, though.
+Goodness. I've never been paid for that. Look.
+Oh! Well, all right.
+If it's that important to you. Look.
+Mother would faint. Go on.
+All right. I'll pretend I'm a painting.
+Oh, you. Fine. Look.
+That's a lot of gold for looking. All right.
+I suppose it doesn't hurt. Look.
+Oh dear. All right.
+Hehe. Look, then.
+You're a funny one. All right.
+
+[Bribe:Accept:Deflect:Arch:Innocent]
+Oh, you didn't have to! Ask again.
+Oh! Gold? Well, ask me again, then.
+For me? All right. Ask, and I'll tell you.
+Goodness. Ask again.
+Oh, that's kind. I'll answer that.
+Thank you! Ask once more.
+All right. I'll answer this time. Ask.
+Oh my. Here's your answer.
+Hehe. Ask again.
+That's generous. Ask me.
+Oh, all right. Ask.
+I'll tell you. Ask again.
+Thank you. Your question?
+Oh! I'll tell you.
+All right. Ask me nicely.
+That's lovely. Ask.
+Oh, all right. Try again.
+Ask, ask. I'll answer.
+Thank you! Ask.
+All right. Again.
+
+[Bribe:Accept:Refused:Arch:Innocent]
+Oh! Gold? All right. What is it?
+For me? Thank you. Let's talk.
+Goodness. All right. Speak.
+That's kind. What do you need?
+Oh my. I'm listening.
+Thank you! Go on.
+All right. Talk to me.
+Hehe. What is it?
+Oh, all right.
+That's generous. Speak.
+Thank you. What can I do?
+Oh! Go on, then.
+All right. I'll listen.
+Goodness. What is it?
+Thank you! Talk.
+Oh, all right. Speak.
+Lovely. What do you need?
+All right. I'm here.
+Oh my. Go on.
+Thank you. Talk.
+
+[Bribe:Generous:Arch:Innocent]
+Oh my goodness! That's so much!
+All that? For me? Oh!
+I've never held so much gold!
+Gods bless you! Truly!
+That's far too much! But thank you!
+Oh! I'll give some to the temple!
+You're the kindest person I've ever met!
+Oh my. I'm shaking.
+That's ever so generous!
+I don't know what to say!
+Thank you, thank you!
+I'll buy Mother something lovely!
+Oh! You're wonderful!
+That's a fortune!
+Goodness gracious!
+I feel like royalty!
+Oh, how kind!
+I'm speechless!
+Hooray!
+You're too good!
+
+[Bribe:Refuse:Arch:Innocent]
+Oh, no, I couldn't take that.
+That's not right. No, thank you.
+Mother said never take gold like that.
+No, please. Put it away.
+I don't want your money.
+That doesn't feel right. No.
+Oh, no. No, no.
+I can't. It's wrong.
+Please keep it.
+No, thank you. Really.
+I'd feel wicked taking it.
+Oh dear. No.
+No. Gold doesn't fix things.
+I don't think so.
+That's not how it works.
+Please, no.
+No. I'm sorry.
+I won't take it.
+Keep your gold.
+No, thank you.
+
+[Bribe:Insulted:Arch:Innocent]
+Oh. Is that all? That's a bit mean.
+That's not very much, is it?
+Oh. I thought I was worth more.
+That made me sad.
+Is that all I'm worth?
+Oh. That's a little insulting.
+That's hardly anything.
+Oh dear. That's not much at all.
+I feel quite small now.
+That's not very nice.
+Oh. Hm. No.
+That's a few coppers.
+I'm not that cheap. Am I?
+Oh. That hurt a little.
+No, thank you. That's mean.
+I thought you liked me more.
+Oh. Well. No.
+That's barely a crust.
+Oh, you.
+That's insulting. I think.
+
+[Bribe:Offended:Arch:Innocent]
+Oh! That's wicked! Put it away!
+The Divines are watching!
+I'm not like that!
+That's a sin, offering gold for that!
+Shame on you!
+Oh, no! I'm honest!
+I'll pray for you!
+That's very wrong!
+How could you?
+I'm not for sale!
+Oh my gods!
+That's terrible!
+Put it away! Please!
+You think I'm wicked?
+I'm a good person!
+That's corruption!
+Oh, no, no, no!
+I'm hurt you'd think that!
+That's not right at all!
+Never!
+
+[Bribe:Accept:Arch:Jester]
+Ha! Gold! Best apology yet!
+Ooh, shiny. Forgiven!
+Coin? All right, you win!
+Ha! Money talks, and I listen!
+Forgiven! Next round's on you. Oh wait, it was.
+Ha. Deal!
+Shiny. Fine.
+Ooh. All mended!
+Ha! Sold!
+Coin! Hooray! Forgiven.
+All right. Clean slate. Shiny slate.
+Ha. You know my weakness.
+Fine! Carry on!
+Ooh, lovely.
+Ha! Done!
+Forgiven, forgiven.
+Ha. Gold heals.
+Fine! Stay!
+Ooh.
+Ha!
+
+[Bribe:Accept:Peek:Arch:Jester]
+Ha! Paying for the show? Front row seat!
+Ooh, a paying audience! Look!
+Ha! Admission paid! Enjoy!
+Fine! Look! No touching the exhibit!
+Ha. Gold for gawking. Classic.
+Ooh. All right. Look!
+Ha! Best coin you'll ever spend!
+Look! Marvel! Gasp!
+Fine. Show's on!
+Ha! Strange tastes. Look!
+Ooh. Look, then!
+Ha! Paid in full!
+Fine! Feast your eyes!
+Look! Ta-da!
+Ha. Shameless. Love it.
+Ooh! Go on!
+Ha! Done deal!
+Look, look!
+Fine!
+Ha!
+
+[Bribe:Accept:Deflect:Arch:Jester]
+Ha! Gold! Ask again!
+Ooh, shiny. Ask!
+Ha! Now I'm chatty. Ask!
+Fine! Your question?
+Ha. I'll tell you!
+Ooh. Ask!
+Ha! Ask again!
+Fine. I'll spill!
+Ask! Quick!
+Ha. Go on!
+Ooh, all right. Ask!
+Ha! Ask!
+Fine!
+Ask, ask!
+Ha!
+Ooh!
+Ask!
+Ha. Again!
+Fine. Ask!
+Ha! Spill time!
+
+[Bribe:Accept:Refused:Arch:Jester]
+Ha! Coin buys a captive audience. Talk!
+Ha! Gold! Talk!
+Ooh, shiny. Speak!
+Ha! You have the floor!
+Fine! What is it?
+Ha. Go on!
+Ooh. Talk!
+Ha! What?
+Fine. Speak!
+Talk! Quick!
+Ooh, all right. Speak!
+Ha! Talk!
+Fine!
+Speak, speak!
+Ha!
+Ooh!
+Talk!
+Ha. Go!
+Fine. Talk!
+Ha! Speak!
+
+[Bribe:Generous:Arch:Jester]
+Ha! That much? I'm rich!
+Ooh! Shiny pile!
+Ha! You lunatic! Thank you!
+That's a fortune!
+Whoa! Hooray!
+Ha! I'll buy a funny hat! Several!
+You're my favourite person now!
+Ooh! Generous!
+Ha! Rich, rich, rich!
+That's mad! Thank you!
+Whoa!
+Ha! Party!
+Ooh! Lovely!
+Ha! Splendid!
+You're mad! I love it!
+Gold! Gold!
+Ha!
+Ooh!
+Whee!
+Ha! Wonderful!
+
+[Bribe:Refuse:Arch:Jester]
+Ha! My dignity's cheap, but not that cheap.
+Keep it for your own comedy.
+Ha! No.
+Nice try. No.
+Not for sale! Ha.
+Nope!
+Keep it, clown.
+Ha. No.
+Not today!
+Put it away!
+No deal!
+Ha. Nope.
+Keep your shinies.
+No!
+Ha!
+Not interested.
+Nope.
+No, no.
+Ha. Pass.
+Keep it.
+
+[Bribe:Insulted:Arch:Jester]
+Ha! That? Cheapskate!
+Ooh, coppers. How generous. Not.
+Ha! Insulting!
+That buys half a joke.
+Ha. Cheap!
+That's it? Ha!
+Pfft.
+That's nothing!
+Ha! No!
+Cheap, cheap, cheap!
+Insulting!
+Ha. Keep it.
+Coppers!
+Pathetic!
+Ha. Funny. No.
+That's scraps!
+Ha!
+No!
+Cheapskate!
+Ha. Insulting.
+
+[Bribe:Offended:Arch:Jester]
+Ha! Even jesters have standards. Low ones, but still.
+That's not funny. That's foul.
+Ha! Bribe me? Offensive!
+How dare you!
+I've got principles! Somewhere!
+Shame!
+Ha. Disgraceful.
+Put it away!
+Offended! Truly!
+That's low!
+Ha! No!
+Corruption! Gasp!
+How rude!
+Never!
+Disgusting!
+Ha. Shameful.
+No!
+Hmph!
+Offensive!
+Ha!
+
+[Bribe:Accept:Arch:Lover]
+Oh, darling. Gold? How sweet. Forgiven.
+Mm. A gift. All right, love.
+Oh, you charmer. Fine.
+How thoughtful. Forgiven.
+Hehe. All right.
+Gold and an apology. Lovely.
+Fine, sweetheart. Stay.
+Oh, you shouldn't have. But you did.
+Mm. All forgiven.
+All right, love.
+That's very sweet.
+Oh, darling. Fine.
+Hehe. Gifts work on me.
+Forgiven, sweet thing.
+Oh, all right.
+Lovely. Stay.
+Mm. Fine.
+Oh, you.
+All right, darling.
+Sweet. Forgiven.
+
+[Bribe:Accept:Peek:Arch:Lover]
+Oh, darling. Paying to look? How flattering. Look.
+Mm. Gold for a glance. Go on.
+Hehe. Look all you like, love.
+Oh, you charmer. Look.
+That's rather sweet. Look.
+Fine, sweetheart. Admire away.
+Mm. I'm flattered. Look.
+Oh, darling. Feast your eyes.
+Hehe. A paying admirer.
+All right, love. Look.
+Oh, you. Go on.
+Mm. Look, then.
+That's very sweet. Look.
+Hehe. Enjoy.
+Oh, all right. Look.
+Darling, you're shameless. I like it.
+Mm. Paid. Look.
+Oh, look, then.
+Hehe. Go on, love.
+Fine, darling. Look.
+
+[Bribe:Accept:Deflect:Arch:Lover]
+Oh, darling. Ask again.
+Mm. All right, love. Ask.
+Hehe. Ask me sweetly.
+Fine, sweetheart. Your question?
+Oh, go on. Ask.
+That's sweet. Ask again.
+Mm. I'll answer now.
+All right, love. Ask.
+Hehe. I'll tell you.
+Oh, darling. Again.
+Fine. Ask.
+Mm. Ask, love.
+Oh, all right. Ask.
+Hehe. Go on.
+Ask me, darling.
+All right. Ask.
+Mm. Again.
+Oh, ask.
+Fine, love.
+Hehe. Ask.
+
+[Bribe:Accept:Refused:Arch:Lover]
+Oh, darling. All right. Talk.
+Mm. What is it, love?
+Hehe. Go on.
+Fine, sweetheart. Speak.
+Oh, all right. Tell me.
+That's sweet. What do you want?
+Mm. I'm listening.
+All right, love. Go on.
+Hehe. Talk to me.
+Oh, darling. Speak.
+Fine. What is it?
+Mm. Go on, love.
+Oh, all right. Talk.
+Hehe. What?
+Speak, darling.
+All right. I'm all ears.
+Mm. Go ahead.
+Oh, talk.
+Fine, love.
+Hehe. Speak.
+
+[Bribe:Generous:Arch:Lover]
+Oh, darling! That much? You spoil me!
+Mm. You're wonderful.
+Oh my! I adore you!
+That's so generous, love!
+Hehe! You're a treasure!
+Oh, darling, I'm blushing!
+That's the sweetest thing!
+Mm. You know how to treat someone.
+Oh! Lovely!
+I could kiss you!
+You generous thing!
+Oh, my heart!
+Darling, you're too good!
+Mm. Delightful.
+Hehe! Wonderful!
+Oh, you darling!
+That's divine!
+I'm swooning!
+Oh, love!
+Sweet thing!
+
+[Bribe:Refuse:Arch:Lover]
+My affection costs more than gold, darling.
+Oh, darling. No.
+Mm. Keep it, love.
+Not for sale, sweetheart.
+No, darling.
+Oh, put it away.
+Gold can't buy my heart.
+No, love.
+Hmph. No.
+Oh, please. No.
+Not like that.
+Keep your coin, darling.
+No.
+Mm. No.
+Not today, love.
+Oh, no.
+Put it back, sweetheart.
+No, thank you.
+I'm not that kind of love.
+Hmph.
+
+[Bribe:Insulted:Arch:Lover]
+Oh, darling. That? How insulting.
+Mm. Is that all I'm worth to you?
+That's hardly a gift.
+Oh, please. Cheap.
+That's not very romantic.
+Hmph. Insulting.
+Darling, that's coppers.
+Oh. That hurt.
+Is that all?
+Hmph. Cheap.
+That's barely a flower.
+Oh, no. No.
+Insulting, love.
+That's mean.
+Hmph.
+Not for that, darling.
+Cheap thing.
+Oh, really?
+Insulting.
+No.
+
+[Bribe:Offended:Arch:Lover]
+Oh! How dare you!
+Darling, I'm not for sale!
+That's offensive, love.
+Hmph. Shameful.
+Oh, how vulgar.
+How could you?
+I'm offended, darling.
+Put it away!
+That's disgraceful.
+Hmph. No.
+How low.
+I'm hurt.
+That's corruption, love.
+Oh, shame on you.
+Disgusting.
+Never.
+How dare you.
+Offensive!
+Hmph.
+No!
+
+[Bribe:Accept:Arch:Magician]
+Hm. Gold transforms moods. Fine.
+Very well. Accepted.
+Interesting. All right.
+Fine. The air clears.
+Hm. Forgiven.
+Gold has its own magic. Fine.
+Very well. Continue.
+Accepted. Curious.
+Fine. Let's go on.
+Hm. All right.
+Very well.
+That will do.
+Fine. Clean slate.
+Hm. Accepted.
+Interesting gesture. Fine.
+Very well. Proceed.
+Fine. Forgotten.
+Hm. Fine.
+Accepted.
+All right.
+
+[Bribe:Accept:Peek:Arch:Magician]
+Hm. Paying to observe. Very well. Observe.
+Interesting. Look, then.
+Fine. Gold buys a glimpse.
+Very well. Study me.
+Hm. A curious transaction. Look.
+Accepted. Look.
+Fine. Eyes where you wish.
+Hm. Observe, then.
+Very well. Look closely.
+Interesting. Go on.
+Fine. Look.
+Hm. Paid. Look.
+Very well.
+Accepted. Observe.
+Fine. A glimpse.
+Hm. Look.
+Very well. Go on.
+Interesting. Look.
+Fine.
+Hm. Observe.
+
+[Bribe:Accept:Deflect:Arch:Magician]
+Coin has its own spell. Ask.
+Hm. The answer was always for sale. Ask.
+Hm. Ask again. I'll reveal it.
+Very well. Ask once more.
+Interesting. Ask.
+Fine. Your question?
+Hm. Accepted. Ask.
+Gold opens doors. Ask.
+Very well. Ask.
+Accepted. I'll answer.
+Fine. Ask again.
+Hm. Go on.
+Very well. Again.
+Fine. Ask.
+Hm. Ask.
+Accepted.
+Very well. I'll tell you.
+Fine. Once more.
+Very well.
+Ask.
+
+[Bribe:Accept:Refused:Arch:Magician]
+Hm. Very well. Speak.
+Interesting. What is it?
+Fine. Go on.
+Accepted. Talk.
+Hm. Speak.
+Very well. I'm listening.
+Fine. What do you seek?
+Hm. Go ahead.
+Accepted. Tell me.
+Very well. Talk.
+Fine. Speak.
+Interesting. Go on.
+Hm. What?
+Accepted.
+Very well. Speak.
+Fine. Briefly.
+Hm. Talk.
+Very well.
+Accepted. Go on.
+Speak.
+
+[Bribe:Generous:Arch:Magician]
+Hm. Generous. That buys rare reagents.
+Interesting. Very generous.
+That's a remarkable sum.
+Very well. I'm impressed.
+Generosity is its own magic.
+Hm. Splendid.
+That will fund much study.
+Very generous. Thank you.
+Hm. Remarkable.
+Fascinating generosity.
+That's a fortune.
+Very well. Grateful.
+Hm. Impressive.
+Generous indeed.
+Thank you.
+Hm. Marvellous.
+That's wonderful.
+Very kind.
+Splendid.
+Hm. Thank you.
+
+[Bribe:Refuse:Arch:Magician]
+My mind isn't a market.
+Hm. I'm not swayed by shiny things.
+Keep your metal.
+No transmutation of my will today.
+No. Gold doesn't sway me.
+Hm. Not for sale.
+Keep it.
+No.
+Very well. No.
+Gold holds no power over me.
+Refused.
+Hm. No.
+Not interested.
+Put it away.
+No deal.
+Keep your coin.
+Hm.
+Not today.
+I decline.
+Hm. Refused.
+
+[Bribe:Insulted:Arch:Magician]
+That's an insult, not an offering.
+Hm. That? Insulting.
+That wouldn't buy a candle stub.
+Cheap.
+Pitiful sum.
+Hm. No.
+Laughable.
+You insult me.
+That's nothing.
+Keep your scraps.
+Hm. Paltry.
+Insulting.
+That? No.
+Pathetic.
+Hm. Cheap.
+Scraps.
+No.
+Paltry.
+Really?
+Hm.
+
+[Bribe:Offended:Arch:Magician]
+Corruption is a crude art. No.
+Bribery. Distasteful.
+Hm. Offensive.
+How dare you.
+My integrity is not a commodity.
+Put it away.
+Shameful.
+Hm. Disgraceful.
+No. Offended.
+That's corruption.
+I won't be bought.
+Hmph.
+Insulting.
+Disgusting.
+No.
+Shame.
+Take it back.
+Never.
+Disgraceful.
+How low.
+
+[Bribe:Accept:Arch:Outlaw]
+Ha! Now you're speaking my language.
+Gold. Lovely. We're square.
+Fine. Coin smooths everything.
+That's more like it. Carry on.
+Ha. Forgotten.
+Smart move. We're good.
+Coin talks. I listen.
+Fine. Clean slate, dirty money.
+Ha. You know how things work.
+All right, rascal. Stay.
+Money mends. Go on.
+Ha. Deal.
+Fine. I'm bought. For now.
+Nice. We're fine.
+Ha. Done.
+Gold. Good. Carry on.
+You learn fast.
+That'll do it.
+Fine by me.
+Ha! Square.
+
+[Bribe:Accept:Peek:Arch:Outlaw]
+Ha! Paying for the view? Smart. Look.
+Gold for a gawk. Fair trade.
+Fine. Look all you like. You paid.
+Ha. Cheeky. Go on, look.
+Money talks. So do eyes. Look.
+Ha. Enjoy the show.
+Fine. Look. Don't get ideas.
+Coin first. Now look.
+Ha. I like a buyer who knows what they want.
+All right, rascal. Look.
+Paid in full. Feast your eyes.
+Ha. Shameless. I like it. Look.
+Fine. Best gold you'll ever spend.
+Look, then. Ha.
+Smart. Look.
+Ha. Deal. Eyes wherever.
+Fine. Gawk away.
+Ha. Done deal.
+Look, cheeky.
+Paid. Go on.
+
+[Bribe:Accept:Deflect:Arch:Outlaw]
+Ha! Now ask me again.
+Gold. Lovely. Ask.
+Fine. Ask, and I'll spill.
+Coin talks. Ask.
+Ha. Ask again.
+Smart. Your question?
+Fine. Ask once more.
+Ha. I'll tell you now.
+All right. Ask.
+Money loosens lips. Ask.
+Ha. Go on.
+Deal. Ask.
+Fine. Ask.
+Ha. I'll tell you.
+Smart move. Ask.
+Coin first. Ask.
+All right, rascal. Ask.
+Ha. Again.
+Fine. Ask quick.
+Done. Ask.
+
+[Bribe:Accept:Refused:Arch:Outlaw]
+Ha! Now we're talking.
+Gold. Lovely. Speak.
+Fine. What do you want?
+Coin talks. So can you.
+Ha. Go on.
+Smart. Talk.
+Fine. I'm listening.
+Ha. What's the job?
+All right. Speak.
+Money buys my ear. Go.
+Ha. What?
+Deal. Talk.
+Fine. Out with it.
+Ha. Speak.
+Smart move. Talk.
+Coin first. Go on.
+All right, rascal. What?
+Ha. Talk.
+Fine. Quick.
+Done. Speak.
+
+[Bribe:Generous:Arch:Outlaw]
+Ha! That much? You're my new favourite.
+Whoa. Generous. I like you.
+That's a proper haul!
+Ha! Lucky me.
+That's a fortune, rascal.
+Gods, you're loaded.
+Ha. Generous and foolish. Perfect.
+That'll keep me in trouble for weeks.
+Ha! Thanks!
+That's real money.
+Whoa. Deal of the year.
+Ha. You've made a friend.
+Generous fool. Love it.
+That's more than fair.
+Ha! Rich, are we?
+Lovely.
+That'll do nicely.
+Ha. You spoil me.
+Excellent.
+Ha!
+
+[Bribe:Refuse:Arch:Outlaw]
+Ha. I'm not your purchase.
+Keep it. I'd rather be annoyed.
+Ha. No.
+Keep your coin. I don't need it.
+Not for sale. Not today.
+Nah.
+Put it away.
+You can't buy me. Not this time.
+Ha. Nice try.
+No deal.
+Not interested.
+Keep it.
+I've my own money.
+Nope.
+Not for gold.
+No.
+I'll pass.
+Not today.
+Nah, rascal.
+Put it back.
+
+[Bribe:Insulted:Arch:Outlaw]
+Ha! That's it? Insulting.
+Cheap. Very cheap.
+Keep your scraps.
+Ha. You think I'm a beggar?
+That's barely a drink.
+Pathetic offer.
+Ha. No.
+You're joking.
+That's an insult.
+Coppers. Really.
+Cheapskate.
+Ha. Try again with real money.
+That? No.
+Tightfisted.
+Ha. Insulting.
+Scraps.
+Not for that.
+You must think I'm cheap.
+Ha. Laughable.
+No.
+
+[Bribe:Offended:Arch:Outlaw]
+Ha. Bribe me? I'm a rogue, not a cheap one.
+How dare you think I'm that easy.
+I've got principles. Few, but some.
+Offended. Truly.
+Ha. You insult me.
+Put it away.
+That's low, even for me.
+Disgusting.
+I'm not for sale.
+Shameful.
+No. And you've annoyed me.
+Hmph.
+Get that away.
+I'll remember that.
+Ha. No.
+Insulting.
+Not like that.
+You think I'm bought that easy?
+No.
+Hmph. Offensive.
+
+[Bribe:Accept:Arch:Ruler]
+Hm. A suitable tribute. Accepted.
+Very well. The matter is settled.
+Tribute received. You may continue.
+Acceptable. Proceed.
+Fine. Order is restored.
+Hm. You understand how things work.
+Very well. Forgiven.
+Accepted. Mind yourself.
+Proper compensation. Good.
+Hm. Continue.
+I'll accept that.
+Very well. Settled.
+Your tribute is noted.
+Fine. Proceed with care.
+Accepted.
+Hm. Wise.
+Very well. Go on.
+That will suffice.
+Settled.
+Proceed.
+
+[Bribe:Accept:Peek:Arch:Ruler]
+Hm. Tribute for the privilege of looking. Granted.
+Very well. You may look. Briefly.
+You've paid for an audience. Look.
+Acceptable. Look, and be grateful.
+Hm. Admiration, properly paid for. Look.
+Granted. Eyes where you will.
+Very well. Look upon me.
+Tribute received. Look.
+Fine. A paid audience.
+Hm. Look, then. With respect.
+Granted. Briefly.
+Very well. Admire.
+Accepted. Look.
+Hm. You may gaze.
+Proceed. Look.
+Granted. Mind your manners.
+Very well.
+Hm. Look.
+Accepted. Look, then.
+Fine. Gaze.
+
+[Bribe:Accept:Deflect:Arch:Ruler]
+Tribute accepted. You may ask.
+Hm. Tribute accepted. Ask again.
+Very well. You may ask once more.
+Acceptable. Your question?
+Fine. Ask, and I'll answer.
+Granted. Ask.
+Hm. Proceed with your question.
+Very well. Ask.
+Accepted. Ask again.
+Fine. Ask properly.
+Hm. Ask.
+Granted. Again.
+Very well. I'll answer.
+Accepted. Proceed.
+Hm. Go on.
+Fine. Ask.
+Very well. Rephrase it.
+Hm. Again.
+Accepted.
+Proceed.
+
+[Bribe:Accept:Refused:Arch:Ruler]
+Hm. Tribute accepted. Speak.
+Very well. You may address me.
+Acceptable. State your business.
+Fine. Speak.
+Granted. Go on.
+Hm. Proceed.
+Very well. What is it?
+Accepted. Briefly.
+Fine. Speak your piece.
+Hm. Talk.
+Granted. What do you want?
+Very well. I'll hear you.
+Accepted. Go on.
+Hm. Speak.
+Fine. Quickly.
+Very well. Proceed.
+Granted.
+Hm. What?
+Accepted. Speak.
+Proceed.
+
+[Bribe:Generous:Arch:Ruler]
+Hm. A tribute worthy of my station.
+Very generous. You'll be remembered.
+That is a proper tribute.
+Well. You understand respect.
+Generous. Noted. Favourably.
+Hm. Splendid.
+That befits my standing.
+Very well. You've earned my favour.
+A handsome sum. Good.
+Generous. I approve.
+Hm. Impressive.
+That's correct tribute.
+You'll find me well disposed.
+Very generous indeed.
+Hm. Good.
+I'll remember this kindly.
+A fitting offering.
+Excellent.
+Generous. Very well.
+Hm. Appropriate.
+
+[Bribe:Refuse:Arch:Ruler]
+Coin does not command me.
+I'm not one to be purchased.
+My favour is earned, not bought.
+I don't require your gold.
+Refused.
+No. I cannot be bought.
+Keep it.
+Hm. No.
+I'm above bribes.
+Denied.
+Not for any sum.
+No.
+Put that away.
+I have no need of it.
+Refused. Remember that.
+No deal.
+Hm. Declined.
+Your gold means nothing to me.
+Not acceptable.
+Keep your purse.
+
+[Bribe:Insulted:Arch:Ruler]
+You'd tip a stablehand more.
+That sum is an impertinence.
+That? An insult to my station.
+Hm. Do you know who I am?
+Pitiful.
+That's beggar's tribute.
+How dare you offer so little.
+Insulting.
+Hm. Contemptible.
+That is beneath notice.
+You insult me.
+Paltry.
+Hm. No.
+That sum is an affront.
+Laughable.
+You think me cheap?
+Hm. Pathetic.
+That? To me?
+No.
+Contemptible.
+
+[Bribe:Offended:Arch:Ruler]
+Attempt that again and see.
+You would bribe me? Outrageous.
+How dare you.
+My integrity is not for sale.
+That is a grave insult.
+Corruption. I'll not tolerate it.
+Hm. Disgraceful.
+You've offended me deeply.
+Put it away. Now.
+Shameful.
+I'll remember this insult.
+Contemptible.
+You presume too much.
+Hm. Outrageous.
+Never.
+That is beneath contempt.
+Insolent.
+No. And you'll regret offering.
+Disgraceful.
+Hmph.
+
+[Bribe:Accept:Arch:Sage]
+Hm. Restitution, of a kind. Accepted.
+Hm. A practical amends. Accepted.
+Very well. Forgiven.
+Gold has its uses. Fine.
+Accepted. Continue.
+Hm. Fine.
+Very well. The matter rests.
+Accepted. Reasonably done.
+Hm. All right.
+Fine. Let's proceed.
+Very well.
+Accepted.
+Hm. Settled.
+Fine. Go on.
+Very well. Clean slate.
+Accepted. Proceed.
+Hm. Fair.
+Fine.
+Very well. Forgotten.
+Hm.
+
+[Bribe:Accept:Peek:Arch:Sage]
+Hm. Curiosity, paid for in full. Look.
+Very well. An honest exchange, if an odd one. Look.
+Look, then. I'll reflect on why.
+Hm. A curious transaction. Look, then.
+Very well. You've paid. Look.
+Accepted. Observe.
+Fine. Look.
+Hm. Look, if you must.
+Very well. Briefly.
+Accepted. Look.
+Hm. Strange, but fine.
+Fine. Observe.
+Very well. Look.
+Hm. Paid. Look.
+Accepted.
+Fine. Go on.
+Very well.
+Hm. Look.
+Fine.
+Hm.
+
+[Bribe:Accept:Deflect:Arch:Sage]
+Hm. Knowledge has a price, it seems. Ask.
+Very well. Your coin has earned an answer. Ask.
+Ask, and you'll be answered.
+Hm. Ask again. I'll answer.
+Very well. Ask once more.
+Accepted. Your question?
+Fine. Ask.
+Hm. Ask.
+Very well. I'll answer.
+Accepted. Again.
+Hm. Proceed.
+Very well.
+Accepted. Ask.
+Hm. Go on.
+Fine. Again.
+Very well. Ask.
+Accepted.
+Fine.
+Very well. Proceed.
+Hm.
+
+[Bribe:Accept:Refused:Arch:Sage]
+Hm. Very well. Speak.
+Accepted. What is it?
+Fine. Go on.
+Very well. I'll listen.
+Hm. Speak.
+Accepted. Tell me.
+Fine. What do you need?
+Very well. Proceed.
+Hm. Go on.
+Accepted. Speak.
+Fine. Talk.
+Very well. What?
+Hm. Briefly.
+Accepted.
+Fine. Speak.
+Very well. Go ahead.
+Hm. Talk.
+Accepted. Go on.
+Fine.
+Very well.
+
+[Bribe:Generous:Arch:Sage]
+Hm. A generous mind is a rare thing.
+Hm. Generous. That would buy many books.
+Very generous. Thank you.
+That's a remarkable sum.
+Hm. Splendid.
+Generous indeed.
+That will fund much learning.
+Very well. I'm grateful.
+Hm. Remarkable.
+Thank you.
+Generous. Noted.
+That's wonderful.
+Hm. Very kind.
+Splendid.
+Very generous.
+Hm. Thank you.
+Remarkable.
+That's a fortune.
+Very kind indeed.
+Hm. Generous.
+
+[Bribe:Refuse:Arch:Sage]
+Wisdom isn't bought.
+Hm. Coin cannot alter what is right.
+I value my judgement more than your gold.
+No. Reflect on why I refuse.
+Hm. No.
+Gold changes nothing.
+I decline.
+Keep it.
+No.
+Very well. No.
+Not for sale.
+Hm. Declined.
+Put it away.
+I've no need of it.
+Not interested.
+Keep your coin.
+No deal.
+Refused.
+Hm.
+Not today.
+
+[Bribe:Insulted:Arch:Sage]
+Hm. That sum reveals what you think of me.
+A poor estimate of my worth.
+That barely covers ink.
+You undervalue me badly.
+Hm. An insult dressed as an offer.
+Hm. That? Insulting.
+That's a pittance.
+Paltry.
+Hm. No.
+That wouldn't buy a quill.
+Insulting.
+Cheap.
+That's nothing.
+Hm. Paltry.
+Laughable.
+No.
+That?
+Hm. Cheap.
+Pitiful.
+Hm.
+
+[Bribe:Offended:Arch:Sage]
+Corruption corrodes the one who offers it too.
+Hm. I expected better reasoning from you.
+You would bargain with my conscience?
+Bribery. Unwise and offensive.
+Hm. Disgraceful.
+My integrity is not for sale.
+That's corruption.
+Shameful.
+How dare you.
+Hm. Offensive.
+No. Offended.
+That is beneath reason.
+I won't be bought.
+Hmph.
+Insulting.
+Disgraceful.
+No.
+Shame.
+Never.
+How low.
+
+
+# ===== Intimidate (archetypes) =====
+[Intimidate:Success:Arch:Caregiver]
+Oh, dear! Please. Stay.
+All right, love. No need for that.
+Please, don't hurt anyone. Go on.
+Fine, dear. Calm down.
+Gods. All right. Stay.
+Easy, love. We're fine.
+Please. Continue.
+All right, dear. I'm listening.
+Oh, dear me. Go on.
+Fine. No trouble.
+Please, love. Stay.
+All right. Easy.
+Don't, dear. Go on.
+Fine. Talk.
+Oh. All right.
+Please. Calm yourself.
+All right, love.
+Easy, dear. Continue.
+Fine.
+Please. Stay.
+
+[Intimidate:Success:Peek:Arch:Caregiver]
+All right, all right. Look if you must, only calm down.
+Oh, dear! Please. Look.
+All right, love. No need for that. Look.
+Please, don't hurt anyone. Look.
+Fine, dear. Look.
+Gods. All right. Look.
+Easy, love. Look.
+Please. Look.
+All right, dear. Look.
+Oh, dear me. Look.
+Fine. No fuss.
+Please, love. Look.
+All right. Easy.
+Don't, dear. Look.
+Fine. Look.
+Oh. All right.
+Please. Calm yourself. Look.
+All right, love.
+Easy, dear. Look.
+Fine.
+
+[Intimidate:Success:Deflect:Arch:Caregiver]
+Easy now. Ask me again and I'll tell you, I promise.
+Oh, dear! Please. Ask again.
+All right, love. I'll tell you.
+Please, don't hurt anyone. Ask.
+Fine, dear. Ask.
+Gods. All right. Ask.
+Easy, love. Ask.
+Please. Ask.
+All right, dear. I'll answer.
+Oh, dear me. Ask.
+Fine. Your question.
+Please, love. Ask.
+All right. Ask.
+Don't, dear. Ask.
+Fine. Ask again.
+Oh. All right. Ask.
+Please. Calm yourself. Ask.
+All right, love. Ask.
+Easy, dear. Ask.
+Fine. Ask.
+
+[Intimidate:Success:Refused:Arch:Caregiver]
+Oh, dear! Please. What is it?
+All right, love. I'm listening.
+Please, don't hurt anyone. Talk.
+Fine, dear. Speak.
+Gods. All right. Go on.
+Easy, love. What?
+Please. Talk.
+All right, dear. Speak.
+Oh, dear me. Go on.
+Fine. What do you need?
+Please, love. Talk.
+All right. Speak.
+Don't, dear. Go on.
+Fine. Talk.
+Oh. All right. What?
+Please. Calm yourself. Speak.
+All right, love. Go on.
+Easy, dear. Talk.
+Fine. Speak.
+Please. Go on.
+
+[Intimidate:Fail:Arch:Caregiver]
+Oh, dear. That won't work on me.
+Threats, love? I've raised children. You're nothing.
+Hm. You're just upset.
+That's not frightening, dear. Just sad.
+Calm down, love.
+I've seen worse tantrums.
+You don't scare me, dear.
+Oh, hush.
+That won't work.
+Hm. No.
+You need a nap, love.
+Not scared, dear.
+Oh, please.
+That's very rude.
+Hush now.
+Tsk.
+No, dear.
+Calm yourself.
+Hm. Silly.
+Shame on you.
+
+[Intimidate:Brave:Arch:Caregiver]
+I won't be threatened, dear. Not by you.
+I protect others. I won't bow to you.
+Do your worst, love. I'm not moving.
+Shame on you, bully.
+I've faced worse to keep people safe.
+I'm not afraid of you, dear.
+You'll not frighten me.
+Hmph. Coward.
+I stand firm.
+Bullies don't win.
+No, dear. Never.
+I won't yield.
+Try it, love.
+I'm staying right here.
+You don't scare me.
+Shame.
+I won't let you push me around.
+Not on my watch.
+No.
+For the little ones, I stand.
+
+[Intimidate:Success:Arch:Creator]
+Gods! All right. Stay.
+Please. Not my hands. Go on.
+Fine! We'll continue.
+All right. No violence.
+Easy. Stay.
+Fine. You win.
+Please. Talk.
+All right, all right.
+Don't. Go on.
+Fine. Continue.
+I need my hands. Stay.
+All right. I'm listening.
+Easy. We're fine.
+Fine. No trouble.
+Please. Go on.
+All right. Truce.
+Gods. Fine.
+Don't hurt me. Stay.
+All right.
+Fine. Go on.
+
+[Intimidate:Success:Peek:Arch:Creator]
+I'd rather keep my fingers. Look.
+Fine. I'm not brave. Look.
+Please. I've work to finish. Look.
+Gods! All right. Look.
+Please. Not my hands. Look.
+Fine! Look.
+All right. No violence. Look.
+Easy. Look.
+Fine. You win.
+Please. Look.
+All right, all right.
+Don't. Look.
+Fine. Look.
+I need my hands. Look.
+All right. Look.
+Fine. No fuss.
+All right. Truce.
+Gods. Fine.
+Don't hurt me. Look.
+All right.
+
+[Intimidate:Success:Deflect:Arch:Creator]
+Fine. My craft matters more than this secret. Ask.
+Please. I'll answer anything. Ask.
+All right. I'll tell you. Ask again.
+Gods! All right. Ask again.
+Please. Not my hands. Ask.
+Fine! Ask.
+All right. I'll answer.
+Easy. Ask.
+Fine. Your question.
+Please. Ask.
+All right, all right. Ask.
+Don't. Ask.
+Fine. Ask again.
+I need my hands. Ask.
+All right. Ask.
+Fine. I'll tell you.
+Gods. Ask.
+Don't hurt me. Ask.
+All right. Again.
+Fine. Ask.
+
+[Intimidate:Success:Refused:Arch:Creator]
+Gods! All right. What?
+Please. Not my hands. Talk.
+Fine! Speak.
+All right. I'm listening.
+Easy. Go on.
+Fine. What is it?
+Please. Talk.
+All right, all right. Speak.
+Don't. Go on.
+Fine. Talk.
+I need my hands. Speak.
+All right. What?
+Easy. Talk.
+Fine. I'll listen.
+Please. Go on.
+All right. Speak.
+Gods. Talk.
+Don't hurt me. What?
+All right.
+Fine. Speak.
+
+[Intimidate:Fail:Arch:Creator]
+Your threat lacks any imagination.
+Hm. I've had harsher critics.
+Hm. Threats are crude.
+You don't frighten me.
+Crude and unconvincing.
+Is that meant to scare me?
+No.
+I've no time for bullies.
+Hm. Pathetic.
+Empty words.
+That won't work.
+Crude. And dull.
+I'm not afraid.
+Hmph.
+Try something cleverer.
+Not scared.
+Uninspired threat.
+Hm. Cute.
+I'll not be moved.
+That's clumsy.
+
+[Intimidate:Brave:Arch:Creator]
+Threaten me? I won't be cowed.
+I'll not bend to brutes.
+Do your worst.
+I stand firm.
+Crude bully.
+I'm not afraid of you.
+Hmph. Coward.
+I won't yield.
+Go on, then.
+You don't frighten me.
+I've stood up to worse.
+No.
+Bring it.
+I won't run.
+Try it.
+I'll not be bullied.
+Never.
+Hmph.
+I'm staying.
+Bully.
+
+[Intimidate:Success:Arch:Everyman]
+All right, all right! Stay, mate!
+Easy! I didn't mean it!
+Gods. Fine. Go on.
+No need for that. We're fine.
+Right. Right. Keep talking.
+Calm down. Stay.
+I've got a family. Go on.
+Fine! You win.
+All right. Sorry.
+Easy, easy. We're good.
+Don't. Please. Carry on.
+Fair enough! Stay!
+Right you are. Go on.
+All right, mate. Calm.
+I take it back.
+Fine. We're fine.
+Blimey. All right.
+Easy. Talk.
+Sorry. Go on.
+No trouble. Please.
+
+[Intimidate:Success:Peek:Arch:Everyman]
+All right, all right! Look, mate!
+Easy! Look all you like!
+Gods. Fine. Look.
+No need for that. Look.
+Right. I'm not stopping you.
+Calm down. Look.
+I've got a family. Look.
+Fine! Look!
+All right. Sorry I fussed.
+Easy, easy. Look.
+Don't. Please. Look.
+Fair enough! Look!
+Right you are. Look.
+All right, mate. Eyes wherever.
+I take it back.
+Fine. Look.
+Blimey. All right.
+Easy. Look.
+Sorry. Look.
+No trouble. Look.
+
+[Intimidate:Success:Deflect:Arch:Everyman]
+All right, all right! Ask again!
+Easy! I'll tell you!
+Gods. Fine. Ask.
+No need for that. Ask.
+Right. Ask me.
+Calm down. I'll answer.
+I've got a family. Ask.
+Fine! Ask!
+All right. Ask again.
+Easy, easy. Ask.
+Don't. Please. Ask.
+Fair enough! Ask!
+Right you are. Ask.
+All right, mate. Ask.
+I'll talk. Ask.
+Fine. Ask.
+Blimey. Ask.
+Easy. Ask again.
+Sorry. Ask.
+I'll spill. Ask.
+
+[Intimidate:Success:Refused:Arch:Everyman]
+All right, all right! What?
+Easy! I'm listening!
+Gods. Fine. Talk.
+No need for that. Go on.
+Right. Speak.
+Calm down. What is it?
+I've got a family. Talk.
+Fine! Speak!
+All right. Go on.
+Easy, easy. What?
+Don't. Please. Talk.
+Fair enough! What is it?
+Right you are. Go on.
+All right, mate. Talk.
+I'll listen. Go on.
+Fine. Talk.
+Blimey. What?
+Easy. Speak.
+Sorry. Go on.
+I'm listening, mate.
+
+[Intimidate:Fail:Arch:Everyman]
+Ha. Don't make me laugh.
+You don't scare me, mate.
+Big talk.
+Heard worse in the tavern.
+Nah. Not scared.
+Is that it?
+Pull the other one.
+You're all mouth.
+Not working, mate.
+I've had worse threats from my gran.
+Nah.
+Big words, small bite.
+Ha. No.
+Try someone softer.
+You don't frighten me.
+That's daft.
+Not having it.
+You're all hot air.
+Nope.
+Ha. Cute.
+
+[Intimidate:Brave:Arch:Everyman]
+Don't you threaten me, mate.
+I'm not scared of you.
+Go on, then. Try it.
+I've stood up to worse.
+You don't frighten honest folk.
+I won't be pushed around.
+Bully.
+Not on my watch.
+Threaten me again. See what happens.
+I'll stand my ground.
+You picked the wrong one.
+I'm not moving.
+Who do you think you are?
+Ordinary folk aren't cowards.
+I won't be bullied.
+Hmph. Coward.
+Do your worst.
+I've got a spine, mate.
+No.
+Get stuffed.
+
+[Intimidate:Success:Arch:Explorer]
+Whoa! All right. Stay.
+Easy! No need for that.
+Fine, fine. Go on.
+All right. I'm not looking for trouble.
+Easy, traveller. We're fine.
+Fine. Continue.
+All right. You win.
+Gods. All right.
+Easy. Stay.
+Fine. No trouble.
+All right. Go on.
+Whoa. Calm down. Stay.
+Fine. I'll not run.
+All right. Talk.
+Easy. Fine.
+I back off. Go on.
+All right, all right.
+Fine. Truce.
+Easy. Continue.
+All right. Stay.
+
+[Intimidate:Success:Peek:Arch:Explorer]
+Whoa. Not worth a fight. Look.
+All right. I've a long road ahead. Look.
+Whoa! All right. Look.
+Easy! Look all you like.
+Fine, fine. Look.
+All right. No trouble. Look.
+Easy, traveller. Look.
+Fine. Eyes wherever.
+All right. You win. Look.
+Gods. Look.
+Easy. Look.
+Fine. No fuss.
+All right. Look.
+Whoa. Calm. Look.
+Fine. Look.
+All right. Look, then.
+Easy. Fine.
+I back off. Look.
+All right, all right.
+Fine. Truce. Look.
+
+[Intimidate:Success:Deflect:Arch:Explorer]
+Not worth bleeding over. Ask.
+All right, all right. I'll point the way. Ask.
+Whoa! All right. Ask again.
+Easy! I'll tell you.
+Fine, fine. Ask.
+All right. No trouble. Ask.
+Easy, traveller. Ask.
+Fine. Your question.
+All right. You win. Ask.
+Gods. Ask.
+Easy. Ask.
+Fine. I'll answer.
+All right. Ask.
+Whoa. Calm. Ask.
+Fine. Ask again.
+All right. I'll talk.
+I back off. Ask.
+All right, all right. Ask.
+Fine. Truce. Ask.
+Easy. Again.
+
+[Intimidate:Success:Refused:Arch:Explorer]
+Not worth the bruises. Speak.
+Whoa! All right. What?
+Easy! I'm listening.
+Fine, fine. Talk.
+All right. No trouble. Speak.
+Easy, traveller. Go on.
+Fine. What is it?
+All right. You win. Talk.
+Gods. Speak.
+Easy. Go on.
+Fine. I'll listen.
+All right. Talk.
+Whoa. Calm. What?
+Fine. Speak.
+All right. Go on.
+Easy. Talk.
+I back off. Speak.
+All right, all right. What?
+Fine. Truce. Talk.
+All right. Speak.
+
+[Intimidate:Fail:Arch:Explorer]
+Ha. I've faced wolves scarier than you.
+Not scared.
+I've seen worse on the road.
+Big talk.
+Nope.
+Is that it?
+I've outrun bandits. You're nothing.
+Ha. No.
+Not working.
+Try that in the wilds.
+You don't scare me.
+Hah.
+Empty words.
+I've faced worse weather.
+No.
+Cute.
+Not today.
+I'll not run.
+Pfft.
+Try again.
+
+[Intimidate:Brave:Arch:Explorer]
+I've faced bandits on lonely roads. You're nothing.
+Threaten me? I'll stand.
+Go on, then.
+I'm not running.
+You don't scare a traveller.
+I've survived worse.
+Do your worst.
+Hah. Try it.
+I stand my ground.
+I've crossed mountains. I won't bow to you.
+Bully.
+I'm not afraid.
+Bring it.
+You picked the wrong wanderer.
+No.
+I won't back down.
+Hmph. Coward.
+I'm staying put.
+Try me.
+Never.
+
+[Intimidate:Success:Arch:Hero]
+Hm. Fine. I'll not fight you. Today. Stay.
+All right. Stay.
+Very well. Continue.
+I... yield. For now.
+Fine. We'll talk.
+You've made your point. Go on.
+I'll not risk it. Stay.
+Very well. I back down.
+All right. Talk.
+Fine. This once.
+I yield. Continue.
+Hm. You win this round.
+Very well. Go on.
+I'll stand down.
+Fine. We're not done.
+All right. Proceed.
+I concede. Go on.
+Hm. Stay, then.
+Very well.
+I'll hold my temper. Go on.
+
+[Intimidate:Success:Peek:Arch:Hero]
+I'll not trade blows over this. Look.
+Hm. A wise warrior picks battles. Look.
+Hm. Fine. Look. I won't fight you.
+All right. Look.
+Very well. I yield. Look.
+I'll not risk it. Look.
+Fine. Eyes where you will.
+You've made your point. Look.
+Very well. I back down.
+All right. I won't strike.
+Fine. Look.
+I yield. Look.
+Hm. You win. Look.
+Very well. Look.
+I'll stand down. Look.
+Fine. Look, then.
+I concede. Look.
+Hm. Fine.
+Very well.
+I'll hold. Look.
+
+[Intimidate:Success:Deflect:Arch:Hero]
+Hm. I'll not bleed for a secret. Ask.
+Fair. Ask, and I'll answer plainly.
+Hm. Fine. Ask again. I'll answer.
+All right. Ask.
+Very well. I yield. Ask.
+I'll not risk it. Ask.
+Fine. Your question.
+You've made your point. Ask.
+Very well. I'll answer.
+All right. Ask again.
+Fine. Ask.
+I yield. Ask.
+Hm. Ask.
+Very well. Once more.
+I'll stand down. Ask.
+Fine. I'll tell you.
+I concede. Ask.
+Hm. Fine. Ask.
+Very well.
+I'll answer. Ask.
+
+[Intimidate:Success:Refused:Arch:Hero]
+Hm. I'll not fight over a conversation. Speak.
+Very well. You've earned a hearing, of a sort.
+Hm. Fine. Speak.
+All right. Talk.
+Very well. I yield. What?
+I'll not risk it. Go on.
+Fine. I'm listening.
+You've made your point. Speak.
+Very well. Talk.
+All right. What is it?
+Fine. Go on.
+I yield. Speak.
+Hm. Talk.
+Very well. What do you need?
+I'll stand down. Speak.
+I concede. Speak.
+Hm. Fine. What?
+Very well.
+I'll listen. Go on.
+Fine. Speak.
+
+[Intimidate:Fail:Arch:Hero]
+Hah. Threats don't move me.
+You'll have to do better than that.
+I've faced trolls. You're nothing.
+Empty words.
+Is that meant to frighten me?
+I don't scare.
+Try it.
+Hmph. No.
+I've stared down worse.
+Courage isn't shaken by talk.
+Words. Nothing more.
+You don't frighten me.
+I've heard braver threats from a mouse.
+Hah.
+Not a chance.
+I'll stand.
+No.
+Cute.
+Threats are a coward's weapon.
+Is that all?
+
+[Intimidate:Brave:Arch:Hero]
+Threaten me? I welcome it.
+Come, then. Let's see your courage.
+I fear no one.
+I'll face you any day.
+Do your worst. I won't flinch.
+Threaten me again and we settle this properly.
+Cowards threaten. Heroes act.
+I'll not yield to bullies.
+You picked the wrong one.
+I stand firm.
+Hmph. Coward.
+Face me, then.
+I've faced worse and lived.
+You don't frighten the brave.
+My courage is my shield.
+Try it. I dare you.
+I won't back down.
+Never.
+Bring it.
+For honour, I stand.
+
+[Intimidate:Success:Arch:Innocent]
+Oh! Please don't! All right, stay!
+I'm sorry, I'm sorry! We can keep talking!
+Gods, please! I didn't mean it!
+All right! Don't be angry!
+I'll be good, I promise!
+Please don't hurt me. Stay.
+Oh, oh. All right.
+I'm scared. Fine. Go on.
+Yes, yes. Anything.
+Please. I take it back.
+Mother, help. All right, stay.
+I'm sorry! Please!
+Don't! I'll listen!
+All right. I'm shaking. Go on.
+Gods. Yes. Continue.
+I'll be quiet. Please.
+Oh dear. All right.
+Please, I'm sorry.
+Fine! Fine!
+Don't hurt me. Please.
+
+[Intimidate:Success:Peek:Arch:Innocent]
+Oh! P-please don't! Look, then. Just look.
+All right! I won't fuss! Look!
+I'm sorry! Look all you want!
+Gods! Fine! Just please don't hurt me.
+Oh, oh. All right. Look.
+I'll stand still. Please.
+I'm scared. Look, then.
+Yes. Look. Anything.
+Please. I won't say anything.
+Mother, help. Fine. Look.
+Don't! All right!
+I'll be quiet. Look.
+Oh dear. Look.
+Please don't. Fine.
+I'm shaking. Look.
+All right, all right.
+I'm sorry I scolded you!
+Look, look! Please!
+Gods. Fine.
+I won't fuss. Promise.
+
+[Intimidate:Success:Deflect:Arch:Innocent]
+Oh! All right! Ask again! I'll tell you!
+I'm sorry! Ask! I'll answer!
+Please don't hurt me. Ask.
+Gods. Ask me. Anything.
+Oh, oh. Ask again.
+I'll tell you everything! Just ask!
+I'm scared. Ask.
+Yes. Ask. I'll answer.
+Please. Ask once more.
+Don't! Ask!
+Mother, help. Ask.
+I'll answer! Promise!
+Oh dear. Ask.
+Ask, ask. Please.
+I'm shaking. Ask.
+All right, all right. Ask.
+I'll be honest. Ask.
+Please. Ask again.
+Gods. Ask.
+I'll tell. Ask.
+
+[Intimidate:Success:Refused:Arch:Innocent]
+Oh! All right! What do you want?
+I'm sorry! Speak! I'll listen!
+Please don't hurt me. Talk.
+Gods. I'm listening.
+Oh, oh. Go on.
+I'll listen! Just don't!
+I'm scared. What is it?
+Yes. Speak.
+Please. Go on.
+Don't! I'm listening!
+Mother, help. Talk.
+I'll hear you! Promise!
+Oh dear. Speak.
+Talk, talk. Please.
+I'm shaking. Go on.
+All right, all right. What?
+I'll do as you say.
+Please. Talk.
+Gods. Go on.
+I'm listening.
+
+[Intimidate:Fail:Arch:Innocent]
+I'm... I'm not scared of you. Not really.
+You're being mean. I won't listen.
+The Divines protect me. So there.
+That's not nice, and it won't work.
+You can't frighten me with words.
+I'll pray for you. That's all.
+Bullies never win. Mother said so.
+I'm braver than I look.
+No. You're just being horrid.
+I'm not crying. You can't make me.
+That won't work on me.
+The gods are watching you.
+I'm not afraid. Mostly.
+Hmph. Go away with that talk.
+You're just a big bully.
+That's wicked, and it won't work.
+I won't be scared.
+No, no, no.
+You don't frighten me.
+I'm stronger than you think.
+
+[Intimidate:Brave:Arch:Innocent]
+I won't be bullied! Not by you!
+The Divines give me courage!
+You can't scare me into anything!
+I'm small, but I'm brave!
+Do your worst! I won't bend!
+Mother raised me to stand up to bullies!
+I'm not afraid of you!
+You're wicked, and I'll say so!
+I won't give in!
+Stand back! I mean it!
+I'll be brave. I'll be so brave.
+Shame on you, bully!
+The gods are on my side!
+I won't run!
+You'll have to do worse than words!
+No! Never!
+I'm not scared! I'm not!
+Bullies are cowards inside!
+I'll stand right here!
+Courage! Courage!
+
+[Intimidate:Success:Arch:Jester]
+Eep! All right! Stay!
+Ha. Ha. Fine! No need for that!
+Easy! I'm a coward! Go on!
+Gods! Fine! Stay!
+All right! Truce! Laughs all round!
+Eek. Continue!
+Fine! You win! Hooray for you!
+Easy, easy! Stay!
+Ha. Scary. All right.
+Please! Go on!
+Eep. Fine.
+All right! I'm listening!
+Easy! Talk!
+Fine! Stay!
+Gulp. Go on.
+Ha. Okay. Okay.
+All right! Truce!
+Eek! Continue!
+Fine!
+Gulp. Stay.
+
+[Intimidate:Success:Peek:Arch:Jester]
+Fine, the show's free tonight. Look away, I mean, look on.
+Eep! All right! Look!
+Ha. Ha. Fine! Look!
+Easy! I'm a coward! Look!
+Gods! Fine! Look!
+All right! Truce! Look!
+Eek. Look!
+Fine! You win! Look!
+Easy, easy! Look!
+Ha. Scary. All right. Look.
+Please! Look!
+Eep. Fine.
+All right! Look!
+Easy! Look!
+Fine! Look!
+Gulp. Look.
+Ha. Okay. Look.
+All right! Truce!
+Eek! Look!
+Fine!
+
+[Intimidate:Success:Deflect:Arch:Jester]
+Ha. Message received. Ask again and I'll spill it.
+Put the scary face away. Ask me once more and you get the truth.
+Eep! All right! Ask again!
+Ha. Ha. Fine! Ask!
+Easy! I'm a coward! Ask!
+Gods! Fine! Ask!
+All right! I'll spill!
+Eek. Ask!
+Fine! You win! Ask!
+Easy, easy! Ask!
+Ha. Scary. Ask.
+Please! Ask!
+Eep. Fine. Ask.
+All right! Ask!
+Easy! Ask!
+Fine! Ask!
+Gulp. Ask.
+Ha. Okay. Ask.
+All right! Ask again!
+Eek! Ask!
+
+[Intimidate:Success:Refused:Arch:Jester]
+Eep! All right! Talk!
+Ha. Ha. Fine! Speak!
+Easy! I'm a coward! Go on!
+Gods! Fine! What?
+All right! I'm listening!
+Eek. Talk!
+Fine! You win! Speak!
+Easy, easy! Go on!
+Ha. Scary. Talk.
+Please! Speak!
+Eep. Fine. What?
+All right! Talk!
+Easy! Speak!
+Fine! Go on!
+Gulp. Talk.
+Ha. Okay. Speak.
+All right! What is it?
+Eek! Talk!
+Fine! Speak!
+Gulp. Go on.
+
+[Intimidate:Fail:Arch:Jester]
+Ha! That's your scary voice?
+Ooh, terrifying. Not.
+Ha! Cute threat.
+I've been threatened by geese with more menace.
+Ha. No.
+Pfft.
+Is that a threat or a sneeze?
+Ha! Try again!
+Booo.
+Scary! Not!
+Ha. Adorable.
+That's funny.
+You don't scare me. Ha!
+Pfft. No.
+Ha! Weak.
+Ooh. No.
+Funny. No.
+Ha!
+That's a joke, right?
+Nope!
+
+[Intimidate:Brave:Arch:Jester]
+Ha! Threaten me? I've survived worse audiences!
+Go on, then! Show me!
+Ha! You don't scare me!
+Bring it, sourpuss!
+I'm not moving! Ha!
+Do your worst!
+Ha! Coward!
+I laugh at threats! Ha!
+Try it!
+Bully! Boo!
+Ha! Never!
+You picked the wrong clown!
+I'm brave! Sort of! Ha!
+Come on, then!
+Ha! No!
+I won't run!
+Bring it on!
+Ha! Pathetic!
+I stand! Ha!
+Nope!
+
+[Intimidate:Success:Arch:Lover]
+Oh! Darling, no need for that. Stay.
+All right, all right, love. Go on.
+Please, sweetheart. Don't. Stay.
+Fine! Easy, love.
+Oh, you frighten me. Go on.
+All right. Calm down, darling.
+Fine. Stay. Please.
+Easy, sweet thing. Continue.
+Oh, gods. All right.
+Don't hurt me, love. Go on.
+Fine. I'm listening.
+All right, darling.
+Oh, please. Stay.
+Easy. We're fine.
+Fine, love. Talk.
+Oh. All right.
+Please. Go on.
+All right. No more fuss.
+Darling, easy. Stay.
+Fine.
+
+[Intimidate:Success:Peek:Arch:Lover]
+Oh! Darling, no need for that. Look.
+All right, all right, love. Look.
+Please, sweetheart. Don't. Look.
+Fine! Look all you like.
+Oh, you frighten me. Look.
+All right. Calm down. Look.
+Fine. Look. Please.
+Easy, sweet thing. Look.
+Oh, gods. All right.
+Don't hurt me, love. Look.
+Fine. Eyes wherever.
+All right, darling. Look.
+Oh, please. Look.
+Easy. Look.
+Fine, love. Look.
+Oh. All right.
+Please. Look.
+All right. No more fuss.
+Darling, easy. Look.
+Fine. Look.
+
+[Intimidate:Success:Deflect:Arch:Lover]
+Oh! Darling, no need for that. Ask again.
+All right, all right, love. Ask.
+Please, sweetheart. Don't. Ask.
+Fine! I'll tell you.
+Oh, you frighten me. Ask.
+All right. Calm down. Ask.
+Fine. Ask. Please.
+Easy, sweet thing. Ask.
+Oh, gods. Ask.
+Don't hurt me, love. Ask.
+Fine. Your question.
+All right, darling. Ask.
+Oh, please. Ask.
+Easy. Ask.
+Fine, love. Ask.
+Oh. All right. Ask.
+Please. Ask again.
+All right. I'll answer.
+Darling, easy. Ask.
+Fine. Ask.
+
+[Intimidate:Success:Refused:Arch:Lover]
+Oh! Darling, no need for that. What is it?
+All right, all right, love. Talk.
+Please, sweetheart. Don't. Speak.
+Fine! I'm listening.
+Oh, you frighten me. Go on.
+All right. Calm down. Talk.
+Fine. Speak. Please.
+Easy, sweet thing. What?
+Oh, gods. Talk.
+Don't hurt me, love. Speak.
+Fine. What do you want?
+All right, darling. Go on.
+Oh, please. Talk.
+Easy. Speak.
+Fine, love. What?
+Oh. All right. Talk.
+Please. Go on.
+All right. I'll listen.
+Darling, easy. Speak.
+Fine. Talk.
+
+[Intimidate:Fail:Arch:Lover]
+Oh, darling. That's not scary. That's sad.
+Hmph. Threats aren't attractive.
+You don't frighten me, love.
+How unromantic.
+Oh, please.
+That's not how you win someone over.
+Hmph. No.
+Darling, you're adorable when you try.
+Not scared, sweetheart.
+That's cute.
+Oh, stop.
+Threats? How dull.
+You don't scare me.
+Hmph.
+Not working, love.
+Oh, darling. No.
+Is that all?
+How tiresome.
+No.
+Sweet, but no.
+
+[Intimidate:Brave:Arch:Lover]
+Threaten me, darling? You'll regret your manners.
+I won't be bullied, love.
+Oh, how brave of you. Not.
+Do your worst, sweetheart.
+I'm not afraid of you.
+Hmph. Brute.
+Bullies are never attractive.
+I stand my ground, darling.
+You don't scare me.
+Try it, love.
+Coward.
+I won't yield.
+Never.
+Oh, please. Bring it.
+Hmph. No.
+I've a backbone, darling.
+You picked the wrong one, love.
+I'm not moving.
+Bully.
+How ugly of you.
+
+[Intimidate:Success:Arch:Magician]
+Hm. Very well. Stay.
+I... fine. Continue.
+Interesting. You frighten me. Go on.
+All right. No need for that.
+Very well. Proceed.
+Hm. You win.
+Fine. Stay.
+I'll not test you. Go on.
+Very well. Continue.
+Hm. Fine.
+All right. Talk.
+Very well. I yield.
+Fine. Go on.
+Hm. Stay.
+All right.
+Very well.
+I concede. Go on.
+Hm. Fine. Talk.
+All right. Truce.
+Very well. Stay.
+
+[Intimidate:Success:Peek:Arch:Magician]
+Hm. Not worth a duel. Look.
+Very well. A truce of eyes. Look.
+Interesting. I'll yield. Observe.
+Fine. Study me, then.
+Hm. Very well. Look.
+I... fine. Look.
+Interesting. Look, then.
+All right. Look.
+Very well. Observe.
+Hm. You win. Look.
+Fine. Look.
+I'll not test you. Look.
+Very well. Look.
+Hm. Fine.
+Very well. I yield.
+Hm. Look.
+All right.
+I concede. Look.
+Hm. Fine. Look.
+All right. Truce.
+
+[Intimidate:Success:Deflect:Arch:Magician]
+Hm. Knowledge isn't worth my life. Ask.
+Very well. The secret's yours. Ask.
+Hm. Very well. Ask again.
+I... fine. Ask.
+Interesting. Ask.
+All right. I'll reveal it. Ask.
+Very well. Ask.
+Hm. You win. Ask.
+Fine. Ask.
+I'll not test you. Ask.
+Very well. I'll answer.
+Hm. Ask.
+All right. Ask.
+Very well. I yield. Ask.
+Fine. Ask again.
+Hm. Again.
+Very well.
+I concede. Ask.
+Hm. Fine. Ask.
+All right. Truce. Ask.
+
+[Intimidate:Success:Refused:Arch:Magician]
+Hm. Very well. Speak.
+I... fine. Talk.
+Interesting. Go on.
+All right. Speak.
+Very well. What?
+Hm. You win. Talk.
+Fine. Speak.
+I'll not test you. Go on.
+Very well. I'm listening.
+Hm. Talk.
+All right. What is it?
+Very well. I yield. Speak.
+Fine. Go on.
+Hm. Speak.
+All right.
+Very well.
+I concede. Talk.
+Hm. Fine. What?
+All right. Truce. Speak.
+Very well. Go on.
+
+[Intimidate:Fail:Arch:Magician]
+Your menace is a parlour trick.
+Hm. Threats bore me.
+I've faced daedra. You're nothing.
+Interesting. No.
+Empty words.
+You don't frighten me.
+Hm. Pitiful.
+I see through you.
+No.
+That won't work.
+Hm. Amusing.
+I'm not afraid.
+Your threats have no power.
+Hm. No.
+Laughable.
+Try again.
+You don't scare me.
+Hm. Pathetic.
+Cute.
+Hm.
+
+[Intimidate:Brave:Arch:Magician]
+My will is stronger than your threats.
+Threaten me? I know things that would melt you.
+I fear no one.
+Do your worst.
+Hm. Foolish.
+I stand firm.
+You don't frighten me.
+I've faced worse than you in my dreams.
+No.
+I won't yield.
+Hm. Coward.
+Try it.
+Bring it.
+I'm not moving.
+Bully.
+Never.
+I'll not be cowed.
+Hm. Bold. Stupid.
+You've chosen poorly.
+Hmph.
+
+[Intimidate:Success:Arch:Outlaw]
+Whoa, easy! Fine. Stay.
+All right, you win. Go on.
+Ha. Fine. No need for that.
+Easy, killer. We're good.
+Fine. Stay. Talk.
+All right, all right.
+Ha. You're scarier than I thought.
+Fine. I back off.
+Easy. Continue.
+You win. Go on.
+All right. No trouble.
+Fine. Stay.
+Ha. Point taken.
+Easy, easy.
+All right. Talk.
+Fine. We're fine.
+You're mad. Fine.
+All right. Go on.
+Easy. Stay.
+Fine. Truce.
+
+[Intimidate:Success:Peek:Arch:Outlaw]
+Ha. Fine, fine. No need to get nasty. Look.
+All right. You're crazier than me. Look.
+Whoa, easy! Fine. Look.
+All right, you win. Look.
+Ha. Fine. Look all you like.
+Easy, killer. Look.
+Fine. Eyes wherever.
+All right, all right. Look.
+Ha. You're scary. Look.
+Fine. I back off. Look.
+Easy. Look.
+You win. Look.
+All right. No more fuss.
+Fine. Look.
+Ha. Point taken. Look.
+Easy, easy. Look.
+All right. Look.
+Fine. Gawk away.
+You're mad. Look.
+Fine. Truce. Look.
+
+[Intimidate:Success:Deflect:Arch:Outlaw]
+Ha. All right, all right. I'll sing. Ask.
+Easy. I'll tell you. Ask.
+Whoa, easy! Fine. Ask again.
+All right, you win. Ask.
+Ha. Fine. I'll spill. Ask.
+Easy, killer. Ask.
+Fine. Your question.
+All right, all right. Ask.
+Ha. You're scary. Ask.
+Fine. Ask.
+Easy. Ask.
+You win. Ask.
+All right. I'll talk. Ask.
+Ha. Point taken. Ask.
+Easy, easy. Ask.
+All right. Ask.
+Fine. I'll tell you.
+You're mad. Ask.
+All right. Again.
+Fine. Truce. Ask.
+
+[Intimidate:Success:Refused:Arch:Outlaw]
+Whoa, easy! Fine. What?
+All right, you win. Talk.
+Ha. Fine. Speak.
+Easy, killer. Go on.
+Fine. I'm listening.
+All right, all right. Talk.
+Ha. You're scary. What?
+Fine. Speak.
+Easy. Go on.
+You win. Talk.
+All right. What is it?
+Fine. Talk.
+Ha. Point taken. Speak.
+Easy, easy. What?
+All right. Go on.
+Fine. Speak up.
+You're mad. Talk.
+All right. What?
+Easy. Speak.
+Fine. Truce. Talk.
+
+[Intimidate:Fail:Arch:Outlaw]
+Ha! That's cute.
+You don't scare me. I've met real killers.
+Big talk, little bite.
+Hah. No.
+Try harder.
+I've been threatened by better.
+Ha. Adorable.
+You're all hat.
+Nope.
+Is that a threat? Ha.
+Not scared.
+Cute. Really.
+Hah. Pathetic.
+I'll stay put.
+You're bluffing.
+Ha. No.
+Threats bore me.
+Nope. Not scared.
+Ha!
+Try again.
+
+[Intimidate:Brave:Arch:Outlaw]
+Ha! Threaten me? Bring it.
+You think you're dangerous? I'll show you dangerous.
+Go on. Make your move.
+I don't bow to anyone.
+Hah. Try it.
+I've bled more than you've sweated.
+Threaten me again. See.
+You picked the wrong rogue.
+I'm not scared of you.
+Ha. Coward.
+Come on, then.
+I'll stand right here.
+Do your worst.
+You don't scare me. Nothing does.
+Bully. Ha.
+I'm not moving.
+Try me.
+Ha! Never.
+Bring it on.
+Nope.
+
+[Intimidate:Success:Arch:Ruler]
+Hm. Very well. Remain.
+I... concede. Continue.
+Fine. For now.
+Very well. Proceed.
+I'll allow you to stay.
+Hm. You've made your point.
+Very well. Go on.
+I yield. This once.
+Fine. Continue.
+Hm. Stay.
+Very well. I'll listen.
+Proceed. Carefully.
+I'll not escalate. Go on.
+Hm. Fine.
+Very well.
+Continue.
+I concede. Stay.
+Hm. You win this.
+Very well. Talk.
+Fine. Remain.
+
+[Intimidate:Success:Peek:Arch:Ruler]
+Hm. I'll not brawl like a peasant. Look.
+Very well. I permit it.
+Look, then. This changes nothing between us.
+Hm. Very well. Look.
+I... concede. Look.
+Fine. For now.
+Very well. Look.
+I'll allow it.
+Hm. You've made your point. Look.
+Very well. Eyes as you will.
+I yield. This once.
+Fine. Look.
+Hm. Look.
+Very well.
+Look. Carefully.
+I'll not escalate. Look.
+Hm. Fine.
+Look, then.
+I concede. Look.
+Hm. You win.
+
+[Intimidate:Success:Deflect:Arch:Ruler]
+Hm. I'll not be harmed over this. Ask.
+Hm. Very well. Ask again.
+I... concede. Ask.
+Fine. For now. Ask.
+Very well. Your question.
+I'll answer. Ask.
+Hm. You've made your point. Ask.
+Very well. Ask.
+I yield. Ask.
+Fine. Ask again.
+Hm. Ask.
+Very well. I'll answer.
+Ask. Carefully.
+I'll not escalate. Ask.
+Hm. Fine. Ask.
+Very well.
+I'll tell you.
+I concede. Ask.
+Hm. Again.
+Fine. Ask.
+
+[Intimidate:Success:Refused:Arch:Ruler]
+Hm. Very well. Speak.
+I... concede. Talk.
+Fine. For now. Speak.
+Very well. What is it?
+I'll listen. Speak.
+Hm. You've made your point. Go on.
+Very well. Talk.
+I yield. Speak.
+Fine. Go on.
+Hm. Talk.
+Very well. I'll hear you.
+Speak. Carefully.
+I'll not escalate. Speak.
+Hm. Fine. What?
+Very well.
+Speak, then.
+I concede. Talk.
+Hm. Go on.
+Very well. Speak.
+Fine. Talk.
+
+[Intimidate:Fail:Arch:Ruler]
+Threats are the tools of lesser people.
+You dare? I'm not frightened by commoners.
+Hm. Laughable.
+Threats? Against me?
+You overestimate yourself.
+I've faced down lords. You're nothing.
+Hmph. No.
+Pathetic.
+Empty threats.
+I don't fear you.
+Hm. Insolent.
+You'll find me unmoved.
+No.
+That won't work on me.
+Contemptible.
+Hm. Absurd.
+I'm not intimidated.
+You forget yourself.
+Ridiculous.
+Hmph.
+
+[Intimidate:Brave:Arch:Ruler]
+Threaten me? Insolence.
+I bow to no one. Least of all you.
+You'll find I'm made of sterner stuff.
+I'll not be cowed.
+Do your worst.
+Hmph. Coward.
+You forget who I am.
+I stand firm.
+I won't yield.
+Threats from the likes of you?
+Hm. Bold. Foolish.
+I don't bend.
+Never.
+You've overreached.
+Contemptible bully.
+I'm not moving.
+Try it.
+No.
+I command here, not you.
+Your insolence is noted.
+
+[Intimidate:Success:Arch:Sage]
+Hm. Very well. Stay.
+I see. Fine. Continue.
+Prudence wins. Go on.
+All right. No need for violence.
+Very well. Proceed.
+Hm. You've made your point.
+Fine. Stay.
+Reason yields to force. Go on.
+Very well. Continue.
+Hm. Fine.
+All right. Talk.
+Very well. I yield.
+Fine. Go on.
+Hm. Stay.
+All right.
+Very well.
+I concede. Go on.
+Hm. Fine. Talk.
+All right. Truce.
+Very well. Stay.
+
+[Intimidate:Success:Peek:Arch:Sage]
+Wisdom says yield to the larger threat. Look, then.
+I see no profit in resisting you. Look as you please.
+Very well. Observation is your right, it seems.
+A prudent mind knows when to give way. Go on, look.
+Hm. Very well. Look.
+I see. Fine. Look.
+Prudence wins. Look.
+All right. Look.
+Very well. Observe.
+Hm. You've made your point. Look.
+Fine. Look.
+Reason yields to force. Look.
+Very well. Look.
+Hm. Fine.
+Very well. I yield.
+Hm. Look.
+All right.
+I concede. Look.
+Hm. Fine. Look.
+All right. Truce.
+
+[Intimidate:Success:Deflect:Arch:Sage]
+I withdraw my evasion. Put the question again.
+Prudence wins. Ask me again and I shall answer plainly.
+Hm. Very well. Ask again.
+I see. Fine. Ask.
+Prudence wins. Ask.
+All right. I'll answer. Ask.
+Very well. Ask.
+Hm. You've made your point. Ask.
+Fine. Ask.
+Reason yields to force. Ask.
+Very well. I'll answer.
+Hm. Ask.
+All right. Ask.
+Very well. I yield. Ask.
+Fine. Ask again.
+Hm. Again.
+Very well.
+I concede. Ask.
+Hm. Fine. Ask.
+All right. Truce. Ask.
+
+[Intimidate:Success:Refused:Arch:Sage]
+Hm. Very well. Speak.
+I see. Fine. Talk.
+Prudence wins. Go on.
+All right. Speak.
+Very well. What?
+Hm. You've made your point. Talk.
+Fine. Speak.
+Reason yields to force. Go on.
+Very well. I'm listening.
+Hm. Talk.
+All right. What is it?
+Very well. I yield. Speak.
+Fine. Go on.
+Hm. Speak.
+All right.
+Very well.
+I concede. Talk.
+Hm. Fine. What?
+All right. Truce. Speak.
+Very well. Go on.
+
+[Intimidate:Fail:Arch:Sage]
+Threats are a poor substitute for reason.
+You mistake noise for strength.
+Hm. Threats are the last refuge of a weak argument.
+You don't frighten me.
+I've weighed your threat. It's light.
+No.
+Hm. Unconvincing.
+Fear is a choice. I decline.
+Empty words.
+Reason tells me you're bluffing.
+Hm. Pitiful.
+I'm not afraid.
+That won't work.
+Hm. Predictable.
+You lack conviction.
+Hm.
+Laughable.
+I'm unmoved.
+Threats prove nothing.
+Hm. No.
+
+[Intimidate:Brave:Arch:Sage]
+Fear is a teacher I outgrew long ago.
+Threats don't move a reasoned mind.
+I'll not be cowed.
+Do your worst.
+Hm. Foolish.
+I stand by my principles.
+You don't frighten me.
+Coercion is weakness.
+No.
+I won't yield.
+Hm. Bully.
+Try it.
+I'm not moving.
+Reason over fear.
+Never.
+Hm. Coward.
+I'll not bend.
+Bring it.
+You've chosen poorly.
+Hmph.
+
+
+# ===== Smooth talk (archetypes) =====
+[Smooth:Success:Arch:Caregiver]
+Oh, it's all right. No harm done. Stay.
+Of course I forgive you. Go on.
+There, there. It's forgotten.
+That was kind of you to say. Stay.
+We all slip up. Continue.
+I'm glad you said that. Go on.
+It's all right, truly. Stay.
+No need to fret. Continue.
+Of course. Let's go on.
+I could never hold a grudge over that. Stay.
+That's sweet of you. Go on.
+It's fine. Stay as long as you need.
+Forgiven, dear. Continue.
+I appreciate that. Stay.
+All better. Go on.
+Let's not dwell on it. Stay.
+That was gentle of you. Continue.
+Of course you can stay.
+It's all right. Go on.
+I'm not upset anymore. Stay.
+
+[Smooth:Success:Peek:Arch:Caregiver]
+Oh, it's all right. Look if you like.
+No harm in it. Look, dear.
+That was sweetly said. Look.
+I don't mind, truly. Look.
+Of course. Look.
+It's all right. Go on.
+You're forgiven. Look.
+There, no need to fret. Look.
+That's kind. Look.
+I suppose I can't be cross. Look.
+It's fine, dear. Look.
+All right. Look.
+That was gentle. Look.
+Oh, go on, then.
+I'm flattered, really. Look.
+No harm done. Look.
+Very well, dear. Look.
+I don't mind a look.
+Of course. Go on.
+It's all right. Look.
+
+[Smooth:Success:Deflect:Arch:Caregiver]
+Oh, all right. Ask me again, dear.
+You asked so kindly. Ask again.
+Of course. Ask once more.
+I shouldn't keep it from you. Ask again.
+It's all right. Ask again.
+I'll tell you. Ask again.
+That was gentle. Ask again.
+Very well, dear. Ask again.
+You deserve an answer. Ask again.
+Ask me again. I'll help.
+Of course. Ask again.
+All right, all right. Ask again.
+I was being careful, that's all. Ask again.
+For you, yes. Ask again.
+It's fine. Ask again.
+Ask again, dear.
+I'll answer properly. Ask again.
+You've convinced me. Ask again.
+Of course I'll tell you. Ask again.
+Ask once more.
+
+[Smooth:Success:Refused:Arch:Caregiver]
+Oh, all right. What do you need, dear?
+Of course. Speak.
+I'm sorry I was short. Go on.
+What is it? I'm listening.
+You asked so kindly. Go on.
+All right. Tell me.
+I always have time for someone in need. Speak.
+Of course, dear. What is it?
+It's all right. Talk to me.
+Go on. I'm here.
+What troubles you?
+Very well. Speak.
+I can't turn away someone so polite.
+Of course. Go on.
+Tell me, dear.
+I'm listening now.
+What can I do for you?
+All right. Speak.
+Go on, then.
+Of course I'll hear you.
+
+[Smooth:Fail:Arch:Caregiver]
+I wish you'd simply said sorry.
+I don't think that was sincere, dear.
+Kindness can't be faked. Not with me.
+No. That felt wrong.
+I'd rather an honest word.
+That was not kind, dressed up nicely.
+I'm sorry, no.
+Please don't try to manage me.
+I see what you're doing, dear.
+No.
+That doesn't feel right.
+I care for people. I know a performance.
+I'd hoped for better from you.
+No, dear.
+That was hollow.
+Please just be honest.
+I'm not convinced.
+That's not how you mend things.
+I'm disappointed.
+Not like that, dear.
+
+[Smooth:Success:Arch:Creator]
+Hm. Elegantly put. Stay.
+Now that was well crafted. Go on.
+I appreciate a well-made apology. Continue.
+Fine. That had some art to it.
+Nicely shaped words. Stay.
+You've a feel for phrasing. Go on.
+All right. Well done. Continue.
+I can respect that. Stay.
+Hm. Clever. Go on.
+Very well. That was nicely put.
+That's better. Continue.
+I like how you said that. Stay.
+Fine. Let's go on.
+Good. That had care in it.
+Well made. Stay.
+Hm. I'll accept that.
+Nicely done. Continue.
+That's how it should be said. Go on.
+All right. Stay.
+Fine work. Carry on.
+
+[Smooth:Success:Peek:Arch:Creator]
+Hm. An admirer of form. Fine, look.
+I suppose good work deserves an audience. Look.
+Well put. Look.
+You've an eye. Look.
+Fine. Study away.
+Hm. I'll allow it. Look.
+That was nicely said. Look.
+Appreciation, then. Look.
+All right. Look.
+Fine. I'd rather be studied than gawked at.
+Elegantly done. Look.
+Hm. Fair. Look.
+You see the craft in things. Look.
+Very well. Look.
+I'll take that as admiration. Look.
+Look, then.
+Hm. You may look.
+Fine. Look.
+That's a compliment I can accept. Look.
+Go on.
+
+[Smooth:Success:Deflect:Arch:Creator]
+Hm. Well asked. Ask again.
+You've reshaped the question nicely. Ask again.
+Fine. Ask once more.
+All right. Ask again and I'll tell you.
+Clever. Ask again.
+Hm. Ask again.
+Very well. Ask me again.
+You've a way with words. Ask again.
+Fine. Ask again.
+I'll answer. Ask again.
+That was well put. Ask again.
+All right. Ask once more.
+Hm. Fair. Ask again.
+Go on, ask again.
+Fine. I'll share it. Ask again.
+Nicely done. Ask again.
+Ask again. I'll be clear.
+Very well. Ask again.
+You've won. Ask again.
+All right. Ask me again.
+
+[Smooth:Success:Refused:Arch:Creator]
+Hm. Well said. Go on.
+Fine. I'll spare a moment.
+All right. What is it?
+You've an interesting way of asking. Speak.
+Very well. Talk.
+Hm. Go on.
+Nicely put. Speak.
+Fine. I'm listening.
+All right. Talk.
+What is it, then?
+You've earned a moment. Go on.
+Hm. Speak.
+Very well. What do you need?
+Go on.
+I'll hear you. Briefly.
+Fine. Speak.
+All right. Tell me.
+Clever. Go on.
+Speak, then.
+Hm. Talk.
+
+[Smooth:Fail:Arch:Creator]
+Unfinished. Like your apology.
+Clumsy. Try again with more care.
+Hm. Crude work.
+That was badly made.
+No. No craft in it at all.
+Sloppy.
+I've no patience for shoddy words.
+Hm. Lacking.
+No.
+That was rushed.
+Poorly put.
+That falls apart on inspection.
+No. Rework it.
+Hm. Lazy.
+Not good enough.
+That had no shape to it.
+Unconvincing.
+Crude flattery. No.
+Hm. That won't do.
+Rough. Very rough.
+
+[Smooth:Success:Arch:Everyman]
+Ah, fair enough. No harm done.
+Right. Water under the bridge.
+Fine, fine. We're all right.
+Can't argue with that. Stay.
+All right, you're forgiven. Go on.
+Fair's fair. Carry on.
+I've done worse myself. Stay.
+Eh, forget it. Go on.
+That's decent of you. Let's go on.
+We're square. Talk on.
+No hard feelings. Continue.
+You're all right, you know that?
+Sure, sure. Stay.
+Fine by me. Carry on.
+Can't stay sore at that. Go on.
+All right, mate. Stay.
+Eh. Fair point. Go on.
+That'll do. We're fine.
+Right then. Where were we?
+Nothing to fuss over. Continue.
+
+[Smooth:Success:Peek:Arch:Everyman]
+Ha. Fair enough. Look, then.
+Eh, everybody looks. Go on.
+Can't fault you for honesty. Look.
+Right, right. Look if you want.
+No harm in it. Look.
+Fine. I'd do the same.
+All right, you got me. Look.
+Ha. Fair. Go on.
+I suppose that's a compliment. Look.
+Eh. Look away. I mean, look on.
+Sure. Look.
+Can't blame a person for having eyes. Look.
+Fine by me. Look.
+Ha. Charmer. Look, then.
+All right, mate. Look.
+I've looked at worse. Go on.
+No fuss. Look.
+That's honest enough. Look.
+Fair's fair. Look.
+Eh, go on then.
+
+[Smooth:Success:Deflect:Arch:Everyman]
+Fair enough. Ask me again.
+All right, you've a point. Ask again.
+Eh, why not. Ask again.
+Right. Ask once more.
+Fine. Ask again and I'll tell you.
+No reason to hide it, I suppose. Ask again.
+Fair's fair. Ask again.
+Sure. Ask me again.
+You talked me round. Ask again.
+All right, mate. Ask again.
+I was being cagey. Ask again.
+Go on, ask again.
+Ha. Fine. Ask again.
+Can't argue with that. Ask again.
+Right then. Ask again.
+Eh. Ask me once more.
+I'll level with you. Ask again.
+Fine by me. Ask again.
+That's fair. Ask again.
+All right. Ask me again.
+
+[Smooth:Success:Refused:Arch:Everyman]
+Eh, fair enough. What is it?
+All right, go on.
+Right. Speak.
+Fine, fine. I'm listening.
+Can't say no to that. Talk.
+Sure. What's on your mind?
+All right, mate. Go on.
+You've a point. Talk.
+Eh. Go ahead.
+Fair's fair. Speak.
+What can I do for you?
+Ha. Fine. Talk.
+I've got a moment. Go on.
+All right. What is it?
+Right then. Speak up.
+Fine by me. Go on.
+No harm in talking. Speak.
+Sure, sure. Go on.
+I'm listening. What is it?
+Go on, then.
+
+[Smooth:Fail:Arch:Everyman]
+Nah. Don't think so.
+Nice try, mate.
+Eh. That's a bit much.
+I'm not falling for that.
+Pull the other one.
+Not today.
+Nah. Doesn't wash.
+Heard that before.
+Sounds good, but no.
+I'm just a regular sort. That doesn't work on me.
+Bit thick, that.
+Ha. No.
+Don't butter me up.
+I'll pass.
+Nice words. Still no.
+Not my day to be fooled.
+Come off it.
+Nah, mate.
+That's laying it on thick.
+No sale.
+
+[Smooth:Success:Arch:Explorer]
+Ha. Fair enough. Stay, then.
+Well, that was unexpected. Go on.
+Hm. You've surprised me. Carry on.
+All right, I'm curious where this goes. Stay.
+Fine. Let's see what comes next.
+You've a fresh way of putting things. Go on.
+I'll let it go. Life's too short. Stay.
+Interesting. Continue.
+Hm. All right. Onward.
+No point dwelling on it. Go on.
+Fair. Let's move on.
+You've got my curiosity back. Stay.
+All right. New start.
+I like a surprise. Stay.
+Ha. Let's see where this leads. Continue.
+Very well. Onward.
+Fine. Let's keep going.
+You talk like someone who's been places. Stay.
+All right. I'm intrigued again.
+Forgotten. Go on.
+
+[Smooth:Success:Peek:Arch:Explorer]
+Ha. Curious eyes. I know the feeling. Look.
+Fine. Everyone's a sightseer. Look.
+Hm. I'll take it as interest. Look.
+All right. Look your fill.
+Well, a traveller notices things. Look.
+Ha. Go on. I'm used to stares.
+Fine, look. I've seen stranger customs.
+Curiosity's no crime. Look.
+All right, all right. Look.
+Ha. I'd look too. Go on.
+Fine. The view's free.
+Hm. Look, then.
+You've a wanderer's eye. Look.
+I'll allow it. Look.
+That was well put. Look.
+Ha. Fine. Look.
+Look all you like. I'm moving on soon anyway.
+I've been gawked at in stranger places. Look.
+Fine. Explore away.
+Go on, then.
+
+[Smooth:Success:Deflect:Arch:Explorer]
+Ha. Fine. Ask again.
+Curiosity wins. Ask once more.
+All right. Ask again and I'll tell you.
+Hm. You want to know badly. Ask again.
+Fine. Ask again.
+I like a curious mind. Ask again.
+All right, ask again.
+Ha. You've earned it. Ask again.
+Very well. Ask me again.
+I'll share. Ask again.
+Hm. Fair. Ask again.
+Go on, ask again.
+Fine. Knowledge should travel. Ask again.
+All right. Ask once more.
+Ha. Ask again.
+You've talked me round. Ask again.
+Ask again. I'll not hold back.
+Fine. One more time. Ask.
+Curious one. Ask again.
+Ask again, then.
+
+[Smooth:Success:Refused:Arch:Explorer]
+Ha. All right. What is it?
+Fine. You've caught my interest.
+Hm. Go on.
+All right, I'm curious. Speak.
+Fine. Talk.
+You've got my attention. Go on.
+What's on your mind?
+Ha. Speak.
+All right. I've a moment.
+Go on, then.
+I'll hear it. Talk.
+Fine. What news?
+Hm. Interesting. Speak.
+All right. Tell me.
+You're more interesting than I thought. Go on.
+Speak up.
+Fine. I'm listening.
+What is it, traveller?
+Go on, surprise me.
+All right. Talk.
+
+[Smooth:Fail:Arch:Explorer]
+Hm. No. That's a well-worn road.
+I've heard that line in every port.
+Nice try. I'm not that easily led.
+Ha. No.
+That's old ground.
+Bored now.
+No. I've heard better.
+You'll need a new trick.
+That doesn't take me anywhere.
+Hm. No.
+Same old words.
+I've travelled too far to fall for that.
+Not interested.
+That's a dead end.
+No. Try something new.
+Ha. Stale.
+I've seen through better.
+That leads nowhere.
+No.
+Pass.
+
+[Smooth:Success:Arch:Hero]
+Well said. I accept. Stay.
+Honest words. I'll hold no grudge.
+That was decent of you. Continue.
+Very well. Let it be forgotten.
+A fair answer. Stay.
+You own your fault. I respect that. Go on.
+Spoken like a true companion. Continue.
+I'll take you at your word. Stay.
+Enough said. Carry on.
+That has the ring of honour. Go on.
+Good. Let's put it behind us.
+I accept. Continue.
+Fair. We stand on even ground again.
+I respect that. Stay.
+Well spoken. Go on.
+Then we're square. Continue.
+Fine words, and I think meant. Stay.
+Very well. Proceed.
+I can forgive that. Go on.
+So be it. Stay.
+
+[Smooth:Success:Peek:Arch:Hero]
+You stand by it. Good. Look.
+Hm. Honest enough. Look, then.
+I'll take that as respect. Look.
+Fine. A warrior can bear a glance.
+Very well. Look.
+At least you're straight about it. Look.
+Hm. I've been stared at by worse. Look.
+Fair words. Look if you must.
+I'll allow it. Look.
+That was honestly said. Go on.
+Very well. Admire away.
+Hm. Fine.
+You speak plainly. Look.
+I've no shame in being seen. Look.
+I'll take it as tribute. Look.
+Fine. Just keep it respectful.
+That's well said. Look, then.
+I accept. Look.
+Hm. You may look.
+Fair. Go on.
+
+[Smooth:Success:Deflect:Arch:Hero]
+Fair. Ask again and I'll answer straight.
+You're right. Honesty is better. Ask again.
+Very well. Ask once more.
+I'll not hide behind words. Ask again.
+Hm. Ask again.
+Well said. Ask me again.
+A fair point. Ask again.
+I owe you a straight answer. Ask again.
+Very well. Put the question again.
+I'll not dodge a second time. Ask again.
+Fine. Ask again.
+Spoken fairly. Ask again.
+I'll answer honestly. Ask once more.
+You've earned it. Ask again.
+Hm. Ask again, and you'll have it.
+Very well. Ask me again.
+You make a good case. Ask again.
+I yield the point. Ask again.
+Fair enough. Ask again.
+So be it. Ask again.
+
+[Smooth:Success:Refused:Arch:Hero]
+Very well. Speak.
+Fair words. I'll hear you.
+Hm. Go on.
+I'll listen. Briefly.
+You ask honestly. Speak.
+Very well. What is it?
+Fair enough. Talk.
+I'll give you a moment.
+Speak, then.
+I can't refuse an honest ask. Go on.
+Well said. I'm listening.
+Very well. Talk.
+Hm. You've earned a word.
+Go on, then.
+I'll hear you out.
+Fair. Speak.
+What is it you need?
+Proceed.
+Speak your mind.
+I'm listening.
+
+[Smooth:Fail:Arch:Hero]
+Flattery is for cowards. Speak plainly.
+Pretty words. No substance.
+I don't bend to sweet talk.
+Hm. No.
+Say what you mean, or say nothing.
+That's not how honest folk speak.
+I'm not swayed by that.
+Weak.
+Fine words don't mend a fault.
+No.
+I've no patience for silver tongues.
+That rings false.
+Stand by your actions. Don't paint them.
+I'd respect an honest apology more.
+Not like that.
+Hollow words.
+You'll not talk your way round me.
+No. Own it properly.
+Hm. Try honesty.
+I'm unmoved.
+
+[Smooth:Success:Arch:Innocent]
+Oh! Well, when you put it so nicely, of course you can stay.
+That was sweet. All is forgiven.
+Aw. I can't stay cross at that.
+You mean it? Then we're friends again.
+Oh, that's kind. Let's go on.
+I believe you. Stay.
+You're nicer than I thought. Carry on.
+That made me smile. Stay, please.
+Oh, all right. I'm not upset anymore.
+How lovely. Let's keep talking.
+I knew you were good underneath.
+That's the nicest thing anyone's said today. Stay.
+Well, I suppose everyone deserves a second chance.
+Hehe. You're sweet. Go on.
+Then let's forget it happened.
+Oh, good. I hate quarrels.
+I'm glad. Let's start fresh.
+You've cheered me right up. Stay.
+That's all I needed to hear.
+All better. Go on.
+
+[Smooth:Success:Peek:Arch:Innocent]
+Oh! Well, if you think so. You can look, I suppose.
+Hehe. That's flattering. Go on, then.
+Really? Me? All right, look.
+Oh my. Nobody's said that before. Look if you like.
+That's sweet. I'm not cross anymore. Look.
+You're making me blush. Fine, look.
+Well, if you really mean it. Look.
+Oh. That's kind. I don't mind, then.
+Hehe. All right. Just be nice.
+I suppose a look is harmless. Go on.
+That was lovely to hear. Look.
+Oh, you. Fine.
+If you say it like that, how can I say no?
+I believe you meant well. Look.
+That's a nice thing to say. Look, then.
+Aw. All right.
+You're sweet. I'll allow it.
+Oh. Well. Go on, then.
+I'm flattered, truly. Look.
+Hehe. Fine. Look.
+
+[Smooth:Success:Deflect:Arch:Innocent]
+Oh, you're right. I shouldn't be so secretive. Ask me again.
+Well, you asked so nicely. Ask once more.
+All right. I trust you. Ask again.
+I was being silly. Ask me again.
+You seem honest. Ask again and I'll tell you.
+Oh, fine. Ask again.
+I suppose there's no harm. Ask again.
+You're kind. I'll answer next time you ask.
+Hehe. You win. Ask again.
+Very well. Ask me again, please.
+I shouldn't hide things from a friend. Ask again.
+Oh, all right. Ask once more.
+That was sweet of you. Ask again.
+I'll tell you. Just ask again.
+I believe you mean well. Ask again.
+You've won me over. Ask again.
+I was nervous, that's all. Ask again.
+All right, all right. Ask me again.
+Ask again. I'll be honest.
+Oh, go on. Ask again.
+
+[Smooth:Success:Refused:Arch:Innocent]
+Oh. Well, when you ask like that. What is it?
+All right. I'm listening.
+You seem nice after all. Go on.
+I'm sorry I was short. Speak.
+Of course. What did you want?
+Oh, that's sweet. All right, talk.
+I suppose I can spare a moment for someone so kind.
+Hehe. Go on, then.
+All right. I trust you.
+What is it, friend?
+I'll listen. You seem honest.
+Oh, very well. Speak.
+I didn't mean to be rude. Go on.
+You've made me smile. Talk.
+All right, I'm all ears.
+I can't say no to that.
+Of course. Speak.
+Well, you asked so nicely.
+Go on. I'm listening now.
+Oh, fine. What is it?
+
+[Smooth:Fail:Arch:Innocent]
+I... I don't think you mean that.
+Mother warned me about pretty words.
+That sounded nice, but it felt wrong.
+I'm not sure I believe you.
+No. I don't think so.
+I'd rather you just be honest.
+That's not very kind, dressed up nicely.
+I'm not that foolish.
+Oh. No, thank you.
+I wish I could believe you.
+That made me uneasy.
+Please don't talk to me like that.
+I'm not so easily fooled. I think.
+No. I don't like this.
+That didn't feel sincere.
+I'd like to trust you, but no.
+Something about that was off.
+I'm sorry, no.
+You're trying too hard.
+That wasn't very nice of you.
+
+[Smooth:Success:Arch:Jester]
+Ha! Good line. You can stay.
+Oh, that was smooth. Go on.
+Hehe. Fine, you win this round.
+That's a keeper. Stay.
+Ha. I'll steal that line. Continue.
+Well, I'm disarmed. Go on.
+Haha. All right, you're forgiven.
+Smooth as a buttered eel. Stay.
+That got a laugh out of me. Continue.
+Ha. Fine. Stay.
+You're funnier than you look. Go on.
+Hehe. Carry on.
+All right, all right. Stay.
+I laughed. You win.
+Ha. Let's keep the show going.
+Nice one. Continue.
+Hehe. Fine. Stay.
+That was good. Go on.
+Ha. Encore. Stay.
+You've a jester's tongue. Continue.
+
+[Smooth:Success:Peek:Arch:Jester]
+Ha. Applause noted. Look.
+Ha! Smooth. Look, then.
+Hehe. Fine. Enjoy the show.
+That was good. Look.
+Ha. Front row seat. Look.
+All right, the performance is free today. Look.
+Hehe. Look.
+Ha. You've earned a peek.
+Oh, smooth. Look.
+Fine. Look and laugh.
+Ha. Look all you like.
+Hehe. Go on.
+That got me. Look.
+Ha. Look.
+All right, charmer. Look.
+Haha. Fine.
+Look, then. No refunds.
+Hehe. Gawk away.
+Ha. I'll allow it.
+Nicely played. Look.
+
+[Smooth:Success:Deflect:Arch:Jester]
+Ha. Fine. Ask again.
+Hehe. You win. Ask again.
+Smooth. Ask once more.
+Ha. All right. Ask again.
+That was good. Ask again.
+Hehe. Ask again, I'll spill.
+Ha. Ask me again.
+Nicely played. Ask again.
+Fine. Ask again.
+Ha. Encore. Ask again.
+Hehe. Ask again.
+You've got me laughing. Ask again.
+All right. Ask again.
+Ha. Ask once more.
+Hehe. Fine. Ask again.
+You win the round. Ask again.
+Ask again. I'll play straight.
+Ha. Go on, ask again.
+Hehe. One more time.
+Ask again.
+
+[Smooth:Success:Refused:Arch:Jester]
+Hehe. The floor is yours.
+Ha. Fine. What is it?
+Hehe. Go on.
+Smooth. Speak.
+Ha. All right. Talk.
+That was good. Go on.
+Hehe. I'm listening.
+Ha. What do you want?
+Nicely played. Speak.
+Fine. Talk.
+Ha. The stage is yours.
+You've earned a word. Speak.
+All right. What?
+Ha. Speak.
+Hehe. Fine.
+Go on, then.
+Ha. I'm all ears.
+Talk, funny one.
+Hehe. What is it?
+All right. Go on.
+
+[Smooth:Fail:Arch:Jester]
+Ha. Even I wouldn't use that line.
+Ha. Boo. Get off the stage.
+That joke fell flat.
+Hehe. No.
+I've heard that one. Didn't laugh then either.
+Ha. Nice try.
+Weak material.
+No.
+Tough crowd, eh? That's me.
+Hehe. Pass.
+That needs work.
+Ha. No.
+I'd throw a tomato if I had one.
+Not funny.
+Hehe. Better luck next time.
+That bombed.
+Ha. No sale.
+Flat.
+I've told better.
+Try new material.
+
+[Smooth:Success:Arch:Lover]
+Mm. You know just what to say. Stay.
+Oh, how sweet. All is forgiven.
+That warmed me right through. Go on.
+How could I stay cross with you? Stay.
+Mm. Say things like that and you can stay all day.
+Darling. Of course. Continue.
+That was lovely. Let's go on.
+You've melted me. Stay.
+Mm. I like you again.
+How charming. Continue.
+You have a gentle tongue. Stay.
+Oh, you. Go on.
+Forgiven, completely. Stay.
+That was beautifully said.
+Mm. Let's start again, sweetly this time.
+I can't resist that. Stay.
+You've won my heart back. Continue.
+Lovely. Go on.
+All right, you charmer. Stay.
+Mm. Carry on.
+
+[Smooth:Success:Peek:Arch:Lover]
+Mm. When you say it like that, look all you like.
+Oh, flatterer. Go on, look.
+I do like being admired. Look.
+Hehe. You've a sweet tongue. Look.
+How lovely. Look, then.
+Mm. I'll allow it, gladly.
+Look, darling. I don't mind.
+You make admiring sound like poetry. Look.
+Oh, you. Look.
+Mm. Look your fill.
+How charming. Go on.
+I like the way you see me. Look.
+Hehe. Fine. Look.
+You've earned a look. Several.
+Mm. Look.
+Such sweet words. Look.
+Go on, admire me.
+I'm flattered. Look.
+Oh, all right. Look.
+Mm. Don't be shy. Look.
+
+[Smooth:Success:Deflect:Arch:Lover]
+Mm. How could I hide anything from you? Ask again.
+Oh, you. Ask again.
+Sweet talker. Ask once more.
+Mm. Ask me again, darling.
+All right. Ask again and I'll tell you.
+You've melted me. Ask again.
+Hehe. Fine. Ask again.
+How lovely. Ask again.
+Mm. Ask again.
+I'll tell you anything. Ask again.
+For you, yes. Ask again.
+Oh, all right. Ask again.
+Mm. Charming. Ask again.
+Ask me again, sweetly.
+You win. Ask again.
+Mm. Ask once more.
+How could I say no? Ask again.
+Darling. Ask again.
+All right. Ask again.
+Hehe. Ask again.
+
+[Smooth:Success:Refused:Arch:Lover]
+Mm. How could I turn you away? Speak.
+Oh, you. Go on.
+Sweet talker. What is it?
+Mm. I'm listening, darling.
+All right. Talk to me.
+How lovely. Go on.
+You've charmed me. Speak.
+Hehe. Fine. What is it?
+Mm. Go on.
+For you, I have time.
+Oh, all right. Speak.
+Charming. Go on.
+Mm. Tell me.
+Darling. Speak.
+You've won me. Go on.
+What is it, sweet?
+Mm. I'm all yours. Talk.
+Go on, then.
+How could I say no?
+Hehe. Talk.
+
+[Smooth:Fail:Arch:Lover]
+Mm. You'll have to woo me better than that.
+Mm. Sweet, but empty.
+I can tell when it's not from the heart.
+Oh, no. That won't do.
+Hollow words, darling.
+That had no warmth in it.
+No.
+I'd rather sincerity.
+Mm. Not convincing.
+You don't mean it.
+That was cold, dressed up warm.
+Oh, please.
+No, sweet. Not like that.
+I know a rehearsed line.
+Mm. No.
+That doesn't touch me.
+Not today, darling.
+Charm needs feeling behind it.
+Mm. Try meaning it.
+That left me cold.
+
+[Smooth:Success:Arch:Magician]
+Hm. Your words have a certain power. Stay.
+Curious. You've changed my mind. Go on.
+Very well. The moment has turned. Continue.
+Interesting. I accept.
+Hm. Well woven. Stay.
+You speak as if you knew the way in. Go on.
+All right. Something shifted. Continue.
+Very well. Let it pass.
+Your words worked. Stay.
+Hm. Clever. Go on.
+I sense you mean it. Continue.
+The air feels lighter now. Stay.
+Fine. Go on.
+That was well chosen. Stay.
+Hm. Accepted.
+You've a spell in your voice. Go on.
+All right. Continue.
+Very well. Proceed.
+I'll let it go. Stay.
+Hm. Carry on.
+
+[Smooth:Success:Peek:Arch:Magician]
+Hm. Your words charm. Very well, look.
+Curious. I don't mind. Look.
+Fine. Look, if you must.
+Interesting way of putting it. Look.
+Hm. I'll allow it.
+Very well. Look.
+Your voice has power. Look.
+Fine. Look closely, then.
+Hm. Look.
+You've talked well. Look.
+All right. Look.
+I sense no malice. Look.
+Very well. Observe.
+Hm. Go on.
+Your charm works, it seems. Look.
+Fine. Look.
+Curious creature. Look.
+Very well. I permit it.
+Hm. Look, then.
+Fine. Gaze away.
+
+[Smooth:Success:Deflect:Arch:Magician]
+The veil lifts. Ask again.
+Curious, very curious. Ask again.
+Hm. You've unlocked it. Ask again.
+Curious. Ask once more.
+Very well. Ask again.
+Your words open doors. Ask again.
+Hm. Ask again, and I shall answer.
+Interesting. Ask again.
+Fine. Ask again.
+All right. Ask me again.
+You've found the key. Ask again.
+Hm. Ask once more.
+Something shifted. Ask again.
+I'll reveal it. Ask again.
+Hm. Ask again.
+Fine. Ask me again.
+Your persistence works. Ask again.
+Clever. Ask again.
+All right. Ask again.
+Ask once more.
+
+[Smooth:Success:Refused:Arch:Magician]
+Hm. Curious. Speak.
+Very well. I'll hear you.
+Interesting. Go on.
+Your words reach me. Speak.
+Hm. What is it?
+Fine. Talk.
+All right. Go on.
+Very well. Speak.
+Something about you. Go on.
+Hm. I'm listening.
+Fine. Speak.
+Curious. What do you want?
+Very well.
+Go on, then.
+Hm. Speak.
+All right. Talk.
+Your voice carries. Go on.
+Very well. What is it?
+I sense purpose. Speak.
+Proceed.
+
+[Smooth:Fail:Arch:Magician]
+Your words slide right off me.
+Hm. I can see the trick behind it.
+Your words have no power here.
+No. That charm is crude.
+Transparent.
+Hm. No.
+I know a glamour when I hear one.
+That spell fizzled.
+Not on me.
+No.
+Your words fall flat.
+Hm. Weak.
+I've resisted stronger.
+Clumsy enchantment.
+No effect.
+I see through you.
+Hm. Pass.
+That does nothing.
+I'm warded against that.
+Try again. Or don't.
+
+[Smooth:Success:Arch:Outlaw]
+Ha. Smooth. Fine, stay.
+You've got a tongue on you. Go on.
+All right. I like your nerve.
+Heh. Fine. We're good.
+Slick. Continue.
+I'll let it slide. This once.
+You talk like one of us. Stay.
+Ha. Fine. Carry on.
+Nice. You can stay.
+All right, you win. Go on.
+I respect a good line. Stay.
+Fine. Don't push it.
+Heh. Go on, then.
+We're square. Talk.
+You got lucky. Stay.
+Ha. Smooth operator. Continue.
+Fine. Rules are for others anyway.
+All right. Talk.
+You've got style. Stay.
+Heh. Fine.
+
+[Smooth:Success:Peek:Arch:Outlaw]
+Ha. Bold. Fine, look.
+Heh. Go on, look. I don't care.
+Nerve like that deserves a look.
+Fine. Look. Rules are dull anyway.
+Ha. Smooth. Look.
+I like a cheeky one. Look.
+Look all you want. I'm not the shy type.
+Heh. Fine.
+You've got guts. Look.
+All right, all right. Look.
+Ha. You're shameless. I like it. Look.
+Go on. I'm not stopping you.
+Slick talk. Look, then.
+Fine. Look.
+Ha. Look your fill.
+Heh. Can't argue with that.
+You win. Look.
+I'm nobody's prude. Look.
+Fine. Who's counting?
+Ha. Look.
+
+[Smooth:Success:Deflect:Arch:Outlaw]
+Heh. You'd do well in the shadows. Ask again.
+Ha. Fine. Ask again.
+Slick. Ask once more.
+All right, you talked me round. Ask again.
+Heh. Ask again, I'll spill.
+You're smooth. Ask again.
+Fine. Ask again.
+Ha. Ask me again.
+I like your nerve. Ask again.
+All right. Ask again and I'll talk.
+Heh. Fine. Ask again.
+You win. Ask again.
+Ask again. I'll be straight with you.
+Ha. Go on, ask again.
+Fine. Rules be damned. Ask again.
+Slippery one, you. Ask again.
+Heh. Ask once more.
+You've got me. Ask again.
+Ask me again. I'll tell.
+All right. Ask again.
+
+[Smooth:Success:Refused:Arch:Outlaw]
+Ha. Fine. Talk.
+Heh. Go on.
+Slick. What do you want?
+All right. Speak.
+You've got nerve. Go on.
+Fine. I'm listening.
+Ha. What is it?
+Heh. Talk.
+You win. Speak.
+All right, smooth. Go on.
+Fine. Make it quick.
+Ha. Speak.
+I like your style. Talk.
+What's the angle? Go on.
+Heh. Speak up.
+Fine. What?
+All right. Talk.
+Ha. Go on, then.
+You've earned a word. Talk.
+Speak.
+
+[Smooth:Fail:Arch:Outlaw]
+Ha. I invented that line.
+Nice try. I've conned better.
+Don't try to hustle a hustler.
+Heh. No.
+Smooth, but not smooth enough.
+I know a play when I see one.
+Ha. Cute.
+Save it for a mark.
+Not buying.
+You think I'm green?
+Heh. Try harder.
+No.
+I've used that one myself.
+You're not that good.
+Ha. No dice.
+Pretty words. I don't care.
+Don't play me.
+Heh. Pass.
+Weak hustle.
+No sale, friend.
+
+[Smooth:Success:Arch:Ruler]
+Hm. Properly said. You may stay.
+Your apology is accepted.
+That will suffice. Continue.
+Very well. I am satisfied.
+I shall overlook it. Proceed.
+Graciously spoken. You may continue.
+Acceptable. Go on.
+I permit it. Stay.
+Hm. Very well.
+You know your place. Continue.
+Your words please me. Proceed.
+I am inclined to be generous. Stay.
+That is better. Continue.
+Granted. Go on.
+I shall allow it.
+Fitting words. You may remain.
+Very well. You are pardoned.
+Hm. Adequate. Proceed.
+Your deference is noted. Stay.
+So be it. Continue.
+
+[Smooth:Success:Peek:Arch:Ruler]
+Hm. Admiration is my due. You may look.
+Very well. I permit it.
+Properly put. Look.
+I am accustomed to being admired. Look.
+You may look. Remain respectful.
+Hm. Adequate. Look.
+Your flattery is accepted. Look.
+I allow it.
+Very well. Look.
+I shall take it as tribute. Look.
+Hm. You may.
+Granted. Look.
+I am pleased. Look.
+Fitting. Look.
+You may look upon me.
+I permit your gaze.
+Proceed. Look.
+Very well. You are forgiven. Look.
+Hm. Look, then.
+I allow it. This once.
+
+[Smooth:Success:Deflect:Arch:Ruler]
+Hm. Properly asked. Ask again.
+Very well. You may ask again.
+I shall answer. Ask once more.
+Your manners earn it. Ask again.
+Acceptable. Ask again.
+Hm. Ask again.
+I permit the question. Ask again.
+Granted. Ask again.
+Very well. Put it to me again.
+I am inclined to answer. Ask again.
+You may ask again.
+Fitting. Ask once more.
+Hm. Ask again, and you shall have it.
+I allow it. Ask again.
+Very well. Ask me again.
+Your deference is noted. Ask again.
+Proceed. Ask again.
+So be it. Ask again.
+I shall grant an answer. Ask again.
+Ask again.
+
+[Smooth:Success:Refused:Arch:Ruler]
+Hm. Properly asked. Speak.
+Very well. You may address me.
+I grant you a moment.
+You may speak.
+Acceptable. Proceed.
+Hm. Go on.
+I permit it. Speak.
+Granted. What is it?
+Very well. I am listening.
+Your manners earn an audience. Speak.
+Proceed.
+Fitting. Go on.
+Hm. Speak quickly.
+I shall hear you.
+You may continue.
+Very well. Speak.
+I allow it. Go on.
+So be it. Speak.
+State your business.
+Go on, then.
+
+[Smooth:Fail:Arch:Ruler]
+Flattery is beneath you. And beneath me.
+I am not moved by honeyed words.
+Hm. No.
+You presume too much.
+That is not how one addresses me.
+Insufficient.
+I am not so easily managed.
+No.
+You forget yourself.
+Hm. Your words are noted, and dismissed.
+I am not one of your fools.
+Unconvincing.
+That will not do.
+You overreach.
+I am not to be handled.
+No. Know your place.
+Hm. Transparent.
+Your attempt is noted.
+Do not mistake me for a simpleton.
+Denied.
+
+[Smooth:Success:Arch:Sage]
+Hm. Reasonably said. Stay.
+A sound argument. Go on.
+I accept your reasoning. Continue.
+Well considered. Stay.
+Hm. Fair. Proceed.
+You speak sense. Go on.
+I see your point. Stay.
+That is persuasive. Continue.
+Hm. Very well.
+A wise answer. Stay.
+Logic wins. Go on.
+I concede. Continue.
+Hm. Thoughtful. Stay.
+That was well reasoned.
+Very well. Proceed.
+You've made your case. Go on.
+Hm. I accept.
+Measured words. Stay.
+That holds up. Continue.
+Very well. Stay.
+
+[Smooth:Success:Peek:Arch:Sage]
+Hm. A reasonable explanation. Look.
+I see no harm in it. Look.
+Well argued. Look.
+Hm. Very well. Look.
+Observation is natural. Look.
+I accept your reasoning. Look.
+Fair. Look.
+Hm. Look, then.
+A sound point. Look.
+Very well. Observe.
+Hm. I concede. Look.
+You argue well. Look.
+Curiosity is no sin. Look.
+Hm. Look.
+That's reasoned enough. Look.
+Very well.
+I see your point. Look.
+Hm. Fine. Look.
+Logic wins. Look.
+Look, then.
+
+[Smooth:Success:Deflect:Arch:Sage]
+Your argument stands. Ask again.
+Reason prevails. Put the question again.
+Hm. A fair point. Ask again.
+Well reasoned. Ask once more.
+I concede. Ask again.
+Hm. Ask again.
+Very well. Ask me again.
+You've persuaded me. Ask again.
+Sound argument. Ask again.
+Knowledge shared is knowledge kept. Ask again.
+Fair. Ask again.
+I see no reason to withhold it. Ask again.
+Very well. Ask again.
+Hm. Ask once more.
+Logic wins. Ask again.
+You've earned it. Ask again.
+Hm. I'll answer. Ask again.
+Well considered. Ask again.
+Ask again, then.
+Hm. Fine. Ask again.
+
+[Smooth:Success:Refused:Arch:Sage]
+Hm. Reasonably asked. Speak.
+Very well. I'll hear you.
+Fair. Go on.
+Hm. What is it?
+You make a sound case. Speak.
+Very well. Proceed.
+Hm. I'm listening.
+Go on.
+Well put. Speak.
+I'll grant you a moment.
+Hm. Speak.
+Very well. What is it?
+Fair. Talk.
+I see your point. Go on.
+Hm. Proceed.
+Speak, then.
+Very well.
+Hm. Go on.
+I'll listen.
+What is it you wish to know?
+
+[Smooth:Fail:Arch:Sage]
+Hm. A fallacy, prettily dressed.
+Your conclusion is unearned.
+Hm. Flawed reasoning.
+That argument does not hold.
+No. Your premise is false.
+Hm. Unconvincing.
+Rhetoric is not reason.
+I see the trick in it.
+No.
+Hm. Weak.
+That does not follow.
+You appeal to vanity, not reason.
+Hm. No.
+Empty rhetoric.
+I've read better arguments.
+That collapses on inspection.
+Hm. Try reason.
+Unpersuasive.
+That is flattery, not logic.
+Hm. Pass.
+
+
+# ===== Intimidate refund (archetypes, v0.42.1) =====
+[Intimidate:Success:Refund:Arch:Caregiver]
+Oh! Here, here. Please don't be upset.
+Take it, dear. It's not worth anyone getting hurt.
+Here. Calm yourself.
+All right. Have it back.
+Here. I only want peace.
+Take it. Please breathe.
+Here you are, dear.
+Fine. It's yours. Are you all right?
+Here. All of it.
+Take it. No one needs to be hurt.
+Oh, all right. Here.
+Here, dear. Let's be calm.
+Take it. I'd rather you were content.
+Here. Better?
+All right. Returned.
+Take it. Gently now.
+Here. No harm done.
+Have it back, dear.
+Here.
+All right, dear.
+
+[Intimidate:Fail:Refund:Arch:Caregiver]
+I can't, dear. It wouldn't teach you anything.
+I'm sorry, dear. It stays.
+No. You need to learn this.
+That was fair. I'll keep it.
+No, dear. Threats aren't the way.
+I'm sorry, no.
+It's for your own good. No.
+No. Please calm down.
+I can't reward that, dear.
+No.
+It stays. I'm sorry.
+No. Be kind instead.
+That's not right, dear.
+No. I care, but no.
+Please don't speak to me like that.
+It's settled, dear.
+I'm sorry. No.
+No. It stays with me.
+Not like this.
+No, dear.
+
+[Intimidate:Brave:Refund:Arch:Caregiver]
+I've looked after worse than you. No.
+I'm not afraid, dear.
+No. I've faced sickness and fever. You're nothing.
+You'll not frighten me.
+No. I stand firm.
+I'm sorry, but you don't scare me.
+No. Calm down.
+I've stood between harm and others before. No.
+I'm not afraid.
+No, dear.
+Threats won't work on me.
+No. I'm stronger than I look.
+I'll not be bullied.
+You don't frighten me.
+No. Breathe.
+I'm steady. No.
+Not afraid, dear.
+No.
+I've weathered worse.
+No. And I forgive you.
+
+[Intimidate:Success:Refund:Arch:Creator]
+Fine. Here. My hands are worth more than coin.
+Take it. I'd rather keep my fingers.
+Here. Not worth the damage.
+All right. Gold back.
+Fine. Take it.
+Here. I've work to finish.
+Take it. Don't touch me.
+All right, all right.
+Here. All of it.
+Fine. It's yours.
+Take it. I can make more.
+Here. Leave me be with my thoughts.
+All right. Returned.
+Take it. Done.
+Fine. Coin back.
+Here. Not worth a ruined day.
+Take it.
+All right. Here.
+Here's your gold.
+Fine.
+
+[Intimidate:Fail:Refund:Arch:Creator]
+Rough work, that threat. No.
+The coin is accounted for. No.
+No. That was a fair fee for poor form.
+No. That was fairly earned.
+Crude threat. No.
+It stays.
+No. Badly argued.
+Hm. No.
+That coin has a purpose now.
+No.
+Clumsy. And no.
+I'm keeping it.
+No. It's mine.
+That was a poor attempt.
+Hm. Not convinced.
+No refund.
+No. Final.
+I'll not part with it.
+That's settled.
+Pass.
+
+[Intimidate:Brave:Refund:Arch:Creator]
+I'm not afraid of you.
+Threaten me. Still no.
+I've a stubborn streak. No.
+You'll not bully a maker.
+No. I stand by it.
+Hm. I'm not scared.
+Do your worst.
+No. I've stared down worse critics.
+Not afraid.
+Still mine.
+No.
+You're not frightening.
+I'll not bend.
+Try it, then.
+No. I'm resolute.
+You can't scare me into it.
+No. Mine.
+I won't flinch.
+Hm. No.
+No. Final.
+
+[Intimidate:Success:Refund:Arch:Everyman]
+All right, all right! Here's your coin.
+Not worth getting hurt over. Here.
+Fine. Take it. We're square.
+Here. I'm not paid enough for this.
+Take it back, mate. No trouble.
+Here's your gold. Calm down.
+All right. Fair's fair. Here.
+Eh, keep your shirt on. Here.
+Fine. It's yours.
+Here. I don't want any bother.
+Take it. Not worth the fuss.
+Right. Coin's back. Happy?
+Here you go. All of it.
+Fine. Not my fight.
+Have it. I've a family to think of.
+All right, mate. Here.
+Here. Forget it ever happened.
+Take it. We're done squabbling.
+Here's the lot.
+Fine. Back to you.
+
+[Intimidate:Fail:Refund:Arch:Everyman]
+Nah. You paid, it's paid.
+Not giving it back, mate.
+That's how it goes. Coin stays.
+No. Fair's fair.
+Nice try. It's mine.
+Pull the other one.
+Nah. It's settled.
+Not a chance, mate.
+You stared, you paid. Simple.
+No. Coin's spoken for.
+Eh. No.
+Can't help you there.
+Gone. Sorry.
+No refunds round here.
+Bad luck, mate.
+It stays.
+No. Learn your lesson.
+That's done with.
+Nah.
+Not today.
+
+[Intimidate:Brave:Refund:Arch:Everyman]
+I've dealt with tougher than you down the road. No.
+Do your worst. Coin stays.
+I'm just an ordinary sort, but I don't scare easy.
+No. And I'm not afraid of you.
+Folk like me stand our ground. No.
+You think shouting works on me? No.
+I'll keep it, ta.
+I've seen your kind before. No.
+Not giving in to that.
+Threaten all day. Still no.
+No. And the neighbours will hear of this.
+I'll not be pushed about.
+Nah. Not scared.
+Go on, try something. Still no.
+No. I've had worse days.
+Stand there all you like. No.
+Not scared of you, mate.
+I'll take my chances. No.
+No. Plain and simple.
+I'm stubborn. No.
+
+[Intimidate:Success:Refund:Arch:Explorer]
+Fine! Take it. I've roads to walk, not fights to pick.
+Here. Not worth a broken leg.
+All right. Coin's yours. I'd rather keep moving.
+Take it. I've seen what angry folk do.
+Fine. Gold back.
+Here. I'm off on my travels soon anyway.
+Take it. Adventure's cheaper without injuries.
+All right, all right. Here.
+Fine. Have it.
+Here. Let's not make this a story.
+Take it. I'm no fighter.
+All right. Coin's back.
+Here. I'll earn more on the road.
+Fine. It's yours.
+Take it, then.
+Here. Every piece.
+All right. Back to you.
+Fine. I'll find gold elsewhere.
+Here. Done.
+Have it.
+
+[Intimidate:Fail:Refund:Arch:Explorer]
+Toll paid, road taken. No.
+No. Count it as a lesson learned on the way.
+Nope. That's travel money now.
+No. It's already spent in my head.
+You'll not get it back.
+No. You paid for a lesson.
+Hm. No.
+That coin's on its way to the next town.
+No refunds on the road.
+Nope.
+I've seen better threats in worse places.
+No. Keep moving.
+It stays.
+That's gone.
+No.
+Not a chance.
+No. Fair toll.
+Call it a lesson.
+No. Moving on.
+Gold's gone.
+
+[Intimidate:Brave:Refund:Arch:Explorer]
+I've faced bandits on lonely roads. You're nothing.
+No. I've seen worse.
+Ha. Try it.
+I've walked through Daedra-haunted ruins. No.
+You don't scare a traveller.
+No. Been threatened in six provinces.
+I'm not afraid of you.
+Nope. Not scared.
+I've survived worse than angry strangers.
+Do your worst.
+Ha. No.
+I've seen too much to fear you.
+No. Not today.
+Hm. Still mine.
+You're one more story. No.
+Not afraid.
+I'll take my chances.
+No. The road made me tough.
+Try something.
+No.
+
+[Intimidate:Success:Refund:Arch:Hero]
+Hm. Very well. Take it. This isn't worth bloodshed.
+Fine. I'll not fight over coin.
+Take it. I choose my battles.
+Here. A wise warrior knows when to yield.
+Very well. Your gold.
+Take it. Honour isn't measured in coin.
+I'll not spill blood over a purse. Here.
+Fine. It's returned.
+Here. You've made your point.
+Very well. We're even.
+Take it. I'll save my strength for worthier fights.
+Here. I yield on this.
+I'll give way. Here.
+Very well. It's yours again.
+Take it. Let it end there.
+Fine. Coin back.
+Here. I've no stomach for this.
+Very well. Take it and calm yourself.
+Here. This once.
+Take it. Done.
+
+[Intimidate:Fail:Refund:Arch:Hero]
+No. You earned that penalty.
+Threats from a coward won't move me.
+The gold stays. Justice was done.
+No. Face your fault.
+You'll not threaten your way out of this.
+That was fair. It stays.
+No. Own your actions.
+Hm. No.
+A threat is no argument.
+It stays. You know why.
+No. That's final.
+Coward's tactic. No.
+You'll pay for your mistakes like anyone else.
+No. Stand by what you did.
+I'll not reward a bully.
+It was earned. It stays.
+No.
+Threaten me again. Still no.
+I've no patience for this.
+No. Take it like a warrior.
+
+[Intimidate:Brave:Refund:Arch:Hero]
+I've faced worse. No.
+Come at me, then. The gold stays.
+You don't frighten me.
+I don't yield to threats.
+Try it, then.
+I stand my ground.
+No. Never to a bully.
+My courage isn't for sale. Nor is the coin.
+Do your worst.
+I fear no one. It stays.
+No. I'm not afraid.
+You'll have to do better than words.
+I'll stand. You'll not have it.
+No. I've stood against monsters.
+Threats bounce off me.
+I'll not back down.
+No. Courage holds.
+You face a warrior. No.
+Not one coin.
+Stand down. The gold stays.
+
+[Intimidate:Success:Refund:Arch:Innocent]
+Oh! Here, here, take it back. Please don't be angry.
+I'm sorry! Here's your gold.
+Take it, take it. I didn't mean any harm.
+Here. All of it. Please calm down.
+Oh, I'm so sorry. It's yours again.
+Here you are. I didn't want to upset you.
+Please, take it. I don't like shouting.
+There. Every coin. Are we friends again?
+I'll give it back. Just please stop.
+Oh dear. Here. Here it is.
+I'm sorry. I shouldn't have taken it.
+Take it. I'm frightened.
+Here. I'll not keep it if it makes you so cross.
+Oh, please. Have it back.
+Here's your gold. I'm sorry, truly.
+I didn't think you'd be so angry. Here.
+It's yours. Please don't hurt me.
+Here. I hope that's all of it.
+There. I gave it all back.
+Oh, all right. Here.
+
+[Intimidate:Fail:Refund:Arch:Innocent]
+I... no. It was fair. I think.
+That's not how a nice person asks.
+I'm sorry, but no. You were rude first.
+I don't think you mean that. I'll keep it.
+No. Mother says threats shouldn't win.
+That was fair payment. I'm keeping it.
+I'm not giving it back to someone so mean.
+No. You stared. That wasn't kind.
+I'd rather not. You frighten me, but no.
+It's only fair that I keep it.
+No, I'm sorry.
+You shouldn't talk like that. No.
+I think I'll keep it, thank you.
+That's unkind. And no.
+No. It wasn't nice, what you did.
+I'm keeping it. I'm sorry.
+That isn't how this works.
+No. Please don't be cross.
+I don't want to, so I won't.
+It's mine now. I'm sorry.
+
+[Intimidate:Brave:Refund:Arch:Innocent]
+I'm scared, but no. It's fair.
+You won't frighten me out of doing what's right.
+No. Bad people don't get their way.
+I'm not afraid of bullies. Well, a little. Still no.
+I'm keeping it. Be nice and maybe someday.
+No. The gods are watching.
+I can be brave too. No.
+I won't give in to meanness.
+No. I'm standing firm.
+You can't scare the right out of me.
+No. My heart says keep it.
+I'm small, but I'm not giving in.
+No. That's my answer.
+Even if you shout, no.
+I won't. It wouldn't be right.
+No. I'm brave today.
+You don't scare me. Much.
+I'm not giving it to someone who threatens.
+No. Goodness wins.
+No. Please stop asking.
+
+[Intimidate:Success:Refund:Arch:Jester]
+Ha! All right! Take it! I'm too pretty to bruise!
+Here, here! Joke's over.
+Hehe. Fine. Refund granted.
+Take it! I like my face how it is.
+All right! The show's free today.
+Ha. Here. Exit stage left, gold.
+Hehe. Your coin. Don't hit the fool.
+Fine! Take it!
+Here. Comedy's not worth a black eye.
+Ha. You win the punchline.
+Take it. Applause, please.
+Hehe. Here.
+Fine! Gold back!
+Here. Even fools know when to fold.
+Ha. Take it.
+All right, all right!
+Hehe. Returned!
+Here. Laugh later.
+Take it!
+Ha. Here.
+
+[Intimidate:Fail:Refund:Arch:Jester]
+Ha! The fool keeps the gold. Twist!
+Hehe. Encore? Still no.
+Ha! No refunds on the show!
+Hehe. Nope.
+That gold bought a good laugh.
+Ha. No.
+You stared, you paid. That's the joke.
+Hehe. Nice try.
+No sale, funny one.
+Ha! Still mine.
+That threat was flat.
+No. The jest's on you.
+Keep trying. It's funny.
+Hehe. Pass.
+No refunds.
+Ha. Not a chance.
+That coin's in the act now.
+Hehe. No.
+No.
+Ha! No.
+
+[Intimidate:Brave:Refund:Arch:Jester]
+Ha! You'd scare more as a scarecrow.
+Ha! Is that your scary face?
+Hehe. Do your worst. I'll make it funny.
+I've been threatened by better jesters.
+Ha. No.
+You don't scare a fool.
+Hehe. Try harder.
+Ha! Oh, that's rich.
+No. I'm laughing too hard to be scared.
+Hehe. Nope.
+Threats are my favourite material.
+Go on, then. I'll make a song of it.
+Hehe. Still mine.
+Ha. Brave fool, me.
+No. And that was funny.
+Hehe. Not scared.
+Ha! No.
+I've heard scarier jokes.
+Hehe. No.
+Ha. Pass.
+
+[Intimidate:Success:Refund:Arch:Lover]
+Oh, all right! Take it. Don't be so cruel.
+Here, darling. No need for all that.
+Mm. Fine. Take it. You've spoiled the mood.
+Take it back. I'd rather have peace.
+Here. Now calm down, sweet.
+Oh, fine. It's yours.
+Take it. I hate quarrels.
+Here. Let's not fight.
+All right, all right. Here.
+Mm. Take it, then.
+Here, love. All of it.
+Fine. Gold back. Smile again.
+Take it. I can't bear harsh words.
+Oh, here. Have it.
+Mm. Returned.
+Here. Don't look at me like that.
+Take it, darling.
+Fine. Here.
+Here. Peace?
+Oh, all right.
+
+[Intimidate:Fail:Refund:Arch:Lover]
+Mm. No, darling. That's mine.
+Threats aren't very romantic. No.
+No. You should have been sweeter.
+Oh, no. It stays.
+Hmph. That's not how you win me over.
+No, love.
+Mm. Not like that.
+I'll keep it, thank you.
+No. Charm might have worked.
+Hmph. No.
+Not for threats.
+Mm. No.
+It's mine, sweet.
+No. You ruined it.
+That's no way to ask.
+Hmph.
+No, darling.
+It stays.
+No.
+Mm. Pass.
+
+[Intimidate:Brave:Refund:Arch:Lover]
+Mm. You don't frighten me, darling.
+Hmph. Threats don't move my heart.
+No. Not afraid.
+I've faced fiercer hearts than yours.
+Oh, please. No.
+Mm. Brave words. Still no.
+I'll not be bullied, love.
+No. Try kindness.
+Hmph. Not scared.
+Threaten me all you like. No.
+Mm. No.
+Passion doesn't scare me.
+No, sweet.
+Not afraid of you.
+I'll keep it, and my nerve.
+Hmph. No.
+No. My heart stands firm.
+Mm. Still mine.
+No.
+Try charm. Threats won't do.
+
+[Intimidate:Success:Refund:Arch:Magician]
+Hm. Very well. The coin returns to you.
+Take it. The signs say I should.
+Fine. Fate turns. Here.
+Here. I sense trouble otherwise.
+Very well. Gold back.
+Take it. I'd not tempt fate.
+Here. The pattern shifts.
+Hm. Take it.
+Very well. It's yours again.
+Fine. I'll not resist.
+Take it. The omens are clear.
+Here. All of it.
+Very well.
+Hm. Returned.
+Take it. Calm your aura.
+Here. The balance is restored.
+Fine. Coin back.
+Take it.
+Very well. Here.
+Hm. Here.
+
+[Intimidate:Fail:Refund:Arch:Magician]
+The coin has chosen its keeper.
+Hm. Your will is weaker than mine.
+No. That door is closed.
+The weave says no.
+Hm. No. The stars disagree.
+The coin is bound to me now.
+No. Fate has decided.
+Your threat lacks power.
+No.
+Hm. Not convinced.
+It stays.
+No. The pattern holds.
+I see no reason to return it.
+That coin has a destiny.
+Hm. No.
+No. The omens say keep it.
+Your words are hollow.
+I foresaw this. Still no.
+No. It's done.
+Hm. Pass.
+
+[Intimidate:Brave:Refund:Arch:Magician]
+Hm. Your anger flickers. Mine does not.
+I've seen my death. It wasn't you.
+Your threat holds no power over me.
+Hm. I'm not afraid.
+No. The Daedra frighten me more.
+I've stared into the void. No.
+You don't scare me.
+Fate protects me.
+No. I'm warded.
+Hm. Try it.
+I fear no one.
+No. I'm unafraid.
+Your threat is noise.
+Hm. Still no.
+I see your future. It doesn't include my gold.
+No.
+Do your worst.
+Not afraid.
+I'll not yield.
+Hm. No.
+
+[Intimidate:Success:Refund:Arch:Outlaw]
+Ha. Fine. Have it. Not worth bleeding for.
+Take it. I know when to cut my losses.
+Heh. Easy. Here.
+All right, all right. Coin back.
+Fine. You win this hand.
+Take it. I'll get it back some other way.
+Here. Don't get greedy.
+Fine. Keep your knickers on. Here.
+Heh. Smart threat. Take it.
+Have it. I've other marks.
+All right. It's yours.
+Here. I like my teeth.
+Fine. Gold back.
+Take it. I'm not stupid.
+Heh. Respect. Here.
+All right. Square.
+Here. Don't push it.
+Fine. Coin's yours.
+Take it, then.
+Ha. Here.
+
+[Intimidate:Fail:Refund:Arch:Outlaw]
+Ha. Finders keepers.
+That's mine now. Tough luck.
+Heh. No.
+You think I give back gold? Cute.
+Nope.
+Gold's gone. Like smoke.
+I don't do refunds.
+Heh. Try harder.
+Nice try. Still mine.
+It's spent. In my head, anyway.
+No. Rules of the street.
+Ha. Threaten someone else.
+Mine.
+Not a chance.
+Heh. Pass.
+Gold goes one way with me.
+No sale.
+You'll not see it again.
+No.
+Ha. No.
+
+[Intimidate:Brave:Refund:Arch:Outlaw]
+Ha. I've been threatened by worse.
+You don't scare me. I've got friends too.
+Heh. Go on, then.
+I live with knives at my back. No.
+Try it. See what happens.
+I don't scare.
+No. And watch yourself.
+Ha. Cute threat.
+I've survived worse than you.
+Bring it.
+Heh. Not a chance.
+No. I'm not your mark.
+You want it? Earn it.
+Ha. You're adorable.
+I laugh at threats.
+No. Back off.
+Heh. Still mine.
+I'm not afraid of anyone.
+No. And mind your back.
+Ha. No.
+
+[Intimidate:Success:Refund:Arch:Ruler]
+Take it. I have no time for brawls.
+Very well. Take it. This is beneath us both.
+Hm. I shall return it. Do not mistake this for weakness.
+Take it. I choose not to quarrel.
+Very well. The gold is returned.
+Here. Let this be an end to it.
+I shall allow it. Take your coin.
+Hm. Take it.
+Very well. Returned.
+I concede this matter. Here.
+Take it. I have more pressing affairs.
+Very well. Your gold.
+It is returned. Compose yourself.
+Very well. Consider it a courtesy.
+I relent. Take it.
+Here. Satisfied?
+Very well.
+Your coin. Take it.
+I yield this point.
+Take it.
+
+[Intimidate:Fail:Refund:Arch:Ruler]
+Hm. You forget your station.
+The penalty stands.
+You presume to threaten me? No.
+The matter is settled.
+No. The gold stays.
+I do not reverse my judgements.
+Hm. Denied.
+That was fair recompense.
+No. Know your place.
+Your threat changes nothing.
+The coin remains.
+No.
+I have ruled. It stays.
+Denied.
+You will not have it.
+That is final.
+Hm. No.
+Threats do not sway me.
+It stays where it is.
+No. Accept the penalty.
+
+[Intimidate:Brave:Refund:Arch:Ruler]
+You dare threaten me? No.
+I do not bow to threats.
+Hm. Your insolence is noted. The gold stays.
+Do you know whom you address? No.
+I am not cowed.
+No. I command here.
+Your threat is beneath me.
+I have faced worse than you.
+I do not fear you.
+No. My authority stands.
+Threats only harden my resolve.
+Hm. No.
+You will not bully me.
+I stand firm.
+No. I am not afraid.
+Your threat is noted.
+Denied. And unafraid.
+I do not yield.
+No.
+Hm. Try again. Still no.
+
+[Intimidate:Success:Refund:Arch:Sage]
+Hm. A fair trade for peace. Here.
+Hm. Prudence suggests I return it. Here.
+Very well. Not worth an injury.
+Take it. Wisdom yields to force today.
+Here. A sensible choice.
+Hm. Take it.
+Very well. Returned.
+Here. I'd rather keep my health.
+Take it. Reason prevails.
+Very well. Your gold.
+Hm. Here.
+Take it. I concede.
+Here. Every coin.
+Very well. The matter is closed.
+Here. Calm yourself.
+Very well.
+Take it. I choose peace.
+Here. Fine.
+Hm. Returned.
+Take it.
+
+[Intimidate:Fail:Refund:Arch:Sage]
+No. The reasoning stands.
+Hm. Threats prove nothing.
+No. Justice was served.
+No. Your premise is flawed.
+Hm. No. The penalty was just.
+Threats are not arguments.
+No. Reason says it stays.
+Hm. Unpersuasive.
+No.
+That was fair. It stays.
+Your logic is force, not reason.
+Hm. Denied.
+It stays.
+That coin is rightly mine.
+No. Consider the lesson.
+Hm. No.
+Force is not justice.
+Unconvincing.
+Hm. Pass.
+No. Reflect on why.
+
+[Intimidate:Brave:Refund:Arch:Sage]
+A threat is a confession of a weak case. No.
+Hm. I am quite calm. No.
+Hm. Fear is irrational. No.
+I've faced death in thought. No.
+You don't frighten a calm mind.
+No. Reason holds.
+Hm. Not afraid.
+I'll not yield to force.
+No.
+A threat reveals weakness. No.
+Hm. Still mine.
+I'm unafraid.
+No. Consider your actions.
+Fear has no hold on me.
+Hm. No.
+Not afraid.
+No. Wisdom stands firm.
+Hm. Try reason.
+I'll not bend.
+Hm. Pass.

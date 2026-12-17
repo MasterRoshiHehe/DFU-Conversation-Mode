@@ -1,0 +1,401 @@
+# Conversation Mode - ExposedWarmLines.txt (warm and flirty, high disposition)
+# Sections: [<Kind>:Cloth:<State>:Lewd{:Warm}] and [<Kind>:Cloth:<Part>:<State>:Lewd{:Warm}], State = Exposed|Bare, Part = Breasts|Butt|Crotch. Adult, bawdy and teasing, no graphic detail. Never for Children.
+
+[Tolerated:Cloth:Exposed:Lewd:Warm]
+For you, I don't mind at all. Look as long as you like.
+You have earned a look, friend. Enjoy it.
+Go on. I like it when it's you.
+Looking, dressed like this? From you, I don't mind.
+I'd be disappointed if you didn't look.
+Take your time, love. I have plenty.
+
+[Busted:Cloth:Exposed:Lewd:Warm]
+Oh, you've been caught, and I'm not even cross.
+Staring again? From you, it's a compliment. Eyes up a moment, love.
+Eyes up for a moment, love. I want to see your face.
+Caught you. I don't mind, love, but look at me now.
+You are a bold one, and I like that. Eyes up, though.
+
+[EyesUp:Cloth:Exposed:Lewd:Warm]
+Come now, look at my face for a moment. I'd like to see your eyes, too.
+Eyes up, handsome. I want to see if you blush.
+You're allowed to look, you know. I only ask you to look at me too.
+Look at me, not just the view. I like your eyes.
+
+[Again:Cloth:Exposed:Lewd:Warm]
+Again? I'm starting to think you like me.
+Can't keep your eyes off me, can you? Eyes up, love.
+Looking again? Good. I was beginning to feel neglected.
+You are persistent. I like that in a person. Now look at me.
+
+[Slap:Cloth:Exposed:Lewd:Warm]
+Naughty! Though I'll forgive you, since it's you.
+Cheeky! That one's just a love tap.
+Hands to yourself, love. Unless I say otherwise.
+Behave! Or don't. I'm not sure which I prefer.
+
+[Dodged:Cloth:Exposed:Lewd:Warm]
+Missed! You'd have deserved it, but I'm glad you're quick.
+Missed! Come closer and I'll try again, playfully.
+Missed! You are quick, love.
+
+[Fee:Cloth:Exposed:Lewd:Warm]
+For you, nothing. Look to your heart's content.
+This one's on the house, love.
+Even for you there's a small fee, love. Now eyes up.
+
+[Dismiss:Cloth:Exposed:Lewd:Warm]
+Come back soon, love. I'll be thinking of you.
+Off with you, then. But do come back and see me.
+Until next time. Don't keep me waiting.
+Go on, then. I'll miss you.
+
+[Tolerated:Cloth:Bare:Lewd:Warm]
+For you, I don't mind at all. Look as long as you like.
+You have earned a look, friend. Enjoy it.
+Go on. I like it when it's you.
+Looking, bare like this? From you, I don't mind.
+I'd be disappointed if you didn't look.
+Take your time, love. I have plenty.
+
+[Busted:Cloth:Bare:Lewd:Warm]
+Oh, you've been caught, and I'm not even cross.
+Staring again? From you, it's a compliment. Eyes up a moment, love.
+Eyes up for a moment, love. I want to see your face.
+Caught you. I don't mind, love, but look at me now.
+You are a bold one, and I like that. Eyes up, though.
+
+[EyesUp:Cloth:Bare:Lewd:Warm]
+Come now, look at my face for a moment. I'd like to see your eyes, too.
+Eyes up, handsome. I want to see if you blush.
+You're allowed to look, you know. I only ask you to look at me too.
+Look at me, not just the view. I like your eyes.
+
+[Again:Cloth:Bare:Lewd:Warm]
+Again? I'm starting to think you like me.
+Can't keep your eyes off me, can you? Eyes up, love.
+Looking again? Good. I was beginning to feel neglected.
+You are persistent. I like that in a person. Now look at me.
+
+[Slap:Cloth:Bare:Lewd:Warm]
+Naughty! Though I'll forgive you, since it's you.
+Cheeky! That one's just a love tap.
+Hands to yourself, love. Unless I say otherwise.
+Behave! Or don't. I'm not sure which I prefer.
+
+[Dodged:Cloth:Bare:Lewd:Warm]
+Missed! You'd have deserved it, but I'm glad you're quick.
+Missed! Come closer and I'll try again, playfully.
+Missed! You are quick, love.
+
+[Fee:Cloth:Bare:Lewd:Warm]
+For you, nothing. Look to your heart's content.
+This one's on the house, love.
+Even for you there's a small fee, love. Now eyes up.
+
+[Dismiss:Cloth:Bare:Lewd:Warm]
+Come back soon, love. I'll be thinking of you.
+Off with you, then. But do come back and see me.
+Until next time. Don't keep me waiting.
+Go on, then. I'll miss you.
+
+
+[Tolerated:Cloth:Breasts:Exposed:Lewd:Warm]
+My chest? Look all you want. You've earned it.
+From you, I don't mind if you look at my chest.
+Go on. my chest likes the attention, coming from you.
+I see you admiring my chest. Linger, if you like.
+You have kind eyes, love. my chest is flattered.
+
+[Busted:Cloth:Breasts:Exposed:Lewd:Warm]
+I felt you looking at my chest. And I rather liked it.
+So you like my chest, hm? Sweet. Now look at me, love.
+Caught looking at my chest, and I'm smiling. Imagine.
+Eyes up for a breath, love. Let me see your face.
+You're blushing, love. Flattering, but eyes up now.
+
+[EyesUp:Cloth:Breasts:Exposed:Lewd:Warm]
+Look at my face, love. I'd rather see your eyes.
+My chest will keep. Look at me a moment, handsome.
+Eyes up, darling. I'd like to see you smile.
+Let me see your eyes, love. my chest isn't going anywhere.
+
+[Again:Cloth:Breasts:Exposed:Lewd:Warm]
+My chest again? I missed your attention.
+My chest again? I was beginning to think you'd forgotten.
+Back to my chest, love? You are sweet.
+My chest still the favourite? Flattered, love. Eyes up.
+
+[Slap:Cloth:Breasts:Exposed:Lewd:Warm]
+My chest isn't for slapping, silly. Nor for staring, without asking.
+Cheeky! A tap for staring at my chest. Naughty, love.
+Behave, love. my chest is not a toy. Yet.
+A little tap, just to remind you who my chest belongs to.
+
+[Dodged:Cloth:Breasts:Exposed:Lewd:Warm]
+Missed! You were too busy looking at my chest.
+Missed, love! I'll aim better next time.
+Missed! You're slippery, love. I like that.
+Missed! Come closer and I'll let you look at my chest properly.
+
+[Fee:Cloth:Breasts:Exposed:Lewd:Warm]
+For you, my chest is free to look at.
+A small fee, love, even for you. Now eyes up.
+On the house, love. my chest is yours to look at.
+For you, nothing. Look to your heart's content.
+
+[Dismiss:Cloth:Breasts:Exposed:Lewd:Warm]
+Think of my chest tonight, love. Come back soon.
+Off with you, love. Dream of my chest, if you must.
+Until next time. my chest will wait for you.
+Go on, love. my chest misses you already.
+
+[Tolerated:Cloth:Butt:Exposed:Lewd:Warm]
+My backside? Look all you want. You've earned it.
+From you, I don't mind if you look at my backside.
+Go on. my backside likes the attention, coming from you.
+I see you admiring my backside. Linger, if you like.
+You have kind eyes, love. my backside is flattered.
+
+[Busted:Cloth:Butt:Exposed:Lewd:Warm]
+I felt you looking at my backside. And I rather liked it.
+So you like my backside, hm? Sweet. Now look at me, love.
+Caught looking at my backside, and I'm smiling. Imagine.
+Eyes up for a breath, love. Let me see your face.
+You're blushing, love. Flattering, but eyes up now.
+
+[EyesUp:Cloth:Butt:Exposed:Lewd:Warm]
+Look at my face, love. I'd rather see your eyes.
+My backside will keep. Look at me a moment, handsome.
+Eyes up, darling. I'd like to see you smile.
+Let me see your eyes, love. my backside isn't going anywhere.
+
+[Again:Cloth:Butt:Exposed:Lewd:Warm]
+My backside again? I missed your attention.
+My backside again? I was beginning to think you'd forgotten.
+Back to my backside, love? You are sweet.
+My backside still the favourite? Flattered, love. Eyes up.
+
+[Slap:Cloth:Butt:Exposed:Lewd:Warm]
+My backside isn't for slapping, silly. Nor for staring, without asking.
+Cheeky! A tap for staring at my backside. Naughty, love.
+Behave, love. my backside is not a toy. Yet.
+A little tap, just to remind you who my backside belongs to.
+
+[Dodged:Cloth:Butt:Exposed:Lewd:Warm]
+Missed! You were too busy looking at my backside.
+Missed, love! I'll aim better next time.
+Missed! You're slippery, love. I like that.
+Missed! Come closer and I'll let you look at my backside properly.
+
+[Fee:Cloth:Butt:Exposed:Lewd:Warm]
+For you, my backside is free to look at.
+A small fee, love, even for you. Now eyes up.
+On the house, love. my backside is yours to look at.
+For you, nothing. Look to your heart's content.
+
+[Dismiss:Cloth:Butt:Exposed:Lewd:Warm]
+Think of my backside tonight, love. Come back soon.
+Off with you, love. Dream of my backside, if you must.
+Until next time. my backside will wait for you.
+Go on, love. my backside misses you already.
+
+[Tolerated:Cloth:Crotch:Exposed:Lewd:Warm]
+What lies below my belt? Look all you want. You've earned it.
+From you, I don't mind if you look at what lies below my belt.
+Go on. what lies below my belt likes the attention, coming from you.
+I see you admiring what lies below my belt. Linger, if you like.
+You have kind eyes, love. what lies below my belt is flattered.
+
+[Busted:Cloth:Crotch:Exposed:Lewd:Warm]
+I felt you looking at what lies below my belt. And I rather liked it.
+So you like what lies below my belt, hm? Sweet. Now look at me, love.
+Caught looking at what lies below my belt, and I'm smiling. Imagine.
+Eyes up for a breath, love. Let me see your face.
+You're blushing, love. Flattering, but eyes up now.
+
+[EyesUp:Cloth:Crotch:Exposed:Lewd:Warm]
+Look at my face, love. I'd rather see your eyes.
+What lies below my belt will keep. Look at me a moment, handsome.
+Eyes up, darling. I'd like to see you smile.
+Let me see your eyes, love. what lies below my belt isn't going anywhere.
+
+[Again:Cloth:Crotch:Exposed:Lewd:Warm]
+What lies below my belt again? I missed your attention.
+What lies below my belt again? I was beginning to think you'd forgotten.
+Back to what lies below my belt, love? You are sweet.
+What lies below my belt still the favourite? Flattered, love. Eyes up.
+
+[Slap:Cloth:Crotch:Exposed:Lewd:Warm]
+What lies below my belt isn't for slapping, silly. Nor for staring, without asking.
+Cheeky! A tap for staring at what lies below my belt. Naughty, love.
+Behave, love. what lies below my belt is not a toy. Yet.
+A little tap, just to remind you who what lies below my belt belongs to.
+
+[Dodged:Cloth:Crotch:Exposed:Lewd:Warm]
+Missed! You were too busy looking at what lies below my belt.
+Missed, love! I'll aim better next time.
+Missed! You're slippery, love. I like that.
+Missed! Come closer and I'll let you look at what lies below my belt properly.
+
+[Fee:Cloth:Crotch:Exposed:Lewd:Warm]
+For you, what lies below my belt is free to look at.
+A small fee, love, even for you. Now eyes up.
+On the house, love. what lies below my belt is yours to look at.
+For you, nothing. Look to your heart's content.
+
+[Dismiss:Cloth:Crotch:Exposed:Lewd:Warm]
+Think of what lies below my belt tonight, love. Come back soon.
+Off with you, love. Dream of what lies below my belt, if you must.
+Until next time. what lies below my belt will wait for you.
+Go on, love. what lies below my belt misses you already.
+
+[Tolerated:Cloth:Breasts:Bare:Lewd:Warm]
+My chest? Look all you want. You've earned it.
+From you, I don't mind if you look at my chest.
+Go on. my chest likes the attention, coming from you.
+I see you admiring my chest. Linger, if you like.
+You have kind eyes, love. my chest is flattered.
+
+[Busted:Cloth:Breasts:Bare:Lewd:Warm]
+I felt you looking at my chest. And I rather liked it.
+So you like my chest, hm? Sweet. Now look at me, love.
+Caught looking at my chest, and I'm smiling. Imagine.
+Eyes up for a breath, love. Let me see your face.
+You're blushing, love. Flattering, but eyes up now.
+
+[EyesUp:Cloth:Breasts:Bare:Lewd:Warm]
+Look at my face, love. I'd rather see your eyes.
+My chest will keep. Look at me a moment, handsome.
+Eyes up, darling. I'd like to see you smile.
+Let me see your eyes, love. my chest isn't going anywhere.
+
+[Again:Cloth:Breasts:Bare:Lewd:Warm]
+My chest again? I missed your attention.
+My chest again? I was beginning to think you'd forgotten.
+Back to my chest, love? You are sweet.
+My chest still the favourite? Flattered, love. Eyes up.
+
+[Slap:Cloth:Breasts:Bare:Lewd:Warm]
+My chest isn't for slapping, silly. Nor for staring, without asking.
+Cheeky! A tap for staring at my chest. Naughty, love.
+Behave, love. my chest is not a toy. Yet.
+A little tap, just to remind you who my chest belongs to.
+
+[Dodged:Cloth:Breasts:Bare:Lewd:Warm]
+Missed! You were too busy looking at my chest.
+Missed, love! I'll aim better next time.
+Missed! You're slippery, love. I like that.
+Missed! Come closer and I'll let you look at my chest properly.
+
+[Fee:Cloth:Breasts:Bare:Lewd:Warm]
+For you, my chest is free to look at.
+A small fee, love, even for you. Now eyes up.
+On the house, love. my chest is yours to look at.
+For you, nothing. Look to your heart's content.
+
+[Dismiss:Cloth:Breasts:Bare:Lewd:Warm]
+Think of my chest tonight, love. Come back soon.
+Off with you, love. Dream of my chest, if you must.
+Until next time. my chest will wait for you.
+Go on, love. my chest misses you already.
+
+[Tolerated:Cloth:Butt:Bare:Lewd:Warm]
+My backside? Look all you want. You've earned it.
+From you, I don't mind if you look at my backside.
+Go on. my backside likes the attention, coming from you.
+I see you admiring my backside. Linger, if you like.
+You have kind eyes, love. my backside is flattered.
+
+[Busted:Cloth:Butt:Bare:Lewd:Warm]
+I felt you looking at my backside. And I rather liked it.
+So you like my backside, hm? Sweet. Now look at me, love.
+Caught looking at my backside, and I'm smiling. Imagine.
+Eyes up for a breath, love. Let me see your face.
+You're blushing, love. Flattering, but eyes up now.
+
+[EyesUp:Cloth:Butt:Bare:Lewd:Warm]
+Look at my face, love. I'd rather see your eyes.
+My backside will keep. Look at me a moment, handsome.
+Eyes up, darling. I'd like to see you smile.
+Let me see your eyes, love. my backside isn't going anywhere.
+
+[Again:Cloth:Butt:Bare:Lewd:Warm]
+My backside again? I missed your attention.
+My backside again? I was beginning to think you'd forgotten.
+Back to my backside, love? You are sweet.
+My backside still the favourite? Flattered, love. Eyes up.
+
+[Slap:Cloth:Butt:Bare:Lewd:Warm]
+My backside isn't for slapping, silly. Nor for staring, without asking.
+Cheeky! A tap for staring at my backside. Naughty, love.
+Behave, love. my backside is not a toy. Yet.
+A little tap, just to remind you who my backside belongs to.
+
+[Dodged:Cloth:Butt:Bare:Lewd:Warm]
+Missed! You were too busy looking at my backside.
+Missed, love! I'll aim better next time.
+Missed! You're slippery, love. I like that.
+Missed! Come closer and I'll let you look at my backside properly.
+
+[Fee:Cloth:Butt:Bare:Lewd:Warm]
+For you, my backside is free to look at.
+A small fee, love, even for you. Now eyes up.
+On the house, love. my backside is yours to look at.
+For you, nothing. Look to your heart's content.
+
+[Dismiss:Cloth:Butt:Bare:Lewd:Warm]
+Think of my backside tonight, love. Come back soon.
+Off with you, love. Dream of my backside, if you must.
+Until next time. my backside will wait for you.
+Go on, love. my backside misses you already.
+
+[Tolerated:Cloth:Crotch:Bare:Lewd:Warm]
+What lies below my belt? Look all you want. You've earned it.
+From you, I don't mind if you look at what lies below my belt.
+Go on. what lies below my belt likes the attention, coming from you.
+I see you admiring what lies below my belt. Linger, if you like.
+You have kind eyes, love. what lies below my belt is flattered.
+
+[Busted:Cloth:Crotch:Bare:Lewd:Warm]
+I felt you looking at what lies below my belt. And I rather liked it.
+So you like what lies below my belt, hm? Sweet. Now look at me, love.
+Caught looking at what lies below my belt, and I'm smiling. Imagine.
+Eyes up for a breath, love. Let me see your face.
+You're blushing, love. Flattering, but eyes up now.
+
+[EyesUp:Cloth:Crotch:Bare:Lewd:Warm]
+Look at my face, love. I'd rather see your eyes.
+What lies below my belt will keep. Look at me a moment, handsome.
+Eyes up, darling. I'd like to see you smile.
+Let me see your eyes, love. what lies below my belt isn't going anywhere.
+
+[Again:Cloth:Crotch:Bare:Lewd:Warm]
+What lies below my belt again? I missed your attention.
+What lies below my belt again? I was beginning to think you'd forgotten.
+Back to what lies below my belt, love? You are sweet.
+What lies below my belt still the favourite? Flattered, love. Eyes up.
+
+[Slap:Cloth:Crotch:Bare:Lewd:Warm]
+What lies below my belt isn't for slapping, silly. Nor for staring, without asking.
+Cheeky! A tap for staring at what lies below my belt. Naughty, love.
+Behave, love. what lies below my belt is not a toy. Yet.
+A little tap, just to remind you who what lies below my belt belongs to.
+
+[Dodged:Cloth:Crotch:Bare:Lewd:Warm]
+Missed! You were too busy looking at what lies below my belt.
+Missed, love! I'll aim better next time.
+Missed! You're slippery, love. I like that.
+Missed! Come closer and I'll let you look at what lies below my belt properly.
+
+[Fee:Cloth:Crotch:Bare:Lewd:Warm]
+For you, what lies below my belt is free to look at.
+A small fee, love, even for you. Now eyes up.
+On the house, love. what lies below my belt is yours to look at.
+For you, nothing. Look to your heart's content.
+
+[Dismiss:Cloth:Crotch:Bare:Lewd:Warm]
+Think of what lies below my belt tonight, love. Come back soon.
+Off with you, love. Dream of what lies below my belt, if you must.
+Until next time. what lies below my belt will wait for you.
+Go on, love. what lies below my belt misses you already.

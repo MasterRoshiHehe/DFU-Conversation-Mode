@@ -1,0 +1,53 @@
+# Conversation Mode - ExposedLewdFactionLines.txt (faction-flavoured bawdy lines for Exposed or Bare NPCs).
+# Sections: [<Kind>:Cloth:Exposed:Lewd:<Variant>] and the Warm form [<Kind>:Cloth:Exposed:Lewd:Warm:<Variant>]; Variant = RedLantern | Dibella | Bards | Noble | Sly. Never Children.
+
+[Tolerated:Cloth:Exposed:Lewd:RedLantern]
+Window shopping is free, %sir. Coming inside costs.
+Mm, a hungry stare. Do carry on.
+
+[Busted:Cloth:Exposed:Lewd:RedLantern]
+Ah ah, you haven't paid for that view yet.
+Eyes up, sweetheart. Coin first.
+
+[Dismiss:Cloth:Exposed:Lewd:RedLantern]
+Come back with coin, darling. I'll still be here.
+
+[Tolerated:Cloth:Exposed:Lewd:Dibella]
+Dibella made us to be admired. Admire gently.
+A glance, gladly. Dibella smiles on admirers.
+
+[Busted:Cloth:Exposed:Lewd:Dibella]
+Reverence, friend, not staring. Dibella is watching. Eyes up.
+
+[Dismiss:Cloth:Exposed:Lewd:Dibella]
+Dibella bless you. Come back with an open heart.
+
+[Tolerated:Cloth:Exposed:Lewd:Bards]
+A captive audience! I do enjoy it.
+Look all you like. It's part of the show.
+
+[Busted:Cloth:Exposed:Lewd:Bards]
+Ah, an admirer. Eyes up, so you can see me smile.
+
+[Dismiss:Cloth:Exposed:Lewd:Bards]
+That's the end of the show, darling. Do come back.
+
+[Tolerated:Cloth:Exposed:Lewd:Noble]
+A glance at a lady or lord of rank. Bold, and slightly flattering.
+You may look. Briefly.
+
+[Busted:Cloth:Exposed:Lewd:Noble]
+You presume, %sir. I may forgive it, once you look me in the eye.
+
+[Dismiss:Cloth:Exposed:Lewd:Noble]
+We are finished. Pray you have better manners next time.
+
+[Tolerated:Cloth:Exposed:Lewd:Sly]
+Mm, you've sharp eyes. I like a rogue who notices things.
+Look all you like. I notice who's looking.
+
+[Busted:Cloth:Exposed:Lewd:Sly]
+Caught you. Sharp eyes, sharper tongue, I wager.
+
+[Dismiss:Cloth:Exposed:Lewd:Sly]
+Off with you. Come back when you've something to trade.

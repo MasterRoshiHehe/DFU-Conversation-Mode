@@ -1,0 +1,194 @@
+# Conversation Mode - GlanceLines.txt (known-info panel readings from glance checks, successful readings only).
+# Format: [Glance:<Kind>] then one short panel text per row; the build picks one (seeded per NPC). Variant keys appended as usual (Social:<x>, guild group, deity, Race:<x>, ...).
+# Kinds: Temple, Deity:<god>, Guard, Knight, KnightlyOrder, MagesGuild, FightersGuild, Noble, Wealth:<Rich|Modest|Poor>, Mood:<Angry|Neutral|Happy|Afraid|Bored>,
+# Thieves, Brotherhood, Witches, Necromancers (suspicion hints), Lie (cover story detected), Member:<Thieves|Brotherhood|MagesGuild|FightersGuild|KnightlyOrder>.
+# Gender-neutral, no props or places. Failed or gated glances are silent and have no lines.
+
+[Glance:Temple]
+Looks like: a temple servant
+Looks like: one of the faithful
+Looks like: a priest or acolyte
+Looks like: a servant of the gods
+Looks like: temple clergy
+Looks like: a devout servant of the divines
+
+[Glance:Deity:Akatosh]
+Looks like: a servant of Akatosh
+Looks like: one who serves the Dragon God
+
+[Glance:Deity:Arkay]
+Looks like: a servant of Arkay
+Looks like: a keeper of life and death
+
+[Glance:Deity:Dibella]
+Looks like: a servant of Dibella
+Looks like: one devoted to beauty and love
+
+[Glance:Deity:Julianos]
+Looks like: a servant of Julianos
+Looks like: a keeper of wisdom and law
+
+[Glance:Deity:Kynareth]
+Looks like: a servant of Kynareth
+Looks like: a keeper of the winds and sky
+
+[Glance:Deity:Mara]
+Looks like: a servant of Mara
+Looks like: one who tends love and hearth
+
+[Glance:Deity:Stendarr]
+Looks like: a servant of Stendarr
+Looks like: one sworn to mercy and justice
+
+[Glance:Deity:Zenithar]
+Looks like: a servant of Zenithar
+Looks like: one devoted to work and trade
+
+[Glance:Guard]
+Looks like: a guard
+Looks like: one of the watch
+Looks like: a city guard
+Looks like: sworn to keep the peace
+Looks like: a soldier of the watch
+Looks like: someone with the law behind them
+
+[Glance:Knight]
+Looks like: a knight
+Looks like: a knight, sworn to an order
+Looks like: an armoured warrior of rank
+Looks like: honour-bound and armoured
+Looks like: a sworn blade
+Looks like: a knight of some standing
+
+[Glance:KnightlyOrder]
+Looks like: a knight of a known order
+Looks like: sworn to a knightly order
+Looks like: a member of a knightly order
+Looks like: an order's sworn blade
+
+[Glance:MagesGuild]
+Looks like: a mage
+Looks like: a member of the Mages Guild
+Looks like: a student of the Art
+Looks like: someone trained in spellcraft
+Looks like: a guild-trained mage
+Looks like: a sorcerer of some skill
+
+[Glance:FightersGuild]
+Looks like: a fighter
+Looks like: a Fighters Guild veteran
+Looks like: a seasoned sellsword
+Looks like: someone who has seen many fights
+Looks like: a hardened blade for hire
+Looks like: a mercenary
+
+[Glance:Noble]
+Looks like: a noble
+Looks like: someone of high birth
+Looks like: a person of rank
+Looks like: well born and well kept
+Looks like: a member of a noble house
+Looks like: used to being obeyed
+
+[Glance:Wealth:Rich]
+Looks like: wealthy
+Looks like: well off
+Looks like: comfortably rich
+Looks like: someone with coin to spare
+Looks like: prosperous
+
+[Glance:Wealth:Modest]
+Looks like: of modest means
+Looks like: getting by
+Looks like: neither rich nor poor
+Looks like: an ordinary income
+
+[Glance:Wealth:Poor]
+Looks like: poor
+Looks like: struggling to get by
+Looks like: short of coin
+Looks like: down on their luck
+Looks like: scraping by
+
+[Glance:Mood:Angry]
+Seems: angry
+Seems: in a foul mood
+Seems: short on patience
+Seems: ready to snap
+
+[Glance:Mood:Neutral]
+Seems: calm
+Seems: unbothered
+Seems: at ease
+Seems: hard to read
+
+[Glance:Mood:Happy]
+Seems: cheerful
+Seems: in good spirits
+Seems: pleased with the day
+Seems: warm and open
+
+[Glance:Mood:Afraid]
+Seems: nervous
+Seems: afraid of something
+Seems: on edge
+Seems: jumpy
+
+[Glance:Mood:Bored]
+Seems: bored
+Seems: restless
+Seems: tired of the day
+Seems: weary
+
+[Glance:Thieves]
+Something about them seems off.
+They are hiding something.
+There is more to them than they show.
+Their eyes don't rest.
+They watch too carefully.
+
+[Glance:Brotherhood]
+Something about them is deeply wrong.
+They are far too calm.
+A stillness about them that unsettles you.
+They are not what they seem, and it is not safe to wonder.
+
+[Glance:Witches]
+Something about them feels old and strange.
+They carry an odd, herbal air.
+There is more to them than they show.
+
+[Glance:Necromancers]
+A chill clings to them.
+Something about them feels grave-cold.
+They seem too comfortable around death.
+
+[Glance:Lie]
+They are lying.
+That answer was a lie.
+They don't believe it themselves.
+Their story rings false.
+They are hiding the truth.
+They glance away as they speak.
+
+[Glance:Member:Thieves]
+One of us.
+A fellow of the Guild.
+They are a friend of the trade.
+
+[Glance:Member:Brotherhood]
+One of the Family.
+A sibling of the Brotherhood.
+They are sworn, as you are.
+
+[Glance:Member:MagesGuild]
+A fellow of the Mages Guild.
+One of your guild.
+
+[Glance:Member:FightersGuild]
+A fellow of the Fighters Guild.
+One of your guild.
+
+[Glance:Member:KnightlyOrder]
+A fellow knight of your order.
+Sworn to your own order.

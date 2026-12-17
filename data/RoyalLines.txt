@@ -1,0 +1,140 @@
+# Conversation Mode - RoyalLines.txt: kings, queens, princes and princesses (variant key "Royal", tried before "Noble").
+# Sections: Tolerated, Busted, EyesUp, Again, Fee, Fine, Arrest, Dismiss, ThrowOut (+ {eject}). Dismiss never orders out. Gender-neutral base lines.
+# Extra proposed variant keys on top of Royal: Gender:<Male|Female> and Realm:<Daggerfall|Wayrest|Sentinel|Orsinium> (one variant per line, so these are their own sections).
+
+[Tolerated:Royal]
+You stand before the crown. Mind where your eyes wander.
+Careful. The court sees everything you do.
+The crown notices what its subjects look at. Take care.
+You are fortunate that I am in a forgiving mood.
+Look elsewhere, if you value your standing.
+Some looks are overlooked. This one is, for now.
+I will pretend I did not see that. Once.
+You are bold, to look at royalty so.
+The crown has seen worse. Do not make it see more.
+Take care. Even royal patience is finite.
+
+[Busted:Royal]
+You forget yourself. You stand before royalty.
+Lower your eyes again and you will regret it.
+Is this how you address the crown, %class?
+How dare you look upon the crown so.
+Eyes up, %class, before I lose my temper.
+Does your mother know you stare at your betters?
+You presume too much. Eyes on my face.
+Insolent. Do you know who I am?
+You are in the presence of the crown. Behave accordingly.
+Such impertinence will not go unremarked.
+
+[EyesUp:Royal]
+Enough. You will look your sovereign in the eye, or not at all.
+The crown has been patient with you. That patience is spent.
+I have had quite enough of your stare. Look me in the eye.
+You try the crown's patience. Do not try it further.
+You will address me properly, or not at all.
+Your insolence ends here. Eyes up.
+I will not be stared at like some common thing. Eyes up.
+
+[Again:Royal]
+Again? You test the crown's mercy.
+Do you wish to be taught a lesson?
+You persist. That is unwise.
+Twice is a mistake. Three times is treason of a sort.
+You do not learn, do you? Eyes up.
+I warned you once. I will not warn you again.
+
+[Fee:Royal]
+The crown does not take gifts. It takes tribute. Pay.
+Your insolence will cost you. Pay the steward.
+Looking at the crown costs, %class. Pay up.
+A royal tax on rudeness. Pay it.
+
+[Fine:Royal]
+Such insolence costs dearly. My steward will collect.
+The crown fines you for your impudence. Pay it.
+Insolence before the throne has a price, and you will pay it.
+You will pay for this, %class. In gold.
+The crown's justice is swift, and so is its fine.
+Your impudence is recorded. The fine is yours to pay.
+Pay, or I shall find a harsher penance.
+
+[Arrest]
+Guards! Take this %man away!
+Seize them. Let the magistrate deal with this one.
+Guards! This person has overstepped. Seize them!
+Take them to the magistrate. At once.
+This is beyond a fine. Guards, to me!
+Seize this %class and see the law done.
+
+[Arrest:Royal]
+Guards! Take this %class out of my sight and before the magistrate.
+You dare? Guards, seize this %man at once!
+Enough. The court will decide what becomes of you. Guards!
+Treason of a petty kind, but treason nonetheless. Guards!
+Guards! Seize them and bring them to court.
+You have offended the crown. Guards, take them!
+The court shall hear of this. Guards!
+Take them away. The court will decide what comes next.
+
+[Dismiss:Royal]
+This audience is over.
+We are finished. The crown has other matters.
+I have wasted enough of the crown's time on you.
+The audience ends here. Do not seek another today.
+You have exhausted the crown's patience. We are done.
+This audience is at an end. Remember your manners.
+The crown will hear no more from you today.
+
+[ThrowOut:Royal]
+{eject}Guards, remove this %man at once.
+{eject}Out. And do not return to court soon.
+{eject}Out of my sight, %class. At once.
+{eject}Guards! Out with this impudent one!
+{eject}Get out. The court has no place for such behaviour.
+{eject}Out, before I have you thrown out.
+
+[Tolerated:Royal:Gender:Female]
+A queen or princess is looked at often. Do not make it a habit.
+I know I draw the eye. Do not abuse the privilege.
+[Busted:Royal:Gender:Female]
+You stare at a daughter of the crown? How dare you.
+My face, %class. Not my gown. Mind your eyes.
+[Tolerated:Royal:Gender:Male]
+A king or prince is looked at often. Do not make it a habit.
+I know I draw the eye. Do not abuse the privilege.
+[Busted:Royal:Gender:Male]
+You stare at a son of the crown? How dare you.
+Look at my face, %class, and mind your manners.
+
+[Busted:Royal:Realm:Daggerfall]
+You stare at the crown of Daggerfall? You will learn your place.
+Daggerfall's crown is not for gawking at, %class.
+[Arrest:Royal:Realm:Daggerfall]
+Guards of Daggerfall! Seize this %man!
+Take them to the Daggerfall court!
+[Busted:Royal:Realm:Wayrest]
+Wayrest's court tolerates much, but not that. Eyes up.
+You are in Wayrest's good graces. Do not squander them.
+[Arrest:Royal:Realm:Wayrest]
+Wayrest guards! Seize this %class!
+To the court of Wayrest with this one!
+[Busted:Royal:Realm:Sentinel]
+Sentinel's crown has no time for idlers. Eyes up.
+The sun of Sentinel does not shine on the insolent.
+[Arrest:Royal:Realm:Sentinel]
+Sentinel guards! Seize this %man!
+To the court of Sentinel with this one!
+[Busted:Royal:Realm:Orsinium]
+An Orc king does not suffer insult. Eyes up, %class.
+You stare at the crown of Orsinium? You will regret it.
+[Arrest:Royal:Realm:Orsinium]
+Warriors of Orsinium! Seize this %man!
+Take them to the chieftain's justice!
+[Dismiss:Royal:Realm:Daggerfall]
+The court of Daggerfall is done with you today.
+[Dismiss:Royal:Realm:Wayrest]
+Wayrest has heard enough from you. We are finished.
+[Dismiss:Royal:Realm:Sentinel]
+Sentinel's patience is at an end. We are finished.
+[Dismiss:Royal:Realm:Orsinium]
+Orsinium has no more words for you today. We are finished.

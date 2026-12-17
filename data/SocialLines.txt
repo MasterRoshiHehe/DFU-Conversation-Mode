@@ -1,0 +1,772 @@
+# Conversation Mode - social lines (Persuade, Bribe, Intimidate). Batch 2, proposed format, same rules as EyesUpLines.txt.
+# [Kind:Sub] or [Kind:Sub:Variant]; one line per row. Variant lookup: deity > Temple > guild group > RedLantern/Sly/Noble > plain.
+# Open = what the PLAYER says (the option's spoken line). Success/Fail/Crit = what the NPC answers. NPC wording is gender-neutral.
+# Placeholders: %race %class %man %lad %boy %sir %he %him %his (the player).
+
+[Persuade:Admire:Open]
+I hear you're the finest hand in the city at what you do.
+It's rare to meet someone with such a commanding presence.
+Forgive me, but I couldn't help noticing how well you carry yourself.
+They told me you were the one to ask. They were right.
+I've travelled far, and seldom met anyone so remarkable.
+[Persuade:Admire:Success]
+Hmm. Flattery, but well said. Go on.
+You're kinder than most I meet. What do you need?
+Well! I do work hard. Ask your question.
+A charming tongue. I suppose I can spare a moment.
+Aye, aye. You've a pleasant way about you.
+[Persuade:Admire:Fail]
+Save your honeyed words for someone who believes them.
+Flattery. I've heard it all before.
+You think a few compliments will move me? Try harder.
+Hm. You overreach, %race.
+Pretty words cost nothing.
+[Persuade:Admire:Crit]
+You know, I like you. Ask me anything.
+You've made my day, friend. What can I do for you?
+Few people see me so clearly. You've earned my trust.
+Your reputation does you justice.
+I've heard nothing but good things about you.
+You've a wise look about you. I mean that.
+People here speak well of you. I see why.
+You strike me as someone who knows a great deal.
+It's a pleasure to speak with someone so capable.
+Few people impress me. You do.
+I'd value your opinion more than most.
+You've a sharp eye. I noticed straight away.
+There's something about you that commands respect.
+I can tell you're someone people rely on.
+You seem the sort who sees through nonsense.
+I'd wager you're the cleverest soul in town.
+Honestly? You're the most interesting person I've met today.
+I admire anyone who carries themselves like you do.
+
+[Persuade:Joke:Open]
+Did you hear the one about the Orc, the Breton and the barmaid?
+I'll make a wager that I can make you smile in three words.
+A guard, a mage and a thief find a purse in the road... and only one of them hands it in.
+They say laughter is the best medicine. Pity the healers charge more.
+You look like someone who could use a jest.
+[Persuade:Joke:Success]
+Ha! That was almost good. Go on, then.
+Haha. Very well, you've earned an ear.
+Hah! You're quick. What did you want?
+That's the first laugh I've had all day. Speak.
+Haha. Fine, fine.
+[Persuade:Joke:Fail]
+I've no time for jesters.
+...
+That wasn't funny, %race.
+Is that meant to be amusing?
+Hmph. I've heard better from a drunk in the gutter.
+[Persuade:Joke:Crit]
+Ha ha ha! Oh, that's wonderful! Ask whatever you like.
+By the Divines, I haven't laughed like that in years. What do you need, friend?
+What's the difference between a Nord and a mammoth? About three ales.
+A Khajiit walks into a moneylender's. Walks out richer. The moneylender doesn't.
+Why don't Bretons ever finish a duel? Too busy casting a better hat.
+I asked a Dunmer for directions. Twenty minutes later I knew his whole family's grudges.
+How many mages does it take to light a lamp? None. They argue about it till dawn.
+An Argonian tells me the weather's lovely. It's pouring. I believe him.
+They say the Iliac Bay has more kings than fish. They're wrong. Slightly.
+A Wood Elf, a Redguard and a tax collector walk into a tavern. Only the tax collector leaves sober.
+Why did the skeever cross the road? It didn't. It ate the road.
+What do you call an Orc with a sense of humour? Whatever he wants.
+Daggerfall's royal court, Wayrest's royal court and Sentinel's royal court. Three punchlines in one.
+My horse is so slow, the bandits gave up and paid me to leave.
+I told a High Elf a joke once. He's still deciding if he's allowed to laugh.
+I tried to steal from the Thieves Guild once. They fined me for bad form.
+A necromancer goes to a party. Nobody comes. Well, nobody living.
+
+[Persuade:Coerce:Open]
+It would be a shame if I had to ask twice.
+I can be very persuasive when I have to be.
+You'll want to answer me. Trust me on that.
+I don't have time for games. Talk.
+A word of advice, friend: cooperate.
+[Persuade:Coerce:Success]
+Alright, alright! No need for that tone.
+Fine. You win. I'll tell you.
+You've made your point.
+Very well, %race. Ask, and I'll answer.
+Mercy. All right, what do you want to know?
+[Persuade:Coerce:Fail]
+Do you take me for a fool? I think not.
+Threats don't move me. Try someone else.
+Is that meant to frighten me? Pathetic.
+You've picked the wrong person to bully.
+I'll not be spoken to in that manner.
+[Persuade:Coerce:Crit]
+Please, no trouble. I'll tell you whatever you want.
+You're serious. Alright, I'll cooperate fully.
+You'd be wise to help me. Wiser than you think.
+I'd hate for word of this to get around.
+We can do this the easy way.
+Help me, and nobody need hear what I know.
+I wonder what your neighbours would say.
+Refusing me would be a mistake.
+I'm patient. But not forever.
+Let's not make this harder than it has to be.
+You know how this ends. Help me.
+I've ways of making life awkward for people.
+Think of your reputation.
+I'd rather we stayed friends. Wouldn't you?
+You owe me this much. Don't you?
+I know a few things. Let's keep it that way.
+Cooperate, and I'll forget what I've heard.
+
+[Persuade:Boast:Open]
+I've slain things you've never dared dream of.
+You'd be amazed at what I've done for coin and glory.
+Ask around about me. My deeds speak for themselves.
+I'm no common wanderer. I'm a %class of some reputation.
+Few have done what I have, and lived to tell it.
+[Persuade:Boast:Success]
+Is that so? Impressive. Tell me more.
+Hm. I've heard whispers of such deeds. Perhaps they were about you.
+Well. A person of reputation. I'll hear you out.
+A bold claim, but you've the look of it. Go on.
+[Persuade:Boast:Fail]
+Everyone's a hero when they're telling it. Prove it.
+Boasts are cheap, %race.
+I've heard taller tales from children.
+Big words. I'm not impressed.
+[Persuade:Boast:Crit]
+You're THE %class? Well met indeed! Ask away!
+I've heard the tales. It is an honour, truly.
+I've cleared more dungeons than you've had hot meals.
+I once faced down a vampire and walked away.
+Kings have asked my counsel. Truly.
+I've crossed the Iliac Bay in a storm, alone.
+There's not a lock in this province I can't open.
+I've bested trolls with my bare hands. Well, nearly.
+My name's known in three kingdoms.
+I fought my way out of a Daedric shrine once.
+I've walked where most folk won't even talk about.
+The Mages Guild still owes me a favour.
+I outran a pack of wolves through the Wrothgarians.
+I've dined with nobles and drunk with smugglers.
+No one's ever beaten me at cards. Or blades.
+I've seen things in ruins that would turn your hair white.
+Ask anyone. They'll tell you what I've done.
+
+# Variants (more specific, picked first when they fit)
+[Persuade:Admire:Success:Noble]
+You have an eye for quality. How refreshing.
+[Persuade:Admire:Fail:Noble]
+Flattery from a commoner. How tiresome.
+[Persuade:Admire:Success:Sly]
+Smooth. Almost too smooth. I like it.
+[Persuade:Admire:Fail:Sly]
+You think I haven't been buttered up by better thieves than you?
+[Persuade:Admire:Success:MagesGuild]
+An appreciation of the Art. You're not entirely hopeless.
+[Persuade:Admire:Success:Temple]
+Kind words honour the gods' servants. Speak, and be heard.
+[Persuade:Joke:Fail:Temple]
+A servant of the gods is no place for jesting, %race.
+[Persuade:Joke:Success:Bards]
+You'd make a decent comic. Pity about the voice. Go on.
+[Persuade:Joke:Fail:Noble]
+Is that supposed to be witty? Do go away.
+[Persuade:Coerce:Fail:KnightlyOrder]
+You threaten a knight? Your courage exceeds your wits.
+[Persuade:Coerce:Fail:FightersGuild]
+Try it. The training yard is that way.
+[Persuade:Coerce:Success:Sly]
+No need to get nasty. A quiet word will do.
+[Persuade:Boast:Success:FightersGuild]
+A fellow warrior, eh? Let's hear it.
+[Persuade:Boast:Fail:MagesGuild]
+I've seen cats cast better than you boast.
+
+[Bribe:Offer]
+Perhaps a little coin would help us understand each other.
+I'd consider it a favour. And favours deserve a reward.
+How much for a moment of your time? And your discretion?
+Here. A token of my appreciation.
+Let's be reasonable. I'm sure we can settle this.
+[Bribe:Accept]
+Well, now. I see we understand each other.
+Hmm. That's generous. What did you want to know?
+I'm listening.
+I suppose I could spare a moment for that.
+[Bribe:Refuse]
+I'll not be bought, %race.
+Keep your coin. I'll keep my honour.
+Put that away before someone sees.
+It'll take more than that.
+[Bribe:Offended]
+Do you take me for a common crook? How dare you.
+A bribe? You insult me. Never speak of it again.
+[Bribe:Accept:Sly]
+Now we're talking.
+[Bribe:Accept:Noble]
+Hm. How very discreet of you.
+[Bribe:Refuse:Temple]
+The faithful give freely. Favours are not for sale.
+[Bribe:Refuse:KnightlyOrder]
+A knight is not for sale.
+A little something for your trouble.
+Think of this as a gift between friends.
+Coin speaks clearer than I do.
+Consider this an advance on your goodwill.
+Take it. No one needs to know.
+I pay well for a helpful word.
+For your time, and your memory to fail later.
+Here. Buy yourself something nice.
+I'd like us to be friends. Friends share.
+A small token. Very small. Very quiet.
+Gold for answers. Fair trade, isn't it?
+Help me, and this is yours.
+Let's call it a donation.
+I trust this will smooth things over.
+Count it later. I'm in a hurry.
+
+[Intimidate:Open]
+You don't want to cross me, friend.
+I can make life very difficult for you.
+Talk. Or you'll wish you had.
+I'm not asking.
+Think carefully about what happens next.
+[Intimidate:Success]
+Alright, alright! I'll tell you!
+D-don't. I'll talk. Just stay calm.
+Fine. I'll answer it.
+I want no trouble. Please.
+[Intimidate:Fail]
+You don't scare me.
+I've faced worse than you before breakfast.
+Is that the best you've got? Pathetic.
+[Intimidate:Scared]
+Please, just let me be. I'll say nothing.
+I... I'll tell you. Just don't hurt me.
+[Intimidate:Brave]
+You dare threaten me? I know people.
+[Intimidate:Success:Sly]
+Easy now. No need for things to turn ugly.
+[Intimidate:Fail:Sly]
+You'll find I bite back, %race.
+[Intimidate:Fail:FightersGuild]
+Heh. You're brave. I like that. Doesn't change the answer.
+[Intimidate:Fail:KnightlyOrder]
+Draw steel on me and you will regret it.
+[Intimidate:Fail:Temple]
+Look at me. Do I seem like I'm joking?
+I've buried people for less.
+Choose your next words very carefully.
+You really don't want me as an enemy.
+Answer, or we find out how brave you are.
+I'm losing my patience.
+One more wrong word.
+I'd hate for something to happen to you.
+People who cross me tend to regret it.
+Don't test me today.
+You're going to help me. One way or another.
+I can be very unpleasant.
+You've no idea what I'm capable of.
+Speak. Now.
+I'd think hard before saying no.
+Y-you again. Please, I'll answer anything.
+Oh gods. It's you. What do you want?
+Please, I've done what you asked.
+You came back. I'll be good. I swear.
+I haven't told anyone. Honest.
+Whatever you want. Just don't hurt me.
+I remember you. I'll talk.
+Please, not again. Ask, quickly.
+I'll cooperate. I will.
+It's you. I... what do you need?
+Gods, please. Just tell me what you want.
+Don't look at me like that. I'll answer.
+I've been good. I promise.
+Back again? Ask. I won't argue.
+Please, be calm. I'll help.
+I'm listening. I'm listening.
+Alright. Whatever you say.
+You. I'll do as you say.
+
+# Conversation Mode - social lines batch 3 (Apology, Gift, Flirt, Recognize). Same format as SocialLines.txt.
+# Extra variant keys proposed (need loader support): Race:<Breton|Redguard|Nord|DarkElf|HighElf|WoodElf|Khajiit|Argonian|Orc> (NPC race),
+# Gender:<Male|Female> (NPC gender), Social:<Commoners|Merchants|Scholars|Nobility|Underworld>, Player:Gender:<x>, Player:Race:<x>, Player:Class:<x>,
+# Rep:<Good|Bad> (player's reputation with the NPC's faction). Variant order: deity > Temple > guild group > Faction > Race/Social > Rep > Player > Gender > plain.
+The gods watch over me. Your threats are small things.
+I fear the Divines. Not you.
+Threaten a servant of the gods? Think again.
+
+[Apology:Offer]
+I spoke out of turn. I'm sorry.
+Forgive me, %race. I meant no insult.
+That was unworthy of me. I apologise.
+I was in the wrong. Let me make it right.
+My behaviour was inexcusable. Please accept my apology.
+[Apology:Accept]
+Very well. Let us say no more of it.
+Hmph. Apology accepted. Do not repeat it.
+I can see you mean it. We'll start again.
+Fair enough. Everyone stumbles.
+[Apology:Refuse]
+Words are cheap, %race.
+Not today. Come back when I've cooled.
+It will take more than that.
+I'll remember this.
+[Apology:Cost]
+An apology and a little gold would go a long way.
+If you truly regret it, show me. In coin.
+[Apology:Accept:Dibella]
+Dibella forgives the sincere heart, darling. Come, begin anew.
+[Apology:Accept:Mara]
+Mara's grace is wide. Peace be with you.
+[Apology:Accept:Kynareth]
+The wind forgets quickly. So shall I.
+[Apology:Accept:Stendarr]
+Stendarr values repentance. I forgive you.
+[Apology:Refuse:Akatosh]
+Time lost cannot be returned. Return when you have learned.
+[Apology:Refuse:Julianos]
+An apology without understanding is empty. Think on it.
+[Apology:Accept:Noble]
+Your contrition is noted. Do keep it in mind.
+[Apology:Refuse:Noble]
+I think not. Your sort rarely learns.
+[Apology:Accept:Sly]
+Eh, water under the bridge. Don't make it a habit.
+[Apology:Refuse:Sly]
+Sorry won't un-ring the bell, %race.
+[Apology:Accept:FightersGuild]
+Heh. Took a bit of nerve to say that. Fine.
+[Apology:Accept:KnightlyOrder]
+A knight respects an honest apology. It is accepted.
+[Apology:Accept:RedLantern]
+Sweet of you to say, %sir. All is forgiven.
+[Apology:Accept:Orsinium]
+Orcs respect strength, and the courage to admit a fault. We are done.
+
+[Gift:Offer]
+Please, take this as a token of friendship.
+I brought you something. I hope you like it.
+A small gift, with my regards.
+This is for you. No strings attached.
+[Gift:Liked]
+For me? How thoughtful. Truly.
+Oh! You shouldn't have. But I'm glad you did.
+Ah, just what I needed. You are very kind.
+How did you know? Thank you.
+[Gift:Disliked]
+Ah. Well. It is the thought that counts, I suppose.
+Hmm. Not quite to my taste, but thank you.
+How... generous.
+[Gift:Refuse]
+I cannot accept that. People would talk.
+No gifts, %race. I do not want to be in your debt.
+[Gift:Thanks]
+You're a kind soul. I won't forget this.
+You have a friend here, %race.
+This means a great deal. Ask what you will.
+[Gift:Liked:Noble]
+Hm. Well chosen. Perhaps you have breeding after all.
+[Gift:Liked:Scholars]
+A book? A relic? You know the way to a scholar's heart.
+[Gift:Liked:Merchants]
+A generous gift. I'll remember it next time we meet.
+[Gift:Liked:Sly]
+You've a way of making friends, %race.
+[Gift:Liked:Dibella]
+Beauty given freely honours the giver. Dibella smiles on you.
+[Gift:Liked:Mara]
+Kindness returned is Mara's way. Thank you.
+[Gift:Liked:Kynareth]
+A gift from the earth or from the heart? Either is welcome.
+[Gift:Liked:Zenithar]
+A fair gift. Zenithar rewards generosity as well as industry.
+[Gift:Liked:Stendarr]
+Charity is righteous. Stendarr bless you.
+[Gift:Liked:FightersGuild]
+Good steel, or good ale? Either way, thanks.
+[Gift:Liked:MagesGuild]
+A rare reagent! How very useful.
+[Gift:Liked:Orsinium]
+A fair gift. The clan will hear of it.
+[Gift:Disliked:Race:Argonian]
+Not to my liking, but I appreciate the gesture.
+[Gift:Liked:Race:Khajiit]
+Ahh, a fine gift. Khajiit remembers kindness.
+[Gift:Refuse:KnightlyOrder]
+A knight may not accept gifts from a stranger. Forgive me.
+[Gift:Refuse:Guard]
+Gifts to the watch are bribes in all but name. Keep it.
+
+[Flirt:Open]
+I hope I'm not being too forward, but you have lovely eyes.
+Tell me, do you often go unnoticed? Surely not.
+It's a pleasure to meet someone so... captivating.
+I'd offer to buy you a drink, but I'd rather you chose the place.
+Forgive my boldness, but I had to say hello.
+[Flirt:Warm]
+Go on. I'm listening.
+You have a way with words, %sir. I like that.
+Hm. You may be forward, but you're charming.
+Haha. Flatterer. Do continue.
+[Flirt:Cold]
+I'm not interested, %race.
+Keep your charm for someone who wants it.
+How very forward. No.
+I think not.
+[Flirt:Slap]
+How dare you!
+Remember your manners!
+[Flirt:Warm:Dibella]
+Dibella teaches that love is a gift. Be gentle with yours.
+[Flirt:Cold:Mara]
+Mara guards marriage and the family. I must decline.
+[Flirt:Cold:Akatosh]
+This is not the place, nor the manner.
+[Flirt:Cold:Stendarr]
+You test the patience of a mild priest. Go.
+[Flirt:Cold:Julianos]
+Flirtation is not logic. I decline.
+[Flirt:Warm:RedLantern]
+Mm. Charming, but charm is the start of the price, %sir.
+[Flirt:Cold:RedLantern]
+Not a night for you, %sir.
+[Flirt:Warm:Bards]
+Oh, a captive audience! How lovely. Do go on.
+[Flirt:Cold:Bards]
+I've been courted by better, %race.
+[Flirt:Cold:Noble]
+Impudence. Know to whom you speak.
+[Flirt:Warm:Noble]
+Amusing. A commoner with ambition.
+[Flirt:Warm:Sly]
+Smooth. I like a rogue with manners.
+[Flirt:Cold:KnightlyOrder]
+A knight's heart belongs to the vow. Forgive me.
+[Flirt:Cold:Orsinium]
+Orcs do not simper. Speak plainly, or say nothing.
+[Flirt:Warm:Race:Breton]
+Ah, a silver tongue. Dangerous in a %race.
+[Flirt:Warm:Race:Redguard]
+Bold and forward. Hmm, that is a Redguard virtue.
+[Flirt:Warm:Race:Nord]
+Heh, you've nerve. I like that.
+[Flirt:Warm:Race:DarkElf]
+You're direct. Rare, among the polite.
+[Flirt:Warm:Race:HighElf]
+Your manners are... acceptable. Go on.
+[Flirt:Warm:Race:WoodElf]
+A charmer. How curious.
+[Flirt:Warm:Race:Khajiit]
+Mm. Khajiit does like the attention.
+[Flirt:Warm:Race:Argonian]
+Unusual to be flirted with. Go on.
+[Flirt:Cold:Race:HighElf]
+Is that meant to impress an Altmer? Hardly.
+[Flirt:Cold:Race:DarkElf]
+A Dunmer does not take flattery lightly. Try subtlety.
+
+[Recognize:Stranger]
+I don't believe we've met.
+A new face. Welcome, traveller.
+You're not from around here, are you?
+I haven't seen you before.
+[Recognize:Again]
+You again. I remember you.
+Back again, I see.
+Ah, the %race from before.
+We meet again, %sir.
+[Recognize:Name]
+Ah, %race! Good to see you once more.
+Well met again. I remembered your face.
+You're becoming a regular sight around here.
+[Recognize:Friend]
+My friend! Welcome back, truly.
+There you are! I was hoping you'd stop by.
+Always a pleasure to see you.
+[Recognize:Cool]
+Oh. It's you.
+I recall you, and not fondly.
+You have some nerve showing your face here.
+[Recognize:Friend:Merchants]
+My friend! What can I do for you today?
+[Recognize:Cool:Merchants]
+Ah, you. Mind you spend something this time.
+[Recognize:Friend:Noble]
+Ah, a familiar presence. Welcome.
+[Recognize:Cool:Noble]
+You again. Do state your business briefly.
+[Recognize:Friend:Temple]
+Welcome back, %race. May the gods keep you.
+[Recognize:Cool:Temple]
+You return. Behave this time.
+[Recognize:Friend:FightersGuild]
+Good to see you in one piece, %race.
+[Recognize:Friend:MagesGuild]
+Welcome back. Any new discoveries?
+[Recognize:Friend:Sly]
+Ah, the %race. Fancy meeting you here.
+[Recognize:Friend:Bards]
+My audience returns! How lovely.
+[Recognize:Friend:Orsinium]
+Strong one. You return to Orsinium's friend.
+[Recognize:Friend:Race:Nord]
+Well met again, friend. Skyrim remembers.
+[Recognize:Friend:Race:Redguard]
+Back again, friend. Sword and shield, as always.
+[Recognize:Friend:Race:Khajiit]
+Friend returns! Khajiit is pleased.
+[Recognize:Friend:Race:Argonian]
+The Hist remembers. So do I. Welcome.
+
+# ---- batch 3 ----
+# Conversation Mode - social lines batch 4 (Mood by time of day, Area opinion, Gossip, Witness) + tailoring variants
+# using the loader keys of CM v0.19.3: Social:<x>, Race:<x> (NPC), Gender:<Male|Female> (NPC), Rep:<Low|Neutral|High>,
+# PlayerRace:<x>, Player:<Male|Female>, PlayerClass:<x>, deity, Temple, guild group, RedLantern/Sly/Noble. One variant per line.
+# Mood lines are short asides spoken before or instead of the greeting.
+
+[Mood:Dawn]
+Up before the sun. I suppose that makes two of us.
+The morning is young, and so is my patience. What is it?
+Forgive me. It is early.
+A fresh day, and already someone wants something.
+[Mood:Day]
+It's a busy day. Speak quickly.
+Plenty to do and little time. What do you need?
+Business as usual. How can I help?
+Midday already. Where does the time go?
+[Mood:Evening]
+The day's work is done. I have a moment.
+Evening, friend. What brings you out at dusk?
+Evening has fallen. Do you need something?
+A quiet hour at last. What is it?
+[Mood:Night]
+It's late. What could possibly be so urgent?
+Do you know the hour?
+Night falls, and trouble walks. State your business.
+I should be abed. Speak, then.
+[Mood:Dawn:Social:Merchants]
+[Mood:Night:Social:Merchants]
+[Mood:Evening:Social:Commoners]
+A long day behind us. Speak, if you like.
+[Mood:Night:Social:Underworld]
+Night is when business is honest. Speak.
+[Mood:Night:Social:Nobility]
+At this hour? Surely it could wait until morning.
+[Mood:Dawn:Social:Scholars]
+I was up all night. Do be brief.
+[Mood:Night:Temple]
+The temple keeps its vigil. What troubles you, child of the gods?
+[Mood:Dawn:Temple]
+The morning prayers have just ended. How may I serve?
+[Mood:Evening:Bards]
+The evening is young. What news?
+[Mood:Night:Bards]
+Past the second bell and I'm still on my feet. What now?
+[Mood:Night:RedLantern]
+Night is when we keep company, %sir. What brings you?
+[Mood:Evening:Sly]
+The shadows lengthen. Good time for quiet words.
+[Mood:Night:Sly]
+Lanterns low and ears low. Speak softly.
+[Mood:Day:FightersGuild]
+[Mood:Night:KnightlyOrder]
+The watch never sleeps. Speak, but briefly.
+
+[Area:Warm]
+You've done good work in this town. People speak well of you.
+Folk around here have kind words for you, %race.
+Word is you're a friend to this place.
+[Area:Cool]
+Hmm. I've heard things about you. None of them flattering.
+People are talking about you, %race. Not kindly.
+Not everyone here is pleased to see you.
+[Area:Hostile]
+The whole town knows what you've done. Keep your distance.
+You've worn out your welcome around here.
+There are those here who'd gladly see you gone.
+[Area:Warm:Social:Merchants]
+Merchants in these parts speak well of you. You're welcome.
+[Area:Cool:Social:Merchants]
+Word travels fast. Pay what you owe, and we'll talk.
+[Area:Hostile:Social:Underworld]
+You've made enemies in the wrong places, %race.
+[Area:Warm:Temple]
+The faithful here speak of you with respect. Blessings.
+[Area:Cool:Temple]
+Whispers reach even the gods' servants. Mind your conduct.
+[Area:Warm:Social:Nobility]
+Your name is mentioned in better company than you might think.
+[Area:Hostile:Social:Nobility]
+Your reputation precedes you, and not to your credit.
+
+[Gossip:Crime]
+Did you hear? Someone was caught stealing near the market.
+There's been trouble on the streets of late. Keep your purse close.
+They say the watch is cracking down again.
+[Gossip:Quest]
+Some brave soul cleared out the old ruin just outside town, they say.
+A traveller came through asking after strange things. Strange times.
+The guild has been looking for capable hands. Perhaps you?
+[Gossip:Insult]
+They say a visitor was making eyes at half the town, and not subtly.
+I heard someone was thrown out of the temple. Imagine.
+[Gossip:Good]
+Folk say a certain adventurer did right by the town. Hm.
+You're the talk of the town, %race. Pleasantly.
+[Gossip:Crime:Social:Underworld]
+Heard the watch got a tip. Someone's been talking.
+[Gossip:Quest:Social:Scholars]
+Something odd turned up in the old ruins. The university is interested.
+[Gossip:Good:Temple]
+The priests mention you in their prayers, %race. A rare honour.
+
+[Witness:Bust]
+Did you see that?
+Well! How rude. In front of everyone, too.
+Tsk. Some people have no shame.
+Keep your eyes to yourself, %race. People are watching.
+[Witness:Murmur]
+Tsk, tsk. Did you see that?
+Mm. Shameful.
+Hmm, hmm. Shameful.
+[Witness:Gasp]
+Shameless!
+How embarrassing for you.
+That was brazen.
+[Witness:Bust:Social:Commoners]
+Hey! Show some manners!
+[Witness:Bust:Social:Nobility]
+How utterly vulgar. Somebody ought to remove that person.
+[Witness:Bust:Temple]
+And before the Divines' servants! Shameful.
+[Witness:Bust:Social:Underworld]
+Heh. Caught red-handed. Rookie mistake.
+[Witness:Bust:KnightlyOrder]
+Conduct unbecoming. Everyone saw it.
+[Witness:Bust:RedLantern]
+Free show, is it? Pay the lady, %sir.
+
+# --- Tailoring variants for earlier sections (Recognize / Flirt) with Rep, Gender, PlayerRace, PlayerClass
+[Recognize:Friend:Rep:High]
+Your name is spoken highly around here. Welcome back.
+[Recognize:Cool:Rep:Low]
+I know the stories. Mind your step.
+[Recognize:Again:Gender:Male]
+You again, friend. What now?
+[Recognize:Again:Gender:Female]
+Back again, I see. What brings you this time?
+[Recognize:Friend:PlayerRace:Nord]
+Well met, Nord. Strong arms are always welcome.
+[Recognize:Friend:PlayerRace:Breton]
+A Breton's sharp wits are always welcome here.
+[Recognize:Friend:PlayerRace:Redguard]
+A Redguard's blade and honour. A welcome sight.
+[Recognize:Friend:PlayerRace:DarkElf]
+A Dunmer. Friend, you're welcome here.
+[Recognize:Friend:PlayerRace:HighElf]
+An Altmer. Your learning is welcome here.
+[Recognize:Friend:PlayerRace:WoodElf]
+A Bosmer. Your woodcraft is well known.
+[Recognize:Friend:PlayerRace:Khajiit]
+A Khajiit! Moon-blessed. Welcome.
+[Recognize:Friend:PlayerRace:Argonian]
+An Argonian. Your patience and cunning are well known.
+[Recognize:Friend:PlayerClass:Mage]
+Good to see you, mage. Any new spells to share?
+[Recognize:Friend:PlayerClass:Thief]
+Quick fingers, quiet feet. Welcome, friend.
+[Recognize:Friend:PlayerClass:Knight]
+A knight. Always an honour.
+[Recognize:Friend:PlayerClass:Barbarian]
+A warrior. Always welcome.
+[Recognize:Friend:PlayerClass:Healer]
+A healer! A blessing on this place.
+[Recognize:Friend:PlayerClass:Bard]
+A bard! A pleasure to meet a fellow artist.
+[Recognize:Friend:PlayerClass:Assassin]
+A quiet one. Welcome, though I'll keep my back to the wall.
+[Recognize:Friend:PlayerClass:Rogue]
+Our favourite rogue returns. Welcome.
+[Flirt:Warm:Player:Female]
+A charming lady with a quick tongue. Go on.
+[Flirt:Warm:Player:Male]
+A charming gentleman with a quick tongue. Go on.
+[Flirt:Cold:Rep:Low]
+Flirt? With your name? I think not.
+[Flirt:Warm:Rep:High]
+Your fame precedes you. And you're quite charming.
+[Flirt:Cold:Gender:Male]
+Flatter someone else, friend.
+[Flirt:Cold:Gender:Female]
+Save your flattery. I've heard it before.
+[Flirt:Cold:PlayerClass:Barbarian]
+Strength alone does not charm, %class.
+[Flirt:Warm:PlayerClass:Bard]
+A bard! Sweet words come easy, I suppose.
+[Persuade:Admire:Success:Rep:High]
+Your reputation is well earned. I'll hear you.
+[Persuade:Admire:Fail:Rep:Low]
+Your name is mud here, %race. Charm won't wipe it clean.
+[Persuade:Boast:Success:PlayerClass:Barbarian]
+A warrior's boast, but I've heard the same from good ones. Go on.
+[Persuade:Boast:Fail:PlayerClass:Mage]
+Bold, for someone who spends their days with books.
+
+[Persuade:Result:Won]
+Alright, you've won me over. Ask what you like.
+You've a way about you. I'll help.
+Fine. I like you. What do you need?
+You've earned my ear. Go on.
+Well. You're better company than most. Ask.
+You've talked me round. What is it?
+I'll help you. Don't make me regret it.
+You're alright. Ask away.
+Alright, alright. You've charmed me.
+You've convinced me. I'm listening.
+I'll tell you what I know.
+You've made a friend today.
+Very well. I'm on your side.
+Ask. I'll answer honestly.
+You've won. Gracefully, too.
+That was well done. I'll help.
+You're persuasive. I'll give you that.
+I'm warming to you. Ask.
+
+[Persuade:Result:Lost]
+I think we're done here.
+You've not impressed me.
+I liked you better before you spoke.
+That didn't go your way, did it?
+I'm less fond of you now.
+Save your breath next time.
+Well. That was unpleasant.
+No. And I think less of you for trying.
+You've lost me.
+I'll remember this. Not kindly.
+That's enough of that.
+You've soured things.
+I'm not moved. Quite the opposite.
+Try that on someone else.
+We're colder now, you and I.
+Hm. Poorly done.
+You've worn out my patience.
+I don't think much of your tongue.
+
+[Persuade:Result:Even]
+Hm. I'm neither here nor there about you.
+Well. Nothing's changed.
+You've not moved me either way.
+I'll think on it. Probably not.
+No harm done. No good, either.
+We're where we started.
+I'm unmoved.
+Interesting. But no.
+You've neither won nor lost me.
+Hm. Fair enough.
+Not bad, not good.
+I'm still undecided about you.
+Nothing gained, nothing lost.
+Let's leave it there.
+Hm. Draw, I'd say.
+You tried. I'll give you that.
+I'm the same as before.
+Neither warmer nor colder.

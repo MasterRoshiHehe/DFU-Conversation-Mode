@@ -1,0 +1,4815 @@
+# ContextLines.txt - CM 0.40 contextual responses: player row wording and NPC base replies. Keys: ContextKeys.md.
+# <Ev> = Peek|Deflect|Refused|Dismiss (Bust/Hit/Penalty fall back to Peek, Silent to Dismiss). <Tone> = Polite|Normal|Blunt.
+# Event-less reply keys (e.g. [Apology:Refuse]) are the last fallback. No props, no stage directions.
+
+[Row:Apologize:Peek:Polite]
+Please, allow me to apologise.
+Forgive me. Let me explain myself.
+I owe you an apology. May I?
+Please, hear my apology.
+I'm sorry. Let me make this right.
+Allow me to explain, if you'd be so kind.
+
+[Row:Apologize:Peek:Normal]
+Let me apologise.
+Wait, I can explain.
+Sorry. Hear me out.
+Look, let me say sorry properly.
+Hang on. Let me explain.
+I owe you an apology.
+
+[Row:Apologize:Peek:Blunt]
+All right, all right. Let me explain.
+Fine. I'll say sorry.
+Hold on. It's not what it looks like.
+Easy. Let me explain.
+Look. Sorry, all right?
+Calm down. I can explain.
+
+[Row:Apologize:Deflect:Polite]
+Forgive me, I spoke out of turn.
+Please, let me apologise for the question.
+I'm sorry. Allow me to explain why I asked.
+My apologies. May I explain?
+I didn't mean to offend. Let me explain.
+Pardon the question. Allow me to apologise.
+
+[Row:Apologize:Deflect:Normal]
+Sorry. Let me explain why I asked.
+Wait, I didn't mean it like that.
+Let me apologise for that.
+Sorry. Hear me out.
+I didn't mean to pry. Let me explain.
+My mistake. Let me explain.
+
+[Row:Apologize:Deflect:Blunt]
+Fine. Sorry I asked. Let me explain.
+All right. Didn't mean to pry.
+Easy. It was just a question.
+Look, sorry. Let me explain.
+No need to bite. Let me explain.
+All right. Sorry. Hear me out.
+
+[Row:Apologize:Refused:Polite]
+Forgive the intrusion. Let me apologise.
+I'm sorry to have troubled you. May I explain?
+Forgive me. I started badly. Let me apologise.
+My apologies. Please, a moment.
+I beg your pardon. Let me make amends.
+Please, I mean no harm. Let me explain.
+
+[Row:Apologize:Refused:Normal]
+Sorry to bother you. Let me explain.
+Wait. Let me apologise.
+Sorry. Bad start. Hear me out.
+Look, I'm sorry. One moment.
+Let me say sorry first.
+Sorry. Just a moment of your time.
+
+[Row:Apologize:Refused:Blunt]
+Fine. Sorry. Now listen.
+All right. My apologies. Happy?
+Look, sorry. Just hear me out.
+Easy. Let me explain.
+Sorry, all right? Now one moment.
+Calm down. Let me say sorry.
+
+[Row:Apologize:Dismiss:Polite]
+Please, let me apologise first.
+Forgive me. I'd like to make amends.
+Please, allow me to apologise.
+I'm sorry. Let me set this right.
+I beg your pardon. Hear me, please.
+Please. I owe you an apology.
+
+[Row:Apologize:Dismiss:Normal]
+Wait. Let me apologise.
+Sorry. Let me fix this.
+Hang on. I owe you an apology.
+Hear me out. Please.
+Look, I'm sorry. Let me explain.
+Don't shut me out. Let me apologise.
+
+[Row:Apologize:Dismiss:Blunt]
+All right. I'll apologise.
+Fine. Sorry. Hear me out.
+Hold on. Let me explain.
+Look. Sorry, all right?
+Easy. Let me say something.
+Don't be like that. Let me explain.
+
+[Row:ApologizeAgain:Peek:Polite]
+Please, let me try that again.
+Forgive me. Allow me one more apology.
+I expressed myself badly. May I try again?
+Please, one more chance to apologise.
+I beg you, hear me once more.
+Let me try to explain better.
+
+[Row:ApologizeAgain:Peek:Normal]
+Let me try that again.
+Wait, that came out wrong.
+One more try. Please.
+Let me explain better.
+Hang on. Let me try again.
+That wasn't right. Let me try again.
+
+[Row:ApologizeAgain:Peek:Blunt]
+All right. Again. Sorry.
+Fine. Let me try again.
+Look. Once more.
+Hold on. Let me say it better.
+Fine. Second try.
+Again, then. Sorry.
+
+[Row:ApologizeAgain:Deflect:Polite]
+Please, let me try that again.
+Forgive me. Allow me another apology.
+I put that badly. May I try again?
+Please, hear me once more.
+Let me explain myself better.
+One more chance, if you'd allow it.
+
+[Row:ApologizeAgain:Deflect:Normal]
+Let me try that again.
+That came out wrong. Again.
+One more try.
+Let me explain better.
+Wait. Again.
+Sorry. Let me try again.
+
+[Row:ApologizeAgain:Deflect:Blunt]
+Fine. Again.
+All right. Once more.
+Look. Let me try again.
+Second try.
+Fine. Sorry. Again.
+Again, then.
+
+[Row:ApologizeAgain:Refused:Polite]
+Please, let me try once more.
+Forgive me. May I try again?
+I put that badly. Once more, please.
+Please, one more moment.
+Allow me another apology.
+Let me try to make it right.
+
+[Row:ApologizeAgain:Refused:Normal]
+Let me try that again.
+One more try.
+That came out wrong.
+Wait. Again.
+Let me say it better.
+Please. Once more.
+
+[Row:ApologizeAgain:Refused:Blunt]
+Fine. Again.
+All right. Once more.
+Second try.
+Look. Again.
+Fine. Sorry. Again.
+Again, then.
+
+[Row:ApologizeAgain:Dismiss:Polite]
+Please, let me try once more.
+Forgive me. Allow me another word.
+I put that badly. May I try again?
+Please, one more chance.
+Let me try to make amends properly.
+Hear me once more, I beg you.
+
+[Row:ApologizeAgain:Dismiss:Normal]
+Let me try that again.
+That came out wrong. Again.
+One more try.
+Wait. Let me fix it.
+Let me say it better.
+Please. Again.
+
+[Row:ApologizeAgain:Dismiss:Blunt]
+Fine. Again.
+All right. Once more.
+Look. Second try.
+Fine. Sorry. Again.
+Again, then.
+Hold on. Again.
+
+[Row:LetGo:Peek:Polite]
+Let us put this behind us.
+I'll say no more about it.
+Very well. Let's move on.
+I'll leave it there.
+Let's speak of something else.
+Perhaps we should move on.
+
+[Row:LetGo:Peek:Normal]
+Let's just drop it.
+Never mind.
+Fine. Moving on.
+Forget it.
+Let's talk about something else.
+Leave it.
+
+[Row:LetGo:Peek:Blunt]
+Whatever. Moving on.
+Forget it.
+Fine. Drop it.
+Not worth the fuss.
+Moving on.
+Get over it.
+
+[Row:LetGo:Deflect:Polite]
+Very well. I'll ask something else.
+Forgive me. Let's move on.
+I'll not press the matter.
+As you wish. Another question, then.
+Let's leave it there.
+I understand. Let's move on.
+
+[Row:LetGo:Deflect:Normal]
+Fine. Forget I asked.
+Never mind, then.
+Moving on.
+All right. Something else.
+Forget it.
+Let's drop it.
+
+[Row:LetGo:Deflect:Blunt]
+Fine. Keep your secrets.
+Whatever. Next.
+Forget it.
+Don't then.
+Fine. Moving on.
+Suit yourself.
+
+[Row:LetGo:Refused:Polite]
+Very well. I'll let you be.
+As you wish.
+I'll not trouble you further.
+Let's leave it there.
+I understand. Never mind.
+Perhaps another time.
+
+[Row:LetGo:Refused:Normal]
+Fine. Never mind.
+Forget it.
+All right. Your choice.
+Never mind, then.
+Moving on.
+Fair enough.
+
+[Row:LetGo:Refused:Blunt]
+Fine. Be that way.
+Whatever.
+Forget it.
+Suit yourself.
+Your loss.
+Fine.
+
+[Row:LetGo:Dismiss:Polite]
+Very well. Let's leave it.
+As you wish.
+I'll say no more.
+Let's put it behind us.
+I understand.
+Then let's move on.
+
+[Row:LetGo:Dismiss:Normal]
+Fine. Drop it.
+Never mind.
+Forget it.
+All right.
+Moving on.
+Let's leave it.
+
+[Row:LetGo:Dismiss:Blunt]
+Whatever.
+Fine. Sulk, then.
+Forget it.
+Suit yourself.
+Not worth it.
+Fine.
+
+[Apology:Accept:Peek]
+Very well. Apology accepted.
+All right. Let's forget it.
+Fine. Just don't do it again.
+Hm. I'll take that.
+Accepted. Mind yourself from now on.
+I appreciate that. Truly.
+Well. That's more like it.
+Fine. We'll start fresh.
+Apology accepted. This once.
+Thank you for saying so.
+All right. No harm done, I suppose.
+That's gracious of you. Accepted.
+Fine. Water under the bridge.
+Good. Let's move on.
+Hmph. Accepted.
+I'll let it go.
+Kindly said. Forgiven.
+All right. I believe you.
+It takes some nerve to apologise. Accepted.
+Fine. We're square.
+
+[Apology:Refuse]
+Sorry won't cover it.
+No. I don't accept that.
+Words are cheap.
+You'll have to do better than that.
+I don't believe a word of it.
+Save your breath.
+An apology doesn't undo it.
+Hmph. No.
+That's not good enough.
+I've heard sorrier sorries.
+Not today.
+You expect me to swallow that?
+Keep your apology.
+No. I'm still angry.
+That's hardly an apology.
+Try meaning it next time.
+I won't forget it that easily.
+Hm. No.
+Sorry? You don't look it.
+I'm not ready to forgive that.
+
+[Apology:Pathetic]
+Again? Pathetic.
+Stop grovelling. It's embarrassing.
+The more you apologise, the worse it gets.
+Enough. You're making it worse.
+Pathetic. Truly.
+Begging now? Really?
+Every apology sounds emptier.
+Stop. Just stop.
+You're digging deeper.
+Is there no end to it?
+I said no. Twice now.
+Spare us both the shame.
+Your apologies are wearing thin. Very thin.
+That's sad to watch.
+Grovelling doesn't suit you.
+Another one? Unbelievable.
+You're not sorry. You're desperate.
+Pitiful.
+Keep it up and I'll truly lose my temper.
+Enough, %race.
+
+[Apology:Accept:Lantern]
+Ha. The Lantern does that to people. Fine.
+Lantern habits. I can forgive that, I suppose.
+Dibella's folk. Of course you looked. Fine.
+Well, I suppose it's flattering in your line of work.
+Hm. Out here we keep our eyes to ourselves. Remember that.
+I've heard about the Lantern. Forgiven. Barely.
+
+[Apology:Refuse:Lantern]
+I'm not one of your Lantern clients.
+Save the Lantern talk for the Lantern.
+That excuse might work in a brothel. Not with me.
+Dibella's no excuse for leering.
+Your trade is your business. My dignity is mine.
+I don't care where you work.
+
+[Apology:Accept:Tired]
+You do look done in. Forgiven. Get some rest.
+Hm. You look half asleep. All right.
+Tired eyes wander. Fine.
+Get some sleep, %race. Forgiven.
+I've been that tired. All right.
+Fine. But rest before you stare at anyone else.
+
+[Apology:Refuse:Tired]
+Tired? Your eyes seemed wide awake to me.
+Exhaustion doesn't aim that well.
+Nice try. You looked alert enough.
+Sleepy eyes don't linger like that.
+Tired. Of course you are.
+Go and sleep. I'm still angry.
+
+[Apology:Accept:Admiring]
+Oh? The pattern. Well, it is lovely. Forgiven.
+Hm. You have taste, at least. Fine.
+Admiring the tailoring. A likely story. But a charming one. Fine.
+Ha. Well, the cloth is fine. Apology accepted.
+The stitching, was it? I'll allow it.
+Flattery about my clothes. Clever. Forgiven.
+
+[Apology:Refuse:Admiring]
+The pattern? It was not the pattern you were looking at.
+Admiring the cloth. Of course you were.
+Do you think me a fool?
+That is the most transparent excuse I've ever heard.
+Stitching. Hah. No.
+Tailoring doesn't sit where your eyes were.
+
+[Apology:Accept:Hurt]
+You are hurt. All right. Get yourself seen to.
+Forgiven. You look terrible.
+Fine. Wounds muddle the head.
+Gods, you're bleeding. Fine, forgiven.
+All right. Go find a healer.
+Hm. You do look battered. Very well.
+
+[Apology:Refuse:Hurt]
+Your eyes seem perfectly healthy.
+Being hurt doesn't excuse leering.
+Wounded? Your stare wasn't.
+Find a healer, and some manners.
+No. Hurt or not.
+That's no excuse.
+
+[Apology:Accept:Fighter]
+A fighter's eye. I suppose I can see that. Fine.
+Checking for blades. Hm. Fair enough.
+All right. Habit of the trade.
+Hm. I've known fighters like that. Forgiven.
+Fine. You can stop checking. I'm unarmed.
+Training. Fine. Just this once.
+
+[Apology:Refuse:Fighter]
+No blade hides where you were looking.
+Combat habit? Spare me.
+I've known fighters. They look you in the eye.
+A hidden weapon. Right.
+That's not where anyone keeps a knife.
+Training, was it? No.
+
+[Apology:Accept:Knight]
+A knight who owns his error. Or hers. That's rare. Forgiven.
+Your order would be pleased you apologised. Accepted.
+Hm. Honour regained, a little. Fine.
+Spoken like a knight. Forgiven.
+Very well. Keep your vows better.
+Chivalry, late but present. Accepted.
+
+[Apology:Refuse:Knight]
+A knight should never have needed to apologise.
+Your order would be ashamed. I am.
+Vows mean little if you break them so easily.
+Dishonour isn't washed away with words.
+No. A knight should know better.
+Hmph. Some knight.
+
+[Apology:Accept:Thief]
+Ha. Better a pickpocket's glance than a lecher's. Fine.
+Checking my purse? Hm. Keep your hands to yourself and I'll forgive it.
+Honest about being dishonest. Fine.
+Hm. I'll keep a hand on my coin. Forgiven.
+That's almost reassuring. Fine.
+All right. But I'm watching your hands now.
+
+[Apology:Refuse:Thief]
+So you're a thief as well as a lecher. Wonderful.
+That's supposed to make it better?
+Coin, curves. Neither is yours.
+No. And keep away from my purse.
+A thief's excuse. Not accepted.
+I'll be guarding my coin now. And my dignity.
+
+[Apology:Accept:Mage]
+Mages. Always staring at things only they can see. Fine.
+An aura, was it? All right.
+Hm. I suppose I do carry an old charm. Forgiven.
+Arcane curiosity. Fine. Ask next time.
+I've seen mages do that. Accepted.
+All right. Read my aura from further off.
+
+[Apology:Refuse:Mage]
+My aura isn't where your eyes were.
+Magicka sight. Hah.
+Mages always have an excuse.
+No enchantment there. No forgiveness either.
+Study something else.
+Arcane nonsense. No.
+
+[Apology:Accept:Pious]
+Pray on it, then. I forgive you.
+The gods forgive, so I'll try. Accepted.
+Penance does you credit. Fine.
+Hm. Devotion and repentance. All right.
+Go make your offering. Forgiven.
+Your faith speaks well of you. Accepted.
+
+[Apology:Refuse:Pious]
+The gods may forgive you. I'm not a god.
+Pray all you like. I'm still angry.
+Penance won't fix it.
+Your gods saw that. So did I.
+Devout, and yet. No.
+Pray harder.
+
+[Apology:Accept:Night]
+It is dark. Fine.
+Hm. Bad light. I'll allow it.
+All right. Nights do play tricks.
+Fine. Carry a lantern next time.
+Hm. Squinting, was it? Fine.
+Forgiven. It is hard to see.
+
+[Apology:Refuse:Night]
+You saw well enough.
+Dark? Your eyes found their way just fine.
+Night's no excuse.
+Squinting. Hah.
+Darkness didn't stop you aiming.
+No.
+
+[Apology:Accept:Kin]
+Hm. One of our own. All right, I'll let it go.
+We're the same sort. Fine. Forgiven.
+Among our kind, we forgive. Once.
+Fine. You're one of us.
+Hm. Kinship counts for something. Accepted.
+All right. Don't shame us again.
+
+[Apology:Refuse:Kin]
+One of our own should know better.
+Kin or not, no.
+That makes it worse, not better.
+You shame our kind.
+Don't hide behind our lot.
+No. Especially not from you.
+
+[Apology:Accept:Famous]
+Your name does count for something. Very well.
+Hm. Humility from someone like you. Accepted.
+Fine. Even the famous have bad days.
+I've heard of you. Apology accepted.
+All right. Reputation forgiven.
+Hm. Fine. Fame does go to the head.
+
+[Apology:Refuse:Famous]
+Your fame doesn't impress me.
+Reputation isn't an excuse.
+I don't care who you are.
+Famous and rude. Lovely.
+No. Your name buys nothing here.
+Spoiled indeed.
+
+[Apology:Accept:Stranger]
+New here? All right. You'll learn.
+Hm. Different customs. Fine.
+Forgiven, traveller. Learn quickly.
+All right. Outsiders get one mistake.
+Fine. Welcome to our ways.
+Hm. Fair. You couldn't know.
+
+[Apology:Refuse:Stranger]
+Rudeness is rude everywhere.
+Ignorance is no excuse.
+Learn first, ask later.
+No. Even outsiders know better.
+Traveller or not, no.
+Hmph. Strangers.
+
+[Apology:Accept:Prying]
+Fine. Curiosity's natural.
+All right. Ask me again, without pushing.
+Hm. Forgiven. Ask again, gently.
+Fine. No harm done.
+Accepted. Ask again, and mind your tone.
+All right. Try your question again.
+
+[Apology:Refuse:Prying]
+You'll keep prying, I can tell.
+No. Nosy is nosy.
+Mind your own business, then.
+Apology or not, the answer's no.
+Hm. No.
+You asked. Now live with it.
+
+[Apology:Accept:Rude]
+Fine. A fresh start.
+All right. Let's try again.
+Hm. Better. Go on.
+Accepted. Start over.
+Fine. We all have bad days.
+All right. I'm listening.
+
+[Apology:Refuse:Rude]
+Too late for a fresh start.
+No. First impressions stick.
+You had your chance.
+Hm. No.
+Not interested.
+Try someone else.
+
+[Apology:Accept:Thinker]
+Lost in thought. You do look the type. Fine.
+Hm. A thinker. All right.
+Absent-minded. Forgiven.
+Fine. Think somewhere else next time.
+Hm. I believe it. You've that look.
+All right. Mind your mind.
+
+[Apology:Refuse:Thinker]
+Thinking doesn't aim the eyes.
+Lost in thought, found in my bodice. No.
+Clever excuse. Not clever enough.
+No.
+Think harder.
+Your thoughts were plain enough.
+
+[Apology:Accept:Dim]
+Hm. You don't seem the sharpest. Fine.
+All right. You didn't know. Now you do.
+Fine. Think next time.
+Forgiven. Simple mistakes happen.
+Hm. Honest, at least.
+All right.
+
+[Apology:Refuse:Dim]
+Simple or not, you knew.
+Even fools know where to look.
+No.
+Playing dumb won't help.
+Hm. No.
+Not that dim.
+
+[Apology:Accept:Khajiit]
+Khajiit and their curious eyes. Fine.
+Hm. Cats will be cats. Forgiven.
+All right, cat. Mind your eyes.
+Fine. This one is forgiven.
+Ha. Curiosity, was it? All right.
+Fine. Keep your whiskers out of it next time.
+
+[Apology:Refuse:Khajiit]
+Cat or not, no.
+Your curiosity isn't my problem.
+Khajiit excuses. No.
+Hmph. Shoo.
+That one is not forgiven.
+Curious cats get scratched.
+
+[Apology:Accept:Argonian]
+Hm. Your people's ways are strange to me too. Fine.
+All right. You couldn't know.
+Fine. Learn our customs.
+Hm. Curious, not cruel. Forgiven.
+All right. No harm.
+Fine. Marsh manners, forgiven.
+
+[Apology:Refuse:Argonian]
+Stare elsewhere, lizard.
+No. Learn faster.
+I don't care about the marshes.
+Hmph. No.
+Your customs aren't mine.
+Not forgiven.
+
+[Apology:Accept:Orc]
+Hm. Orcs and their hard looks. Fine.
+Respect, was it? All right.
+Fine. Stronghold manners forgiven.
+Hm. Honest, at least. Forgiven.
+All right. Just ease that glare.
+Fine. I'll take it as respect.
+
+[Apology:Refuse:Orc]
+That's no respect I recognise.
+Orc manners don't fly here.
+Stare like that elsewhere.
+No.
+Hmph. Brute.
+Respect looks different.
+
+[Apology:Accept:Nord]
+Ha. Nords. Fine.
+Bad aim, was it? All right.
+Fine. Honest Nord eyes. Forgiven.
+Hm. Northern bluntness. I'll allow it.
+All right. Aim higher.
+Fine. Blame the frost.
+
+[Apology:Refuse:Nord]
+Your aim was fine.
+Nord or not, no.
+Northern manners. Hmph.
+No. Go stare at a mountain.
+Don't blame the cold.
+Not forgiven.
+
+[Apology:Accept:Redguard]
+Hm. Sword-dancers do watch the body. Fine.
+All right. Hammerfell habit forgiven.
+Fine. Read my stance from further off.
+Hm. A warrior's eye. Accepted.
+All right. Balanced enough for you?
+Fine. Training.
+
+[Apology:Refuse:Redguard]
+My hips aren't about to strike you.
+Sword training. Hah.
+No.
+Read someone else's stance.
+Hammerfell has manners too.
+Not forgiven.
+
+[Apology:Accept:Breton]
+Bretons and their courts. Fine.
+Hm. A courtier's compliment. Clumsy, but fine.
+All right. Flattered, a little.
+Fine. High Rock manners forgiven.
+Hm. Charming, in a clumsy way.
+All right. Keep it courtly.
+
+[Apology:Refuse:Breton]
+Save your courtly tricks.
+Bretons think everything's a compliment.
+No.
+Not at any court.
+Flattery won't help.
+Hmph. Bretons.
+
+[Apology:Accept:DarkElf]
+Dunmer eyes. I know. Fine.
+Hm. Your folk do stare. All right.
+Fine. Wary people, I suppose.
+Hm. Forgiven, Dunmer.
+All right. Blink sometimes.
+Fine. I'll get used to it.
+
+[Apology:Refuse:DarkElf]
+Red eyes or not, no.
+Dunmer excuses. No.
+Stare elsewhere.
+Watchful, was it? No.
+Hmph.
+Not forgiven.
+
+[Apology:Accept:HighElf]
+Assessing. Of course. Fine.
+Hm. Altmer and their studies. All right.
+Fine. Proportion, was it?
+All right. Assess from further away.
+Hm. Accepted, my lofty friend.
+Fine. Scholarly staring forgiven.
+
+[Apology:Refuse:HighElf]
+Assess someone else.
+Altmer arrogance. No.
+Proportion. Hah.
+No.
+Study yourself.
+Summerset manners indeed.
+
+[Apology:Accept:WoodElf]
+Hunter's eyes. Fine.
+Hm. Bosmer instincts. All right.
+Fine. I didn't bolt, did I?
+All right. Track something else.
+Hm. Forgiven, hunter.
+Fine. Forest habits.
+
+[Apology:Refuse:WoodElf]
+I'm not prey.
+Hunt elsewhere.
+No.
+Tracking. Right.
+Bosmer excuses. No.
+Not forgiven.
+
+[Apology:Accept:Deflect]
+Fine. Ask me again. Nicely.
+All right. Try that question again.
+Hm. Forgiven. Ask once more, and I'll answer.
+Very well. Ask again, and mind your manners.
+Fine. You may ask again.
+All right. I overreacted too. Ask.
+Apology accepted. Go on, ask again.
+Hm. Fine. Put the question to me properly.
+I'll allow it. Ask again.
+All right. Ask, and I'll think about it more kindly.
+Fine. One more try at that question.
+Accepted. Now ask like a decent person.
+Hm. Very well. Ask again.
+Forgiven. I'll answer, if you ask it right.
+All right, all right. Ask.
+Fine. I'm listening now.
+Kindly said. Ask again, then.
+Hm. Fair. Try the question again.
+Accepted. You'll get an answer this time.
+Very well. Ask me again.
+
+[Apology:Accept:Refused]
+Fine. What do you want?
+All right. You have my attention. Briefly.
+Hm. Very well. Speak.
+Apology accepted. Go on, then.
+Fine. I'll hear you out.
+All right. What is it?
+Kindly said. What can I do for you?
+Hm. Fine. Talk.
+Very well. I'm listening.
+All right. One moment for you.
+Fine. Make it quick.
+Accepted. Now, what is it you wanted?
+Hm. I suppose I can spare a word.
+All right. Speak your piece.
+Fine. You've earned a moment.
+Very well. Go ahead.
+Hm. Forgiven. What do you need?
+All right. Let's talk.
+Fine. Out with it.
+Accepted. I'm listening now.
+
+[Apology:Accept:Dismiss]
+Fine. You can stay. For now.
+All right. Let's go on.
+Hm. Very well. Where were we?
+Apology accepted. Carry on.
+Fine. I'll keep talking to you.
+All right. One more chance.
+Kindly said. Go on, then.
+Hm. Fine. Stay.
+Very well. Let's continue.
+All right. I won't send you off.
+Fine. We can talk.
+Accepted. Mind yourself.
+Hm. I suppose you can stay.
+All right. Forgiven. Continue.
+Fine. Clean slate. Almost.
+Very well. Speak, then.
+Hm. All right. Go on.
+Fine. I'm listening again.
+Accepted. Let's carry on.
+All right, all right. Stay.
+
+[Apology:Plain:Peek:Polite]
+that was terribly rude of me.
+I've no excuse, and I won't pretend to have one.
+it won't happen again.
+I should have known better.
+that was badly done of me.
+I was wrong, and I'm ashamed of it.
+
+[Apology:Plain:Peek:Normal]
+that was rude of me.
+I've no excuse.
+it won't happen again.
+I should've known better.
+I was out of line.
+let's start over.
+
+[Apology:Plain:Peek:Blunt]
+my eyes wandered.
+it won't happen again.
+no excuse.
+I was out of line.
+let's move on.
+I shouldn't have stared.
+
+[Apology:Plain:Deflect:Polite]
+that question was impertinent of me.
+I had no right to ask that.
+I pried where I shouldn't have.
+I'll not press you on it.
+that was none of my business.
+I asked too much of you.
+
+[Apology:Plain:Deflect:Normal]
+I shouldn't have asked.
+that was none of my business.
+I pried.
+forget I asked.
+I went too far.
+I'll drop it.
+
+[Apology:Plain:Deflect:Blunt]
+forget I asked.
+none of my business.
+I'll drop it.
+I pried.
+bad question.
+my mistake.
+
+[Apology:Plain:Refused:Polite]
+I started off badly with you.
+I came at you the wrong way.
+I've given you every reason to turn me away.
+I hope we can begin again.
+I approached you poorly.
+I'd like a second chance to do this properly.
+
+[Apology:Plain:Refused:Normal]
+I came at you the wrong way.
+let's start over.
+I started off badly.
+can we try again?
+I didn't mean to bother you.
+I got off on the wrong foot.
+
+[Apology:Plain:Refused:Blunt]
+let's start over.
+wrong foot.
+try again?
+I came at you wrong.
+bad start.
+I didn't mean to bother you.
+
+[Apology:Plain:Dismiss:Polite]
+I've tried your patience, and I regret it.
+I'd hate for us to part like this.
+I'll mind myself from now on.
+I've overstayed my welcome, I know.
+I've been poor company.
+I'll do better, if you'll let me stay.
+
+[Apology:Plain:Dismiss:Normal]
+I've tried your patience.
+I'll behave from now on.
+I'd rather not part like this.
+I'll do better.
+I've been poor company.
+let me make it right.
+
+[Apology:Plain:Dismiss:Blunt]
+I'll behave.
+I tried your patience.
+let me stay and fix it.
+I'll do better.
+bad company, I know.
+let's not part like this.
+
+[Bribe:Offer:Peek:Polite]
+Might gold buy a little more of the view?
+Let coin make amends, and let me admire.
+I'd pay well to keep looking.
+Might coin indulge my eyes a while longer?
+I'd gladly pay for the privilege of looking.
+Let me pay generously, and keep looking.
+
+[Bribe:Offer:Peek:Normal]
+Come on. Some gold to let me keep looking?
+How about a few coins, and you let me look?
+I'll pay for the view. Fair's fair.
+A little gold for a little more looking?
+Name your price. I'd like to keep looking.
+Coin says I keep looking. Deal?
+
+[Bribe:Offer:Peek:Blunt]
+Here's gold. Now let me look.
+I'll pay. Stop fussing and let me look.
+How much for the view?
+Gold. Take it. I'm still looking.
+Everyone's got a price. What's yours for a look?
+Coin for the show. Simple.
+
+[Bribe:Offer:Deflect:Polite]
+Perhaps a little gold might loosen the answer?
+I'd gladly pay for an answer.
+Might a token of gold change your mind?
+Allow me to make it worth your while to answer.
+I'd happily compensate you for the information.
+A small gift, perhaps, in exchange for an answer?
+
+[Bribe:Offer:Deflect:Normal]
+A little gold could change your mind.
+How about some coin for an answer?
+I'll pay. Just tell me.
+A few coins for the truth?
+What would it cost to get an answer?
+Gold for an answer. Fair?
+
+[Bribe:Offer:Deflect:Blunt]
+Here's gold. Now talk.
+How much to make you answer?
+Coin. Answer. Simple.
+Everyone talks for gold. Your turn.
+Take the money and tell me.
+Name your price and spill it.
+
+[Bribe:Offer:Refused:Polite]
+Perhaps a little gold would buy a moment of your time?
+I'd gladly pay for a few words with you.
+Might coin persuade you to hear me out?
+Allow me to make it worth your while to talk.
+A small gift for your attention, perhaps?
+I'd pay well for a moment of conversation.
+
+[Bribe:Offer:Refused:Normal]
+Some gold for a minute of your time?
+Come on. I'll pay you to talk.
+How about a few coins and a chat?
+Name your price for a word.
+I'll make it worth your while. Talk to me.
+Gold for a bit of your time?
+
+[Bribe:Offer:Refused:Blunt]
+Here's gold. Now talk to me.
+How much for a minute?
+Take the coin and listen.
+Everyone talks for gold.
+Money. Talk. Now.
+Name your price for a word.
+
+[Bribe:Offer:Dismiss:Polite]
+Perhaps some gold might persuade you to let me stay?
+Allow me to make amends with coin.
+Might a gift change your mind about our conversation?
+I'd gladly pay for another chance.
+A token of gold, and a fresh start?
+Let me pay for the trouble, and stay.
+
+[Bribe:Offer:Dismiss:Normal]
+Come on. A few coins and we keep talking?
+How about some gold to forget all that?
+I'll pay for another chance.
+Gold to smooth it over?
+Name your price, and let's go on.
+Coin for a clean slate?
+
+[Bribe:Offer:Dismiss:Blunt]
+Here's gold. Let's keep talking.
+How much to get over it?
+Take the coin and drop the sulk.
+Gold. Forget it happened.
+Name your price.
+Money says we're fine. Right?
+
+[Bribe:Accept:Peek]
+Hm. Fine. Look, then. You paid for it.
+Well. For that sum, look all you like.
+Coin talks. Go on, look.
+Fine. Paid is paid. Look.
+Hmph. Look, then. Don't touch.
+For gold? Very well. Eyes where you like.
+Fine. A paying audience.
+You paid. Enjoy the view.
+All right. Look. Quickly.
+Gold makes me generous. Look.
+Hm. I've had worse offers. Look, then.
+Fine. That buys you a look.
+Well, at least you're honest about it. Look.
+Very well. Your coin, your eyes.
+Fine. Feast your eyes.
+Paid. Look. Then we're done with it.
+All right, all right. Look.
+Coin first, eyes second. Fine.
+You're a strange one. Look, then.
+Fine. I'll pretend not to notice.
+
+[Bribe:Accept:Deflect]
+Hm. Ask me again, and I'll answer.
+Well. That changes things. Ask again.
+Coin talks. I'll answer that.
+Fine. Ask again. I'll tell you.
+For that? I'll tell you.
+Very well. Put the question to me again.
+Gold loosens tongues. Ask.
+Fine. Ask once more.
+Hm. Now I feel like answering. Ask.
+All right. Ask again.
+Paid is paid. Ask.
+That'll do. Ask me again.
+Fine. Ask, and you'll have it.
+Hm. Generous. Ask again.
+All right. Your question, again?
+Coin first, answers second. Ask.
+Fine. Here's your answer.
+Very well. Try that question again.
+Hm. I'll answer now. Ask.
+That buys an answer. Ask.
+
+[Bribe:Accept:Refused]
+Hm. Fine. What do you want?
+Well. You've bought a moment. Talk.
+Coin talks. So can you.
+Fine. I'm listening.
+Very well. Speak.
+For that sum? Go on.
+All right. Talk.
+Gold buys time. You have some.
+Fine. What is it?
+Hm. Speak, then.
+Paid. Go ahead.
+That'll do. What do you need?
+All right. You have my attention.
+Very well. Quickly.
+Fine. Out with it.
+Hm. Talk.
+Coin first. Now speak.
+All right. I'll hear you.
+Well. Go on.
+Fine. Talk to me.
+
+[Bribe:Accept:Dismiss]
+Hm. Fine. You can stay.
+Well. That smooths things over.
+Coin talks. All right, go on.
+Fine. We're square.
+Very well. Let's continue.
+For that? All right. Forgotten.
+Gold mends a lot. Go on.
+Fine. Carry on.
+Hm. All right. Stay.
+Paid. We're fine.
+That'll do. Continue.
+All right. Clean slate.
+Very well. Speak.
+Fine. Forgotten. For now.
+Hm. Generous. Go on.
+All right. Let's go on.
+Coin covers it. Continue.
+Fine. Stay a while.
+Well. All forgiven.
+All right. Talk.
+
+[Bribe:Generous:Peek]
+That much? Gods. Look all you want.
+Well. For that, I'll stand still.
+That's a fortune. Look your fill.
+Generous. Very generous. Look.
+For that sum, I'm flattered. Look.
+Hm. You must really like the view. Go on.
+That's more than enough. Look.
+All right. You've overpaid. Look.
+Ha. For that much, look as long as you like.
+Very well. Generosity deserves a reward.
+
+[Bribe:Generous:Deflect]
+That much? I'll answer that one, gladly.
+Generous. Ask again, and I'll tell you everything.
+Well. That buys a full answer. Ask.
+For that sum? I'll tell you.
+Very generous. Ask again.
+Hm. You've overpaid. Ask.
+That's a fortune. Ask once more.
+Ha. For that, ask.
+All right. Ask. I'll be thorough.
+Generosity loosens tongues. Ask.
+
+[Bribe:Generous:Refused]
+That much? Talk all you like.
+Generous. Go on, speak.
+Well. You have my full attention.
+For that sum? I'm all ears.
+Very generous. What do you need?
+Hm. You've overpaid. Talk.
+That's a fortune. Speak.
+Ha. For that, talk.
+All right. I'm listening.
+Generosity buys time. Go on.
+
+[Bribe:Generous:Dismiss]
+That much? All's forgiven.
+Generous. Stay as long as you like.
+Well. That mends everything.
+For that sum? Forgotten.
+Very generous. Let's continue.
+Hm. You've overpaid. Go on.
+That's a fortune. We're fine.
+Ha. For that, stay.
+All right. Clean slate.
+Generosity forgives. Go on.
+
+[Bribe:Refuse]
+Keep your coin.
+No. Not for sale.
+I don't want your gold.
+Put that away.
+No, thank you.
+Gold won't fix this.
+I'm not that kind of person.
+No.
+Hm. No.
+Not interested.
+Money can't buy everything.
+Keep it.
+No deal.
+You can't buy me.
+I'll pass.
+No, I said.
+Not for any price.
+Put your purse away.
+Hmph. No.
+Nice try.
+
+[Bribe:Insulted]
+That? For me? You insult me.
+Is that all I'm worth to you?
+That's barely enough for a crust.
+Keep your pennies.
+Ha! That's an insult, not a bribe.
+You're joking.
+That pittance? No.
+I'm worth a great deal more.
+How dare you.
+Cheap. And insulting.
+That wouldn't buy a beggar's smile.
+Are you mocking me?
+Copper for this? No.
+Insulting.
+Try that on a child.
+I'm offended by the amount alone.
+Pathetic offer.
+Hmph. No.
+Not for scraps.
+That's what you think I'm worth?
+
+[Bribe:Offended]
+How dare you try to buy me.
+I'm an honest person. Put that away.
+Bribery? Shame on you.
+My honour isn't for sale.
+You insult me with that offer.
+The gods see what you're doing.
+That's disgraceful.
+I serve with honour, not for coin.
+You think gold buys decency?
+Put it away before I take offence. Too late.
+I'll not be corrupted.
+Shameful.
+Coin can't buy my conscience.
+That's an insult to my vows.
+I won't be bought.
+Hmph. Corruption.
+Take your filthy gold away.
+You think so little of me?
+Disgraceful offer.
+No. And I won't forget it.
+
+
+# ===== Intimidate =====
+[Intimidate:Threat:Strength:Peek:Polite]
+I'd advise against making a fuss. I break things that make a fuss. I'll look where I please.
+Let's be sensible. I'm much stronger than you, and I'm still looking.
+Forgive my frankness, but I could fold you in half. My eyes stay where they are.
+Please don't test me. I'd hate to show you how strong I am. Now, where was I looking?
+
+[Intimidate:Threat:Strength:Peek:Normal]
+I'll look where I like. Want to stop me? Try.
+You see these arms? I'm still looking.
+Say another word and see what happens. I'll keep looking.
+I'll look where I like. You want to argue with these arms?
+
+[Intimidate:Threat:Strength:Peek:Blunt]
+Shut your mouth, or I'll make sure your chosen deity sees you sooner than planned. And I'm still looking.
+I'll look at whatever I want. Try stopping me.
+One more word and you'll be picking your teeth off the floor.
+Complain all you want. I'm bigger. I'm looking.
+
+[Intimidate:Threat:Strength:Deflect:Polite]
+I'd hate for this to turn physical. Please, answer the question.
+I'm a patient person, but a strong one. Answer me.
+Do reconsider. My hands are much less polite than my words.
+I'd rather not have to persuade you with my fists.
+
+[Intimidate:Threat:Strength:Deflect:Normal]
+Answer me, or I'll make you.
+You see these hands? Talk.
+I can ask nicely, or I can ask with my fists.
+Answer, or get hurt.
+
+[Intimidate:Threat:Strength:Deflect:Blunt]
+If you don't open your mouth, I'll open it for you.
+Talk, or I'll make sure your chosen deity sees you sooner than planned.
+Answer me before I lose my temper. And my grip.
+Talk, or I break something you need.
+
+[Intimidate:Threat:Strength:Refused:Polite]
+I'd hate to insist with my hands. Do talk to me.
+Please reconsider. I'm much stronger than I look.
+I'd rather we talked than wrestled.
+Let's not make this physical. Hear me out.
+
+[Intimidate:Threat:Strength:Refused:Normal]
+You'll talk to me, or I'll make you.
+Turn me away again and see what happens.
+I'm asking once. Then I'm not asking.
+Talk, or get hurt.
+
+[Intimidate:Threat:Strength:Refused:Blunt]
+Ignore me again and you'll be eating through a straw.
+Talk, or I'll snap you like kindling.
+You'll listen. One way or another.
+Turn your back on me and you'll regret it.
+
+[Intimidate:Threat:Strength:Dismiss:Polite]
+I'd advise against dismissing me. I don't take it well, and I'm very strong.
+Please, reconsider. I'd hate to lose my temper.
+Let's continue, shall we? For your health.
+I'd rather not show you what I do to people who send me off.
+
+[Intimidate:Threat:Strength:Dismiss:Normal]
+Don't you dare send me off.
+We're not done. Unless you want to be hurt.
+Keep talking, or I'll make you.
+You don't dismiss me.
+
+[Intimidate:Threat:Strength:Dismiss:Blunt]
+Turn your back on me and I'll break it.
+We're done when I say. Or your bones are.
+Dismiss me again and see what happens.
+Shut your sulking before I shut it for you.
+
+[Intimidate:Threat:Blade:Peek:Polite]
+I've a blade at my side and the skill to use it. I'll look where I like, thank you.
+I'm rather good with a sword. Let's keep this civil, and my eyes where they are.
+Mind yourself. My blade is faster than your hand.
+My sword hand is steady, and so are my eyes. I'll keep looking.
+
+[Intimidate:Threat:Blade:Peek:Normal]
+See this sword? I'm still looking.
+My blade says I look where I like.
+Careful. I'm quick with a knife.
+I'm armed and I'm looking. Any objections?
+
+[Intimidate:Threat:Blade:Peek:Blunt]
+I'll look, and my blade will make sure you let me.
+One more word and I'll carve you a new smile.
+Steel says I look. Argue with it.
+Keep yelling and I'll keep my blade handy. I'm still looking.
+
+[Intimidate:Threat:Blade:Deflect:Polite]
+I'd rather not draw my blade over a question. Please answer.
+My sword arm is twitching. Do answer.
+I'm skilled with steel. Let's not test it.
+An answer, please, before I grow impatient. And armed.
+
+[Intimidate:Threat:Blade:Deflect:Normal]
+Answer, or I draw.
+My blade asks the same question. Answer.
+Talk, or meet my sword.
+You want to see how quick I am? Answer.
+
+[Intimidate:Threat:Blade:Deflect:Blunt]
+Talk, or I'll cut the answer out of you.
+Answer before my blade does the asking.
+Open your mouth, or I'll open your throat.
+Talk. Steel's waiting.
+
+[Intimidate:Threat:Blade:Refused:Polite]
+I'd rather talk than draw steel. Wouldn't you?
+My blade is sheathed. Let's keep it that way. Talk to me.
+Please, reconsider. I'm very good with a sword.
+Hear me out, for both our sakes.
+
+[Intimidate:Threat:Blade:Refused:Normal]
+Talk to me, or talk to my sword.
+Turn me away and see my blade.
+I'd talk if I were you. I'm armed.
+Hear me out. My blade insists.
+
+[Intimidate:Threat:Blade:Refused:Blunt]
+Ignore me, and I'll carve my name in you.
+Talk, or bleed.
+My sword says you'll listen.
+Turn away and I'll gut you.
+
+[Intimidate:Threat:Blade:Dismiss:Polite]
+I'd advise against sending me away. My blade dislikes rudeness.
+Let's continue. Steel is a poor end to a conversation.
+Reconsider. I'm rather handy with a sword.
+Please, don't make me draw.
+
+[Intimidate:Threat:Blade:Dismiss:Normal]
+Send me off and I draw.
+We're not done. My blade agrees.
+Keep talking, or meet steel.
+Don't dismiss an armed person.
+
+[Intimidate:Threat:Blade:Dismiss:Blunt]
+Dismiss me and lose a hand.
+We're done when my blade says.
+Turn away and feel steel.
+Shut it and talk, or bleed.
+
+[Intimidate:Threat:Magic:Peek:Polite]
+I'd hate to set your clothes alight. Though then there'd be even more to look at.
+Do mind your temper. I know spells that would curl your hair. I'll keep looking.
+A word of warning: I'm a mage, and I'm still looking.
+Shall we avoid any unfortunate spells? Then let me look in peace.
+
+[Intimidate:Threat:Magic:Peek:Normal]
+My hands crackle when I'm annoyed. I'm still looking.
+Want to see a fireball up close? Then stop fussing.
+I'll look. You'll let me. Or burn.
+I know a dozen ways to make you sit still. I'll keep looking.
+
+[Intimidate:Threat:Magic:Peek:Blunt]
+I'll look, or you'll be ash.
+Fire or quiet. Pick.
+Scream at me and I'll freeze your tongue. I'm looking.
+I'll look, or you'll glow. Your choice.
+
+[Intimidate:Threat:Magic:Deflect:Polite]
+I'd hate to pry the answer out with a spell. Please, answer.
+I know charms that loosen tongues. Painfully. Do answer.
+Let's not make me use magic. Answer.
+My magic is impatient. So am I.
+
+[Intimidate:Threat:Magic:Deflect:Normal]
+Answer, or I'll set you on fire.
+Talk, or meet my magic.
+I can make you answer. You won't like how.
+Speak before I curse you.
+
+[Intimidate:Threat:Magic:Deflect:Blunt]
+Talk, or I'll burn the words out of you.
+Answer, or I'll turn your tongue to ash.
+Speak, or freeze.
+One spell and you'll answer everything.
+
+[Intimidate:Threat:Magic:Refused:Polite]
+I'd hate to compel you with a spell. Please, talk to me.
+Do reconsider. Mages are poor at taking no for an answer.
+Let's talk, before I grow inventive.
+My magic is very persuasive. Hear me out.
+
+[Intimidate:Threat:Magic:Refused:Normal]
+Talk, or I'll make you.
+Turn me away and see what my magic does.
+Hear me out, or burn.
+I'd listen. I'm a mage.
+
+[Intimidate:Threat:Magic:Refused:Blunt]
+Ignore me and I'll curse your bloodline.
+Talk, or I set you alight.
+Listen, or freeze where you stand.
+Turn away and see what fire does.
+
+[Intimidate:Threat:Magic:Dismiss:Polite]
+Dismissing a mage is unwise. Shall we continue?
+Do reconsider. My spells are less patient than I am.
+Let's keep talking. For your safety.
+Please, no need to make me cast anything.
+
+[Intimidate:Threat:Magic:Dismiss:Normal]
+Don't dismiss a mage.
+We're not done, or you'll be ash.
+Keep talking, or I cast.
+Send me off and burn.
+
+[Intimidate:Threat:Magic:Dismiss:Blunt]
+Dismiss me and I'll boil you.
+We're done when I say, or you're frozen.
+Turn away and feel fire.
+Shut your sulk or I'll shut it with a spell.
+
+[Intimidate:Threat:Shadow:Peek:Polite]
+I know where people sleep. Do let me look in peace.
+Do be careful. Shadows have long memories, and so do I.
+I'd hate for you to lie awake wondering where I am. Do let me look.
+I'm very good at being unseen. You'd rather know where I am. Let me look.
+
+[Intimidate:Threat:Shadow:Peek:Normal]
+I know how to find you at night. I'll keep looking.
+You won't hear me coming. I'm still looking.
+I'm quiet. You won't be, if you push me.
+Fuss at me and you'll be checking your shutters every night.
+
+[Intimidate:Threat:Shadow:Peek:Blunt]
+I'll look. And you'll never know when I'm behind you.
+One more word and you'll wake up missing something.
+I know where you live. Hold still.
+Keep shouting and I'll keep a visit in mind. I'm looking.
+
+[Intimidate:Threat:Shadow:Deflect:Polite]
+I'd hate for you to find me in your home one night. Answer, please.
+I'm very good at learning things. One way or another. Answer.
+Shadows tell me things. You'd rather tell me yourself.
+Do answer. I'm very quiet when I'm upset.
+
+[Intimidate:Threat:Shadow:Deflect:Normal]
+Answer, or I'll find out myself. At night.
+Talk, or watch your back.
+I know where you sleep. Answer.
+You'd rather tell me than have me find out.
+
+[Intimidate:Threat:Shadow:Deflect:Blunt]
+Talk, or wake up with a knife at your throat.
+Answer, or I'll come for it in the dark.
+Speak, or never sleep again.
+Tell me, or I'll take it from you. Quietly.
+
+[Intimidate:Threat:Shadow:Refused:Polite]
+I'd rather talk now than visit later. Do hear me out.
+You don't want me finding you at night. Talk to me.
+Shadows follow those who refuse me.
+Please, reconsider. I'm quieter than you think.
+
+[Intimidate:Threat:Shadow:Refused:Normal]
+Talk to me, or I'll find you later.
+Turn me away and watch your back.
+I know where you live. Hear me out.
+Listen, or look over your shoulder forever.
+
+[Intimidate:Threat:Shadow:Refused:Blunt]
+Ignore me and you'll never sleep again.
+Talk, or I'll see you tonight.
+Turn your back on me. See what happens.
+Listen, or find me in your room.
+
+[Intimidate:Threat:Shadow:Dismiss:Polite]
+Dismissing me would be unwise. I know where you sleep.
+Let's continue. I'd hate to visit later.
+Do reconsider. Shadows are patient.
+Please, don't send me away. I always come back.
+
+[Intimidate:Threat:Shadow:Dismiss:Normal]
+Send me off and I'll visit later.
+We're not done. Watch your back.
+Keep talking, or keep looking over your shoulder.
+Don't dismiss someone who knows your door.
+
+[Intimidate:Threat:Shadow:Dismiss:Blunt]
+Dismiss me and wake up with company.
+We're done when I say. Or tonight.
+Turn away and feel a blade in the dark.
+Sulk all you like. I know where you sleep.
+
+[Intimidate:Threat:Guild:Peek:Polite]
+You know who I run with. I'm still looking.
+My associates would be most upset if I were troubled. Do let me look.
+I'd rather not mention you to my friends. Let me look in peace.
+You know the company I keep. I'll look where I like.
+
+[Intimidate:Threat:Guild:Peek:Normal]
+You know who I'm with. I'll look where I want.
+Cross me and you cross all of us.
+Make a fuss and my friends hear your name.
+You know who I run with. Let me look.
+
+[Intimidate:Threat:Guild:Peek:Blunt]
+You know who I am with. I look. You shut up.
+One word to my friends and you disappear.
+Keep yelling and my people find you.
+My friends don't like it when I'm scolded. I'm looking.
+
+[Intimidate:Threat:Guild:Deflect:Polite]
+My associates would be disappointed you didn't answer. Very disappointed.
+You know who I'm with. Do answer.
+I'd hate to bring my friends into this. Answer, please.
+The people I work with are less patient than I am.
+
+[Intimidate:Threat:Guild:Deflect:Normal]
+Answer, or my friends ask next.
+You know who I run with. Talk.
+Do you want my guild asking you? Answer.
+Talk, or I tell the others.
+
+[Intimidate:Threat:Guild:Deflect:Blunt]
+Talk, or my people make you vanish.
+Answer, or you'll meet my friends. Briefly.
+Speak, or they'll find you floating.
+Tell me, or the guild hears your name.
+
+[Intimidate:Threat:Guild:Refused:Polite]
+You know who I'm with. Refusing me is refusing them.
+My associates would want you to hear me out.
+I'd hate to mention your name to my friends. Talk to me.
+Please, reconsider. For your own sake.
+
+[Intimidate:Threat:Guild:Refused:Normal]
+Turn me away and my friends hear of it.
+You know who I run with. Talk.
+Listen, or my people will.
+Don't refuse us.
+
+[Intimidate:Threat:Guild:Refused:Blunt]
+Ignore me and my people bury you.
+Talk, or disappear.
+Refuse me and see who visits.
+Turn away and meet my friends.
+
+[Intimidate:Threat:Guild:Dismiss:Polite]
+Dismissing me would offend my associates.
+Let's continue. My friends would prefer it.
+You know who I'm with. Do reconsider.
+Please, don't make me mention you to them.
+
+[Intimidate:Threat:Guild:Dismiss:Normal]
+Send me off and my friends hear of it.
+We're not done. They'd agree.
+You don't dismiss my lot.
+Keep talking. For your health.
+
+[Intimidate:Threat:Guild:Dismiss:Blunt]
+Dismiss me and my people bury you.
+We're done when we say.
+Turn away and disappear.
+Sulk at me and they'll make it permanent.
+
+[Intimidate:Threat:Rank:Peek:Polite]
+Mind yourself. My rank could ruin you. Now, where was I?
+I outrank most people you'll ever meet. Do behave.
+A person of my standing is rarely scolded. I'll look as I please.
+Do consider my position before raising your voice. I'll keep looking.
+
+[Intimidate:Threat:Rank:Peek:Normal]
+You know who I am? I'll look where I want.
+One word from me and you're ruined. I'm still looking.
+My rank says I look.
+Scold someone of my rank? Bold. I'm still looking.
+
+[Intimidate:Threat:Rank:Peek:Blunt]
+I outrank you, your family, and your street. I'll look.
+One word from me and you're finished.
+Raise your voice to me again and I'll have you in chains.
+Shout all you like. My word ruins you. I'm looking.
+
+[Intimidate:Threat:Rank:Deflect:Polite]
+Someone of my standing expects an answer. Please.
+My rank entitles me to a reply. Do give it.
+I'd hate to remind you of my position. Answer.
+You'd do well to answer someone like me.
+
+[Intimidate:Threat:Rank:Deflect:Normal]
+Answer. You know who I am.
+My rank says you'll talk.
+Don't make me use my position. Answer.
+Talk, or I'll have words with your betters.
+
+[Intimidate:Threat:Rank:Deflect:Blunt]
+Answer, or I'll ruin you.
+Talk, or lose everything you have.
+Speak, or I'll see you in a cell.
+My word could end you. Answer.
+
+[Intimidate:Threat:Rank:Refused:Polite]
+Someone of my rank is rarely refused. Do reconsider.
+My position deserves a hearing, don't you think?
+I'd rather not mention this to your superiors. Talk to me.
+Please, consider who you're refusing.
+
+[Intimidate:Threat:Rank:Refused:Normal]
+You don't refuse someone like me.
+My rank says you'll listen.
+Turn me away and see what my position does.
+Talk to me. You know who I am.
+
+[Intimidate:Threat:Rank:Refused:Blunt]
+Refuse me and lose your living.
+Talk, or I end you.
+Ignore me and you're finished.
+One word from me and you're ruined.
+
+[Intimidate:Threat:Rank:Dismiss:Polite]
+One doesn't dismiss a person of my standing.
+Let's continue. Consider my rank.
+Do reconsider. My position is not trivial.
+Please, remember who I am.
+
+[Intimidate:Threat:Rank:Dismiss:Normal]
+You don't dismiss me.
+We're not done. My rank says so.
+Keep talking. You know who I am.
+Send me off and regret it.
+
+[Intimidate:Threat:Rank:Dismiss:Blunt]
+Dismiss me and lose everything.
+We're done when I say.
+Turn away and I'll ruin you.
+Sulk at your betters and pay for it.
+
+[Intimidate:Threat:Fame:Peek:Polite]
+Do you know what I've done? I've slain worse than you. I'm still looking.
+My reputation precedes me. Please behave.
+You may have heard of me. I'll keep looking, if it's all the same.
+Ask around about me before you scold me further.
+
+[Intimidate:Threat:Fame:Peek:Normal]
+You know my name? Then you know I'll look.
+I've killed things that would eat you. I'm still looking.
+Heard the stories? They're true. Hold still.
+My name's known for a reason. I'll look.
+
+[Intimidate:Threat:Fame:Peek:Blunt]
+I've slain daedra. You're nothing. I'm looking.
+My legend says I look. Argue with it.
+You know what I've done to people who cross me? Ask around.
+Keep shouting and become a story.
+
+[Intimidate:Threat:Fame:Deflect:Polite]
+You've heard of me, surely. Answer, please.
+I'd rather my reputation persuaded you. Answer.
+People tell stories about me. Don't become one. Answer.
+Do answer. You know what I'm capable of.
+
+[Intimidate:Threat:Fame:Deflect:Normal]
+You know who I am. Answer.
+Heard the stories? Answer, then.
+My name should be enough. Talk.
+Don't make me prove the tales. Answer.
+
+[Intimidate:Threat:Fame:Deflect:Blunt]
+Answer, or become my next story.
+Talk. You know what I've done.
+Speak, or I prove the rumours.
+Tell me, or join the tales.
+
+[Intimidate:Threat:Fame:Refused:Polite]
+Most people are glad to speak with me. Do reconsider.
+My name might mean something to you. Hear me out.
+I've saved towns. Surely I'm worth a word.
+Please, ask around about me, then talk.
+
+[Intimidate:Threat:Fame:Refused:Normal]
+You know who I am. Talk.
+Heard of me? Then listen.
+My name's worth a minute.
+Refuse me and see what my reputation does.
+
+[Intimidate:Threat:Fame:Refused:Blunt]
+Turn away from me? Ask what happened to the last one.
+Talk, or become a story.
+Ignore me and regret it.
+You know my name. Listen.
+
+[Intimidate:Threat:Fame:Dismiss:Polite]
+Dismissing me isn't wise. Ask around.
+Let's continue. My name deserves that much.
+Do reconsider. You know my reputation.
+Please, remember who you're talking to.
+
+[Intimidate:Threat:Fame:Dismiss:Normal]
+You don't dismiss someone like me.
+We're not done. You know my name.
+Keep talking. You've heard the stories.
+Send me off and see.
+
+[Intimidate:Threat:Fame:Dismiss:Blunt]
+Dismiss me and become a cautionary tale.
+We're done when I say.
+Turn away and join the stories.
+Sulk at me? Ask what happened to the last one.
+
+[Intimidate:Threat:Strength:Hit:Polite]
+You slapped me. Do it again and see.
+That slap was your last free one.
+
+[Intimidate:Threat:Strength:Hit:Normal]
+Go on, slap me again. See where it gets you.
+You slapped me. Do it again and see.
+That slap was your last free one.
+
+[Intimidate:Threat:Strength:Hit:Blunt]
+Hit me again and I'll break your arm. Now hold still.
+You slapped me. Do it again and see.
+That slap was your last free one.
+
+[Intimidate:Threat:Blade:Hit:Polite]
+Please don't strike me again. I'd hate to answer with steel.
+Slap me once more and I draw.
+You hit me. My blade noticed.
+
+[Intimidate:Threat:Blade:Hit:Normal]
+Slap me again and I draw steel.
+Slap me once more and I draw.
+You hit me. My blade noticed.
+
+[Intimidate:Threat:Blade:Hit:Blunt]
+Raise that hand again and lose it.
+Slap me once more and I draw.
+You hit me. My blade noticed.
+
+[Intimidate:Threat:Magic:Hit:Polite]
+Strike me again and I'll answer with fire. Now, let me look.
+Slap me again and I'll set your hand alight.
+That hand won't move again if you raise it.
+
+[Intimidate:Threat:Magic:Hit:Normal]
+Slap me again and I'll turn you into a toad. Then I'll look at that.
+Slap me again and I'll set your hand alight.
+That hand won't move again if you raise it.
+
+[Intimidate:Threat:Magic:Hit:Blunt]
+Touch me again and I'll boil your blood.
+One more slap and you'll be frozen solid.
+Slap me again and I'll set your hand alight.
+
+[Intimidate:Threat:Shadow:Hit:Polite]
+I'd keep that hand to yourself. I'm very good at sneaking up on people in the dark. I'll look as I please.
+Slap me again, and one night you'll wake with a knife at your throat. Now, where was I?
+You slapped me. I'll remember. At night.
+
+[Intimidate:Threat:Shadow:Hit:Normal]
+Slap me again and watch your back forever.
+You slapped me. I'll remember. At night.
+Hit me again and lose sleep forever.
+
+[Intimidate:Threat:Shadow:Hit:Blunt]
+Hit me again and you'll never sleep easy.
+You slapped me. I'll remember. At night.
+Hit me again and lose sleep forever.
+
+[Intimidate:Threat:Guild:Hit:Polite]
+I'd mind that hand. The people I work with take offence when I'm struck. I'll look where I like.
+My friends wouldn't like hearing I was slapped. Do let me look in peace.
+Strike me again, and my associates will hear of it.
+
+[Intimidate:Threat:Guild:Hit:Normal]
+My friends will hear about this slap. Unless you let me look.
+Hit me again and see who comes knocking.
+You hit one of us. That has consequences.
+
+[Intimidate:Threat:Guild:Hit:Blunt]
+Touch me again and my people will bury you.
+Slap me again, and they'll find you in a ditch.
+You hit one of us. That has consequences.
+
+[Intimidate:Threat:Rank:Hit:Polite]
+Do you know who you are striking? I'd reconsider, and let me look.
+A person of my standing isn't slapped. I'll look as I please.
+You struck someone of my rank. Think hard.
+
+[Intimidate:Threat:Rank:Hit:Normal]
+Slap someone of my rank? Bold. Stupid, but bold.
+You struck someone of my rank. Think hard.
+That slap could cost you everything.
+
+[Intimidate:Threat:Rank:Hit:Blunt]
+Touch me again and I'll have you in chains.
+Hit me again and lose everything.
+You struck someone of my rank. Think hard.
+
+[Intimidate:Threat:Fame:Hit:Polite]
+You may have heard of me. I'd rather not be slapped, and I'll keep looking.
+Ask around about me before you swing again.
+You slapped me? Ask what happened to the last one who did.
+
+[Intimidate:Threat:Fame:Hit:Normal]
+You slapped me? Ask what happened to the last one who did.
+That slap will make a short story.
+
+[Intimidate:Threat:Fame:Hit:Blunt]
+You know what I've done to people who hit me? Ask around.
+Hit me again and become a story.
+You slapped me? Ask what happened to the last one who did.
+
+[Intimidate:Success:Peek]
+All right. Look, then. No need for all that.
+F-fine. Look. Just don't hurt me.
+All right, all right! Look all you want.
+Gods. Fine. Look. Please.
+I won't say another word. Look.
+Easy! Look, then. I'm not stopping you.
+Fine. I'll stand still. Just don't.
+All right! Nobody's stopping you.
+I... fine. Look.
+Look all you like. Just stay calm.
+Yes. Of course. Look.
+Don't. Please. Look, then.
+Fine! I didn't mean to scold you.
+Look. I'm not complaining anymore.
+All right. I'm quiet. Look.
+Mercy. Fine. Look.
+I'll pretend I didn't notice. Truly.
+Fine. I won't fuss again.
+Easy, easy. Look.
+Anything you say. Look.
+
+[Intimidate:Success:Deflect]
+All right! Ask again. I'll tell you.
+F-fine. Ask, and I'll answer.
+Gods. Ask me again. Please.
+Easy! I'll talk. Ask.
+All right, all right. Ask once more.
+I'll answer. Just ask.
+Fine. Ask. I won't hold back.
+Please. Ask again. I'll tell you everything.
+Yes. Ask. I'll answer.
+Don't hurt me. Ask again.
+All right. I'll tell you, I swear. Ask.
+Mercy. Ask, and I'll answer.
+Fine! I'll answer it.
+I'll talk. Ask.
+Easy, easy. Ask again.
+Anything. Ask.
+All right. No more secrets. Ask.
+Ask me. I'll answer truly.
+Fine. Ask. Please.
+Yes, yes. Ask again.
+
+[Intimidate:Success:Refused]
+All right! What do you want?
+F-fine. I'll listen.
+Gods. Speak. Please.
+Easy! I'm listening.
+All right, all right. Talk.
+I'll hear you. Just don't.
+Fine. What is it?
+Please. Go on.
+Yes. Speak.
+Don't hurt me. What do you need?
+All right. I'm listening, I swear.
+Mercy. Talk.
+Fine! Speak.
+I'll listen. Go on.
+Easy, easy. What?
+Anything. Speak.
+All right. I'm here.
+Talk. I'm listening.
+Fine. Go on. Please.
+Yes, yes. What is it?
+
+[Intimidate:Success:Dismiss]
+All right! Stay. Stay.
+F-fine. We'll keep talking.
+Gods. All right. Go on.
+Easy! I didn't mean it.
+All right, all right. We're not done.
+I'll keep talking. Just don't.
+Fine. Stay.
+Please. Go on.
+Yes. Of course. Continue.
+Don't hurt me. Stay.
+All right. I'm listening.
+Mercy. Go on.
+Fine! I take it back.
+We can keep talking.
+Easy, easy. Stay.
+Anything. Continue.
+All right. Forget I said that.
+Stay. Talk.
+Fine. Go on. Please.
+Yes, yes. We're fine.
+
+[Intimidate:Fail]
+Hah. You don't frighten me.
+Is that supposed to scare me?
+Threats? Pathetic.
+I've heard scarier things from a goose.
+I've stood up to worse than you.
+Big words.
+You don't scare me, %race.
+That's the best you've got?
+Hmph. No.
+Try that on someone smaller.
+Empty threats.
+I'm not afraid of you.
+Ha. Cute.
+You think I'm frightened?
+That won't work on me.
+Laughable.
+Threaten me again. I dare you.
+You're all talk.
+I've faced worse.
+No.
+
+[Intimidate:Brave]
+You dare threaten me? Never.
+I don't bow to bullies.
+Threaten me and see what I'm made of.
+I'm not afraid of you. Not even a little.
+You'll have to do more than talk.
+I won't be cowed.
+Go on, then. Try it.
+I stand my ground.
+You picked the wrong person to threaten.
+Hmph. Coward's tactic.
+I've faced down worse than you.
+You don't scare me. You disgust me.
+Do your worst.
+Bullies always back down. You'll see.
+I won't give in to threats.
+Threats? From you?
+Stand aside, or don't. I'm not moving.
+You think I'm weak?
+Words don't frighten me.
+I'll remember this.
+
+
+# ===== Smooth talk =====
+[Smooth:Lantern:Peek:Polite]
+Forgive me. Dibella made beauty to be admired, and I am only a faithful admirer.
+I meant no offence. Your grace deserves an audience, and I would gladly stay one.
+In the Lady's name, I was paying tribute. May I go on paying it?
+Pardon my eyes. They know true artistry when they see it.
+I would never stare at what I did not honour. Allow me a little longer?
+
+[Smooth:Lantern:Peek:Normal]
+Can you blame me? You carry yourself like a Dibellan icon.
+Sorry, but the Lady blessed you, and I've got eyes. Mind if I keep looking?
+I know the trade and I know the worth of what I'm seeing. Let me look.
+You're worth every glance. One more?
+We both know the value of a good look. I'm only appreciating it.
+
+[Smooth:Lantern:Peek:Blunt]
+You're lovely and I'm not sorry. Let me look.
+I know beauty when I see it, and I'm seeing it. Don't stop me.
+Dibella wouldn't mind. Why should you?
+Hah. Caught. Worth it, though. Keep still a moment.
+I look because it's worth looking at. Let me.
+
+[Smooth:Kin:Peek:Polite]
+We are of the same order, you and I. Surely a sibling's admiration can be forgiven?
+Forgive me, kin. Might one of our own be allowed to keep looking?
+I meant no slight to a fellow member. May I go on admiring?
+Among our own, I hope a glance is no crime. Allow me?
+We share the same oaths. Would you pardon a sibling's gaze, and let it linger?
+
+[Smooth:Kin:Peek:Normal]
+Come on, we're the same lot. Let a guildmate look.
+Same hall, same oaths. Surely I can keep looking?
+We're kin, more or less. Don't begrudge me a look.
+One of our own staring at one of our own. Hardly scandalous. May I?
+You'd not report a guildmate for a glance, would you? Let me keep at it.
+
+[Smooth:Kin:Peek:Blunt]
+We're the same kind. Let me look.
+Guildmate's privilege. I'm looking.
+Don't fuss. We're kin. I'll keep my eyes where they are.
+Same order. Same rules. Let me look.
+You know me, or you know my kind. I'm staying put and looking.
+
+[Smooth:Kin:Deflect:Polite]
+We serve the same order. Surely you can trust a sibling with an answer?
+Among our own, there is no need for secrets. Would you reconsider?
+I ask as kin, not as a stranger. Will you tell me?
+We swore the same oaths. I would keep your confidence.
+A fellow member asks you kindly. Might you answer after all?
+
+[Smooth:Kin:Deflect:Normal]
+Come on, we're the same lot. You can tell me.
+Guildmate to guildmate, what's the harm?
+It stays between our own. Go on.
+You'd tell anyone in our hall. Tell me.
+We look after each other, don't we? Answer me straight.
+
+[Smooth:Kin:Deflect:Blunt]
+We're kin. Spit it out.
+Same order. No secrets. Tell me.
+Stop dodging a guildmate.
+You know what I am. Answer me.
+Don't hedge with your own kind.
+
+[Smooth:Kin:Refused:Polite]
+Please, we are of the same order. Spare a word for a sibling?
+I come to you as kin. Would you not hear me out?
+Surely our shared oaths earn me a moment of your time.
+Forgive the intrusion, but one of our own asks it of you.
+I would not trouble you if we were not kin. A word, please?
+
+[Smooth:Kin:Refused:Normal]
+Hey, we're the same lot. Talk to me.
+You'd turn away your own? Come on.
+Guildmate here. Give me a moment.
+We stand together, remember? Just a word.
+Same hall, same blood, near enough. Talk to me.
+
+[Smooth:Kin:Refused:Blunt]
+We're kin. Talk to me.
+Don't shut out your own.
+I'm one of you. You'll talk.
+Same order. Hear me out.
+You know better than to snub your own.
+
+[Smooth:Kin:Dismiss:Polite]
+Before you send me off, remember we are kin. May I stay a while longer?
+I hope a sibling may be forgiven for lingering.
+One of our own begs a little more of your patience.
+I would not overstay, only we share the same oaths. A moment more?
+Kin should not part in poor humour. Let me make it right.
+
+[Smooth:Kin:Dismiss:Normal]
+Come on, you'd send off one of your own?
+We're the same lot. Let me stay a bit.
+Guildmate's grace? Just a bit longer.
+We're kin. Let's not part sour.
+Don't be like that with your own. A moment more.
+
+[Smooth:Kin:Dismiss:Blunt]
+I'm kin. I'm staying.
+Don't brush off your own.
+Same order. Hear me out first.
+We're not done, guildmate.
+You don't send off your own like that.
+
+[Smooth:Charm:Peek:Polite]
+Forgive me. I am only human, and you are rather difficult not to notice.
+My apologies. I was admiring, never mocking. I hope that's some comfort.
+I beg your pardon. You have a presence that holds the eye.
+I meant it as a compliment, truly. A clumsy one, perhaps.
+Pardon me. I was lost for a moment. It won't happen again, unless you smile like that.
+
+[Smooth:Charm:Peek:Normal]
+Sorry. You caught me. Can you blame me, though?
+My fault. I got distracted by good company.
+I'll own it. You're easy on the eyes. Forgive me?
+Apologies. Wandering eyes, honest heart.
+Sorry. I'd rather be caught admiring than caught ignoring you.
+
+[Smooth:Charm:Peek:Blunt]
+You caught me. I regret nothing, but I'll behave.
+Can't help it. You're striking.
+Fine. Guilty. Still, look at you.
+I looked. Most people would. Let's move on, shall we?
+You're hard to ignore. Don't hold it against me.
+
+[Smooth:Charm:Deflect:Polite]
+I hope I've not been too forward. I only ask because your view matters to me.
+You strike me as someone who knows things worth knowing. Would you share?
+I'd value your answer far more than anyone else's.
+Forgive the persistence. I simply enjoy hearing you speak.
+Perhaps I asked poorly. Might I hear your thoughts after all?
+
+[Smooth:Charm:Deflect:Normal]
+Oh, come on. You clearly know. I'd love to hear it from you.
+You're the only one around worth asking. Humour me?
+I'll make it worth your while. A good laugh, at least.
+You've got a sharp mind. Share a bit of it?
+I like the way you dodge. I'd like your answer even more.
+
+[Smooth:Charm:Deflect:Blunt]
+You're too clever to dodge me. Tell me.
+Stop teasing. I want your answer.
+You know it, I know you know it. Out with it.
+Dodging suits you, but answering would suit you better.
+Come on. Just tell me.
+
+[Smooth:Charm:Refused:Polite]
+I'd hate to leave without hearing your voice. A moment, please?
+You seem far better company than anyone else here. Would you spare me a word?
+Forgive me for pressing. I simply think we'd get on.
+I've a feeling you're worth talking to. Won't you indulge me?
+Only a word or two. I promise to make it pleasant.
+
+[Smooth:Charm:Refused:Normal]
+Come on, give me a chance. I'm good company.
+One conversation. I'll make you laugh, or try.
+You look like you could use someone decent to talk to.
+I don't bite. Talk to me?
+Just a minute of your time. You won't regret it.
+
+[Smooth:Charm:Refused:Blunt]
+Talk to me. I'm worth it.
+You'll like me. Give it a moment.
+Don't turn me away yet.
+I'm more fun than whatever you're doing.
+One word. Then judge me.
+
+[Smooth:Charm:Dismiss:Polite]
+I'm sorry to have tried your patience. Might I make amends with better conversation?
+I'd hate to leave on a sour note. May I stay a little longer?
+Forgive me. I'm enjoying this more than I should.
+Give me one more chance to be good company.
+I'll mind my manners. May I stay?
+
+[Smooth:Charm:Dismiss:Normal]
+Sending me off already? I was just getting charming.
+Don't throw me out yet. I'll behave.
+Give me a moment to win you back.
+I'm sorry. Let's start over, shall we?
+Come on, the best part was coming.
+
+[Smooth:Charm:Dismiss:Blunt]
+You don't want me gone. Not really.
+I'm staying. You'll thank me.
+Not yet. Give me another chance.
+We were getting on fine. Let's keep at it.
+I'll make it up to you. Just don't send me off.
+
+[Smooth:Courtly:Peek:Polite]
+I most humbly beg your pardon. My conduct was unbecoming, and I am ashamed of it.
+Forgive me. Such lapses are beneath anyone of breeding, myself included.
+Pray excuse my lack of decorum. Your bearing distracted me.
+I offer my sincere apologies and my assurance that you have my respect.
+My manners failed me. I trust you will be gracious enough to overlook it.
+
+[Smooth:Courtly:Peek:Normal]
+My apologies. That was ill-mannered of me.
+Forgive me. Not my finest moment of courtesy.
+I beg pardon. My eyes forgot their manners.
+That was rude, and I know it. Please accept my apology.
+I meant no disrespect. Truly.
+
+[Smooth:Courtly:Peek:Blunt]
+That was rude. My apologies.
+Poor form. I'll do better.
+Pardon. That was beneath me.
+My mistake. It won't be repeated.
+I forgot myself. Apologies.
+
+[Smooth:Courtly:Deflect:Polite]
+I would not dream of prying improperly. Yet I would be honoured by your answer.
+Pray forgive my persistence. Your counsel would mean a great deal.
+If my question was indelicate, allow me to ask it more properly.
+I ask with the utmost respect and discretion.
+You may rely on my discretion entirely. Might you answer?
+
+[Smooth:Courtly:Deflect:Normal]
+I'll keep it in confidence, on my honour.
+Perhaps I asked poorly. I'd be grateful for an answer.
+I mean no impertinence. I simply wish to understand.
+You can trust my discretion.
+I'd consider it a kindness if you told me.
+
+[Smooth:Courtly:Deflect:Blunt]
+On my honour, it goes no further. Tell me.
+I ask properly. Answer properly.
+I'm discreet. Out with it.
+I'd take an answer as a courtesy.
+I've asked politely. I'd like a reply.
+
+[Smooth:Courtly:Refused:Polite]
+I beg a moment of your time, and I shall not abuse it.
+Pray grant me a brief audience. I would be most grateful.
+I would consider it a great courtesy if you would speak with me.
+Forgive me for imposing. My business is brief and respectful.
+Might I trouble you for a few words, with every respect?
+
+[Smooth:Courtly:Refused:Normal]
+A moment, if you'd be so kind.
+I'll be brief and courteous. A word?
+I'd be grateful for a moment of your time.
+I don't wish to impose. Only a word.
+With respect, may we speak?
+
+[Smooth:Courtly:Refused:Blunt]
+A moment. I'll be civil.
+Courtesy for courtesy. A word.
+I'll be brief. Hear me.
+A word, if you please.
+I've been polite. Grant me a moment.
+
+[Smooth:Courtly:Dismiss:Polite]
+I would not wish to part on such terms. Pray allow me to make amends.
+Forgive my lapse. May I be permitted to remain a moment longer?
+I apologise sincerely. Your patience would honour me.
+Allow me to conduct myself better before I take my leave.
+I beg your indulgence a little longer.
+
+[Smooth:Courtly:Dismiss:Normal]
+My apologies. Allow me to stay and make it right.
+I'd hate to leave on bad terms. A moment more?
+Forgive me. I'll mind my manners.
+Let's part better than this. May I stay?
+I can do better. Give me the chance.
+
+[Smooth:Courtly:Dismiss:Blunt]
+Not like this. Let me make amends.
+I'll mend my manners. Let me stay.
+We can part better. A moment.
+My fault. Give me another moment.
+That ended poorly. Let's fix it.
+
+[Smooth:Street:Peek:Polite]
+No harm meant, friend. Just admiring the scenery like anyone would.
+Easy, easy. I looked, you noticed, we're square, yes?
+Apologies, friend. Old habit, keeping an eye on things.
+Didn't mean to make it awkward. We're all friends here.
+Sorry, friend. Eyes wander when the streets get dull.
+
+[Smooth:Street:Peek:Normal]
+Relax. Looking's free, isn't it?
+Easy now. No harm, no foul.
+Just keeping my eyes open. Habit of the trade.
+Hey, everybody looks. I'm just honest about it.
+Calm down. I'm harmless, mostly.
+
+[Smooth:Street:Peek:Blunt]
+Looking costs nothing. Relax.
+So I looked. Big deal. We good?
+Easy. Nobody got hurt.
+Everyone stares. I just do it openly.
+Breathe. It was a look, not a crime.
+
+[Smooth:Street:Deflect:Polite]
+Come now, friend. You know how it is. A word here and there keeps the streets turning.
+I'm no gossip and no guard. You can tell me.
+I've kept worse secrets than yours, friend.
+A little trade in words never hurt anyone. What do you say?
+Between us, friend. Nobody else need know.
+
+[Smooth:Street:Deflect:Normal]
+Come on. I know how these things work. Tell me.
+You scratch my back, I'll scratch yours.
+I'm not the watch. Spill it.
+It stays on the street, I swear.
+Everyone talks eventually. Might as well be to me.
+
+[Smooth:Street:Deflect:Blunt]
+I'm not the watch. Talk.
+Don't play coy. I know the score.
+Words are cheap. Hand them over.
+I've heard worse. Out with it.
+Stop stalling. It stays between us.
+
+[Smooth:Street:Refused:Polite]
+Easy, friend. I'm only after a quick word, nothing trouble.
+I'm no trouble, friend. Just a few words.
+Let's keep it friendly. A minute of your time?
+You've nothing to fear from me, friend. Talk a while?
+Just one local to another. A word?
+
+[Smooth:Street:Refused:Normal]
+Come on, I'm not trouble. Talk to me.
+I'm just a face on the street. What's the harm?
+Quick word. Then I'm gone.
+I know how it goes. Just a minute.
+No funny business. Just talk.
+
+[Smooth:Street:Refused:Blunt]
+Relax. I'm only talking.
+I'm no trouble. Talk.
+Quick word. That's all.
+Don't snub me. I know my way around.
+A word won't kill you.
+
+[Smooth:Street:Dismiss:Polite]
+No hard feelings, friend? I'd rather stay on good terms.
+Let's not part sour, friend. A moment more?
+I know when I've overstepped. Let me set it right.
+Easy, friend. I'll keep it friendly from here.
+One more moment, and I'll mind myself.
+
+[Smooth:Street:Dismiss:Normal]
+Hey, no need for that. We're good, yeah?
+Come on, don't brush me off.
+Let's keep it friendly. I'll stay a bit.
+No hard feelings. Let's keep talking.
+I'll behave. Promise.
+
+[Smooth:Street:Dismiss:Blunt]
+Easy. We're not done.
+Don't brush me off. I'm staying.
+Relax. Let's keep talking.
+No need to get sore. I'll behave.
+We're good. Let's go on.
+
+[Smooth:Success:Peek]
+Hah. Fine. Look, then.
+All right, you've talked your way out of it. Look if you like.
+Smooth. Very well, look.
+Fine, fine. Eyes where you like. Just don't make a show of it.
+I suppose I can forgive that. Go on, look.
+Hm. You've a way with words. Look, then.
+Very well. I'll allow it.
+Flattery works on me, it seems. Look if you must.
+All right. Look. I'm not made of glass.
+You've won me over. Look as you like.
+Fine. I'll take it as a compliment.
+Oh, you. Very well, look.
+That was nicely put. I'll allow a look.
+I'm not offended anymore. Look away, or don't.
+Well spoken. Go on, then.
+Fair enough. Look.
+You're forgiven. Look if you want.
+All right, all right. Look.
+I'll let it pass. Look.
+Smooth tongue. Fine, look.
+
+[Smooth:Success:Deflect]
+Hm. You've won me over. Ask me again.
+Fine. Put the question again and I'll answer.
+All right. Ask once more.
+You're persuasive. Ask again.
+Very well. Ask me properly and I'll tell you.
+You talk well. Ask again.
+Fine, fine. Ask me again.
+I'll answer. Ask once more.
+All right, you've earned it. Ask again.
+Hm. Ask again. I'll be straight this time.
+Well put. Ask me again.
+You've a way about you. Go on, ask again.
+Fair. Ask your question again.
+I'll stop dodging. Ask again.
+Very well. One more time, ask me.
+All right. Ask, and I'll answer.
+You've convinced me. Ask again.
+Fine. Next time you ask, I'll tell you.
+I can't say no to that. Ask again.
+Ask me again. I'll not dodge.
+
+[Smooth:Success:Refused]
+Hm. All right. What is it?
+Fine. You've got my attention.
+Very well. Speak.
+You talk nicely. Go on.
+All right, I'll hear you.
+Fine. What do you want?
+You've won a moment. Use it.
+Well, aren't you smooth. Go on.
+I'll listen. Briefly.
+All right. Talk.
+You've a way with words. Speak.
+Fine. I'm listening.
+Very well. What is it?
+Go on, then.
+I suppose I can spare a moment.
+You've earned a word. Speak.
+All right, you win. Talk.
+Fine. Ask what you came to ask.
+Hm. Go ahead.
+I'm listening now.
+
+[Smooth:Success:Dismiss]
+Hm. All right. Stay.
+Fine. You can stay.
+Very well. Go on.
+You've talked your way back in. Continue.
+All right, I'm not angry anymore. Stay.
+Fine. Let's carry on.
+Smooth. Stay, then.
+I suppose I was hasty. Go on.
+All right. Talk.
+Very well. You're forgiven.
+Fine. We're fine.
+Stay. But behave.
+All right, all right. Continue.
+Forgiven. Go on.
+You win. Stay.
+Hm. Carry on.
+Fine. Where were we?
+All right. Let's go on.
+You've charmed your way back. Continue.
+Very well. Stay a while.
+
+[Smooth:Fail]
+Nice try.
+Save your sweet words.
+That doesn't work on me.
+Hmph. Flattery.
+You'll need more than a silver tongue.
+I'm not that easily swayed.
+Pretty words. Empty, though.
+No.
+I've heard better.
+Smooth talk won't fix this.
+You think that works on me?
+Hah. No.
+Spare me.
+Words. Just words.
+That was weak.
+Not interested.
+I know that trick.
+Charming. Still no.
+Don't bother.
+You're not as smooth as you think.
+
+[Smooth:Success:Lantern:Peek]
+Mm. Dibella's blessing on a fine eye. Look, then.
+Haha. You know how to admire properly. Go on.
+Now that's how it's done. Look all you like.
+Such sweet words. I'll allow it.
+An admirer who knows the Lady's way. Look, then.
+Hehe. Flatterer. Go on, look.
+You speak like a true devotee. Look your fill.
+Well said. Beauty is meant to be seen.
+I like an honest admirer. Keep looking.
+That's the right spirit. Look.
+Mm. The Lady smiles on you. Look.
+You've a good tongue and a good eye. Go on.
+Fine. You've earned your look.
+Haha. Nicely put. I'll let you look.
+That's better. Admire away.
+Sweet talker. Look, then.
+Mm. You know the worth of what you see. Look.
+Dibella would approve. So do I.
+Well, if you put it like that. Look.
+Go on. I'll pretend not to notice.
+
+[Smooth:Fail:Lantern:Peek]
+Admiring is one thing. That was gawking.
+Nice words, but the Lady expects better manners.
+Hmph. Admirers ask. They don't ogle.
+No. Even the Lady has limits.
+You know the trade, yet you act like a lout.
+Pretty speech. Poor manners.
+Not like that, I'm afraid.
+Hmph. Try earning it.
+The Lady's beauty is no free show.
+No. Not this time.
+
+[Smooth:Success:Kin:Peek]
+Hah. Can't refuse kin. Look, then.
+Fine, sibling. Look.
+One of our own. I'll allow it.
+All right, guildmate. Look.
+For kin, I'll make an exception.
+Hm. We look after our own. Look, then.
+Fine. You've the right, I suppose.
+Same oaths. Fine. Look.
+Can't fault a guildmate for good taste.
+Very well, kin. Look.
+
+[Smooth:Success:Kin:Deflect]
+Fine, kin. Ask again and I'll tell you.
+For one of our own. Ask again.
+All right, guildmate. Ask once more.
+We stand together. Ask again.
+Hm. For kin, I'll answer. Ask again.
+Very well, sibling. Ask me again.
+Same oaths. Ask again.
+Fine. Our own get the truth. Ask again.
+All right. Ask again, kin.
+For you, I'll answer. Ask again.
+
+[Smooth:Success:Kin:Refused]
+Fine, kin. Speak.
+For one of our own, I'll listen.
+All right, guildmate. Talk.
+We stand together. Go on.
+Very well, sibling. What is it?
+Hm. Kin, then. Speak.
+I won't turn away my own. Talk.
+Same oaths. I'm listening.
+All right. For kin.
+Go on, guildmate.
+
+[Smooth:Success:Kin:Dismiss]
+Fine, kin. Stay.
+I'll not send off my own. Continue.
+All right, guildmate. Go on.
+We stand together. Stay.
+Very well, sibling. Carry on.
+Hm. For kin, stay.
+I was hasty. Stay, guildmate.
+Same oaths. Continue.
+All right. Stay.
+Fine. Our own stay.
+
+[Smooth:Fail:Kin:Peek]
+Kin or not, keep your eyes up.
+Sharing an order doesn't give you that right.
+Guildmate or no, mind yourself.
+Hmph. You shame our hall.
+No. Not even for kin.
+
+[Smooth:Fail:Kin:Deflect]
+Kin or not, that's not yours to know.
+Our oaths don't cover that.
+No, guildmate. Not this.
+Even our own don't get that answer.
+Hmph. Being kin isn't a key to everything.
+
+[Smooth:Fail:Kin:Refused]
+Kin or not, I've no time for you.
+Our oaths don't oblige me to chat.
+No, guildmate. Not now.
+Even our own get turned away sometimes.
+Hmph. Not today, kin.
+
+[Smooth:Fail:Kin:Dismiss]
+Kin or not, we're done.
+Our oaths don't oblige me to listen.
+No, guildmate. Enough.
+Even our own wear out my patience.
+Hmph. Not today, kin.
+
+[Smooth:Success:Courtly:Peek]
+Graciously put. Very well, you may look.
+Such manners. I'll allow it.
+How courteous. Look, then.
+An apology worthy of court. Look.
+Very proper. I accept. Look if you like.
+
+[Smooth:Success:Courtly:Deflect]
+Such courtesy deserves an answer. Ask again.
+Properly asked. Put it to me again.
+Very well. Ask once more and I'll answer.
+Graciously done. Ask again.
+Your manners earn it. Ask me again.
+
+[Smooth:Success:Courtly:Refused]
+Such courtesy. Very well, speak.
+Properly asked. I'll grant you a moment.
+How gracious. Go on.
+Your manners do you credit. Speak.
+Very well. What is it?
+
+[Smooth:Success:Courtly:Dismiss]
+Graciously put. You may stay.
+Such manners. Continue.
+Apology accepted. Carry on.
+Very proper. Stay.
+Your courtesy is noted. Go on.
+
+[Smooth:Success:Street:Peek]
+Hah. Fair. Look, then.
+You know how it goes. Look.
+All right, all right. No harm. Look.
+Street-smart, eh? Fine, look.
+Hah. You've got nerve. Look.
+
+[Smooth:Success:Street:Deflect]
+Hah. All right. Ask again.
+You know the score. Ask again.
+Fine, friend. Ask once more.
+Street rules. Ask again.
+All right. Ask again and I'll talk.
+
+[Smooth:Success:Street:Refused]
+Hah. All right. Talk.
+You know how it is. Go on.
+Fine, friend. Speak.
+All right. Quick word.
+Street sense. Fine, talk.
+
+[Smooth:Success:Street:Dismiss]
+Hah. All right. Stay.
+No hard feelings. Go on.
+Fine, friend. Stay.
+We're good. Continue.
+All right. Carry on.
+
+[Smooth:Success:Charm:Peek]
+Oh, you. Fine, look.
+Charmer. Go on, look.
+Haha. Fine. Look.
+You're impossible. Look, then.
+All right, charmer. Look.
+
+[Smooth:Success:Charm:Deflect]
+Oh, you. Ask again.
+Charmer. Ask once more.
+Haha. Fine, ask again.
+You're impossible. Ask again.
+All right, charmer. Ask again.
+
+[Smooth:Success:Charm:Refused]
+Oh, you. Fine, talk.
+Charmer. Go on.
+Haha. Fine, speak.
+You're impossible. What is it?
+All right, charmer. Talk.
+
+[Smooth:Success:Charm:Dismiss]
+Oh, you. Stay.
+Charmer. Go on.
+Haha. Fine, stay.
+You're impossible. Continue.
+All right, charmer. Stay.
+
+
+# ===== Intimidate refund (v0.42.1) =====
+[Intimidate:Threat:Refund:Polite]
+I would ask you, very kindly, to return my gold. It would be wiser.
+I believe you'll want to give that coin back. For your own sake.
+Return my gold, please. I'd hate for this to become unpleasant.
+I think you'll find returning my coin the sensible choice.
+Kindly hand back my gold, before I stop being kind.
+
+[Intimidate:Threat:Refund:Normal]
+That gold. Give it back.
+I want my coin back. Now.
+Hand over what you took, and we'll stay friends.
+You'll be returning my gold. Think hard about it.
+My coin. Back in my hand. Now.
+
+[Intimidate:Threat:Refund:Blunt]
+Give me my gold back, or else.
+That's my coin. Hand it over.
+Return it. Don't make me ask twice.
+My gold. Now.
+You took it. You give it back.
+
+[Intimidate:Threat:Refund:Strength:Polite]
+I'm strong enough to take it back. I'd rather you simply returned it.
+You'll return my gold, I think. I'd hate to use my hands.
+Look at me, then at my coin in your purse. Please return it.
+I'd prefer not to wrestle my gold back. Kindly return it.
+
+[Intimidate:Threat:Refund:Strength:Normal]
+I could shake that coin right out of you. Give it back.
+See these arms? Return my gold.
+Hand it back before I take it back.
+I'm bigger than you. My gold, now.
+
+[Intimidate:Threat:Refund:Strength:Blunt]
+Give it back or I'll break something.
+My gold, or your bones. Choose.
+I'll take it back with my fists if I must.
+Hand it over before I lose my temper.
+
+[Intimidate:Threat:Refund:Blade:Polite]
+I am rather good with a blade. I'd prefer my gold back without using it.
+My steel and I would both appreciate the return of my coin.
+I've ended worse quarrels with a sword. Return my gold, please.
+Kindly return my gold. My blade is impatient.
+
+[Intimidate:Threat:Refund:Blade:Normal]
+My blade says you'll give that back.
+I know how to use this steel. My gold.
+Return my coin, or I draw.
+I've cut down better than you. Hand it over.
+
+[Intimidate:Threat:Refund:Blade:Blunt]
+Gold back. Or steel out.
+Give it back before I draw.
+My coin or my blade. Pick.
+Hand it over. My sword's itching.
+
+[Intimidate:Threat:Refund:Magic:Polite]
+I'd hate to set your purse alight. Return my gold, please.
+One word from me and that coin melts in your hand. Kindly return it.
+I know spells that would make you very sorry. My gold, please.
+The arcane arts are at my command. Please give back my coin.
+
+[Intimidate:Threat:Refund:Magic:Normal]
+Give it back, or I'll curse every coin you own.
+I can make that gold burn. Hand it over.
+Return my coin before I lose my concentration.
+You don't want a mage angry. My gold.
+
+[Intimidate:Threat:Refund:Magic:Blunt]
+My gold, or fire.
+Give it back or I'll hex you.
+I'll melt your purse. Hand it over.
+Return it before I start casting.
+
+[Intimidate:Threat:Refund:Shadow:Polite]
+I'd hate for your purse to go missing tonight. Do return my gold.
+Coins have a way of finding their way home. Help mine along, please.
+You sleep soundly, I trust? Return my gold and keep it that way.
+I know your face now. Kindly give back my coin.
+
+[Intimidate:Threat:Refund:Shadow:Normal]
+Give it back, or I'll take it back. And more.
+I'll find your purse in the dark. Hand it over now.
+You don't want me visiting you later. My gold.
+I know where people like you keep their coin. Give it back.
+
+[Intimidate:Threat:Refund:Shadow:Blunt]
+Give it back, or I'll take everything else too.
+My gold. Or I come for it at night.
+Hand it over. You won't see me coming next time.
+I'll take it back, and more. Your choice.
+
+[Intimidate:Threat:Refund:Guild:Polite]
+My guild would take a dim view of this. Return my gold, please.
+I'd hate to report this to my guildmates. Kindly give it back.
+My order looks after its own. Please return my coin.
+Return my gold, or my guild will want a word.
+
+[Intimidate:Threat:Refund:Guild:Normal]
+My guild won't like hearing about this. Give it back.
+You took gold from one of ours. Return it.
+I've friends in my guild. Hand it over.
+Give it back, or my guildmates will ask why.
+
+[Intimidate:Threat:Refund:Guild:Blunt]
+My guild will hear of this. Give it back.
+You robbed a guild member. Return it.
+Hand it over, or my guild comes calling.
+Give it back. My order doesn't forgive.
+
+[Intimidate:Threat:Refund:Rank:Polite]
+I hold rank, as you may know. I expect my gold returned.
+Someone of my standing is not fined lightly. Return it, please.
+I'd hate to remind you of my position. Kindly give back my coin.
+My rank entitles me to some courtesy. Return my gold.
+
+[Intimidate:Threat:Refund:Rank:Normal]
+Do you know who I am? Give it back.
+You fined someone of rank. Return it.
+My title says you'll return that gold.
+I outrank you. Hand it over.
+
+[Intimidate:Threat:Refund:Rank:Blunt]
+You don't take gold from my rank. Give it back.
+Return it. That's an order.
+Hand it back, or answer to my rank.
+My gold. You know my standing.
+
+[Intimidate:Threat:Refund:Fame:Polite]
+You'll have heard of me. I'd rather my gold came back quietly.
+My name carries far. Please return my coin before it carries this tale.
+Folk know what I've done. Do return my gold.
+I'd hate for the bards to sing of this. Kindly give it back.
+
+[Intimidate:Threat:Refund:Fame:Normal]
+You know my name. Give it back.
+Everyone knows what I've done. Want to be next? My gold.
+I've a reputation. Return my coin.
+Word gets around about people who rob me. Hand it over.
+
+[Intimidate:Threat:Refund:Fame:Blunt]
+You know who I am. My gold.
+Ask around about me. Then give it back.
+My name's feared. Hand it over.
+Give it back, or join the stories about me.
+
+[Intimidate:Success:Refund]
+Fine! Take it. Take your gold.
+Here. All of it. Just calm down.
+All right, all right. Your coin. Here.
+Take it back. I don't want trouble.
+Here's your gold. We're even.
+I... fine. Here. It's yours.
+Don't hurt me. Here's the coin.
+Take it. Take it and calm down.
+Here. Every piece of it.
+Fine. Your gold. Happy?
+All right. Here. It was a mistake.
+Here, have it back. No harm done.
+Your coin. There. We're square.
+Fine. Consider it returned.
+Here. I'll not argue.
+Take it. It's not worth this.
+All right. Gold's back in your hand.
+Here's your money. Calm yourself.
+Fine, fine. Here.
+There. Returned. Every coin.
+
+[Intimidate:Fail:Refund]
+That gold is mine now.
+No. You earned that loss.
+Threats won't get it back.
+You'll not see that coin again.
+It stays where it is.
+Paid is paid.
+No refunds.
+You should have thought before you stared.
+That coin's spent, as far as you're concerned.
+Not a chance.
+Your threats are worth less than that gold.
+No. It's settled.
+Hmph. Keep threatening. The gold stays.
+You owed it. I kept it.
+That's mine by right.
+No. I'll keep it.
+Shouting won't bring it back.
+The matter's closed.
+I'll not hand it over.
+No.
+
+[Intimidate:Brave:Refund]
+You don't frighten me. The gold stays.
+Do your worst. You'll not get it back.
+I'm not giving it back to a bully.
+Threaten all you like. It's mine.
+I've faced worse than you. No.
+Ha. You want it? You'll not get it.
+I'll keep it, and my dignity.
+No. And I'm not afraid of you.
+Fear you? Not for that coin.
+You'll not scare it out of me.
+I stand by it. The gold stays.
+I'm not afraid. It stays with me.
+No. I won't be bullied.
+Your threat is noted. The gold isn't moving.
+Brave words. Still mine.
+Try it, then. It stays.
+I don't scare that easily.
+I'd rather keep my pride and the coin.
+No. Not for you.
+I've stood up to worse. No.
+
+
+# ===== Race variants (event keys carry the event so Peek/Deflect meaning holds) =====
+[Apology:Accept:Peek:Race:Argonian]
+Hm. I accept. Look, then. I do not mind.
+The Hist teaches patience. I forgive. Look as you like. Scales are scales.
+The current carries it away. Forgiven. Look. The Hist made me to be seen.
+I believe you. Go on, look.
+Water flows on. So will I. I allow it. Look.
+Fine. I hold no grudge. Look. It costs me nothing.
+Your words are honest enough. Look, then. I do not mind.
+Very well. Forgiven. Look as you like. Scales are scales.
+I have shed worse than this. I accept. Look. The Hist made me to be seen.
+Hm. It is forgotten. Go on, look.
+
+[Apology:Accept:Deflect:Race:Argonian]
+Hm. I accept. Ask once more. I will speak plainly.
+The Hist teaches patience. I forgive. Ask again.
+The current carries it away. Forgiven. Put the question again. I answer now.
+I believe you. Ask again. The water is clear now.
+Water flows on. So will I. Ask me again.
+Fine. I hold no grudge. Ask again. I will answer.
+Your words are honest enough. Ask once more. I will speak plainly.
+Very well. Forgiven. Ask again.
+I have shed worse than this. I accept. Put the question again. I answer now.
+Hm. It is forgotten. Ask again. The water is clear now.
+
+[Apology:Accept:Refused:Race:Argonian]
+Hm. I accept. Go on. I hear you.
+The Hist teaches patience. I forgive. Speak.
+The current carries it away. Forgiven. Tell me, then.
+I believe you. I will listen now.
+Water flows on. So will I. Speak. I listen.
+Fine. I hold no grudge. What do you want?
+Your words are honest enough. Go on. I hear you.
+Very well. Forgiven. Speak.
+I have shed worse than this. I accept. Tell me, then.
+Hm. It is forgotten. I will listen now.
+
+[Apology:Accept:Dismiss:Race:Argonian]
+Hm. I accept. Stay. We go on.
+The Hist teaches patience. I forgive. I was hasty. Stay.
+The current carries it away. Forgiven. Stay. It is done.
+I believe you. Stay. The water is calm again.
+Water flows on. So will I. Stay a while.
+Fine. I hold no grudge. You may stay.
+Your words are honest enough. Stay. We go on.
+Very well. Forgiven. I was hasty. Stay.
+I have shed worse than this. I accept. Stay. It is done.
+Hm. It is forgotten. Stay. The water is calm again.
+
+[Bribe:Accept:Peek:Race:Argonian]
+Coin is useful. I take it. Look, then. I do not mind.
+A fair trade. I accept. Look as you like. Scales are scales.
+Hm. Gold is gold. Look. The Hist made me to be seen.
+I will take this. Go on, look.
+Good. We understand each other. I allow it. Look.
+Coin buys many things. This, too. Look. It costs me nothing.
+I accept your gift. Look, then. I do not mind.
+Hm. Enough. I take it. Look as you like. Scales are scales.
+The marsh teaches us to take what is offered. Look. The Hist made me to be seen.
+Very well. Paid. Go on, look.
+
+[Bribe:Accept:Deflect:Race:Argonian]
+Coin is useful. I take it. Ask once more. I will speak plainly.
+A fair trade. I accept. Ask again.
+Hm. Gold is gold. Put the question again. I answer now.
+I will take this. Ask again. The water is clear now.
+Good. We understand each other. Ask me again.
+Coin buys many things. This, too. Ask again. I will answer.
+I accept your gift. Ask once more. I will speak plainly.
+Hm. Enough. I take it. Ask again.
+The marsh teaches us to take what is offered. Put the question again. I answer now.
+Very well. Paid. Ask again. The water is clear now.
+
+[Bribe:Accept:Refused:Race:Argonian]
+Coin is useful. I take it. Go on. I hear you.
+A fair trade. I accept. Speak.
+Hm. Gold is gold. Tell me, then.
+I will take this. I will listen now.
+Good. We understand each other. Speak. I listen.
+Coin buys many things. This, too. What do you want?
+I accept your gift. Go on. I hear you.
+Hm. Enough. I take it. Speak.
+The marsh teaches us to take what is offered. Tell me, then.
+Very well. Paid. I will listen now.
+
+[Bribe:Accept:Dismiss:Race:Argonian]
+Coin is useful. I take it. Stay. We go on.
+A fair trade. I accept. I was hasty. Stay.
+Hm. Gold is gold. Stay. It is done.
+I will take this. Stay. The water is calm again.
+Good. We understand each other. Stay a while.
+Coin buys many things. This, too. You may stay.
+I accept your gift. Stay. We go on.
+Hm. Enough. I take it. I was hasty. Stay.
+The marsh teaches us to take what is offered. Stay. It is done.
+Very well. Paid. Stay. The water is calm again.
+
+[Intimidate:Success:Peek:Race:Argonian]
+Hm. I will not fight you. Fine. Look, then. I do not mind.
+I yield. The swamp teaches when to sink low. Look as you like. Scales are scales.
+Easy. I back away. Look. The Hist made me to be seen.
+I am no fool. Fine. Go on, look.
+I lower my head. For now. I allow it. Look.
+Hm. You are dangerous. I give way. Look. It costs me nothing.
+Fine. No blood today. Look, then. I do not mind.
+I will not test you. Look as you like. Scales are scales.
+I bend, like the reed. Look. The Hist made me to be seen.
+Calm. I yield. Go on, look.
+
+[Intimidate:Success:Deflect:Race:Argonian]
+Hm. I will not fight you. Fine. Ask once more. I will speak plainly.
+I yield. The swamp teaches when to sink low. Ask again.
+Easy. I back away. Put the question again. I answer now.
+I am no fool. Fine. Ask again. The water is clear now.
+I lower my head. For now. Ask me again.
+Hm. You are dangerous. I give way. Ask again. I will answer.
+Fine. No blood today. Ask once more. I will speak plainly.
+I will not test you. Ask again.
+I bend, like the reed. Put the question again. I answer now.
+Calm. I yield. Ask again. The water is clear now.
+
+[Intimidate:Success:Refused:Race:Argonian]
+Hm. I will not fight you. Fine. Go on. I hear you.
+I yield. The swamp teaches when to sink low. Speak.
+Easy. I back away. Tell me, then.
+I am no fool. Fine. I will listen now.
+I lower my head. For now. Speak. I listen.
+Hm. You are dangerous. I give way. What do you want?
+Fine. No blood today. Go on. I hear you.
+I will not test you. Speak.
+I bend, like the reed. Tell me, then.
+Calm. I yield. I will listen now.
+
+[Intimidate:Success:Dismiss:Race:Argonian]
+Hm. I will not fight you. Fine. Stay. We go on.
+I yield. The swamp teaches when to sink low. I was hasty. Stay.
+Easy. I back away. Stay. It is done.
+I am no fool. Fine. Stay. The water is calm again.
+I lower my head. For now. Stay a while.
+Hm. You are dangerous. I give way. You may stay.
+Fine. No blood today. Stay. We go on.
+I will not test you. I was hasty. Stay.
+I bend, like the reed. Stay. It is done.
+Calm. I yield. Stay. The water is calm again.
+
+[Smooth:Success:Peek:Race:Argonian]
+Hm. Your tongue is quick. I like it. Look, then. I do not mind.
+Well spoken. I am persuaded. Look as you like. Scales are scales.
+You talk like water. Smooth. Look. The Hist made me to be seen.
+Hm. Clever. Fine. Go on, look.
+You have charmed me. I allow it. Look.
+I did not expect such words. Fine. Look. It costs me nothing.
+Your voice is pleasant. Very well. Look, then. I do not mind.
+Good words. I accept. Look as you like. Scales are scales.
+You know how to speak. Fine. Look. The Hist made me to be seen.
+Hm. You win me over. Go on, look.
+
+[Smooth:Success:Deflect:Race:Argonian]
+Hm. Your tongue is quick. I like it. Ask once more. I will speak plainly.
+Well spoken. I am persuaded. Ask again.
+You talk like water. Smooth. Put the question again. I answer now.
+Hm. Clever. Fine. Ask again. The water is clear now.
+You have charmed me. Ask me again.
+I did not expect such words. Fine. Ask again. I will answer.
+Your voice is pleasant. Very well. Ask once more. I will speak plainly.
+Good words. I accept. Ask again.
+You know how to speak. Fine. Put the question again. I answer now.
+Hm. You win me over. Ask again. The water is clear now.
+
+[Smooth:Success:Refused:Race:Argonian]
+Hm. Your tongue is quick. I like it. Go on. I hear you.
+Well spoken. I am persuaded. Speak.
+You talk like water. Smooth. Tell me, then.
+Hm. Clever. Fine. I will listen now.
+You have charmed me. Speak. I listen.
+I did not expect such words. Fine. What do you want?
+Your voice is pleasant. Very well. Go on. I hear you.
+Good words. I accept. Speak.
+You know how to speak. Fine. Tell me, then.
+Hm. You win me over. I will listen now.
+
+[Smooth:Success:Dismiss:Race:Argonian]
+Hm. Your tongue is quick. I like it. Stay. We go on.
+Well spoken. I am persuaded. I was hasty. Stay.
+You talk like water. Smooth. Stay. It is done.
+Hm. Clever. Fine. Stay. The water is calm again.
+You have charmed me. Stay a while.
+I did not expect such words. Fine. You may stay.
+Your voice is pleasant. Very well. Stay. We go on.
+Good words. I accept. I was hasty. Stay.
+You know how to speak. Fine. Stay. It is done.
+Hm. You win me over. Stay. The water is calm again.
+
+[Apology:Refuse:Race:Argonian]
+No. I do not forgive this.
+Your words are mud. No.
+I remember. I always remember.
+No.
+Hm. Not good enough.
+The Hist does not forgive so quickly. Neither do I.
+I hear you. I do not accept.
+
+[Apology:Pathetic:Race:Argonian]
+Again? Stop.
+Enough sorry. It means nothing now.
+You are like a frog croaking the same song.
+I am tired of this.
+No more words.
+Hm. Pathetic.
+You repeat yourself. Stop.
+Enough.
+
+[Bribe:Refuse:Race:Argonian]
+Keep your coin.
+No. I am not bought today.
+Hm. No.
+I do not want your gold.
+Put it away.
+Not for this.
+No.
+Gold does not move me now.
+
+[Bribe:Insulted:Race:Argonian]
+This? You insult me.
+So little. Hm.
+You think my kind work for scraps?
+That would not buy a fish.
+No. Insulting.
+Ha. Keep it.
+My people have been sold cheap before. Not by me.
+Too little. Far too little.
+
+[Bribe:Offended:Race:Argonian]
+I am not for sale.
+You offer coin for my honour? No.
+My people know what it is to be bought. Never again.
+Shame on you.
+No. I am offended.
+Take it away.
+The Hist sees this. No.
+I will not forget this.
+
+[Intimidate:Fail:Race:Argonian]
+Hm. You do not frighten me.
+I have survived the Black Marsh. You are nothing.
+Your threat is a ripple. No.
+No.
+I have faced hungrier things than you.
+Ha. Try again.
+Scales are thick. Words do not cut.
+I stay.
+
+[Intimidate:Brave:Race:Argonian]
+I have seen worse in the marsh.
+I do not fear you.
+My people survived slavers. I can survive you.
+Come, then. I stand.
+No. I am not afraid.
+The Hist gives me strength.
+I will not bend.
+Hm. Brave enough.
+
+[Smooth:Fail:Race:Argonian]
+Your tongue is forked, like a snake's.
+No. I hear the lie.
+Hm. Not convincing.
+Sweet words. Murky water.
+No.
+I am not so easily caught.
+You speak well. Still no.
+The marsh taught me to see traps.
+
+[Intimidate:Fail:Refund:Race:Argonian]
+The coin stays with me.
+No. It is mine now.
+Gold does not swim back upstream.
+Hm. No.
+It stays.
+I keep what I am paid.
+No refund.
+Mine.
+
+[Intimidate:Brave:Refund:Race:Argonian]
+I keep it. And I am not afraid.
+Threaten me. The gold stays.
+No. I stand, and the coin stays.
+Hm. Not afraid. Not giving it back.
+My people survived worse. It stays.
+No.
+I will not be bullied.
+The coin is mine. So is my courage.
+
+[Intimidate:Success:Refund:Race:Argonian]
+Fine. Take it. No blood.
+Here. All of it.
+Take your coin. I yield.
+Here. Calm yourself.
+Gold back. Done.
+Take it. I will not fight.
+Here. The water is calm again.
+Fine. Yours.
+
+[Apology:Accept:Peek:Race:Breton]
+Gracefully put. I accept. You may look.
+Very well. All is forgiven. Look, then. Discreetly.
+How courteous. Forgiven. I'll allow a look.
+That will do nicely. Go on, look.
+An elegant apology. Accepted. You may look.
+Hm. I accept. Look, then. Discreetly.
+
+[Apology:Accept:Deflect:Race:Breton]
+Gracefully put. I accept. Put the question once more.
+Very well. All is forgiven. Ask again. I'll be candid.
+How courteous. Forgiven. Ask me again.
+That will do nicely. Ask again, and I shall answer.
+An elegant apology. Accepted. Put the question once more.
+Hm. I accept. Ask again. I'll be candid.
+
+[Apology:Accept:Refused:Race:Breton]
+Gracefully put. I accept. I'm listening.
+Very well. All is forgiven. What is it?
+How courteous. Forgiven. Very well. Speak.
+That will do nicely. Go on.
+An elegant apology. Accepted. I'm listening.
+Hm. I accept. What is it?
+
+[Apology:Accept:Dismiss:Race:Breton]
+Gracefully put. I accept. Stay a while.
+Very well. All is forgiven. Stay, then.
+How courteous. Forgiven. You may stay.
+That will do nicely. Very well. Continue.
+An elegant apology. Accepted. Stay a while.
+Hm. I accept. Stay, then.
+
+[Bribe:Accept:Peek:Race:Breton]
+How generous. I accept. You may look.
+A tasteful gift. Very well. Look, then. Discreetly.
+Discreetly done. Accepted. I'll allow a look.
+Hm. That will suffice. Go on, look.
+Very well. Paid. You may look.
+A gentle persuasion. Accepted. Look, then. Discreetly.
+
+[Bribe:Accept:Deflect:Race:Breton]
+How generous. I accept. Put the question once more.
+A tasteful gift. Very well. Ask again. I'll be candid.
+Discreetly done. Accepted. Ask me again.
+Hm. That will suffice. Ask again, and I shall answer.
+Very well. Paid. Put the question once more.
+A gentle persuasion. Accepted. Ask again. I'll be candid.
+
+[Bribe:Accept:Refused:Race:Breton]
+How generous. I accept. I'm listening.
+A tasteful gift. Very well. What is it?
+Discreetly done. Accepted. Very well. Speak.
+Hm. That will suffice. Go on.
+Very well. Paid. I'm listening.
+A gentle persuasion. Accepted. What is it?
+
+[Bribe:Accept:Dismiss:Race:Breton]
+How generous. I accept. Stay a while.
+A tasteful gift. Very well. Stay, then.
+Discreetly done. Accepted. You may stay.
+Hm. That will suffice. Very well. Continue.
+Very well. Paid. Stay a while.
+A gentle persuasion. Accepted. Stay, then.
+
+[Intimidate:Success:Peek:Race:Breton]
+Very well. There's no need for that. You may look.
+I yield. Let us be civil. Look, then. Discreetly.
+Fine. I've no wish for a scene. I'll allow a look.
+Hm. You make your point. Go on, look.
+All right. Calm yourself. You may look.
+I'll not provoke you. Look, then. Discreetly.
+
+[Intimidate:Success:Deflect:Race:Breton]
+Very well. There's no need for that. Put the question once more.
+I yield. Let us be civil. Ask again. I'll be candid.
+Fine. I've no wish for a scene. Ask me again.
+Hm. You make your point. Ask again, and I shall answer.
+All right. Calm yourself. Put the question once more.
+I'll not provoke you. Ask again. I'll be candid.
+
+[Intimidate:Success:Refused:Race:Breton]
+Very well. There's no need for that. I'm listening.
+I yield. Let us be civil. What is it?
+Fine. I've no wish for a scene. Very well. Speak.
+Hm. You make your point. Go on.
+All right. Calm yourself. I'm listening.
+I'll not provoke you. What is it?
+
+[Intimidate:Success:Dismiss:Race:Breton]
+Very well. There's no need for that. Stay a while.
+I yield. Let us be civil. Stay, then.
+Fine. I've no wish for a scene. You may stay.
+Hm. You make your point. Very well. Continue.
+All right. Calm yourself. Stay a while.
+I'll not provoke you. Stay, then.
+
+[Smooth:Success:Peek:Race:Breton]
+Charming. Very well. You may look.
+How eloquent. I'm persuaded. Look, then. Discreetly.
+Such wit. Fine. I'll allow a look.
+A courtier's tongue. Very well. Go on, look.
+Hm. Prettily said. You may look.
+You've won me over. Look, then. Discreetly.
+
+[Smooth:Success:Deflect:Race:Breton]
+Charming. Very well. Put the question once more.
+How eloquent. I'm persuaded. Ask again. I'll be candid.
+Such wit. Fine. Ask me again.
+A courtier's tongue. Very well. Ask again, and I shall answer.
+Hm. Prettily said. Put the question once more.
+You've won me over. Ask again. I'll be candid.
+
+[Smooth:Success:Refused:Race:Breton]
+Charming. Very well. I'm listening.
+How eloquent. I'm persuaded. What is it?
+Such wit. Fine. Very well. Speak.
+A courtier's tongue. Very well. Go on.
+Hm. Prettily said. I'm listening.
+You've won me over. What is it?
+
+[Smooth:Success:Dismiss:Race:Breton]
+Charming. Very well. Stay a while.
+How eloquent. I'm persuaded. Stay, then.
+Such wit. Fine. You may stay.
+A courtier's tongue. Very well. Very well. Continue.
+Hm. Prettily said. Stay a while.
+You've won me over. Stay, then.
+
+[Apology:Refuse:Race:Breton]
+I think not.
+Hardly sufficient.
+No. That won't do.
+Your apology lacks grace. No.
+
+[Apology:Pathetic:Race:Breton]
+Please, spare us both.
+This is becoming embarrassing.
+Enough. Have some dignity.
+Again? How tiresome.
+
+[Bribe:Refuse:Race:Breton]
+Keep your purse.
+I'm not for sale.
+How crude. No.
+No, thank you.
+
+[Bribe:Insulted:Race:Breton]
+That is an insult.
+So little? Really?
+You think me cheap?
+How droll. No.
+
+[Bribe:Offended:Race:Breton]
+How dare you.
+I am not some street merchant to be bought.
+Offensive. Put it away.
+No. I'm deeply offended.
+
+[Intimidate:Fail:Race:Breton]
+How tiresome. No.
+Threats? How uncouth.
+I'm not frightened.
+No.
+
+[Intimidate:Brave:Race:Breton]
+I've stared down worse at court.
+You don't frighten me.
+I'll not be bullied.
+I stand firm.
+
+[Smooth:Fail:Race:Breton]
+Clumsy flattery. No.
+I've heard finer words from fools.
+Transparent. No.
+Charming. Still no.
+
+[Intimidate:Fail:Refund:Race:Breton]
+The gold remains mine.
+No. It stays.
+How crude. No.
+It was fairly taken.
+
+[Intimidate:Brave:Refund:Race:Breton]
+Threaten me all you wish. It stays.
+I'm not afraid. Nor am I giving it back.
+No. Compose yourself.
+Uncouth, and unsuccessful.
+
+[Intimidate:Success:Refund:Race:Breton]
+Very well. Take it. No scene, please.
+Here. Your gold.
+Take it, and calm yourself.
+Fine. Returned.
+
+[Apology:Accept:Peek:Race:DarkElf]
+Hm. Accepted. Barely. Look, then, outlander.
+Fine. I'll let it go. Fine. Look.
+Almsivi teaches mercy. I suppose. Look if you must.
+Very well. Go on. Look.
+Hmph. Forgiven. Look, then, outlander.
+Fine. Fine. Look.
+
+[Apology:Accept:Deflect:Race:DarkElf]
+Hm. Accepted. Barely. Ask once more.
+Fine. I'll let it go. Ask again, outlander.
+Almsivi teaches mercy. I suppose. Fine. Ask again.
+Very well. Ask again. I'll answer.
+Hmph. Forgiven. Ask once more.
+Fine. Ask again, outlander.
+
+[Apology:Accept:Refused:Race:DarkElf]
+Hm. Accepted. Barely. Go on.
+Fine. I'll let it go. Make it quick.
+Almsivi teaches mercy. I suppose. Speak, then.
+Very well. What is it?
+Hmph. Forgiven. Go on.
+Fine. Make it quick.
+
+[Apology:Accept:Dismiss:Race:DarkElf]
+Hm. Accepted. Barely. You may stay.
+Fine. I'll let it go. Stay. For now.
+Almsivi teaches mercy. I suppose. Fine. Stay.
+Very well. Stay, then.
+Hmph. Forgiven. You may stay.
+Fine. Stay. For now.
+
+[Bribe:Accept:Peek:Race:DarkElf]
+Hm. Gold. Fine. Look, then, outlander.
+This will do. Fine. Look.
+Acceptable. Look if you must.
+Paid. Fine. Go on. Look.
+A sensible gesture. Look, then, outlander.
+I'll take it. Fine. Look.
+
+[Bribe:Accept:Deflect:Race:DarkElf]
+Hm. Gold. Fine. Ask once more.
+This will do. Ask again, outlander.
+Acceptable. Fine. Ask again.
+Paid. Fine. Ask again. I'll answer.
+A sensible gesture. Ask once more.
+I'll take it. Ask again, outlander.
+
+[Bribe:Accept:Refused:Race:DarkElf]
+Hm. Gold. Fine. Go on.
+This will do. Make it quick.
+Acceptable. Speak, then.
+Paid. Fine. What is it?
+A sensible gesture. Go on.
+I'll take it. Make it quick.
+
+[Bribe:Accept:Dismiss:Race:DarkElf]
+Hm. Gold. Fine. You may stay.
+This will do. Stay. For now.
+Acceptable. Fine. Stay.
+Paid. Fine. Stay, then.
+A sensible gesture. You may stay.
+I'll take it. Stay. For now.
+
+[Intimidate:Success:Peek:Race:DarkElf]
+Hmph. Fine. Back off. Look, then, outlander.
+I'll not waste blood on you. Fine. Look.
+All right. Calm yourself. Look if you must.
+Fine. You win. Go on. Look.
+Hm. Very well. Look, then, outlander.
+I yield. Don't gloat. Fine. Look.
+
+[Intimidate:Success:Deflect:Race:DarkElf]
+Hmph. Fine. Back off. Ask once more.
+I'll not waste blood on you. Ask again, outlander.
+All right. Calm yourself. Fine. Ask again.
+Fine. You win. Ask again. I'll answer.
+Hm. Very well. Ask once more.
+I yield. Don't gloat. Ask again, outlander.
+
+[Intimidate:Success:Refused:Race:DarkElf]
+Hmph. Fine. Back off. Go on.
+I'll not waste blood on you. Make it quick.
+All right. Calm yourself. Speak, then.
+Fine. You win. What is it?
+Hm. Very well. Go on.
+I yield. Don't gloat. Make it quick.
+
+[Intimidate:Success:Dismiss:Race:DarkElf]
+Hmph. Fine. Back off. You may stay.
+I'll not waste blood on you. Stay. For now.
+All right. Calm yourself. Fine. Stay.
+Fine. You win. Stay, then.
+Hm. Very well. You may stay.
+I yield. Don't gloat. Stay. For now.
+
+[Smooth:Success:Peek:Race:DarkElf]
+Hm. Clever, for an outlander. Look, then, outlander.
+Fine. You speak well. Fine. Look.
+Persuasive. Very well. Look if you must.
+Hmph. All right. Go on. Look.
+Not bad. Look, then, outlander.
+Fine. I'm swayed. Fine. Look.
+
+[Smooth:Success:Deflect:Race:DarkElf]
+Hm. Clever, for an outlander. Ask once more.
+Fine. You speak well. Ask again, outlander.
+Persuasive. Very well. Fine. Ask again.
+Hmph. All right. Ask again. I'll answer.
+Not bad. Ask once more.
+Fine. I'm swayed. Ask again, outlander.
+
+[Smooth:Success:Refused:Race:DarkElf]
+Hm. Clever, for an outlander. Go on.
+Fine. You speak well. Make it quick.
+Persuasive. Very well. Speak, then.
+Hmph. All right. What is it?
+Not bad. Go on.
+Fine. I'm swayed. Make it quick.
+
+[Smooth:Success:Dismiss:Race:DarkElf]
+Hm. Clever, for an outlander. You may stay.
+Fine. You speak well. Stay. For now.
+Persuasive. Very well. Fine. Stay.
+Hmph. All right. Stay, then.
+Not bad. You may stay.
+Fine. I'm swayed. Stay. For now.
+
+[Apology:Refuse:Race:DarkElf]
+No, outlander.
+Hmph. Not enough.
+No.
+Your apology is worthless.
+
+[Apology:Pathetic:Race:DarkElf]
+Pathetic.
+Enough grovelling.
+Again? Stop.
+Spare me.
+
+[Bribe:Refuse:Race:DarkElf]
+Keep it.
+No.
+Not for your coin.
+Put it away.
+
+[Bribe:Insulted:Race:DarkElf]
+That? Insulting.
+Hah. Too little.
+You think me cheap, outlander?
+Keep your scraps.
+
+[Bribe:Offended:Race:DarkElf]
+How dare you.
+My house has honour. No.
+Offensive.
+Take it away. Now.
+
+[Intimidate:Fail:Race:DarkElf]
+Hmph. No.
+You don't scare me.
+I've seen worse in Morrowind.
+Try harder.
+
+[Intimidate:Brave:Race:DarkElf]
+I've faced ash storms. You're nothing.
+I don't fear you.
+Come, then.
+No. I stand.
+
+[Smooth:Fail:Race:DarkElf]
+Hmph. Transparent.
+No, outlander.
+Not convincing.
+Spare me.
+
+[Intimidate:Fail:Refund:Race:DarkElf]
+It stays.
+No. Mine.
+Hmph. No.
+Paid is paid.
+
+[Intimidate:Brave:Refund:Race:DarkElf]
+Threaten all you like. It stays.
+Not afraid. No.
+No, outlander.
+It stays with me.
+
+[Intimidate:Success:Refund:Race:DarkElf]
+Hmph. Take it.
+Fine. Here.
+Your gold. Take it.
+Returned. Now calm down.
+
+[Apology:Accept:Peek:Race:HighElf]
+Hm. Adequate. Accepted. You may look.
+Very well. I am gracious today. Look, then. Admire properly.
+I accept your apology. I permit it.
+Your contrition is noted. Forgiven. Look upon me, then.
+Hm. Very well. You may look.
+I shall be magnanimous. Look, then. Admire properly.
+
+[Apology:Accept:Deflect:Race:HighElf]
+Hm. Adequate. Accepted. You may ask once more.
+Very well. I am gracious today. Ask again.
+I accept your apology. Put the question again.
+Your contrition is noted. Forgiven. Ask again, and I shall answer.
+Hm. Very well. You may ask once more.
+I shall be magnanimous. Ask again.
+
+[Apology:Accept:Refused:Race:HighElf]
+Hm. Adequate. Accepted. Very well. Speak.
+Very well. I am gracious today. I shall listen.
+I accept your apology. You may speak.
+Your contrition is noted. Forgiven. Proceed.
+Hm. Very well. Very well. Speak.
+I shall be magnanimous. I shall listen.
+
+[Apology:Accept:Dismiss:Race:HighElf]
+Hm. Adequate. Accepted. You may stay.
+Very well. I am gracious today. You may remain.
+I accept your apology. Stay, then.
+Your contrition is noted. Forgiven. Very well. Continue.
+Hm. Very well. You may stay.
+I shall be magnanimous. You may remain.
+
+[Bribe:Accept:Peek:Race:HighElf]
+A suitable tribute. Accepted. You may look.
+Hm. Acceptable. Look, then. Admire properly.
+Very well. Paid. I permit it.
+You understand propriety. Accepted. Look upon me, then.
+I shall accept this. You may look.
+Hm. Fine. Look, then. Admire properly.
+
+[Bribe:Accept:Deflect:Race:HighElf]
+A suitable tribute. Accepted. You may ask once more.
+Hm. Acceptable. Ask again.
+Very well. Paid. Put the question again.
+You understand propriety. Accepted. Ask again, and I shall answer.
+I shall accept this. You may ask once more.
+Hm. Fine. Ask again.
+
+[Bribe:Accept:Refused:Race:HighElf]
+A suitable tribute. Accepted. Very well. Speak.
+Hm. Acceptable. I shall listen.
+Very well. Paid. You may speak.
+You understand propriety. Accepted. Proceed.
+I shall accept this. Very well. Speak.
+Hm. Fine. I shall listen.
+
+[Bribe:Accept:Dismiss:Race:HighElf]
+A suitable tribute. Accepted. You may stay.
+Hm. Acceptable. You may remain.
+Very well. Paid. Stay, then.
+You understand propriety. Accepted. Very well. Continue.
+I shall accept this. You may stay.
+Hm. Fine. You may remain.
+
+[Intimidate:Success:Peek:Race:HighElf]
+Hm. Very well. Restrain yourself. You may look.
+I shall not lower myself to a brawl. Fine. Look, then. Admire properly.
+Very well. You make your point. I permit it.
+I yield, for decorum's sake. Look upon me, then.
+Hm. Fine. You may look.
+Calm yourself. Very well. Look, then. Admire properly.
+
+[Intimidate:Success:Deflect:Race:HighElf]
+Hm. Very well. Restrain yourself. You may ask once more.
+I shall not lower myself to a brawl. Fine. Ask again.
+Very well. You make your point. Put the question again.
+I yield, for decorum's sake. Ask again, and I shall answer.
+Hm. Fine. You may ask once more.
+Calm yourself. Very well. Ask again.
+
+[Intimidate:Success:Refused:Race:HighElf]
+Hm. Very well. Restrain yourself. Very well. Speak.
+I shall not lower myself to a brawl. Fine. I shall listen.
+Very well. You make your point. You may speak.
+I yield, for decorum's sake. Proceed.
+Hm. Fine. Very well. Speak.
+Calm yourself. Very well. I shall listen.
+
+[Intimidate:Success:Dismiss:Race:HighElf]
+Hm. Very well. Restrain yourself. You may stay.
+I shall not lower myself to a brawl. Fine. You may remain.
+Very well. You make your point. Stay, then.
+I yield, for decorum's sake. Very well. Continue.
+Hm. Fine. You may stay.
+Calm yourself. Very well. You may remain.
+
+[Smooth:Success:Peek:Race:HighElf]
+Hm. Eloquent, for a mortal of your kind. You may look.
+Well spoken. Very well. Look, then. Admire properly.
+Hm. Persuasive. I permit it.
+I am swayed. Look upon me, then.
+Refined words. Fine. You may look.
+Very well. You speak well. Look, then. Admire properly.
+
+[Smooth:Success:Deflect:Race:HighElf]
+Hm. Eloquent, for a mortal of your kind. You may ask once more.
+Well spoken. Very well. Ask again.
+Hm. Persuasive. Put the question again.
+I am swayed. Ask again, and I shall answer.
+Refined words. Fine. You may ask once more.
+Very well. You speak well. Ask again.
+
+[Smooth:Success:Refused:Race:HighElf]
+Hm. Eloquent, for a mortal of your kind. Very well. Speak.
+Well spoken. Very well. I shall listen.
+Hm. Persuasive. You may speak.
+I am swayed. Proceed.
+Refined words. Fine. Very well. Speak.
+Very well. You speak well. I shall listen.
+
+[Smooth:Success:Dismiss:Race:HighElf]
+Hm. Eloquent, for a mortal of your kind. You may stay.
+Well spoken. Very well. You may remain.
+Hm. Persuasive. Stay, then.
+I am swayed. Very well. Continue.
+Refined words. Fine. You may stay.
+Very well. You speak well. You may remain.
+
+[Apology:Refuse:Race:HighElf]
+I think not.
+Insufficient.
+No.
+Your apology is unrefined. No.
+
+[Apology:Pathetic:Race:HighElf]
+How undignified.
+Enough. Compose yourself.
+Again? Tiresome.
+Pathetic.
+
+[Bribe:Refuse:Race:HighElf]
+I have no need of your coin.
+No.
+Keep it.
+Hm. No.
+
+[Bribe:Insulted:Race:HighElf]
+You offer me this? Absurd.
+An insult.
+Paltry. No.
+Hm. Laughable.
+
+[Bribe:Offended:Race:HighElf]
+How vulgar.
+I am not to be bought.
+Offensive. Remove it.
+No. I am appalled.
+
+[Intimidate:Fail:Race:HighElf]
+Hm. No.
+Your threat is beneath me.
+I am not frightened.
+Crude. No.
+
+[Intimidate:Brave:Race:HighElf]
+I do not fear lesser threats.
+You will not intimidate me.
+I stand.
+Hm. No.
+
+[Smooth:Fail:Race:HighElf]
+Crude flattery.
+Transparent. No.
+Hm. Unconvincing.
+No.
+
+[Intimidate:Fail:Refund:Race:HighElf]
+The gold remains.
+No.
+Hm. Denied.
+It stays.
+
+[Intimidate:Brave:Refund:Race:HighElf]
+It stays. I am not afraid.
+Your threat is noted. No.
+Denied.
+No. Restrain yourself.
+
+[Intimidate:Success:Refund:Race:HighElf]
+Very well. Take it.
+Here. Your gold.
+Take it. Compose yourself.
+Returned.
+
+[Apology:Accept:Peek:Race:Khajiit]
+Hm. This one accepts. Look, then. This one does not mind.
+Khajiit forgives. Easily, this time. Khajiit allows the looking.
+Such pretty sorrow. This one believes it. Look all you like, friend.
+The moons are kind tonight, and so is Khajiit. Eyes are free. Look.
+This one has heard worse apologies. And better. This one accepts. This one is used to admirers. Look.
+Your words are sweet. Sweeter than sugar, almost. Look. Khajiit has nothing to hide.
+Ahh. Khajiit is not one to hold a grudge. Look, then. This one does not mind.
+This one forgives, friend. Khajiit allows the looking.
+Fine, fine. This one's tail is no longer twitching. Look all you like, friend.
+Khajiit accepts your sorry. Eyes are free. Look.
+
+[Apology:Accept:Deflect:Race:Khajiit]
+Hm. This one accepts. Ask once more. Khajiit will tell you.
+Khajiit forgives. Easily, this time. Ask again, friend.
+Such pretty sorrow. This one believes it. This one will speak plainly. Ask again.
+The moons are kind tonight, and so is Khajiit. Ask again. Khajiit is listening.
+This one has heard worse apologies. And better. This one accepts. Put the question again. This one answers now.
+Your words are sweet. Sweeter than sugar, almost. Ask again, and this one will answer.
+Ahh. Khajiit is not one to hold a grudge. Ask once more. Khajiit will tell you.
+This one forgives, friend. Ask again, friend.
+Fine, fine. This one's tail is no longer twitching. This one will speak plainly. Ask again.
+Khajiit accepts your sorry. Ask again. Khajiit is listening.
+
+[Apology:Accept:Refused:Race:Khajiit]
+Hm. This one accepts. Go on. This one has ears.
+Khajiit forgives. Easily, this time. Speak, friend.
+Such pretty sorrow. This one believes it. Tell this one what you need.
+The moons are kind tonight, and so is Khajiit. Khajiit will hear you now.
+This one has heard worse apologies. And better. This one accepts. Speak. This one listens.
+Your words are sweet. Sweeter than sugar, almost. What is it you want of Khajiit?
+Ahh. Khajiit is not one to hold a grudge. Go on. This one has ears.
+This one forgives, friend. Speak, friend.
+Fine, fine. This one's tail is no longer twitching. Tell this one what you need.
+Khajiit accepts your sorry. Khajiit will hear you now.
+
+[Apology:Accept:Dismiss:Race:Khajiit]
+Hm. This one accepts. Stay. We talk more.
+Khajiit forgives. Easily, this time. This one was hasty. Stay.
+Such pretty sorrow. This one believes it. Stay, then. All is well.
+The moons are kind tonight, and so is Khajiit. Stay. This one is not angry now.
+This one has heard worse apologies. And better. This one accepts. Stay a while, friend.
+Your words are sweet. Sweeter than sugar, almost. Khajiit lets you stay.
+Ahh. Khajiit is not one to hold a grudge. Stay. We talk more.
+This one forgives, friend. This one was hasty. Stay.
+Fine, fine. This one's tail is no longer twitching. Stay, then. All is well.
+Khajiit accepts your sorry. Stay. This one is not angry now.
+
+[Bribe:Accept:Peek:Race:Khajiit]
+Ahh, coin. Khajiit understands coin. Look, then. This one does not mind.
+This one accepts your generosity. Khajiit allows the looking.
+Gold speaks a language all Khajiit know. Look all you like, friend.
+A fair price. This one is satisfied. Eyes are free. Look.
+Coin makes this one so very forgiving. This one is used to admirers. Look.
+Khajiit takes it. Of course Khajiit takes it. Look. Khajiit has nothing to hide.
+This one likes the sound of that purse. Look, then. This one does not mind.
+Ahh. Now we understand each other. Khajiit allows the looking.
+Khajiit is pleased with this trade. Look all you like, friend.
+Such shiny apologies. This one approves. Eyes are free. Look.
+
+[Bribe:Accept:Deflect:Race:Khajiit]
+Ahh, coin. Khajiit understands coin. Ask once more. Khajiit will tell you.
+This one accepts your generosity. Ask again, friend.
+Gold speaks a language all Khajiit know. This one will speak plainly. Ask again.
+A fair price. This one is satisfied. Ask again. Khajiit is listening.
+Coin makes this one so very forgiving. Put the question again. This one answers now.
+Khajiit takes it. Of course Khajiit takes it. Ask again, and this one will answer.
+This one likes the sound of that purse. Ask once more. Khajiit will tell you.
+Ahh. Now we understand each other. Ask again, friend.
+Khajiit is pleased with this trade. This one will speak plainly. Ask again.
+Such shiny apologies. This one approves. Ask again. Khajiit is listening.
+
+[Bribe:Accept:Refused:Race:Khajiit]
+Ahh, coin. Khajiit understands coin. Go on. This one has ears.
+This one accepts your generosity. Speak, friend.
+Gold speaks a language all Khajiit know. Tell this one what you need.
+A fair price. This one is satisfied. Khajiit will hear you now.
+Coin makes this one so very forgiving. Speak. This one listens.
+Khajiit takes it. Of course Khajiit takes it. What is it you want of Khajiit?
+This one likes the sound of that purse. Go on. This one has ears.
+Ahh. Now we understand each other. Speak, friend.
+Khajiit is pleased with this trade. Tell this one what you need.
+Such shiny apologies. This one approves. Khajiit will hear you now.
+
+[Bribe:Accept:Dismiss:Race:Khajiit]
+Ahh, coin. Khajiit understands coin. Stay. We talk more.
+This one accepts your generosity. This one was hasty. Stay.
+Gold speaks a language all Khajiit know. Stay, then. All is well.
+A fair price. This one is satisfied. Stay. This one is not angry now.
+Coin makes this one so very forgiving. Stay a while, friend.
+Khajiit takes it. Of course Khajiit takes it. Khajiit lets you stay.
+This one likes the sound of that purse. Stay. We talk more.
+Ahh. Now we understand each other. This one was hasty. Stay.
+Khajiit is pleased with this trade. Stay, then. All is well.
+Such shiny apologies. This one approves. Stay. This one is not angry now.
+
+[Intimidate:Success:Peek:Race:Khajiit]
+Easy, easy. This one does not want trouble. Look, then. This one does not mind.
+Khajiit yields. Put away that look. Khajiit allows the looking.
+This one's fur stands on end. Fine. Look all you like, friend.
+Khajiit is no fool. This one backs down. Eyes are free. Look.
+All right. This one will not fight you. This one is used to admirers. Look.
+No need for claws. This one gives way. Look. Khajiit has nothing to hide.
+Hm. This one knows when to bow. Look, then. This one does not mind.
+Khajiit is wise enough to be afraid. Khajiit allows the looking.
+Fine, fine. This one yields. Look all you like, friend.
+Calm yourself. Khajiit listens. Eyes are free. Look.
+
+[Intimidate:Success:Deflect:Race:Khajiit]
+Easy, easy. This one does not want trouble. Ask once more. Khajiit will tell you.
+Khajiit yields. Put away that look. Ask again, friend.
+This one's fur stands on end. Fine. This one will speak plainly. Ask again.
+Khajiit is no fool. This one backs down. Ask again. Khajiit is listening.
+All right. This one will not fight you. Put the question again. This one answers now.
+No need for claws. This one gives way. Ask again, and this one will answer.
+Hm. This one knows when to bow. Ask once more. Khajiit will tell you.
+Khajiit is wise enough to be afraid. Ask again, friend.
+Fine, fine. This one yields. This one will speak plainly. Ask again.
+Calm yourself. Khajiit listens. Ask again. Khajiit is listening.
+
+[Intimidate:Success:Refused:Race:Khajiit]
+Easy, easy. This one does not want trouble. Go on. This one has ears.
+Khajiit yields. Put away that look. Speak, friend.
+This one's fur stands on end. Fine. Tell this one what you need.
+Khajiit is no fool. This one backs down. Khajiit will hear you now.
+All right. This one will not fight you. Speak. This one listens.
+No need for claws. This one gives way. What is it you want of Khajiit?
+Hm. This one knows when to bow. Go on. This one has ears.
+Khajiit is wise enough to be afraid. Speak, friend.
+Fine, fine. This one yields. Tell this one what you need.
+Calm yourself. Khajiit listens. Khajiit will hear you now.
+
+[Intimidate:Success:Dismiss:Race:Khajiit]
+Easy, easy. This one does not want trouble. Stay. We talk more.
+Khajiit yields. Put away that look. This one was hasty. Stay.
+This one's fur stands on end. Fine. Stay, then. All is well.
+Khajiit is no fool. This one backs down. Stay. This one is not angry now.
+All right. This one will not fight you. Stay a while, friend.
+No need for claws. This one gives way. Khajiit lets you stay.
+Hm. This one knows when to bow. Stay. We talk more.
+Khajiit is wise enough to be afraid. This one was hasty. Stay.
+Fine, fine. This one yields. Stay, then. All is well.
+Calm yourself. Khajiit listens. Stay. This one is not angry now.
+
+[Smooth:Success:Peek:Race:Khajiit]
+Ahh, such a sweet tongue. Khajiit likes you. Look, then. This one does not mind.
+Your words purr. This one is charmed. Khajiit allows the looking.
+Clever one. Khajiit approves. Look all you like, friend.
+This one enjoys a silver tongue. Eyes are free. Look.
+Hm. You speak almost like Khajiit. This one is used to admirers. Look.
+Such charm. This one cannot refuse. Look. Khajiit has nothing to hide.
+Ahh. Well said, friend. Look, then. This one does not mind.
+This one is won over. Khajiit allows the looking.
+Khajiit likes the way you talk. Look all you like, friend.
+Sweet words for a sweet ear. Fine. Eyes are free. Look.
+
+[Smooth:Success:Deflect:Race:Khajiit]
+Ahh, such a sweet tongue. Khajiit likes you. Ask once more. Khajiit will tell you.
+Your words purr. This one is charmed. Ask again, friend.
+Clever one. Khajiit approves. This one will speak plainly. Ask again.
+This one enjoys a silver tongue. Ask again. Khajiit is listening.
+Hm. You speak almost like Khajiit. Put the question again. This one answers now.
+Such charm. This one cannot refuse. Ask again, and this one will answer.
+Ahh. Well said, friend. Ask once more. Khajiit will tell you.
+This one is won over. Ask again, friend.
+Khajiit likes the way you talk. This one will speak plainly. Ask again.
+Sweet words for a sweet ear. Fine. Ask again. Khajiit is listening.
+
+[Smooth:Success:Refused:Race:Khajiit]
+Ahh, such a sweet tongue. Khajiit likes you. Go on. This one has ears.
+Your words purr. This one is charmed. Speak, friend.
+Clever one. Khajiit approves. Tell this one what you need.
+This one enjoys a silver tongue. Khajiit will hear you now.
+Hm. You speak almost like Khajiit. Speak. This one listens.
+Such charm. This one cannot refuse. What is it you want of Khajiit?
+Ahh. Well said, friend. Go on. This one has ears.
+This one is won over. Speak, friend.
+Khajiit likes the way you talk. Tell this one what you need.
+Sweet words for a sweet ear. Fine. Khajiit will hear you now.
+
+[Smooth:Success:Dismiss:Race:Khajiit]
+Ahh, such a sweet tongue. Khajiit likes you. Stay. We talk more.
+Your words purr. This one is charmed. This one was hasty. Stay.
+Clever one. Khajiit approves. Stay, then. All is well.
+This one enjoys a silver tongue. Stay. This one is not angry now.
+Hm. You speak almost like Khajiit. Stay a while, friend.
+Such charm. This one cannot refuse. Khajiit lets you stay.
+Ahh. Well said, friend. Stay. We talk more.
+This one is won over. This one was hasty. Stay.
+Khajiit likes the way you talk. Stay, then. All is well.
+Sweet words for a sweet ear. Fine. Stay. This one is not angry now.
+
+[Apology:Refuse:Race:Khajiit]
+No. This one does not forgive so easily.
+Khajiit has a long memory.
+Your sorry is thin as moonlight.
+This one hears words. This one does not believe them.
+No, friend. Not this time.
+Khajiit's tail says no.
+This one is not fooled by a sad face.
+Hmph. No.
+
+[Apology:Pathetic:Race:Khajiit]
+Again with the sorry? This one grows weary.
+Khajiit has heard enough of this.
+You beg like a skeever. Stop.
+This one is tired of your sorrow.
+Enough. Khajiit's patience is gone.
+Again? This one does not want more words.
+Pathetic. Even for a stranger.
+This one stops listening now.
+
+[Bribe:Refuse:Race:Khajiit]
+Khajiit is not for sale today.
+Keep your coin. This one does not want it.
+No. This one has a price, and it is not this.
+Even Khajiit refuses sometimes.
+This one says no to your gold.
+Hm. No. Not for coin.
+Put it away. This one is not buying.
+Khajiit does not take this coin.
+
+[Bribe:Insulted:Race:Khajiit]
+This is what you offer Khajiit? Ha.
+So little? This one is insulted.
+Khajiit spits on such a small sum.
+You think this one is cheap?
+That is barely a sugar's worth.
+This one has been offered more by beggars.
+Ha. Keep it. Buy yourself some manners.
+Such a tiny purse. Such a tiny respect.
+
+[Bribe:Offended:Race:Khajiit]
+Khajiit is honest. Take your coin away.
+This one does not sell honour.
+You insult this one with your gold.
+Not everything has a price, even for Khajiit.
+This one is offended. Truly.
+Shame on you. Khajiit is not bought.
+The moons see what you did. No.
+This one will remember this.
+
+[Intimidate:Fail:Race:Khajiit]
+Ha. This one is not afraid of you.
+Khajiit has seen scarier things in the desert.
+Your threats are like a kitten's hiss.
+No. This one stays where it is.
+Hm. Khajiit does not scare.
+This one has claws too.
+Try harder. Khajiit is unimpressed.
+Such big words. Such small teeth.
+
+[Intimidate:Brave:Race:Khajiit]
+This one has faced worse than you.
+Khajiit does not bow.
+Show your teeth. This one shows claws.
+No. This one is brave today.
+The moons protect this one.
+You do not frighten Khajiit.
+This one stands. Always.
+Ha. This one laughs at your threat.
+
+[Smooth:Fail:Race:Khajiit]
+Sweet words, empty purse. No.
+Khajiit invented that trick.
+This one knows a honey trap.
+No. Your tongue is not smooth enough.
+Ha. You try to charm Khajiit? Cute.
+This one hears the lie in your purr.
+No, friend. Not today.
+Khajiit is not so easily charmed.
+
+[Intimidate:Fail:Refund:Race:Khajiit]
+The coin is this one's now.
+Khajiit keeps what Khajiit is given.
+No. This one does not give back gold.
+Ha. Gold flows to Khajiit, not away.
+This one keeps it. That is the way.
+No refunds from this one.
+Your threat does not open Khajiit's purse.
+Mine now, friend.
+
+[Intimidate:Brave:Refund:Race:Khajiit]
+This one keeps the gold, and keeps standing.
+Threaten all you like. Khajiit keeps it.
+This one is not afraid. The coin stays.
+Claws out. Gold stays.
+No. This one is brave and rich today.
+Khajiit does not give in to bullies.
+The moons say keep it. This one listens to the moons.
+Ha. No.
+
+[Intimidate:Success:Refund:Race:Khajiit]
+Fine, fine! Take it. This one wants no trouble.
+Here. Khajiit returns your gold.
+Take it. This one's fur is standing up.
+All of it. Here. Calm yourself.
+Khajiit gives it back. Happy now?
+Here. This one is not foolish.
+Take your coin. This one yields.
+Gold back. Khajiit backs away.
+
+[Apology:Accept:Peek:Race:Nord]
+Hah. Fair enough. Look, then. I'm not shy.
+Said like a true northerner. Done. Go on, look. Nords don't blush.
+A straight apology. I respect that. Look. I've nothing to hide.
+Kyne's breath, fine. Forgiven. Look your fill.
+Good. No grudges. Look, then. I'm not shy.
+All right. It's forgotten. Go on, look. Nords don't blush.
+
+[Apology:Accept:Deflect:Race:Nord]
+Hah. Fair enough. Ask once more.
+Said like a true northerner. Done. Ask again, and you'll have the truth.
+A straight apology. I respect that. Go on, ask again.
+Kyne's breath, fine. Forgiven. Ask again. I'll give it to you straight.
+Good. No grudges. Ask once more.
+All right. It's forgotten. Ask again, and you'll have the truth.
+
+[Apology:Accept:Refused:Race:Nord]
+Hah. Fair enough. Go on. I'm listening.
+Said like a true northerner. Done. Talk.
+A straight apology. I respect that. Speak, then.
+Kyne's breath, fine. Forgiven. Out with it.
+Good. No grudges. Go on. I'm listening.
+All right. It's forgotten. Talk.
+
+[Apology:Accept:Dismiss:Race:Nord]
+Hah. Fair enough. Stay. We'll talk.
+Said like a true northerner. Done. Stay. No hard feelings.
+A straight apology. I respect that. Stay, then.
+Kyne's breath, fine. Forgiven. Fine. Stay.
+Good. No grudges. Stay. We'll talk.
+All right. It's forgotten. Stay. No hard feelings.
+
+[Bribe:Accept:Peek:Race:Nord]
+Coin's coin. I'll take it. Look, then. I'm not shy.
+Hah. Good gold. Fine. Go on, look. Nords don't blush.
+A fair price. Look. I've nothing to hide.
+Done. Paid. Look your fill.
+That'll do. Look, then. I'm not shy.
+Good weight to that purse. Go on, look. Nords don't blush.
+
+[Bribe:Accept:Deflect:Race:Nord]
+Coin's coin. I'll take it. Ask once more.
+Hah. Good gold. Fine. Ask again, and you'll have the truth.
+A fair price. I'll answer it.
+Done. Paid. Ask again. I'll give it to you straight.
+That'll do. Ask once more.
+Good weight to that purse. Ask again, and you'll have the truth.
+
+[Bribe:Accept:Refused:Race:Nord]
+Coin's coin. I'll take it. Go on. I'm listening.
+Hah. Good gold. Fine. Talk.
+A fair price. Speak, then.
+Done. Paid. Out with it.
+That'll do. Go on. I'm listening.
+Good weight to that purse. Talk.
+
+[Bribe:Accept:Dismiss:Race:Nord]
+Coin's coin. I'll take it. Stay. We'll talk.
+Hah. Good gold. Fine. Stay. No hard feelings.
+A fair price. Stay, then.
+Done. Paid. Fine. Stay.
+That'll do. Stay. We'll talk.
+Good weight to that purse. Stay. No hard feelings.
+
+[Intimidate:Success:Peek:Race:Nord]
+Hm. You've got fire. Fine. Look, then. I'm not shy.
+I'll not brawl over this. Go on, look. Nords don't blush.
+All right. I back off. Look. I've nothing to hide.
+You'd make a fair warrior. Fine. Look your fill.
+Hah. Point taken. Look, then. I'm not shy.
+I'll yield. This once. Go on, look. Nords don't blush.
+
+[Intimidate:Success:Deflect:Race:Nord]
+Hm. You've got fire. Fine. Ask once more.
+I'll not brawl over this. Ask again, and you'll have the truth.
+All right. I back off. I'll answer it.
+You'd make a fair warrior. Fine. Ask again. I'll give it to you straight.
+Hah. Point taken. Ask once more.
+I'll yield. This once. Ask again, and you'll have the truth.
+
+[Intimidate:Success:Refused:Race:Nord]
+Hm. You've got fire. Fine. Go on. I'm listening.
+I'll not brawl over this. Talk.
+All right. I back off. Speak, then.
+You'd make a fair warrior. Fine. Out with it.
+Hah. Point taken. Go on. I'm listening.
+I'll yield. This once. Talk.
+
+[Intimidate:Success:Dismiss:Race:Nord]
+Hm. You've got fire. Fine. Stay. We'll talk.
+I'll not brawl over this. Stay. No hard feelings.
+All right. I back off. Stay, then.
+You'd make a fair warrior. Fine. Fine. Stay.
+Hah. Point taken. Stay. We'll talk.
+I'll yield. This once. Stay. No hard feelings.
+
+[Smooth:Success:Peek:Race:Nord]
+Hah. Silver-tongued, aren't you? Look, then. I'm not shy.
+Good words. Fine. Go on, look. Nords don't blush.
+You talk like a skald. All right. Look. I've nothing to hide.
+Hah. You've won me over. Look your fill.
+Fair speech. Fine. Look, then. I'm not shy.
+Clever. I'll allow it. Go on, look. Nords don't blush.
+
+[Smooth:Success:Deflect:Race:Nord]
+Hah. Silver-tongued, aren't you? Ask once more.
+Good words. Fine. Ask again, and you'll have the truth.
+You talk like a skald. All right. Go on, ask again.
+Hah. You've won me over. Ask again. I'll give it to you straight.
+Fair speech. Fine. Ask once more.
+Clever. I'll allow it. Ask again, and you'll have the truth.
+
+[Smooth:Success:Refused:Race:Nord]
+Hah. Silver-tongued, aren't you? Go on. I'm listening.
+Good words. Fine. Talk.
+You talk like a skald. All right. Speak, then.
+Hah. You've won me over. Out with it.
+Fair speech. Fine. Go on. I'm listening.
+Clever. I'll allow it. Talk.
+
+[Smooth:Success:Dismiss:Race:Nord]
+Hah. Silver-tongued, aren't you? Stay. We'll talk.
+Good words. Fine. Stay. No hard feelings.
+You talk like a skald. All right. Stay, then.
+Hah. You've won me over. Fine. Stay.
+Fair speech. Fine. Stay. We'll talk.
+Clever. I'll allow it. Stay. No hard feelings.
+
+[Apology:Refuse:Race:Nord]
+No. Nords don't forgive that easy.
+Words are wind. No.
+Not good enough.
+Hmph. No.
+
+[Apology:Pathetic:Race:Nord]
+Stop whining.
+Enough. Have some spine.
+Again? Pathetic.
+No more of this.
+
+[Bribe:Refuse:Race:Nord]
+Keep your gold.
+No. Not for coin.
+I'm not for sale.
+Put it away.
+
+[Bribe:Insulted:Race:Nord]
+That's it? Hah!
+Barely enough for a horn of ale.
+You insult me with that.
+Keep your scraps.
+
+[Bribe:Offended:Race:Nord]
+A Nord's honour isn't sold.
+Shame on you.
+Take that gold away before I get angry.
+No. I'm insulted.
+
+[Intimidate:Fail:Race:Nord]
+Hah! You call that a threat?
+I've wrestled bears. No.
+Not afraid of you.
+Try harder.
+
+[Intimidate:Brave:Race:Nord]
+I've faced frost trolls. You're nothing.
+Come at me, then.
+Nords don't scare.
+I stand my ground.
+
+[Smooth:Fail:Race:Nord]
+Pretty words. No.
+Save it for the soft southerners.
+I'll not be sweet-talked.
+No.
+
+[Intimidate:Fail:Refund:Race:Nord]
+The gold stays.
+No. It's mine.
+Hah. Not a chance.
+Paid is paid.
+
+[Intimidate:Brave:Refund:Race:Nord]
+Threaten me all you like. It stays.
+Not afraid. Not giving it back.
+No. Come and take it.
+I keep it. And I stand.
+
+[Intimidate:Success:Refund:Race:Nord]
+Fine. Take it. Not worth a fight.
+Here. Your gold.
+Hah. Take it, then.
+All right. Back to you.
+
+[Apology:Accept:Peek:Race:Orc]
+Hrm. Fine. Look, then.
+Blood price paid. Done. Look. I don't care.
+Malacath forgives nothing. I do, this once. Go on, look.
+Fine. Done. Fine. Look.
+Hrm. Accepted. Look, then.
+All right. Look. I don't care.
+
+[Apology:Accept:Deflect:Race:Orc]
+Hrm. Fine. Ask once more.
+Blood price paid. Done. Ask again.
+Malacath forgives nothing. I do, this once. Fine. Ask again.
+Fine. Done. Ask again. I'll answer.
+Hrm. Accepted. Ask once more.
+All right. Ask again.
+
+[Apology:Accept:Refused:Race:Orc]
+Hrm. Fine. Go on.
+Blood price paid. Done. What?
+Malacath forgives nothing. I do, this once. Speak.
+Fine. Done. Talk.
+Hrm. Accepted. Go on.
+All right. What?
+
+[Apology:Accept:Dismiss:Race:Orc]
+Hrm. Fine. You can stay.
+Blood price paid. Done. Stay.
+Malacath forgives nothing. I do, this once. Fine. Stay.
+Fine. Done. Stay, then.
+Hrm. Accepted. You can stay.
+All right. Stay.
+
+[Bribe:Accept:Peek:Race:Orc]
+Gold. Good. Look, then.
+Hrm. Fair price. Look. I don't care.
+Paid. Done. Go on, look.
+I take it. Fine. Look.
+That'll do. Look, then.
+Good weight. Fine. Look. I don't care.
+
+[Bribe:Accept:Deflect:Race:Orc]
+Gold. Good. Ask once more.
+Hrm. Fair price. Ask again.
+Paid. Done. Fine. Ask again.
+I take it. Ask again. I'll answer.
+That'll do. Ask once more.
+Good weight. Fine. Ask again.
+
+[Bribe:Accept:Refused:Race:Orc]
+Gold. Good. Go on.
+Hrm. Fair price. What?
+Paid. Done. Speak.
+I take it. Talk.
+That'll do. Go on.
+Good weight. Fine. What?
+
+[Bribe:Accept:Dismiss:Race:Orc]
+Gold. Good. You can stay.
+Hrm. Fair price. Stay.
+Paid. Done. Fine. Stay.
+I take it. Stay, then.
+That'll do. You can stay.
+Good weight. Fine. Stay.
+
+[Intimidate:Success:Peek:Race:Orc]
+Hrm. You're strong. Fine. Look, then.
+I respect strength. Fine. Look. I don't care.
+All right. You win. Go on, look.
+Hrm. I back off. Fine. Look.
+Strong one. Fine. Look, then.
+Fine. No fight. Look. I don't care.
+
+[Intimidate:Success:Deflect:Race:Orc]
+Hrm. You're strong. Fine. Ask once more.
+I respect strength. Fine. Ask again.
+All right. You win. Fine. Ask again.
+Hrm. I back off. Ask again. I'll answer.
+Strong one. Fine. Ask once more.
+Fine. No fight. Ask again.
+
+[Intimidate:Success:Refused:Race:Orc]
+Hrm. You're strong. Fine. Go on.
+I respect strength. Fine. What?
+All right. You win. Speak.
+Hrm. I back off. Talk.
+Strong one. Fine. Go on.
+Fine. No fight. What?
+
+[Intimidate:Success:Dismiss:Race:Orc]
+Hrm. You're strong. Fine. You can stay.
+I respect strength. Fine. Stay.
+All right. You win. Fine. Stay.
+Hrm. I back off. Stay, then.
+Strong one. Fine. You can stay.
+Fine. No fight. Stay.
+
+[Smooth:Success:Peek:Race:Orc]
+Hrm. Good words. Look, then.
+Fine. You talk well. Look. I don't care.
+Hrm. All right. Go on, look.
+Clever. Fine. Fine. Look.
+You win. Look, then.
+Fine. Look. I don't care.
+
+[Smooth:Success:Deflect:Race:Orc]
+Hrm. Good words. Ask once more.
+Fine. You talk well. Ask again.
+Hrm. All right. Fine. Ask again.
+Clever. Fine. Ask again. I'll answer.
+You win. Ask once more.
+Fine. Ask again.
+
+[Smooth:Success:Refused:Race:Orc]
+Hrm. Good words. Go on.
+Fine. You talk well. What?
+Hrm. All right. Speak.
+Clever. Fine. Talk.
+You win. Go on.
+Fine. What?
+
+[Smooth:Success:Dismiss:Race:Orc]
+Hrm. Good words. You can stay.
+Fine. You talk well. Stay.
+Hrm. All right. Fine. Stay.
+Clever. Fine. Stay, then.
+You win. You can stay.
+Fine. Stay.
+
+[Apology:Refuse:Race:Orc]
+No.
+Words are cheap. No.
+Hrm. Not enough.
+Pay in blood or not at all.
+
+[Apology:Pathetic:Race:Orc]
+Weak.
+Stop grovelling.
+Pathetic.
+Enough.
+
+[Bribe:Refuse:Race:Orc]
+Keep it.
+No.
+Not for gold.
+Hrm. No.
+
+[Bribe:Insulted:Race:Orc]
+That? Insult.
+Too little.
+Hrm. Keep it.
+Pah.
+
+[Bribe:Offended:Race:Orc]
+My honour isn't sold.
+Shame on you.
+No. Offended.
+Malacath spits on this.
+
+[Intimidate:Fail:Race:Orc]
+Hrm. Weak threat.
+No.
+You don't scare an Orc.
+Try harder.
+
+[Intimidate:Brave:Race:Orc]
+I've faced worse.
+Come, then.
+Orcs don't scare.
+I stand.
+
+[Smooth:Fail:Race:Orc]
+Hrm. No.
+Pretty words. Weak.
+No.
+Talk straight.
+
+[Intimidate:Fail:Refund:Race:Orc]
+Mine.
+No.
+Hrm. It stays.
+Paid.
+
+[Intimidate:Brave:Refund:Race:Orc]
+Not afraid. It stays.
+Come take it.
+No.
+Hrm. Mine.
+
+[Intimidate:Success:Refund:Race:Orc]
+Hrm. Take it.
+Fine. Here.
+Your gold.
+Done. Take it.
+
+[Apology:Accept:Peek:Race:Redguard]
+Spoken with honour. I accept. Look, then.
+Very well. It is settled. I allow it. Look.
+A fair apology. Done. Look. I stand tall.
+Hm. I accept. Go on, look.
+Honour is satisfied. Look, then.
+Good. Forgiven. I allow it. Look.
+
+[Apology:Accept:Deflect:Race:Redguard]
+Spoken with honour. I accept. Ask once more.
+Very well. It is settled. Ask again. I keep my word.
+A fair apology. Done. Ask again.
+Hm. I accept. Ask again. I will answer true.
+Honour is satisfied. Ask once more.
+Good. Forgiven. Ask again. I keep my word.
+
+[Apology:Accept:Refused:Race:Redguard]
+Spoken with honour. I accept. I'll hear you.
+Very well. It is settled. Say it.
+A fair apology. Done. Speak.
+Hm. I accept. Go on.
+Honour is satisfied. I'll hear you.
+Good. Forgiven. Say it.
+
+[Apology:Accept:Dismiss:Race:Redguard]
+Spoken with honour. I accept. Stay, then.
+Very well. It is settled. Stay.
+A fair apology. Done. You may stay.
+Hm. I accept. Stay. It is settled.
+Honour is satisfied. Stay, then.
+Good. Forgiven. Stay.
+
+[Bribe:Accept:Peek:Race:Redguard]
+A fair price. I accept. Look, then.
+Gold has its uses. Fine. I allow it. Look.
+Done. Paid. Look. I stand tall.
+Hm. Acceptable. Go on, look.
+Very well. A deal. Look, then.
+I take it. I allow it. Look.
+
+[Bribe:Accept:Deflect:Race:Redguard]
+A fair price. I accept. Ask once more.
+Gold has its uses. Fine. Ask again. I keep my word.
+Done. Paid. Ask again.
+Hm. Acceptable. Ask again. I will answer true.
+Very well. A deal. Ask once more.
+I take it. Ask again. I keep my word.
+
+[Bribe:Accept:Refused:Race:Redguard]
+A fair price. I accept. I'll hear you.
+Gold has its uses. Fine. Say it.
+Done. Paid. Speak.
+Hm. Acceptable. Go on.
+Very well. A deal. I'll hear you.
+I take it. Say it.
+
+[Bribe:Accept:Dismiss:Race:Redguard]
+A fair price. I accept. Stay, then.
+Gold has its uses. Fine. Stay.
+Done. Paid. You may stay.
+Hm. Acceptable. Stay. It is settled.
+Very well. A deal. Stay, then.
+I take it. Stay.
+
+[Intimidate:Success:Peek:Race:Redguard]
+Hm. I'll not draw over this. Look, then.
+I yield. Save your anger. I allow it. Look.
+You've made your point. Look. I stand tall.
+Fine. No blood today. Go on, look.
+I back down. For now. Look, then.
+Very well. I allow it. Look.
+
+[Intimidate:Success:Deflect:Race:Redguard]
+Hm. I'll not draw over this. Ask once more.
+I yield. Save your anger. Ask again. I keep my word.
+You've made your point. Ask again.
+Fine. No blood today. Ask again. I will answer true.
+I back down. For now. Ask once more.
+Very well. Ask again. I keep my word.
+
+[Intimidate:Success:Refused:Race:Redguard]
+Hm. I'll not draw over this. I'll hear you.
+I yield. Save your anger. Say it.
+You've made your point. Speak.
+Fine. No blood today. Go on.
+I back down. For now. I'll hear you.
+Very well. Say it.
+
+[Intimidate:Success:Dismiss:Race:Redguard]
+Hm. I'll not draw over this. Stay, then.
+I yield. Save your anger. Stay.
+You've made your point. You may stay.
+Fine. No blood today. Stay. It is settled.
+I back down. For now. Stay, then.
+Very well. Stay.
+
+[Smooth:Success:Peek:Race:Redguard]
+Well spoken. I accept. Look, then.
+Your tongue is sharp as a blade. Fine. I allow it. Look.
+Hm. Persuasive. Look. I stand tall.
+Good words. Very well. Go on, look.
+You talk well. Look, then.
+Fine. You win. I allow it. Look.
+
+[Smooth:Success:Deflect:Race:Redguard]
+Well spoken. I accept. Ask once more.
+Your tongue is sharp as a blade. Fine. Ask again. I keep my word.
+Hm. Persuasive. Ask again.
+Good words. Very well. Ask again. I will answer true.
+You talk well. Ask once more.
+Fine. You win. Ask again. I keep my word.
+
+[Smooth:Success:Refused:Race:Redguard]
+Well spoken. I accept. I'll hear you.
+Your tongue is sharp as a blade. Fine. Say it.
+Hm. Persuasive. Speak.
+Good words. Very well. Go on.
+You talk well. I'll hear you.
+Fine. You win. Say it.
+
+[Smooth:Success:Dismiss:Race:Redguard]
+Well spoken. I accept. Stay, then.
+Your tongue is sharp as a blade. Fine. Stay.
+Hm. Persuasive. You may stay.
+Good words. Very well. Stay. It is settled.
+You talk well. Stay, then.
+Fine. You win. Stay.
+
+[Apology:Refuse:Race:Redguard]
+No. Honour is not mended with words.
+Not enough.
+No.
+I do not accept.
+
+[Apology:Pathetic:Race:Redguard]
+Have some pride.
+Enough. This shames you.
+Again? Stop.
+Pathetic.
+
+[Bribe:Refuse:Race:Redguard]
+Keep your gold.
+No.
+Not for coin.
+Put it away.
+
+[Bribe:Insulted:Race:Redguard]
+That? An insult.
+Too little.
+You think me cheap?
+Ha. Keep it.
+
+[Bribe:Offended:Race:Redguard]
+My honour is not for sale.
+How dare you.
+Shame on you.
+No. I am offended.
+
+[Intimidate:Fail:Race:Redguard]
+You don't frighten me.
+I've faced worse in the Alik'r.
+No.
+Try harder.
+
+[Intimidate:Brave:Race:Redguard]
+I do not bow to threats.
+I stand.
+Come, then.
+My blood does not run cold.
+
+[Smooth:Fail:Race:Redguard]
+Honeyed words. No.
+Speak plainly or not at all.
+Not convincing.
+No.
+
+[Intimidate:Fail:Refund:Race:Redguard]
+The gold stays.
+No. It was fairly taken.
+Mine.
+No.
+
+[Intimidate:Brave:Refund:Race:Redguard]
+It stays. I do not fear you.
+Threaten me. Still no.
+I stand, and so does the coin.
+No.
+
+[Intimidate:Success:Refund:Race:Redguard]
+Fine. Take it. No bloodshed.
+Here. Your gold.
+Take it. I yield.
+Returned.
+
+[Apology:Accept:Peek:Race:WoodElf]
+Ha! Fine. Forgiven. Look, then!
+Y'ffre's grace. All right. Go on, look.
+No harm done. Look all you like.
+All right, all right. Fine, look.
+Forgiven, friend. Look, then!
+Hm. Fine. Go on, look.
+
+[Apology:Accept:Deflect:Race:WoodElf]
+Ha! Fine. Forgiven. Ask once more.
+Y'ffre's grace. All right. Ask again, quick-like.
+No harm done. Ask again.
+All right, all right. Ask again! I'll tell you.
+Forgiven, friend. Ask once more.
+Hm. Fine. Ask again, quick-like.
+
+[Apology:Accept:Refused:Race:WoodElf]
+Ha! Fine. Forgiven. What is it?
+Y'ffre's grace. All right. I'm listening.
+No harm done. Go on, then!
+All right, all right. Speak.
+Forgiven, friend. What is it?
+Hm. Fine. I'm listening.
+
+[Apology:Accept:Dismiss:Race:WoodElf]
+Ha! Fine. Forgiven. You can stay.
+Y'ffre's grace. All right. Stay, then!
+No harm done. Stay a while.
+All right, all right. Fine. Stay.
+Forgiven, friend. You can stay.
+Hm. Fine. Stay, then!
+
+[Bribe:Accept:Peek:Race:WoodElf]
+Ooh, coin. Fine! Look, then!
+Ha. That'll do. Go on, look.
+Paid! Good. Look all you like.
+I'll take it. Fine, look.
+Fair enough. Look, then!
+Shiny. Fine. Go on, look.
+
+[Bribe:Accept:Deflect:Race:WoodElf]
+Ooh, coin. Fine! Ask once more.
+Ha. That'll do. Ask again, quick-like.
+Paid! Good. Ask again.
+I'll take it. Ask again! I'll tell you.
+Fair enough. Ask once more.
+Shiny. Fine. Ask again, quick-like.
+
+[Bribe:Accept:Refused:Race:WoodElf]
+Ooh, coin. Fine! What is it?
+Ha. That'll do. I'm listening.
+Paid! Good. Go on, then!
+I'll take it. Speak.
+Fair enough. What is it?
+Shiny. Fine. I'm listening.
+
+[Bribe:Accept:Dismiss:Race:WoodElf]
+Ooh, coin. Fine! You can stay.
+Ha. That'll do. Stay, then!
+Paid! Good. Stay a while.
+I'll take it. Fine. Stay.
+Fair enough. You can stay.
+Shiny. Fine. Stay, then!
+
+[Intimidate:Success:Peek:Race:WoodElf]
+Whoa! Easy! Fine. Look, then!
+All right! I yield. Go on, look.
+No need for that. Fine. Look all you like.
+Calm down. All right. Fine, look.
+Ha. You win. Look, then!
+Fine, fine. Go on, look.
+
+[Intimidate:Success:Deflect:Race:WoodElf]
+Whoa! Easy! Fine. Ask once more.
+All right! I yield. Ask again, quick-like.
+No need for that. Fine. Ask again.
+Calm down. All right. Ask again! I'll tell you.
+Ha. You win. Ask once more.
+Fine, fine. Ask again, quick-like.
+
+[Intimidate:Success:Refused:Race:WoodElf]
+Whoa! Easy! Fine. What is it?
+All right! I yield. I'm listening.
+No need for that. Fine. Go on, then!
+Calm down. All right. Speak.
+Ha. You win. What is it?
+Fine, fine. I'm listening.
+
+[Intimidate:Success:Dismiss:Race:WoodElf]
+Whoa! Easy! Fine. You can stay.
+All right! I yield. Stay, then!
+No need for that. Fine. Stay a while.
+Calm down. All right. Fine. Stay.
+Ha. You win. You can stay.
+Fine, fine. Stay, then!
+
+[Smooth:Success:Peek:Race:WoodElf]
+Ha! Nicely said. Look, then!
+Quick tongue! Fine. Go on, look.
+You're fun. All right. Look all you like.
+Ha. Charmer. Fine, look.
+Clever. Fine. Look, then!
+You've won me. Go on, look.
+
+[Smooth:Success:Deflect:Race:WoodElf]
+Ha! Nicely said. Ask once more.
+Quick tongue! Fine. Ask again, quick-like.
+You're fun. All right. Ask again.
+Ha. Charmer. Ask again! I'll tell you.
+Clever. Fine. Ask once more.
+You've won me. Ask again, quick-like.
+
+[Smooth:Success:Refused:Race:WoodElf]
+Ha! Nicely said. What is it?
+Quick tongue! Fine. I'm listening.
+You're fun. All right. Go on, then!
+Ha. Charmer. Speak.
+Clever. Fine. What is it?
+You've won me. I'm listening.
+
+[Smooth:Success:Dismiss:Race:WoodElf]
+Ha! Nicely said. You can stay.
+Quick tongue! Fine. Stay, then!
+You're fun. All right. Stay a while.
+Ha. Charmer. Fine. Stay.
+Clever. Fine. You can stay.
+You've won me. Stay, then!
+
+[Apology:Refuse:Race:WoodElf]
+Nope.
+Not enough, friend.
+No.
+Ha. No.
+
+[Apology:Pathetic:Race:WoodElf]
+Stop moping.
+Enough!
+Again? Ugh.
+No more.
+
+[Bribe:Refuse:Race:WoodElf]
+Keep it.
+Nope.
+Not for coin.
+No thanks.
+
+[Bribe:Insulted:Race:WoodElf]
+That? Ha!
+Too little.
+Cheap!
+Keep your scraps.
+
+[Bribe:Offended:Race:WoodElf]
+No! Shame on you.
+I'm not for sale.
+How rude.
+Take it away.
+
+[Intimidate:Fail:Race:WoodElf]
+Ha! No.
+Not scared.
+Try harder.
+Nope.
+
+[Intimidate:Brave:Race:WoodElf]
+I've faced worse in the deep forest.
+Not afraid!
+Come on, then.
+No. I stand.
+
+[Smooth:Fail:Race:WoodElf]
+Ha. Nice try.
+No.
+Not that easy.
+Nope.
+
+[Intimidate:Fail:Refund:Race:WoodElf]
+Mine now!
+Nope.
+It stays.
+Ha. No.
+
+[Intimidate:Brave:Refund:Race:WoodElf]
+Not scared. It stays!
+No!
+Threaten away. Still mine.
+Ha. No.
+
+[Intimidate:Success:Refund:Race:WoodElf]
+Fine! Take it!
+Here, here.
+Take it. Easy now.
+Returned!

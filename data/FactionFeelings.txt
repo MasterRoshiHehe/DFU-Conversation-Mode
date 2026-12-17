@@ -1,0 +1,85 @@
+# FactionFeelings.txt - how members of one group feel about the player's membership in another (CM 0.35.2).
+#
+#   <NPC group> > <player group> = <value>      value -10..10, summed per NPC and capped at +-10
+#   Fear: <player group> = <strength>            0..1: knowing the player belongs makes NPCs tolerate more, not like more
+#
+# NPC groups: Social:<Nobility|Commoners|Merchants|Underworld|Scholars|...>, Guild:<GuildGroups name or ThievesGuild>,
+#   Deity:<Akatosh|Arkay|Dibella|Julianos|Kynareth|Mara|Stendarr|Zenithar>, Temple (any of the Eight),
+#   Type:<FactionTypes name, e.g. KnightlyGuard, Courts, WitchesCoven>, Faction:<id>.
+# Player groups (same keys as ArchetypeTable Likes/Dislikes): Guild:<..>, Temple, Deity:<..>, Faction:<id>,
+#   Social:<..> (the player's reputation with that social group, -1..1).
+# A player membership only counts as far as the NPC knows it (Immersive > GuildSecrecy). Fellow members never fear.
+# Lore basis: Daggerfall-era temples (Mara = marriage and love, Stendarr = mercy and righteous might against the undead,
+# Arkay = against necromancy), the Mages Guild's ban on necromancy, guards and the law, nobility and the knightly code.
+
+# ----- Love and the flesh: the Red Lantern (1300) and the Prostitutes (512) -----
+Deity:Mara > Faction:1300 = -6
+Deity:Mara > Faction:512 = -6
+Deity:Stendarr > Faction:1300 = -4
+Deity:Stendarr > Faction:512 = -4
+Deity:Arkay > Faction:1300 = -2
+Deity:Arkay > Faction:512 = -2
+Deity:Dibella > Faction:1300 = 4
+Deity:Dibella > Faction:512 = 4
+Faction:1300 > Deity:Dibella = 4
+Faction:512 > Deity:Dibella = 4
+Faction:1300 > Deity:Mara = -3
+Faction:512 > Deity:Mara = -3
+Guild:Bards > Faction:1300 = 2
+Guild:Bards > Faction:512 = 2
+Social:Nobility > Faction:1300 = -2
+Social:Nobility > Faction:512 = -2
+
+# ----- Necromancy -----
+Deity:Arkay > Guild:Necromancers = -10
+Deity:Stendarr > Guild:Necromancers = -8
+Temple > Guild:Necromancers = -5
+Guild:MagesGuild > Guild:Necromancers = -6
+Guild:Necromancers > Guild:MagesGuild = -6
+Guild:Necromancers > Deity:Arkay = -6
+Guild:Necromancers > Deity:Stendarr = -4
+Social:Commoners > Guild:Necromancers = -4
+Type:KnightlyGuard > Guild:Necromancers = -5
+
+# ----- Thieves and the law -----
+Type:KnightlyGuard > Guild:ThievesGuild = -8
+Type:KnightlyGuard > Social:Underworld = -5
+Type:Courts > Guild:ThievesGuild = -6
+Guild:KnightlyOrder > Guild:ThievesGuild = -5
+Guild:KnightlyOrder > Social:Underworld = -4
+Social:Merchants > Guild:ThievesGuild = -6
+Social:Nobility > Guild:ThievesGuild = -4
+Social:Underworld > Guild:ThievesGuild = 4
+Guild:ThievesGuild > Guild:KnightlyOrder = -3
+Deity:Zenithar > Guild:ThievesGuild = -4
+
+# ----- The Dark Brotherhood -----
+Temple > Guild:DarkBrotherHood = -5
+Deity:Stendarr > Guild:DarkBrotherHood = -6
+Deity:Arkay > Guild:DarkBrotherHood = -6
+Type:KnightlyGuard > Guild:DarkBrotherHood = -6
+Social:Underworld > Guild:DarkBrotherHood = 2
+
+# ----- Orders, guilds and estates -----
+Social:Nobility > Guild:KnightlyOrder = 3
+Guild:KnightlyOrder > Social:Nobility = 2
+Type:KnightlyGuard > Guild:KnightlyOrder = 4
+Guild:FightersGuild > Guild:KnightlyOrder = 2
+Guild:KnightlyOrder > Guild:FightersGuild = 1
+Social:Scholars > Guild:MagesGuild = 3
+Guild:MagesGuild > Social:Scholars = 2
+Social:Commoners > Guild:MagesGuild = -1
+Social:Commoners > Guild:FightersGuild = 2
+Social:Merchants > Guild:FightersGuild = 2
+Social:Commoners > Temple = 2
+Social:Commoners > Social:Nobility = -2
+Social:Nobility > Social:Underworld = -4
+Deity:Julianos > Guild:MagesGuild = 3
+Deity:Zenithar > Social:Merchants = 3
+Deity:Kynareth > Guild:Necromancers = -4
+Deity:Akatosh > Guild:KnightlyOrder = 2
+Type:WitchesCoven > Temple = -3
+
+# ----- Fear: belonging here makes outsiders careful -----
+Fear: Guild:DarkBrotherHood = 1.0
+Fear: Guild:Necromancers = 0.6

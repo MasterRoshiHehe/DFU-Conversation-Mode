@@ -1,0 +1,2024 @@
+# IdleLines.txt - Conversation Mode idle comments (CM v0.32.0+)
+# Said only when the player takes too long to answer or pick an option.
+# Stages: 1 (~15 s idle), 2 (~12 s later), 3 (~12 s later, last line, never repeats,
+# never ends the conversation). Any input resets to stage 1.
+# Idle lines never move the view: Lower lines may comment on the staring but never
+# claim it has ended. No line orders the player out.
+#
+# Kinds:
+#   [Idle:<Angry|Neutral|Happy>:<Stage>]            base, by mood
+#   [Idle:Lower:<Angry|Neutral|Happy>:<Stage>]      player is on the Lower portrait
+#   [Idle:Refusing:<Stage>]                         NPC refused to talk
+# Variants (mood-specific first, then mood-less, then base):
+#   [Idle:<Mood>:<Stage>:<Variant>]  [Idle:<Stage>:<Variant>]
+#   [Idle:Lower:<Stage>:<Variant>]   [Idle:Refusing:<Stage>:<Variant>]
+# Variant keys: deity, Temple, guild group, Royal, Realm:<x>, RedLantern, Sly, Noble,
+#   Social:<x>, Race:<x>, Gender:<x>, PlayerRace:<x>, Player:<x>, PlayerClass:<x>,
+#   Children, Busted, Tolerated, Look:<x>, Cloth:<State>, Cloth:<Part>:<State>,
+#   Lewd, Lewd:Warm. Lower falls back to Upper; Refusing falls back to Angry.
+
+[Idle:Neutral:1]
+...Hello?
+You were saying?
+Sooo... what can I help you with?
+Did you want something?
+Go on, I'm listening.
+Are you still with me?
+Hm? Something on your mind?
+Well?
+Lost your tongue, friend?
+Take your time. I suppose.
+Is something the matter?
+You look like you're about to say something.
+I'm still waiting, you know.
+Did I miss a question?
+Er... anything else?
+Was there something else?
+Hm? Go on.
+Still thinking?
+Yes?
+Something you wanted to ask?
+I'm listening, when you're ready.
+Hello? I'm right here.
+You're looking at me, but saying nothing.
+Your eyes are on me. Your tongue isn't.
+
+[Idle:Neutral:2]
+Don't you have somewhere else to be?
+I haven't got all day, you know.
+Are you going to say something or not?
+This is getting rather awkward.
+I'm beginning to think you've forgotten how to speak.
+Any time now would be lovely.
+You're making me nervous, just watching like that.
+If you've nothing to say, that's fine. Just say so.
+Hello? Anyone in there?
+Some of us have lives to get back to.
+Waiting on you, friend.
+Well, this is a fine way to spend the day.
+Speak up, or let me be about my business.
+Have you fallen asleep with your eyes open?
+I'm still here. Unfortunately, so are you.
+I do have other matters to attend to.
+Are you quite all right?
+I'll wait, but not for long.
+You seem distracted.
+Shall I come back later?
+You've gone very quiet.
+Staring into my eyes won't make me guess your question.
+You look like you want to say something. Say it.
+Must you stare so intently?
+
+[Idle:Neutral:3]
+I'm not going to wait forever.
+Honestly. Say something, or don't, but stop this.
+My patience is wearing very thin.
+By the Nine, will you speak?
+I've had livelier talks with a stone.
+Is this some sort of game to you?
+I'm losing my patience, friend.
+This silence is starting to offend me.
+Out with it, whatever it is.
+You're wasting both our time.
+I'm counting to ten. Silently. Hurry.
+Either talk or stop staring at me like that.
+I could have grown a beard in the time you've taken.
+Really? Nothing? Still nothing?
+For the last time: what do you want?
+I really can't wait much longer.
+If you've nothing to ask, I'll be about my day.
+Let's not waste the day, shall we?
+Have you forgotten what you came for?
+I'm afraid my patience has limits.
+Say something, friend, or I'll assume we're done.
+Your stare is getting uncomfortable.
+Look away or talk. One or the other.
+Enough staring. Say something.
+
+[Idle:Angry:1]
+What? Speak or don't.
+You came to me. So talk.
+Hmph. Well?
+If you're going to stare, at least speak.
+Out with it.
+I've little enough patience for you as it is.
+What now?
+You've got my attention. Barely.
+Well? Don't make me ask twice.
+Speak, if you must.
+
+[Idle:Angry:2]
+I don't like you, and I like your silence even less.
+Say what you came to say and be done.
+You test what little patience I have for you.
+Stop wasting my time.
+Every moment of this is a moment I won't get back.
+I don't owe you my time. Speak.
+I've better things to do than wait on you.
+Are you trying to annoy me? It's working.
+Hurry up.
+I'm not in the mood for games.
+
+[Idle:Angry:3]
+I've had enough of your silence.
+Speak now, or never speak to me again.
+You're lucky I haven't called the guard.
+This is the last of my patience you're spending.
+Say something, or I'll assume you're simple.
+I'm done waiting on the likes of you.
+That's it. My patience is gone.
+Say it, or shut it for good.
+I'm a hair's breadth from losing my temper.
+Do not test me further.
+
+[Idle:Happy:1]
+Take your time, friend. I'm in no hurry.
+Something on your mind? You can tell me.
+Lost in thought? I don't mind.
+Go on, friend. What is it?
+You can ask me anything, you know.
+No rush. I'm happy just to have the company.
+Hm? Oh, don't mind me, take your time!
+You've gone quiet. Lovely day for thinking, I suppose.
+Something on the tip of your tongue?
+I'm all ears, friend!
+Whenever you're ready. I'm glad of the company.
+No hurry at all. What's on your mind?
+
+[Idle:Happy:2]
+You're quiet today. Everything all right?
+I could listen to you all day, if you'd only start.
+Penny for your thoughts, friend?
+Is something troubling you?
+You've gone quiet on me. Should I be worried?
+Friend? Still with me?
+Ha! You've a talent for dramatic pauses.
+Still thinking? I like a careful sort.
+Don't be shy, friend. Ask away.
+You're making me curious now.
+Friend, your silence is half the fun. Half.
+Come on, then! What is it?
+
+[Idle:Happy:3]
+You're worrying me, friend. Say something.
+Even for you, this is a long silence.
+Have I done something wrong? You've gone so quiet.
+I'm fond of you, but I can't wait all day.
+Come now, friend. Out with it.
+All right, you've got me curious. What is it?
+All right, friend, you've had your pause. Out with it!
+I adore you, but you're killing me with this silence.
+Haha. Even I've a limit, friend.
+Please, friend, end my suspense.
+Say something before I burst!
+I'll start guessing soon, and I'm a terrible guesser.
+
+[Idle:1:Gender:Male]
+Well, man? Speak up.
+Something you need, friend?
+Go on, then.
+I'm waiting, friend.
+
+[Idle:2:Gender:Male]
+I've a lot to see to. Out with it.
+I'm not getting any younger, friend.
+My father would've lost his temper by now.
+I've a mind to stop waiting.
+
+[Idle:3:Gender:Male]
+By my beard, speak!
+I've known mules more talkative than you.
+That's it. My patience is spent.
+Talk, or let me be.
+
+[Idle:1:Gender:Female]
+Yes? Did you want something?
+I'm listening, dear.
+Something on your mind?
+Go on, I won't bite.
+
+[Idle:2:Gender:Female]
+My mother taught me patience, but not this much.
+I do have better things to think about.
+Are you shy, or just rude?
+Don't keep a lady waiting.
+
+[Idle:3:Gender:Female]
+I won't wait on you all day.
+Say something or stop wasting my time.
+I've lost all my patience with you.
+
+[Idle:1:Social:Commoners]
+Need something, friend?
+Well? I'm only simple folk, ask plain.
+Go on, I'll not judge.
+Something wrong?
+
+[Idle:2:Social:Commoners]
+Some of us work for our bread, you know.
+Time's coin to folk like me.
+I'll not be paid for idling.
+Come on, friend. Spit it out.
+
+[Idle:3:Social:Commoners]
+I've a family to feed, and this isn't feeding them.
+Speak up, or I'm off about my day.
+You're as slow as a tax collector's mercy.
+I've no time to waste on silence.
+
+[Idle:1:Social:Merchants]
+Looking for something in particular?
+Ready to talk business?
+A deal, perhaps?
+What can I interest you in?
+
+[Idle:2:Social:Merchants]
+Time is coin, friend.
+Every moment you dither costs me trade.
+I'm a busy trader. Make your offer.
+Undecided? I can help with that.
+
+[Idle:3:Social:Merchants]
+If you're not buying, you're wasting my time.
+I'll charge for this silence if it goes on.
+Decide, or let me attend to paying customers.
+I've lost more coin waiting for you than I'd earn from you.
+
+[Idle:1:Social:Scholars]
+Formulating a question, are we?
+A thoughtful silence. Good. Now speak.
+Take your time. Precision matters.
+Have you a question in mind?
+
+[Idle:2:Social:Scholars]
+Silence is the refuge of the unprepared.
+I have texts that interest me more than this.
+Perhaps you'd like me to guess your question?
+Do try to form a sentence.
+
+[Idle:3:Social:Scholars]
+I have more productive ways to spend my mind.
+This silence teaches me nothing.
+I'll assume you've no question at all.
+Your hesitation is becoming a study in itself.
+
+[Idle:1:Social:Nobility]
+You may speak.
+Well? I am listening.
+You have my attention. For now.
+Is there a purpose to this audience?
+
+[Idle:2:Social:Nobility]
+I am not accustomed to being kept waiting.
+My time is worth more than yours.
+Do you require instruction in conversation?
+Speak, or I shall find better company.
+
+[Idle:3:Social:Nobility]
+This is intolerable.
+I have dismissed servants for less.
+You try my patience beyond reason.
+I will not be kept waiting by the likes of you.
+
+[Idle:1:Social:Underworld]
+Got something for me?
+Speak low, but speak.
+You want something, or you just looking?
+Well? Business or pleasure?
+
+[Idle:2:Social:Underworld]
+Lingering looks suspicious, friend.
+Quick talks are safe talks. Hurry.
+The watch notices folk who linger.
+Don't make me nervous.
+
+[Idle:3:Social:Underworld]
+I don't like silent types. They're usually trouble.
+Last chance to say your piece.
+You're drawing eyes. Talk, or vanish.
+I've cut deals faster than this.
+
+[Idle:1:Noble]
+You may address me.
+Well? Speak.
+I await your words.
+Do proceed.
+
+[Idle:2:Noble]
+I am unaccustomed to waiting.
+Speak, or be silent elsewhere.
+Your hesitation is unbecoming.
+Do you always stammer so?
+
+[Idle:3:Noble]
+This is beneath my dignity.
+Enough. Speak at once.
+You exhaust my patience.
+I have no time for this nonsense.
+
+[Idle:1:Sly]
+Thinking up a story? Fine by me.
+Don't be shy. I've heard everything.
+Something you want to whisper?
+Mm? Spit it out, friend.
+
+[Idle:2:Sly]
+Silence makes people curious. Curious people talk.
+You're not much of a talker, are you?
+Careful. Folk who hesitate are hiding something.
+I can wait. But not forever.
+
+[Idle:3:Sly]
+If you're casing me, you're doing it badly.
+Speak, or I'll start wondering what you're up to.
+Quiet ones make me nervous. Talk.
+I've lost my patience, friend. Speak.
+
+[Idle:1:RedLantern]
+Mm? Shy, sweetheart?
+Cat got your tongue, darling?
+Take your time, love. Just not all of it.
+Something you'd like, %sir?
+
+[Idle:2:RedLantern]
+Time is money, darling. Mine especially.
+I charge by the hour, love, and you're using it.
+Lost for words? Most are, around me.
+Don't keep me waiting, love.
+
+[Idle:3:RedLantern]
+You've used up a lot of my time, love. For free.
+Either make an offer or let me find a better one.
+Sweetheart, this silence is costing me.
+I don't do business with statues.
+
+[Idle:1:Race:Breton]
+Something on your mind, friend? Bretons are good listeners.
+Go on, I'm curious.
+Well? High Rock patience is long, but not endless.
+You were going to say something clever, I hope.
+
+[Idle:2:Race:Breton]
+Bretons do love a good talk, but this isn't one.
+Have you forgotten your manners as well as your words?
+A Breton notices when someone's hiding something.
+I could recite a ballad in the time you've taken.
+
+[Idle:3:Race:Breton]
+Even a Breton's patience runs out.
+I've no more patience for riddles of silence.
+Say it, or I'll make a guess and you won't like it.
+Enough. Speak plainly.
+
+[Idle:1:Race:Redguard]
+Speak, friend. I'm listening.
+Well? A Redguard values directness.
+Something you want to say?
+Go on. Hammerfell teaches patience, a little.
+
+[Idle:2:Race:Redguard]
+A warrior does not hesitate so long.
+In Hammerfell, we'd call this rude.
+Say what you mean. I've no time for games.
+My blade has more to say than you.
+
+[Idle:3:Race:Redguard]
+Speak, or stop wasting my time.
+Even the desert wind is more talkative than you.
+I've lost my patience. Speak plainly.
+This is beneath us both.
+
+[Idle:1:Race:Nord]
+Well? Out with it, friend.
+Speak up! Nords like a bold voice.
+Cat got your tongue?
+What is it, friend?
+
+[Idle:2:Race:Nord]
+By Ysmir, speak!
+I've seen a frozen corpse more lively than you.
+A Nord doesn't wait this long for anything.
+You're as quiet as a winter night.
+
+[Idle:3:Race:Nord]
+Enough! Speak, or I'll lose my temper.
+Kynareth give me patience, because you won't.
+I'm not one for waiting. Speak!
+I've had more conversation with snow.
+
+[Idle:1:Race:DarkElf]
+Well, outlander? Speak.
+Yes? I'm waiting.
+Something to say, or just staring?
+Hm. Collecting your thoughts?
+
+[Idle:2:Race:DarkElf]
+Dunmer patience is long. Mine is not.
+Your hesitation is tiresome, outlander.
+Is this how your people converse?
+I have outlived better silences than yours.
+
+[Idle:3:Race:DarkElf]
+N'wah, speak or be silent elsewhere.
+You exhaust a Dunmer's patience. Impressive, in a way.
+Speak, outlander, before I lose interest entirely.
+Enough of this.
+
+[Idle:1:Race:HighElf]
+You may speak, when you've composed yourself.
+I am listening.
+Well? Take your time, if you must.
+Is there something you wish to ask?
+
+[Idle:2:Race:HighElf]
+Your hesitation is rather tedious.
+An Altmer has patience, but not infinite patience.
+Do you require assistance forming words?
+Surely you can manage a sentence.
+
+[Idle:3:Race:HighElf]
+This is beneath me.
+I have better uses for my time.
+I tire of this silence.
+Speak, or be silent in someone else's presence.
+
+[Idle:1:Race:WoodElf]
+Something on your mind? I've got time.
+Go on, friend!
+Thinking hard? Don't hurt yourself.
+Well? What is it?
+
+[Idle:2:Race:WoodElf]
+You're slower than a sloth in winter.
+Even the trees grow faster than you talk.
+Valenwood taught me patience. You're testing it.
+Come on, friend, say something!
+
+[Idle:3:Race:WoodElf]
+Bah! You're a log, not a person.
+Speak, or I'll go and talk to a squirrel.
+I've lost my patience, friend.
+This is no fun at all.
+
+[Idle:1:Race:Khajiit]
+Khajiit is listening, friend.
+You wish to say something?
+This one waits. Patiently.
+Speak, friend. Khajiit has ears.
+
+[Idle:2:Race:Khajiit]
+Khajiit grows bored.
+Even a sleeping cat is more talkative.
+This one's patience grows thin.
+Do you speak, or only stare?
+
+[Idle:3:Race:Khajiit]
+Khajiit has waited long enough.
+This one has no more patience for silence.
+Speak, or Khajiit will find better company.
+Enough. Khajiit is done waiting.
+
+[Idle:1:Race:Argonian]
+I am listening.
+Speak, if you wish.
+The Hist teaches patience. Speak when ready.
+You have a question?
+
+[Idle:2:Race:Argonian]
+My patience is not endless.
+Even the marsh speaks more than you.
+Your silence is strange.
+I wait, but not forever.
+
+[Idle:3:Race:Argonian]
+Enough. Speak or do not.
+I tire of waiting.
+The Hist would have spoken by now.
+I have no more patience.
+
+[Idle:1:FightersGuild]
+Speak up, %race. I've contracts waiting.
+Well? A fighter doesn't dither.
+Got a job for me, or not?
+Out with it.
+
+[Idle:2:FightersGuild]
+You hesitate like a green recruit.
+In a fight, you'd be dead by now.
+Swing or don't, friend. Words, I mean.
+The Guild's waiting on me. Hurry.
+
+[Idle:3:FightersGuild]
+My patience is shorter than my blade.
+Speak, or I'll assume you've lost your nerve.
+I've broken jaws for wasting less of my time.
+Enough. Talk.
+
+[Idle:1:MagesGuild]
+Yes? You may ask your question.
+Collecting your thoughts? Commendable. Now speak.
+I await your inquiry.
+Is there something magical you require?
+
+[Idle:2:MagesGuild]
+My research waits for no one. Including you.
+I could have cast three spells in this time.
+Silence is not an incantation, you know.
+Do try to be concise. Or at least begin.
+
+[Idle:3:MagesGuild]
+I have no patience for idle minds.
+Your silence is a waste of a good afternoon.
+Speak, or I shall assume the matter is closed.
+I've seen golems with more conversation.
+
+[Idle:1:KnightlyOrder]
+Speak, good %sir. I am at your service.
+You may address me.
+Is there something you require of the order?
+Well met. Speak your mind.
+
+[Idle:2:KnightlyOrder]
+A knight's time belongs to duty. Speak.
+Your hesitation does you no credit.
+Speak plainly, as honour demands.
+I am sworn to patience, but this is a trial.
+
+[Idle:3:KnightlyOrder]
+My oath does not require me to wait forever.
+Enough hesitation. Speak.
+I grow weary of this silence.
+Honour demands an answer. Give one.
+
+[Idle:1:HolyOrder]
+Speak, child. The gods are listening, and so am I.
+Is something troubling you?
+Take your time. The faithful are patient.
+Do you seek guidance?
+
+[Idle:2:HolyOrder]
+Even the gods expect an answer eventually.
+Silence can be holy. This is not.
+I have prayers to offer and souls to tend.
+The Divines grant patience, but I am only mortal.
+
+[Idle:3:HolyOrder]
+My patience is a virtue I am running out of.
+Speak, in the name of the Divines.
+The gods forgive much. I forgive slightly less.
+This silence is a burden. Lift it.
+
+[Idle:1:DarkBrotherHood]
+Speak.
+I am listening. Quietly.
+Have you something to say?
+You hesitate. Why?
+
+[Idle:2:DarkBrotherHood]
+Silence suits some people. Not you.
+I am a patient person. Do not test that.
+You are drawing attention. That is unwise.
+Speak, or be silent forever. Your choice.
+
+[Idle:3:DarkBrotherHood]
+My patience is not infinite.
+I have ended conversations far more permanently than this.
+Speak, before I forget my manners.
+This silence ends now.
+
+[Idle:1:Necromancers]
+Speak, living one.
+You hesitate. The dead never do.
+Have you something to say?
+Do go on.
+
+[Idle:2:Necromancers]
+The dead are more talkative than you.
+I have no patience for the hesitant.
+Your silence is unsettling, even to me.
+Speak, or join the silent ones.
+
+[Idle:3:Necromancers]
+Enough. Speak, or I will find someone who will.
+I have raised the dead with less effort than this.
+My patience has died. Unlike some.
+Speak, before I lose interest.
+
+[Idle:1:Witches]
+Speak up, dearie.
+Something on your mind, little one?
+Cat got your tongue? I could return it.
+Well? The coven is listening.
+
+[Idle:2:Witches]
+Silence is a spell I don't care for.
+You hesitate like a frog before the pot.
+I've hexed folk for less dithering.
+My patience is a brew boiling over.
+
+[Idle:3:Witches]
+Speak, or I'll make you croak instead.
+Enough dithering, dearie.
+I'm losing patience faster than the moon wanes.
+Last chance, before I lose my temper.
+
+[Idle:1:Vampires]
+Speak, mortal.
+You hesitate. Interesting.
+Have you something to say, or merely to stare?
+I am listening.
+
+[Idle:2:Vampires]
+Mortals waste so much of their little time.
+You stare like a rabbit before a wolf.
+I have all eternity. You do not.
+Speak, before I grow bored.
+
+[Idle:3:Vampires]
+Do not test me, mortal.
+My patience has outlived better than you.
+Speak, or be silent forever.
+I am losing interest. Quickly.
+
+[Idle:1:Orsinium]
+Speak, %race.
+Well? Orcs speak plainly.
+Something you want?
+Out with it.
+
+[Idle:2:Orsinium]
+Malacath's children do not wait.
+You hesitate like a weakling.
+Speak, or be silent like a coward.
+An Orc's patience is short.
+
+[Idle:3:Orsinium]
+Enough! Speak!
+I've no more patience for you.
+Your silence insults me.
+Speak, or I'll make you speak.
+
+[Idle:1:Bards]
+Have you forgotten your lines, darling?
+Go on, the stage is yours.
+A dramatic pause? I approve. Briefly.
+Your turn to speak, darling.
+
+[Idle:2:Bards]
+The audience grows restless, darling.
+Even a long rest in a song has an end.
+I could have written a ballad about this silence.
+You're missing your cue.
+
+[Idle:3:Bards]
+The curtain is falling, darling. Speak!
+This is a tragedy, not a conversation.
+My patience has run out of verses.
+Even the worst play has dialogue.
+
+[Idle:1:Temple]
+Speak, child. The gods are patient.
+Do you seek a blessing?
+Something weighs on you? Speak.
+The faithful are listening.
+
+[Idle:2:Temple]
+The gods are patient. I am a servant, not a god.
+Are you praying, or simply silent?
+Silence is fine for prayer, less so for talk.
+Speak, child, before the day is gone.
+
+[Idle:3:Temple]
+The gods forgive, but they also expect an answer.
+My patience is a virtue running thin.
+Speak, in the gods' name.
+I cannot help a silent soul.
+
+[Idle:1:Akatosh]
+Time flows, friend. Speak.
+Akatosh measures every moment. Use this one.
+Speak, while time allows.
+
+[Idle:2:Akatosh]
+Time is sacred. You are wasting it.
+Akatosh would not approve of such idleness.
+Every moment lost is lost forever.
+
+[Idle:3:Akatosh]
+Time waits for no one. Neither do I.
+You squander the Dragon God's gift. Speak.
+Enough. Time is not yours to waste.
+
+[Idle:1:Arkay]
+Speak, friend. Life is short.
+Arkay grants us time. Use it.
+Take a moment, then speak.
+
+[Idle:2:Arkay]
+Life is too brief for long silences.
+Arkay teaches patience, but not endless patience.
+Every silence is a little death.
+
+[Idle:3:Arkay]
+Speak, before the cycle turns again.
+Life moves on, friend. So must we.
+Enough. Arkay grants no time to waste.
+
+[Idle:1:Dibella]
+Admiring the moment, darling? Speak when ready.
+Lost in thought? Or in beauty?
+Take your time, darling.
+
+[Idle:2:Dibella]
+Dibella loves beauty, not silence.
+Darling, even beauty grows tired of waiting.
+Do say something lovely.
+
+[Idle:3:Dibella]
+Darling, I'm losing patience.
+Beauty fades, and so does my patience.
+Speak, darling, before the moment passes.
+
+[Idle:1:Julianos]
+Formulate your question carefully. Then ask it.
+A thoughtful pause. Good.
+Speak, when you have reasoned it out.
+
+[Idle:2:Julianos]
+Julianos values reason, not silence.
+You have had ample time to think.
+Hesitation is not wisdom.
+
+[Idle:3:Julianos]
+Wisdom without words is useless.
+Speak, or admit you have no question.
+I grow weary of this pause.
+
+[Idle:1:Kynareth]
+The wind carries words. Let it carry yours.
+Speak freely, friend.
+Take a breath, then speak.
+
+[Idle:2:Kynareth]
+Even the wind moves faster than this.
+Kynareth's breath is more talkative than you.
+The sky is patient. I am less so.
+
+[Idle:3:Kynareth]
+Speak, before the wind takes my patience.
+Enough of this stillness.
+The storm in me is rising. Speak.
+
+[Idle:1:Mara]
+Take your time, friend. There's no rush.
+Is something troubling your heart?
+Speak gently, friend. I'm listening.
+
+[Idle:2:Mara]
+Friend, are you well? You've gone very quiet.
+I'm worried for you. Say something.
+Mara teaches patience. I am trying.
+
+[Idle:3:Mara]
+Please, friend, say something. Anything.
+My patience is gentle, but it is ending.
+I cannot help you if you don't speak.
+
+[Idle:1:Stendarr]
+Speak, friend. Mercy listens.
+Do you seek help?
+Take your time, then speak.
+
+[Idle:2:Stendarr]
+Mercy is patient, but not infinite.
+Silence helps no one.
+Speak, so I may help you.
+
+[Idle:3:Stendarr]
+Enough. Speak, or I cannot help you.
+Stendarr's mercy has limits, and so does mine.
+I've no more patience for silence.
+
+[Idle:1:Zenithar]
+Speak, friend. Honest work awaits.
+Have you business to discuss?
+Time is precious. Speak.
+
+[Idle:2:Zenithar]
+Idle hands, idle tongues. Neither pleases Zenithar.
+Work waits for no one.
+You squander honest time.
+
+[Idle:3:Zenithar]
+Enough idleness. Speak.
+Zenithar rewards industry, not silence.
+I have work. You have silence. Choose.
+
+[Idle:1:Royal]
+You may address the crown.
+The crown is listening.
+Well? Speak, subject.
+You have been granted an audience. Use it.
+Do proceed.
+
+[Idle:2:Royal]
+The crown does not wait on its subjects.
+You squander a royal audience.
+Speak, or forfeit this audience.
+Kings and queens are not kept waiting.
+Have you forgotten before whom you stand?
+
+[Idle:3:Royal]
+This silence borders on insolence.
+Speak, or the guards will remind you how.
+The crown has no more patience for you.
+You test the patience of the throne.
+Enough. Speak, at once.
+
+[Idle:1:Royal:Realm:Daggerfall]
+Daggerfall's crown awaits your words.
+
+[Idle:2:Royal:Realm:Daggerfall]
+Daggerfall's court does not tolerate idle subjects.
+
+[Idle:3:Royal:Realm:Daggerfall]
+Speak, before Daggerfall's patience ends.
+
+[Idle:1:Royal:Realm:Wayrest]
+Wayrest's court is listening.
+
+[Idle:2:Royal:Realm:Wayrest]
+Wayrest has many petitioners. Do not waste its time.
+
+[Idle:3:Royal:Realm:Wayrest]
+Wayrest's patience is spent.
+
+[Idle:1:Royal:Realm:Sentinel]
+Sentinel's crown hears you. Speak.
+
+[Idle:2:Royal:Realm:Sentinel]
+Sentinel's sun does not wait.
+
+[Idle:3:Royal:Realm:Sentinel]
+Speak, before Sentinel's patience burns out.
+
+[Idle:1:Royal:Realm:Orsinium]
+The crown of Orsinium listens. Speak.
+
+[Idle:2:Royal:Realm:Orsinium]
+Orsinium's king does not wait on the silent.
+
+[Idle:3:Royal:Realm:Orsinium]
+Speak! Orsinium has no patience for cowards.
+
+[Idle:1:PlayerRace:Breton]
+A Breton with nothing to say? That's new.
+
+[Idle:2:PlayerRace:Breton]
+You Bretons usually can't stop talking.
+
+[Idle:3:PlayerRace:Breton]
+Even for a Breton, this is a long pause.
+
+[Idle:1:PlayerRace:Redguard]
+A Redguard lost for words? Unusual.
+
+[Idle:2:PlayerRace:Redguard]
+I thought Redguards were direct.
+
+[Idle:3:PlayerRace:Redguard]
+Speak, Redguard. Plainly.
+
+[Idle:1:PlayerRace:Nord]
+A quiet Nord? Rare as summer snow.
+
+[Idle:2:PlayerRace:Nord]
+Speak, Nord. Loudly, as your people do.
+
+[Idle:3:PlayerRace:Nord]
+By Ysmir, Nord, speak!
+
+[Idle:1:PlayerRace:DarkElf]
+A silent Dunmer. How very like you.
+
+[Idle:2:PlayerRace:DarkElf]
+Brooding, Dunmer? Speak.
+
+[Idle:3:PlayerRace:DarkElf]
+Your people's patience is famous. Mine isn't.
+
+[Idle:1:PlayerRace:HighElf]
+Composing your thoughts, Altmer? Do hurry.
+
+[Idle:2:PlayerRace:HighElf]
+An Altmer at a loss for words? Remarkable.
+
+[Idle:3:PlayerRace:HighElf]
+Speak, Altmer, or I'll assume you're above talking to me.
+
+[Idle:1:PlayerRace:WoodElf]
+Lost for words, Bosmer? That's not like you.
+
+[Idle:2:PlayerRace:WoodElf]
+Come now, Bosmer, speak up.
+
+[Idle:3:PlayerRace:WoodElf]
+Even a Bosmer can't be this slow.
+
+[Idle:1:PlayerRace:Khajiit]
+Khajiit is quiet today. Why?
+
+[Idle:2:PlayerRace:Khajiit]
+Speak, Khajiit, or I'll think you're plotting something.
+
+[Idle:3:PlayerRace:Khajiit]
+A silent Khajiit makes me nervous.
+
+[Idle:1:PlayerRace:Argonian]
+Thinking, Argonian?
+
+[Idle:2:PlayerRace:Argonian]
+Speak, Argonian, if you can.
+
+[Idle:3:PlayerRace:Argonian]
+An Argonian's silence is hard to read.
+
+[Idle:1:Player:Male]
+Something on your mind, sir?
+Speak up, man.
+
+[Idle:2:Player:Male]
+Have you lost your tongue, sir?
+Out with it, man.
+
+[Idle:3:Player:Male]
+Speak, man, or be silent elsewhere.
+For a man of action, you say very little.
+
+[Idle:1:Player:Female]
+Something on your mind, lady?
+Speak up, my lady.
+
+[Idle:2:Player:Female]
+Have you lost your tongue, lady?
+Out with it, my lady.
+
+[Idle:3:Player:Female]
+Speak, lady, or be silent elsewhere.
+For a lady of action, you say very little.
+
+[Idle:1:PlayerClass:Mage]
+Calculating a spell, mage?
+
+[Idle:2:PlayerClass:Mage]
+Mages and their long pauses.
+
+[Idle:3:PlayerClass:Mage]
+Speak, mage, or cast something.
+
+[Idle:1:PlayerClass:Spellsword]
+Thinking with your sword or your spells?
+
+[Idle:2:PlayerClass:Spellsword]
+Spellsword, speak.
+
+[Idle:3:PlayerClass:Spellsword]
+Neither blade nor spell? Speak!
+
+[Idle:1:PlayerClass:Battlemage]
+A battlemage hesitating? Odd.
+
+[Idle:2:PlayerClass:Battlemage]
+Speak, battlemage.
+
+[Idle:3:PlayerClass:Battlemage]
+Battlemages are usually louder than this.
+
+[Idle:1:PlayerClass:Sorcerer]
+Gathering your power, sorcerer?
+
+[Idle:2:PlayerClass:Sorcerer]
+Speak, sorcerer.
+
+[Idle:3:PlayerClass:Sorcerer]
+Even a sorcerer must speak eventually.
+
+[Idle:1:PlayerClass:Healer]
+Diagnosing something, healer?
+
+[Idle:2:PlayerClass:Healer]
+Speak, healer.
+
+[Idle:3:PlayerClass:Healer]
+Healers are usually so gentle with words. Use some.
+
+[Idle:1:PlayerClass:Nightblade]
+Planning something, nightblade?
+
+[Idle:2:PlayerClass:Nightblade]
+Silent as shadow, aren't you?
+
+[Idle:3:PlayerClass:Nightblade]
+Speak, before I wonder what you're hiding.
+
+[Idle:1:PlayerClass:Bard]
+Forgot the words, bard?
+
+[Idle:2:PlayerClass:Bard]
+A silent bard. Now I've seen everything.
+
+[Idle:3:PlayerClass:Bard]
+Sing, speak, anything, bard!
+
+[Idle:1:PlayerClass:Burglar]
+Casing the place, burglar?
+
+[Idle:2:PlayerClass:Burglar]
+Burglars are usually quick. Hurry.
+
+[Idle:3:PlayerClass:Burglar]
+Speak, before I check my purse.
+
+[Idle:1:PlayerClass:Rogue]
+Thinking up a scheme, rogue?
+
+[Idle:2:PlayerClass:Rogue]
+Silent rogues are dangerous ones.
+
+[Idle:3:PlayerClass:Rogue]
+Speak, rogue, before I count my coins.
+
+[Idle:1:PlayerClass:Acrobat]
+Balancing your thoughts, acrobat?
+
+[Idle:2:PlayerClass:Acrobat]
+An acrobat with nothing to say?
+
+[Idle:3:PlayerClass:Acrobat]
+Leap into speech, acrobat.
+
+[Idle:1:PlayerClass:Thief]
+Looking for an opening, thief?
+
+[Idle:2:PlayerClass:Thief]
+Speak, thief. Quickly.
+
+[Idle:3:PlayerClass:Thief]
+Thieves don't usually dawdle.
+
+[Idle:1:PlayerClass:Assassin]
+Thinking about something sharp?
+
+[Idle:2:PlayerClass:Assassin]
+Your silence unsettles me, assassin.
+
+[Idle:3:PlayerClass:Assassin]
+Speak, before I imagine the worst.
+
+[Idle:1:PlayerClass:Monk]
+Meditating, monk?
+
+[Idle:2:PlayerClass:Monk]
+A monk's silence is a virtue. Not now.
+
+[Idle:3:PlayerClass:Monk]
+Speak, monk. Enough contemplation.
+
+[Idle:1:PlayerClass:Archer]
+Taking aim with your words, archer?
+
+[Idle:2:PlayerClass:Archer]
+Speak, archer. Draw and loose.
+
+[Idle:3:PlayerClass:Archer]
+Even an archer's aim has an end.
+
+[Idle:1:PlayerClass:Ranger]
+Tracking a thought, ranger?
+
+[Idle:2:PlayerClass:Ranger]
+Speak, ranger.
+
+[Idle:3:PlayerClass:Ranger]
+Rangers are used to silence. I am not.
+
+[Idle:1:PlayerClass:Barbarian]
+Out of words, barbarian?
+
+[Idle:2:PlayerClass:Barbarian]
+Barbarians usually shout. Speak.
+
+[Idle:3:PlayerClass:Barbarian]
+Grunt, at least, barbarian.
+
+[Idle:1:PlayerClass:Warrior]
+Speak, warrior.
+
+[Idle:2:PlayerClass:Warrior]
+A warrior who hesitates?
+
+[Idle:3:PlayerClass:Warrior]
+Speak, warrior, or draw steel.
+
+[Idle:1:PlayerClass:Knight]
+Speak, good knight.
+
+[Idle:2:PlayerClass:Knight]
+A knight should speak with honour.
+
+[Idle:3:PlayerClass:Knight]
+Speak, knight. Your silence dishonours you.
+
+[Idle:1:Busted]
+Well? Are you going to say something, or just stare again?
+You're quiet. Thinking about your manners, I hope.
+Speak up. And keep your eyes where they belong.
+Hm. Lost for words after that? Good.
+
+[Idle:2:Busted]
+Don't make me catch you twice.
+I remember what you did. Speak, and choose your words better.
+Your silence isn't helping you, after earlier.
+Are you sulking? You've no right to sulk.
+
+[Idle:3:Busted]
+You're not winning me back with silence.
+I've half a mind to call the guards over earlier.
+Speak, or I'll assume you're plotting another stare.
+Enough. I've lost patience with you twice now.
+
+[Idle:1:Tolerated]
+I let that look slide. Now say something.
+Well? Speak, now that you've looked your fill.
+Finished admiring? Then speak.
+You've a question, I hope, as well as eyes.
+
+[Idle:2:Tolerated]
+I let you look. I won't let you waste my day.
+You've had your glance. Now talk.
+Admiring is one thing. Silence is another.
+Speak, before I regret being so patient.
+
+[Idle:3:Tolerated]
+I was kind to you once. Don't push it.
+My tolerance has limits, and you've found them.
+Speak, or I'll take back my patience.
+Enough looking and enough silence.
+
+[Idle:1:Children]
+Hellooo?
+Are you gonna say something?
+What? What do you want?
+You're weird. Say something.
+Um... hi?
+Are you a statue?
+
+[Idle:2:Children]
+This is boring!
+Mum says it's rude to stare.
+I'm gonna count to ten. One... two...
+You talk slower than my granddad.
+Are you asleep with your eyes open?
+Say something or I'm going to play.
+
+[Idle:3:Children]
+Bo-ring!
+I'm telling my mum you're weird.
+Ugh. Grown-ups are so slow.
+You're not fun at all.
+Fine, don't talk then!
+Nyeh. I'm bored of you.
+
+[Idle:Refusing:1]
+Still here? I told you I've nothing to say.
+Are you deaf? I'm not talking to you.
+You can wait all day. I'm still not talking.
+Waiting won't change my answer.
+Go on, keep waiting. It won't help.
+Hmph. Still nothing for you.
+
+[Idle:Refusing:2]
+I said no. Silence won't change it.
+Do you plan to wait until I change my mind? You'll be waiting a long time.
+Your stubbornness is almost impressive.
+You're wasting your time and mine.
+I've made myself clear.
+Still? You're persistent, I'll give you that.
+
+[Idle:Refusing:3]
+I'm not talking to you. Not now, not later.
+You can wait until the moons fall. My answer is the same.
+Enough. I have nothing for you.
+Stop hovering. It's not working.
+Find someone else to bother.
+My mind is made up.
+
+[Idle:Refusing:1:Social:Nobility]
+You remain? How tiresome.
+I have nothing to say to you. Still.
+
+[Idle:Refusing:2:Social:Nobility]
+Your persistence is vulgar.
+I do not converse with the likes of you.
+
+[Idle:Refusing:3:Social:Nobility]
+Your presence is an imposition.
+I will not dignify this with words.
+
+[Idle:Refusing:1:Social:Merchants]
+No deal, friend. Not today.
+My answer hasn't changed.
+
+[Idle:Refusing:2:Social:Merchants]
+I'm not trading words or wares with you.
+Waiting won't lower my price. There is no price.
+
+[Idle:Refusing:3:Social:Merchants]
+You're scaring off my better customers.
+Still no. Find another trader.
+
+[Idle:Refusing:1:Social:Underworld]
+I don't know you. Keep it that way.
+Still here? Bad idea.
+
+[Idle:Refusing:2:Social:Underworld]
+Lingering gets folk noticed, and not kindly.
+Walk away while it's still your idea.
+
+[Idle:Refusing:3:Social:Underworld]
+You're pushing your luck, friend.
+Last time I'll say it: nothing for you.
+
+[Idle:Refusing:1:Temple]
+The gods hear you, child. I will not, today.
+I have nothing for you. Pray elsewhere.
+
+[Idle:Refusing:2:Temple]
+Waiting will not move me, nor the gods.
+Patience is a virtue. Use it elsewhere.
+
+[Idle:Refusing:3:Temple]
+My answer stands, as the gods are my witness.
+I will pray for your patience. Not mine.
+
+[Idle:Refusing:1:Royal]
+The crown has spoken. It has nothing for you.
+You remain? Bold.
+
+[Idle:Refusing:2:Royal]
+Your lingering is noted, and not kindly.
+The crown does not reverse itself for the silent.
+
+[Idle:Refusing:3:Royal]
+Another moment and the guards will be curious.
+The crown's patience has an end, and you have found it.
+
+[Idle:Refusing:1:RedLantern]
+Not for you, love. Not today.
+Waiting won't make me cheaper or kinder.
+
+[Idle:Refusing:2:RedLantern]
+I've said no, sweetheart. That's the end of it.
+You're putting off the paying customers, love.
+
+[Idle:Refusing:3:RedLantern]
+Find another lantern, love.
+My answer's still no. Run along.
+
+[Idle:Lower:Neutral:1]
+Your staring is getting a little uncomfortable.
+My face is up here, when you're ready to talk.
+Something interesting down there?
+Ahem. Did you have a question?
+You've gone very quiet. And very interested.
+Hello? Up here.
+
+[Idle:Lower:Neutral:2]
+Are you going to say anything, or just keep looking?
+This is becoming rather awkward.
+I'd prefer you talked to my face.
+You could at least pretend to be listening.
+Staring and silence. Not a charming combination.
+I'm starting to feel like an exhibit.
+
+[Idle:Lower:Neutral:3]
+Either speak or stop staring. Preferably both.
+I've had about enough of this silent ogling.
+I'm not a painting, you know.
+Eyes up and words out, if you please.
+This is getting very uncomfortable.
+I didn't agree to be stared at in silence.
+
+[Idle:Lower:Angry:1]
+What are you staring at?
+Something to say, or just gawking?
+Eyes up. And speak.
+Do you mind?
+
+[Idle:Lower:Angry:2]
+Keep staring and see what happens.
+Gawking won't get you anywhere with me.
+I don't like being looked at like that.
+Your silence and your eyes are both offensive.
+
+[Idle:Lower:Angry:3]
+One more moment of that and you'll regret it.
+Stop. Staring. Now.
+I've had enough of your leering.
+You're asking for trouble, looking at me like that.
+
+[Idle:Lower:Happy:1]
+Like what you see? Then say something.
+Lost for words? I'll take that as a compliment.
+Hm, you're quiet. And very attentive.
+Admiring the view, friend?
+
+[Idle:Lower:Happy:2]
+Flattering, but I'd like a word too.
+I don't mind the looking. I'd like some talking too.
+You're sweet. Silent, but sweet.
+Come now, my face has things to say as well.
+
+[Idle:Lower:Happy:3]
+All right, friend, I'm flattered. Now speak!
+You can look and talk at the same time, you know.
+Haha. You really are speechless, aren't you?
+I'm blushing. Say something before I melt.
+
+[Idle:Lower:1:Look:Breasts]
+Is my chest that interesting?
+You seem quite taken with my chest.
+My chest isn't going to answer you.
+
+[Idle:Lower:2:Look:Breasts]
+Still staring at my chest? Say something.
+My chest has nothing to add. I might.
+I'm right here, above my chest.
+
+[Idle:Lower:3:Look:Breasts]
+Enough staring at my chest.
+My chest is not a conversation partner.
+Stop gawking at my chest and speak.
+
+[Idle:Lower:1:Look:Butt]
+Is my backside that interesting?
+You seem quite taken with my backside.
+My backside isn't going to answer you.
+
+[Idle:Lower:2:Look:Butt]
+Still staring at my backside? Say something.
+My backside has nothing to add. I might.
+I'm right here, above my backside.
+
+[Idle:Lower:3:Look:Butt]
+Enough staring at my backside.
+My backside is not a conversation partner.
+Stop gawking at my backside and speak.
+
+[Idle:Lower:1:Look:Crotch]
+That's rather low for a conversation.
+Looking somewhere specific?
+My face is a good deal higher than that.
+
+[Idle:Lower:2:Look:Crotch]
+You've found a very low spot to stare at.
+Eyes up. Much further up.
+I'd rather you looked me in the eye.
+
+[Idle:Lower:3:Look:Crotch]
+That's quite enough staring down there.
+Up. Your eyes. Now.
+You've no shame at all, have you?
+
+[Idle:Lower:1:Look:Multi]
+You're taking quite the tour.
+Looking everywhere but my face, I see.
+Find something interesting yet?
+
+[Idle:Lower:2:Look:Multi]
+The tour's over. Say something.
+Your eyes wander more than a lost pilgrim.
+I'm more than a sight to see.
+
+[Idle:Lower:3:Look:Multi]
+Stop roaming and start talking.
+Enough sightseeing.
+My face. Words. Now.
+
+[Idle:Lower:1:Cloth:Clothed]
+I'm fully dressed, and you're still staring.
+Imagining something, are we?
+Clothes and all, I see you looking.
+
+[Idle:Lower:2:Cloth:Clothed]
+Staring won't make the clothes vanish.
+You look like you're trying to see through cloth.
+I'm decent. Your stare isn't.
+
+[Idle:Lower:3:Cloth:Clothed]
+Stop undressing me with your eyes.
+Enough. I'm clothed, and you're shameless.
+Speak, and stop imagining things.
+
+[Idle:Lower:1:Cloth:Bare]
+I know I'm not dressed. You needn't stare in silence.
+Yes, yes, no clothes. Now say something.
+Seen enough yet?
+
+[Idle:Lower:2:Cloth:Bare]
+You're not even pretending not to stare.
+Being bare doesn't make me a curiosity.
+Say something, before I feel more exposed than I am.
+
+[Idle:Lower:3:Cloth:Bare]
+Enough. Bare or not, I'm a person.
+I'm done being looked at like that.
+Talk to me, not my skin.
+
+[Idle:Lower:1:Cloth:Covering]
+Please, I'm covering as best I can.
+Could you look elsewhere? I'm trying here.
+This is embarrassing enough without the silence.
+
+[Idle:Lower:2:Cloth:Covering]
+You can see I'm trying to cover up.
+Please, say something, or look away.
+My arms are getting tired, and you're no help.
+
+[Idle:Lower:3:Cloth:Covering]
+Have some decency. Look away or talk.
+I can't cover more than this.
+Please. This is mortifying.
+
+[Idle:Lower:1:Cloth:Exposed]
+I dressed boldly, not for silent staring.
+A revealing outfit isn't an invitation to gawk.
+Say something, now that you've looked.
+
+[Idle:Lower:2:Cloth:Exposed]
+I chose this outfit. I didn't choose this silence.
+Still staring at the outfit? Talk.
+Bold clothes, bolder stare. Speak.
+
+[Idle:Lower:3:Cloth:Exposed]
+Enough gawking at my clothes.
+My outfit is not the conversation.
+Talk, or stop staring at what I'm wearing.
+
+[Idle:Lower:1:Cloth:Breasts:Clothed]
+You're staring at my chest, covered as it is. Say something.
+My chest, covered as it is, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Breasts:Clothed]
+Still on my chest? I'm up here.
+My chest, even covered, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Breasts:Clothed]
+Enough staring at my chest.
+Stop gawking at my chest, even covered, and speak.
+
+[Idle:Lower:1:Cloth:Breasts:Bare]
+You're staring at my chest, bare as it is. Say something.
+My chest, bare as it is, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Breasts:Bare]
+Still on my chest? I'm up here.
+My chest, bare or not, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Breasts:Bare]
+Enough staring at my chest.
+Stop gawking at my chest, bare or not, and speak.
+
+[Idle:Lower:1:Cloth:Breasts:Covering]
+You're staring at my chest, that I'm covering. Say something.
+My chest, that I'm covering, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Breasts:Covering]
+Still on my chest? I'm up here.
+My chest, covered as best I can, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Breasts:Covering]
+Enough staring at my chest.
+Stop gawking at my chest, covered as best I can, and speak.
+
+[Idle:Lower:1:Cloth:Breasts:Exposed]
+You're staring at my chest, in this outfit. Say something.
+My chest, in this outfit, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Breasts:Exposed]
+Still on my chest? I'm up here.
+My chest, dressed like this, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Breasts:Exposed]
+Enough staring at my chest.
+Stop gawking at my chest, dressed like this, and speak.
+
+[Idle:Lower:1:Cloth:Butt:Clothed]
+You're staring at my backside, covered as it is. Say something.
+My backside, covered as it is, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Butt:Clothed]
+Still on my backside? I'm up here.
+My backside, even covered, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Butt:Clothed]
+Enough staring at my backside.
+Stop gawking at my backside, even covered, and speak.
+
+[Idle:Lower:1:Cloth:Butt:Bare]
+You're staring at my backside, bare as it is. Say something.
+My backside, bare as it is, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Butt:Bare]
+Still on my backside? I'm up here.
+My backside, bare or not, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Butt:Bare]
+Enough staring at my backside.
+Stop gawking at my backside, bare or not, and speak.
+
+[Idle:Lower:1:Cloth:Butt:Covering]
+You're staring at my backside, that I'm covering. Say something.
+My backside, that I'm covering, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Butt:Covering]
+Still on my backside? I'm up here.
+My backside, covered as best I can, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Butt:Covering]
+Enough staring at my backside.
+Stop gawking at my backside, covered as best I can, and speak.
+
+[Idle:Lower:1:Cloth:Butt:Exposed]
+You're staring at my backside, in this outfit. Say something.
+My backside, in this outfit, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Butt:Exposed]
+Still on my backside? I'm up here.
+My backside, dressed like this, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Butt:Exposed]
+Enough staring at my backside.
+Stop gawking at my backside, dressed like this, and speak.
+
+[Idle:Lower:1:Cloth:Crotch:Clothed]
+You're staring at what lies below my belt, covered as it is. Say something.
+What lies below my belt, covered as it is, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Crotch:Clothed]
+Still on what lies below my belt? I'm up here.
+What lies below my belt, even covered, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Crotch:Clothed]
+Enough staring at what lies below my belt.
+Stop gawking at what lies below my belt, even covered, and speak.
+
+[Idle:Lower:1:Cloth:Crotch:Bare]
+You're staring at what lies below my belt, bare as it is. Say something.
+What lies below my belt, bare as it is, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Crotch:Bare]
+Still on what lies below my belt? I'm up here.
+What lies below my belt, bare or not, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Crotch:Bare]
+Enough staring at what lies below my belt.
+Stop gawking at what lies below my belt, bare or not, and speak.
+
+[Idle:Lower:1:Cloth:Crotch:Covering]
+You're staring at what lies below my belt, that I'm covering. Say something.
+What lies below my belt, that I'm covering, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Crotch:Covering]
+Still on what lies below my belt? I'm up here.
+What lies below my belt, covered as best I can, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Crotch:Covering]
+Enough staring at what lies below my belt.
+Stop gawking at what lies below my belt, covered as best I can, and speak.
+
+[Idle:Lower:1:Cloth:Crotch:Exposed]
+You're staring at what lies below my belt, in this outfit. Say something.
+What lies below my belt, in this outfit, isn't the one you're talking to.
+
+[Idle:Lower:2:Cloth:Crotch:Exposed]
+Still on what lies below my belt? I'm up here.
+What lies below my belt, dressed like this, has nothing to say to you.
+
+[Idle:Lower:3:Cloth:Crotch:Exposed]
+Enough staring at what lies below my belt.
+Stop gawking at what lies below my belt, dressed like this, and speak.
+
+[Idle:Lower:1:Cloth:Exposed:Lewd]
+Like what you see? You could always say so.
+Speechless? I have that effect.
+Take your time. I'll just stay right here, looking lovely.
+Mm. Your silence says plenty.
+
+[Idle:Lower:2:Cloth:Exposed:Lewd]
+Staring's free, love. Talking's free too. Try it.
+You're drooling a little, sweetheart.
+Are you going to make an offer, or just admire?
+I can feel your eyes. Use your tongue as well.
+
+[Idle:Lower:3:Cloth:Exposed:Lewd]
+All look and no talk. Shame.
+Love, a silent admirer pays nothing and gets nothing.
+Make up your mind, darling. Words or coin.
+I'm flattered, but I'm not a statue in a garden.
+
+[Idle:Lower:1:Cloth:Exposed:Lewd:Warm]
+Lost for words? You're sweet.
+Look as long as you like, love. Then say hello.
+I like it when you look at me like that.
+
+[Idle:Lower:2:Cloth:Exposed:Lewd:Warm]
+You're adorable when you're speechless.
+Say something sweet, love. I'm waiting.
+I'm all yours. Say the word.
+
+[Idle:Lower:3:Cloth:Exposed:Lewd:Warm]
+Love, you're making me blush. Speak!
+Come on, love, tell me what you're thinking.
+I can't wait all night, love. Well. I could.
+
+[Idle:Lower:1:Cloth:Breasts:Exposed:Lewd]
+Enjoying my chest, love? Say so.
+My chest has you tongue-tied, hm?
+
+[Idle:Lower:2:Cloth:Breasts:Exposed:Lewd]
+You've been staring at my chest a while. Make an offer.
+My chest is lovely, I know. Use your words.
+
+[Idle:Lower:3:Cloth:Breasts:Exposed:Lewd]
+Love, my chest won't do the talking for you.
+All eyes on my chest, and not a word. Shame.
+
+[Idle:Lower:1:Cloth:Breasts:Exposed:Lewd:Warm]
+You like my chest, love? I like that you like it.
+
+[Idle:Lower:2:Cloth:Breasts:Exposed:Lewd:Warm]
+Tell me what you think of my chest, love.
+
+[Idle:Lower:3:Cloth:Breasts:Exposed:Lewd:Warm]
+Speak, love. My chest and I are waiting.
+
+[Idle:Lower:1:Cloth:Butt:Exposed:Lewd]
+Enjoying my backside, love? Say so.
+My backside has you tongue-tied, hm?
+
+[Idle:Lower:2:Cloth:Butt:Exposed:Lewd]
+You've been staring at my backside a while. Make an offer.
+My backside is lovely, I know. Use your words.
+
+[Idle:Lower:3:Cloth:Butt:Exposed:Lewd]
+Love, my backside won't do the talking for you.
+All eyes on my backside, and not a word. Shame.
+
+[Idle:Lower:1:Cloth:Butt:Exposed:Lewd:Warm]
+You like my backside, love? I like that you like it.
+
+[Idle:Lower:2:Cloth:Butt:Exposed:Lewd:Warm]
+Tell me what you think of my backside, love.
+
+[Idle:Lower:3:Cloth:Butt:Exposed:Lewd:Warm]
+Speak, love. My backside and I are waiting.
+
+[Idle:Lower:1:Cloth:Crotch:Exposed:Lewd]
+Enjoying what lies below my belt, love? Say so.
+What lies below my belt has you tongue-tied, hm?
+
+[Idle:Lower:2:Cloth:Crotch:Exposed:Lewd]
+You've been staring at what lies below my belt a while. Make an offer.
+What lies below my belt is lovely, I know. Use your words.
+
+[Idle:Lower:3:Cloth:Crotch:Exposed:Lewd]
+Love, what lies below my belt won't do the talking for you.
+All eyes on what lies below my belt, and not a word. Shame.
+
+[Idle:Lower:1:Cloth:Crotch:Exposed:Lewd:Warm]
+You like what lies below my belt, love? I like that you like it.
+
+[Idle:Lower:2:Cloth:Crotch:Exposed:Lewd:Warm]
+Tell me what you think of what lies below my belt, love.
+
+[Idle:Lower:3:Cloth:Crotch:Exposed:Lewd:Warm]
+Speak, love. What lies below my belt and I are waiting.
+
+[Idle:Lower:1:Cloth:Bare:Lewd]
+Like what you see? You could always say so.
+Speechless? I have that effect.
+Take your time. I'll just stay right here, looking lovely.
+Mm. Your silence says plenty.
+
+[Idle:Lower:2:Cloth:Bare:Lewd]
+Staring's free, love. Talking's free too. Try it.
+You're drooling a little, sweetheart.
+Are you going to make an offer, or just admire?
+I can feel your eyes. Use your tongue as well.
+
+[Idle:Lower:3:Cloth:Bare:Lewd]
+All look and no talk. Shame.
+Love, a silent admirer pays nothing and gets nothing.
+Make up your mind, darling. Words or coin.
+I'm flattered, but I'm not a statue in a garden.
+
+[Idle:Lower:1:Cloth:Bare:Lewd:Warm]
+Lost for words? You're sweet.
+Look as long as you like, love. Then say hello.
+I like it when you look at me like that.
+
+[Idle:Lower:2:Cloth:Bare:Lewd:Warm]
+You're adorable when you're speechless.
+Say something sweet, love. I'm waiting.
+I'm all yours. Say the word.
+
+[Idle:Lower:3:Cloth:Bare:Lewd:Warm]
+Love, you're making me blush. Speak!
+Come on, love, tell me what you're thinking.
+I can't wait all night, love. Well. I could.
+
+[Idle:Lower:1:Cloth:Breasts:Bare:Lewd]
+Enjoying my chest, love? Say so.
+My chest has you tongue-tied, hm?
+
+[Idle:Lower:2:Cloth:Breasts:Bare:Lewd]
+You've been staring at my chest a while. Make an offer.
+My chest is lovely, I know. Use your words.
+
+[Idle:Lower:3:Cloth:Breasts:Bare:Lewd]
+Love, my chest won't do the talking for you.
+All eyes on my chest, and not a word. Shame.
+
+[Idle:Lower:1:Cloth:Breasts:Bare:Lewd:Warm]
+You like my chest, love? I like that you like it.
+
+[Idle:Lower:2:Cloth:Breasts:Bare:Lewd:Warm]
+Tell me what you think of my chest, love.
+
+[Idle:Lower:3:Cloth:Breasts:Bare:Lewd:Warm]
+Speak, love. My chest and I are waiting.
+
+[Idle:Lower:1:Cloth:Butt:Bare:Lewd]
+Enjoying my backside, love? Say so.
+My backside has you tongue-tied, hm?
+
+[Idle:Lower:2:Cloth:Butt:Bare:Lewd]
+You've been staring at my backside a while. Make an offer.
+My backside is lovely, I know. Use your words.
+
+[Idle:Lower:3:Cloth:Butt:Bare:Lewd]
+Love, my backside won't do the talking for you.
+All eyes on my backside, and not a word. Shame.
+
+[Idle:Lower:1:Cloth:Butt:Bare:Lewd:Warm]
+You like my backside, love? I like that you like it.
+
+[Idle:Lower:2:Cloth:Butt:Bare:Lewd:Warm]
+Tell me what you think of my backside, love.
+
+[Idle:Lower:3:Cloth:Butt:Bare:Lewd:Warm]
+Speak, love. My backside and I are waiting.
+
+[Idle:Lower:1:Cloth:Crotch:Bare:Lewd]
+Enjoying what lies below my belt, love? Say so.
+What lies below my belt has you tongue-tied, hm?
+
+[Idle:Lower:2:Cloth:Crotch:Bare:Lewd]
+You've been staring at what lies below my belt a while. Make an offer.
+What lies below my belt is lovely, I know. Use your words.
+
+[Idle:Lower:3:Cloth:Crotch:Bare:Lewd]
+Love, what lies below my belt won't do the talking for you.
+All eyes on what lies below my belt, and not a word. Shame.
+
+[Idle:Lower:1:Cloth:Crotch:Bare:Lewd:Warm]
+You like what lies below my belt, love? I like that you like it.
+
+[Idle:Lower:2:Cloth:Crotch:Bare:Lewd:Warm]
+Tell me what you think of what lies below my belt, love.
+
+[Idle:Lower:3:Cloth:Crotch:Bare:Lewd:Warm]
+Speak, love. What lies below my belt and I are waiting.
+
+[Idle:Lower:1:Busted]
+Staring again, after earlier? Really?
+Didn't I already warn you once today?
+You haven't learned, have you?
+
+[Idle:Lower:2:Busted]
+You're pushing your luck, after earlier.
+I remember the last time. Don't make it twice.
+Silence and staring again. You're impossible.
+
+[Idle:Lower:3:Busted]
+This is the last time I'll tolerate this from you.
+Twice in one day. You've a death wish.
+Look up and speak, or regret it.
+
+[Idle:Lower:1:Tolerated]
+I let you look earlier. Don't make a habit of it.
+You've had your glance. Words now.
+Still looking? Fine. But speak.
+
+[Idle:Lower:2:Tolerated]
+My patience with your eyes is wearing thin.
+I tolerated it once. Don't push.
+Enough looking for one talk, don't you think?
+
+[Idle:Lower:3:Tolerated]
+I've been generous. That's ending.
+Look up and talk, or this kindness ends.
+My tolerance has found its limit.
+
+[Idle:Lower:1:RedLantern]
+Window shopping, love? Say something.
+Looking's free, love. Talking's free too.
+
+[Idle:Lower:2:RedLantern]
+You're running up a tab with those eyes, love.
+A silent admirer. How rare and how cheap.
+
+[Idle:Lower:3:RedLantern]
+Love, either pay for the view or move your eyes.
+I'm not a free show forever, sweetheart.
+
+[Idle:Lower:1:Dibella]
+Admiring the goddess's work? Lovely. Now speak.
+Beauty leaves you speechless? Dibella understands.
+
+[Idle:Lower:2:Dibella]
+Dibella loves admirers, but she loves conversation too.
+Lost in beauty, darling? Find your words.
+
+[Idle:Lower:3:Dibella]
+Darling, even Dibella would want a word by now.
+Come, darling, speak. Beauty can wait.
+
+[Idle:Lower:1:Mara]
+Oh... please, could you look up? This is embarrassing.
+I... um... did you have a question?
+
+[Idle:Lower:2:Mara]
+Please, I'm so flustered. Say something.
+Oh dear. I don't know where to look.
+
+[Idle:Lower:3:Mara]
+Please, I beg you, look at my face.
+I'm going red as a rose. Please speak.
+
+[Idle:Lower:1:Noble]
+You stare at your betters in silence? Insolent.
+Eyes up. You address nobility.
+
+[Idle:Lower:2:Noble]
+Such impertinence. Speak, or avert your gaze.
+I am not here for your amusement.
+
+[Idle:Lower:3:Noble]
+Enough of this vulgar staring.
+Your conduct is intolerable.
+
+[Idle:Lower:1:Royal]
+You stare at the crown? Speak, subject.
+Eyes up. You stand before royalty.
+
+[Idle:Lower:2:Royal]
+The crown does not tolerate silent gawking.
+Mind your eyes before the throne.
+
+[Idle:Lower:3:Royal]
+One more moment of this and the guards will intervene.
+Enough. Look your sovereign in the eye.
+
+[Idle:Lower:1:Temple]
+The gods see where your eyes wander.
+Child, look up and speak.
+
+[Idle:Lower:2:Temple]
+This is no way to regard a servant of the gods.
+The faithful deserve better than silent stares.
+
+[Idle:Lower:3:Temple]
+Enough. The gods are watching you.
+Eyes up, in the gods' name.
+
+[Idle:Lower:1:Sly]
+Eyes wandering? So do hands, sometimes. Careful.
+Noticed your eyes. Noticed your silence. Speak.
+
+[Idle:Lower:2:Sly]
+I see where you're looking. Speak, or I'll start wondering why.
+Silent staring makes folk nervous. Me especially.
+
+[Idle:Lower:3:Sly]
+Keep staring and you'll find out how quick I am.
+Last chance to look up and talk.
+
+[Idle:Lower:1:Gender:Male]
+Eyes up, friend. I'm a man, not a statue.
+Something to say, or just staring?
+
+[Idle:Lower:2:Gender:Male]
+I've broken noses for less staring.
+Look a man in the eye when you talk to him.
+
+[Idle:Lower:3:Gender:Male]
+Enough gawking, friend.
+Look up, or I'll make you.
+
+[Idle:Lower:1:Gender:Female]
+Eyes up, please. I'm a lady, not a curiosity.
+Something to say, or just looking?
+
+[Idle:Lower:2:Gender:Female]
+My face is up here. As every lady says.
+Do you stare at every woman like this?
+
+[Idle:Lower:3:Gender:Female]
+Enough staring. Some manners, please.
+Look me in the eye, or look elsewhere.
+
+[Idle:Lower:1:FightersGuild]
+Eyes up, %race. I'm not a sparring dummy.
+Staring at me won't win you a fight.
+
+[Idle:Lower:2:FightersGuild]
+Keep looking and we'll have a fight instead of a talk.
+I don't like being sized up in silence.
+
+[Idle:Lower:3:FightersGuild]
+Eyes up, or I'll put them up for you.
+Enough. Speak or square up.
+
+[Idle:Lower:1:MagesGuild]
+Studying me? I'm not a specimen.
+Your eyes wander more than your thoughts, apparently.
+
+[Idle:Lower:2:MagesGuild]
+I could freeze those eyes in place, you know.
+I'm a mage, not an exhibit.
+
+[Idle:Lower:3:MagesGuild]
+Look up and speak, or I'll cast something unpleasant.
+Enough. My face is up here.
+
+[Idle:Lower:1:KnightlyOrder]
+Eyes up. You address a knight.
+A knight is not to be gawked at.
+
+[Idle:Lower:2:KnightlyOrder]
+Your conduct is unbecoming.
+Mind your eyes, or I'll mind them for you.
+
+[Idle:Lower:3:KnightlyOrder]
+Enough. Honour demands better.
+Look me in the eye, or draw your blade.
+
+[Idle:Lower:1:DarkBrotherHood]
+Your eyes wander. Careful where.
+I notice everything. Including that.
+
+[Idle:Lower:2:DarkBrotherHood]
+Silent staring makes me curious. Curiosity is dangerous.
+You're making a mistake.
+
+[Idle:Lower:3:DarkBrotherHood]
+Look up. Now. While you still can.
+I'll not warn you twice.
+
+[Idle:Lower:1:Social:Commoners]
+Oi. Up here.
+Something you want, or just looking?
+
+[Idle:Lower:2:Social:Commoners]
+Stop gawking and say something.
+I'm plain folk, not a show.
+
+[Idle:Lower:3:Social:Commoners]
+Enough gawking.
+Look me in the face or go gawk elsewhere.
+
+[Idle:Lower:1:Social:Merchants]
+Looking for something? I'm not on sale.
+Nothing down there is for sale.
+
+[Idle:Lower:2:Social:Merchants]
+Browsing the wrong merchandise, friend.
+Staring won't get you a discount.
+
+[Idle:Lower:3:Social:Merchants]
+Buy something or stop gawking.
+Enough. Eyes up, and talk business.
+
+[Idle:Lower:1:Social:Scholars]
+My mind is up here.
+Studying something? Not me, I hope.
+
+[Idle:Lower:2:Social:Scholars]
+Your eyes are as idle as your tongue.
+I'm more than a body to look at.
+
+[Idle:Lower:3:Social:Scholars]
+Enough. My intellect is up here.
+Look up and ask something worthwhile.

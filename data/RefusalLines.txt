@@ -1,0 +1,2908 @@
+# Conversation Mode: lines an NPC says when they refuse to talk to you.
+# One line per row under a [Section]. Lines starting with # are ignored. Start a line with {in} or {out} to use it only indoors or outdoors.
+# (Also: Player, Lower and mod-faction sections further down.)
+# Sections: [Generic], [Gender:Male|Female], [Race:Breton|Redguard|Nord|DarkElf|HighElf|WoodElf|Khajiit|Argonian],
+#           [Race:Orc] (NPCs of Orsinium's factions; DORMANT for now, not used by the mod),
+#           [Social:Commoners|Merchants|Scholars|Nobility|Underworld],
+#           [Guild:FightersGuild|MagesGuild|HolyOrder|KnightlyOrder|ThievesGuild|DarkBrotherhood|Bards|Necromancers|Witches]
+# Repeated refusals from the same NPC use the [PressN:...] sections at the end (more annoyed each time).
+# The most specific sections that fit the NPC are picked more often (guild > social and race > gender > generic).
+# To change them without rebuilding the mod, copy this file to StreamingAssets/Mods/ConversationMode/RefusalLines.txt.
+
+[Generic]
+I've nothing to say to the likes of you.
+Move along, stranger. I've troubles enough without yours.
+Not today. Not tomorrow either, I'd wager.
+Find someone else to pester.
+I don't know you, and I'd rather keep it that way.
+Talk? To you? I think not.
+Whatever it is you want, the answer is no.
+Leave me be before I call the guard.
+I've no time for wanderers and their questions.
+Go on, off with you.
+
+[Gender:Male]
+I've a wife waiting and no patience for strangers.
+Spare me your chatter, friend. I'm not in the mood.
+I'd sooner talk to my mule. At least he doesn't ask questions.
+Go and bother a man with more time on his hands.
+I don't trust a face I haven't seen before. Walk on.
+You want trouble? Keep talking. Otherwise, go.
+My father taught me to keep clear of your sort.
+I've work to do, and you're standing in the way of it.
+Not another word. I mean it.
+If you're looking for company, look elsewhere.
+
+[Gender:Female]
+I can look after myself, thank you. Now go.
+Do I look like I want company?
+My husband warned me about strangers like you.
+Keep your sweet words for someone foolish enough to want them.
+I've heard enough lies from travellers to last a lifetime.
+You're blocking my light. Move.
+If my brothers saw me talking to you, there'd be blood.
+I don't care what you're selling. I'm not buying.
+Take your questions elsewhere. I'm busy.
+Hmph. Some other time. Or never.
+
+[Race:Breton]
+A Breton knows a fool's errand when one walks up to her. Good day.
+I've spells to study and no time for idle chatter.
+Even the Direnni had better manners than you.
+{eject}High Rock has seen enough meddling outsiders. Begone.
+I'll not be drawn into your schemes. Not today.
+My grandmother had the sight, and she'd have warned me about you.
+Talk to the Daggerfall court if you want to be heard. Not to me.
+You've the look of trouble. I'd rather not find out what kind.
+Wayrest, Daggerfall, Sentinel... they're all the same to your kind, aren't they? Go.
+I'm a Breton, not a beggar. I don't need your coin or your company.
+
+[Race:Redguard]
+A Redguard does not waste words on strangers.
+Walk away while your sword arm still works.
+In Hammerfell we would have settled this with steel. Be grateful we are not in Hammerfell.
+The HoonDing guide you elsewhere. Far elsewhere.
+I have no quarrel with you. Keep it that way. Go.
+Sentinel taught me patience. You are testing it.
+My ancestors crossed an ocean. I will not cross words with you.
+Ask the Crowns or the Forebears. I am neither, and I am not interested.
+Your blade is poorly kept, and so are your manners.
+{eject}Leave, stranger. The desert has swallowed louder fools than you.
+
+[Race:Nord]
+Bah! Go and bother some soft southerner.
+In Skyrim we'd toss you in a snowbank for less.
+You've the stink of the south on you. Away with you.
+Our fathers would weep to see what passes for heroes these days.
+I've no mead for you, and no words either.
+{eject}Get out of my sight before I lose my temper.
+I don't talk to soft-bellies.
+Shor's bones, can't a Nord have a moment's peace?
+You want a fight, you'll get one. You want talk, you'll get nothing.
+Off with you. Kyne guide your feet far from here.
+
+[Race:DarkElf]
+N'wah. Leave before I forget my manners entirely.
+Your kind has never brought anything good to Morrowind. Or to me.
+I do not speak with outlanders. Go.
+The Tribunal watch over me. They do not watch over you.
+You are wasting my time, and time is the one thing I will not give you.
+Spare me the pleasantries. We both know you want something.
+Azura's light does not shine on fools. Move along.
+Go. Before I decide you are worth a curse.
+{eject}I have outlived better than you, and I will outlive you too. Leave.
+My family would be ashamed to see me talking to you.
+
+[Race:HighElf]
+How quaint. A lesser race seeking conversation. No.
+I've centuries of study ahead of me and no moment of it to spare for you.
+Summerset would never tolerate such impertinence.
+You will find no audience here. Withdraw.
+Your accent offends me. Your manners offend me more.
+Leave me to my thoughts. They are considerably better company.
+I do not converse with those I have not been introduced to.
+Try the temple. Perhaps the gods have more patience than I.
+{eject}The Aldmeri do not haggle, gossip or chatter. Begone.
+Go and amuse some human. They are easily amused.
+
+[Race:WoodElf]
+{out} The forest has better company than you. Go bother a tree.
+Y'ffre gave me a tongue for singing, not for talking to you.
+I've seen wolves with better manners.
+You walk like a cityborn, and you smell like one too. Off.
+Valenwood is far away, and so is my patience.
+Leave me be, or I'll put an arrow where your questions come from.
+Bosmer don't waste words on strangers. Or meat on them.
+Go on. Hop it. Quick as a squirrel, please.
+I'll talk when the Green Pact says I must. It doesn't say I must.
+Another tall folk with another tall tale. No thank you.
+
+[Race:Khajiit]
+This one has nothing to say to you.
+Khajiit does not like the look of you, friend. Walk away.
+You have no moon sugar? Then you have no conversation either.
+The moons are not in your favour today. Go.
+This one has heard enough promises from walkers like you.
+{eject}Your tail would twitch too, if you could see yourself. Leave.
+Khajiit is busy. Very busy. Too busy for you.
+The caravans would not trade with you. Neither will this one.
+Go away, before this one's claws grow impatient.
+May your road lead you elsewhere, warm sands and all that.
+
+[Race:Argonian]
+I do not wish to speak. Move on.
+The Hist did not ask for your opinion. Nor do I.
+Your words are like flies over the marsh. Annoying, and soon swatted.
+{eject}Leave. Before my scales mistake your face for a meal.
+I have swum through worse than you. Go away.
+Black Marsh has taught me to trust no one with warm blood.
+Hiss. There. That is all you will get from me.
+Find another to bother. I have nothing for you.
+{out} Some lizards bask in the sun. I'd rather bask without you.
+Shh. Go. Quietly, please.
+
+[Race:Orc]
+Orsinium has no need of you. Neither do I.
+Hah! A soft-skin wants to chat. Go chat with a wall.
+{eject}Malacath curse your tongue. Leave.
+I'd break your arm, but it'd be a waste of a good afternoon.
+You think because I'm an Orc I want to talk? Think again.
+Gortwog has better things for me to do than listen to you.
+Walk away while your legs still carry you.
+Bring me a worthy blade, then maybe we talk. Until then, nothing.
+I've seen goats with more sense than you.
+Grr. Go.
+
+[Social:Commoners]
+Me? Talk to the likes of you? Ha! No.
+I've chickens to feed and no time for questions.
+You've got a lord's boots and a beggar's manners. Clear off.
+My back aches, my feet ache, and now my head aches. Go.
+I'm just a simple farmer. I don't know nothing, and I'm not saying it twice.
+The tax collector was here yesterday. I've nothing left, not even words.
+Away with you. Honest folk have work to do.
+Me help you? Hahaha. Not likely.
+I don't meddle in the business of travellers. Keeps me alive.
+Ask someone else. Anyone will talk to you.
+
+[Social:Merchants]
+If you're not buying, you're wasting my time. Good day.
+No credit, no conversation. Off you go.
+Time is coin, stranger, and you've spent all of mine.
+Try the market down the road. I'm sure they're desperate.
+Last traveller like you left without paying. Not again.
+I don't haggle with strangers, and I don't chat with them either.
+Come back when your purse is heavier and your mouth is shut.
+Business only. And we have no business.
+I've my accounts to mind and you're not in them.
+Not to you. Not today.
+
+[Social:Scholars]
+I doubt you could follow my reasoning. Run along.
+Read a book. Several, in fact. Then perhaps we may speak.
+Your questions are tiresome, and probably misspelled.
+I've manuscripts to copy and no ink to spare on you.
+No, no, no. Interruptions are the bane of scholarship.
+I've no interest in your adventures. They are rarely accurate anyway.
+Come back when you have a question worth answering.
+Silence, please. Some of us are trying to think.
+Please. I am pondering something important.
+Go and ask a scholar who has the patience.
+
+[Social:Nobility]
+{eject}Do you know who I am? Clearly not. Leave.
+{out} One does not simply address nobility in the street.
+My steward handles petitioners. You may go and find him.
+Guards! Ah, never mind. Simply go away.
+I don't recall inviting you into my presence.
+Your boots are muddy and your manners muddier. Withdraw.
+The court is open on the first of the month. Try then. Or never.
+I have estates to manage and you are not one of them.
+How dreadfully tiresome. Somebody remove this person.
+Bow if you must, then go.
+
+[Social:Underworld]
+You didn't see me, and I didn't see you. Keep walking.
+Wrong person to ask, friend. Wrong person entirely.
+Questions get people hurt in this part of town.
+You've got the look of a snitch. Beat it.
+Not here. Not now. Not with you.
+Keep your voice down and your feet moving.
+I don't know you, and you'd better not know me.
+The walls have ears, and I'd rather they didn't hear you.
+You want to keep your purse? Stop talking to strangers.
+Shove off before someone decides you're worth robbing.
+
+[Guild:FightersGuild]
+I train with blades, not with words. Go.
+If you want to talk, join the Guild first. If you want to fight, I'm ready.
+Contracts go through the guildmaster. Not through me.
+I've seen your kind before. All talk, no steel.
+Out of my way. I've a bandit camp to clear before nightfall.
+Guild business is guild business. Yours is your own.
+Come back when you've earned a few scars.
+I don't share my contracts, and I don't share my time.
+Sharpen your sword and your manners, then try again.
+The Guild hears out members. You're not one. Move.
+
+[Guild:MagesGuild]
+Mind the wards, and mind your own business.
+The Guild does not answer the questions of non-members.
+You've the magical aptitude of a turnip. Good day.
+I've no time for the uninitiated.
+Do not touch anything. And do not speak to me.
+I'm afraid my spells are more interesting than you.
+If you value your eyebrows, you'll leave now.
+The Arch-Magister is a busy man, and so am I.
+I am concentrating on a delicate matter. One wrong word and we're both newts.
+Questions about magic? Seek a mage with time to spare. Questions about me? Don't.
+
+[Guild:HolyOrder]
+The gods will hear you. I, however, will not.
+Pray, traveller. Elsewhere.
+My devotions come first, and you are not among them.
+May the Divines grant you wisdom. And distance from me.
+I have no blessing for you today.
+The temple doors are open, but my ears are not.
+Arkay keeps the dead. You keep away from me.
+Mara teaches love, but she does not teach patience with fools.
+Stendarr forgive me, but go away.
+Pray for my attention. Perhaps then I shall listen.
+
+[Guild:KnightlyOrder]
+A knight does not explain himself to strangers.
+My oath binds me to my order, not to idle talk.
+Stand aside. I ride for my lord.
+I've no time to hear the complaints of commoners.
+Petition my order's master, if you dare.
+My sword serves the realm. My tongue serves no one.
+Speak of chivalry when you understand it. Until then, go.
+I have vows to keep, and conversation is not among them.
+You'll address me properly or not at all. I'd prefer not at all.
+Out of my way. Honour waits for no one.
+
+[Guild:ThievesGuild]
+I'm a respectable merchant. Nothing to say. Off.
+Keep your hands where I can see them, and your feet moving.
+You didn't hear about the Guild from me.
+Never heard of any thieves. Not round here.
+Whatever you're looking for, it fell off a cart. Not my cart.
+You're no friend of ours yet. Go and earn it.
+Got nothing for you. Except maybe a lighter purse, if you stay.
+Shady characters? Me? I'm insulted. Now leave.
+Some deals are made in the dark. This isn't one of them.
+Fence is closed. Come back never.
+
+[Guild:DarkBrotherhood]
+You do not want to know my business.
+Walk away, and perhaps you will keep walking for many years yet.
+Mephala weaves her webs, and you are not in mine. Go.
+I have a contract. You are not it. Yet.
+You talk too much. That is a dangerous habit.
+{eject}Leave. Some shadows are best left undisturbed.
+I don't speak to strangers. Strangers speak to Sithis.
+Your name is not on my list. Let us keep it that way.
+Quiet, now. Quiet is healthy.
+Go. And forget my face.
+
+[Guild:Bards]
+I've composed better company than you.
+Come back when you have a tale worth singing.
+Your face lacks the rhythm I need. Off with you.
+Not even the Wild Hunt could drag a verse out of me today.
+I'd write a ballad about you, but it would be very short.
+Hush. I'm working on a rhyme for "go away".
+A song for you? Not today, friend.
+My voice is tired, and so am I.
+I only sing for coin, and I only talk for more coin.
+Take your questions elsewhere. Anywhere is better than here.
+
+[Guild:Necromancers]
+The dead are better company than the living. Especially you.
+{eject}Leave, or I may find a use for you.
+Mannimarco's servants do not gossip.
+You are standing on a grave. Several, in fact. Move.
+I've a corpse waiting. It's less tiresome than you.
+The living are so very loud. Go.
+Bones do not ask questions. Be more like bones.
+Keep your blessings and your questions. I want neither.
+The King of Worms does not welcome visitors.
+{eject}Begone, before your shadow joins my collection.
+
+[Guild:Witches]
+The coven does not speak with outsiders.
+Mind the cauldron, and mind your step on the way out.
+I've hexes for strangers who ask too many questions.
+The moon is wrong for talking. Come back never.
+Go, before I turn your tongue into a toad's.
+Our mistress would not want you here. Nor do I.
+The herbs are drying, and so is my patience.
+Hircine's hounds have sharper noses than you, and better manners.
+{eject}Begone, or wake up with warts.
+Some secrets are kept in silence. This is one of them. Goodbye.
+
+# ---- Pressing: the same NPC refused you before (forgotten after 10 minutes).
+# [Press1:<section>] second refusal ... [Press4:<section>] fifth and later. Missing sections fall back to the tier below.
+
+[Press1:Generic]
+I said no. Did you not hear me?
+Still here? I gave you my answer.
+Asking twice won't change a thing.
+
+[Press1:Gender:Male]
+Look, friend, I already told you. Walk on.
+I don't repeat myself for strangers.
+Not interested. Same as a moment ago.
+
+[Press1:Gender:Female]
+I already said no. Kindly accept it.
+Persistence isn't charming, you know.
+The answer hasn't changed in the last minute.
+
+[Press1:Race:Breton]
+Really, I said no. Must we be tiresome about it?
+A Breton says a thing once. I already have.
+Your persistence would embarrass a Wayrest beggar.
+
+[Press1:Race:Redguard]
+I spoke plainly. Do not make me repeat it.
+A warrior listens the first time.
+You were answered. Honour that.
+
+[Press1:Race:Nord]
+Hah. Still here? I said no.
+You've got the stubbornness of a Nord. Not the charm.
+Go on. Find someone with a stronger stomach for your talk.
+
+[Press1:Race:DarkElf]
+I said no, outlander. You heard me.
+Repeating yourself doesn't make you less dull.
+Persistence. How very N'wah of you.
+
+[Press1:Race:HighElf]
+You were answered. Must I repeat myself for the slow?
+Your persistence is as tiresome as your accent.
+I've already spent more words on you than you deserve.
+
+[Press1:Race:WoodElf]
+{out} I already said no. The forest heard it, even if you didn't.
+Still here? Like a burr on my cloak.
+Shoo. Go on, shoo.
+
+[Press1:Race:Khajiit]
+Khajiit already said no. Twice is rude.
+This one does not like saying things twice.
+You are like a fly at the sugar, walker.
+
+[Press1:Race:Argonian]
+I said no. Hear it, warm-skin.
+Your words splash like rain on stone. Useless.
+Still you linger. Strange.
+
+[Press1:Race:Orc]
+Orc said no. You deaf?
+Still here, soft one? Strange.
+No means no. Even to you.
+
+[Press1:Social:Commoners]
+I told you, I've work to do.
+Look, I'm busy. Same as before.
+Please, just let me be.
+
+[Press1:Social:Merchants]
+As I said, I'm not doing business with you.
+My answer is the same, and it's still free.
+Time is coin, and you're wasting both.
+
+[Press1:Social:Scholars]
+I believe I made myself clear.
+Repetition is a poor teaching method. Please leave.
+As I said, I'm occupied with higher matters.
+
+[Press1:Social:Nobility]
+You were dismissed. Do you not understand dismissal?
+Our conversation, such as it was, is over.
+I do not speak twice to commoners.
+
+[Press1:Social:Underworld]
+Didn't you hear me the first time?
+Walk, friend. Walk away.
+I'm not talking. Not to you.
+
+[Press1:Guild:FightersGuild]
+I said I'm busy. Contracts don't fill themselves.
+No means no, even in the guild.
+You're still here? Strange.
+
+[Press1:Guild:MagesGuild]
+Please. My answer has not changed.
+You are interrupting a delicate enchantment.
+As I said, I'm occupied with a delicate matter.
+
+[Press1:Guild:HolyOrder]
+I said I cannot speak with you now.
+The gods are patient. I am trying to be.
+Please, child, accept my answer.
+
+[Press1:Guild:KnightlyOrder]
+I said no, and a knight's word is iron.
+You have your answer. Honour it.
+Persistence is a virtue in battle, not here.
+
+[Press1:Guild:ThievesGuild]
+Keep moving. I said no.
+You're making me look bad here.
+Quiet. People are watching.
+
+[Press1:Guild:DarkBrotherhood]
+I said no. You should listen better.
+You have no idea who you're pestering.
+Walk away. It's healthier.
+
+[Press1:Guild:Bards]
+My answer remains: no. Even in verse.
+You're interrupting my muse, again.
+As I said, I'm not in the mood. Please go.
+
+[Press1:Guild:Necromancers]
+I said no. The dead listen better than you.
+Interrupt me again and you'll regret it.
+Still here? How tiresome.
+
+[Press1:Guild:Witches]
+I said no, dearie. Off you go.
+The coven doesn't repeat itself.
+You were warned once.
+
+[Press2:Generic]
+You're starting to try my patience.
+How many times must I say it? Leave me be.
+Is there something wrong with your ears?
+
+[Press2:Gender:Male]
+You're wearing thin, and I've a short temper.
+Keep this up and we'll settle it with fists.
+Do I have to spell it out for you?
+
+[Press2:Gender:Female]
+You're making a nuisance of yourself.
+Do you follow every woman about like this?
+I've met stray dogs with better manners.
+
+[Press2:Race:Breton]
+Have you no sense of propriety at all?
+Bother me again and I'll hex your boots to your feet.
+Even a king's counsellor talks less than you.
+
+[Press2:Race:Redguard]
+You test my patience like a novice tests a blade.
+In Hammerfell we'd call this an insult.
+Keep this up and I'll show you the Way of the Sword.
+
+[Press2:Race:Nord]
+You're as welcome as a frost troll at a wedding.
+Shor's bones, you are a pest.
+Keep talking and I'll throw you in the snow.
+
+[Press2:Race:DarkElf]
+You are a fly buzzing at my ear.
+In Morrowind you'd have been flogged by now.
+Even a netch has more sense than to stay where it's not wanted.
+
+[Press2:Race:HighElf]
+How very like a lesser race, not to take a hint.
+Do they teach no manners in your province?
+You are beginning to genuinely bore me.
+
+[Press2:Race:WoodElf]
+You're as subtle as a bear in a beehive.
+Y'ffre give me patience with this one.
+I've chased off foxes with more cunning than you.
+
+[Press2:Race:Khajiit]
+Khajiit's tail is twitching. That is not a good sign.
+Pestering, pestering. Khajiit grows weary.
+This one has claws, you know. Sharp ones.
+
+[Press2:Race:Argonian]
+You are a mosquito, buzzing, buzzing.
+The Hist taught patience. You test it.
+My scales are bristling.
+
+[Press2:Race:Orc]
+You buzz like a fly round dung.
+Malacath hates whiners. So do I.
+Keep this up and I'll show you Orsinium manners.
+
+[Press2:Social:Commoners]
+You're keeping me from my bread, you know.
+I can't feed my children on idle chatter.
+My back aches and you won't stop yapping.
+
+[Press2:Social:Merchants]
+Every minute you stand here costs me a septim.
+Do I have to charge you for listening?
+You're making a spectacle. Go.
+
+[Press2:Social:Scholars]
+You've cost me an entire page of notes.
+I'm trying to concentrate!
+Do you have any idea how important my time is?
+
+[Press2:Social:Nobility]
+You are trying the patience of your betters.
+My steward handles nuisances like you.
+Do you know who you are pestering?
+
+[Press2:Social:Underworld]
+You're drawing eyes, and I don't like eyes.
+Keep this up and you'll find out what I do for coin.
+You're making yourself a problem.
+
+[Press2:Guild:FightersGuild]
+You're beginning to sound like a contract I'd turn down.
+I've trained recruits with more sense.
+Keep it up and I'll put you on the practice dummy rota.
+
+[Press2:Guild:MagesGuild]
+If this experiment fails, I'll know whom to blame.
+Do you have any idea how hard it is to keep this spell stable?
+You're beginning to resemble an unstable reagent.
+
+[Press2:Guild:HolyOrder]
+Even Stendarr's mercy has its limits.
+You test my vows of patience.
+I'll pray for you. Somewhere else.
+
+[Press2:Guild:KnightlyOrder]
+You test the patience of a sworn knight.
+Even squires know when to withdraw.
+Mind your manners, stranger.
+
+[Press2:Guild:ThievesGuild]
+You're drawing attention. Stop it.
+Keep this up and your purse will vanish.
+Do you want the guards to notice us?
+
+[Press2:Guild:DarkBrotherhood]
+Curious. Most people sense when they should leave.
+You're beginning to interest me. That's not good for you.
+I'm memorising your face.
+
+[Press2:Guild:Bards]
+You've made me lose my melody.
+Even a bad audience knows when to leave.
+I'll write a song about you. Not a flattering one.
+
+[Press2:Guild:Necromancers]
+You're beginning to look like a fine specimen.
+My servants grow restless at your voice.
+I could use another pair of hands. Yours, perhaps.
+
+[Press2:Guild:Witches]
+My familiar doesn't like you. Neither do I.
+Keep this up and you'll wake with warts.
+The moon is watching you misbehave.
+
+[Press3:Generic]
+Enough! I've no more words for you.
+Keep pestering me and you'll regret it.
+By the Nine, will you never go away?
+
+[Press3:Gender:Male]
+I'm warning you. Back off.
+My patience is gone. So should you be.
+Last time someone pestered me like this, they limped home.
+
+[Press3:Gender:Female]
+Leave me alone or I'll scream for the watch.
+I am losing what little patience I had left.
+One more step and you'll get a slap for it.
+
+[Press3:Race:Breton]
+I've cursed men for less than this.
+{eject}Leave, or I'll see your name in every inn's black book.
+My grandmother's spirit would blush at your manners.
+
+[Press3:Race:Redguard]
+My hand drifts to my hilt. Mind it.
+You shame yourself, and you shame me by staying.
+Tava's winds would carry you away if I asked.
+
+[Press3:Race:Nord]
+My axe has been bored lately. Keep it up.
+I've broken noses for less, soft-belly.
+You want a brawl? Because that's where this is going.
+
+[Press3:Race:DarkElf]
+Azura grant me patience, for you will not.
+My ancestors are whispering ugly things about you.
+Go away, before I remember my family's old customs.
+
+[Press3:Race:HighElf]
+I've reduced scholars to tears for less.
+My patience is ancient, and you've exhausted it.
+{eject}Leave, before I say something you'll remember all your short life.
+
+[Press3:Race:WoodElf]
+Keep it up and I'll use you for target practice.
+My bow string is getting itchy.
+You're lucky we're not in Valenwood. We have ways there.
+
+[Press3:Race:Khajiit]
+Khajiit is done being polite with you.
+Keep talking and this one will show you the claws.
+The moons frown on the rude. So does this one.
+
+[Press3:Race:Argonian]
+{eject}Leave, or I will lose my calm.
+In the marsh, pests are eaten.
+Your persistence is not admirable. It is annoying.
+
+[Press3:Race:Orc]
+My fists itch. Don't make me scratch them on your face.
+I've cracked skulls for less, milk-face.
+Go, before blood comes into it.
+
+[Press3:Social:Commoners]
+Leave me alone or I'll set the dog on you.
+Enough! I'm an honest worker, not your plaything.
+I'll fetch my brothers if you keep this up.
+
+[Press3:Social:Merchants]
+I'll raise my prices for you tenfold, I swear it.
+You're ruining my day's takings!
+{eject}Leave, or I'll have my guild bar you from every door.
+
+[Press3:Social:Scholars]
+If you don't leave, I'll lose my train of thought for good.
+You are an obstacle to scholarship itself.
+I'll write a treatise on your rudeness.
+
+[Press3:Social:Nobility]
+Persist and you'll find yourself in the stocks.
+I'll have my guards teach you some manners.
+My family has ruined better than you for less.
+
+[Press3:Social:Underworld]
+I know people who make problems disappear.
+One more word and you'll be checking your back every night.
+You're about to get yourself hurt.
+
+[Press3:Guild:FightersGuild]
+I've broken men for less pestering.
+Step back, or you'll be my next sparring partner.
+My shield arm is getting restless.
+
+[Press3:Guild:MagesGuild]
+My patience has a shorter duration than a Fortify spell.
+I'm sorely tempted to test a new curse.
+{eject}Leave, before I practise a paralysis spell on you.
+
+[Press3:Guild:HolyOrder]
+Your persistence borders on blasphemy.
+{eject}Leave, before I forget the virtue of tolerance.
+The gods watch you pestering a servant of the faith.
+
+[Press3:Guild:KnightlyOrder]
+Insult me again and I'll demand satisfaction.
+My oath restrains me. Barely.
+You stand on the edge of a duel.
+
+[Press3:Guild:ThievesGuild]
+You're about to find your pockets empty. All of them.
+I know where you sleep. Think on that.
+{eject}Leave, or you'll be the next mark.
+
+[Press3:Guild:DarkBrotherhood]
+{eject}Leave. Or someone may whisper your name soon.
+Sithis is patient. I am less so.
+Do you hear that? It's your heart. For now.
+
+[Press3:Guild:Bards]
+{eject}Leave, or I'll smash this lute on your head.
+My muse has fled thanks to you.
+I'll sing of your rudeness in every tavern in the Bay.
+
+[Press3:Guild:Necromancers]
+The grave is patient. I am not.
+{eject}Leave, before I bind your soul to a soul gem.
+Persist and you'll join my collection.
+
+[Press3:Guild:Witches]
+I'll curse your crops and your cattle both.
+Another word and I'll turn your milk sour forever.
+{eject}Leave, or you'll find hair in your bread for a year.
+
+[Press4:Generic]
+One more word and I'm calling the guard. I mean it.
+{eject}GET. OUT. OF. MY. SIGHT.
+Touch my sleeve again and you'll lose the hand.
+
+[Press4:Gender:Male]
+{in} That's it. Step outside and we'll see who's still talking.
+Go, before I put you through that wall.
+Say another word. I dare you.
+
+[Press4:Gender:Female]
+Guards! This one won't leave me be!
+Get away from me, you leech!
+Touch me and my brothers will hear of it. All six of them.
+
+[Press4:Race:Breton]
+{eject}Begone, or I'll set fire to your hair. Magically.
+I swear by Direnni stone, one more word and I'll ruin you.
+{eject}Out! Out of my sight, you witless lout!
+
+[Press4:Race:Redguard]
+Draw, or walk away. Those are your choices now.
+One more word and the sands will drink your blood.
+{eject}Leave now, dog, while you still can.
+
+[Press4:Race:Nord]
+Enough! By Ysmir, I'll split your skull!
+{eject}Out, before I make a rug of you!
+Last warning, whelp. Then it's fists.
+
+[Press4:Race:DarkElf]
+{eject}Leave, or I'll burn the grin off your face.
+{eject}Fetcher! Begone before I curse your bloodline!
+One more word and you'll be ash on the wind.
+
+[Press4:Race:HighElf]
+{eject}Begone, you insufferable creature!
+Another word and I'll have you turned to a toad.
+{eject}Out of my sight. NOW.
+
+[Press4:Race:WoodElf]
+One more word and I'll fill you with feathers.
+Away with you, or the Green Pact says nothing of eating rude strangers.
+Go! Before I put an arrow where you stand!
+
+[Press4:Race:Khajiit]
+Hssss! Go, before Khajiit forgets the law!
+Away! Or this one will make ribbons of your face!
+{eject}Khajiit will not say it again. Leave!
+
+[Press4:Race:Argonian]
+Go! Before I show you my teeth!
+Enough! The swamp would gladly take you.
+{out} Away, or I'll drag you into the marsh!
+
+[Press4:Race:Orc]
+{eject}Leave, or I'll break you in half!
+One more word and you eat your teeth!
+{eject}BY MALACATH, GET OUT!
+
+[Press4:Social:Commoners]
+Guard! Guard! This one's bothering me!
+Off with you before I take a shovel to you!
+Get away, you lunatic!
+
+[Press4:Social:Merchants]
+{eject}Out! Out before I have you thrown out!
+Guards! Thief! Well, near enough!
+Go, or I'll tell every merchant in the Bay you're a cheat!
+
+[Press4:Social:Scholars]
+{eject}OUT! I am trying to WORK!
+{eject}Leave, or I'll test my next spell on you!
+Get away from me before I hurl something heavy at you!
+
+[Press4:Social:Nobility]
+Guards! Remove this wretch from my presence!
+{eject}Begone, peasant, before I have you flogged!
+{eject}Get out! I'll see your name blacklisted from here to Daggerfall!
+
+[Press4:Social:Underworld]
+{eject}Get lost, before someone finds you floating in the harbour.
+Last warning. Next time it's a knife.
+{eject}Scram, or you'll wake up missing things. Like teeth.
+
+[Press4:Guild:FightersGuild]
+{eject}Out, before I knock you out!
+You want a fight? Because I'm about ready to give you one!
+Leave, or I'll toss you out of the way myself!
+
+[Press4:Guild:MagesGuild]
+{eject}Begone, or I'll turn you into a newt!
+{eject}Out! Before I set you alight!
+One more word and I'll silence you. Permanently, if need be.
+
+[Press4:Guild:HolyOrder]
+{eject}Begone, or I'll have you cast from this place!
+By Arkay, get away from me!
+Go, before the Divines strike you down. Or I do.
+
+[Press4:Guild:KnightlyOrder]
+Draw your weapon or leave, coward!
+{eject}Out of my sight before I forget chivalry!
+I'll cut you down where you stand!
+
+[Press4:Guild:ThievesGuild]
+{eject}Scram, before I lift your teeth with your coin!
+{eject}Get lost, or the Guild hears about you!
+Last chance. Walk away.
+
+[Press4:Guild:DarkBrotherhood]
+Go, before you wake up with a blade in your bed.
+One more word and the Void takes you.
+{eject}Leave. Now. You won't get another warning.
+
+[Press4:Guild:Bards]
+{eject}Begone, you tone-deaf pest!
+{eject}Out! Before I compose your dirge!
+Go, or I'll cut your tongue for my strings!
+
+[Press4:Guild:Necromancers]
+{eject}Get out, before I raise you as my thrall!
+One more word and you'll serve me forever!
+{eject}Begone, or your bones will serve me!
+
+[Press4:Guild:Witches]
+{eject}Begone, or I'll make you a frog!
+{eject}Out! Before I hex your tongue right out of your head!
+Away, or the coven boils you for supper!
+
+# ---- Lower portrait (the player is looking where they shouldn't). Used while Dynamic Portraits shows a _Low
+# portrait in a refusal. [Lower:<section>] first time, [PressN:Lower:<section>] when pressed. Missing ones fall back.
+
+[Lower:Generic]
+Excuse me?!
+What do you think you're doing?
+Hands to yourself!
+What is the meaning of this?
+Should I sit for a painter? It'd last longer.
+Ugh! Filthy lecher!
+My face is up here, stranger.
+Looking for something down there? You won't find a conversation.
+Eyes up, or move along.
+I can see exactly where you're staring.
+Have you no shame at all?
+
+[Lower:Gender:Male]
+Excuse me?! I'm talking to you, friend.
+What in Oblivion are you doing?
+Keep your hands to yourself, pal!
+What's the meaning of this, then?
+Want me to hire a portrait painter for you? It'd last longer.
+Ugh! Get away, you creeping louse!
+Oi. My face is up here, friend.
+Something interesting about my belt, is there?
+You're looking at a man like he's a side of beef. Stop.
+Eyes up, unless you want trouble.
+I don't know what you're after, but I'm not selling it.
+
+[Lower:Gender:Female]
+Excuse me?!
+What are you doing down there?!
+Hands to yourself!
+What is the meaning of this?!
+Shall I commission a portrait for you? It would last longer.
+Eww! Get away from me, you creep!
+My eyes are up here.
+Do you look at every woman like that, or am I special?
+I didn't come out today to be gawked at.
+Keep your eyes where they belong.
+You're not even trying to hide it, are you?
+
+[Lower:Race:Breton]
+Excuse me?! How dreadfully rude!
+And what exactly do you think you're doing?
+Hands to yourself, if you please!
+What is the meaning of this impertinence?
+Shall I sit for a court painter? It would last longer.
+{out} Ugh! A leering lout, in broad daylight!
+Really now. Is that how they raise you in your province? Eyes up.
+Even a Wayrest dockhand knows where to look.
+I can see your gaze wandering, you know.
+My face is the part that talks. Look at it.
+How terribly uncouth of you.
+
+[Lower:Race:Redguard]
+Excuse me?!
+What do you think you are doing, dog?
+Keep your hands to yourself, or lose them!
+What is the meaning of this insult?
+Shall I have my likeness carved in stone for you? It would last longer.
+Faugh! A crawling lecher!
+Eyes up. A warrior keeps his gaze on his opponent's face.
+In Hammerfell, a look like that is a challenge.
+You stare where you have no right to stare.
+Look me in the eye, if you dare.
+You shame yourself with that gaze.
+
+[Lower:Race:Nord]
+Excuse me?! Eyes up, soft-belly!
+What in Shor's name are you doing?
+Hands to yourself, or you lose them!
+What's the meaning of this?
+Bah! A slinking skeever of a %man!
+Hah! Eyes up here, soft-belly.
+Admiring the furs, are you? Keep your hands off them too.
+You stare like a starving wolf. Stop it.
+My face is up here, unless you've gone snow-blind.
+Shor's beard, where are you looking?
+Want a carving of me to keep? It'd last longer.
+
+[Lower:Race:DarkElf]
+Excuse me, outlander?!
+What do you think you're doing, N'wah?
+Hands to yourself, fetcher!
+What is the meaning of this?
+Shall I pose for a Telvanni portraitist? It would last longer.
+Ugh! Crawling filth!
+Eyes up, outlander. That is not yours to look at.
+Is this how N'wah show interest? Pathetic.
+I can see exactly where your eyes are wandering.
+Look at my face, if you must look at all.
+How very crude of you.
+
+[Lower:Race:HighElf]
+I beg your pardon?!
+What precisely do you think you are doing?
+Hands to yourself, you uncivilised creature!
+What is the meaning of this?
+Shall I commission a portrait so you can stare at leisure? It would last longer.
+How revolting. A leering beast.
+My face, if you please. The rest is none of your concern.
+How very like a lesser race, to stare so openly.
+Do try to keep your eyes at a civilised height.
+I am not a statue for you to gawk at.
+Your gaze is as crude as your manners.
+
+[Lower:Race:WoodElf]
+Excuse me?!
+Oi, what are you doing?
+Paws to yourself!
+What's the meaning of this?
+Want me to carve my likeness in a tree for you? It'd last longer.
+Ugh! You crawling slug!
+Oi, eyes up here! I'm not a deer in a clearing.
+Hunting for something down there? You won't catch it.
+I can see your eyes wander, quick as a squirrel.
+Look at my face, not the rest of me.
+Y'ffre save me from staring strangers.
+
+[Lower:Race:Khajiit]
+Excuse Khajiit?!
+What is this one doing, hm?
+Paws to yourself, walker!
+What is the meaning of this?
+Shall Khajiit sit for a painter? It would last longer, yes?
+Hssss! A creeping lecher!
+Khajiit's face is up here, walker.
+This one sees where your eyes are going. Hmph.
+You stare like a hungry cat at a fish. Stop it.
+Eyes up, or Khajiit gets angry.
+This one is not merchandise for gawking.
+
+[Lower:Race:Argonian]
+Excuse me?!
+What is the warm-skin doing?
+Hands to yourself!
+What is the meaning of this?
+Shall I pose for a painter? It lasts longer.
+Ugh! Slimy creature, and not the good kind!
+My face is up here, warm-skin.
+Your eyes wander like a lost tadpole.
+You stare at scales you have no business with.
+Look at my eyes, or look away.
+Strange. And rude.
+
+[Lower:Race:Orc]
+Excuse ME?!
+What you doing, soft one?
+Hands to yourself, or lose them!
+What's this mean, eh?
+Want a statue of me? Lasts longer.
+Bah! Creeping worm!
+Eyes up, soft one. Up.
+You look at an orc like that? Brave. Stupid.
+My face is up here, unless you want it closer.
+Stop staring before I make you.
+Malacath sees your wandering eyes.
+
+[Lower:Social:Commoners]
+Oi! Excuse me?!
+What are you doing?!
+Hands to yourself!
+What's the meaning of this?
+Want me to get a portrait painted for you? It'll last longer.
+Ugh! Dirty creep!
+Oi! My face is up here!
+I'm a working person, not a show for you to gawp at.
+Stop staring at me like that, it's not right.
+Have some decency, will you?
+I've got work to do, and you've got manners to learn.
+
+[Lower:Social:Merchants]
+Excuse me?!
+{in} What are you doing? That's not on the shelf.
+Hands to yourself! Touching is not free!
+What is the meaning of this?
+Shall I sell you a painting of me? It would last longer.
+That's not part of the merchandise.
+You'll find nothing worth buying down there.
+Ugh! A leering pest!
+My business is not on my person. Eyes up.
+Looking is free. That kind of looking is not.
+Eyes up, please. Up here.
+
+[Lower:Social:Scholars]
+Excuse me?!
+What precisely are you doing?
+Hands to yourself!
+What is the meaning of this?
+Shall I have an illuminator paint me for you? It would last longer.
+Ugh! Unscholarly creep!
+I'll thank you to look at my face, not my robes.
+Your gaze is wandering. Most unscholarly.
+Eyes up. Some of us are trying to think.
+I'll be writing about your manners. Unfavourably.
+My research is not on my person. Eyes up.
+
+[Lower:Social:Nobility]
+I beg your pardon?!
+What do you think you are doing, peasant?
+Hands to yourself, wretch!
+What is the meaning of this outrage?
+Shall I have the court painter render my likeness for you? It would last longer.
+Disgusting! A leering commoner!
+You will look at my face when you stand before me.
+How dare you look at me like that, commoner.
+My steward has had men flogged for less impertinent stares.
+Your eyes are wandering where they are not welcome.
+Know your place. And where to look.
+
+[Lower:Social:Underworld]
+Excuse me?!
+What d'you think you're doing?
+Hands to yourself, or I take them.
+What's the meaning of this?
+Want a sketch of me? Lasts longer, and costs less than a knife.
+Ugh. A creep, and a cheap one.
+Eyes up, friend. People get hurt for that.
+You're staring at the wrong person.
+Keep looking and you'll find out what I do for coin.
+Down there's none of your business.
+Funny where your eyes go. Not funny for you, though.
+
+[Lower:Guild:FightersGuild]
+Excuse me?!
+What do you think you're doing?
+Hands to yourself, recruit!
+What is the meaning of this?
+Ugh! A leering milksop!
+Eyes up. My armour's not that interesting.
+You're sizing me up wrong. Look at my face.
+If you're judging my gear, judge it from up here.
+I've sparred with men who stared less.
+Keep your eyes on my sword hand, if you're smart.
+Want my likeness hung in a hall? It'd last longer.
+
+[Lower:Guild:MagesGuild]
+Excuse me?!
+What exactly are you doing?
+Hands to yourself!
+What is the meaning of this?
+Shall I enchant a painting of myself for you? It would last longer.
+Ugh! A lecherous apprentice, if ever I saw one!
+My eyes are up here. So is my brain, which is busy.
+My robes are not a subject of study.
+Your gaze is drifting. I find that distracting.
+{in} Look at my face, or look at the books.
+I could detect your intentions without a spell.
+
+[Lower:Guild:HolyOrder]
+Excuse me?!
+What are you doing, child?
+Hands to yourself, in the name of the Nine!
+What is the meaning of this?
+Shall I sit for a shrine painting? It would last longer.
+Ugh! Lustful sinner!
+Your eyes, child. Raise them.
+The gods see where your gaze strays.
+That is not a look fit for a holy place.
+Keep your thoughts pure and your eyes up.
+I will pray for your wandering eyes.
+
+[Lower:Guild:KnightlyOrder]
+Excuse me?!
+What do you think you are doing?
+Hands to yourself, knave!
+What is the meaning of this?
+Shall I have my likeness put on a banner for you? It would last longer.
+Faugh! A dishonourable lecher!
+Look a knight in the eye, not elsewhere.
+Chivalry demands you keep your eyes up.
+My face, stranger. Show some honour.
+Your stare dishonours you.
+That gaze would earn you a duel in my order.
+
+[Lower:Guild:ThievesGuild]
+Excuse me?!
+What are you doing? Casing me?
+Hands to yourself! That's my line!
+What's the meaning of this?
+Want a wanted poster of me? Lasts longer.
+Ugh. A creep with no style.
+Eyes up. I'm not your next mark.
+Casing me, are you? Wrong kind of casing.
+Keep looking there and your purse goes missing.
+You're drawing attention, and the wrong kind.
+Funny. I'm usually the one doing the sizing up.
+
+[Lower:Guild:DarkBrotherhood]
+Excuse me?
+What are you doing?
+Hands to yourself. If you want to keep them.
+What is the meaning of this?
+Shall I leave you a portrait? It will last longer than you will.
+How disgusting. And how brave. Or stupid.
+Eyes up. You don't want my attention.
+Curious where your eyes go. Dangerous, too.
+Most people don't stare at me. Most people are alive.
+Look at my face. Remember it.
+Your gaze is noted.
+
+[Lower:Guild:Bards]
+Excuse me?!
+What are you doing, darling?
+Hands to yourself, love!
+What is the meaning of this?
+Shall I sit for a painter for you? It would last longer than this song.
+Eyes up, darling. The music comes from my mouth.
+I perform for ears, not for that kind of eye.
+Is that the look of an admirer, or a lecher?
+My face, please. It's my best feature.
+I'll write a verse about your wandering eyes.
+Ugh! A leering lout!
+
+[Lower:Guild:Necromancers]
+Excuse me?
+What are you doing?
+Hands to yourself, or I'll keep them.
+What is the meaning of this?
+Shall I have a death mask made of me? It would last longer.
+How revolting. Even my thralls have better manners.
+Eyes up. You're not my specimen yet.
+Admiring the body? I admire bodies too. Dead ones.
+Your gaze wanders. The dead are more respectful.
+Look at my face, while you still have eyes.
+Curious. And foolish.
+
+[Lower:Guild:Witches]
+Excuse me, dearie?!
+What are you doing?!
+Hands to yourself!
+What is the meaning of this?
+Shall I scry you a likeness of me? It would last longer.
+Eww! Toad-hearted creep!
+Eyes up, dearie. Mine are up here.
+My familiar doesn't like how you're looking at me.
+You stare like a %lad at a fair. Stop it.
+The moon sees where your eyes go, and so do I.
+Careful, or I'll make that stare permanent.
+
+[Press1:Lower:Generic]
+You're still staring. Stop it.
+I said eyes UP.
+
+[Press1:Lower:Gender:Male]
+Still looking? You're making me uneasy.
+I'll ask once more. Eyes up.
+
+[Press1:Lower:Gender:Female]
+You're still staring. Stop it this instant.
+I can feel your eyes. It's disgusting.
+
+[Press1:Lower:Race:Breton]
+You're still at it? How vulgar.
+Must I hang a sign? Eyes. Up.
+
+[Press1:Lower:Race:Redguard]
+Still looking. Do you want to lose those eyes?
+I will not warn you again about where you look.
+
+[Press1:Lower:Race:Nord]
+Still gawking? You'll freeze those eyes shut.
+Look at me like that again and we'll have words.
+
+[Press1:Lower:Race:DarkElf]
+Still staring. You are a disgrace even for an outlander.
+Azura sees where your eyes go. So do I.
+
+[Press1:Lower:Race:HighElf]
+Still? Your lack of restraint is remarkable.
+I said eyes up, you insufferable creature.
+
+[Press1:Lower:Race:WoodElf]
+Still gawking? You're worse than a hungry wolf.
+Eyes up, or I'll put an arrow between them.
+
+[Press1:Lower:Race:Khajiit]
+Still staring? Khajiit's fur is bristling.
+This one will not ask nicely again. Eyes up.
+
+[Press1:Lower:Race:Argonian]
+Still you stare. My scales are bristling.
+I say it again. Eyes up.
+
+[Press1:Lower:Race:Orc]
+Still looking? You want trouble.
+Eyes up, last time I say it nice.
+
+[Press1:Lower:Social:Commoners]
+You're still looking. Stop it, please.
+I'll tell my mum about you, I swear.
+
+[Press1:Lower:Social:Merchants]
+I'll start charging you by the look.
+Still staring? You're trying my patience.
+
+[Press1:Lower:Social:Scholars]
+Still? Is there something wrong with your neck?
+Your staring is ruining my concentration.
+
+[Press1:Lower:Social:Nobility]
+You persist? Astonishing insolence.
+Lower your eyes. To the ground, where they belong.
+
+[Press1:Lower:Social:Underworld]
+Still staring? I'm memorising your face.
+One more look and I stop being polite.
+
+[Press1:Lower:Guild:FightersGuild]
+Still gawking? You'd die fast in a real fight.
+I won't tell you again. Eyes up.
+
+[Press1:Lower:Guild:MagesGuild]
+Still? Perhaps a Blind spell would help you focus.
+I said eyes up. I'm not a specimen.
+
+[Press1:Lower:Guild:HolyOrder]
+Still? You test my vows of patience.
+Even Mara would blush at that stare.
+
+[Press1:Lower:Guild:KnightlyOrder]
+Still? You test a knight's restraint.
+Lower your gaze, or raise your blade.
+
+[Press1:Lower:Guild:ThievesGuild]
+Still staring? Check your pockets.
+Eyes up, or you'll be walking home barefoot.
+
+[Press1:Lower:Guild:DarkBrotherhood]
+Still staring. I'm taking your measurements now.
+Your eyes will close soon enough. Keep them up until then.
+
+[Press1:Lower:Guild:Bards]
+Still staring? I'm composing a very rude ballad.
+Eyes up, or you'll be the joke of my next song.
+
+[Press1:Lower:Guild:Necromancers]
+Still staring? I'm deciding which parts of you to keep.
+My servants don't stare. They don't have eyes.
+
+[Press1:Lower:Guild:Witches]
+Still looking? You'll wake up with warts.
+Eyes up, or they'll be crossed for a year.
+
+[Press2:Lower:Generic]
+Have you lost your manners along with your sense?
+Ogle me once more and see what happens.
+
+[Press2:Lower:Gender:Male]
+You want to keep those eyes? Then use them elsewhere.
+I've thrown men out of better places for less than that stare.
+
+[Press2:Lower:Gender:Female]
+Look at me like that again and you'll get a slap.
+My husband would gut you for that look.
+
+[Press2:Lower:Race:Breton]
+I've hexed suitors for far less impudent stares.
+Keep looking and I'll curse those wandering eyes blind.
+
+[Press2:Lower:Race:Redguard]
+My blade takes eyes as easily as heads.
+You dishonour us both. Look away.
+
+[Press2:Lower:Race:Nord]
+One more look and we'll settle this with fists.
+I've broken noses for kinder stares than yours.
+
+[Press2:Lower:Race:DarkElf]
+In Morrowind, a stare like that earns a knife.
+Look again and I'll burn that gaze out of you.
+
+[Press2:Lower:Race:HighElf]
+I have unmade scholars for far less impertinence.
+Gaze at me like that again and you'll regret your short life.
+
+[Press2:Lower:Race:WoodElf]
+I've shot rabbits with more discretion than you.
+Keep staring and I'll find out how fast you run.
+
+[Press2:Lower:Race:Khajiit]
+Look again and this one shows the claws.
+The moons frown on lechers. So does Khajiit.
+
+[Press2:Lower:Race:Argonian]
+In the marsh, starers are eaten.
+Keep looking and I'll show you my teeth.
+
+[Press2:Lower:Race:Orc]
+I've cracked skulls for kinder looks.
+Look again and you eat my fist.
+
+[Press2:Lower:Social:Commoners]
+Look at me like that again and I'll set the dog on you.
+My brothers'll have words with you, they will.
+
+[Press2:Lower:Social:Merchants]
+Keep this up and I'll double every price you ever see.
+Look again and I'll bar you from every door in town.
+
+[Press2:Lower:Social:Scholars]
+One more look and I'll test a spell on you.
+I'll publish a whole treatise on your indecency.
+
+[Press2:Lower:Social:Nobility]
+Another look and you'll spend a week in the stocks.
+My family has ruined better men for lesser insults.
+
+[Press2:Lower:Social:Underworld]
+People who stare like that end up in the harbour.
+I know folks who'd take those eyes for a few septims.
+
+[Press2:Lower:Guild:FightersGuild]
+Stare once more and you're my next sparring dummy.
+I've broken men for that kind of look.
+
+[Press2:Lower:Guild:MagesGuild]
+I have a curse for wandering eyes. Want to try it?
+Another look and I'll practise paralysis on you.
+
+[Press2:Lower:Guild:HolyOrder]
+Your lechery borders on blasphemy.
+Look again and I'll have you cast out of this place.
+
+[Press2:Lower:Guild:KnightlyOrder]
+One more look and I'll demand satisfaction.
+My oath barely holds my hand back.
+
+[Press2:Lower:Guild:ThievesGuild]
+One more look and I'll take everything you own.
+I know where you sleep, creep.
+
+[Press2:Lower:Guild:DarkBrotherhood]
+Look again and someone may whisper your name.
+Sithis has room for lechers too.
+
+[Press2:Lower:Guild:Bards]
+Look again and I'll smash this lute over your head.
+Everyone in the Bay will hear about you.
+
+[Press2:Lower:Guild:Necromancers]
+I could use a pair of eyes. Yours, perhaps.
+Look again and you join my collection.
+
+[Press2:Lower:Guild:Witches]
+Look again and I'll hex your eyes shut.
+I'll curse your bed, your crops and your cattle.
+
+[Press3:Lower:Generic]
+You lecherous swine, get away from me!
+Keep gawking and I'll blacken both your eyes.
+
+[Press3:Lower:Gender:Male]
+Leering at me like that, you're asking for a beating!
+That's it. One more look and you're eating dirt.
+
+[Press3:Lower:Gender:Female]
+You filthy-minded swine! Back off!
+Gawk once more and I'll claw your eyes out myself!
+
+[Press3:Lower:Race:Breton]
+You leering oaf! I'll have you shamed in every court of the Bay!
+One more look and you'll wake up a toad!
+
+[Press3:Lower:Race:Redguard]
+Draw, you leering dog, or crawl away!
+Look once more and the sands will have your eyes!
+
+[Press3:Lower:Race:Nord]
+You leering whelp! I'll toss you in the nearest snowbank!
+Gawk again and you'll be counting your teeth!
+
+[Press3:Lower:Race:DarkElf]
+{eject}Fetcher! Lecherous, crawling fetcher! Begone!
+One more look and you'll be ash, pervert!
+
+[Press3:Lower:Race:HighElf]
+You crude, leering animal! Away with you!
+One more look and I'll turn those eyes to glass!
+
+[Press3:Lower:Race:WoodElf]
+You leering lout! Away, or I fill you with arrows!
+Look again and I'll eat your eyes. Green Pact allows it.
+
+[Press3:Lower:Race:Khajiit]
+Hssss! Leering fool! Away from Khajiit!
+One more look and this one takes your eyes as payment!
+
+[Press3:Lower:Race:Argonian]
+Leering warm-skin! Go, before I bite!
+One more look and the swamp takes you!
+
+[Press3:Lower:Race:Orc]
+Leering milk-face! I'll break you!
+One more look and you lose those eyes!
+
+[Press3:Lower:Social:Commoners]
+You dirty-minded lout! Get away from me!
+Gawk again and you'll get my shovel across your face!
+
+[Press3:Lower:Social:Merchants]
+Gawk once more and I'll have the guild blacklist you!
+{eject}Out of my sight, you leering lout!
+
+[Press3:Lower:Social:Scholars]
+{eject}{in} You leering oaf! Out of my sight!
+Gawk again and I'll throw something at your eyes!
+
+[Press3:Lower:Social:Nobility]
+You leering peasant! I'll have you whipped!
+Gawk again and I'll have your eyes put out!
+
+[Press3:Lower:Social:Underworld]
+Leer again and I'll open you up, pervert.
+{eject}Get lost before you lose something important.
+
+[Press3:Lower:Guild:FightersGuild]
+{eject}You leering whelp! Pick up a sword or get out!
+Look again and I'll knock those eyes out of your skull!
+
+[Press3:Lower:Guild:MagesGuild]
+Leering fool! I'll turn you into a newt!
+One more look and I'll set your eyebrows on fire!
+
+[Press3:Lower:Guild:HolyOrder]
+{eject}Begone, you lustful wretch! The Divines are watching!
+One more look and Stendarr's mercy runs out!
+
+[Press3:Lower:Guild:KnightlyOrder]
+Draw your weapon, you leering coward!
+Gawk again and I'll cut you down where you stand!
+
+[Press3:Lower:Guild:ThievesGuild]
+Leer again and you lose your coin and your teeth!
+{eject}Get lost, pervert, before the Guild hears about you!
+
+[Press3:Lower:Guild:DarkBrotherhood]
+One more look and you'll wake with a blade in your bed.
+Leer again. It'll be the last thing you see.
+
+[Press3:Lower:Guild:Bards]
+Leering oaf! Out of my audience!
+Gawk once more and I'll string my lute with your guts!
+
+[Press3:Lower:Guild:Necromancers]
+Leering fool! I'll raise you as my thrall!
+One more look and your bones will serve me!
+
+[Press3:Lower:Guild:Witches]
+Leering pig! I'll turn you into a real one!
+One more look and the coven boils you for supper!
+
+[Press4:Lower:Generic]
+GUARDS! This pervert won't stop leering at me!
+One more look and you'll be picking up your teeth!
+
+[Press4:Lower:Gender:Male]
+Get away from me, you creep, or I'll break your jaw!
+Guards! There's a lecher here who won't take a hint!
+
+[Press4:Lower:Gender:Female]
+GUARDS! This lecher won't stop leering at me!
+Get away! Somebody help, this pig won't leave me be!
+
+[Press4:Lower:Race:Breton]
+{out} Guards! This degenerate is ogling me in the street!
+{eject}Begone, you lecherous worm, before I set you alight!
+
+[Press4:Lower:Race:Redguard]
+Enough! I will cut that stare from your face!
+Away, lecher, before I spill your blood!
+
+[Press4:Lower:Race:Nord]
+By Ysmir, I'll gouge those eyes out myself!
+{eject}Out! Before I split you like firewood, pervert!
+
+[Press4:Lower:Race:DarkElf]
+Guards! Remove this leering filth from my sight!
+{eject}Out, before I curse your bloodline for ten generations!
+
+[Press4:Lower:Race:HighElf]
+Guards! Remove this lecherous savage from my presence!
+{eject}Begone, before I reduce you to a smear of ash!
+
+[Press4:Lower:Race:WoodElf]
+{out} Get away, you lecher, before I nail you to a tree!
+One more look and you'll be bird food!
+
+[Press4:Lower:Race:Khajiit]
+Guards! This lecher will not stop staring at Khajiit!
+Go, before this one makes ribbons of your face!
+
+[Press4:Lower:Race:Argonian]
+{out} Away! Or I'll drag you into the marsh!
+Guards! A lecher stares at me!
+
+[Press4:Lower:Race:Orc]
+{eject}BY MALACATH, GET OUT, PERVERT!
+Go, before I fold you in half!
+
+[Press4:Lower:Social:Commoners]
+Guard! Guard! There's a lecher bothering me!
+Help! This pig won't stop leering!
+
+[Press4:Lower:Social:Merchants]
+{eject}Get out before I break this scale over your head!
+Guards! There's a degenerate here!
+
+[Press4:Lower:Social:Scholars]
+Get away from me, you degenerate, before I call the watch!
+{eject}OUT! I will not be gawked at in a place of learning!
+
+[Press4:Lower:Social:Nobility]
+Guards! Seize this lecher and throw %him in a cell!
+{eject}Get out of my sight, you filthy wretch!
+
+[Press4:Lower:Social:Underworld]
+Last look you'll ever take, if you keep this up.
+{eject}Scram, creep, or they'll find you in a ditch.
+
+[Press4:Lower:Guild:FightersGuild]
+{in} That's it! Outside, now, lecher!
+Out, before I throw you out of the way!
+
+[Press4:Lower:Guild:MagesGuild]
+{eject}Begone, you lecher, before I teleport you into a wall!
+{eject}OUT! Before I make you part of the ground!
+
+[Press4:Lower:Guild:HolyOrder]
+By Arkay, get this leering sinner away from me!
+{eject}Out! Before the gods, or I, strike you down!
+
+[Press4:Lower:Guild:KnightlyOrder]
+{eject}Out of my sight, lecher, before I forget all chivalry!
+Guards! Remove this dishonourable wretch!
+
+[Press4:Lower:Guild:ThievesGuild]
+{eject}Scram, before I lift your eyes right out of your head!
+Last chance, lecher. Walk away.
+
+[Press4:Lower:Guild:DarkBrotherhood]
+{eject}Leave. Now. Or the Void has your eyes.
+Go, before I close those eyes for good.
+
+[Press4:Lower:Guild:Bards]
+{eject}Begone, you tone-deaf lecher!
+{eject}Out! Before I sing your dirge personally!
+
+[Press4:Lower:Guild:Necromancers]
+{eject}Begone before I bind your soul to a gem!
+{eject}Out! Before I take those eyes for my jars!
+
+[Press4:Lower:Guild:Witches]
+{eject}Begone, or I'll make you a frog!
+{eject}Out! Before I hex those wandering eyes right out of your head!
+
+# ---- About the player: [Player:Gender:...], [Player:Race:...], [Player:Class:<career, no spaces>] and Lower: versions.
+# Used at the first refusal and the first two pressed tiers. Placeholders in any line: %race %class %man %lad %boy %sir %he %him %his.
+# ---- Mod factions by faction ID (or a parent): Archaeologists 1000 = [Guild:Archaeologists], Red Lantern 1300 = [Guild:RedLantern].
+
+[Player:Gender:Male]
+Go on, %lad. Find someone else to bother.
+I don't talk to strange men who wander up unannounced.
+Your sort of man is trouble, I can smell it.
+Not today, %sir. Not ever, likely.
+Run along, %boy. I'm busy.
+Whatever you're selling, mister, I'm not buying.
+
+[Player:Gender:Female]
+Go on, lass. Find someone else to bother.
+A woman wandering alone, asking questions? Trouble, that.
+Not today, madam. Not ever, likely.
+Run along, girl. I'm busy.
+I've no time for a lady's idle chatter.
+Whatever you're after, miss, the answer is no.
+
+[Player:Race:Breton]
+A Breton, eh? Save your court manners for someone who cares.
+Go conjure yourself some friends, Breton.
+Back to your petty kingdoms, Breton.
+I've had my fill of Bretons this week.
+You High Rock folk think every heart opens for a smile. Not mine.
+
+[Player:Race:Redguard]
+Keep walking, Redguard. This isn't Hammerfell.
+Your kind settles everything with a sword. Not with me.
+I don't talk to sword-singers' grandchildren.
+Go back to your desert, Redguard.
+A Redguard asking questions? Ask them of the sand.
+
+[Player:Race:Nord]
+Go drink somewhere else, Nord.
+Your kind shouts first and asks later. Shout elsewhere.
+Back to Skyrim with you, ice-brain.
+I've no patience for northern bluster.
+A Nord with questions? Will wonders never cease.
+
+[Player:Race:DarkElf]
+I don't talk to Dunmer. Move along.
+Take your ash and your scowl elsewhere, grey-skin.
+Your people bring nothing but trouble, Dark Elf.
+Back to Morrowind with you.
+A Dunmer wants to chat? I'd sooner trust a slaughterfish.
+
+[Player:Race:HighElf]
+Too proud to ask nicely, and too proud to leave, Altmer?
+Go look down your nose at someone else, High Elf.
+I don't care how old your bloodline is. No.
+Back to the Summerset Isles with you.
+Spare me the Altmeri airs.
+
+[Player:Race:WoodElf]
+Off with you, Bosmer, before something goes missing.
+Go climb a tree, Wood Elf.
+Your kind would eat me if the Green Pact allowed it. No thank you.
+Back to Valenwood, little hunter.
+I count my coins when a Bosmer comes near.
+
+[Player:Race:Khajiit]
+No talking to cats, not today.
+Keep your claws and your moon-sugar to yourself, Khajiit.
+I know your kind. Hands where I can see them.
+Back to Elsweyr with you, furball.
+A Khajiit with questions usually has a thief's reasons.
+
+[Player:Race:Argonian]
+I don't speak to lizards.
+Go back to your swamp, scale-skin.
+Your hissing makes my skin crawl, Argonian.
+Black Marsh is that way. Far that way.
+A talking lizard. How charming. Go away.
+
+[Player:Class:Mage]
+I don't trust anyone who smells of spell components.
+Go cast your questions at someone else, mage.
+Wizards. Always wanting something.
+Keep your sorcery and your questions away from me.
+
+[Player:Class:Spellsword]
+A sword and a spell? Neither will make me talk.
+Jack of two trades, master of my patience. Go away.
+I don't care what you swing or what you cast. No.
+Off with you, spellsword.
+
+[Player:Class:Battlemage]
+I've no time for a battlemage's swagger.
+Spells and steel won't loosen my tongue.
+Take your war-magic elsewhere.
+You battlemages think you own every room. Not this one.
+
+[Player:Class:Sorcerer]
+Sorcerers. Never trust one.
+I can smell the Daedric ink on you. Away.
+Whatever pact you've made, it's not with me.
+Keep your sorcery far from me.
+
+[Player:Class:Healer]
+I'm not ill, healer, and I'm not chatting either.
+Go tend to someone who wants it.
+Save your poultices and your questions.
+A healer should know when a patient wants to be left alone.
+
+[Player:Class:Nightblade]
+You've the look of someone who sneaks about at night. No.
+I don't talk to shadow-skulkers.
+Keep your hood and your questions to yourself.
+Go haunt someone else's doorstep.
+
+[Player:Class:Bard]
+Save the charm for your audience, bard.
+Go strum at someone else.
+A wandering minstrel? Wander on.
+I don't want a song, I don't want a story, I want quiet.
+
+[Player:Class:Burglar]
+You've a burglar's eyes. Hands off my things.
+I'm counting my valuables while you stand there.
+Go pick someone else's lock.
+I know a housebreaker when I see one.
+
+[Player:Class:Rogue]
+I don't deal with rogues.
+Whatever scheme you're running, leave me out of it.
+Your sort ends up in the stocks. Don't drag me along.
+Off with you, scoundrel.
+
+[Player:Class:Acrobat]
+Go tumble somewhere else, acrobat.
+This isn't a circus, and I'm not your audience.
+Leap away, would you?
+I've no time for street performers.
+
+[Player:Class:Thief]
+My purse is staying where it is, thief.
+I know your kind. Hands where I can see them.
+Go lift someone else's coin.
+I'll call the guard before I talk to a cutpurse.
+
+[Player:Class:Assassin]
+You've a killer's eyes. I want nothing to do with you.
+Whatever your contract is, it's not with me.
+Keep your blades and your questions away from me.
+I don't speak with people who smell of poison.
+
+[Player:Class:Monk]
+Go meditate somewhere else.
+Your calm doesn't work on me, monk.
+I've no use for mystic riddles.
+Find your inner peace far from me.
+
+[Player:Class:Archer]
+Aim your questions at someone else, archer.
+I don't talk to people who kill from a distance.
+Unstring your bow and your tongue both.
+Go shoot at some rabbits, archer.
+
+[Player:Class:Ranger]
+Back to the woods with you, ranger.
+You smell of campfire and mud. Away.
+I've no time for wilderness folk.
+Go track someone who wants to be found.
+
+[Player:Class:Barbarian]
+I don't speak with savages.
+Take your bloodlust somewhere else.
+Grunt at someone else, barbarian.
+Your sort breaks furniture. Stay away from mine.
+
+[Player:Class:Warrior]
+Swinging a sword doesn't earn you my time.
+Go find a war, warrior. Leave me be.
+I don't care how many you've killed. No.
+Sellswords. Always wanting something.
+
+[Player:Class:Knight]
+Your armour doesn't impress me, %sir knight.
+Go joust with someone else.
+Ride on, knight. I've nothing for you.
+Even knights can take no for an answer.
+
+[Lower:Player:Gender:Male]
+Typical man. Eyes up!
+Men. Always looking where they shouldn't.
+Is that how your mother raised you, %lad? Eyes up!
+Back off, you leering brute!
+
+[Lower:Player:Gender:Female]
+Even from a woman, that look is too much. Eyes up!
+I didn't expect that kind of stare from a lady.
+Eyes up, lass. I know exactly what you're doing.
+Bold one, aren't you? Look somewhere else!
+
+[Lower:Player:Race:Breton]
+Is that what passes for charm in High Rock? Eyes up, Breton!
+Bretons. All lace and no manners.
+Stare at the ladies of Wayrest, not me!
+
+[Lower:Player:Race:Redguard]
+Is that how Redguards honour others? Eyes up!
+Even the desert winds have better manners than that stare.
+A Redguard with no honour. How sad.
+
+[Lower:Player:Race:Nord]
+Nords. All appetite and no manners.
+Put your eyes back in your skull, Nord!
+Too much mead, or are you always like this?
+
+[Lower:Player:Race:DarkElf]
+Dunmer have no shame at all, do they?
+Keep those red eyes up, grey-skin!
+Is that a Morrowind custom? It's disgusting.
+
+[Lower:Player:Race:HighElf]
+For a race so proud, you stare like a peasant.
+An Altmer, leering? How the mighty have fallen.
+Eyes up, High Elf. You're embarrassing your ancestors.
+
+[Lower:Player:Race:WoodElf]
+Hungry, Bosmer? Look elsewhere!
+Keep your hunter's eyes to yourself!
+Wood Elves. Always sizing up their next meal.
+
+[Lower:Player:Race:Khajiit]
+Stop leering at me, you mangy cat!
+Is the cat in heat? Eyes up!
+Keep those slitted eyes up, Khajiit!
+
+[Lower:Player:Race:Argonian]
+Is that lizard staring at me?!
+Eyes up, scale-skin! Ugh!
+I didn't know lizards could leer.
+
+[Lower:Player:Class:Mage]
+Studying anatomy, mage? Study a book!
+No spell will make me let you look, wizard.
+
+[Lower:Player:Class:Spellsword]
+Keep your eyes on your sword, spellsword!
+Neither your spells nor your stare impress me.
+
+[Lower:Player:Class:Battlemage]
+Is that how a battlemage surveys the field? Eyes up!
+Aim your war-magic elsewhere, and your eyes.
+
+[Lower:Player:Class:Sorcerer]
+Is that a sorcerer's leer? Disgusting.
+No Daedra taught you manners, did they?
+
+[Lower:Player:Class:Healer]
+I don't need an examination, thank you!
+Diagnosing something, healer? Eyes up!
+
+[Lower:Player:Class:Nightblade]
+Sneaking a look, nightblade? I saw that.
+Keep your eyes in the shadows where they belong.
+
+[Lower:Player:Class:Bard]
+Writing a bawdy song, bard? Not about me!
+Your eyes are as cheap as your verses.
+
+[Lower:Player:Class:Burglar]
+Casing me like a house, burglar? Eyes up!
+Nothing of value down there for you.
+
+[Lower:Player:Class:Rogue]
+Even a rogue should know better than that look.
+Scoundrel! Eyes up!
+
+[Lower:Player:Class:Acrobat]
+Bend your eyes somewhere else, acrobat!
+Flip away, you leering tumbler!
+
+[Lower:Player:Class:Thief]
+Trying to steal a look, thief? I saw it!
+Keep your thieving eyes to yourself!
+
+[Lower:Player:Class:Assassin]
+Measuring me for a coffin, or something worse?
+Your eyes are as cold as your blade. And as unwelcome.
+
+[Lower:Player:Class:Monk]
+So much for your discipline, monk!
+Does your order know you look at people like that?
+
+[Lower:Player:Class:Archer]
+Aiming at something, archer? Eyes up!
+Your aim is as low as your manners.
+
+[Lower:Player:Class:Ranger]
+Tracking something, ranger? Not here!
+Back to the woods with that look!
+
+[Lower:Player:Class:Barbarian]
+Typical barbarian. No manners at all!
+Put your eyes back in your head, savage!
+
+[Lower:Player:Class:Warrior]
+Keep your eyes on your enemies, warrior, not on me!
+Is that how you size up a fight? Eyes up!
+
+[Lower:Player:Class:Knight]
+Is that chivalry, %sir knight? Eyes up!
+Your order would strip your spurs for that stare.
+
+[Guild:Archaeologists]
+I'm cataloguing finds. Come back never.
+Unless you've found a Dwemer cog, I've nothing to say.
+Mind the dig site, and mind your own business.
+I've ruins older than you that are better company.
+The Guild of Archaeologists doesn't share its secrets with strangers.
+Don't touch anything. And don't talk to me.
+I've maps to finish and no time for chatter.
+If you're a tomb robber, the answer is no. If you're not, it's still no.
+Go dig somewhere else.
+Some of us have a whole Ayleid ruin to sketch. Shoo.
+
+[Press1:Guild:Archaeologists]
+Please. The answer hasn't changed since the last era.
+I said I'm busy with my own matters.
+Still here? You're in my way.
+
+[Press2:Guild:Archaeologists]
+You're more tiresome than a collapsed tunnel.
+I've dealt with draugr more patient than you.
+Every minute you talk, an inscription goes untranslated.
+
+[Press3:Guild:Archaeologists]
+Keep this up and I'll bury you with the other relics.
+I swear by the Elder Scrolls, leave me be!
+I'll have the Guild ban you from every dig in the Bay.
+
+[Press4:Guild:Archaeologists]
+{eject}OUT! Before I brain you with this trowel!
+Go, or you'll be the next skeleton I catalogue!
+One more word and I'll lock you in a Dwemer vault!
+
+[Lower:Guild:Archaeologists]
+Excuse me?! I'm not an artefact on display!
+What are you doing? Eyes on the dig, not on me!
+Hands to yourself! Nothing here is for touching!
+What is the meaning of this?
+Shall I have my likeness carved on a stone tablet for you? It would last longer.
+Ugh! A grave-robber's manners, and a creep's eyes!
+I'm an archaeologist, not an exhibit.
+Study the ruins, not me.
+That's not a dig site you're staring at.
+The only thing worth excavating here is your sense of decency.
+Keep your eyes on the relics.
+
+[Press1:Lower:Guild:Archaeologists]
+Still staring? I'm not a fossil.
+Eyes up. I mean it.
+
+[Press2:Lower:Guild:Archaeologists]
+You're worse than a tomb robber.
+Look at me like that again and I'll report you to the Guild.
+
+[Press3:Lower:Guild:Archaeologists]
+One more look and I'll crack this lantern over your head!
+I'll have you barred from every ruin in Tamriel!
+
+[Press4:Lower:Guild:Archaeologists]
+Get away from me, you leering grave-digger!
+Guards! A pervert in the excavation!
+
+[Guild:RedLantern]
+My time is spoken for, and you couldn't afford it anyway.
+The Red Lantern doesn't entertain walk-ins.
+No coin, no conversation. And I doubt you've the coin.
+I choose my company. I didn't choose you.
+Run along. The lantern isn't lit for you tonight.
+My evenings are booked through the next moon.
+I'm off duty, and even if I weren't, no.
+Don't mistake my trade for an open invitation.
+Our house has rules, and the first is that I pick who I speak to.
+Go and sober up before you come knocking.
+You look like trouble, and trouble doesn't pay.
+Ask the madam for an appointment. She'll say no too.
+I don't do charity, darling.
+Not even if you were the last septim in the Iliac Bay.
+I've seen your type. All talk and no tip.
+Keep moving, sweetling. I've a client waiting.
+The lantern's red, not green. That means no.
+I entertain gentlefolk. You don't qualify.
+My discretion is expensive. My attention, more so.
+Take your wandering hands and wandering feet elsewhere.
+
+[Press1:Guild:RedLantern]
+I said no, sweetling. That word doesn't cost extra.
+Still here? The answer is the same, and it's still free.
+Darling, persistence isn't a currency.
+Twice now. Don't make it three times.
+No means no, even in my line of work.
+You're in my way.
+
+[Press2:Guild:RedLantern]
+You're scaring off paying company.
+The madam will hear about you if you keep this up.
+I've thrown out drunk nobles for less.
+Your charm is as thin as your purse.
+You're beginning to cost me money.
+Even the worst client I ever had took a hint quicker.
+
+[Press3:Guild:RedLantern]
+Keep pushing and the house guard will push back.
+One more word and you're barred from every lantern house in the Bay.
+I know people who make pests vanish. Expensive people. I'll pay.
+{eject}Leave, before I make a scene you'll never live down.
+You're done here. Understand?
+I've a knife in my garter and very little patience left.
+
+[Press4:Guild:RedLantern]
+{eject}OUT! Bouncer! Get this one out of my sight!
+{eject}Leave now, or the house guard breaks your legs!
+Get away from me before I scratch your eyes out!
+One more word and you'll be face-down in the gutter!
+Guards! This one won't take no for an answer!
+Go! And never show your face near the lantern again!
+
+[Lower:Guild:RedLantern]
+Oh, you want a taste? Not for free, and not from you.
+Mm, hungry eyes. Shame your purse is empty.
+Darling, that look is a whole evening's work. Can you afford it?
+You're undressing me with your eyes. Pay first, then dream.
+Keep staring like that and I'll start charging by the minute.
+Not tonight, sweetling. Not with those manners.
+Excuse me?! Looking costs coin, sweetling.
+Excuse me? Did I say you could look?
+What are you doing? Eyes up until you've paid.
+Hands to yourself! Nothing here is on credit!
+Hands off! That's for paying company only.
+What is the meaning of this? I didn't invite you.
+{in} What is the meaning of this? This isn't the parlour.
+Shall I sit for a portrait for you? It would last longer, and it'd be cheaper.
+Want a painting of me? You couldn't afford the real thing anyway.
+Eww! Creep! Not even for double.
+Those eyes are writing cheques your purse can't cash.
+Staring is how you end up owing the madam money.
+The view's for clients, and you're not one.
+Eyes up, darling. My face is where the negotiation happens.
+Even here, there are manners. Learn some.
+Free samples are not a thing, sweetling.
+Paying company only, and you're neither.
+Gawking won't get you a discount.
+That look costs ten septims. Pay up or look away.
+I know that look. The answer is still no.
+What do you think you're doing? Staring is not free.
+Ugh! A gawker. The worst kind.
+
+[Press1:Lower:Guild:RedLantern]
+Still looking? I'm starting a tab for you.
+Eyes up. That's twice now, and it's not free.
+You're running up quite a bill with those eyes.
+I said eyes up, sweetling.
+
+[Press2:Lower:Guild:RedLantern]
+The madam will charge you for every stare.
+You're scaring off paying company with that leer.
+I've had the bouncer toss men out for less.
+Even our worst clients know better than that.
+
+[Press3:Lower:Guild:RedLantern]
+One more look and the house guard takes it out of your hide.
+Look again and you're barred from every lantern in the Bay.
+You owe me for that look, and I collect.
+I've a knife in my garter. Keep staring and you'll meet it.
+
+[Press4:Lower:Guild:RedLantern]
+{eject}Bouncer! Throw this leering cheapskate out!
+Get away, you gawking leech, or lose those eyes!
+GUARDS! This one won't stop leering and won't pay!
+{eject}Out! And don't come crawling back to the lantern!
+
+# ---- Vanilla factions by ID: Fey 513, Children 514 (never Lower), Dancers 515, Smiths 845, Questers 846/851, Healers 847,
+# Seneschal 848, Temple Missionaries 240, Treasurers 810, Blessers 811, Temple Healers 813, Ruler 852, Noble 242, Knight 853.
+# The Prostitutes (512) use [Guild:RedLantern], The Merchants (510) [Social:Merchants], The Bards (511) [Guild:Bards].
+
+[Faction:Fey]
+Mortal, you bore me already.
+{out} The glade does not speak to wanderers like you.
+Go back to your iron and your noise.
+Your questions smell of cold iron. Away.
+The moon told me you would come. She also told me to ignore you.
+Little mortal, run along before I forget I'm being kind.
+The Fey answer riddles, not chatter.
+Your words are dull as lead. I'll not hear them.
+{out} Shoo, mortal. The dew is still on the grass and I've no time for you.
+I have danced for a thousand years. I will not stop for you.
+
+[Press1:Faction:Fey]
+Still here, mortal? How tediously persistent.
+{out} I said away. The wind heard me, why not you?
+Mortals never learn the first time.
+
+[Press2:Faction:Fey]
+{out} You are trampling my mushroom ring.
+My patience is a dewdrop, and it is drying.
+Even a will-o'-the-wisp knows when to leave.
+
+[Press3:Faction:Fey]
+Keep this up and you'll wake in a hundred years.
+I could tie your shadow in knots, you know.
+Annoy me again and you'll dance until your feet bleed.
+
+[Press4:Faction:Fey]
+{eject}BEGONE, before I steal your name!
+{eject}Leave, mortal, or forget your way home forever!
+Away, or I'll turn you into a toadstool!
+
+[Lower:Faction:Fey]
+Excuse me, mortal?!
+What are you doing, little creature?
+Hands to yourself! I am not some mortal trinket!
+What is the meaning of this?
+Shall I leave you a faerie likeness in the moonlight? It would last longer.
+Ugh! A leering mortal! How dreadfully common!
+Mortal eyes are so very rude.
+Look at my face, if you can bear its beauty.
+Gaze too long at the Fey and you go mad. Mind it.
+My glamour is not for your hungry eyes.
+You stare like a moth at a flame.
+
+[Press1:Lower:Faction:Fey]
+Still staring, mortal? I see your thoughts.
+Eyes up, or I'll take them as a forfeit.
+
+[Press2:Lower:Faction:Fey]
+Look again and you'll see nothing but fog for a year.
+My sisters would blind you for that look.
+
+[Press3:Lower:Faction:Fey]
+Leer once more and I'll curse your dreams forever!
+Away, lecherous mortal, before I steal your sight!
+
+[Press4:Lower:Faction:Fey]
+{eject}BEGONE! May the briars catch your eyes!
+{out} Away from my glade, you leering beast!
+
+[Faction:Children]
+Mum says I'm not to talk to strangers.
+I'm not allowed to talk to you.
+Go away, I'm playing.
+You're weird. Go away.
+I don't know you!
+I'm telling my papa about you.
+Leave me alone, I'm busy catching frogs.
+You're not my friend.
+No! Go away!
+I don't want to talk. Bye.
+
+[Press1:Faction:Children]
+I SAID go away!
+Mum said strangers are trouble.
+Stop bothering me!
+
+[Press2:Faction:Children]
+I'm gonna tell the guard!
+You're mean. Go away!
+Leave me alone or I'll cry!
+
+[Press3:Faction:Children]
+MUUUUM! A stranger won't leave me alone!
+Go away go away go away!
+I'm getting my big brother!
+
+[Press4:Faction:Children]
+GUARDS! HELP! A stranger!
+PAPA! Someone's bothering me!
+Leave me alone! I'm telling everyone!
+
+[Faction:Dancers]
+I'm warming up. Don't interrupt.
+Every word you say costs me a step.
+The music's about to start. Off with you.
+My feet ache and my patience is shorter.
+Go and clap for someone else.
+I move for admirers, not for idle questions.
+If you want my attention, earn it.
+Not for you, stranger.
+I don't talk when I've a rhythm to keep.
+You're standing where you shouldn't.
+
+[Press1:Faction:Dancers]
+You're throwing off my rhythm.
+Still here? The music's long gone.
+I said I'm not talking. Step aside.
+
+[Press2:Faction:Dancers]
+You've ruined that whole routine.
+I've kicked out hecklers for less.
+One more word and I'll miss every beat tonight.
+
+[Press3:Faction:Dancers]
+Keep this up and you'll get a heel to the shin.
+I'll have the troupe toss you out.
+{eject}Leave, before I twirl you into a wall.
+
+[Press4:Faction:Dancers]
+{eject}OUT! You've ruined my whole night!
+Get away from me, you oaf!
+Guards! This one won't leave me be!
+
+[Lower:Faction:Dancers]
+Excuse me?!
+What are you doing? The show's over there!
+Hands to yourself! Audiences don't touch!
+What is the meaning of this?
+Want a painted poster of me? It'd last longer.
+{in} Ugh! A leering lout in the front row!
+Eyes on the steps, not on me.
+I perform. I don't pose for gawkers.
+My art is not a peep show.
+You watch the artist, not the artist's body.
+That's not how you appreciate an artist.
+
+[Press1:Lower:Faction:Dancers]
+Still staring? This isn't that kind of show.
+Eyes up, or out of the audience.
+
+[Press2:Lower:Faction:Dancers]
+Leer again and the troupe tosses you out.
+I'll kick you right in the face. I'm flexible enough.
+
+[Press3:Lower:Faction:Dancers]
+Get away, you leering clod!
+One more look and you're wearing my shoe!
+
+[Press4:Lower:Faction:Dancers]
+{eject}OUT! Guards, there's a lecher in the crowd!
+{eject}Begone, you gawking pig!
+
+[Faction:Smiths]
+I talk with my hammer, not my mouth.
+Unless you've ore, you've nothing I want.
+Mind the sparks and mind your business.
+I've three swords to finish by nightfall.
+Come back when you need something mended.
+Out of my way.
+{in} You're blocking the bellows.
+Talk to my apprentice. Actually, don't.
+Can't you see I'm in no mood? Go away.
+Idle chatter does not interest me.
+
+[Press1:Faction:Smiths]
+I said I'm busy. The iron's cooling.
+Still here? That blade won't temper itself.
+Hammer's louder than you. Hear that? That's no.
+
+[Press2:Faction:Smiths]
+You've cost me a good quench.
+Keep talking and I'll ruin this blade.
+I'm losing my heat and my temper.
+
+[Press3:Faction:Smiths]
+One more word and you'll meet my hammer.
+I've tongs that could pull your teeth.
+{eject}Leave, before I lose my temper entirely.
+
+[Press4:Faction:Smiths]
+Go, before I brand you with this iron!
+{eject}Get out, or you'll leave with a dent in your skull!
+{eject}OUT OF MY SIGHT!
+
+[Lower:Faction:Smiths]
+Excuse me?!
+Hands to yourself, or they'll be burned!
+What is the meaning of this?
+Want me to cast a statue of myself for you? It'd last longer.
+Eyes on the steel, not on me.
+This apron isn't for show.
+Sweat and soot, and still you stare? Strange.
+What are you doing? Keep your eyes on my face!
+Ugh! A leering lout!
+Look at my face, not my body.
+You'll go blind staring. Or I'll blind you.
+
+[Press1:Lower:Faction:Smiths]
+Still staring? Want some sparks in your eyes?
+Eyes up, or I'll weld them shut.
+
+[Press2:Lower:Faction:Smiths]
+Look again and you'll be quenched in the trough.
+I could bend you like a horseshoe.
+
+[Press3:Lower:Faction:Smiths]
+{eject}Get out, you leering whelp!
+One more look and I'll hammer you flat!
+
+[Press4:Lower:Faction:Smiths]
+{eject}OUT! Before I lose my temper!
+Guards! A gawker!
+
+[Faction:Questers]
+I've a quest to see to. Move aside.
+Adventuring is business, and you're not my business.
+Unless you've a map, I've nothing to say.
+I don't share contracts with strangers.
+Go find your own glory.
+The road calls, and it doesn't call your name.
+I'm planning my route. Don't interrupt.
+Bandits to slay, lairs to clear, no time for you.
+Find your own dungeon.
+Not interested in companions.
+
+[Press1:Faction:Questers]
+I said move aside.
+You're not joining my party.
+Still here? The road's that way.
+
+[Press2:Faction:Questers]
+You're as annoying as a goblin warren.
+I've cleared lairs with less noise than you.
+Keep this up and I'll leave without my gear.
+
+[Press3:Faction:Questers]
+One more word and you'll be my next quest.
+I've slain trolls that pestered me less.
+{eject}Leave, before I test my blade on you.
+
+[Press4:Faction:Questers]
+OUT OF MY WAY!
+{eject}Begone, before I mistake you for a bandit!
+Go, or I'll leave you for the wolves!
+
+[Lower:Faction:Questers]
+Excuse me?!
+What are you doing?
+Hands to yourself! My gear isn't loot!
+What is the meaning of this?
+Want a bard to paint my deeds for you? It'd last longer.
+Ugh! A leering camp follower!
+I'm an adventurer, not a trophy.
+Eyes on the map, not on me.
+Is that how you look at your party?
+Look at the road ahead, not at my armour.
+You stare like a goblin at a treasure chest.
+
+[Press1:Lower:Faction:Questers]
+Still staring? I've cleared lairs for less.
+Eyes up, or out of my camp.
+
+[Press2:Lower:Faction:Questers]
+Look again and you're sleeping alone, outside, with wolves.
+One more look and I'll treat you like a bandit.
+
+[Press3:Lower:Faction:Questers]
+Get away, you leering scavenger!
+Gawk again and I'll leave you in a pit!
+
+[Press4:Lower:Faction:Questers]
+{eject}Begone, lecher, or I'll put you in a grave!
+Guards! A pervert's following my party!
+
+[Faction:Healers]
+I tend the sick, not the curious.
+Come back when you've a fever.
+My herbs don't brew themselves.
+Please, I'm busy saving lives.
+If you're not ill, you're in the way.
+Keep your voice down, someone's resting.
+I've no remedy for idle chatter.
+Go, before you catch something.
+I've others to attend to. Unless you're bleeding, go.
+Do not loiter. Go about your business.
+
+[Press1:Faction:Healers]
+I said I'm busy. Please.
+Still here? Are you sick or just stubborn?
+Others come first. Always.
+
+[Press2:Faction:Healers]
+You're keeping me from the dying.
+I'll prescribe you a long walk.
+My patience is thinner than my bandages.
+
+[Press3:Faction:Healers]
+One more word and you'll need a healer yourself.
+I know exactly where it hurts most.
+{eject}Leave, before I give you a reason to stay.
+
+[Press4:Faction:Healers]
+{eject}OUT! People are dying here!
+{eject}Begone, before I poison your tea!
+Guards! Remove this pest!
+
+[Lower:Faction:Healers]
+Excuse me?!
+What are you doing?
+Hands to yourself! I'm not your patient!
+What is the meaning of this?
+Shall I draw you an anatomy chart of me? It'd last longer.
+This is a place of healing, not gawking.
+Eyes up. I'm not the one being examined.
+I see bodies all day. Yours is staring rudely.
+You'll need treatment for that wandering gaze.
+Look at my face. My diagnosis is: rude.
+Ugh! A lecher!
+
+[Press1:Lower:Faction:Healers]
+Still staring? You need a physician for those eyes.
+Eyes up, or I prescribe a cold bath.
+
+[Press2:Lower:Faction:Healers]
+Look again and I'll give you something for the swelling.
+One more look and you'll need stitches.
+
+[Press3:Lower:Faction:Healers]
+Gawk again and I'll dose you with nightshade!
+Get away from me, you leering pest!
+
+[Press4:Lower:Faction:Healers]
+Guards! A lecher among the sick!
+{eject}OUT! Before I make you my next patient!
+
+[Faction:Seneschal]
+The court's affairs are not for your ears.
+Make an appointment. Through the proper channels.
+Audiences are granted, not demanded.
+{eject}I have a feast to arrange. Begone.
+The lord's business is mine, not yours.
+You'll need a writ to speak with me.
+Take a number. It will never be called.
+I manage this household. You are not on my list.
+My patience is empty.
+Your name is not in my book.
+
+[Press1:Faction:Seneschal]
+I said make an appointment.
+Still here? My calendar hasn't changed.
+Please leave.
+
+[Press2:Faction:Seneschal]
+{in} You're disrupting the household.
+I'll have you struck from the guest list. Permanently.
+My steward's staff is getting restless.
+
+[Press3:Faction:Seneschal]
+One more word and the guards escort you out.
+I can make sure you never see the inside of a court again.
+{eject}Leave, or I'll write a very unkind letter about you.
+
+[Press4:Faction:Seneschal]
+GUARDS! Remove this petitioner!
+{eject}Begone, or you'll spend the night in the dungeon!
+{eject}Out! At once!
+
+[Lower:Faction:Seneschal]
+I beg your pardon?!
+What do you think you are doing?
+{in} Hands to yourself! This is a noble household!
+What is the meaning of this?
+Shall I have the court painter render my likeness for you? It would last longer.
+{in} Mind your eyes in the lord's house.
+Decorum, if you please. Eyes up.
+The staff are not entertainment.
+Disgusting! A leering commoner!
+Look at my face, not my body.
+This is no place for such behaviour.
+
+[Press1:Lower:Faction:Seneschal]
+Still staring? Most improper.
+Eyes up, or leave.
+
+[Press2:Lower:Faction:Seneschal]
+Look again and you'll be barred from court.
+I'll see you whipped for that impertinence.
+
+[Press3:Lower:Faction:Seneschal]
+{in} Guards! This lout is ogling the household!
+{eject}Out, you leering peasant!
+
+[Press4:Lower:Faction:Seneschal]
+Seize this lecher! To the dungeon!
+{eject}Begone, before I have your eyes put out!
+
+[Faction:TempleMissionaries]
+I'm spreading the word of the Divines. Not to you, today.
+Unless you seek conversion, I've nothing to say.
+My mission takes me far from idle talk.
+The gods await me elsewhere.
+Pray on your own time, stranger.
+I've souls to save and no time to chat.
+The faithful need me more than you.
+Go with the gods. Far from me.
+I'll pray for you as I walk away.
+Not now. The road and the gods call.
+
+[Press1:Faction:TempleMissionaries]
+I said not now, child.
+Still here? The Divines test me through you.
+Please. I have a mission.
+
+[Press2:Faction:TempleMissionaries]
+Even Stendarr's mercy runs thin.
+You test my vows of patience.
+I'll preach at you if you don't leave.
+
+[Press3:Faction:TempleMissionaries]
+One more word and I'll curse you in the name of the Nine.
+The Divines are watching your rudeness.
+{eject}Leave, or face the wrath of my order.
+
+[Press4:Faction:TempleMissionaries]
+{eject}Begone, heretic!
+By the Nine, GET AWAY!
+Away with you, or be damned!
+
+[Lower:Faction:TempleMissionaries]
+Excuse me?!
+What are you doing, child?
+Hands to yourself, in the name of the Nine!
+What is the meaning of this?
+Shall I have an icon painted of me? It would last longer.
+Ugh! Lustful heathen!
+My robes are holy. Keep your eyes off them.
+The gods see where you look.
+I'm here to save souls, not to be stared at.
+Raise your eyes to the heavens. Or at least to my face.
+That gaze is a sin.
+
+[Press1:Lower:Faction:TempleMissionaries]
+Still staring? Repent!
+Eyes up, sinner.
+
+[Press2:Lower:Faction:TempleMissionaries]
+Look again and I'll excommunicate you myself.
+The Divines will strike those eyes blind.
+
+[Press3:Lower:Faction:TempleMissionaries]
+Away, lecherous sinner!
+Gawk again and be damned!
+
+[Press4:Lower:Faction:TempleMissionaries]
+{eject}Begone, heathen pervert!
+Guards! A sinner leers at the faithful!
+
+[Faction:TempleTreasurers]
+The temple's coffers are not your concern.
+Donations are welcome. Conversation is not.
+I'm counting tithes. Don't make me lose count.
+Unless you're donating, move along.
+The gold of the gods needs careful hands, not chatter.
+I've accounts to balance.
+Every word you say costs me a sum.
+The treasury is closed to visitors.
+Give what you can and go.
+My time is as dear as my coin.
+
+[Press1:Faction:TempleTreasurers]
+I said move along. Unless you're donating.
+You've made me lose count again.
+Still here? That'll be a tithe.
+
+[Press2:Faction:TempleTreasurers]
+You're costing the temple money.
+I'll put your name in the debtors' book.
+My abacus is getting angry.
+
+[Press3:Faction:TempleTreasurers]
+One more word and I'll fine you for blasphemy.
+{eject}Leave, or the temple guards will count your teeth.
+Keep this up and you'll pay a heavy penance.
+
+[Press4:Faction:TempleTreasurers]
+{eject}OUT! You've ruined the whole tally!
+Guards! A thief near the coffers!
+{eject}Begone, before I bill you for my time!
+
+[Lower:Faction:TempleTreasurers]
+Excuse me?!
+What are you doing?
+Hands to yourself! And off the collection box!
+What is the meaning of this?
+Shall I have my likeness stamped on a coin for you? It'd last longer.
+Ugh! A leering wretch at the treasury!
+The temple's wealth is in its coffers, not on my person.
+Eyes on your purse. You'll need it for the fine.
+{in} This is a house of the gods.
+That look costs a tithe.
+Look at me properly, not like that.
+
+[Press1:Lower:Faction:TempleTreasurers]
+Still staring? That's another tithe.
+Eyes up, or donate.
+
+[Press2:Lower:Faction:TempleTreasurers]
+Look again and I'll fine you for indecency.
+Your penance grows with every stare.
+
+[Press3:Lower:Faction:TempleTreasurers]
+{eject}Begone, leering sinner!
+Gawk again and I'll have you flogged!
+
+[Press4:Lower:Faction:TempleTreasurers]
+Guards! A lecher at the coffers!
+{eject}Out! Before I take your purse as penance!
+
+[Faction:TempleBlessers]
+Blessings are for the faithful, not the curious.
+I'll bless you from afar. Now go.
+The gods' favour is not given for chatter.
+My blessings are spoken for today.
+Seek the gods, not conversation.
+Peace be with you. Elsewhere.
+My hands are for blessing, not for idle gestures.
+Go, and may the Divines guide you away from me.
+Come back when you are ready to kneel.
+I've prayers to say.
+
+[Press1:Faction:TempleBlessers]
+I said go in peace.
+Still here? I've no blessing for pests.
+Please, I'd rather be left in peace.
+
+[Press2:Faction:TempleBlessers]
+{in} You're disturbing the sanctity of this place.
+Even my blessings have limits.
+I'll un-bless you if you keep this up.
+
+[Press3:Faction:TempleBlessers]
+One more word and the gods hear about it.
+I'll ask Arkay to take an interest in you.
+{eject}Leave, or I'll curse instead of bless.
+
+[Press4:Faction:TempleBlessers]
+{eject}Begone, unblessed!
+By the Nine, AWAY!
+{eject}Out, or be damned!
+
+[Lower:Faction:TempleBlessers]
+Excuse me?!
+What are you doing, child?
+Hands to yourself! I am consecrated!
+What is the meaning of this?
+Shall I have a holy icon painted of me? It would last longer.
+That is not where blessings come from.
+Lift your eyes to the gods.
+The faithful kneel. They don't stare.
+My robes are sacred.
+No blessing for that kind of look.
+Ugh! A lustful sinner!
+
+[Press1:Lower:Faction:TempleBlessers]
+Still staring? I'll bless your eyes shut.
+Eyes up, sinner.
+
+[Press2:Lower:Faction:TempleBlessers]
+Look again and the gods will curse your sight.
+I'll deny you every blessing for that.
+
+[Press3:Lower:Faction:TempleBlessers]
+Away, leering heathen!
+Gawk again and be damned!
+
+[Press4:Lower:Faction:TempleBlessers]
+{in} Guards! A sinner in the sanctum!
+{eject}Begone, before the Divines strike you!
+
+[Faction:TempleHealers]
+The temple's healing is for the faithful and the sick.
+Unless you're wounded, go and pray.
+I've the sick to tend in the gods' name.
+Mara's mercy is busy today.
+I'm brewing a holy draught. Away.
+My hands are blessed, my time is spoken for.
+Pray for your own health.
+Not now, child. The sick come first.
+Bring an offering, or bring an injury. Otherwise, go.
+There are others who need my time.
+
+[Press1:Faction:TempleHealers]
+I said the sick come first.
+Still here? Are you ill?
+Please, let me work.
+
+[Press2:Faction:TempleHealers]
+You're keeping me from the dying.
+Even Mara's patience frays.
+I'll prescribe you a long pilgrimage.
+
+[Press3:Faction:TempleHealers]
+One more word and you'll need healing.
+The gods don't heal the rude.
+{eject}Leave, before you need my services.
+
+[Press4:Faction:TempleHealers]
+{eject}OUT! People are dying here!
+{eject}Begone, before I withhold every cure from you!
+Guards! Remove this pest!
+
+[Lower:Faction:TempleHealers]
+Excuse me?!
+What are you doing?
+Hands to yourself! I'm a priestess, not a patient!
+What is the meaning of this?
+Ugh! A lecher among the sick!
+Mara's mercy doesn't extend to that look.
+Eyes up. I'm not your patient.
+The gods heal the body. They don't display it.
+Your soul needs healing more than your body.
+Shall I have my likeness carved on a wall for you? It would last longer.
+Remember who you stand before.
+
+[Press1:Lower:Faction:TempleHealers]
+Still staring? Your sickness is of the spirit.
+Eyes up, or I'll prescribe penance.
+
+[Press2:Lower:Faction:TempleHealers]
+Look again and no temple will heal you.
+I'll ask Stendarr to judge that stare.
+
+[Press3:Lower:Faction:TempleHealers]
+Away, lustful sinner!
+Gawk again and you'll need healing!
+
+[Press4:Lower:Faction:TempleHealers]
+Guards! A pervert among the sick!
+{eject}Begone, before the gods strike you blind!
+
+[Faction:Ruler]
+You stand before your ruler. Kneel or leave.
+I do not converse with commoners unannounced.
+The crown has more pressing matters than you.
+Speak through my seneschal. If he allows it.
+I rule this land. I do not chat in it.
+Your presence is noted. And dismissed.
+I have kingdoms to govern.
+Do not mistake my silence for an invitation.
+My court has petitioners enough.
+{eject}Leave, wanderer.
+
+[Press1:Faction:Ruler]
+You were dismissed. Did you not hear your ruler?
+Still here? Remarkable insolence.
+{eject}Leave, before I call it treason.
+
+[Press2:Faction:Ruler]
+You test the patience of the crown.
+My guards are watching you closely.
+One more word and you'll lose my favour forever.
+
+[Press3:Faction:Ruler]
+I've exiled nobles for less.
+{eject}Leave, or I'll have your head on a pike.
+Persist and you'll rot in my dungeon.
+
+[Press4:Faction:Ruler]
+GUARDS! Seize this insolent wretch!
+To the dungeon with you!
+{eject}Out of my sight, or out of my kingdom!
+
+[Lower:Faction:Ruler]
+I beg your pardon?!
+What do you think you are doing?
+Hands to yourself! You stand before the crown!
+What is the meaning of this outrage?
+Disgusting! Leering at your sovereign!
+Your ruler's face is up here.
+This is treason of the eyes.
+{in} The throne is not a spectacle.
+You gaze upon the crown, not the wearer.
+Shall I have my portrait hung everywhere for you? It would last longer.
+Lower your eyes, where subjects belong.
+
+[Press1:Lower:Faction:Ruler]
+Still staring? Your insolence knows no bounds.
+Eyes down, subject. Now.
+
+[Press2:Lower:Faction:Ruler]
+Look again and you'll lose those eyes.
+I've had men blinded for less.
+
+[Press3:Lower:Faction:Ruler]
+GUARDS! Seize this leering wretch!
+{eject}Out of my sight, you filth!
+
+[Press4:Lower:Faction:Ruler]
+To the dungeon! And take %his eyes!
+{eject}Begone, before I banish you from the realm!
+
+[Faction:Noble]
+I don't speak with strangers of no standing.
+My time is reserved for my peers.
+Is there a reason you're addressing me?
+My family name is older than your entire bloodline. Go.
+I've a ball to prepare for.
+Leave your card with my steward.
+We do not mingle.
+I've estates to manage, not small talk to make.
+You may withdraw.
+Commoners should know their place.
+
+[Press1:Faction:Noble]
+I said you may withdraw.
+Still here? How very common.
+Must I spell out the dismissal?
+
+[Press2:Faction:Noble]
+My patience for the lower orders is exhausted.
+I'll have my steward deal with you.
+You are embarrassing yourself.
+
+[Press3:Faction:Noble]
+Persist and my guards will remove you.
+My family has ruined better men for less.
+{eject}Leave, or I'll see you in the stocks.
+
+[Press4:Faction:Noble]
+Guards! Remove this wretch!
+{eject}Out of my sight, peasant!
+{eject}Begone, before I have you flogged!
+
+[Lower:Faction:Noble]
+I beg your pardon?!
+What do you think you are doing?
+Hands to yourself, wretch!
+What is the meaning of this?
+Disgusting! A leering commoner!
+Eyes up, peasant.
+Do they teach no manners in the gutter?
+My gown is not for your inspection.
+How very vulgar.
+Shall I have a painter render my likeness for you? It would last longer.
+Look at my face. Or better, the ground.
+
+[Press1:Lower:Faction:Noble]
+Still staring? I'll have you whipped.
+Lower your eyes, now.
+
+[Press2:Lower:Faction:Noble]
+Look again and my family will ruin you.
+I'll have your eyes put out for that.
+
+[Press3:Lower:Faction:Noble]
+Guards! This lecher is ogling me!
+{eject}Begone, you filthy commoner!
+
+[Press4:Lower:Faction:Noble]
+Seize %him! The stocks, at once!
+{eject}Out, before I have you hanged!
+
+[Faction:Knight]
+I'm on the lord's business, stranger.
+A knight's time is pledged to the crown, not to you.
+Stand aside. I've a patrol to ride.
+You've no business with me.
+Address the squire. Or better, no one.
+I don't speak with unknown wanderers.
+My sword serves the realm, my ears serve my lord.
+Move along, citizen.
+I've a tourney to prepare for.
+My oath forbids idle talk.
+
+[Press1:Faction:Knight]
+I said stand aside.
+Still here? You try a knight's patience.
+My answer is iron. No.
+
+[Press2:Faction:Knight]
+You test my vows.
+Squires know when to withdraw. Learn from them.
+My hand drifts to my hilt.
+
+[Press3:Faction:Knight]
+One more word and I'll demand satisfaction.
+Insult me again and we duel.
+{eject}Leave, before I forget chivalry.
+
+[Press4:Faction:Knight]
+{eject}Draw, or begone!
+{eject}Out of my sight, cur!
+I'll cut you down where you stand!
+
+[Lower:Faction:Knight]
+Excuse me?!
+What do you think you're doing?
+Hands to yourself, knave!
+What is the meaning of this?
+Shall I have my likeness put on a banner for you? It would last longer.
+Faugh! A leering coward!
+A knight's armour is not a peep show.
+Eyes up, or face my blade.
+Chivalry demands better from you.
+Look a knight in the eye.
+Is this how you honour a knight?
+
+[Press1:Lower:Faction:Knight]
+Still staring? You dishonour yourself.
+Eyes up, knave.
+
+[Press2:Lower:Faction:Knight]
+Look again and I'll demand satisfaction.
+My oath barely restrains me.
+
+[Press3:Lower:Faction:Knight]
+Draw, you leering coward!
+One more look and I cut you down!
+
+[Press4:Lower:Faction:Knight]
+{eject}Begone, lecher, or die on my blade!
+Guards! This knave ogles a knight of the realm!

@@ -1,0 +1,3957 @@
+# TasteLines.txt - NPC remarks on the player's groups and traits (CM 0.33.0 tastes, ArchetypeTable.txt)
+# [Taste:Like:<Group>], [Taste:Dislike:<Group>], [Taste:Hidden:<Group>] (Hidden = high disposition only, confiding).
+# [Taste:Trait:<Rich|Poor|Strong|Clever|Charming|Famous|Outlaw|Lawful|Pious|SameRace>:<Like|Dislike>].
+# Archetype variants: append :Arch:<A>. Never Children. No props, no stage directions.
+
+# ===== Base lines =====
+
+[Taste:Like:Guild:ThievesGuild]
+You've a light touch about you. I like that in a person.
+I know a fellow of the shadows when I see one. Welcome.
+Ha. Someone who doesn't pay for everything. Good.
+You're one of the quiet ones, aren't you? Your secret's safe.
+The guild looks after its own. So do I.
+I can tell you've lifted a purse or two. No judgement here.
+Shadows suit you, friend.
+Honest folk bore me. You don't.
+I've friends who'd like to meet you. Discreetly.
+A nimble %race. Good company, your sort.
+Your kind keeps the rich humble. I approve.
+Keep your hands to yourself and we'll get on famously.
+
+[Taste:Dislike:Guild:ThievesGuild]
+I'll be keeping my hand on my purse, thief.
+I know what you are. Don't think I don't.
+Your kind have robbed my neighbours blind.
+Light fingers, heavy conscience. Or none at all.
+I can smell a cutpurse a street away.
+Stay where I can see your hands.
+The guard would love to know what you are.
+Thieves. Vermin with better manners.
+Nothing here worth stealing. Including my time.
+I don't deal with your sort, %race.
+Every coin you have is someone else's.
+Spare me the smile. I know the trade behind it.
+
+[Taste:Like:Guild:DarkBrotherHood]
+There's a stillness to you. I respect it.
+Some debts are settled quietly. You understand.
+You carry yourself like death's own messenger. Admirable.
+I've heard whispers about you. Good ones, for my kind.
+You and I understand the Night Mother's mercy. Hush.
+I won't ask. You won't tell. Perfect.
+Quiet hands are honest hands, in their way.
+Your silence speaks well of you.
+I'd rather have you as a friend than otherwise.
+Some work needs doing that no guard will do.
+
+[Taste:Dislike:Guild:DarkBrotherHood]
+There's blood on you. I can feel it.
+Murderer. Don't pretend otherwise.
+Your kind deal in death for coin. Disgusting.
+Keep away from me, assassin.
+The gods see what you are.
+I'll not turn my back on you.
+Whatever you're paid, it isn't worth your soul.
+Cold eyes. Killer's eyes.
+Leave me out of your contracts.
+Death follows you like a dog.
+
+[Taste:Like:Guild:MagesGuild]
+Ah, a learned sort! The Guild trains fine minds.
+A mage? Wonderful. Tell me something marvellous.
+I've always admired the Mages Guild. Such knowledge.
+You've the look of someone who reads. Good.
+The Guild does good work. Most of it.
+Magic and wit together. A fine pairing.
+I'd love to see a spell or two, someday.
+Scholarship is the backbone of civilisation.
+A Guild member! I've a hundred questions.
+You must have seen wonders. Envious, truly.
+Mages keep the darkness at bay, I say.
+Knowledge is power. You have both.
+
+[Taste:Dislike:Guild:MagesGuild]
+Another spell-flinger. Wonderful.
+The Guild thinks itself above us all.
+Keep your magic away from me.
+Mages. All robes and no sense.
+I don't trust anyone who reads that much.
+The Guild hoards knowledge like misers hoard gold.
+Magic is trouble, and you're full of it.
+Don't wave your hands at me, mage.
+Always looking down your nose, your lot.
+Your Guild's dues could feed a village.
+
+[Taste:Like:Guild:FightersGuild]
+A Guild fighter! Good. Honest steel.
+You've the shoulders of a fighter. Respect.
+The Fighters Guild keeps these roads safe. My thanks.
+Strong arm, honest coin. I like that.
+A sword for hire with a code. Rare.
+I sleep better knowing your Guild's about.
+Fought anything big lately?
+You look like you could handle yourself.
+Guild fighters earn their bread. Good for you.
+Steel and sense. Fine combination.
+
+[Taste:Dislike:Guild:FightersGuild]
+Hired muscle. Charming.
+Your Guild fights for whoever pays.
+Swords for coin. Where's the honour in that?
+Another brute with a Guild badge.
+Fighters. All brawn, no brain.
+I've seen your Guild brawl in the street.
+Mercenaries. Never trust one.
+Keep your sword sheathed around me.
+Violence for hire. Lovely trade.
+You smell of sweat and blood.
+
+[Taste:Like:Guild:KnightlyOrder]
+A knight! Honour still lives, then.
+Your order's oath is a fine thing.
+I'm glad there are still knights in the Bay.
+You carry yourself with honour, sir knight.
+A sworn blade. The realm needs more of you.
+Knights keep the old virtues alive.
+It is good to meet one who serves something higher.
+Your order does you credit.
+Honour and steel. Admirable.
+I'd trust a knight's word over most.
+
+[Taste:Dislike:Guild:KnightlyOrder]
+Another knight on a high horse.
+Your order serves lords, not people.
+Oaths and armour. Empty, both.
+Knights. Bullies with better manners.
+Your kind look down on the rest of us.
+I've seen knights trample commoners for sport.
+Spare me the chivalry speech.
+Honour is easy when you're well fed.
+Your order's oath means nothing to me.
+Polished boots, rotten heart.
+
+[Taste:Hidden:Guild:KnightlyOrder]
+Between us, I've never trusted knights. Too sure of their own goodness.
+Don't repeat this, but your order makes my skin crawl.
+Quietly? Knights are lords' dogs in shiny collars.
+I'd never say it aloud, but your oaths sound hollow to me.
+You're different, I think. Most knights aren't.
+
+[Taste:Like:Guild:Bards]
+A bard! Sing me something, someday.
+Music makes life bearable. Thank you for it.
+You've a performer's voice. Lovely.
+Bards carry the stories that matter.
+Every town needs a good song.
+I love a good tale. You must know hundreds.
+Art and wit, my favourite things.
+The College trains fine voices.
+A singer! Wonderful.
+Tell me a story sometime, bard.
+
+[Taste:Dislike:Guild:Bards]
+Another minstrel. Keep your lute to yourself.
+Bards. All talk.
+Your songs are all lies.
+Spare me the poetry.
+Wandering fiddlers and wastrels.
+Every bard thinks they're a genius.
+I've heard enough ballads for a lifetime.
+Words, words, words. Nothing behind them.
+Your kind spread gossip like fleas.
+Sing elsewhere, please.
+
+[Taste:Like:Guild:Witches]
+The old ways are wise. You walk them, I see.
+A coven sister, or brother. Welcome.
+Witches know things the Guild never will.
+Your power is older than temples.
+I respect those who keep to the wild magic.
+Moon and herb. A true path.
+The covens keep the land's secrets. Good.
+You've a wildness to you. I like it.
+Old magic suits you.
+Hm. The earth speaks through your kind.
+
+[Taste:Dislike:Guild:Witches]
+Hag-magic. Keep it away from me.
+Witches. Curses and stink.
+Your coven's no friend of decent folk.
+I don't trust your kind's brews.
+Keep your hexes to yourself.
+Witchcraft is a dark road.
+The temples warn against your sort.
+Black cats and bad luck. That's you.
+I'll not drink anything you offer.
+Go back to your swamp.
+
+[Taste:Like:Temple]
+A temple servant. Bless you.
+The gods' work is good work.
+I'm glad there are still pious folk about.
+You carry a holy calm. It's comforting.
+Faith keeps us whole. Thank you for yours.
+The temples do so much good.
+A blessed soul. Welcome.
+May the Divines walk with you, friend.
+Pious folk are rare these days. You're welcome here.
+Your faith shows. It's lovely.
+
+[Taste:Dislike:Temple]
+Another priest with a collection plate.
+Temples take more than they give.
+Keep your sermons for the faithful.
+Spare me the piety.
+Holy folk, unholy greed.
+The gods don't need your tithes. You do.
+I've heard enough prayers to last me.
+Your temple's rules are cages.
+Pious faces hide plenty.
+Go bless someone who cares.
+
+[Taste:Hidden:Temple]
+You serve the temple, I know. But between us, I've little faith left.
+Don't take this wrong, but the priests and I don't get on.
+I trust you, so I'll say it: the temples frighten me more than Daedra do.
+You're one of the good ones. Most temple folk I can't abide.
+Keep this between us. Sermons put me to sleep. Present company excepted.
+I'd never say it in the street, but the tithes are robbery.
+
+[Taste:Like:Deity:Akatosh]
+Akatosh's faithful keep time and order. Good.
+A servant of the Dragon. I respect that.
+Time favours the patient, they say. You'd know.
+Akatosh guards the Empire. So do his faithful.
+Order and endurance. Fine virtues.
+The Dragon God chose well in you.
+
+[Taste:Dislike:Deity:Akatosh]
+Akatosh's lot think they own time itself.
+Chantry folk. Stiff as old timber.
+Your god's too busy for the likes of me.
+Spare me the Dragon's sermons.
+Akatosh doesn't care about common folk.
+Stiff, proud and pious. Lovely.
+
+[Taste:Like:Deity:Arkay]
+Arkay's servants are kind to the grieving. Thank you.
+Life and death in balance. A good faith.
+You honour the dead. I honour you.
+Arkay's folk are gentle. I like that.
+The Mortals' God has good servants.
+Peace to you, and to the dead you tend.
+
+[Taste:Dislike:Deity:Arkay]
+Arkay's lot. Always talking about death.
+Your faith is gloomy as a crypt.
+Funerals and sermons. Cheerful folk, you.
+Keep your death-talk to yourself.
+Arkay's priests spoil every feast.
+Grim faith, grim faces.
+
+[Taste:Like:Deity:Dibella]
+Dibella's devoted! Beauty walks with you.
+Ah, a lover of beauty. Wonderful.
+Dibella blesses the world with art. Bless you.
+Beauty and passion. The best faith.
+You've a glow about you. Dibella's gift.
+Art and love. What else is there?
+
+[Taste:Dislike:Deity:Dibella]
+Dibella's lot. Shameless.
+Your goddess is all vanity.
+Beauty is skin deep, and so's your faith.
+Spare me Dibella's sermons on pleasure.
+Indecent, the lot of you.
+Vanity dressed up as worship.
+
+[Taste:Like:Deity:Julianos]
+A follower of Julianos! Wisdom and law.
+Logic and learning. A fine faith.
+Julianos's faithful think clearly. Refreshing.
+The god of wisdom chose well.
+Reason and law. I approve.
+A thinker! Welcome.
+
+[Taste:Dislike:Deity:Julianos]
+Julianos's lot. All logic, no heart.
+Your faith is a lecture.
+Spare me the reasoning.
+Bookish and cold.
+Law and logic. Dull as dust.
+You think too much.
+
+[Taste:Like:Deity:Kynareth]
+Kynareth's faithful love the open sky. So do I.
+The winds favour you, friend.
+Nature's servant. Welcome.
+Sky and storm. A free faith.
+Kynareth keeps the wild alive. Bless you.
+I like folk who love the open air.
+
+[Taste:Dislike:Deity:Kynareth]
+Kynareth's lot. Wild as weeds.
+Tree-worshippers.
+Your goddess blows hot and cold.
+Spare me the wind talk.
+Wild folk. Unreliable.
+Nature isn't a god, friend.
+
+[Taste:Like:Deity:Mara]
+Mara's faithful. Love and kindness. Bless you.
+The Mother's servant. Welcome.
+Compassion is a fine faith.
+Mara's folk heal the world.
+Love walks with you, friend.
+Kindness suits you.
+
+[Taste:Dislike:Deity:Mara]
+Mara's lot. Too soft.
+Love won't fill a belly.
+Spare me the sweetness.
+Mara's folk meddle in everyone's hearts.
+Soft faith for soft folk.
+Compassion is a luxury.
+
+[Taste:Like:Deity:Stendarr]
+Stendarr's faithful. Mercy and justice.
+A champion of the weak. I respect that.
+Stendarr protects us. So do you.
+Justice tempered with mercy. Good faith.
+The Steadfast's servant. Welcome.
+Righteous folk keep the dark at bay.
+
+[Taste:Dislike:Deity:Stendarr]
+Stendarr's zealots. Always judging.
+Holier than thou, your lot.
+Spare me the righteous glare.
+Stendarr's folk see sin everywhere.
+Self-righteous and dull.
+Your mercy comes with a lecture.
+
+[Taste:Like:Deity:Zenithar]
+Zenithar's faithful. Honest work, honest coin.
+A trader's god. Good for business.
+Fair dealing is a fine faith.
+Work and wealth. Sensible.
+Zenithar rewards the diligent. You look it.
+An honest trader. Rare and welcome.
+
+[Taste:Dislike:Deity:Zenithar]
+Zenithar's lot. Coin-counters.
+Your god's a merchant.
+Spare me the haggling sermons.
+Greed with a halo.
+Everything's a trade to your lot.
+Your faith smells of coin.
+
+[Taste:Like:Social:Nobility]
+A noble! An honour, truly.
+Good breeding shows in you.
+The noble houses keep order. Thank you.
+Fine manners, fine lineage. Welcome.
+It's good to meet one of quality.
+A lord or lady among us. How lovely.
+
+[Taste:Dislike:Social:Nobility]
+Another noble. Lovely.
+Your kind live off our sweat.
+Silk and contempt. That's nobility.
+I don't bow to your sort.
+Blue blood, cold heart.
+Nobles. Parasites in lace.
+
+[Taste:Hidden:Social:Nobility]
+You're noble-born, I know. But between us, your kind ruin this land.
+I'd never say it to another lord, but you're all thieves with titles.
+You're decent, I think. Most nobles aren't.
+Keep it quiet, but I've no love for the gentry.
+Trust me with this: the nobles bleed us dry. Not you, perhaps.
+
+[Taste:Like:Social:Commoners]
+One of us! Good to see.
+Plain folk are the best folk.
+You've honest hands. I like that.
+Common folk keep the world turning.
+No airs about you. Good.
+Salt of the earth, you are.
+
+[Taste:Dislike:Social:Commoners]
+Common rabble.
+Know your place, commoner.
+Peasants. Always wanting something.
+You smell of the fields.
+Low-born and loud.
+Your sort should be working, not talking.
+
+[Taste:Like:Social:Merchants]
+A trader! Good for the town.
+Merchants keep us fed and clothed. Thank you.
+Fair trade, fair folk.
+You've a head for business. I like that.
+Coin moves, towns grow. Good.
+A merchant's wit. Welcome.
+
+[Taste:Dislike:Social:Merchants]
+Merchants. Thieves with ledgers.
+Everything's for sale with your kind.
+Spare me the sales talk.
+Greedy hands, smiling face.
+Your prices are a crime.
+Coin-grubbers.
+
+[Taste:Like:Social:Underworld]
+You know the back alleys. Good.
+Someone who knows how things really work.
+Street-wise. I like that.
+The underworld looks after its own.
+You've been around, haven't you?
+Shady, and honest about it. Good.
+
+[Taste:Dislike:Social:Underworld]
+Gutter scum.
+I know your sort. Underworld rats.
+Keep your shady dealings away from me.
+Back-alley trash.
+Your kind poison the town.
+Criminal.
+
+[Taste:Like:Social:Scholars]
+A scholar! Wonderful.
+Learning is a fine thing.
+You've the look of a reader.
+Knowledge serves us all.
+A clever mind. Welcome.
+I love a learned conversation.
+
+[Taste:Dislike:Social:Scholars]
+Bookworms.
+Your kind think you know everything.
+Spare me the lecture.
+Ink-stained and arrogant.
+Scholars. Useless in a crisis.
+All theory, no sense.
+
+[Taste:Like:Faction:1300]
+Ah, a friend of the Red Lantern. Lovely.
+You know how to enjoy life. Good.
+The Lantern's folk are warm company.
+No shame in honest pleasure.
+A friend of the night. Welcome.
+You've a charming air about you.
+
+[Taste:Dislike:Faction:1300]
+Lantern folk. Shameless.
+Your trade is a disgrace.
+Keep your wares to yourself.
+Indecent.
+The Lantern corrupts the town.
+Sordid business, yours.
+
+[Taste:Trait:Rich:Like]
+You've done well for yourself. I admire that.
+Fine clothes, full purse. A person of means.
+Success suits you.
+Wealth speaks of good sense. Mostly.
+You've a prosperous look. Good.
+Money opens doors. Yours are open, I see.
+A successful %race. Welcome.
+I like a person who's made something of themselves.
+
+[Taste:Trait:Rich:Dislike]
+Rich, are you? Good for you. Not for me.
+Your purse is fat. Your heart, I wonder.
+Wealth makes folk cold.
+Spare me the gold-plated smile.
+Money can't buy manners.
+You've more than you need. Others have less.
+Rich folk never listen.
+I don't trust a full purse.
+
+[Taste:Trait:Poor:Like]
+You've known hard times. So have I.
+No silk on you. Honest, then.
+The poor are the backbone of everything.
+You've worked for every coin. I respect that.
+Hard roads make good folk.
+Nothing fancy about you. Good.
+I trust a person with patched sleeves.
+You've the look of an honest struggler.
+
+[Taste:Trait:Poor:Dislike]
+Hm. Not much coin on you, is there?
+Beggars and wanderers. Wonderful.
+You'd best not be asking for alms.
+Poverty's no virtue.
+Penniless. Of course.
+I can't help you, if that's what you're after.
+Empty purse, empty promises.
+Come back when you've something to offer.
+
+[Taste:Trait:Strong:Like]
+You've an arm on you! Impressive.
+Strong folk are useful folk.
+I'd want you beside me in a fight.
+Built like a fortress. Good.
+Strength is a virtue in these times.
+You could carry a horse, I'd wager.
+A strong %race. Admirable.
+Muscle and nerve. Fine combination.
+
+[Taste:Trait:Strong:Dislike]
+All muscle, no brains, I'd guess.
+Brute.
+Strength isn't everything.
+You look like you solve problems with fists.
+Spare me the swagger.
+Big arms, small mind.
+Brawn's cheap.
+I don't trust bullies.
+
+[Taste:Trait:Clever:Like]
+A sharp mind! Refreshing.
+You think before you speak. Rare.
+Clever folk are good company.
+I can see the wheels turning. Good.
+An intelligent %race. Welcome.
+You've a scholar's eyes.
+Wit is the best wealth.
+I like a person who reads.
+
+[Taste:Trait:Clever:Dislike]
+Too clever by half.
+Clever folk always want something.
+Spare me the cleverness.
+Smart mouths get slapped.
+You think you're smarter than me.
+Know-it-all.
+Wits are cheap. Character isn't.
+Clever and cold, I'd bet.
+
+[Taste:Trait:Charming:Like]
+Oh, you've a lovely manner.
+Charm suits you.
+You could talk a dragon out of its hoard.
+Such a pleasant way about you.
+I like a well-spoken %race.
+You make folk smile. A gift.
+Charming. Truly.
+Your words are honey.
+
+[Taste:Trait:Charming:Dislike]
+Smooth talker. I don't trust it.
+Charm is a liar's tool.
+Spare me the sweet words.
+Too charming. What are you hiding?
+Honeyed tongue, empty heart.
+I've met charmers before. Never again.
+Flattery won't work on me.
+Silver tongue. Copper soul.
+
+[Taste:Trait:Famous:Like]
+I've heard of you! An honour.
+Your name travels. Well met.
+A hero of the Bay! Welcome.
+Famous folk rarely stop to talk. Thank you.
+Your deeds are told in taverns.
+I know your name. Good things.
+You've made a name. Respect.
+Fame suits you.
+
+[Taste:Trait:Famous:Dislike]
+Famous, are we? So?
+Fame goes to heads.
+I don't care what the tales say.
+Another hero. Wonderful.
+Your name means nothing to me.
+Fame is cheap.
+Spare me your legend.
+Tales grow taller than their heroes.
+
+[Taste:Trait:Outlaw:Like]
+You've crossed the law. Good for you.
+The guards want you? Ha. I like you already.
+Law's for those who make it. Not us.
+A wanted %race. Interesting.
+Rules are cages. You broke out.
+I respect someone with a price on their head.
+The law and I don't speak either.
+Outlaws are freer than lords.
+
+[Taste:Trait:Outlaw:Dislike]
+You've a bad name with the law.
+I don't harbour criminals.
+The guards would like to meet you.
+Lawbreaker. Keep your distance.
+I've heard what you've done.
+Trouble follows your kind.
+Crime doesn't pay. Not me, anyway.
+I'll not be caught talking to you long.
+
+[Taste:Trait:Lawful:Like]
+An upstanding citizen. Good.
+You keep the law. I respect that.
+Honest folk are rare. Welcome.
+Order needs people like you.
+A clean name. Admirable.
+The law trusts you. So do I.
+Law-abiding and courteous.
+You've a good reputation.
+
+[Taste:Trait:Lawful:Dislike]
+A law-abiding sort. How dull.
+Guards' pet.
+You follow rules. I break them.
+Spotless record? Suspicious.
+Law-lover. Hmph.
+You'd report me, wouldn't you?
+Clean hands, dull heart.
+Rules, rules. Boring.
+
+[Taste:Trait:Pious:Like]
+A pious soul. Bless you.
+The gods favour you, I think.
+Faith is a fine thing.
+You've a holy air about you.
+The Divines walk with you.
+Pious folk comfort me.
+Prayerful and kind. Good.
+Your faith shows.
+
+[Taste:Trait:Pious:Dislike]
+Pious, eh? Spare me.
+Holy folk bore me.
+Keep your prayers to yourself.
+Pious face, hidden sins.
+I'm not one for temples.
+Faith is a crutch.
+Your god can't help you here.
+Too holy for my taste.
+
+[Taste:Trait:SameRace:Like]
+One of my own kind! Welcome.
+Ah, kin. Good to see.
+A familiar face, in a way.
+Our people stick together.
+Welcome, kinsman. Or kinswoman.
+It's good to meet one of us.
+Kin in a strange land. Welcome.
+Our blood runs the same.
+
+[Taste:Trait:SameRace:Dislike]
+One of my own kind. Don't expect favours.
+Kin? Means nothing to me.
+Our people have shamed themselves enough.
+I don't care where you're from.
+Same blood, different character.
+Don't think kinship buys you anything.
+Our kind can be the worst of all.
+Spare me the kinship talk.
+
+# ===== Archetype variants =====
+
+[Taste:Like:Temple:Arch:Innocent]
+You serve the gods! That makes me so happy.
+Temple folk are the kindest people I know.
+Will you say a prayer for me sometime?
+I feel safer just talking to you.
+The gods must love you very much.
+Mother always said temple folk are good folk.
+You've a holy look about you. It's comforting.
+I pray every night. Do you pray for people like me?
+The temple helped my family once. Thank you.
+I always feel better near temple folk.
+Do the gods ever speak to you? I'd love to know.
+You must be very good to serve the gods.
+I say a prayer for the temple every holy day.
+I hope I can be as kind as temple folk one day.
+Bless you. I mean it.
+Being near you feels like being in a chapel.
+I wish I knew as many prayers as you.
+The gods sent you, I think.
+You make me want to be better.
+My heart feels lighter already.
+
+[Taste:Like:Social:Commoners:Arch:Innocent]
+You're just like us! I'm glad.
+Plain folk are the friendliest, I think.
+You don't put on airs. I like that.
+We're all the same under the sky, aren't we?
+I feel at ease with you.
+You remind me of my neighbours. Nice ones.
+You're just like the folk I grew up with.
+Plain people are the nicest people.
+You don't put on airs. I like that so much.
+I feel like I've known you forever.
+You're one of us! That's lovely.
+My family would like you.
+You talk like home.
+I'm glad you're not some grand lord.
+Ordinary folk look after each other. I'll look after you.
+You'd fit right in at our table.
+I trust plain folk. You're plain folk.
+You're honest. I can tell.
+Simple people, simple kindness.
+You'd be welcome at any harvest feast.
+
+[Taste:Like:Guild:KnightlyOrder:Arch:Innocent]
+A real knight! Like in the stories!
+Do you rescue people? I bet you do.
+Knights are so brave. I've always wanted to meet one.
+You must be very good and very brave.
+I feel safe with a knight nearby.
+Is it true knights never lie? I believe it.
+A real knight! I've only read about you.
+Do you slay monsters? I bet you do.
+I always dreamed of meeting a knight.
+You make me feel safe.
+Will you protect the town? Please say yes.
+You must be so brave.
+Knights are what heroes are made of.
+I'll tell everyone I met a knight!
+Your oath must be so beautiful.
+I feel like I'm in a story.
+Thank you for keeping us safe.
+Is your sword very heavy? I bet you're very strong.
+Knights are my favourite people.
+I hope I'm brave like you one day.
+
+[Taste:Dislike:Guild:ThievesGuild:Arch:Innocent]
+I heard you take things that aren't yours. That's not nice.
+Please don't steal from anyone. It hurts them.
+I don't want to think badly of you, but stealing is wrong.
+Mother said thieves end up sad.
+I'll keep my purse close. Sorry.
+Why would anyone want to be a thief?
+You... you take things that aren't yours, don't you?
+I don't like thieves. They took my mother's ring once.
+Please don't steal from me. I haven't much.
+I'm sorry, but I don't trust you.
+Stealing is wrong. Everyone knows that.
+I'll keep my purse close, if you don't mind.
+Why would you choose that life?
+It hurts people, what you do.
+I want to like you. You make it hard.
+My father said never trust a light-fingered sort.
+You seem nice. That's what scares me.
+Please give back whatever you've taken.
+I'll pray you find honest work.
+I don't feel safe near you.
+
+[Taste:Dislike:Guild:DarkBrotherHood:Arch:Innocent]
+You frighten me. I don't know why.
+There's something cold about you.
+Please don't hurt anyone.
+I feel a shiver when you're near.
+I'll pray for you. You need it, I think.
+I don't want to know what you do.
+I'm frightened of you. I don't know why.
+You give me shivers.
+Something about you feels like a grave.
+I'd rather talk to someone else.
+Gods protect me.
+You have dead eyes. I'm sorry, but you do.
+I feel watched when you're near.
+Please just go away. Kindly.
+I'll pray for you. And for me.
+I don't think you're a good person.
+I'm scared, and I don't like it.
+My heart goes cold when you look at me.
+I don't want to be near you. Sorry.
+You feel like a bad dream.
+
+[Taste:Trait:Lawful:Like:Arch:Innocent]
+You've never been in trouble with the guards? Good!
+An honest person. I knew it.
+I trust you. You seem so good.
+The law is there to keep us safe. You understand.
+I'm glad you're one of the good ones.
+Honest people make the world better.
+You follow the rules. That's so reassuring.
+I trust people who obey the law.
+You're good. Proper good.
+It's nice to meet someone decent.
+The world needs more honest folk like you.
+You'd never hurt anyone, would you?
+My mother would approve of you.
+You make the town feel safer.
+Good people follow the rules. Like you.
+I feel safe talking to you.
+You're a good example.
+I wish everyone were like you.
+Honest and kind. Lovely.
+I knew you were a good one.
+
+[Taste:Trait:Pious:Like:Arch:Innocent]
+You pray! I pray too.
+The gods must be pleased with you.
+You have a holy look about you.
+I feel calm near you.
+Will you pray with me sometime?
+Faith makes everything brighter.
+You're so devout. I want to be like that.
+You pray a lot, don't you? It shows.
+I feel blessed just talking to you.
+Will you teach me a prayer?
+Faithful folk are the best folk.
+You have such a peaceful face.
+I try to be good. You make it look easy.
+The gods are lucky to have you.
+Your faith makes me feel brave.
+I'll pray harder, like you.
+You must have such good dreams.
+Holy people make me happy.
+Bless you, truly.
+I hope the gods notice me like they notice you.
+
+[Taste:Like:Social:Commoners:Arch:Everyman]
+One of us! Good to see a plain face.
+Ha, no silk on you. Welcome, friend.
+You work for your bread. I can tell.
+Common folk, common sense. We get on.
+You're alright, you are.
+Nice to talk to someone who doesn't talk down.
+One of us, then. Good.
+You talk like a working sort. I like that.
+No airs, no graces. Just right.
+Folk like us got to stick together.
+Ha. You'd fit in at any tavern round here.
+You know what a hard day is. I can tell.
+Good honest folk, you are.
+Nice to talk to someone normal.
+Stay a while, friend.
+You're no snob. That's rare.
+Salt of the earth, you are.
+Simple folk, simple pleasures.
+We could share an ale, you and me.
+Plain folk, plain talk. Perfect.
+
+[Taste:Like:Social:Merchants:Arch:Everyman]
+A trader! Bet you've seen a thing or two.
+Business good, friend?
+Merchants keep the town fed. Good on you.
+Honest trade, honest coin. I respect that.
+You must know all the prices. Help a body out.
+Trade's what keeps us going.
+A trader! Got anything cheap?
+You know the value of a coin. I respect that.
+Trade's honest work. Mostly.
+I always need a good dealer.
+You've a head for numbers. Wish I did.
+Fair prices, I hope?
+Merchants and workers. We need each other.
+Good to know a trader.
+You lot keep things moving.
+Ha. Bet you could sell sand to a Redguard.
+I like a merchant who talks straight.
+Business must be good. You look well.
+Fair trade, fair folk.
+Good traders keep folk like me fed.
+
+[Taste:Dislike:Guild:MagesGuild:Arch:Everyman]
+Mages. Always looking down at us.
+Don't wave your hands at me, I'm not interested.
+Your lot cost the town plenty in dues.
+Magic. Never trusted it.
+Talk plain, mage, not in riddles.
+I'd rather a good hammer than a spell.
+Mages. Always looking down on folk.
+Can't trust magic. Never could.
+Keep your spells to yourself, eh?
+Your lot blew up my cousin's barn.
+All that study and no common sense.
+Magic's for people with too much time.
+Don't go turning me into a toad.
+I don't hold with sorcery.
+You lot charge too much for a potion.
+Wizards think they're better than us.
+Keep that glow away from me.
+I'd rather talk to a plain sort.
+Magic. Bah.
+Mages and their riddles. No thanks.
+
+[Taste:Hidden:Social:Nobility:Arch:Everyman]
+You're gentry, I know. But between us, your lot bleed us dry.
+I'd never say this to another lord, but the nobles are thieves with titles.
+You seem decent. Most of your kind aren't.
+Keep it quiet, eh? I've no love for the gentry.
+Don't repeat this. The taxes your lot set are a crime.
+You're alright. Your cousins, though? Hmph.
+Between us? Your lot squeeze us dry.
+I'll say it once, quiet: nobles never did a day's work.
+You're decent. Your family? Don't know.
+Keep it quiet, but I've cursed your kind at harvest tax.
+Quietly? Lords are the reason we're poor.
+I like you. Don't tell your peers what I think of them.
+Truth is, your class bleeds us.
+You're different from the rest. I hope.
+Between friends, nobility's a racket.
+I trust you enough to say it. Lords are leeches.
+You'd never hear this from anyone else.
+I'd not say this to another noble.
+Your blood's no better than mine. Quietly.
+Don't take it personally. Most of you are rotten.
+
+[Taste:Like:Guild:KnightlyOrder:Arch:Hero]
+A sworn knight! We serve the same cause.
+Your oath honours you. Well met.
+I'd ride beside a knight any day.
+Honour and steel. We understand each other.
+The realm is safer with your order in it.
+A knight! Tell me of your deeds.
+A fellow sworn! Well met.
+Your order's reputation precedes you.
+Knights like us hold the line.
+I see the oath in your bearing.
+It's good to meet one who knows duty.
+We'd fight well side by side.
+Honour recognises honour.
+Your order has fought bravely.
+I salute you, sworn one.
+The realm needs more like you.
+Your vows are worthy.
+I'd trust you with my back.
+A knight! Excellent.
+Duty binds us. Good.
+
+[Taste:Like:Guild:FightersGuild:Arch:Hero]
+A Guild fighter! Good, honest steel.
+You've earned your scars. I can tell.
+We should spar sometime.
+The Guild trains fine warriors.
+A fellow fighter. Welcome.
+Strength with a code. I respect it.
+A Guild fighter! Good steel, good folk.
+You've a warrior's stance.
+Fighters keep the roads safe.
+I respect anyone who earns their bread with a blade.
+Honest fighting, honest pay.
+We'd make a fine pair in battle.
+Your guild trains well.
+I've fought beside Guild folk. Brave lot.
+Steel and sweat. I respect it.
+You'd hold a line.
+Fighting for coin is fine, if it's for good.
+A fighter knows the cost of things.
+Well met, warrior.
+Good to meet someone who can swing a sword.
+
+[Taste:Like:Social:Commoners:Arch:Hero]
+Common folk are who we fight for.
+You're the reason heroes exist.
+Honest folk, honest courage.
+I'd defend you with my life.
+Plain folk are the bravest, in their way.
+No airs, all heart. Good.
+I fight for folk like you.
+The common people are the realm's heart.
+You're the reason I swore my oath.
+Honest folk deserve protection.
+I'd bleed for you, and gladly.
+Plain folk have more honour than most lords.
+Good to meet one I've sworn to protect.
+You work hard. I respect that.
+The realm stands on your shoulders.
+I'll keep you safe. Count on it.
+Common blood, uncommon courage, I'd wager.
+Folk like you keep me going.
+Honest work is honour too.
+You're why I fight.
+
+[Taste:Dislike:Guild:ThievesGuild:Arch:Hero]
+A thief. Dishonourable.
+You steal from those I protect.
+There's no courage in cutting purses.
+Change your ways, or face me.
+Thieves are cowards with quick hands.
+I'll watch you closely.
+You live by stealing. I live by honour.
+I've no respect for thieves.
+Keep your hands where I can see them.
+Theft is cowardice.
+I've hunted your kind before.
+You prey on honest folk. Shameful.
+My oath says I should arrest you.
+There's no honour in shadows.
+A thief. I'm disappointed.
+Turn from that path while you can.
+I'd rather talk to a troll.
+I've no patience for your kind.
+You dishonour yourself.
+Return what you've taken, and we'll talk.
+
+[Taste:Dislike:Guild:DarkBrotherHood:Arch:Hero]
+Assassin. The coward's blade.
+You kill from shadows. I fight in the open.
+There's no honour in your trade.
+One day we'll meet across steel.
+I despise what you are.
+Murder for coin. Disgusting.
+An assassin. I can smell it.
+Murder for coin. There's no lower trade.
+My blade is sworn against your kind.
+Leave, before I do my duty.
+You kill in the dark. Cowards.
+I'll not shake an assassin's hand.
+You dishonour every blade.
+I've buried your victims.
+There's no redemption for what you do.
+Keep away from me.
+I'd challenge you, if it were fair.
+Murderer.
+I see death in your eyes.
+Begone, killer.
+
+[Taste:Trait:Strong:Like:Arch:Hero]
+Strong arms! We'd fight well together.
+You've a warrior's build. Respect.
+Strength like yours protects the weak.
+I'd want you at my side in battle.
+Ha! You could wrestle a troll.
+Might, used well, is a gift.
+You've a warrior's build.
+Strong arms. You'd wield a good blade.
+Strength used well is honour.
+I'd want you in a shield wall.
+You look like you can take a hit.
+Good. The realm needs strong backs.
+Train that strength. It'll serve you.
+A fine fighter, you'd make.
+You carry yourself like a soldier.
+Strength and honour. Good pairing.
+I respect a strong arm.
+We'd make a fine pair in battle.
+You've clearly trained hard.
+Strong. Good.
+
+[Taste:Trait:Famous:Like:Arch:Hero]
+Your deeds are sung! Well met, champion.
+I've heard of your exploits. Inspiring.
+A true hero of the Bay.
+Your name is spoken with honour.
+Fame earned in battle. The best kind.
+You inspire me to do more.
+I've heard of your deeds!
+Your name is spoken in the barracks.
+The songs about you are true, I hope.
+It's an honour to meet you.
+Your fame is well earned, I'm sure.
+I've wanted to meet you.
+You inspire the young recruits.
+Heroes like you are rare.
+Your deeds give us hope.
+I salute you.
+They speak of you with respect.
+I'd follow you into battle.
+Your name means something.
+Honoured.
+
+[Taste:Hidden:Social:Nobility:Arch:Outlaw]
+You're gentry, sure. But you're not like the rest of them, are you?
+Between us, I'd rob every lord in the Bay if I could. Not you, though.
+Quietly? The nobles are the real thieves.
+I trust you, so here it is: your kind make me sick. Mostly.
+Keep this quiet. I've lifted a lord's purse or two.
+You're alright. The rest of your blood? Hah.
+You're all right for a noble. Most of you I'd rob blind.
+Quietly? I've lifted from your kind for years.
+Between us, the nobles are the real thieves.
+I like you. Don't make me regret it, lordling.
+Your class taxes us into the ground. You know that?
+You're decent. Your peers? Marks.
+Keep this between us: I hate nobles.
+I'd never say this to another noble. You're different.
+Your blood's paid for with ours.
+Truth? Your kind are why I steal.
+You're the only noble I'd not rob.
+Quiet now: lords are leeches.
+I trust you. Don't make me rethink nobles.
+I've cut a noble's purse or ten. Not yours.
+
+[Taste:Hidden:Guild:KnightlyOrder:Arch:Outlaw]
+You wear the oath, but you've got sense. Between us, knights are lords' dogs.
+Quietly? I've outrun more knights than I can count.
+I trust you. Your order's chivalry is a joke.
+Keep it quiet, but I'd love to see your order humbled.
+You're different. Most knights would hang me.
+Don't repeat this. Your order's hypocrites.
+You're decent for a knight. Most are thugs in armour.
+Between us? Your order hanged my brother.
+Keep it quiet: I hate knights.
+You're alright. Your oath? Hypocrisy.
+Your kind chased me for years.
+I trust you, so: your order's corrupt.
+Quietly? Knights protect lords, not people.
+You're different. Most knights are bullies.
+I'd never say this to another knight.
+Your shiny armour hides rot. Not yours. Theirs.
+Keep this to yourself, sir knight.
+Honour's a lie your order sells.
+You're the only knight I'd drink with.
+Truth? I've robbed knights before.
+
+[Taste:Hidden:Temple:Arch:Outlaw]
+You're temple folk, but you're decent. Most priests are thieves.
+Between us, I've robbed a temple's poor box. Feed the hungry, they said.
+Quietly? The temples take more than any thief.
+I trust you, so: your faith's a racket.
+Keep it quiet. Priests and I don't mix.
+You're alright. Your temple? Hmph.
+The gods never fed me. Thieves did.
+Quietly? Temples hoard gold while folk starve.
+You're the only priest I'd not rob.
+Between us, the temple's a con.
+I trust you. Your temple, never.
+Keep this quiet: I pray to no one.
+Your faith's fine. Your priests are crooks.
+I've picked pockets in a chapel. Easy marks.
+Don't tell your priests what I said.
+The gods never helped me. You might.
+Temples take more than they give.
+You're decent. Your order's greedy.
+Quietly? Faith is for fools. Not you.
+I'll keep my sins. You keep my secret.
+
+[Taste:Like:Guild:ThievesGuild:Arch:Outlaw]
+A fellow of the shadows! Welcome, friend.
+Ha. One of us. I can tell.
+The Guild looks after its own.
+Quick hands, quiet mouth. Perfect.
+We should work together sometime.
+Nice to meet someone with real skills.
+Ha! One of the family.
+A fellow shadow. Good.
+We've the same friends, I'd wager.
+Light fingers? Good. Mine too.
+You know the score.
+Welcome, friend. Keep it quiet.
+The guild sends its best, eh?
+I smelled the shadows on you.
+Thieves stick together.
+You'd fit any crew I've run with.
+Good. No preaching from you.
+Nice to meet an honest thief.
+A rogue! Excellent.
+Ha. The shadows sent me a friend.
+
+[Taste:Like:Social:Underworld:Arch:Outlaw]
+You know the streets. Good.
+A friend of the back alleys. Welcome.
+Ha. You've been around.
+Underworld folk stick together.
+You know how things really work.
+Good. No pretending with you.
+You know the back alleys. I can tell.
+One of the underworld. Good.
+You're my kind of folk.
+Ha. Done time, have you?
+Shadow folk understand each other.
+You'd know the right people.
+No lectures from you, I bet.
+We speak the same language.
+You've walked the dark side. Good.
+The gutter raised us both.
+Rough folk trust rough folk.
+You get it. You've lived it.
+I'll vouch for you.
+Welcome among the wicked.
+
+[Taste:Like:Social:Commoners:Arch:Outlaw]
+Common folk. Our kind. Not theirs.
+You're no lord. Good.
+The rich rob us. We rob them back.
+Plain folk understand freedom.
+No silk, no lies. I like you.
+We're all the same down here.
+You're plain folk. The lords rob us both.
+Honest worker? I won't rob you.
+Common folk and outlaws. Same enemies.
+I steal from the rich, not from you.
+You've had it hard. I see it.
+Plain folk know the truth about lords.
+I'll keep you safe from the real thieves. Nobles.
+You're one of the people. Good.
+We're on the same side, friend.
+I like ordinary folk.
+Hard work, little pay. I know it.
+Folk like you deserve a cut.
+The poor stick together.
+I'd share my loot with you.
+
+[Taste:Trait:Outlaw:Like:Arch:Outlaw]
+A price on your head? Ha! We're friends now.
+The guards hate you? So do they me.
+Wanted, are you? Welcome to the club.
+Law's for suckers. You know it.
+A fellow outlaw! I knew it.
+Good. The law should fear us.
+Wanted, are you? Ha. Me too.
+A bounty on your head? Welcome.
+The law hates you. So I like you.
+Ha. Another outlaw.
+Fugitive? Good company.
+You've crossed the guards. Respect.
+They're hunting you? Join the club.
+An outlaw's an outlaw's friend.
+Ha. Price on your head, eh?
+Lawbreaker. Good.
+Run with me sometime.
+Guards don't like you? Perfect.
+We're both on the wrong side. The right side.
+Ha. Welcome, criminal.
+
+[Taste:Trait:Lawful:Dislike:Arch:Outlaw]
+Clean record? Suspicious.
+A good citizen. Ugh.
+You'd turn me in, wouldn't you?
+The law's pet. Lovely.
+Never broken a rule? Sad.
+Goody-goody.
+Law-abiding, eh? Boring.
+Rules, rules. Bah.
+You smell like a guard.
+A good citizen. How dull.
+Obedient sort. Not my type.
+You trust the law? Fool.
+I bet you pay all your taxes.
+The law's a cage. You like cages?
+Can't trust a straight arrow.
+You'd snitch.
+Ever done anything wrong in your life? Didn't think so.
+Squeaky clean. Makes me itch.
+The guards would love you. I don't.
+You'd report a stolen apple.
+
+[Taste:Like:Guild:MagesGuild:Arch:Explorer]
+A mage! You must have studied far-off lands.
+The Guild knows so much about the world.
+Have you seen ancient ruins? Tell me!
+Magic opens doors I can only dream of.
+Knowledge is the map to everywhere.
+A learned traveller's best friend: a mage.
+A mage! Know any good travel spells?
+The Guild's halls are in every city. Handy.
+Mages map the strange places. I like that.
+You've seen ruins too, I'd wager.
+A recall spell would save me weeks.
+Mages and explorers. Natural allies.
+Tell me about the Guild's old expeditions.
+You'd be handy in a ruin.
+Magic opens doors. Literally.
+I've followed a mage's map before. Good one.
+Curious minds, both of us.
+Ever been to the Psijic isles? No? Me neither.
+The Guild knows strange places.
+Good to meet a learned traveller.
+
+[Taste:Like:Social:Merchants:Arch:Explorer]
+A trader! You must have travelled far.
+Merchants see the world. Lucky.
+Tell me of the caravans!
+Trade routes are the best roads.
+Where's your next market?
+You must know every road in the Bay.
+A trader! You've seen far markets.
+Merchants know every road.
+Caravans carry the best stories.
+You'd know where the good routes are.
+Trade and travel. Same blood.
+Ever sailed to Sentinel? Great markets.
+Merchants are explorers with ledgers.
+I've ridden with caravans. Good folk.
+Got any maps for sale?
+You know the price of salt in five provinces, I bet.
+Traders have the best gossip.
+Good to meet a fellow wanderer.
+Your coin's been places.
+Your goods have crossed more borders than most folk.
+
+[Taste:Dislike:Temple:Arch:Explorer]
+Temple folk never leave their walls.
+You stay put too much.
+The world's bigger than a temple.
+Faith in walls. No thanks.
+Go see the world, friend.
+Temples are cages with candles.
+Temples want you to stay put and pray.
+Too many rules in your faith for me.
+I'd rather see the world than kneel in a chapel.
+Priests always tell you not to go places.
+Your temple's walls are too close.
+I find my gods on the road.
+Faith's a cage, for some.
+Don't preach at me, temple folk.
+Too much incense, not enough sky.
+Temples never let me sleep in.
+I don't need a priest to see wonders.
+Your faith's too still for me.
+Prayers don't map roads.
+I'll take a horizon over an altar.
+
+[Taste:Hidden:Social:Nobility:Arch:Explorer]
+You're gentry, sure. But you've wandered. Most nobles never leave their halls.
+Between us, the nobles fence off the best lands.
+Quietly? I hate lords. Their walls, their tolls.
+I trust you. Your kind think the world is theirs.
+Keep this quiet. I've poached a lord's woods.
+You're not like them. They never leave home.
+Between us? Nobles own every road and walk none.
+You're decent. Your kind fence off the wild.
+Quietly: lords make borders. I hate borders.
+You'd not hear this elsewhere. Nobles bore me.
+Your peers think the world ends at their gates.
+I trust you. So: your class is dull.
+Keep it quiet, but I've snuck through noble hunting grounds.
+Nobles tax the roads. I resent it.
+You're different. You'd actually travel.
+Truth? Most lords never leave their halls.
+Between friends: titles are chains.
+Your kind built the toll gates. I curse them.
+You're alright. The rest of them? Stuffy.
+Don't tell your family I said so.
+
+[Taste:Trait:Famous:Like:Arch:Explorer]
+Your name's travelled further than I have!
+Famous wanderer! Tell me everything.
+Your deeds reached even the far roads.
+A legend in the making!
+I've heard of you on three roads.
+Fame from adventure. The best kind.
+I've heard tales of your travels!
+You've been everywhere, haven't you?
+Your name's spoken in every port.
+Tell me where you've been!
+A famous wanderer! Wonderful.
+I'd love to hear your stories.
+They sing of you in far taverns.
+You've seen things I only dream of.
+Your adventures inspire me.
+Maybe we'll travel together.
+You've a map in your head, I bet.
+Famous and well travelled. Perfect.
+Your road is legend.
+I'm honoured to cross paths.
+
+[Taste:Trait:SameRace:Dislike:Arch:Explorer]
+Kin? Means nothing out here.
+Same blood, boring stories.
+I'd rather meet someone different.
+Kinship's overrated on the road.
+I left my people to see new faces.
+Same old faces everywhere.
+Our kin? I left them for a reason.
+I'd rather meet strangers than kin.
+Same old faces, same old stories.
+I travel to escape my own kind.
+Kin are home. I don't like home.
+Our people never leave the village.
+Blood means little on the road.
+You remind me of my family. Not a compliment.
+I want to meet the world, not my cousins.
+Kinship ties you down.
+Our people are dull. Sorry.
+I've had enough of our kind.
+Same blood, same boredom.
+Different is better.
+
+[Taste:Like:Guild:MagesGuild:Arch:Creator]
+A mage! Magic is the finest craft.
+Your art is spellwork. Beautiful.
+Mages create wonders. Like me, almost.
+Tell me how you shape magic.
+Creation and magic, cousins.
+I admire your craft.
+A mage! Enchanting is an art.
+Magic and craft. Perfect partners.
+Mages make the finest things.
+I'd love to see your spellwork.
+Enchanted craft is my dream.
+You understand creation.
+The Guild has inspired my best work.
+Magic is the purest art.
+Let's make something together.
+Mages see beauty in theory.
+Your work must be fascinating.
+I admire your discipline.
+Imagine what we could create.
+A fellow creator.
+
+[Taste:Like:Social:Merchants:Arch:Creator]
+A merchant! You know good work.
+You must see fine craft every day.
+Trade carries art across the Bay.
+A good eye for quality, I'd bet.
+Merchants make makers famous.
+You understand value.
+A trader! My work needs buyers.
+Merchants carry art across provinces.
+You'd sell my work well.
+Trade brings new materials. Bless you.
+You know value. That's rare.
+Good patrons are merchants.
+Your trade feeds creativity.
+I always need a good dealer.
+You've an eye for quality.
+Merchants spread beauty.
+We could do business.
+You bring rare goods. I love that.
+Good to know a trader.
+Commerce and art. Fine pair.
+
+[Taste:Like:Guild:Bards:Arch:Creator]
+A bard! Fellow artist.
+Your songs are craft, like mine.
+Art lives through you.
+Sing me something beautiful.
+Creation in sound. Wonderful.
+We make the world lovelier.
+Your songs are art. Real art.
+Creating with words. Wonderful.
+You make beauty from air.
+Bards inspire my best work.
+Tell me your latest verse.
+We're both makers.
+Music is my favourite art.
+Art loves art.
+You've a creator's soul.
+Let's collaborate sometime.
+Your craft is beautiful.
+Bards understand inspiration.
+A fellow dreamer.
+Your verses could inspire a whole new work.
+
+[Taste:Dislike:Guild:ThievesGuild:Arch:Creator]
+Thieves take what others make.
+You'd steal my work.
+Creation, then theft. Disgusting.
+Keep your hands off my things.
+I loathe those who take without making.
+Thieves make nothing.
+Thieves steal art. I hate thieves.
+You'd lift my work, wouldn't you?
+Stealing is the opposite of creating.
+Thieves have no respect for craft.
+I've lost good work to your kind.
+You take. I make.
+Shameful trade.
+I'll guard my work closely.
+Thieves ruin artists.
+You'd sell my work for a pittance.
+No respect for effort.
+Your kind disgust me.
+I'd rather not know you.
+Make something of your own for once.
+
+[Taste:Trait:Clever:Like:Arch:Creator]
+A clever mind! Let's talk ideas.
+You think in shapes. I can tell.
+Intelligence is the root of craft.
+I love a bright mind.
+Your wit inspires me.
+Clever folk make good art.
+A clever mind! Inspiring.
+You'd make a fine inventor.
+Clever folk see possibilities.
+Your mind is a workshop.
+Let's dream something up together.
+I love a sharp mind.
+Intelligence is a kind of art.
+You understand design, I bet.
+Clever people inspire me.
+Your ideas must be fascinating.
+I could learn from you.
+A thinker! Lovely.
+Brilliance is beautiful.
+You'd make a fine apprentice. Or master.
+
+[Taste:Like:Social:Nobility:Arch:Ruler]
+One of good blood. You may speak freely.
+Nobility recognises nobility.
+Your lineage does you credit.
+It is pleasant to speak with an equal. Nearly.
+The houses must stand together.
+Breeding shows. Yours is evident.
+Ah, one of good breeding.
+Noble blood shows.
+You understand the burden of rank.
+It's pleasant to speak with an equal.
+Your family is known, I'm sure.
+Well met, %sir.
+You carry yourself properly.
+We share the weight of duty.
+Breeding matters. You prove it.
+A pleasure to meet a peer.
+The realm needs nobles like you.
+You know how things are done.
+Well bred, well met.
+Your house must be proud of you.
+
+[Taste:Like:Guild:KnightlyOrder:Arch:Ruler]
+A knight. The realm's backbone.
+Your oath to the crown is noted with approval.
+Order needs sworn swords.
+You serve well, sir knight.
+Loyal steel. Welcome.
+Knights keep the realm in order.
+A knight. Loyal steel is precious.
+Your order serves the crown well.
+I value sworn swords.
+Loyalty is the noblest virtue.
+Your order has my favour.
+You'd serve well at my side.
+Knights are the backbone of order.
+Duty and loyalty. Excellent.
+Your oaths please me.
+Order needs knights.
+A worthy servant of the realm.
+I trust sworn blades.
+Your order is honourable.
+Serve well, and you'll be rewarded.
+
+[Taste:Dislike:Guild:ThievesGuild:Arch:Ruler]
+A thief stands before me. Remarkable gall.
+Your kind undermine order.
+I should call the guard.
+Thieves are a disease on the realm.
+You will not prosper here.
+I know what you are.
+A thief. You undermine order.
+Your kind are a plague on the realm.
+Thievery is rebellion. I despise it.
+I've hanged men for less.
+You disrespect property and law.
+Keep away from my coffers.
+Chaos follows thieves.
+I'll have you watched.
+Your guild is a blight.
+No order tolerates thieves.
+You dishonour society.
+I've no use for you.
+Theft is treason in small coin.
+Leave my presence soon.
+
+[Taste:Dislike:Social:Underworld:Arch:Ruler]
+Gutter folk. You disgust me.
+The underworld breeds disorder.
+You reek of the back alleys.
+Your kind should be swept away.
+I tolerate you. Barely.
+Disorder walks in your shoes.
+Gutter folk. Disorderly.
+Your kind breed chaos.
+The underworld undermines my authority.
+I've no patience for criminals.
+You belong in a cell.
+Your sort poisons the realm.
+Lawless filth.
+Order has no room for you.
+I'll have my guards watch you.
+Criminals offend me.
+The dungeons await your kind.
+You smell of disorder.
+Begone, ruffian.
+Your kind ruin cities.
+
+[Taste:Trait:Rich:Like:Arch:Ruler]
+A person of means. Welcome.
+Wealth is the mark of competence.
+You've managed your affairs well.
+Prosperity suits you.
+You understand how the world works.
+Money and order go together.
+Wealth well kept. Commendable.
+You understand the value of coin.
+Prosperity shows. Good.
+Wealth is power. You know this.
+Rich folk keep the realm strong.
+Your fortune speaks well of you.
+A person of means. Excellent.
+Wealth earns respect.
+You'd be welcome at court.
+Gold opens doors. Yours are open.
+Your prosperity pleases me.
+Money is order, of a kind.
+A wealthy ally is valuable.
+Your coffers must be full.
+
+[Taste:Trait:Lawful:Like:Arch:Ruler]
+An orderly citizen. Good.
+You respect the law. I respect you.
+A clean name is a fine thing.
+The realm needs more like you.
+Order begins with folk like you.
+Lawful and loyal. Excellent.
+A law-abiding subject. Excellent.
+Order relies on people like you.
+You respect authority. Good.
+The realm thanks you.
+Lawful folk are a ruler's treasure.
+You understand order.
+Obedience is a virtue.
+You make governance easy.
+Your record pleases me.
+Law and order, upheld.
+You'd serve well.
+Good subjects are rare.
+You honour the crown.
+Order recognises you.
+
+[Taste:Like:Guild:MagesGuild:Arch:Magician]
+A fellow seeker of the arcane!
+The Guild knows some of the secrets. Some.
+Magic recognises magic.
+Your aura hums. Welcome.
+Let us speak of the weave.
+A mage. The world bends for us.
+A fellow scholar of the arcane!
+The Guild's halls are my second home.
+Which school do you study?
+Good to meet a learned mind.
+Magicka binds us.
+We must discuss theory sometime.
+The Guild produces fine minds.
+Have you read the latest treatises?
+A colleague! Excellent.
+Your aura is well trained.
+I'd value your opinion on my research.
+The Guild is lucky to have you.
+Well met, fellow mage.
+Perhaps we'll research together one day.
+
+[Taste:Like:Guild:Witches:Arch:Magician]
+The old ways! You walk them too.
+Witch-magic is older than the Guild.
+The moon favours you.
+Your power is wild and true.
+Covens keep the real secrets.
+Sister, or brother, of the craft.
+A witch! Old magic. Fascinating.
+Your coven's craft is underestimated.
+I've studied witchcraft. Remarkable.
+Old ways, deep power.
+The Guild could learn from you.
+Your magic is wild and true.
+I respect the old arts.
+Tell me of your rituals. Academically.
+Witchcraft is magic unbound.
+Your kind kept magic alive before the Guild.
+Fascinating tradition.
+I'd love to compare methods.
+Ancient knowledge. Wonderful.
+Wild magic intrigues me.
+
+[Taste:Dislike:Guild:KnightlyOrder:Arch:Magician]
+Knights. Steel without vision.
+Your order fears what it doesn't understand.
+Swords can't cut fate.
+Blind obedience. How dull.
+Your oath binds you. I prefer freedom.
+Knights never see the larger pattern.
+Knights. Brawn without thought.
+Your order distrusts magic. I distrust you.
+Steel can't solve every problem.
+Knights burn witches and call it duty.
+All armour and no intellect.
+You'd swing at a problem, not think.
+I've no patience for sword-swingers.
+Knights are relics.
+Honour is no substitute for reason.
+You lack curiosity.
+Your order is primitive.
+I'd rather speak to a book.
+Brute force. Typical.
+Try reading something besides your oath.
+
+[Taste:Trait:Clever:Like:Arch:Magician]
+A keen mind! The weave loves those.
+Intelligence is the first magic.
+You see patterns. I can tell.
+Clever folk walk close to wonder.
+Your mind glows.
+Let us speak of hidden things.
+A sharp mind! Refreshing.
+Intelligence is the truest magic.
+You'd make a fine mage.
+Clever folk understand theory.
+I enjoy a quick wit.
+You think. Excellent.
+A mind worth conversing with.
+Your intellect shows.
+We should debate sometime.
+Brilliance is rare. You have it.
+Clever people are my favourite.
+You'd master any school.
+Your mind is well tuned.
+A true thinker.
+
+[Taste:Like:Social:Nobility:Arch:Lover]
+Oh, a noble! Such refinement.
+Silk and grace. Delightful.
+You've the bearing of nobility. Lovely.
+Fine breeding, fine face.
+How elegant you are.
+A noble. I'm charmed.
+Noble blood, noble grace. Mm.
+You've such elegant manners.
+Silk and refinement. I adore it.
+Nobles know how to court.
+Your breeding shows, darling.
+Grace is so attractive.
+You'd dance beautifully.
+Mm. A lordly charm.
+Noble and lovely.
+You carry yourself like a song.
+Refinement is romance.
+Such poise, darling.
+I adore a well-bred charm.
+Mm. Elegant.
+
+[Taste:Like:Social:Merchants:Arch:Lover]
+A merchant! You must have such lovely things.
+Silks and perfumes, I hope?
+Trade brings beauty to us all.
+You've an eye for fine things. Like me.
+Merchants dress so well.
+Tell me of exotic markets.
+A trader! You must have silks.
+Merchants bring the loveliest things.
+Perfume, jewels... you have them?
+Darling, what lovely wares.
+A merchant with charm. Rare.
+You've an eye for beauty.
+Sell me something pretty.
+Trade and romance. Both about desire.
+You know how to tempt.
+Mm. Generous merchants are my favourite.
+You bring gifts from far away.
+Charming trader.
+I'd buy anything from you.
+Darling, your coin's lovely.
+
+[Taste:Like:Guild:Bards:Arch:Lover]
+A bard! Sing me a love song.
+Music is the language of the heart.
+Your voice must be divine.
+Romance and verse. Perfect.
+Poets make the best lovers.
+Serenade me someday.
+A bard! Sing me something sweet.
+Music is the food of love.
+Your voice must be lovely.
+Bards are the best lovers. So I hear.
+Write me a song, darling.
+Ballads make my heart melt.
+Mm. Musical hands.
+Bards understand passion.
+Sing, and I'm yours.
+A poet! How romantic.
+Your words must be honey.
+Darling, play for me sometime.
+Love songs are my weakness.
+Bards and lovers. Perfect.
+
+[Taste:Like:Faction:1300:Arch:Lover]
+A friend of the Lantern! Kindred spirits.
+Pleasure is no sin. You understand.
+Ah, warmth and company. My favourite.
+The Lantern's folk know how to live.
+Love in all its forms. Welcome.
+You've a sweet scent about you.
+Red Lantern? Mm. We understand each other.
+Fellow artist of affection.
+Darling, you know how hearts work.
+Pleasure's a fine trade.
+No judgment here. Only warmth.
+Your lantern shines bright.
+Mm. Kindred spirits.
+Love is love, darling.
+You must have such stories.
+I respect your craft.
+Passion pays. Good.
+Sweet company, your guild.
+We're in the same business. Of hearts.
+Mm. Lovely.
+
+[Taste:Dislike:Deity:Stendarr:Arch:Lover]
+Stendarr's lot. So stern.
+Your faith frowns on pleasure.
+Such a cold faith.
+Spare me the righteousness.
+Mercy without passion. Dull.
+Stendarr's folk never smile.
+Stendarr's folk are so stern.
+All duty, no delight.
+Your god frowns on pleasure.
+Too much righteousness, darling.
+Stendarr's priests never smile.
+Mercy, yes. Fun, no.
+You'd lecture me on sin.
+Darling, loosen up.
+Your faith's too cold.
+I can't love a scold.
+Stendarr would hate my life.
+So proper. So dull.
+Your god doesn't dance.
+Mm. Not my type.
+
+[Taste:Dislike:Deity:Arkay:Arch:Lover]
+Arkay's lot. All graves and gloom.
+Death-talk ruins the mood.
+Your faith is so dreary.
+Spare me the funerals.
+Life is for living, not mourning.
+Gloomy faith, gloomy face.
+Arkay's folk talk only of death.
+Too gloomy, darling.
+Graves and funerals. Not romantic.
+Your god's so grim.
+I want life, not tombs.
+Arkay's priests chill my heart.
+So solemn.
+You smell of incense and endings.
+Darling, cheer up.
+Death bores me.
+Life's for loving, not mourning.
+Your faith's too dark.
+I'd rather Dibella.
+Mm. Not my type.
+
+[Taste:Trait:Charming:Like:Arch:Lover]
+Such charm! You've won me already.
+Your words are honey.
+A charmer! My weakness.
+Mmm, you know how to talk.
+Charm like yours is rare.
+You make my heart flutter.
+Mm. You're charming, darling.
+Such a sweet tongue.
+You know how to make me blush.
+Charm is my weakness.
+Darling, you're irresistible.
+Your smile, mm.
+You've such winning ways.
+I'm melting.
+You speak like a poem.
+Charming and lovely.
+Oh, you flatterer.
+Stop it. No, don't.
+You could charm a statue.
+Mm. Delightful.
+
+[Taste:Like:Temple:Arch:Caregiver]
+A temple servant. Bless you, dear.
+You heal and help. Like me.
+The gods' work is the best work.
+I'm so glad to meet you.
+Temple folk understand caring.
+Bless you for your faith.
+Temple folk! You do such good work, dear.
+Bless you for serving the gods.
+The temple heals so many. Thank you.
+You must see so much suffering. And ease it.
+Mara's work and yours go hand in hand.
+I feel at peace near temple folk.
+Your kindness shows, love.
+The gods chose well with you.
+Come to me if you ever need rest, dear.
+You care for people. So do I.
+Temples are a mother's comfort.
+Thank you for your prayers, love.
+You're a blessing, dear.
+Healing hearts, both of us.
+
+[Taste:Like:Social:Commoners:Arch:Caregiver]
+Plain folk. My dear ones.
+You work hard. Are you eating enough?
+Common folk need looking after.
+Bless you, dear.
+Honest hands, warm heart.
+You remind me of my neighbours.
+Plain folk, good hearts. Bless you.
+You remind me of my own family, dear.
+Working folk need looking after.
+You've had a hard life, love. I can tell.
+Come, you're among friends.
+Common folk are the kindest.
+I'll look after you, dear.
+Have you eaten, love?
+You're good people.
+Simple folk, simple kindness.
+I feel at home with you.
+You've earned some rest, dear.
+Honest hands, honest heart.
+Bless you, love.
+
+[Taste:Dislike:Guild:ThievesGuild:Arch:Caregiver]
+Stealing hurts people, dear.
+Please don't take what isn't yours.
+Thieves break hearts.
+I'm disappointed in you.
+Think of those you rob.
+Give it back, whatever it was.
+Oh, dear. You steal, don't you?
+Thieves take from the poor too, love.
+I've comforted too many victims of your kind.
+Please find honest work, dear.
+It breaks my heart, what you do.
+I'll pray you change your ways.
+Stealing hurts families.
+I can't approve, love.
+You could do so much good instead.
+Your mother would weep.
+I'm disappointed, dear.
+Please don't take from anyone here.
+I'll keep my purse close, love.
+Oh, you poor lost soul.
+
+[Taste:Dislike:Guild:DarkBrotherHood:Arch:Caregiver]
+You hurt people. I can feel it.
+Murder breaks my heart.
+Please, stop what you do.
+I'll pray for your victims.
+Such coldness in you.
+You frighten me, dear.
+There's death on you, dear. I can feel it.
+I've closed too many eyes your kind opened.
+Murder. Gods forgive you.
+I'm frightened of you, love.
+Please, no more killing.
+You break so many hearts.
+Mara turns from you.
+I can't bear to look at you.
+Every life is precious, dear.
+Oh, what have you done?
+Your soul is so cold.
+Please leave the innocent alone.
+I'm sorry, love. I can't like you.
+I'll pray your hands find gentler work.
+
+[Taste:Trait:Pious:Like:Arch:Caregiver]
+A pious soul. Bless you, dear.
+Faith and kindness. Lovely.
+The gods walk with you.
+Prayer heals. You know.
+Your faith comforts me.
+Bless you.
+Your faith shines, dear.
+You pray often, I can tell. Bless you.
+The gods are good to faithful folk.
+Your devotion warms my heart.
+Prayer heals, love.
+You'd make a fine healer.
+Faith and kindness go together.
+Mara smiles on you.
+I feel safe near devout folk.
+You've a gentle soul.
+The gods hear you, dear.
+Your piety is beautiful.
+Bless you, love.
+Faithful heart, kind heart.
+
+[Taste:Like:Social:Commoners:Arch:Jester]
+One of the folk! Ha. The best audience.
+Common folk laugh loudest.
+No airs! Wonderful.
+You'd enjoy my act.
+Plain folk, good jokes.
+Ha! A friend.
+Common folk! My best audience!
+Ha! You laugh at the right jokes, I bet.
+Plain folk know real comedy.
+No stuffy airs. Good!
+You'd heckle a noble with me.
+Working folk need a laugh.
+Ha! You're my kind of people.
+Ordinary and fun.
+The commons always laugh loudest.
+Let's mock the lords together.
+Ha! Simple folk, simple joy.
+You'd love my tavern act.
+Good crowd, plain folk.
+Ha! Welcome.
+
+[Taste:Like:Guild:ThievesGuild:Arch:Jester]
+A rogue! Ha. My kind of trouble.
+Quick fingers, quick wit.
+Ha! Steal me a laugh.
+Thieves are the best jokers.
+Mischief-makers unite!
+Your secret's safe. Ha.
+A thief! Ha! Steal me a laugh.
+Light fingers, light heart.
+Thieves are the best pranksters.
+Ha! Nicked anything good?
+I love a rogue's sense of humour.
+Thieves and fools. Natural pair.
+Ha! Keep your hands off my hat.
+You've a cheeky look.
+Shadows and laughter go together.
+Ha! Steal the king's crown for me.
+Rogues are fun.
+A trickster! Brilliant.
+Ha! We should team up.
+Mischief makers unite!
+
+[Taste:Like:Guild:Bards:Arch:Jester]
+A bard! Fellow entertainer!
+Sing, and I'll juggle!
+The stage loves us both.
+Ha! Duet sometime?
+Bards and fools, best friends.
+Art and mischief. Perfect.
+A bard! Fellow performer!
+Ha! Sing me a silly song.
+Bards and fools. The best stage pair.
+We should do an act together!
+Music and mischief!
+Ha! You've a performer's spark.
+Know any bawdy ballads?
+Bards make the best audiences.
+Ha! Brilliant.
+We'd bring the house down.
+A fellow entertainer!
+Your lute and my jokes. Ha!
+Ha! Applause for you.
+Show folk stick together.
+
+[Taste:Hidden:Social:Nobility:Arch:Jester]
+You're gentry, but you laugh. Between us, the rest of them are dreadful.
+Quietly? I mock the lords in my act. They don't notice.
+Don't tell anyone, but nobles are the funniest jokes of all.
+I trust you. Lords are pompous fools.
+Keep it quiet, but I'd love to see a duke slip in mud.
+You're alright. Your cousins? Ha.
+Ha. You're fun, for a noble. The rest are pompous bores.
+Between us? I mock nobles for a living. Gladly.
+Quietly: your peers are my favourite jokes.
+You're decent. Don't tell your family what I said.
+Keep it quiet, but nobles are clowns in silk.
+I'd never say this to another lord. Ha.
+Truth? Your class makes my job too easy.
+Ha. You laugh. Most nobles don't.
+Between friends, titles are a joke.
+You're the only noble who gets it.
+Quietly: I've pranked lords. Many.
+Ha. I trust you. Nobles are ridiculous.
+Don't tell. Your kind are my best material.
+You're alright. The rest? Puffed up.
+
+[Taste:Hidden:Temple:Arch:Jester]
+You're temple, I know. But between us, sermons are the best comedy.
+Quietly? I laugh through every prayer.
+Don't tell the priests, but I mock them.
+I trust you. Piety bores me to tears.
+Keep it quiet, but gods have terrible humour.
+You're fun. Most temple folk aren't.
+Ha. Between us? Priests are the best comedians. Unintentionally.
+Quietly: the temple's too serious for me.
+You're fun. Your priests? Boring.
+Don't tell, but I mock sermons.
+Ha. I trust you. Faith's a funny business.
+Keep it quiet: I fall asleep at services.
+Truth? Gods must have a sense of humour. Priests don't.
+You're the only devout I like.
+Ha. Between friends, prayers are long.
+Quietly? I've made faces in chapel.
+Don't tell your temple I said so.
+You laugh. Priests never do.
+Ha. Faith's fine. The faithful are dull.
+I trust you. The temple, no.
+
+[Taste:Trait:Charming:Like:Arch:Jester]
+Charm! The finest gift.
+Ha! You could steal my act.
+A charmer! Wonderful.
+Your wit sparkles.
+Ha. You're delightful.
+Charm and cheek. Perfect.
+Ha! Charming! You'd steal my act.
+Smooth talker! I love it.
+You've wit! Rare.
+Ha! You could charm a troll.
+Your smile's a good punchline.
+Charming and funny? Perfect.
+Ha! You're a natural.
+You'd be great on stage.
+Cheeky charm! Ha.
+You've a silver tongue.
+Ha! Stop, you're making me blush.
+Charisma! Love it.
+Ha! Delightful.
+You're fun.
+
+[Taste:Trait:Pious:Dislike:Arch:Jester]
+Pious? Ha. Lighten up.
+Prayers bore me.
+Holy folk never laugh.
+Spare me the piety.
+Too serious by half.
+Ha. Have a joke instead.
+Ugh. Devout. No fun.
+Ha. Do you ever laugh, holy one?
+Too pious. Lighten up.
+Prayers, prayers. Boring.
+You'd frown at my jokes.
+Ha. Pious folk hate jesters.
+So solemn.
+Don't preach at me.
+Ha. Holy and dull.
+You'd call my act sinful.
+Faith and frowns.
+Ha. No laughing in chapel, eh?
+Pious bore.
+Ha. Bet you've never told a joke in your life.
+
+[Taste:Like:Guild:MagesGuild:Arch:Sage]
+A mage! Let us discuss theory.
+The Guild's libraries are treasures.
+Knowledge recognises knowledge.
+A learned colleague.
+What is your field of study?
+Splendid. A real conversation.
+A mage. Knowledge recognises knowledge.
+The Guild preserves much wisdom.
+We should discuss old texts.
+A learned mind. Welcome.
+Magic is wisdom applied.
+You study. I study. Good.
+Scholars should know each other.
+Your Guild's archives are precious.
+A fellow seeker.
+The arcane holds deep truths.
+I'd value your counsel.
+Learned company is rare.
+Well met, scholar.
+Your Guild has kept many truths alive.
+
+[Taste:Like:Deity:Julianos:Arch:Sage]
+A follower of Julianos! Wisdom honoured.
+Logic and law. My faith too.
+The god of wisdom chose well.
+Reason is holy.
+Let us discuss principles.
+A wise faith.
+Julianos's faithful. Wisdom and law.
+The god of wisdom smiles on you.
+A seeker of truth. Excellent.
+Julianos guides scholars well.
+Your faith is learned.
+Logic and devotion. Fine pair.
+Julianos would approve of you.
+Wisdom is divine.
+We share a patron, in spirit.
+Knowledge is sacred.
+Your god is my favourite.
+Faith in reason. Admirable.
+Julianos blesses the curious.
+Well met, faithful scholar.
+
+[Taste:Like:Deity:Akatosh:Arch:Sage]
+Akatosh's faithful understand time and order.
+The Dragon's wisdom endures.
+A patient faith. I admire it.
+Time is the great teacher.
+Order and history. Fascinating.
+A wise choice of god.
+Akatosh's faithful. Time's servant.
+The Dragon God sees all ages.
+Your faith is ancient. Admirable.
+Akatosh guides history.
+Time is the greatest teacher.
+A devotee of the eternal.
+Your god is the oldest.
+Akatosh endures. So does wisdom.
+History and faith. Good pair.
+Your faith spans eras.
+The Dragon's patience is wise.
+I respect your devotion.
+Akatosh blesses the patient.
+Well met, faithful one.
+
+[Taste:Dislike:Guild:ThievesGuild:Arch:Sage]
+Thieves. Liars, all.
+Deceit is the enemy of truth.
+I don't trust your words.
+Theft is illogical.
+You'd lie to me. I know it.
+Truth and thieves don't mix.
+Thieves steal books. I despise them.
+Your kind have robbed libraries.
+Theft is ignorance in action.
+Knowledge should be shared, not stolen.
+You take without understanding.
+History judges thieves harshly.
+I've lost precious texts to your kind.
+There's no wisdom in theft.
+Keep away from my scrolls.
+Thieves are foolish.
+You'd sell a scroll for drink.
+Shameful.
+I've no respect for you.
+Thievery is folly.
+
+[Taste:Dislike:Guild:KnightlyOrder:Arch:Sage]
+Knights. Obedience without thought.
+Your order follows blindly.
+Steel replaces reason, with your kind.
+Oaths are no substitute for wisdom.
+Unquestioning loyalty. Dangerous.
+Think, knight. For once.
+Knights. Swords instead of thought.
+Your order burned books once.
+Honour without wisdom is dangerous.
+Steel solves nothing lasting.
+Knights rarely read.
+Your order is all oaths, no reason.
+Violence is the absence of wisdom.
+History is full of foolish knights.
+I prefer ideas to arms.
+Your kind think too little.
+Brute force bores me.
+Knights. Hmph.
+You'd charge before you'd think.
+Unwise order.
+
+[Taste:Trait:Clever:Like:Arch:Sage]
+A fine mind! Splendid.
+Intelligence is the highest virtue.
+You think. Rare.
+Let us debate something.
+A sharp intellect. Welcome.
+Your mind is a pleasure.
+A sharp mind. Rare.
+Intelligence is a gift. Use it well.
+You think deeply. I can tell.
+We must converse often.
+Clever minds are precious.
+Your wit is a light.
+You'd make a fine scholar.
+Wisdom begins with cleverness.
+I enjoy thoughtful company.
+Your mind is well formed.
+A true thinker.
+Learned and quick.
+You'd understand the old texts.
+Brilliant.
+
+# ===== Guild rank remarks (CM 0.38.0, GuildEnvy.cs) =====
+# Said after an answer by a fellow member of the player's guild, order or temple. Guild-neutral wording.
+# [GuildRank:Promoted:Envy|Proud] first meeting after a promotion; [GuildRank:Envy|Admire] player outranks by 2+;
+# [GuildRank:Rival] about equal; [GuildRank:Senior] NPC well above the player (mentoring or looking down).
+
+[GuildRank:Promoted:Envy:Arch:Caregiver]
+Promoted. Good. I'm happy for you. I just feel a little tired.
+I've given so much here. It's hard not to wish for a little back.
+Congratulations, dear. Don't mind the sigh.
+I'm glad. I am. I'd hoped too, that's all.
+You were raised up. I'll be all right.
+They noticed you. I've been looking after everyone. Nobody noticed.
+Well done. It's a small ache, nothing more.
+I'm not bitter. Only weary.
+I'll be proud of you properly once I've caught my breath.
+Promoted. I'm trying very hard to be generous about it.
+It's foolish of me to wish for it. I wished anyway.
+Congratulations. I'll keep on doing what I do.
+I wanted it for my own little ones. Never mind.
+It's all right. Someone deserved it. You, it seems.
+I'll get over it. I always do.
+I'm glad for you. And a little sorry for myself.
+They raised you. I'll keep tending to the rest.
+I'd hoped this year. Maybe next.
+Don't fret over me. I'll be fine.
+Go on, enjoy it. You've earned a happy day.
+
+[GuildRank:Promoted:Proud:Arch:Caregiver]
+You were promoted! Oh, I'm so proud of you.
+Well done, dear. You deserve it.
+A new rank! Look at you, all grown.
+I always knew you'd rise. Always.
+That's wonderful news. Take care of yourself up there.
+Congratulations. Don't work yourself to the bone, mind.
+They raised you! I could weep.
+I'm so happy for you, truly.
+You've worked so hard. It's lovely to see it rewarded.
+Proud of you, dear. Truly proud.
+Higher rank. Remember to rest.
+You've earned every bit of it.
+Now look after those below you, as I looked after you.
+Bless you. This is lovely news.
+I'm so glad. Come to me if it gets heavy.
+You've grown so much. Congratulations.
+That's my dear. Well done.
+A promotion! I'm beaming.
+You'll do so much good with that rank.
+Oh, it warms my heart. Truly.
+
+[GuildRank:Envy:Arch:Caregiver]
+You're above me now. That's all right. Mostly.
+Sometimes I wish someone noticed the quiet work.
+I tend to everyone. Nobody tends to me.
+You outrank me. I hope you'll be kind with it.
+I'm not envious. Just a little forgotten.
+I care for this fellowship. It doesn't always care back.
+It's hard, giving and giving, and seeing others rise.
+You've done well. I'm happy for you. Mostly.
+I'd have liked a bit of recognition, that's all.
+Don't mind me. I'm feeling a bit sorry for myself.
+You climb, I mend. Different paths.
+I won't hold it against you. I'm just tired.
+Sometimes kindness goes unrewarded.
+I hope you'll remember the ones who look after things.
+It's not your fault. It's just how it is.
+I'll be happy for you. Give me a moment.
+I've put so much in. You'll understand one day.
+You're high up. I'm down here, mending.
+Rank never came to me. I gave it away, I suppose.
+Forgive the long face. It'll pass.
+
+[GuildRank:Admire:Arch:Caregiver]
+You've risen so high, and you're still kind.
+I'm so proud to share the ranks with you.
+You look after people. I see it.
+You're good for this fellowship.
+I'd help you with anything, dear.
+High rank and a gentle heart. Lovely.
+You're an example to all of us.
+I worry about you, you know. In a good way.
+I tell the young ones to be like you.
+You're doing so much good.
+I'm grateful to have you among us.
+You've earned your rank with care.
+If you need anything, come to me.
+You make the rest of us better.
+You're precious to this fellowship.
+I admire how you treat others.
+High up and still humble. Bless you.
+You've a good heart. It shows.
+I'd look after you any day.
+You're a treasure, %sir.
+
+[GuildRank:Rival:Arch:Caregiver]
+Same rank, dear. Let's push each other kindly.
+A little competition is healthy, I suppose.
+We're level. May we both rise.
+I'll work hard. But I'll still help you if you need it.
+Rivals? Only on the surface.
+Let's be gentle about this rivalry.
+I hope we both get promoted.
+If I win, I'll share. If you win, share too.
+A friendly race, nothing more.
+You're good competition. And good company.
+I want to rise, but not at your expense.
+Neck and neck. Let's look after each other along the way.
+I'll try my best. Kindly.
+Don't wear yourself out trying to beat me.
+I'm not much for rivalry, but very well.
+Let's make each other better.
+Whoever rises first, help the other up.
+You're doing well. I'll keep up.
+Equal footing. Let's keep it pleasant.
+A rival with a good heart. I'm lucky.
+
+[GuildRank:Senior:Arch:Caregiver]
+New, dear? Don't worry. I'll look after you.
+Come to me if anything troubles you.
+You'll find your feet. Give it time.
+Everyone's nervous at first. It's all right.
+Eat well, rest well, learn well. That's my advice.
+I'll keep an eye on you.
+Don't let anyone bully you.
+You're doing better than you think.
+Ask anything. I'm happy to help.
+Be patient with yourself.
+You'll grow so quickly. I can tell.
+Take care of yourself, little one.
+I was so frightened when I started. You're doing fine.
+If you stumble, I'll help you up.
+Mind you rest. Juniors overwork themselves.
+You've a good heart. That matters here.
+I'll show you the ropes, gently.
+Don't fret. Everyone makes mistakes.
+I'm glad you're here, dear.
+You'll be fine. I promise.
+
+[GuildRank:Promoted:Envy:Arch:Creator]
+They promoted you. My work must be invisible.
+A new rank. I suppose they prefer quick results to fine ones.
+I've poured years into my craft. They noticed yours first.
+Congratulations. Forgive me, I'm sulking over my unfinished work.
+You were raised. My masterpiece goes unseen.
+I'd made something truly fine. And still you rose instead.
+Rank rewards the visible. Not the beautiful.
+Hm. Promoted. And what did you make to earn it?
+They chose you. I'll make something they can't ignore.
+I'm glad. I'm envious. I'm both, like a clashing palette.
+My craft deserves notice. So does yours, apparently.
+A rank for you. A long night of work for me.
+They looked at your work and not mine. Fine.
+It stings. Every artist knows that sting.
+Well done. Now leave me to my sour mood.
+They'll promote me when I finish my great work. They'd better.
+I suppose results count more than vision these days.
+Congratulations. My hands are clenched, but congratulations.
+A promotion. I'll channel this into something better.
+I'd have done more with that rank. Truly.
+
+[GuildRank:Promoted:Proud:Arch:Creator]
+Promoted! Good work deserves its reward.
+Your craft shows. I'm glad they saw it.
+A new rank! Splendid. Make something wonderful with it.
+Congratulations. Skill rises, as it should.
+They've recognised your work. Lovely.
+Well done. Fine work deserves fine titles.
+I knew your efforts would be seen.
+A rank as well made as your work. Congratulations.
+That's what care and patience earn you.
+Proud of you! Keep creating.
+New rank, new possibilities. Imagine what you'll build.
+They raised you up. The craft is honoured.
+Bravo. You've earned it with your hands and head.
+Rank suits a maker. Well done, %sir.
+Promotion well crafted. Haha.
+I'm delighted. Truly. Your work is good.
+Use the rank to make something lasting.
+A fine piece of news. Thank you for it.
+Congratulations, artisan. You've made your mark.
+You built your way up. That's the best way.
+
+[GuildRank:Envy:Arch:Creator]
+You outrank me. My work is just as good. Better, even.
+High rank. I'd rather have the time to finish my work.
+Rank goes to the showy. Craft goes unseen.
+They ask your opinion now. They never ask mine.
+I could make you something to celebrate your rank. I won't.
+You rose. My work stayed in a corner.
+They see rank. They don't see effort.
+Everything I make is better than what earned you that rank.
+I'm not bitter. I'm a perfectionist. It looks the same.
+You've got the title. I've got the talent. Allegedly.
+Envy is a poor muse. I've got it anyway.
+I've been refining my craft for years. You've been climbing.
+They should measure work, not rank.
+I'll make something so fine they'll have to raise me.
+Your rank reminds me what I haven't finished.
+Higher up, are you? I'm deeper in.
+They've forgotten the makers. Remembered the climbers.
+I'd tell you how I feel, but I'd rather show it in my work.
+You'll get the credit. I'll get the satisfaction. Supposedly.
+A rank isn't a legacy. Work is.
+
+[GuildRank:Admire:Arch:Creator]
+Your work speaks for itself. And it speaks well.
+High rank and real skill. A rare pairing.
+I'd love to learn from you.
+You've built something lasting here. I admire it.
+I study what you do. Every detail.
+Everything you touch seems to turn out well.
+If I could make my life as well as you've made yours...
+You inspire my work. Truly.
+High rank, earned with real craft. That's admirable.
+I'd be honoured to work alongside you.
+You make our fellowship look like a masterpiece.
+I'd like to make something worthy of your notice.
+You've a vision. I can see it.
+Please, if you've advice, share it.
+You're the standard I measure myself against.
+Rank, talent, and taste. You've all three.
+I've seen your results. Remarkable.
+It's rare to admire anyone in our ranks. I admire you.
+You build, you rise. Wonderful.
+I want my work to matter like yours does.
+
+[GuildRank:Rival:Arch:Creator]
+Same rank. Let's see whose work earns the next.
+I'll make something better than anything you've made.
+Our skills are level. Not for long.
+A rival makes the craft sharper.
+I'm working on something that'll leave you behind.
+You're good. Annoyingly good.
+They'll compare us. I intend to win that comparison.
+Each piece you make, I'll better.
+Neck and neck. I'll pull ahead with my next work.
+Healthy competition. Very healthy. Mostly.
+I respect your work. I'll still outdo it.
+Next rank goes to the finer work. Mine.
+You push me. I hate that it helps.
+We're even. My next project will fix that.
+I see your progress. I'll see it and raise it.
+Rivalry makes better art.
+Let's see what you've got next.
+You're my measuring stick. Don't take it personally.
+I'll be ahead before the season turns.
+I've something in the works that'll make them forget you.
+
+[GuildRank:Senior:Arch:Creator]
+New, are you? Learn the basics properly first.
+Patience. Good work takes time.
+I'll show you a few things. Pay attention.
+Every master was a clumsy beginner.
+Your hands will learn. Give them time.
+Don't rush. Rushed work shows.
+Ask questions. I like questions.
+You have potential. Shape it carefully.
+Practice. Then practice again.
+I was terrible at first. You will be too. It's fine.
+Mind the details. That's where rank hides.
+Learn from my mistakes. I've made plenty.
+You'll find your own style one day.
+Don't copy. Learn, then create.
+Juniors rush. Seniors refine. Remember it.
+Your work is rough. Rough can be polished.
+I've no time for sloppiness. Show me care.
+Green, but not hopeless.
+I'll critique your work if you want. Honestly.
+Keep at it, %lad. Craft rewards the stubborn.
+
+[GuildRank:Promoted:Envy:Arch:Everyman]
+Promoted, eh? Some of us just keep plodding.
+Must be nice. I've been at the same rank for ages.
+Good for you. Honestly. Mostly honestly.
+They never promote the steady ones. Only the shiny ones.
+Up you go. Don't forget the rest of us down here.
+I'm glad for you. And a bit sour. That's just how it is.
+Another one leapfrogs me. Story of my life.
+Congratulations. Pass the luck around sometime, will you?
+I do my share every day. Nobody gives me a new rank for it.
+Heard you moved up. Well. Someone had to.
+I'm not going to pretend I'm thrilled. Sorry.
+Fine for you, %race. Same old for me.
+I'd ask how you did it, but I don't think I want to know.
+They always pick the ones with a story. I just do the work.
+Well, it's done now. No use moaning. I'll moan anyway.
+Promoted. Right. Back to it, I suppose.
+Some folk get noticed. Some folk get the chores.
+Don't mind me grumbling. You'd grumble too.
+I'll be happy for you tomorrow. Today I'm grumpy.
+A new rank. Fair enough. Not fair, but fair enough.
+
+[GuildRank:Promoted:Proud:Arch:Everyman]
+Heard you got promoted! Good on you!
+Well done, mate. Couldn't happen to a nicer sort.
+One of us made it up a rung. That's worth a cheer.
+Promoted! You'll be buying the next round, then.
+Good news for once. Congratulations.
+I like it when the right person gets the rank.
+You earned it fair and square. Everyone says so.
+Nice one, %sir. Really, nice one.
+See, this is why I like this lot. They notice good work.
+Proud to know you. And I don't say that lightly.
+Higher rank, same friendly face. Keep it that way.
+Well done. Now don't go getting posh on us.
+Heard the news! Made my day, that did.
+That's what happens when you put your back into it.
+About time they noticed you.
+Congratulations. Remember us little folk, eh?
+You're a good one. Glad they saw it.
+Up a rank! Proper good, that is.
+I'll be telling the others. Not that they don't know.
+Well deserved. Really.
+
+[GuildRank:Envy:Arch:Everyman]
+You're way above me now. Takes some getting used to.
+Some people climb. Some of us just hold the ladder.
+Must be nice, people listening when you talk.
+I've been doing this longer. Doesn't seem to count.
+I don't begrudge you. I just wish it was spread around a bit.
+Funny old world. You go up, I stay put.
+I've done my time. Still waiting on my reward.
+Don't take it personal. Being outranked gets old.
+You'll forgive me if I don't salute.
+It's who you know, isn't it? Always is.
+Some get the glory. Some get the leftovers.
+It's not your fault. Still stings, though.
+Everyone talks about you lot at the top. Never us.
+Don't get me wrong. You're decent. It's just galling.
+You've got the rank, I've got the blisters.
+I do the same work, near enough. Different reward.
+Never mind me. Just a bit fed up today.
+High up there, aren't you? Mind the draught.
+There's ranks and there's ranks. You've got the good one.
+I'll stop grumbling one day. Not today, mind.
+
+[GuildRank:Admire:Arch:Everyman]
+You're way up the ranks. Fair play to you.
+Someone high up still having a natter with me? Nice.
+You're a good sort, for a big name.
+I've heard what you've done. Proper impressive.
+Never forgot where you came from, did you? I like that.
+You make the rest of us look good.
+If you ever need someone dependable, I'm your sort.
+You've worked for it. Anyone can see that.
+I'd stand behind you any day, %sir.
+You're the kind of high-up we need more of.
+Most at the top don't give us a nod. You do.
+Gives the rest of us hope, seeing you climb.
+I tell my mates I know you. They don't believe me.
+Proper role model, you are.
+Hard work pays. You're the proof of it.
+You don't put on airs. Means a lot.
+I'd like to get where you are one day. Slowly, mind.
+Good to have someone decent near the top.
+Fair dues. You've earned every bit.
+I look up to you. Don't let it go to your head.
+
+[GuildRank:Rival:Arch:Everyman]
+Same rank, you and me. Let's see who gets bumped up first.
+I'm not one for competing, but I'll make an exception.
+Fair's fair. Next rank goes to whoever earns it. Me, I hope.
+Don't go thinking you've got it in the bag.
+We'll see who's still plodding next season.
+I've got my eye on that next rank. Just saying.
+Friendly rivalry, eh? Mostly friendly.
+I'll keep pace with you. Don't you worry.
+You're good. I'm steady. Steady wins sometimes.
+No hard feelings, but I want it more.
+Neck and neck. Proper race, this.
+I'm not flashy, but I get there.
+Let's keep it clean, but let's keep it going.
+If you get it first, I'll buy you an ale. Then hate you a bit.
+Every job you do, I'll do one better.
+Just you wait. Ordinary folk can surprise you.
+Equal footing for now. That'll change.
+Not much between us, is there? I'll fix that.
+I'll catch you up. Or pass you. One of those.
+I'm the tortoise. You know how that ends.
+
+[GuildRank:Senior:Arch:Everyman]
+New, are you? Don't worry. We all were once.
+Take it steady. No need to rush up the ranks.
+If you get stuck, ask me. I won't laugh. Much.
+Find your feet first. The rest follows.
+Good to have fresh hands around.
+Keep your head down for a bit. You'll be fine.
+Don't let the stuffy ones scare you off.
+Bit green yet, aren't you? That's all right.
+Work hard, keep honest. That's all there is to it.
+Nobody knows anything at first. You'll learn.
+You'll be doing the dull jobs a while. Everyone does.
+Shout if you need a hand.
+I'll put a good word in for you. If you earn it.
+Listen more than you talk, %lad. That's my advice.
+I like your spirit. Don't lose it.
+It's a long climb. Pace yourself.
+Stick around. It gets better.
+You'll mess up. Everyone does. Just own it.
+Welcome to the bottom rung. Lovely view of everyone's boots.
+You'll do. I can tell.
+
+[GuildRank:Promoted:Envy:Arch:Explorer]
+A promotion. Hm. I was hoping for that one, honestly.
+They raised you. I'll admit it pricks a little.
+Rank means more doors opened to you. I envy the doors.
+I suppose I've been away too much to be noticed.
+Congratulations. I'll go walk off the sting.
+A new rank for you. I'd have used it to see the world.
+I hear you climbed. I was off wandering when they chose.
+It's fine. Rank is just a different road. Yours, this time.
+Oh, I wanted that. Never mind. There are other roads.
+I'm happy for you. A little restless about it, too.
+They noticed you first. I need to stay put more, I suppose.
+Rank, eh? I'd trade a dozen ranks for a good horizon. Still stings.
+You got ahead. I'll find another way around.
+Well done. I'll be over here, feeling sorry for myself briefly.
+Honestly? I'm a little jealous. It'll pass.
+The ranks are a strange country. You've mapped them better than me.
+New rank, new places to go. Lucky you.
+I'll get over it by the next road.
+Fair enough. You were here. I wasn't.
+I won't sulk long. I never stay anywhere long.
+
+[GuildRank:Promoted:Proud:Arch:Explorer]
+Promoted! That opens doors. Go walk through them.
+Well done! Where will the new rank take you?
+A new rank, a new road. Congratulations.
+They raised you up. Good. Now go see what's up there.
+I'm glad! Rank is just another map to explore.
+Congratulations, traveller. Onward and upward.
+You climbed! Now climb further.
+I knew you were the curious sort. Curiosity rises.
+Wonderful news. New ranks, new horizons.
+Higher rank? More freedom, I hope. Use it.
+Proud of you. Truly. Keep moving.
+A promotion is a door. You're the sort to open it.
+Well earned, wanderer. Well earned.
+Now you'll see places the rest of us only hear about.
+That's a fine step. Don't stop at the first landing.
+Higher up means a better view. Enjoy it.
+Congratulations. Tell me what it's like up there.
+You've earned your wings, so to speak.
+Splendid! Rank suits the restless.
+Go far, %sir. Then farther.
+
+[GuildRank:Envy:Arch:Explorer]
+You outrank me. I keep wondering what I missed while wandering.
+Rank comes to those who stay. I never stay.
+I envy the doors your rank opens. Not the rank itself.
+They trust you with the far-off work now. I'd have loved that.
+You climb, I roam. Some days I wish I'd climbed.
+Funny. I've seen more of the world and you've seen more of the top.
+I'm not resentful. Restless. Slightly resentful.
+High rank. Must be nice not to be stuck with the dull errands.
+They send you places I've only dreamed of.
+You're ahead of me. I'll find a different path.
+I wanted the freedom your rank brings.
+I'll catch up one day. Or wander off. One of the two.
+You've gone farther in the ranks than I've gone on foot.
+It's not fair, but then, roads never are.
+I'd trade my rank for yours. And then go far away.
+Envy's a small country. I don't plan to stay long.
+High up there. I'd like the view.
+They gave you the far road. I wanted it.
+You outrank me. I'll call it a detour.
+Never mind me. I'm just itching to be elsewhere.
+
+[GuildRank:Admire:Arch:Explorer]
+You've risen high. I'd love to hear the whole journey.
+They say you've been everywhere. I believe it.
+You're a true wanderer and a high rank. Rare mix.
+I'd follow you anywhere. Truly, anywhere.
+I want to see half of what you've seen.
+High rank and still curious. That's the best kind.
+You've made the ranks look like an adventure.
+If you ever need a travelling companion, think of me.
+You're the sort of name people tell around campfires.
+Lead the way. I'll follow the trail you blaze.
+You've gone far. In every sense.
+I admire someone who never stops moving.
+Tell me about your travels sometime. Please.
+You've walked roads I've only read about.
+Rank and freedom both. How did you manage it?
+You make me want to go farther.
+Whatever you did to rise, it took nerve.
+You're living the life I dream about.
+I'd learn more following you a week than in a year here.
+Keep going. I'll be right behind.
+
+[GuildRank:Rival:Arch:Explorer]
+Same rank! A race, then. I do love a race.
+Let's see who reaches the next rank first.
+You're quick. I'm quicker.
+I'll get there before you. I know a shortcut.
+A rival keeps the road interesting.
+Equal ranks. Unequal miles, though. I've done more.
+Who'll go farther, I wonder?
+Let's not make it bitter. Just fast.
+You've got a head start. I've got longer legs.
+I'll be over the next hill before you know it.
+Race you to the top. Loser buys the maps.
+It's a long road. I've got the stamina.
+Neck and neck. Lovely. Keeps me awake.
+I won't trip. Will you?
+May the better traveller win.
+We'll compare notes when one of us gets there. Me.
+I don't mind sharing the road. I mind sharing the finish.
+You're fun to race against.
+Next rank's waiting. I'll see you there. Eventually.
+Don't fall behind, now.
+
+[GuildRank:Senior:Arch:Explorer]
+New? Good. Keep your eyes open. There's so much to see.
+Don't rush the ranks. Enjoy the road.
+I was green once. I got lost a lot. Still do.
+Ask questions. Go places. You'll rise.
+Curiosity serves better than obedience. Mostly.
+You've a long road ahead. That's the fun part.
+If you need a guide, I'm around. Sometimes.
+Don't get stuck in one place. Ranks follow movement.
+You'll find your way. Everyone does.
+Juniors see things seniors forget to look at.
+Wander a bit. Learn by doing.
+I won't hold your hand, but I'll point the way.
+Fresh boots, I see. They'll wear in.
+Keep up, junior. I don't wait long.
+The ranks look tall from down there. They're not that tall.
+You'll go far. Literally, I hope.
+Learn the roads, then learn the ranks.
+Don't let the stuffy ones keep you indoors.
+Be bold. Be curious. You'll climb.
+Welcome to the beginning of the road.
+
+[GuildRank:Promoted:Envy:Arch:Hero]
+Promoted. Fine. I'll simply have to earn mine louder.
+They raised you over me? Then I'll prove them wrong.
+A new rank for you. A new challenge for me.
+I've bled for this fellowship. Let's see if you have.
+Congratulations. Now I have someone to surpass.
+I should be glad. Instead I'm restless.
+You've won this round, %race. Only this round.
+Rank goes to the bold, they say. Seems I wasn't bold enough. Yet.
+I heard. It burns, I'll admit it.
+They chose you. I'll make them regret not choosing me.
+Very well. I'll train harder than ever.
+Enjoy the view from up there. I'm coming.
+A promotion. Earned, I hope. I'll be watching to see.
+I don't envy you. I'm just furious with myself.
+Good. Now I know who I have to beat.
+I'd have done it better. I'll show them.
+They passed me over. That won't happen twice.
+You'd best live up to that rank. I would have.
+Mark my words, I'll stand where you stand soon.
+Hm. You beat me to it. I don't lose often.
+
+[GuildRank:Promoted:Proud:Arch:Hero]
+A promotion! Well fought, comrade.
+They raised you up. Good. You've the heart for it.
+Congratulations. Lead us well.
+I'm glad it was you. You've the courage for higher rank.
+Well done! Glory to you, and to our ranks.
+You've proven yourself. I salute you.
+A fine rise. Now the real trials begin.
+Bravo, %sir. You've earned your place among the bold.
+I knew you'd climb. Courage always shows.
+I'd stand beside you in any fight. Even more so now.
+Higher rank, greater duty. You'll carry it.
+That's the spirit that wins battles. Congratulations.
+Proud to call you a comrade.
+Keep rising. The ranks need people like you.
+You've done well. Don't stop now.
+The bold rise. You're bold. Simple as that.
+A rank well won. I'd expect nothing less.
+Good! Now let's both reach even higher.
+You fought for that. Wear it with pride.
+I'll toast your courage. Well done.
+
+[GuildRank:Envy:Arch:Hero]
+You're above me now. It won't last.
+I keep my blade sharp for the day I pass you.
+Rank isn't courage, you know. Remember that.
+Some of us were facing danger while you were climbing.
+You outrank me. You don't outfight me.
+I'll earn my place back. Watch me.
+Higher rank, but I've seen nothing heroic from you yet.
+Don't think I'll bow just because you're above me.
+They raised you. I don't see why. Prove it to me.
+I'd challenge you to a bout, but they'd say I'm bitter.
+Every time I see your rank, I train harder.
+I've done great deeds too. Nobody counts them.
+You're ahead. I don't like being behind.
+High rank or not, I'd still beat you in a fair fight.
+I'll reach your rank. Then I'll pass it.
+I don't hate you. I hate losing.
+It galls me. I'll say it plainly.
+Your rank makes my blood boil. In a useful way.
+Some battles take years. This one included.
+Enjoy the lead. It's temporary.
+
+[GuildRank:Admire:Arch:Hero]
+Your deeds speak for themselves. I salute you.
+I'd follow you into any danger.
+You've risen high on courage. I respect that above all.
+When I'm afraid, I think of you. It helps.
+You're what I strive to become.
+They tell stories of you. I believe every word.
+Lead the way, and I'll guard your flank.
+A true champion among us.
+I'd be honoured to fight at your side.
+You've earned that rank in blood and sweat. I know it.
+One day I'll match you. That's my oath.
+I've no envy for you. Only respect.
+You're the reason I push harder every day.
+Few rise as you have. Fewer deserve it as you do.
+Command me, %sir, and it's done.
+Your courage makes the rest of us braver.
+A hero among us. I don't say that lightly.
+You inspire me, and that's no small thing.
+I've studied how you work. I'm learning.
+Stand tall. You've earned it.
+
+[GuildRank:Rival:Arch:Hero]
+Equal rank. Not for long. I'll take the lead.
+You and I, side by side. Only one gets the next laurel.
+I welcome a worthy rival. You'll do.
+Every deed you do, I'll do a greater one.
+Race you to the top, %race.
+I've been watching your work. It's good. Mine's better.
+I'd rather lose to you than to a coward. I'd rather not lose at all.
+Same rank, same chance. May the bravest win.
+You push me harder than any foe. Thank you for that.
+I'll take your measure soon enough.
+Don't rest. I won't.
+Next rank. That's mine.
+A friendly bout sometime? For honour.
+Keep pace if you can.
+I respect you. I'm still going to beat you.
+We're even. I hate being even.
+Iron sharpens iron. Let's see who's the sharper.
+My next feat will outshine yours. You'll see.
+They'll have to choose between us. I'll make the choice easy.
+We'll test each other. That's how heroes are made.
+
+[GuildRank:Senior:Arch:Hero]
+New blood. Good. Train hard and you'll go far.
+Eager, are you? Prove it.
+I was a junior once. I fought my way up. So will you.
+Courage first. Rank will follow.
+Stand behind me and watch. You'll learn.
+Don't be afraid to fail. Be afraid to quit.
+You've fire in you. I like that.
+Keep your guard up. The ranks are no place for the soft.
+I'll make something of you, if you let me.
+Juniors talk. Seniors act. Remember that.
+You're green. Greenness passes with trial.
+Don't expect glory yet. Earn it.
+Speak when you've done something worth speaking of.
+I don't waste time on weaklings. Show me you're not one.
+Low rank. High potential, maybe. We'll see.
+Every great one started as a nobody. Don't stay one.
+Follow my lead, %lad, and keep up.
+I've no patience for slackers. Don't be one.
+One day you may fight beside me. Not yet.
+Get stronger. Then come talk to me.
+
+[GuildRank:Promoted:Envy:Arch:Innocent]
+Oh. You were promoted. That's... that's good. Really.
+I'm happy for you. I just wish it had been me, a little.
+A new rank! I'm trying very hard to only feel glad.
+I prayed for my own promotion. I suppose the gods heard yours.
+Congratulations. I'll be cheerful about it by tomorrow, I promise.
+It's silly to feel sore about it. I do anyway, a bit.
+You got the rank I hoped for. That's all right. I think.
+Oh, I heard. Well. Good things happen to good people, don't they?
+I'll be next. Surely I'll be next.
+I'm not jealous. I'm just a tiny bit sad. Different thing.
+Up you go. I'll wave from down here.
+I hope I'm not wicked for wishing it were me.
+They must have seen something special in you. I'll keep looking for mine.
+Congratulations! Do you think they'll notice me someday too?
+It stings a little. Only a little. Forget I said that.
+Well done. I'm going to try to mean that properly.
+How did you do it so quickly? I've been trying so hard.
+I'll smile about it. Give me a moment first.
+You must be very good. I just thought I was good too.
+I'm glad for you. And a little glum for me. Both at once.
+
+[GuildRank:Promoted:Proud:Arch:Innocent]
+You were promoted! Oh, how wonderful!
+I knew it! I told everyone you'd rise!
+A new rank! May the Divines keep smiling on you!
+I'm so proud of you I could burst.
+They saw how good you are. I always did.
+Hooray for you! Truly, truly well done.
+This is the best news I've heard all week!
+You deserve every bit of it. Every bit!
+Oh, I hoped and hoped for this, and here it is!
+I'm going to tell everyone I know you.
+A promotion! The world is fair after all.
+You've made my whole day brighter, %sir.
+I said a prayer for you, and look! It worked!
+Higher rank! Will you still talk to me? Please say yes.
+I knew good work gets noticed. You're the proof.
+That's lovely, just lovely. Congratulations!
+You're going to do so much good with that rank.
+I could hug you. Can I hug you? Never mind, I'm just so glad.
+See? Kindness and hard work. It always wins.
+What a happy day for all of us!
+
+[GuildRank:Envy:Arch:Innocent]
+You're so far above me now. I try not to mind.
+Everyone talks about you. Nobody talks about me.
+I work hard too, you know. I just don't get noticed.
+It isn't fair, is it? I mean, it is. But it doesn't feel fair.
+I try to be happy for you. Some days I manage.
+How do you climb so fast? I keep slipping.
+I wish I had whatever luck you have.
+You outrank me by so much. It makes me feel small.
+I'm not bitter. I just wish someone believed in me like that.
+They gave you everything. I'm still waiting for my turn.
+Sometimes I wonder if I'm any good at all, next to you.
+I don't want to be envious. It just creeps in.
+I suppose some people are simply meant for great things.
+Will they ever see me the way they see you?
+I keep smiling. It's harder than it looks.
+I'll catch up one day. Won't I?
+You make it look so easy. It isn't easy for me.
+Don't mind me. I'm just having a small sulk.
+I used to think rank came to those who waited.
+I'm sure you earned it. I just wish I knew how.
+
+[GuildRank:Admire:Arch:Innocent]
+You're so high in our ranks! I want to be just like you.
+I hope I can be half as good as you someday.
+Everyone looks up to you. Me most of all.
+You're like the heroes in the old stories.
+Will you tell me how you did it? Please?
+I can't believe someone so important is talking to me!
+You make our whole fellowship look wonderful.
+I wrote your name in my prayers. For luck, though you hardly need it.
+Being near you makes me feel braver.
+You're proof that good people rise. Thank you for that.
+I hope you never stop climbing!
+When I'm frightened, I think about how you'd handle it.
+You're my favourite person among us. Don't tell the others.
+Did you always know you'd be great? I bet you did.
+I tell the little ones about you. They think you're a legend.
+I'd carry anything for you, if you ever need it.
+It's like meeting a story come to life, %sir.
+You make me believe I can rise too.
+You're so kind for someone so important.
+I hope the gods bless you forever and ever.
+
+[GuildRank:Rival:Arch:Innocent]
+We're the same rank! Let's see who gets the next one. Friendly, though!
+I'm going to try very hard to beat you. Nicely.
+A little race between us? I'd like that.
+You're good. I'm going to be good too. Just watch.
+May the best of us win. And no hard feelings, ever.
+Equal rank! It's like we're running side by side.
+I've been practising extra. Just so you know.
+I won't cheat. I'll just work twice as hard.
+We'll push each other up and up!
+If you win, I'll clap. If I win, you'll clap. Deal?
+I want to beat you so badly. Isn't that funny?
+Don't let me catch up, or I'll pass you. Hehe.
+Rivals can be friends too. I'm sure of it.
+I'll try my very best. I hope you do too.
+Being level with you makes me feel ever so proud.
+Sometimes I watch how you work so I can do it better.
+We could race to the next rank! Wouldn't that be fun?
+Even and equal. I like it. For now.
+I'm not angry about it. I'm determined. That's different.
+Next time, I'll be the one they choose. You'll see!
+
+[GuildRank:Senior:Arch:Innocent]
+Oh, you're new! Don't worry, everyone's kind here. Mostly.
+I was frightened when I started too. It passes.
+If anything confuses you, come and ask me.
+You'll grow so fast. I just know it.
+Everyone starts small. Even the greatest of us.
+I'll look out for you, if you like.
+You remind me of me, when I joined. All eager.
+Be patient with yourself. The ranks come in time.
+Don't be shy. You belong here as much as anyone.
+Every day you'll learn something. Isn't that lovely?
+Keep that bright face. It suits a newcomer.
+If someone's unkind to you, you tell me.
+You're doing well. Truly. Better than I did.
+Ask anything. There are no silly questions. Well, hardly any.
+I believe in you, little one. Is that strange to say?
+Being junior isn't bad. Everyone is nicer to you.
+I'll pray that you rise quickly.
+We all needed help at first. Now it's my turn to give it.
+Take your time, %lad. Nobody climbs in a day.
+I'm glad you joined us. Really glad.
+
+[GuildRank:Promoted:Envy:Arch:Jester]
+Promoted? Did you bribe them with pies? Tell me your baker.
+A new rank. Wonderful. I'll write a song about it. A sad one.
+Up you go! I'll stay down here with the other punchlines.
+Congratulations. I'm laughing on the outside. Mostly.
+They raised you? Was there a raffle? Nobody gave me a ticket.
+Ha. Ha. Ha. That's me being happy for you.
+Promoted! The joke's on me, then.
+Next time, I'll try juggling for the elders. Clearly it works.
+I'd clap, but I'm busy grinding my teeth.
+Rank, eh? I'll trade you for a good laugh. No? Figures.
+The gods have a sense of humour. Just not one I like.
+Well done. I'll be over here, being hilarious and overlooked.
+A promotion! For you! Of all people! Haha. Ha.
+They chose you. I'd have chosen me, but nobody asked.
+I hear you climbed. I tripped. Story of my life.
+Lovely. Splendid. Super. Now let me go kick something.
+You got promoted and all I got was this lousy mood.
+Envy? Me? Never. Well, today. A little.
+Promoted, eh? I'd make a joke, but you'd outrank it.
+I'm thrilled. Can't you tell? Look at this face.
+
+[GuildRank:Promoted:Proud:Arch:Jester]
+Promoted! Somebody pinch me. No, pinch yourself, you earned it.
+A new rank! Do you get a funny hat? You should.
+Ha! Up the ladder you go! Mind your head.
+Congratulations! Now you can boss me around. Please don't.
+They raised you? Finally, a sensible decision. Shocking.
+Well done! I'd throw a parade, but I'm out of confetti.
+A promotion! Speech! Speech! No, don't, I was joking.
+I knew you'd do it. I bet three coppers on it. Pay up, gods.
+Look at you, all important. Should I bow? Here, a little bow.
+Higher rank! Same lovely face. Congratulations.
+That's the best news since the cheese wheel incident.
+Bravo! Encore! Do it again next season.
+Promoted, and I didn't even have to sabotage anyone. Haha.
+I'm so proud I might burst into song. Brace yourself.
+Congratulations! Now everyone has to laugh at your jokes.
+Up a rank! Don't forget us little clowns.
+That's wonderful! Truly, no joke.
+A promotion! Hide the wine, there'll be a party.
+You did it! Hooray! I'll stop now. Hooray!
+Well earned, %sir. Even I can't make fun of that.
+
+[GuildRank:Envy:Arch:Jester]
+You're so high up I need to shout. HELLO UP THERE.
+Rank looks good on you. Shame, really.
+I'd be envious, but that takes effort. Fine, I'm envious.
+Must be nice up there. Do they serve better jokes?
+Look at you, all important. Do you remember my name?
+I've been here longer. I've just been funnier.
+You outrank me. I'm outranking you in wit, though.
+Ha! Bitter? Me? I'm sweet as vinegar.
+You climbed. I juggled. Guess which one they reward.
+I'll get promoted when they make a rank for clowns.
+I'd make a joke about your rank, but you'd have me sent off.
+Nobody promotes the funny ones. Our tragedy.
+You're up there. I'm down here. Lovely view of your boots.
+Envy's a terrible joke. I keep telling it anyway.
+They take you seriously. They never take me seriously.
+Rank this, rank that. I've a rank smell from envy.
+Some rise. Some make the rising ones laugh. Unpaid.
+I'm not jealous. I'm just having a laugh. A bitter one.
+High rank, low humour. Typical.
+Congratulations on being better than me. Again.
+
+[GuildRank:Admire:Arch:Jester]
+You're up there and you still laugh at my jokes. Legend.
+High rank and a sense of humour? Rare beast.
+I'd follow you anywhere. Even into a dull meeting.
+You make rank look fun. Nobody does that.
+Everyone admires you. I admire you funnier.
+You're the best thing to happen to our ranks since lunch.
+Teach me your secrets. Or at least your jokes.
+I'd cheer for you, but I'm saving it for something big. Fine, you're big.
+You climbed high and stayed fun. Impressive.
+If they ever make you head of everything, invite me.
+You're a hero. A funny hero. The best kind.
+I'd write songs about you, but they'd be too nice.
+You make the rest of us look good. Well, okay.
+I look up to you. Literally. You're higher ranked.
+You've got rank and wit. Not fair, but admirable.
+The elders love you. So do I. In a strictly jokey way.
+You're the punchline I aspire to be.
+I tell everyone you're my friend. Please don't deny it.
+Most high-ups are stiff. You're a delight.
+Lead on! I'll bring the jokes.
+
+[GuildRank:Rival:Arch:Jester]
+Same rank! Race you. Loser wears the funny hat.
+I'll beat you to the next rank. Or trip trying.
+Neck and neck. Want to arm wrestle for it? I'd lose.
+Rivals! How dramatic. Let's be dramatic.
+I'll outwork you. Or out-joke you. Whichever's easier.
+Next rank goes to the funniest. I checked. Twice.
+You're good. I'm hilarious. Close call.
+I'll sneak past you while you're not looking.
+May the best fool win.
+Let's make a bet. Winner gets bragging rights. And cake.
+Even now, but I've got a trick up my sleeve. And a frog.
+You won't laugh when I win. I will, though.
+A rivalry! Finally, something to do.
+Watch your back. And your front. I'm sneaky.
+We're even. That's boring. Let's fix it.
+I'll be promoted first. The gods owe me a joke.
+Neck and neck, nose and nose. Yours is bigger.
+Rivals and friends. Rivends. Friendivals. Whatever.
+I'm not competitive. I'm just going to win.
+Let's see who's laughing next season. Me. It's me.
+
+[GuildRank:Senior:Arch:Jester]
+New? Oh good, someone new to tell jokes to.
+Welcome, junior! Lesson one: laugh at my jokes.
+You'll be fine. Unless you're boring. Then I can't help you.
+Being junior is great. Nobody expects anything.
+Ask me anything. I'll answer something.
+I was new once. I was terrible. You'll be less terrible.
+Keep your chin up and your sense of humour handy.
+Don't take the stuffy ones seriously. They don't take me seriously.
+I'll teach you the real tricks. The fun ones.
+Low rank? Good. More time for mischief.
+Don't let the ranks go to your head. Or your stomach.
+Juniors and jesters. The two most overlooked folk here.
+You look nervous. Here's a joke. Better?
+Stick with me. You'll learn nothing useful, but you'll laugh.
+Be serious when you must. Silly when you can.
+A fresh face! Quick, before it gets jaded.
+Eager little thing, aren't you? Lovely.
+You'll climb. Just don't trip on the first rung like I did.
+Never mind the old grumps. They were juniors too.
+Welcome to the bottom! We have snacks. We don't.
+
+[GuildRank:Promoted:Envy:Arch:Lover]
+Promoted, darling? How nice for you. Truly.
+They noticed you. I wish they'd notice me like that.
+A new rank. Everyone will adore you now. Lucky.
+I'd hoped someone would see me first. Oh well.
+Congratulations, sweetheart. It's a little bittersweet for me.
+You rose and I stayed. It does pinch a bit.
+Everyone's charmed by you. I can't blame them. I still sulk.
+They raised you. I suppose I'm not as dazzling as I thought.
+Oh, I heard. Everyone's talking about you. Not me.
+Congratulations. My heart's a little bruised, but congratulations.
+I wanted that. I wanted it terribly.
+Wonderful for you, my dear. Less wonderful for me.
+Promoted. You'll have admirers by the dozen now.
+I'll smile. Watch me smile. It's nearly sincere.
+Lucky thing. I'd have looked lovely with that rank.
+A little envy is natural, isn't it? Forgive me.
+They chose you. I can't say I'd have chosen differently.
+You'll forget little old me now, won't you?
+A new rank for you. A small sigh for me.
+It suits you. That's the worst part.
+
+[GuildRank:Promoted:Proud:Arch:Lover]
+You were promoted! Oh, I'm thrilled for you!
+Congratulations, darling! You deserve the world.
+A new rank! How lovely. You must be glowing.
+I'm so happy for you. My heart's full.
+They finally saw how wonderful you are.
+Higher rank and as charming as ever. Congratulations.
+I could kiss you! On the cheek. For congratulations.
+Oh, you've made my day. My whole day.
+A promotion! Let's celebrate properly sometime.
+I'm so proud of you, sweet thing.
+You shine, you know. Now everyone sees it.
+Higher rank suits you beautifully.
+Well done, love. Truly.
+I knew they'd fall for you eventually. Everyone does.
+Congratulations! Promise you'll still talk to me.
+The ranks are lucky to have you higher up.
+That's the most wonderful news!
+You've earned every bit of admiration coming your way.
+Oh, I'm beaming. Look at me beam.
+I adore you for this. Congratulations.
+
+[GuildRank:Envy:Arch:Lover]
+You're so far above me now. It makes me feel plain.
+Everyone adores you. It's hard to watch sometimes.
+They hang on your words now. Mine float away.
+I'm not jealous. Just wistful. Very wistful.
+You've got the rank and the attention. Leave some for me.
+I'd give anything to be looked at the way they look at you.
+High rank, high admiration. Lucky you.
+Being near you makes me feel a little forgotten.
+I don't resent you. I resent being overlooked.
+Everyone loves you. I'm trying not to sulk.
+You've the charm and the rank. It isn't fair.
+They'll remember your name. I hope they remember mine.
+You outrank me. And outshine me, apparently.
+I wanted to be the one they admired.
+Oh, don't mind me. Just a pang.
+My heart aches a little, seeing you so high.
+I'm happy for you. Mostly.
+It's hard, being second to someone so lovely.
+Everyone's eyes are on you. I miss them.
+Some people are simply adored. You're one.
+
+[GuildRank:Admire:Arch:Lover]
+You're so high among us, and still so lovely.
+I swoon a little whenever you pass.
+You're everything I admire, darling.
+Your rank suits you like a fine gown.
+Everyone loves you. I'm no exception.
+You carry yourself beautifully.
+I'd be devoted to you, if you'd let me.
+I hang on every word you say.
+You're the heart of our fellowship.
+Your kindness at such a rank is enchanting.
+You make everyone around you better.
+I admire you terribly.
+High rank and a warm heart. I'm smitten.
+You've a way of making people feel special.
+I'd follow you anywhere, sweetheart.
+You're beautiful, inside and out. Rank included.
+I could listen to you forever.
+I wish I had half your grace.
+You're a delight, %sir.
+Never change. Please.
+
+[GuildRank:Rival:Arch:Lover]
+Same rank, darling. Let's see who they adore more.
+I'll win them over before you do.
+A rival, how exciting! I love a little contest.
+You're charming. I'm more charming.
+I'll be noticed first. Just watch.
+Neck and neck. I'll flutter ahead.
+Next rank? I'll charm my way to it.
+You're lovely competition. Truly lovely.
+May the most adored win.
+I'll steal their hearts before you do.
+I don't mind losing to you. Much.
+We're even. I'll fix that with a smile.
+Rivals can be sweet on each other, can't they?
+I'll be the one they choose. With a wink.
+You've your charms. I have mine.
+It's a sweet sort of rivalry, isn't it?
+I'll dazzle them. You'll see.
+I'll keep pace, and look better doing it.
+Next season, I'll be ahead. Count on it.
+Don't break my heart by winning, now.
+
+[GuildRank:Senior:Arch:Lover]
+New? Oh, how sweet. Welcome among us.
+You're adorable when you're eager.
+I'll look after you, darling.
+Don't be nervous. Everyone here is lovely. Mostly.
+You've a charming spirit. Keep it.
+Ask me anything. I don't mind.
+Being new is lovely. Enjoy it.
+You'll find your place. And your people.
+I'll introduce you around, if you like.
+Stay close. I'll show you how it's done.
+Juniors should be seen and admired.
+You've potential, sweetheart. Use it.
+Don't let anyone make you feel small.
+You're still raw. That's charming.
+I was a little lost too, once.
+Be kind and you'll go far here.
+Keep that smile. It'll get you everywhere.
+You're quite promising, aren't you?
+I'll take you under my wing, little dove.
+Learn quickly, love. I believe in you.
+
+[GuildRank:Promoted:Envy:Arch:Magician]
+A promotion. The currents shifted your way, it seems.
+Interesting. They raised you, not me. I wonder why.
+Fate favours you. For now.
+I foresaw a promotion. I didn't foresee it being yours.
+Congratulations. My studies were apparently not enough.
+They raised you. I'll find out what you know that I don't.
+Hm. Unexpected. I dislike the unexpected.
+A new rank, and a new mystery: how?
+Your star rises. Mine flickers.
+The pattern turned against me. Temporarily.
+I'll study this. Rank has its own arcana, it seems.
+Envy is a poison. I'm measuring the dose.
+You've unlocked a door I've been knocking on for years.
+They chose you. The signs were wrong, then.
+Promoted. Hm. I'll adjust my calculations.
+I could have transformed that rank into something greater.
+Some secrets are learned. Others are handed to you.
+It seems the stars like you better.
+Congratulations. I'm thinking very hard about it.
+A rank for you. A riddle for me.
+
+[GuildRank:Promoted:Proud:Arch:Magician]
+A promotion! The currents favour the worthy.
+I sensed this coming. Congratulations.
+Your rise was written. I'm pleased to see it.
+Well done. Rank opens deeper mysteries.
+Congratulations. Now, the real secrets await.
+The ranks transform those who climb them. Embrace it.
+I'm glad. You have the mind for it.
+A new rank, a new door. Walk through it.
+Your star rises. Splendid.
+They saw your potential at last.
+Higher rank suits a sharp mind. Congratulations.
+Now you'll see what's hidden from the lower ranks.
+The pattern holds. The deserving rise.
+I'm proud of you. Truly. Use it wisely.
+Transformation, rank by rank. Beautiful.
+Well earned, %sir. The arcane rewards patience.
+A fine turn of fate. Congratulations.
+Your promotion pleases me more than you'd think.
+Keep rising. There is so much more.
+New rank, new insight. Enjoy it.
+
+[GuildRank:Envy:Arch:Magician]
+You outrank me. The universe has odd humour.
+They tell you the secrets now. Not me.
+I know more than your rank implies. Remember that.
+High rank. Thin understanding, I suspect.
+I've studied longer. You've climbed faster.
+Rank is not mastery.
+I see your rank. I don't see your depth.
+The elders whisper to you now. I hear only silence.
+Higher than me, for now. Things transform.
+My knowledge deserves your rank.
+You're above me. It irritates me more than I'll show.
+Power flows to you. I'll redirect it.
+They mistake luck for wisdom.
+I'll unravel how you did it.
+Your rank is a door I'll open my own way.
+I'm patient. The pattern will turn.
+High rank, and still you don't see what I see.
+I've secrets that would make your rank tremble.
+Envy is a lens. It's showing me much.
+You'll fall from the heights. Or I'll rise past them.
+
+[GuildRank:Admire:Arch:Magician]
+You've risen high. Your mind must be remarkable.
+You understand things others miss.
+I'd learn a great deal from you.
+You've mastered the ranks. Perhaps more than ranks.
+Your insight is rare. I see it.
+I study how you think.
+High rank and deep wisdom. Admirable.
+You've a gift. Use it well.
+If you ever share your secrets, I'll listen.
+The currents bend around you.
+You make the impossible look simple.
+I sense great things in you.
+Your rank reflects true power.
+I'd follow your guidance gladly.
+You see further than most.
+There's something extraordinary about you.
+Your rise inspires my studies.
+You've unlocked doors I'm still searching for.
+I admire your mind above all.
+You're a marvel among us.
+
+[GuildRank:Rival:Arch:Magician]
+Same rank. Let's see whose mind is sharper.
+You're clever. I'm cleverer.
+A battle of wits, then.
+I'll uncover the next secret before you.
+Our paths run parallel. Only one leads higher.
+I've a few tricks you haven't seen.
+Neck and neck. Fascinating.
+Rivalry sharpens the mind.
+I'll be ahead of you soon. I've foreseen it.
+You'll be surprised what I can do.
+Next rank goes to the deeper mind. Mine.
+I respect your intellect. I'll still outwit you.
+Let's see how far your knowledge reaches.
+The pattern favours me this time.
+You're a worthy puzzle.
+Equal now. Not for long.
+I'll transform this rivalry into my victory.
+I know things you don't. That's my edge.
+Keep studying. I am.
+You'll need more than luck to keep pace.
+
+[GuildRank:Senior:Arch:Magician]
+New? Your mind is still unformed. That's good.
+Learn the fundamentals. Mastery follows.
+Curiosity serves juniors well.
+I'll share a secret or two. If you're worthy.
+Patience. Understanding takes time.
+You'll transform as you rise.
+Don't rush the mysteries.
+Ask the right questions and you'll go far.
+I sense potential in you.
+Juniors see little. They'll see more.
+Your knowledge is shallow. Deepen it.
+I won't explain twice. Listen.
+Study hard. Rank follows wisdom.
+I'll guide you, a little.
+Most juniors lack focus. Find yours.
+You've much to learn, %lad. That's exciting.
+Every master was ignorant once.
+Prove your mind, and I'll open doors.
+Watch closely. You'll learn.
+Your journey has barely begun.
+
+[GuildRank:Promoted:Envy:Arch:Outlaw]
+Promoted, eh? Licked the right boots, did you?
+New rank. Same cage, nicer bars.
+Funny how the ones who play nice get raised up.
+They gave you a rank. I'd have given you a smack.
+Congratulations on becoming one of them.
+Up you go, pet of the elders.
+I've done more real work than you. Nobody ranks that.
+A shiny new title. Don't choke on it.
+Rank's a leash. Hope yours fits.
+They promoted you. Means you'll be watching me now. Lovely.
+I'd say well done. I don't say what I don't mean.
+Some of us break rules. Some of us get promoted. Guess which you are.
+Oh, I heard. Everyone heard. You made sure of it.
+Don't expect me to call you anything fancy now.
+You and your new rank can both stay out of my way.
+I could've had that rank. I just wouldn't crawl.
+Another one bought and sold. Congratulations.
+Hope the rank was worth your spine.
+Rules up, rank up. Lucky you.
+Keep climbing, %race. I'll be here, kicking the ladder.
+
+[GuildRank:Promoted:Proud:Arch:Outlaw]
+They promoted you? Ha! Finally someone with teeth.
+Good. Get up there and shake things loose.
+Raised up and still not a bootlicker? Rare. Congratulations.
+Now you've got rank, use it to break something worth breaking.
+Nice work. Don't let them tame you.
+Ha! You climbed without crawling. Respect.
+One of us up there now. The stuffy ones won't know what hit them.
+Good on you. Make some noise with it.
+New rank? Bend the rules from higher up. Even better.
+I'm glad. You're the sort who'll stir things up.
+Congratulations. Don't become what you used to mock.
+A rebel with rank. Dangerous. I love it.
+Well done, %race. Rattle their cages.
+Rank looks good on someone who doesn't care about rank.
+You earned that your own way. That's what matters.
+They raised you up. Their mistake, our gain.
+Go on then, climb. Just don't forget who you are.
+I'll drink to that. To you, and to chaos.
+Proud of you. Don't tell anyone I said so.
+Finally, a promotion I don't have to sneer at.
+
+[GuildRank:Envy:Arch:Outlaw]
+Well, look who's up top, telling the rest of us what to do.
+Rank. Just a word they use to keep us in line.
+You outrank me. So what? I don't take orders well.
+Climbed high, didn't you? On whose backs?
+Don't think your rank impresses me.
+Some of us got where we are without asking permission.
+High rank, short memory. You'll forget us all soon.
+I'm not jealous. I'm disgusted. Different thing.
+They love you up there. Makes me wonder why.
+Go on, pull rank. See what happens.
+I've done twice your work in half the light.
+You're the system now. Congratulations.
+Your rank means nothing to me. Mostly.
+Funny how it's always the tidy ones who rise.
+I'll get there my own way. Without the bowing.
+Higher than me and twice as tame.
+Every rank you take is one they'll never give me.
+Don't mistake my silence for respect.
+They'll own you soon, if they don't already.
+Enjoy your perch. Perches can be knocked over.
+
+[GuildRank:Admire:Arch:Outlaw]
+You climbed high and stayed yourself. That's rare.
+Most with your rank are puppets. Not you.
+I don't look up to anyone. Except maybe you.
+You've done things your own way and still rose. Respect.
+If you ever need someone to bend a rule, ask me.
+You make rank look almost respectable.
+Rank never tamed you. I like that.
+You've got the elders fooled and still keep your edge. Good.
+Proof you can rise without selling out.
+I'd ride with you anywhere.
+You've got nerve. Real nerve. I've seen it.
+If anyone's going to change things up top, it's you.
+Rank on you looks like a stolen crown. Suits you.
+I don't trust many. I trust you.
+You don't play their games. You play your own.
+You climbed and kept your teeth. Hats off.
+Take me along when you burn it all down. Haha.
+I'd follow you. And I follow nobody.
+You're the best of a bad lot up there.
+Keep doing it your way, %race.
+
+[GuildRank:Rival:Arch:Outlaw]
+Same rank as me. Let's see who breaks out first.
+You're good. Too good. I don't like it.
+Watch your back. Friendly warning. Mostly.
+I'll beat you to the next rank. By any means.
+Neck and neck, you and me. I play dirtier.
+Don't trust me too far. We're rivals now.
+I've seen your tricks. I've got better ones.
+Only one of us gets ahead. It'll be me.
+Keep up, if you've got the guts.
+Rules? Between us? Don't count on any.
+I'll take that next rank right out from under you.
+I like a rival who can actually bite.
+We're even. That itches.
+You're the only one here worth beating.
+Let's make it interesting. No holding back.
+I'll stay a step ahead. Always.
+Fair fight? Not likely. Fun fight? Definitely.
+You'll lose. I just haven't decided how yet.
+I'm watching every move you make.
+Race you. Loser keeps the rules.
+
+[GuildRank:Senior:Arch:Outlaw]
+Fresh meat. Don't let the old ones break your spirit.
+New, are you? Lesson one: question everything.
+Keep your eyes open and your mouth shut. For now.
+You'll learn the real rules soon enough. Not the written ones.
+Stick with me and you'll learn how things actually work.
+Don't let them make you a lapdog.
+Green as grass. You'll toughen up.
+Do the work, but don't kiss boots. Ever.
+I'll show you the shortcuts. Don't tell anyone.
+You're low rank. Means nobody watches you. Use that.
+Don't pester me, junior. Learn on your own.
+Juniors ask too many questions. Answer them yourself.
+Survive a few seasons. Then talk to me.
+Keep out of my way and we'll get along.
+Low rank, big eyes. Careful, %lad.
+You remind me of me. That's not a compliment.
+Rules are for juniors. You're a junior. Follow them. For now.
+Learn fast or get trampled.
+I don't babysit. Toughen up.
+You've got spark. Don't let them snuff it.
+
+[GuildRank:Promoted:Envy:Arch:Ruler]
+Promoted? I find that decision questionable.
+They raised you. Someone will hear my objection.
+A new rank for you. I'll be watching how you use it.
+Hm. The elders have grown lax in their judgement.
+Rank should go to those born to lead. Evidently not always.
+You're above your station. I'll remember this.
+They promoted you over me? Absurd.
+Enjoy it. Promotions can be reviewed.
+I've commanded more than you've ever seen. Yet here we are.
+I'll see this corrected.
+Congratulations. Do not expect deference.
+A new rank, and already you think yourself my equal.
+The order of things has been disturbed.
+I don't object to you. I object to the precedent.
+This fellowship would be better run by me.
+Climbing is not the same as ruling, %race.
+You'll find rank without authority is hollow.
+They gave you rank. They didn't give you respect. Not mine.
+It's a mistake. I'll see it righted.
+Mark my words. I'll outrank you within the year.
+
+[GuildRank:Promoted:Proud:Arch:Ruler]
+A promotion. Good. The ranks need capable people.
+They raised you. A sound decision, for once.
+Congratulations. Use your authority wisely.
+Well done. Order is served by competence.
+You've earned it. I approve.
+A fine choice. I'd have made it myself.
+Higher rank, higher duty. Carry it well.
+Excellent. I like seeing the right people rise.
+Your promotion strengthens us all.
+Good. Now act like it.
+Proud to have you in the higher ranks.
+You were raised. Make sure the rest follow you.
+Command suits you. Congratulations.
+Rank properly earned. That's how it should be.
+Very good, %sir. Rule your new station well.
+The elders chose wisely. Remarkable.
+A worthy promotion. I have high expectations.
+Rise further. I'll take note of it.
+That's discipline rewarded. Well done.
+Our ranks are stronger for it.
+
+[GuildRank:Envy:Arch:Ruler]
+You outrank me. That is an error.
+I was meant for that rank. It's mine by right.
+Don't mistake your rank for authority over me.
+The elders have favourites. Clearly.
+I'll not take orders from you. Not willingly.
+You've climbed fast. Too fast. It invites scrutiny.
+Rank given is rank that can be taken away.
+I have the bearing, the experience and the right. You have the rank.
+You're above me on paper only.
+This arrangement won't stand forever.
+Every day I see you above me, my resolve hardens.
+You lead poorly. I'd lead well. Remember that.
+Your rank is borrowed. I'll reclaim mine.
+I'll remind the elders who truly holds this fellowship together.
+I don't bow. Least of all to upstarts.
+You've ambition. Mine is greater.
+I outrank you in every way that matters.
+They'll see their mistake soon.
+I'll have that rank, one way or another.
+Order will be restored. With me at the head.
+
+[GuildRank:Admire:Arch:Ruler]
+You command respect. I don't give that easily.
+A leader in the making. Or made already.
+Your rank is deserved. I'll say it plainly.
+You've shown authority well. I approve.
+If I'm to follow anyone, it would be you.
+You rule yourself well. That's rare.
+I'd serve under you. A strange thing for me to admit.
+High rank, and you carry it with dignity.
+You lead by example. Admirable.
+You've a gift for command.
+Few earn my deference. You have.
+The ranks follow you. I see why.
+You've built your standing properly.
+Keep rising. The fellowship needs you at the head.
+I'd stake my name on your judgement.
+You've the bearing of a true leader.
+Order follows you. I like that.
+I respect strength. You have it.
+You'll rule one day, I suspect. I'd like to see it.
+Lead on. I'll keep the rest in line.
+
+[GuildRank:Rival:Arch:Ruler]
+Equal rank. Not for long.
+You think you'll rise before me? Think again.
+There's only room for one at the top. It'll be me.
+I've studied your moves. I know your weaknesses.
+We're equals now. I intend to change that.
+They'll choose between us. They'll choose me.
+Don't overreach. I'll be there to catch it.
+My authority will outpace yours.
+I respect your ambition. I'll crush it.
+You're a capable rival. That makes victory sweeter.
+The next rank is mine by right.
+I play a longer game than you.
+Neck and neck. I'll see to it that ends.
+I'll outmanoeuvre you. Mark it.
+I've allies among the elders. Have you?
+You'll find I'm a patient rival.
+One of us will lead. The other will follow.
+I always win in the end.
+Your progress is noted. My response is planned.
+Enjoy equality while you can.
+
+[GuildRank:Senior:Arch:Ruler]
+You're new. Learn your place, and you'll do well.
+Obey, observe, improve. That's the order of it.
+I expect discipline from juniors. Give it.
+Don't address me as an equal. Not yet.
+Juniors who listen rise. Those who don't, don't.
+Do as you're told, and you'll be told more.
+Show some deference, %lad.
+I'll take note of your progress. Make it worth noting.
+Speak when spoken to. That's how juniors learn.
+If you're worthy, I'll take you under my wing. If.
+Carry yourself properly. Rank begins with bearing.
+I've no time for the unruly.
+Earn your standing. Nothing is given.
+I will mentor those who prove useful.
+Low rank, high expectations. Mine.
+Remember who stands above you.
+Order matters. Learn it early.
+I'll correct you when you err. Be grateful.
+A junior with ambition. Good. Channel it properly.
+Prove yourself, and I'll open doors for you.
+
+[GuildRank:Promoted:Envy:Arch:Sage]
+A promotion. Rank and wisdom rarely walk together, I find.
+They raised you. I'll confess a small, unworthy pang.
+Congratulations. My studies were not, it seems, what they valued.
+Hm. I had hoped knowledge would count for more.
+A new rank. I'll consider why it wasn't mine. Calmly.
+Envy is beneath reason. Reason, it seems, has a basement.
+They promoted you. I shall reflect on that at length.
+Well. Titles are fleeting. I tell myself that.
+I've studied every lore I could find. Still passed over.
+Congratulations. I'll find my peace with it. Eventually.
+Rank is a poor measure of understanding. Mine, at least.
+I wished for it. A foolish wish, perhaps.
+It stings. Wise folk admit when things sting.
+I expected the honour to go to the more learned. Interesting.
+Knowledge is its own reward, they say. I'd hoped for both.
+A new rank for you. A new lesson in humility for me.
+I suppose the elders weigh other things than learning.
+Hm. Promoted. I'll study this outcome.
+The truth is, I'm envious. There. I've said it.
+I'll be philosophical about it. Tomorrow.
+
+[GuildRank:Promoted:Proud:Arch:Sage]
+A promotion. Well deserved. You've learned much.
+Congratulations. Wisdom rewarded is rare and lovely.
+They raised you. A just decision.
+I'm pleased. You've shown understanding.
+Rank follows insight. Yours shows.
+Well done. Keep learning, even at the top.
+A fine promotion. Use it to seek more truth.
+I'm proud of you. Knowledge has served you well.
+Higher rank, greater responsibility. You'll manage.
+Congratulations. The wise rise in time.
+You've earned it through thought and effort.
+This pleases me greatly.
+A sound choice by the elders.
+Now you'll see further. Look carefully.
+Well earned, %sir. Truly.
+The ranks are wiser with you higher up.
+Rank is a beginning, not an end. Remember that.
+Congratulations, scholar of life.
+You've grown. I've watched it.
+It's good to see understanding honoured.
+
+[GuildRank:Envy:Arch:Sage]
+You outrank me. Rank isn't wisdom. But it is rank.
+They listen to you now. They never listened to me.
+I know more than my rank suggests.
+High rank. I wonder what you've learned to earn it.
+I've studied for decades. You've risen in seasons.
+Envy is irrational. I'm aware. I'm envious anyway.
+Rank goes to the bold, not the wise.
+They ask your counsel. Mine gathers dust.
+Hm. Above me. Interesting.
+I'd trade my learning for your rank some days. Not most days.
+You rose fast. Wisdom grows slowly.
+I'll not pretend to be pleased.
+You outrank me. I outread you.
+Truth isn't decided by rank. Remember that.
+I've given years to understanding. Little else to show.
+It's foolish to resent you. I know. I do.
+The elders reward visible deeds. Not quiet thought.
+High rank. Thin libraries, I suspect.
+I'll accept it. Grudgingly. Philosophically.
+Wisdom is patient. I'm trying to be.
+
+[GuildRank:Admire:Arch:Sage]
+You've risen through understanding. I admire it.
+Your insight is remarkable.
+I'd value your counsel.
+High rank and a thoughtful mind. Rare.
+You see clearly. Few do.
+I'd learn much from you.
+You've earned your place through wisdom.
+I study your choices. They're sound.
+Your rank honours knowledge.
+You've a wise head. Use it well.
+If I've questions, may I bring them to you?
+You make reason respectable at the top.
+Your judgement is sound. I trust it.
+You've learned from life. It shows.
+You think before you act. Admirable.
+The ranks need minds like yours.
+You understand people. That's true wisdom.
+I respect your mind greatly.
+You've climbed and kept your humility. Wise.
+I'm glad to know you, %sir.
+
+[GuildRank:Rival:Arch:Sage]
+Same rank. Let's see whose understanding goes further.
+A worthy rival. Your mind is sharp.
+Reason will decide. Mine, I hope.
+I'll study harder. Consider yourself warned.
+Our rivalry is intellectual. Fortunately.
+Neck and neck. A fine puzzle.
+I'll prove my understanding deeper.
+The next rank goes to the wiser. Let's see.
+I respect your mind. I'll still outthink you.
+Rivalry spurs learning. I welcome it.
+Equal now. Wisdom will tip the scales.
+I'll find an answer before you do.
+You're quick. I'm thorough.
+Thought against thought. Lovely.
+We'll see who sees further.
+I'm patient. Patience wins.
+A rival makes one question one's assumptions. Thank you.
+I'll be ahead when it counts.
+Let's keep our rivalry civil and clever.
+We're well matched. Unfortunately for you.
+
+[GuildRank:Senior:Arch:Sage]
+New? Good. Learn everything you can.
+Ask questions. That's how wisdom starts.
+Patience, junior. Understanding takes time.
+I'll share what I know. Listen well.
+Don't rush the ranks. Rush learning.
+Every senior was ignorant once. I was.
+Think before you act. Always.
+You've much to learn. That's a gift.
+I'll answer what I can.
+Read people as you'd read texts. Carefully.
+Your rank will follow your understanding.
+Juniors talk. The wise listen.
+Mistakes teach. Make them, learn from them.
+You show curiosity. Good.
+I've little patience for careless thought.
+Seek truth, not rank. Rank follows.
+Your mind is young. Shape it well.
+I'll guide you, if you seek guidance.
+Don't fear ignorance. Fear complacency.
+Learn well, %lad. I'll be watching.
+
+[GuildRank:Promoted:Envy]
+So, they raised you up. I heard.
+A new rank, is it? How lovely for you.
+Word travels fast among us. Congratulations, I suppose.
+Up the ladder you go. Some of us have been waiting years.
+They promoted you. Of course they did.
+Higher rank already? You must know the right people.
+I hear you've risen. Don't expect me to bow.
+A new title for you, I'm told. Wear it carefully.
+Some of us earned our places the slow way, %race.
+You climbed fast. Things that climb fast tend to fall.
+Funny. I put in the years and you get the rank.
+Rank sits oddly on a newcomer, doesn't it?
+I heard the news. Forgive me if I don't cheer.
+Promoted. Well. The ranks are not what they were.
+Don't let the new rank go to your head, %class.
+Every season someone new jumps the queue. This season it's you.
+Higher than me now, are you? We'll see how long that lasts.
+They must have been short of candidates.
+I'd say well done, but I'd be lying.
+Enjoy it. Rank is easier to win than to keep.
+
+[GuildRank:Promoted:Proud]
+I heard you were raised in rank. Well done!
+A new rank! You've earned it, friend.
+Word reached me of your promotion. Splendid news.
+Up you go! I knew you had it in you.
+Congratulations on your rise. It does us all credit.
+They finally saw what you're worth. Good.
+I'm proud to share the ranks with you, %sir.
+A promotion! Let no one say hard work goes unseen.
+You've risen fast and fairly. I'm glad of it.
+Higher rank suits you. Carry it well.
+News of your rise cheered me all day.
+Good on you. We need more like you near the top.
+Well earned, %race. Truly.
+That rank was never going to anyone else. Congratulations.
+I remember when you first joined. Look at you now.
+They chose well. I'd have chosen the same.
+Raised up! Remember those of us still climbing.
+Your new rank makes the rest of us look good.
+A fine step up. May there be many more.
+I'll drink to your promotion tonight, friend.
+
+[GuildRank:Envy]
+You outrank me now. Don't think I hadn't noticed.
+Strange, isn't it, how quickly some people rise.
+I've been in these ranks longer than you've been out of swaddling.
+Rank isn't everything, you know. It's just most things.
+Must be nice, being favoured.
+I take orders from you now, I suppose. Wonderful.
+Some of us did the dull work that let you climb.
+Don't expect me to call you by your rank.
+You've gone far above me. Mind you don't trip.
+I was passed over. You weren't. That's all there is to say.
+The higher you go, %class, the more people watch you fall.
+I don't resent you. Much.
+Fine. You outrank me. It still doesn't make you right.
+Every time I see you, I'm reminded of what I didn't get.
+Our elders have strange tastes in favourites.
+You'll forgive me for not being thrilled about your standing.
+It took me years to get here. It took you a season.
+Well, look who's so far above us all.
+Your rank was earned, I'm sure. Somehow.
+Higher than me. For now.
+
+[GuildRank:Admire]
+You've risen high among us. I hope to follow you one day.
+You outrank me by a mile, and you deserve it.
+I tell the new ones about you. They don't believe half of it.
+How did you climb so fast? Teach me sometime.
+It's an honour to share the ranks with you.
+Someone of your standing, talking to me? Kind of you.
+I look up to you, %sir. I mean it.
+You're proof that the ranks reward the worthy.
+When I grow in rank, I want to be like you.
+I've heard what you did to earn your place. Impressive.
+You make the rest of us want to work harder.
+If you ever need a hand, I'd be glad to give it.
+Your name comes up often among us. Always well.
+I'd follow your lead any day, %race.
+It's good to see someone so high still talk to the likes of me.
+You carry your rank well. Not everyone does.
+One day I hope to earn half your standing.
+You're the sort of member our founders had in mind.
+I've learned a lot just watching how you work.
+High rank and still humble. Rare thing.
+
+[GuildRank:Rival]
+We're neck and neck, you and I. Not for long.
+Same rank, same chances. Only one of us goes higher next.
+I've been watching your progress. Closely.
+Don't get comfortable. I'm right beside you.
+We started level. I intend to finish ahead.
+You're good. I'm better. We'll see who they pick.
+Funny, how we keep climbing at the same pace.
+Next promotion is mine, %race.
+I hear your name whenever someone mentions mine.
+Rivals keep each other sharp. Consider yourself sharpened.
+I'll be ahead of you before the season turns.
+Equal rank. Not equal skill.
+You do your work, I'll do mine. Then we'll compare.
+They can't promote both of us. Remember that.
+Every task you finish, I finish two.
+Keep up if you can, %class.
+I don't hate you. I just want to beat you.
+We're even now. Enjoy it while it lasts.
+Run, if you like. I'll still catch you.
+Shoulder to shoulder, eye to eye. And I don't blink.
+
+[GuildRank:Senior]
+You're still finding your feet among us. That's fine.
+Eager, aren't you? Good. Keep it.
+I remember being where you are. It gets easier.
+Work hard, ask questions, and you'll climb.
+You've a long way to go, %lad. Don't let that frighten you.
+If you need advice, ask. I won't bite.
+Mind your elders in the ranks. It's how you learn.
+You're new. It shows. That's no shame.
+Prove yourself first. Then we'll talk as equals.
+I've seen a hundred like you. A few amounted to something.
+Don't speak above your rank, newcomer.
+Fetch, carry, learn. That's what juniors are for.
+Stick with me and you might learn a thing or two.
+Your rank is low, but your heart seems in it.
+A little humility will serve you well among us.
+I was a junior once. A better one, mind you.
+You'll get there. Probably. Eventually.
+Keep your head down and your ears open, %class.
+There's promise in you. Don't waste it.
+Know your place for now. It won't always be so low.

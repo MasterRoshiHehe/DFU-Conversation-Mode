@@ -1,0 +1,3507 @@
+// Conversation Mode: Oblivion-style layout for any DaggerfallTalkWindow (vanilla or subclass).
+//
+// The window's own widgets do the work: our text buttons only press the window's own buttons
+// (TriggerMouseClick) or call its own handlers, so vanilla and Advanced Dialogue logic stay intact.
+// The window's own buttons are parked off screen (still enabled, so their hotkeys keep working).
+//
+// Coordinates are the window's 320x200 reference space.
+//
+//   Tone (top left)                 question preview                 History / Copy to Logbook / Goodbye
+//   gold rail + topic list (left)   big portrait, bottom-anchored    Talk / Places / People / Things / Work
+//                                   NPC answer as a subtitle                                      NPC name
+
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using DaggerfallWorkshop.Game;
+using DaggerfallWorkshop.Game.UserInterface;
+using DaggerfallWorkshop.Game.UserInterfaceWindows;
+
+namespace ConversationMode
+{
+    public class ConversationLayout
+    {
+        // ---------------- Layout (320x200) ----------------
+        static readonly Rect PortraitRect = new Rect(60, 0, 200, 200);   // full height; stretched to the real screen edges in ApplyAnchors
+        static readonly Rect TopicsRect = new Rect(12, 46, 96, 120);
+        static readonly Rect RailRect = new Rect(5, 46, 2, 120);
+        static readonly Rect HistoryRect = new Rect(14, 6, 176, 158);   // left-anchored script view
+        const float HistoryPortraitShift = 70f;  // portrait slides right while History is open
+        static readonly Rect NameRect = new Rect(236, 4, 80, 9);   // v0.11.21: name top right
+        const float DispositionY = 181f;   // v0.11.21: bottom right, "Disposition" with the number below
+        public static bool ShowDisposition = true;   // setting Window > ShowDisposition
+        const float SubtitleWidth = 230f;
+        const float SubtitleBottom = 185f;
+        const float CommandsX = 8f;
+        const float GoodbyeY = 191f;   // bottom row; Copy to Logbook and History stack above it
+        float topicHeight = 120f;
+        const float RightX = 244f, RightW = 72f;
+        const float ToneX = 4f, ToneW = 52f;
+        // v0.41.4 (user: one text size everywhere): Text > FontSize now scales every label, menus included, so the
+        // fixed menu rows grow with it (9 px up to size 1).
+        static float RowH { get { return Mathf.Max(9f, Mathf.Ceil(7f * FontSize) + 2f); } }
+        // v0.19.0: Window > CategoriesLeft. Categories as a menu in the left list (click in, "< Back" out)
+        // instead of the tabs on the right. The topic list then starts one header row lower.
+        public static bool CategoriesLeft = true;
+        const float LeftHeaderH = 12f;
+        static float TopY { get { return TopicsRect.y + (CategoriesLeft ? LeftHeaderH + headerExtra : 0f); } }
+        static float headerExtra;   // v0.39.0: the Ask path's sentence wraps over more than one line
+        Button catTalk, catAsk, catSocial, catPlaces, catPeople, catThings, catWork, catBack, catAbout, catQuest, catNews, catWhere, catOrgs;
+        bool leftTopics;          // left menu: false = category list, true = topics of the chosen category
+        string leftTitle = "";
+
+        // Colours
+        public static Color ColNormal = new Color(0.86f, 0.80f, 0.64f);
+        public static Color ColSelected = new Color(1.00f, 0.86f, 0.30f);
+        public static Color ColHover = new Color(1.00f, 1.00f, 0.85f);
+        public static Color ColHeader = new Color(0.75f, 0.62f, 0.40f);
+        public static Color ColGoodbye = new Color(0.92f, 0.35f, 0.28f);
+        public static Color ColRail = new Color(0.80f, 0.64f, 0.30f, 0.9f);
+        public static Color Parchment = new Color(0.82f, 0.72f, 0.52f, 0.92f);
+        public static Color InkOnParchment = new Color(0.18f, 0.10f, 0.04f);
+        public static Color ColSubtitle = new Color(1f, 1f, 0.95f);
+
+        public bool SingleClickAsk = true;
+        public bool TalkingHidesUI = true;
+        public float TalkingSeconds = 5f;   // legacy, unused since v0.19.11
+        public int TalkingTime = 1;         // v0.19.11 Window > TalkingTime: 0 short, 1 medium, 2 long, 3 until clicked
+        public static Color ColAction = new Color(0.72f, 0.82f, 1f);   // v0.19.11: *actions* line above the speech
+        TextLabel actionLabel;
+
+        // Portraits whose left/right edges are opaque (painted backgrounds) don't blend into the world as a
+        // square; they can be stretched or zoomed to the screen width instead.
+        public static bool EdgeScan = true;
+        public static float SlideFraction;
+        public static int PortraitAnchor;     // from PortraitFocus: 0 none, 1 left, 2 right, 3 top, 4 bottom, 5 dynamic
+        public static float DynamicLeft, DynamicTop;   // Dynamic anchor: portrait offset, fractions of the screen size (<= 0)
+        public static float DynamicZoom = 1f;            // Dynamic anchor: 1 = Fill screen, the furthest zoom-out with no edge showing (user 2026-12-15)
+        public static float AnchorCut = 0.25f;   // Top/Bottom/Dynamic: share of the fill overflow cut from the top
+
+        // Fit for a solid-edge portrait; Top/Bottom anchors always get a fit (setting "keep square" -> fill).
+        public static int EffectiveFit(bool solid)
+        {
+            if (PortraitAnchor == 5)
+                return 2;   // Dynamic: zoomed past fill, sized in Refresh
+            int fit = CurrentFit();
+            if (PortraitAnchor >= 3)
+                return fit != 0 ? fit : 2;
+            return solid ? fit : 0;
+        }    // 0 = in place, 1 = just below the screen (slide-in while zooming)
+
+        // Screen rectangle and textures of the portrait as drawn now (for the slide-out after the window closes).
+        public bool CapturePortrait(out Rect rect, List<Texture2D> textures)
+        {
+            rect = new Rect();
+            if (mirror == null || mirror.Tex == null || !mirror.Enabled)
+                return false;
+            rect = mirror.Rectangle;
+            textures.Add(mirror.Tex);
+            foreach (LitPanel l in mirrorLayers)
+                if (l != null && l.Enabled && l.Tex != null)
+                    textures.Add(l.Tex);
+            return true;
+        }
+        public static int SolidEdgeFit = 2;   // 0 keep square, 1 stretch to screen, 2 fill screen
+        // Fit in use for the portrait shown now: 0 keep, 1 stretch, 2 fill.
+        public static int CurrentFit()
+        {
+            return SolidEdgeFit;
+        }
+        bool solidEdges;                       // sticky for the conversation once any frame has solid edges
+        static readonly Dictionary<Texture, bool> edgeCache = new Dictionary<Texture, bool>();
+
+        // v0.22.8: async GPU readback (ReadPixels stalled the CPU until the GPU caught up, for every new portrait
+        // texture, DP animation frames included). Returns false until the answer is back; the caller in the layout
+        // re-asks every frame and switches to the solid-edge fit once it is known.
+        struct EdgeReq { public RenderTexture rt; public UnityEngine.Rendering.AsyncGPUReadbackRequest req; }
+        static readonly Dictionary<Texture, EdgeReq> edgePending = new Dictionary<Texture, EdgeReq>();
+        const int EdgeW = 256, EdgeH = 128;
+
+        // v0.23.20: the solid-edge look is per picture; Lower -> Upper (bust) must scan the Upper picture afresh.
+        public bool SolidEdgesNow { get { return solidEdges; } }
+        public void ResetEdges() { solidEdges = false; }
+
+        public static bool HasSolidEdges(Texture tex)
+        {
+            if (tex == null)
+                return false;
+            bool solid;
+            if (edgeCache.TryGetValue(tex, out solid))
+                return solid;
+            EdgeReq p;
+            if (edgePending.TryGetValue(tex, out p))
+            {
+                if (!p.req.done)
+                    return false;
+                edgePending.Remove(tex);
+                if (p.rt != null) RenderTexture.ReleaseTemporary(p.rt);
+                solid = false;
+                if (!p.req.hasError)
+                {
+                    // The outermost column on each side. Solid when the picture is cut off there over more than
+                    // a fifth of its height (a painted background, or a body cropped by the frame), or over an
+                    // eighth on both sides at once.
+                    var px = p.req.GetData<Color32>();
+                    int W = EdgeW, H = EdgeH, leftOpaque = 0, rightOpaque = 0;
+                    for (int y = 0; y < H; y++)
+                    {
+                        if (px[y * W].a > 128) leftOpaque++;
+                        if (px[y * W + W - 1].a > 128) rightOpaque++;
+                    }
+                    solid = leftOpaque > H / 5 || rightOpaque > H / 5 || (leftOpaque > H / 8 && rightOpaque > H / 8);
+                    Debug.Log("[ConversationMode] Portrait edge scan '" + tex.name + "': left " + leftOpaque + "/" + H + ", right " + rightOpaque + "/" + H + (solid ? " -> solid" : " -> see-through"));
+                }
+                if (edgeCache.Count > 512) edgeCache.Clear();
+                edgeCache[tex] = solid;
+                return solid;
+            }
+            if (!SystemInfo.supportsAsyncGPUReadback)
+            {
+                edgeCache[tex] = false;
+                return false;
+            }
+            try
+            {
+                RenderTexture rt = RenderTexture.GetTemporary(EdgeW, EdgeH, 0, RenderTextureFormat.ARGB32);
+                Graphics.Blit(tex, rt);
+                edgePending[tex] = new EdgeReq { rt = rt, req = UnityEngine.Rendering.AsyncGPUReadback.Request(rt, 0, TextureFormat.RGBA32) };
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[ConversationMode] Portrait edge scan failed: " + ex.Message);
+                edgeCache[tex] = false;
+            }
+            return false;
+        }
+
+        // "NPC is talking": after a new subtitle everything but portrait, subtitle and name is hidden
+        // for TalkingSeconds, or longer while DynamicPortraits still plays a reaction or voice line.
+        // A click or key press brings the UI back early.
+        bool talking;
+        public bool HistoryOpen { get { return history; } }
+        public bool IsTalking { get { return talking || (subtitle != null && subtitle.Typing); } }
+        public bool SpeechTyping { get { return subtitle != null && subtitle.Typing; } }
+        float talkingUntil;
+        int talkingStartFrame;
+        readonly Dictionary<BaseScreenComponent, bool> talkSnapshot = new Dictionary<BaseScreenComponent, bool>();
+
+        // ---------------- State ----------------
+        readonly object window;
+        Panel mainPanel;
+        Panel portrait;
+        LitPanel mirror;
+        ListBox topics, replies;
+        TypedLabel subtitle;
+        public static TypedLabel Subtitle;   // v0.29.0: read by the lip sync
+        public Texture PortraitTexture { get { return mirror != null ? mirror.Tex : null; } }
+        Panel rail;
+        Button origTellMeAbout, origWhereIs, origLocation, origPerson, origThings, origWork;
+        Button origPolite, origNormal, origBlunt, origOkay, origLogbook, origGoodbye;
+        Button tabTalk, tabAsk, tabSocial, tabPlaces, tabPeople, tabThings, tabWork;
+        Button tonePolite, toneNormal, toneBlunt;
+        Button btnHistory, btnLogbook, btnGoodbye;
+        Button convUp, convDown;
+        readonly List<LitPanel> mirrorLayers = new List<LitPanel>();
+        readonly Dictionary<Button, TextLabel> labels = new Dictionary<Button, TextLabel>();
+        readonly List<BaseScreenComponent> added = new List<BaseScreenComponent>();
+        readonly List<Saved> saved = new List<Saved>();
+        // Edge anchoring: the window is a 320x200 panel centred on screen, so on a wide screen there is
+        // empty space left and right of it. These components are pushed out by that space every frame.
+        readonly List<KeyValuePair<BaseScreenComponent, Vector2>> anchoredLeft = new List<KeyValuePair<BaseScreenComponent, Vector2>>();
+        readonly List<KeyValuePair<BaseScreenComponent, Vector2>> anchoredRight = new List<KeyValuePair<BaseScreenComponent, Vector2>>();
+        HorizontalAlignment savedNameAlign;
+        TextLabel nameLabelRef;
+        TextLabel dispositionLabel, dispositionValue;
+        int dispositionShown = int.MinValue;
+        bool history;
+        // History: our own script-style view of the window's conversation list (the list itself stays
+        // hidden so the logbook and Advanced Dialogue keep using it untouched).
+        Panel historyArea;
+        readonly List<TextLabel> historyLines = new List<TextLabel>();
+        int historyCount = -1;
+        int historyFirst;
+        int historySelected = -1;
+        bool historyWasOpen;
+        float portraitShift;
+        TextLabel toneHeader;
+        // v0.23.12 (user): ONE "Meta" line for everything that is not speech: skill checks, notices (bought ale ...)
+        // and the quest offer's travel info. It sits where the quest info used to be (right side, y 62).
+        string feedbackText;
+        string questMeta = "";
+        string metaShown;
+        float feedbackStart = -100f;
+        float feedbackSeconds = ToneFeedback.ShowSeconds;
+        Color feedbackColor;
+        static string pendingNotice;
+        // v0.22.2: a message box caught over the conversation is shown in the readout slot (gold, longer).
+        // v0.42.1 (user): popup-style notices go to the meta feed on the right.
+        public static void Notice(string text) { Meta(text, MetaGold); }
+
+        // ---------------- Meta feed (v0.42.1, user) ----------------
+        // What just happened to the player, on the right above the disposition: "Paid 40 gold", "Slapped for 6 damage",
+        // "Dodged the slap"... Any feature posts with Meta(text, colour). Newest at the bottom, fades after FeedSeconds.
+        // With no conversation open (or Window > MetaFeed off) the line goes to the game's HUD text instead.
+        public static bool MetaFeedOn = true;   // Window > MetaFeed
+        public static readonly Color MetaGold = new Color(0.95f, 0.82f, 0.40f);
+        public static readonly Color MetaBad = new Color(0.92f, 0.52f, 0.45f);
+        public static readonly Color MetaGood = new Color(0.62f, 0.86f, 0.55f);
+        public static readonly Color MetaInfo = new Color(0.80f, 0.80f, 0.78f);
+        struct MetaLine { public string Text; public Color Col; public float At; }
+        static readonly List<MetaLine> metaLines = new List<MetaLine>();
+        static float lastRefreshAny = -10f;
+        const int FeedMax = 5;
+        const float FeedSeconds = 10f;
+        // v0.49.3 (user): the feed sits mid-screen on the right (centred on the 200-high UI), newest lowest.
+        static float FeedBottomY { get { return 100f + (FeedMax - 1) * RowH * 0.5f; } }
+        readonly List<TextLabel> feedLabels = new List<TextLabel>();
+
+        public static void Meta(string text, Color col)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            bool open = Time.realtimeSinceStartup - lastRefreshAny < 0.5f;
+            Debug.Log("[ConversationMode] Meta: " + text + (open && MetaFeedOn ? "" : " (HUD)"));
+            if (!open || !MetaFeedOn)
+            {
+                try { DaggerfallUI.AddHUDText(text); } catch { }
+                return;
+            }
+            metaLines.Add(new MetaLine { Text = text, Col = col, At = Time.realtimeSinceStartup });
+            if (metaLines.Count > 12) metaLines.RemoveAt(0);
+        }
+
+        void BuildMetaFeed()
+        {
+            feedLabels.Clear();
+            for (int i = 0; i < FeedMax; i++)
+            {
+                TextLabel l = Label("", new Vector2(316 - 40, FeedBottomY - (FeedMax - 1 - i) * RowH), ColNormal);
+                l.Enabled = false;
+                AnchorRight(l);
+                feedLabels.Add(l);
+            }
+        }
+
+        void UpdateMetaFeed()
+        {
+            lastRefreshAny = Time.realtimeSinceStartup;
+            if (feedLabels.Count == 0) return;
+            float now = Time.realtimeSinceStartup;
+            metaLines.RemoveAll(m => now - m.At > FeedSeconds);
+            int n = Mathf.Min(FeedMax, metaLines.Count);
+            for (int i = 0; i < feedLabels.Count; i++)
+            {
+                TextLabel l = feedLabels[i];
+                int mi = metaLines.Count - n + (i - (FeedMax - n));   // bottom-aligned: the newest sits lowest
+                bool on = !history && MetaFeedOn && i >= FeedMax - n && mi >= 0 && mi < metaLines.Count;
+                if (!on) { l.Enabled = false; continue; }
+                MetaLine m = metaLines[mi];
+                string t = Txt.NoCaps(Txt.Clean(m.Text));
+                if (l.Text != t) l.Text = t;
+                Color c = m.Col;
+                c.a = Mathf.Clamp01(Mathf.Min((now - m.At) / 0.25f, (FeedSeconds - (now - m.At)) / 1.0f));
+                l.TextColor = c;
+                l.ShadowColor = new Color(0f, 0f, 0f, 0.9f * c.a);
+                l.Enabled = true;
+                for (int k = 0; k < anchoredRight.Count; k++)
+                    if (anchoredRight[k].Key == l)
+                        anchoredRight[k] = new KeyValuePair<BaseScreenComponent, Vector2>(l, new Vector2(316 - l.TextWidth, FeedBottomY - (FeedMax - 1 - i) * RowH));
+            }
+        }
+
+        // v0.42.1 (user): a line that opens a further menu never ends in a bare "." but in "...".
+        public static string Lead(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            string t = s.TrimEnd();
+            if (t.EndsWith(".") && !t.EndsWith("...")) return t.TrimEnd('.') + "...";
+            return t;
+        }
+        const float NoticeSeconds = 5f;
+        // Own topic rows: each row shows the full line the player will say, wrapped.
+        class Row { public Button button; public TextLabel label; public string raw, full, shown, key; public int lines = -1; public int about = -1; public int src = -1; public int kind; public bool org, isNew, grey; public int score; public TalkManager.ListItem item; public Action act; }   // kind: 0 topic, 1 about, 2 organisation row, 3 back, 4 social act, 6 contextual response
+
+        // v0.22.5 (user, Oblivion style): questions this NPC has already answered are drawn grey. Remembered per NPC
+        // for the game session (not saved).
+        public static Color ColAsked = new Color(0.56f, 0.54f, 0.50f);
+        static readonly Dictionary<string, HashSet<string>> asked = new Dictionary<string, HashSet<string>>();
+
+        static HashSet<string> AskedSet(bool create)
+        {
+            string npc = TalkManager.Instance != null ? Social.NpcKey(TalkManager.Instance) : null;
+            if (npc == null) return null;
+            HashSet<string> h;
+            if (!asked.TryGetValue(npc, out h) && create) { h = new HashSet<string>(); asked[npc] = h; }
+            return h;
+        }
+
+        static bool WasAsked(string key)
+        {
+            if (key == null) return false;
+            HashSet<string> h = AskedSet(false);
+            return h != null && h.Contains(key);
+        }
+
+        static void MarkAsked(string key)
+        {
+            if (key == null) return;
+            HashSet<string> h = AskedSet(true);
+            if (h != null) h.Add(key);
+        }
+
+        static void UnmarkAsked(string key)
+        {
+            if (key == null) return;
+            HashSet<string> h = AskedSet(false);
+            if (h != null) h.Remove(key);
+        }
+
+        static string TopicKey(TalkManager.ListItem item)
+        {
+            return item != null && item.type == TalkManager.ListItemType.Item ? item.questionType + "|" + item.caption : null;
+        }
+        readonly List<Row> rows = new List<Row>();
+        Panel topicArea;
+        Button rowsUp, rowsDown;
+        object lastTopicList;
+        int lastTopicCount = -1;
+        string lastTone;
+        int firstRow;
+        int selectedRow = int.MinValue;
+        bool keepScroll;
+        int servicesVersion = -1;
+        readonly List<Button> serviceButtons = new List<Button>();
+        readonly Dictionary<Button, string> serviceIconLabels = new Dictionary<Button, string>();   // icon services -> name
+        TextLabel serviceHover;
+        const float IconSquare = 15f;   // service icon buttons (native UI units); v0.24.3 (user) 75% of 20
+        const float IconInset = 1.5f;
+
+        struct Saved
+        {
+            public BaseScreenComponent c;
+            public Vector2 pos, size;
+            public bool enabled;
+            public Color backColor;
+        }
+
+        public string MissingField { get; private set; }
+
+        public ConversationLayout(object window)
+        {
+            this.window = window;
+        }
+
+        static readonly string[] Required =
+        {
+            "mainPanel", "panelPortrait", "panelNameNPC", "labelNameNPC", "textlabelPlayerSays",
+            "listboxTopic", "listboxConversation",
+            "buttonTellMeAbout", "buttonWhereIs", "buttonCategoryLocation", "buttonCategoryPerson",
+            "buttonCategoryThings", "buttonCategoryWork", "buttonOkay", "buttonGoodbye", "buttonLogbook",
+            "buttonCheckboxTonePolite", "buttonCheckboxToneNormal", "buttonCheckboxToneBlunt", "panelTone",
+            "verticalScrollBarTopic", "horizontalSliderTopic", "verticalScrollBarConversation",
+            "buttonTopicUp", "buttonTopicDown", "buttonTopicLeft", "buttonTopicRight",
+            "buttonConversationUp", "buttonConversationDown",
+        };
+
+        // Returns false (and changes nothing) if any widget is missing.
+        public bool Apply()
+        {
+            foreach (string f in Required)
+            {
+                if (Reflect.Field<object>(window, f) == null)
+                {
+                    MissingField = f;
+                    return false;
+                }
+            }
+
+            mainPanel = F<Panel>("mainPanel");
+            mainPanel.BackgroundTexture = null;
+            mainPanel.BackgroundColor = Color.clear;
+
+            // ---- Portrait: hidden vanilla-size panel (DynamicPortraits keeps animating it) + big mirror,
+            // inserted as mainPanel's first child so all text draws over it.
+            portrait = F<Panel>("panelPortrait");
+            Save(portrait);
+            if (portrait.Tag == null)
+                portrait.Tag = ConversationModeMain.PortraitTag;
+            portrait.Enabled = false;
+            mirror = new LitPanel();
+            mirror.Position = PortraitRect.position;
+            mirror.Size = PortraitRect.size;
+            mirror.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
+            mirror.MouthTarget = true;   // v0.29.0 lip sync
+            var children = new List<BaseScreenComponent>();
+            foreach (BaseScreenComponent c in mainPanel.Components) children.Add(c);
+            mainPanel.Components.Clear();
+            mainPanel.Components.Add(mirror);
+            foreach (BaseScreenComponent c in children) mainPanel.Components.Add(c);
+
+            // ---- Name, bottom right
+            Panel namePanel = F<Panel>("panelNameNPC");
+            TextLabel nameLabel = F<TextLabel>("labelNameNPC");
+            Move(namePanel, NameRect.position, NameRect.size);
+            Move(nameLabel, Vector2.zero, NameRect.size);
+            nameLabel.TextColor = ColSelected;
+            nameLabel.ShadowPosition = new Vector2(1, 1);
+            nameLabelRef = nameLabel;
+            savedNameAlign = nameLabel.HorizontalAlignment;
+            nameLabel.HorizontalAlignment = HorizontalAlignment.Right;
+            AnchorRight(namePanel);
+
+            // ---- Question preview, top centre
+            // The question now lives in the topic rows themselves.
+            Hide(F<TextLabel>("textlabelPlayerSays"));
+
+            // ---- Park the window's own buttons off screen (handlers and hotkeys stay live)
+            origTellMeAbout = Park("buttonTellMeAbout");
+            origWhereIs = Park("buttonWhereIs");
+            origLocation = Park("buttonCategoryLocation");
+            origPerson = Park("buttonCategoryPerson");
+            origThings = Park("buttonCategoryThings");
+            origWork = Park("buttonCategoryWork");
+            origPolite = Park("buttonCheckboxTonePolite");
+            origNormal = Park("buttonCheckboxToneNormal");
+            origBlunt = Park("buttonCheckboxToneBlunt");
+            origOkay = Park("buttonOkay");
+            origLogbook = Park("buttonLogbook");
+            origGoodbye = Park("buttonGoodbye");
+            Hide(F<BaseScreenComponent>("panelTone"));
+
+            // ---- Topic list, left, with a gold rail
+            // The window's own list stays as the data source (select + use), but is not drawn.
+            topics = F<ListBox>("listboxTopic");
+            Hide(topics);
+            topicArea = new Panel();
+            topicArea.Position = new Vector2(TopicsRect.x, TopY);
+            topicArea.Size = new Vector2(RowMaxWidth, TopicsRect.height);
+            topicArea.OnMouseScrollUp += (s) => ScrollRows(-1);
+            topicArea.OnMouseScrollDown += (s) => ScrollRows(1);
+            Add(topicArea);
+            AnchorLeft(topicArea);
+            rail = new Panel();
+            rail.Position = new Vector2(RailRect.x, TopY);
+            rail.Size = RailRect.size;
+            rail.BackgroundColor = ColRail;
+            Add(rail);
+            AnchorLeft(rail);
+            Button up = F<Button>("buttonTopicUp"), down = F<Button>("buttonTopicDown");
+            Hide(up);
+            Hide(down);
+            rowsUp = ArrowButton(up, new Vector2(RailRect.x - 2.5f, TopY - 13), -1);
+            rowsDown = ArrowButton(down, new Vector2(RailRect.x - 2.5f, RailRect.yMax + 1), 1);
+            AnchorLeft(rowsUp);
+            AnchorLeft(rowsDown);
+            Hide(F<BaseScreenComponent>("verticalScrollBarTopic"));
+            Hide(F<BaseScreenComponent>("horizontalSliderTopic"));
+            Hide(F<Button>("buttonTopicLeft"));
+            Hide(F<Button>("buttonTopicRight"));
+
+            // ---- Tone, top left (placeholder for the persuasion-style wheel)
+            toneHeader = Label("Tone", new Vector2(ToneX, 4), ColHeader);
+            AnchorLeft(toneHeader);
+            float y = 13;
+            tonePolite = OwnButton("Polite", ToneX + 4, y, ToneW, () => ToneClick(0, origPolite)); y += RowH;
+            toneNormal = OwnButton("Normal", ToneX + 4, y, ToneW, () => ToneClick(1, origNormal)); y += RowH;
+            toneBlunt = OwnButton("Blunt", ToneX + 4, y, ToneW, () => ToneClick(2, origBlunt));
+            AnchorLeft(tonePolite); AnchorLeft(toneNormal); AnchorLeft(toneBlunt);
+
+            // ---- Bottom left, under the topics: history, logbook, goodbye
+            btnHistory = OwnButton("History", CommandsX, GoodbyeY - 2 * RowH, 0, () => { history = !history; });
+            btnLogbook = OwnButton("Copy to Logbook", CommandsX, GoodbyeY - RowH, 0, CopyToLogbook);
+            btnLogbook.OnRightMouseClick += (s, p) => Reflect.Invoke(window, "ButtonLogbook_OnRightMouseClick", origLogbook, Vector2.zero);
+            btnGoodbye = OwnButton("Goodbye", CommandsX, GoodbyeY, 0, () => Press(origGoodbye));
+            AnchorLeft(btnHistory); AnchorLeft(btnLogbook); AnchorLeft(btnGoodbye);
+
+            // ---- Right: topic categories
+            y = 62;
+            tabTalk = OwnButton("Talk", RightX, y, RightW, () => { SetAsk(false); Press(origTellMeAbout); Remember("Talk"); }); y += RowH;
+            tabAsk = OwnButton("Ask", RightX, y, RightW, () => { SetAsk(true); Press(origTellMeAbout); Remember("Ask"); }); y += RowH;
+            tabSocial = OwnButton("Social", RightX, y, RightW, () => { SetMode(false, true); Press(origTellMeAbout); Remember("Social"); }); y += RowH + 3;
+            tabPlaces = OwnButton("Places", RightX, y, RightW, () => { SetAsk(false); Press(origWhereIs); Press(origLocation); Remember("Places"); }); y += RowH;
+            tabPeople = OwnButton("People", RightX, y, RightW, () => { SetAsk(false); Press(origWhereIs); Press(origPerson); Remember("People"); }); y += RowH;
+            tabThings = OwnButton("Things", RightX, y, RightW, () => { SetAsk(false); Press(origWhereIs); Press(origThings); Remember("Things"); }); y += RowH + 3;
+            tabWork = OwnButton("Work", RightX, y, RightW, () => { SetAsk(false); Press(origWhereIs); Press(origWork); Press(origOkay); });
+            foreach (Button b in new[] { tabTalk, tabAsk, tabSocial, tabPlaces, tabPeople, tabThings, tabWork })
+            {
+                labels[b].HorizontalAlignment = HorizontalAlignment.Right;
+                AnchorRight(b);
+            }
+
+            // ---- v0.19.0: the same categories as a menu in the left list
+            y = TopicsRect.y;
+            float cx = TopicsRect.x;
+            // v0.39.0 (user): Talk and Social are one category; Ask opens a path worded by the tone ("Can I ask you
+            // about..." > "the directions to..." > "a pawn shop named..." > the name) holding you / Places / People /
+            // Things / Work.
+            catTalk = OwnButton("Talk", cx, y, RightW, () => EnterCategory("Social", origTellMeAbout, null)); y += RowH;
+            catAsk = OwnButton("Ask", cx, y, RightW, OpenAskMenu); y += RowH;
+            catSocial = OwnButton("Social", cx, y, RightW, () => EnterCategory("Social", origTellMeAbout, null)); y += RowH + 3;
+            catPlaces = OwnButton("Places", cx, y, RightW, () => EnterAskSub("Places", origWhereIs, origLocation)); y += RowH;
+            catPeople = OwnButton("People", cx, y, RightW, () => EnterAskSub("People", origWhereIs, origPerson)); y += RowH;
+            catThings = OwnButton("Things", cx, y, RightW, () => EnterAskSub("Things", origWhereIs, origThings)); y += RowH + 3;
+            catWork = OwnButton("Work", cx, y, RightW, AskWork); y += RowH;
+            catAbout = OwnButton("you...", cx, y, RightW, () => EnterAskSub("Ask", origTellMeAbout, null));
+            catQuest = OwnButton("tasks", cx, y, RightW, AskQuest);
+            // v0.39.5 (user): the Talk list's news / where am I / organisations are steps of the Ask path too.
+            catNews = OwnButton("news", cx, y, RightW, () => AskTalkItem(TalkManager.QuestionType.News, "News"));
+            catWhere = OwnButton("place", cx, y, RightW, () => AskTalkItem(TalkManager.QuestionType.WhereAmI, "Where"));
+            catOrgs = OwnButton("orgs", cx, y, RightW, () => { EnterAskSub("Orgs", origTellMeAbout, null); orgOpen = true; });
+            catBack = OwnButton("< Back", cx, TopicsRect.y, RightW, BackClicked);
+            TextLabel backLabel = labels[catBack];
+            backLabel.WrapText = true;
+            backLabel.WrapWords = true;
+            backLabel.MaxWidth = (int)RowMaxWidth;
+            foreach (Button b in new[] { catTalk, catAsk, catSocial, catPlaces, catPeople, catThings, catWork, catAbout, catQuest, catNews, catWhere, catOrgs, catBack })
+                AnchorLeft(b);
+
+            // ---- Conversation history (only in History mode); the newest answer is the subtitle
+            replies = F<ListBox>("listboxConversation");
+            Hide(replies);
+            convUp = F<Button>("buttonConversationUp");
+            convDown = F<Button>("buttonConversationDown");
+            Hide(convUp);
+            Hide(convDown);
+            historyArea = new Panel();
+            historyArea.Position = HistoryRect.position;
+            historyArea.Size = HistoryRect.size;
+            historyArea.OnMouseScrollUp += (s) => ScrollHistory(-1);
+            historyArea.OnMouseScrollDown += (s) => ScrollHistory(1);
+            Add(historyArea);
+            AnchorLeft(historyArea);
+            BuildOfferWidgets();
+            Hide(F<BaseScreenComponent>("verticalScrollBarConversation"));
+
+            // Disposition, top right (the value DynamicPortraits uses for happy / neutral / angry).
+            dispositionLabel = Label("Disposition", new Vector2(316 - 40, DispositionY), ColHeader);
+            AnchorRight(dispositionLabel);
+            dispositionValue = Label("", new Vector2(316 - 10, DispositionY + RowH), ColNormal);
+            AnchorRight(dispositionValue);
+            dispositionShown = int.MinValue;
+            BuildKnownInfo();
+            BuildMetaFeed();
+            ResetGreetingHold();
+
+            subtitle = new TypedLabel();
+            Subtitle = subtitle;
+            subtitle.WrapText = true;
+            subtitle.WrapWords = true;
+            subtitle.MaxWidth = (int)SubtitleWidth;
+            sizedLabels.Add(subtitle);
+            subtitle.HorizontalTextAlignment = TextLabel.HorizontalTextAlignmentSetting.Center;
+            subtitle.TextColor = ColSubtitle;
+            subtitle.ShadowPosition = new Vector2(1, 1);
+            subtitle.ShadowColor = new Color(0, 0, 0, 0.9f);
+            Add(subtitle);
+
+            actionLabel = new TextLabel();
+            actionLabel.WrapText = true;
+            actionLabel.WrapWords = true;
+            actionLabel.MaxWidth = (int)SubtitleWidth;
+            sizedLabels.Add(actionLabel);
+            actionLabel.HorizontalTextAlignment = TextLabel.HorizontalTextAlignmentSetting.Center;
+            actionLabel.TextColor = ColAction;
+            actionLabel.ShadowPosition = new Vector2(1, 1);
+            actionLabel.ShadowColor = new Color(0, 0, 0, 0.9f);
+            actionLabel.Enabled = false;
+            Add(actionLabel);
+
+            Refresh();
+            return true;
+        }
+
+        float lastRefreshReal = -1f;
+
+        // Called every frame while the window is open.
+        public void Refresh()
+        {
+            if (mainPanel == null)
+                return;
+
+            SyncPortrait();
+            UpdateDisposition();
+            UpdateKnownInfo();
+            UpdateMetaFeed();
+            UpdateFeedback();
+            ApplyAnchors();
+
+            if (servicesVersion != ConversationModeMain.ServicesVersion)
+                RebuildServices();
+            SyncRows();
+            UpdateLowerGreeting();
+            float nowReal = Time.realtimeSinceStartup;
+            if (lastRefreshReal > 0f && nowReal - lastRefreshReal > 0.15f && subtitle != null)
+                subtitle.SkipLostTime(nowReal - lastRefreshReal - 1f / 60f);
+            lastRefreshReal = nowReal;
+            UpdateSubtitle();
+            fontsChanged = false;
+            ApplyFontsUnder(mainPanel, 0);
+            if (fontsChanged)
+            {
+                dispositionShown = int.MinValue;
+                servicesVersion = -1;   // v0.24.3: the icon row sits right of the command buttons, whose width follows the font
+            }   // re-anchor the right-aligned disposition with the new widths
+
+            replies.Enabled = false;
+            convUp.Enabled = false;
+            convDown.Enabled = false;
+            UpdateHistory();
+
+            string option = Reflect.Value(window, "selectedTalkOption");
+            string category = Reflect.Value(window, "selectedTalkCategory");
+            string tone = Reflect.Value(window, "selectedTalkTone");
+            bool tellMe = option == "TellMeAbout";
+            Paint(tabTalk, tellMe && !askMode && !socialMode);
+            Paint(tabAsk, tellMe && askMode);
+            Paint(tabSocial, tellMe && socialMode);
+            Paint(tabPlaces, !tellMe && category == "Location");
+            Paint(tabPeople, !tellMe && category == "People");
+            Paint(tabThings, !tellMe && category == "Things");
+            Paint(tabWork, !tellMe && category == "Work");
+            Paint(tonePolite, tone == "Polite");
+            Paint(toneNormal, tone == "Normal");
+            Paint(toneBlunt, tone == "Blunt");
+            if (ToneLocked)
+            {
+                // v0.39.0 (user): inside the Ask path the other tones are greyed out until the question is asked.
+                Button[] tb = { tonePolite, toneNormal, toneBlunt };
+                int ti = ToneIndex();
+                for (int i = 0; i < 3; i++)
+                    if (i != ti) labels[tb[i]].TextColor = ColLocked;
+            }
+            Paint(btnHistory, history);
+            Paint(btnLogbook, false);
+            Paint(btnGoodbye, false);
+            if (!btnGoodbye.MouseOverComponent)
+                labels[btnGoodbye].TextColor = ColGoodbye;
+            foreach (Button b in serviceButtons)
+                Paint(b, false);
+            PaintServiceIcons();
+            ApplyLeftMenu();
+
+            UpdateTalking();
+            UpdateOfferTone();
+            SyncActionLine();
+        }
+
+        // ---------------- Services (tavern, guild, shop...) ----------------
+        // Rows along the bottom left, one per service the NPC's popup offered.
+        void RebuildServices()
+        {
+            servicesVersion = ConversationModeMain.ServicesVersion;
+            foreach (Button b in serviceButtons)
+            {
+                mainPanel.Components.Remove(b);
+                added.Remove(b);
+                labels.Remove(b);
+                anchoredLeft.RemoveAll(kv => kv.Key == b);
+            }
+            serviceButtons.Clear();
+            serviceIconLabels.Clear();
+            if (serviceHover != null)
+            {
+                mainPanel.Components.Remove(serviceHover);
+                added.Remove(serviceHover);
+                anchoredLeft.RemoveAll(kv => kv.Key == serviceHover);
+                serviceHover = null;
+            }
+
+            // v0.24.0: services with an icon form one row of stone squares just above History;
+            // services without one (e.g. added by other mods) stay text rows above that row.
+            var iconEntries = new List<ServiceEntry>();
+            var textEntries = new List<ServiceEntry>();
+            Texture2D square = ConversationModeMain.ServiceIconsEnabled ? ConversationModeMain.ServiceSquare() : null;
+            foreach (ServiceEntry e in ConversationModeMain.CurrentServices)
+            {
+                if (CategoriesLeft || e.FollowUp) continue;   // v0.47.0 follow-ups are their own step; v0.39.3: quests are a step of the Ask path; v0.44.0 (user): every service is a sentence path of the list
+                if (square != null && ConversationModeMain.ServiceIcon(e.Icon) != null)
+                    iconEntries.Add(e);
+                else
+                    textEntries.Add(e);
+            }
+
+            // v0.24.3 (user): the icon row sits right of History / Copy to Logbook / Goodbye, bottom-aligned with Goodbye.
+            float bottom = GoodbyeY - 2 * RowH;
+            float cmdWidth = 0f;
+            foreach (Button c in new[] { btnHistory, btnLogbook, btnGoodbye })
+                if (c != null) cmdWidth = Mathf.Max(cmdWidth, c.Size.x);
+            float iconTop = GoodbyeY + RowH - IconSquare;
+            float top = bottom - (textEntries.Count > 0 ? 3 + textEntries.Count * RowH : 0);
+            float y = top;
+            foreach (ServiceEntry e in textEntries)
+            {
+                ServiceEntry entry = e;
+                Button b = OwnButton(entry.Label, CommandsX, y, 0, () =>
+                {
+                    if (ConversationModeMain.Instance != null)
+                        ConversationModeMain.Instance.UseService(entry);
+                });
+                labels[b].TextColor = ColSelected;
+                serviceButtons.Add(b);
+                AnchorLeft(b);
+                y += RowH;
+            }
+            float x = CommandsX + cmdWidth + 2;   // v0.24.4 (user): a little more to the left
+            foreach (ServiceEntry e in iconEntries)
+            {
+                ServiceEntry entry = e;
+                Button b = new Button();
+                b.Position = new Vector2(x, iconTop);
+                b.Size = new Vector2(IconSquare, IconSquare);
+                b.BackgroundTexture = square;
+                b.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
+                b.Outline.Enabled = false;
+                b.Outline.Color = ColSelected;
+                b.OnMouseClick += (s, p) =>
+                {
+                    UiClick();
+                    if (ConversationModeMain.Instance != null)
+                        ConversationModeMain.Instance.UseService(entry);
+                };
+                Panel icon = new Panel();
+                icon.Position = new Vector2(IconInset, IconInset);
+                icon.Size = new Vector2(IconSquare - 2 * IconInset, IconSquare - 2 * IconInset);
+                icon.BackgroundTexture = ConversationModeMain.ServiceIcon(entry.Icon);
+                icon.BackgroundTextureLayout = BackgroundLayout.ScaleToFit;
+                b.Components.Add(icon);
+                Add(b);
+                serviceButtons.Add(b);
+                serviceIconLabels[b] = entry.Label;
+                AnchorLeft(b);
+                x += IconSquare + 1.5f;
+            }
+            if (iconEntries.Count > 0)
+            {
+                // Name of the hovered service, right of the row.
+                serviceHover = Label("", new Vector2(x + 1, iconTop + (IconSquare - RowH) / 2 + 1), ColSelected);
+                serviceHover.Enabled = false;
+                AnchorLeft(serviceHover);
+            }
+            SetTopicBottom(top - 16);
+        }
+
+        // Hover outline + name for the icon services.
+        void PaintServiceIcons()
+        {
+            string hovered = null;
+            foreach (Button b in serviceButtons)
+            {
+                string name;
+                if (!serviceIconLabels.TryGetValue(b, out name))
+                    continue;
+                bool over = b.Enabled && Over(b);
+                b.Outline.Enabled = over;
+                if (over) hovered = name;
+            }
+            if (serviceHover == null)
+                return;
+            serviceHover.Enabled = hovered != null;
+            if (hovered != null && serviceHover.Text != Txt.Clean(hovered))
+                serviceHover.Text = Txt.Clean(hovered);
+        }
+
+        // Topic area, rail and down arrow end at 'bottom' (the arrow sits just under the rail).
+        float topicBottom = -1f;
+        void SetTopicBottom(float bottom)
+        {
+            topicBottom = bottom;
+            topicHeight = Mathf.Max(30f, bottom - TopY);
+            topicArea.Size = new Vector2(RowMaxWidth, topicHeight);
+            rail.Size = new Vector2(RailRect.width, topicHeight);
+            for (int i = 0; i < anchoredLeft.Count; i++)
+                if (anchoredLeft[i].Key == rowsDown)
+                    anchoredLeft[i] = new KeyValuePair<BaseScreenComponent, Vector2>(rowsDown, new Vector2(RailRect.x - 2.5f, TopY + topicHeight + 1));
+        }
+
+        Button[] tabButtons, catButtons;
+        string catBackTitle;
+
+        void EnterCategory(string title, Button first, Button second)
+        {
+            if (title == "Social") { askMenu = false; askPath = false; }
+            orgOpen = false; orgGroup = null;
+            SetMode(title == "Ask", title == "Social");
+            Remember(title);
+            Press(first);
+            if (second != null) Press(second);
+            leftTopics = true;
+            leftTitle = title;
+            firstRow = 0;
+        }
+
+        // Left category menu: which of the category list / topic list is showing.
+        void ApplyLeftMenu()
+        {
+            bool open = history;
+            bool free = !open && !offerActive;
+            bool left = CategoriesLeft;
+            if (tabButtons == null)
+            {
+                tabButtons = new[] { tabTalk, tabAsk, tabSocial, tabPlaces, tabPeople, tabThings, tabWork };
+                catButtons = new[] { catTalk, catAsk, catSocial, catPlaces, catPeople, catThings, catWork };
+            }
+            int shownMask = CategoryMask();
+            if (shownMask != lastCategoryMask)
+                RestackCategories(shownMask);
+            if (reopenPending && free && (Social.Current != null || ++reopenFrames > 30))
+            {
+                reopenPending = false;
+                string remembered;
+                reopenCategory = lastCategory.TryGetValue(NpcTypeKey(), out remembered) ? remembered : null;
+                ReopenCategory(shownMask);
+            }
+            for (int i = 0; i < tabButtons.Length; i++)
+                tabButtons[i].Enabled = free && !left && (shownMask & (1 << i)) != 0;
+            bool respStep = InRespStep;
+            bool mainMenu = free && left && !leftTopics && !askMenu && !respStep;
+            bool subMenu = free && left && !leftTopics && askMenu && !respStep;
+            for (int i = 0; i < catButtons.Length; i++)
+            {
+                Button b = catButtons[i];
+                bool on = (shownMask & (1 << i)) != 0;
+                b.Enabled = i <= 2 ? mainMenu && on : subMenu && (on || i == BitWork);
+                Paint(b, false);
+            }
+            catAbout.Enabled = subMenu && AskAvailable();
+            Paint(catAbout, false);
+            catQuest.Enabled = subMenu && QuestEntry() != null;
+            Paint(catQuest, false);
+            catNews.Enabled = subMenu && TellCount(TalkManager.QuestionType.News) > 0;
+            Paint(catNews, false);
+            catWhere.Enabled = subMenu && TellCount(TalkManager.QuestionType.WhereAmI) > 0;
+            Paint(catWhere, false);
+            catOrgs.Enabled = subMenu && TellCount(TalkManager.QuestionType.OrganizationInfo) > 0;
+            Paint(catOrgs, false);
+            if (left) StackLeftMenu(shownMask);
+            if (left)
+            {
+                // v0.43.2: the menus are rows of the topic list now (AddMenuRows); the buttons only lend wording + actions.
+                foreach (Button b in new[] { catTalk, catAsk, catSocial, catPlaces, catPeople, catThings, catWork, catAbout, catQuest, catNews, catWhere, catOrgs })
+                    b.Enabled = false;
+            }
+            catBack.Enabled = free && left && (leftTopics || askMenu || respStep);
+            if (catBack.Enabled)
+            {
+                string title = respStep ? respHeader[Mathf.Clamp(ToneIndex(), 0, respHeader.Length - 1)] : askPath ? PathSentence() : leftTitle == "Social" ? SocialLead(ToneIndex()) : leftTitle;
+                if (catBackTitle != title)
+                {
+                    catBackTitle = title;
+                    labels[catBack].Text = Txt.Clean("< " + title);   // setting Text re-lays the label out: only on change
+                }
+                Paint(catBack, false);
+                if (!Over(catBack)) labels[catBack].TextColor = ColHeader;
+                TextLabel bl = labels[catBack];
+                catBack.Size = new Vector2(Mathf.Max(RightW, bl.TextWidth + 2), Mathf.Max(RowH, bl.TextHeight + 1));
+                SetHeaderExtra(Mathf.Max(0f, bl.TextHeight + 3f - LeftHeaderH));
+            }
+            else if (left)
+                SetHeaderExtra(mainMenu ? -LeftHeaderH : 0f);   // v0.43.2: the main menu's list starts at the top (no sentence header)
+            if (!left || open)
+                return;
+            bool showTopics = (leftTopics || mainMenu || subMenu || (responseRows != null && respStep)) && !offerActive;
+            topicArea.Enabled = showTopics;
+            rail.Enabled = showTopics || offerActive;
+            if (!showTopics)
+            {
+                rowsUp.Enabled = false;
+                rowsDown.Enabled = false;
+            }
+        }
+
+        // ---------------- Ask path (v0.39.0, user) ----------------
+        // The Ask category is a sentence that grows with each step, worded by the tone picked in the main menu:
+        // "Can I ask you about..." > "the directions to..." > "a pawn shop named..." > the shop's name. While inside
+        // the path the other tones are greyed out; asking the question (or going back to the main menu) frees them.
+        bool askMenu;          // the Ask step list (you / places / people / things / work) is open, or a step under it
+        bool askPath;          // inside the Ask path
+        bool askedSinceNav;    // a question was asked since the last step: the tone is free again
+        string pathCat;        // "Ask" (about you), "Places", "People", "Things"
+        string pathGroup;      // worded group inside Places ("a pawn shop named...")
+        public static Color ColLocked = new Color(0.32f, 0.31f, 0.29f);
+
+        static readonly string[] AskLeads = { "May I ask you about...", "Can I ask you about...", "What about..." };
+        // v0.48.6 (user, sentence rule for every menu): the Social category is a lead too, and its topics finish it.
+        static readonly string[] SocialLeads = { "I was hoping to hear what you know of...", "What can you tell me about...", "What do you know about..." };
+        static readonly string[] RowEnd = { "?", "?", "?" };   // every lead is a question frame
+        static readonly string[] BackRow = { "Let me ask about something else.", "Let me ask about something else.", "Something else." };
+        static string AskLead(int t) { return ConversationModeMain.MenuSay("Ask", t, AskLeads, true); }
+        static string CatPhrase(string cat, int t) { return ConversationModeMain.MenuSay("Ask:" + cat, t, CatPhrases[cat], false); }
+        static string SocialLead(int t) { return ConversationModeMain.MenuSay("Social", t, SocialLeads, true); }
+        static readonly Dictionary<string, string[]> CatPhrases = new Dictionary<string, string[]>
+        {
+            { "Ask",    new[] { "yourself, such as...", "yourself, like...", "yourself, like..." } },   // v0.48.6: the rows finish it ("your name?")
+            { "Places", new[] { "the way to...", "the directions to...", "where to find..." } },
+            { "People", new[] { "a certain person...", "someone named...", "somebody called..." } },
+            { "Things", new[] { "a certain matter...", "something called...", "this thing..." } },
+            { "Work",   new[] { "employment?", "any jobs that need doing?", "any jobs going?" } },
+            { "Quest",  new[] { "any duties you need done?", "any tasks you need done?", "a job you'll pay for?" } },
+            { "News",   new[] { "any news of late?", "what's been happening?", "the latest news?" } },
+            { "Where",  new[] { "this place?", "this place?", "this place?" } },
+            { "Orgs",   new[] { "a certain organisation...", "an organisation...", "some outfit..." } },
+        };
+
+        bool ToneLocked { get { return (CategoriesLeft && askPath && !askedSinceNav && !offerActive && !history) || (offerActive && OfferToneLock && !history) || (ResponseToneLock && responseRows != null && !offerActive && !history); } }
+        public bool ResponseToneLock;   // v0.41.0: a response sub-menu (excuses, bribe sums) keeps the tone it was opened with
+        public bool OfferToneLock;   // v0.40.0: response sub-menus keep the tone they were opened with
+        public bool OfferActive { get { return offerActive; } }
+
+        void ToneClick(int index, Button original)
+        {
+            if (ToneLocked && index != ToneIndex()) return;
+            Press(original);
+        }
+
+        void OpenAskMenu()
+        {
+            orgOpen = false; orgGroup = null;
+            askMenu = true;
+            askPath = true;
+            askedSinceNav = false;
+            pathCat = null;
+            pathGroup = null;
+            leftTopics = false;
+            Remember("Ask");
+        }
+
+        void EnterAskSub(string cat, Button first, Button second)
+        {
+            EnterCategory(cat, first, second);
+            askMenu = true;
+            askPath = true;
+            askedSinceNav = false;
+            pathCat = cat;
+            pathGroup = null;
+            lastTopicList = null;
+        }
+
+        static ServiceEntry QuestEntry()
+        {
+            foreach (ServiceEntry e in ConversationModeMain.CurrentServices)
+                if (e.Quest) return e;
+            return null;
+        }
+
+        // v0.39.3 (user): the guild's "Get quest" is asked from the Ask path, worded like the rest of the sentence.
+        void AskQuest()
+        {
+            ServiceEntry e = QuestEntry();
+            if (e == null || ConversationModeMain.Instance == null) return;
+            int t = ToneIndex();
+            e.SaidAs = AskLead(t).TrimEnd('.') + " " + CatPhrase("Quest", t);
+            askedSinceNav = true;
+            ConversationModeMain.Instance.UseService(e);
+        }
+
+        // How many rows of a kind the window's Talk (tell me about) list holds; -1 = not built yet.
+        // v0.39.9 (audit): the menu asks these several times a frame; the answers are kept for a quarter second.
+        static float tellCountsAt = -1f;
+        static object tellCountsList;
+        static int tellNews, tellWhere, tellOrgs;
+        static int TellCount(TalkManager.QuestionType qt)
+        {
+            TalkManager tm0 = TalkManager.Instance;
+            object l0 = tm0 != null ? tm0.ListTopicTellMeAbout : null;
+            if (l0 == null || l0 != tellCountsList || Time.realtimeSinceStartup - tellCountsAt > 0.25f)
+            {
+                tellCountsList = l0;
+                tellCountsAt = Time.realtimeSinceStartup;
+                tellNews = CountTell(TalkManager.QuestionType.News);
+                tellWhere = CountTell(TalkManager.QuestionType.WhereAmI);
+                tellOrgs = CountTell(TalkManager.QuestionType.OrganizationInfo);
+            }
+            return qt == TalkManager.QuestionType.News ? tellNews : qt == TalkManager.QuestionType.WhereAmI ? tellWhere
+                : qt == TalkManager.QuestionType.OrganizationInfo ? tellOrgs : CountTell(qt);
+        }
+
+        static int CountTell(TalkManager.QuestionType qt)
+        {
+            TalkManager tm = TalkManager.Instance;
+            List<TalkManager.ListItem> list = tm != null ? tm.ListTopicTellMeAbout : null;
+            if (list == null) return qt == TalkManager.QuestionType.OrganizationInfo ? 0 : -1;
+            int n = 0;
+            foreach (TalkManager.ListItem it in list)
+                if (it != null && it.type == TalkManager.ListItemType.Item && it.questionType == qt) n++;
+            return n;
+        }
+
+        bool OrgPath { get { return CategoriesLeft && askPath && leftTopics && pathCat == "Orgs"; } }
+
+        static readonly string[] OrgNouns = { "guild", "temple", "knightly order", "group" };
+
+        static string NounPhrase(string noun, int tone)
+        {
+            switch (tone)
+            {
+                case 0: return Article(noun) + noun + " by the name of...";
+                case 2: return "the " + noun + " called...";
+                default: return Article(noun) + noun + " named...";
+            }
+        }
+
+        static string OrgGroupPhrase(string group, int tone)
+        {
+            int i = Array.IndexOf(OrgGroups, group);
+            return NounPhrase(OrgNouns[i < 0 ? 3 : i], tone);
+        }
+
+        // v0.39.5 (user): "Any news?" / "Where am I?" asked straight from the Ask path, worded like the sentence.
+        void AskTalkItem(TalkManager.QuestionType qt, string cat)
+        {
+            int t = ToneIndex();
+            string said = AskLead(t).TrimEnd('.') + " " + CatPhrase(cat, t);
+            SetMode(false, false);
+            Press(origTellMeAbout);
+            List<TalkManager.ListItem> list = Reflect.Field<object>(window, "listCurrentTopics") as List<TalkManager.ListItem>;
+            if (list == null) return;
+            int index = -1;
+            for (int i = 0; i < list.Count && i < topics.Count; i++)
+                if (list[i] != null && list[i].type == TalkManager.ListItemType.Item && list[i].questionType == qt) { index = i; break; }
+            if (index < 0) return;
+            askedSinceNav = true;
+            selectedRow = index;
+            topics.SelectIndex(index);
+            FieldInfo tf = Reflect.Find(window.GetType(), "selectedTalkTone");
+            if (tf != null) QuestionFor(index, list[index], tf.GetValue(window));
+            FieldInfo q = Reflect.Find(window.GetType(), "currentQuestion");
+            if (q != null) q.SetValue(window, said);
+            if (ConversationModeMain.Refused && Reflect.HasMethod(window, "SetQuestionAnswerPairInConversationListbox"))
+            {
+                Reflect.Invoke(window, "SetQuestionAnswerPairInConversationListbox", said, TalkPatches.Expand(TalkManager.Instance, ConversationModeMain.RefusalRecord));
+                return;
+            }
+            string key = TopicKey(list[index]);
+            if (!ConversationModeMain.Refused) MarkAsked(key);
+            Social.AnswerSwallowed = false;
+            topics.UseSelectedItem();
+            if (Social.AnswerSwallowed) UnmarkAsked(key);
+            Social.AnswerSwallowed = false;
+            lastTopicList = null;
+        }
+
+        void AskWork()
+        {
+            SetAsk(false);
+            Press(origWhereIs);
+            Press(origWork);
+            Press(origOkay);
+            askedSinceNav = true;
+        }
+
+        int navBackIndex = -1;   // the window's "Previous list" row inside a Places group (hidden in the path)
+
+        void BackClicked()
+        {
+            if (InRespStep)
+            {
+                Action b = respBack;   // v0.41.0: a response step steps back to the leads
+                respHeader = null;
+                ResponseToneLock = false;
+                responseVersion++;
+                if (b != null) b();
+                return;
+            }
+            if (OrgPath && orgGroup != null && orgGroupCount > 1)
+            {
+                orgGroup = null;   // v0.39.5: back to the kinds of organisation
+                askedSinceNav = false;
+                lastTopicList = null;
+                firstRow = 0;
+                return;
+            }
+            orgOpen = false; orgGroup = null;
+            if (leftTopics && askPath && navBackIndex >= 0 && navBackIndex < topics.Count)
+            {
+                // Inside a group: one step back, to the kinds of place.
+                askedSinceNav = false;
+                topics.SelectIndex(navBackIndex);
+                topics.UseSelectedItem();
+                navBackIndex = -1;
+                lastTopicList = null;
+                firstRow = 0;
+                return;
+            }
+            if (leftTopics)
+            {
+                leftTopics = false;
+                if (askMenu) { askedSinceNav = false; pathCat = null; pathGroup = null; }
+                else askPath = false;
+                return;
+            }
+            askMenu = false;
+            askPath = false;
+            askedSinceNav = false;
+            pathCat = null;
+            pathGroup = null;
+        }
+
+        string PathSentence()
+        {
+            int t = ToneIndex();
+            var parts = new List<string> { AskLead(t) };
+            string[] cp;
+            if (leftTopics && pathCat != null && CatPhrases.TryGetValue(pathCat, out cp) && !(pathCat == "Orgs" && pathGroup != null)) parts.Add(CatPhrase(pathCat, t));
+            if (leftTopics && pathGroup != null) parts.Add(pathGroup);
+            for (int i = 0; i < parts.Count - 1; i++) parts[i] = parts[i].TrimEnd('.');
+            return string.Join(" ", parts.ToArray());
+        }
+
+        static string Article(string noun) { return "aeiou".IndexOf(char.ToLowerInvariant(noun[0])) >= 0 ? "an " : "a "; }
+
+        // Singular names of the vanilla Places groups (by their localized captions).
+        static Dictionary<string, string> groupSingular;
+        static string Singular(string caption)
+        {
+            if (groupSingular == null)
+            {
+                groupSingular = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                string[][] map =
+                {
+                    new[] { "Alchemists", "alchemist" }, new[] { "Armorers", "armorer" }, new[] { "Banks", "bank" },
+                    new[] { "Bookstores", "bookstore" }, new[] { "Clothingstores", "clothing store" }, new[] { "Gemstores", "gem store" },
+                    new[] { "Generalstores", "general store" }, new[] { "Guilds", "guild hall" }, new[] { "Libraries", "library" },
+                    new[] { "Pawnshops", "pawn shop" }, new[] { "Taverns", "tavern" }, new[] { "Weaponsmiths", "weaponsmith" },
+                    new[] { "Localtemples", "temple" }, new[] { "General", "place" }, new[] { "Regional", "#regional" },
+                };
+                foreach (string[] m in map)
+                {
+                    string loc = null;
+                    try { loc = TextManager.Instance.GetLocalizedText(m[0]); } catch { }
+                    if (!string.IsNullOrEmpty(loc)) groupSingular[loc.Trim()] = m[1];
+                    groupSingular[m[0]] = m[1];
+                }
+            }
+            string v;
+            return caption != null && groupSingular.TryGetValue(caption.Trim(), out v) ? v : null;
+        }
+
+        static readonly string[] RegionalPhrases = { "any such place in the region...", "a place elsewhere in the region...", "anywhere else around here..." };
+
+        static string GroupPhrase(string caption, int tone)
+        {
+            string noun = Singular(caption);
+            if (noun == "#regional") return RegionalPhrases[tone];
+            if (noun == null) return string.IsNullOrEmpty(caption) ? "..." : caption.Trim().ToLowerInvariant() + "...";
+            switch (tone)
+            {
+                case 0: return Article(noun) + noun + " by the name of...";
+                case 2: return "the " + noun + " called...";
+                default: return Article(noun) + noun + " named...";
+            }
+        }
+
+        // Inside a group the window's list starts with its "previous list" row; the group is the parent item whose
+        // children are this list.
+        static string CurrentGroupPhrase(List<TalkManager.ListItem> list, int tone)
+        {
+            if (list == null || list.Count == 0 || list[0] == null || list[0].type != TalkManager.ListItemType.NavigationBack) return null;
+            List<TalkManager.ListItem> parents = list[0].listParentItems;
+            if (parents == null) return null;
+            foreach (TalkManager.ListItem p in parents)
+                if (p != null && p.type == TalkManager.ListItemType.ItemGroup && p.listChildItems == list)
+                    return GroupPhrase(p.caption, tone);
+            return null;
+        }
+
+        void SetButtonText(Button b, string text)
+        {
+            TextLabel l;
+            if (b == null || !labels.TryGetValue(b, out l)) return;
+            string t = Txt.Clean(text);
+            if (l.Text == t) return;
+            l.Text = t;
+            b.Size = new Vector2(Mathf.Max(RightW, l.TextWidth + 2), RowH);
+        }
+
+        int stackKey = int.MinValue;
+        void StackLeftMenu(int mask)
+        {
+            int t = ToneIndex();
+            SetButtonText(catAsk, AskLead(t));
+            SetButtonText(catAbout, CatPhrase("Ask", t));
+            SetButtonText(catPlaces, CatPhrase("Places", t));
+            SetButtonText(catPeople, CatPhrase("People", t));
+            SetButtonText(catThings, CatPhrase("Things", t));
+            SetButtonText(catWork, CatPhrase("Work", t));
+            SetButtonText(catQuest, CatPhrase("Quest", t));
+            SetButtonText(catNews, CatPhrase("News", t));
+            SetButtonText(catWhere, CatPhrase("Where", t));
+            SetButtonText(catOrgs, CatPhrase("Orgs", t));
+            bool quest = QuestEntry() != null;
+            bool news = TellCount(TalkManager.QuestionType.News) > 0, where = TellCount(TalkManager.QuestionType.WhereAmI) > 0, orgs = TellCount(TalkManager.QuestionType.OrganizationInfo) > 0;
+            int key = mask * 8 + (askMenu ? 1 : 0) + (AskAvailable() ? 2 : 0) + (quest ? 1 << 20 : 0) + (news ? 1 << 21 : 0) + (where ? 1 << 22 : 0) + (orgs ? 1 << 23 : 0) + Mathf.RoundToInt(headerExtra) * 4096;
+            if (key == stackKey) return;
+            stackKey = key;
+            float y = TopicsRect.y;
+            SetAnchorY(anchoredLeft, catSocial, y); y += RowH;
+            SetAnchorY(anchoredLeft, catAsk, y);
+            y = TopY;   // the steps sit under the sentence header
+            if (AskAvailable()) { SetAnchorY(anchoredLeft, catAbout, y); y += RowH; }
+            if (where) { SetAnchorY(anchoredLeft, catWhere, y); y += RowH; }
+            if (news) { SetAnchorY(anchoredLeft, catNews, y); y += RowH; }
+            foreach (KeyValuePair<Button, int> kv in new[] { new KeyValuePair<Button, int>(catPlaces, 8), new KeyValuePair<Button, int>(catPeople, 16), new KeyValuePair<Button, int>(catThings, 32) })
+                if ((mask & kv.Value) != 0) { SetAnchorY(anchoredLeft, kv.Key, y); y += RowH; }
+            if (orgs) { SetAnchorY(anchoredLeft, catOrgs, y); y += RowH; }
+            SetAnchorY(anchoredLeft, catWork, y);   // v0.42.1 (user): no gap before the work rows
+            if (quest) SetAnchorY(anchoredLeft, catQuest, y + RowH);
+        }
+
+        void SetHeaderExtra(float extra)
+        {
+            extra = Mathf.Round(extra);
+            if (Mathf.Approximately(extra, headerExtra)) return;
+            headerExtra = extra;
+            SetAnchorY(anchoredLeft, topicArea, TopY);
+            SetAnchorY(anchoredLeft, rail, TopY);
+            SetAnchorY(anchoredLeft, rowsUp, TopY - 13);
+            if (topicBottom > 0f) SetTopicBottom(topicBottom);
+            stackKey = int.MinValue;
+        }
+
+        // v0.34.0 (user): categories with nothing to ask about (some NPCs have empty Places, People or Things) are hidden
+        // and the rest close up. Bit i = tabButtons[i] / catButtons[i]; Talk and Work always show.
+        int lastCategoryMask = -1;
+
+        // v0.36.1: bits Talk 1, Ask 2 (only when there is something to ask the NPC), Places 4, People 8, Things 16, Work 32.
+        // v0.37.0: Social is bit 4 (only while a social act is open to the player): Places 8, People 16, Things 32, Work 64.
+        const int BitWork = 6;
+        static int CategoryMask()
+        {
+            // v0.39.0 (user): Talk is part of Social, which always shows; Ask always shows (Work is in it).
+            int mask = 2 | (1 << BitWork);
+            TalkManager tm = TalkManager.Instance;
+            if (!CategoriesLeft || SocialAvailable(tm)) mask |= 4;   // v0.39.7: empty Social hides
+            if (tm == null) return mask | 8 | 16 | 32;
+            if (HasTopics(tm.ListTopicLocation)) mask |= 8;
+            if (HasTopics(tm.ListTopicPerson)) mask |= 16;
+            if (HasTopics(tm.ListTopicThings)) mask |= 32;
+            return mask;
+        }
+
+        static float socialAt = -1f;
+        static bool socialAvail;
+        static bool SocialAvailable(TalkManager tm)
+        {
+            if (Time.realtimeSinceStartup - socialAt > 0.25f)
+            {
+                socialAt = Time.realtimeSinceStartup;
+                socialAvail = SocialActs.Rows().Count > 0 || OtherTalkTopics(tm);
+            }
+            return socialAvail;
+        }
+
+        // Talk-list rows that stay in Social (not news / where am I / organisations, which are Ask steps).
+        static bool OtherTalkTopics(TalkManager tm)
+        {
+            List<TalkManager.ListItem> list = tm != null ? tm.ListTopicTellMeAbout : null;
+            if (list == null) return true;
+            foreach (TalkManager.ListItem it in list)
+                if (it != null && it.type == TalkManager.ListItemType.Item && it.questionType != TalkManager.QuestionType.News
+                    && it.questionType != TalkManager.QuestionType.WhereAmI && it.questionType != TalkManager.QuestionType.OrganizationInfo)
+                    return true;
+            return false;
+        }
+
+        static bool AskAvailable() { return AboutTalk.Active && !ConversationModeMain.Refused; }
+
+        static bool HasTopics(List<TalkManager.ListItem> list)
+        {
+            if (list == null) return true;   // not built yet: keep the category
+            foreach (TalkManager.ListItem it in list)
+            {
+                if (it == null) continue;
+                if (it.type == TalkManager.ListItemType.Item) return true;
+                if (it.type == TalkManager.ListItemType.ItemGroup && it.listChildItems != null && HasTopics(it.listChildItems)) return true;
+            }
+            return false;
+        }
+
+        void RestackCategories(int mask)
+        {
+            lastCategoryMask = mask;
+            float ty = 62, cy = TopicsRect.y;
+            for (int i = 0; i < tabButtons.Length; i++)
+            {
+                if ((mask & (1 << i)) == 0) continue;
+                if (i == BitWork) { ty += 3; cy += 3; }   // gap before Work
+                SetAnchorY(anchoredRight, tabButtons[i], ty);
+                SetAnchorY(anchoredLeft, catButtons[i], cy);
+                ty += RowH; cy += RowH;
+                if (i <= 2 && (mask & (~0 << (i + 1)) & 7) == 0) { ty += 3; cy += 3; }   // gap after the Talk / Ask / Social group
+            }
+        }
+
+        static void SetAnchorY(List<KeyValuePair<BaseScreenComponent, Vector2>> list, BaseScreenComponent c, float y)
+        {
+            for (int i = 0; i < list.Count; i++)
+                if (list[i].Key == c)
+                    list[i] = new KeyValuePair<BaseScreenComponent, Vector2>(c, new Vector2(list[i].Value.x, y));
+        }
+
+        // The talk window is reused between conversations: start each one in the normal view.
+        public void OnConversationStart()
+        {
+            orgOpen = false; orgGroup = null;
+            lastRefreshReal = -1f;
+            newThisTalk.Clear();
+            baselined.Clear();
+            string npcKey = TalkManager.Instance != null ? Social.NpcKey(TalkManager.Instance) : null;
+            npcSeenBefore = npcKey != null && seenTopics.ContainsKey(npcKey);
+            askMode = false;
+            socialMode = false;
+            askMenu = false;
+            askPath = false;
+            askedSinceNav = false;
+            pathCat = null;
+            pathGroup = null;
+            reopenPending = RememberCategory;
+            reopenFrames = 0;
+            ToneFeedback.Reset();
+            feedbackStart = -100f;
+            feedbackText = null;
+            if (offerMeta != null) offerMeta.Enabled = false;
+            leftTopics = false;
+            leftTitle = "";
+            history = false;
+            historyWasOpen = false;
+            portraitShift = 0f;
+            historyCount = -1;
+            ConversationModeMain.LookShiftPixels = 0f;
+            solidEdges = false;
+            EndOffer();
+            lastNpcIndex = -1;
+            lastSubtitle = null;        // v0.21.3: the same greeting from the same NPC types out again next time
+            lastSubtitleIndex = -2;
+            catBackTitle = null;
+            ResetGreetingHold();
+        }
+
+        // ---------------- Quest offers ----------------
+        // Accept / Decline take the place of the topics; the quest's travel notes stand on the right.
+        bool offerActive;
+        Panel offerArea;
+        TextLabel offerMeta;          // v0.23.12: the Meta line (see UpdateFeedback)
+        const float MetaY = 62f;
+        readonly List<Button> offerButtons = new List<Button>();
+
+        void BuildOfferWidgets()
+        {
+            offerArea = new Panel();
+            offerArea.Position = TopicsRect.position;
+            offerArea.Size = new Vector2(TopicsRect.width, 40);
+            offerArea.Enabled = false;
+            Add(offerArea);
+            AnchorLeft(offerArea);
+
+            offerMeta = new TextLabel();
+            offerMeta.MaxWidth = 110;
+            sizedLabels.Add(offerMeta);
+            offerMeta.WrapText = true;
+            offerMeta.WrapWords = true;
+            offerMeta.TextColor = ColHeader;
+            offerMeta.ShadowPosition = new Vector2(1, 1);
+            offerMeta.ShadowColor = new Color(0, 0, 0, 0.9f);
+            offerMeta.Position = new Vector2(316 - 110, MetaY);
+            offerMeta.Enabled = false;
+            Add(offerMeta);
+            AnchorRight(offerMeta);
+        }
+
+        void UpdateDisposition()
+        {
+            if (dispositionLabel == null)
+                return;
+            if (!ShowDisposition || history)
+            {
+                dispositionLabel.Enabled = false;
+                dispositionValue.Enabled = false;
+                return;
+            }
+            if (!talking)
+            {
+                dispositionLabel.Enabled = true;
+                dispositionValue.Enabled = true;
+            }
+            int mood;
+            int value = ConversationModeMain.Disposition(out mood);
+            if (value == dispositionShown && dispositionLabel.TextWidth > 0)
+                return;
+            dispositionShown = value;
+            dispositionValue.Text = NpcDisposition.Format(value);   // v0.25.0: Word (+number) per Window > DispositionDisplay
+            for (int i = 0; i < anchoredRight.Count; i++)
+            {
+                if (anchoredRight[i].Key == dispositionLabel)
+                    anchoredRight[i] = new KeyValuePair<BaseScreenComponent, Vector2>(dispositionLabel, new Vector2(316 - dispositionLabel.TextWidth, DispositionY));
+                else if (anchoredRight[i].Key == dispositionValue)
+                    anchoredRight[i] = new KeyValuePair<BaseScreenComponent, Vector2>(dispositionValue, new Vector2(316 - dispositionValue.TextWidth, DispositionY + RowH));
+            }
+        }
+
+        // ---------------- Contextual responses (v0.41.0) ----------------
+        // User (2026-12-17): the response rows are options ADDED on top of the normal menu, in whatever category is
+        // open, in the regular row colour and width. Asking anything else closes them (OnOtherChoice).
+        public class ResponseRow { public string[] Labels; public Action Act; public bool Opens, Grey; }   // v0.43.0: Grey = tried and failed (shown, does nothing)   // Opens: leads to a step ("..." rule)
+        List<ResponseRow> responseRows;
+        int responseVersion, responseShown = -1;
+        bool lastRespOnly;
+        public Action OnOtherChoice;
+        public bool HasResponseRows { get { return responseRows != null; } }
+        public bool ServiceRows;   // v0.46.3: the rows are the services path (not a contextual event's), keep them
+
+        // Left category menu: the leads (Apologize, Bribe...) sit in the main menu under Social / Ask; a lead with choices
+        // (excuses, sums) opens a step of its own with the sentence as the "< ..." header that steps back (user).
+        string[] respHeader;     // by tone; non-null = inside a response step
+        Action respBack;
+
+        public void SetResponseRows(List<ResponseRow> list, bool lockTone, string[] header = null, Action back = null)
+        {
+            if (offerActive) EndOffer();
+            responseRows = list;
+            ResponseToneLock = lockTone;
+            respHeader = header;
+            respBack = back;
+            responseVersion++;
+            firstRow = 0;
+            lastTopicList = null;
+            if (CategoriesLeft && header == null && list != null) GoMainMenu();
+        }
+
+        // The left menu's first level (Social / Ask), where the response leads are added.
+        void GoMainMenu()
+        {
+            orgOpen = false; orgGroup = null;
+            leftTopics = false;
+            askMenu = false;
+            askPath = false;
+            askedSinceNav = false;
+            pathCat = null;
+            pathGroup = null;
+        }
+
+        // Rows the topic area shows instead of the window's topics: the response leads in the main menu, or a step.
+        // v0.43.2 (user: "one list that is generated by inheriting dialogue choices from other places"): in the left menu
+        // the main menu (Social, Ask + any contextual responses) and the Ask step (yourself, places, people, things,
+        // news, organisations, work, tasks) are built as ordinary rows of the one topic list, so every choice has the
+        // same font, wrapping, spacing, hover and rail. The category buttons only supply their wording and action.
+        bool MenuRows { get { return CategoriesLeft && !history && !offerActive && !leftTopics && !InRespStep; } }
+        string menuShown;
+        string MenuSignature()
+        {
+            if (!MenuRows) return null;
+            int t = ToneIndex();
+            return (askMenu ? "A" : "M") + CategoryMask() + "|" + t + "|" + (AskAvailable() ? 1 : 0) + (QuestEntry() != null ? 1 : 0)
+                + (TellCount(TalkManager.QuestionType.News) > 0 ? 1 : 0) + (TellCount(TalkManager.QuestionType.WhereAmI) > 0 ? 1 : 0)
+                + (TellCount(TalkManager.QuestionType.OrganizationInfo) > 0 ? 1 : 0)
+                + "|" + (ConversationModeMain.ServiceLeadShown() ? ConversationModeMain.ServicesVersion : -1);   // v0.44.0
+        }
+
+        void AddMenuRows()
+        {
+            int t = ToneIndex();
+            int mask = CategoryMask();
+            var menu = new List<Row>();
+            Action<Button, string, bool> add = (b, text, opens) =>
+            {
+                Action act;
+                if (b == null || !buttonActs.TryGetValue(b, out act)) return;
+                string shown = opens ? Lead(text) : text;
+                menu.Add(new Row { full = shown, shown = shown, kind = 7, act = act });
+            };
+            if (!askMenu)
+            {
+                if ((mask & 4) != 0) add(catSocial, SocialLead(t), true);   // v0.48.6: a lead, never the bare "Social"
+                add(catAsk, AskLead(t), true);
+                // v0.44.0 (user): the NPC's services are a sentence path of the one list, not lower-left buttons.
+                if (ConversationModeMain.ServiceLeadShown())
+                {
+                    string sl = Lead(ConversationModeMain.ServiceLeadText(t));
+                    menu.Add(new Row { full = sl, shown = sl, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenServices(); } });
+                }
+            }
+            else
+            {
+                if (AskAvailable()) add(catAbout, CatPhrase("Ask", t), true);
+                if (TellCount(TalkManager.QuestionType.WhereAmI) > 0) add(catWhere, CatPhrase("Where", t), false);
+                if (TellCount(TalkManager.QuestionType.News) > 0) add(catNews, CatPhrase("News", t), false);
+                if ((mask & 8) != 0) add(catPlaces, CatPhrase("Places", t), true);
+                if ((mask & 16) != 0) add(catPeople, CatPhrase("People", t), true);
+                if ((mask & 32) != 0) add(catThings, CatPhrase("Things", t), true);
+                if (TellCount(TalkManager.QuestionType.OrganizationInfo) > 0) add(catOrgs, CatPhrase("Orgs", t), true);
+                add(catWork, CatPhrase("Work", t), false);
+                if (QuestEntry() != null) add(catQuest, CatPhrase("Quest", t), false);
+            }
+            rows.InsertRange(0, menu);
+        }
+
+        bool RespOnly { get { return CategoriesLeft && responseRows != null && (respHeader != null || (!leftTopics && !askMenu)); } }
+        bool InRespStep { get { return CategoriesLeft && responseRows != null && respHeader != null; } }
+
+        public void ClearResponseRows()
+        {
+            if (responseRows == null) return;
+            ServiceRows = false;
+            responseRows = null;
+            respHeader = null;
+            respBack = null;
+            ResponseToneLock = false;
+            OnOtherChoice = null;
+            responseVersion++;
+            lastTopicList = null;
+        }
+
+        // v0.41.0 (user): the response rows are extra options; saying anything else lets the moment pass.
+        void OtherChoice()
+        {
+            if (responseRows == null) return;
+            Action a = OnOtherChoice;
+            ClearResponseRows();
+            if (a != null) a();
+        }
+
+        void AddResponseRows()
+        {
+            responseShown = responseVersion;
+            lastRespOnly = RespOnly;
+            if (responseRows == null || responseRows.Count == 0) return;
+            if (CategoriesLeft && !lastRespOnly) return;   // left menu: only in the main menu / a response step, never inside a path
+            int t = ToneIndex();
+            for (int i = responseRows.Count - 1; i >= 0; i--)
+            {
+                ResponseRow rr = responseRows[i];
+                string text = rr.Labels != null && rr.Labels.Length > 0 ? rr.Labels[Mathf.Clamp(t, 0, rr.Labels.Length - 1)] : "";
+                if (rr.Opens) text = Lead(text);
+                rows.Insert(0, new Row { full = text, shown = text, kind = 6, act = rr.Grey ? null : rr.Act, grey = rr.Grey });
+            }
+        }
+
+        // v0.37.0: any number of answers in the quest-offer slot (social acts: approaches, bribe sums, never mind).
+        public void BeginChoices(string meta, IList<string> texts, IList<Action> actions)
+        {
+            if (mainPanel == null || texts == null || actions == null)
+                return;
+            foreach (Button b in offerButtons)
+            {
+                offerArea.Components.Remove(b);
+                labels.Remove(b);
+            }
+            offerButtons.Clear();
+            offerToneLabels = null;
+            float y = 0f;
+            for (int i = 0; i < texts.Count && i < actions.Count; i++)
+            {
+                Button b = OfferRow(texts[i], y, actions[i]);
+                offerButtons.Add(b);
+                y += b.Size.y + 2f;
+            }
+            offerArea.Size = new Vector2(TopicsRect.width, Mathf.Max(40f, y));
+            questMeta = Txt.Clean(meta ?? "");
+            offerActive = true;
+            history = false;
+        }
+
+        public void BeginOffer(string meta, Action accept, Action decline, string acceptLabel = null, string declineLabel = null)
+        {
+            if (mainPanel == null)
+                return;
+            foreach (Button b in offerButtons)
+            {
+                offerArea.Components.Remove(b);
+                labels.Remove(b);
+            }
+            offerButtons.Clear();
+            offerToneLabels = null;
+            offerButtons.Add(OfferRow(acceptLabel ?? "Accept", 0, accept));
+            offerButtons.Add(OfferRow(declineLabel ?? "Decline", RowH + 4, decline));
+            questMeta = Txt.Clean(meta ?? "");
+            offerActive = true;
+            history = false;
+        }
+
+        // v0.28.1 (user): answers worded by the tone picker follow it live (index 0 Polite, 1 Normal, 2 Blunt).
+        Func<int, string[]> offerToneLabels;
+        int offerToneShown = -1;
+        public int ToneIndex()
+        {
+            string tone = window != null ? Reflect.Value(window, "selectedTalkTone") : null;
+            return tone == "Polite" ? 0 : tone == "Blunt" ? 2 : 1;
+        }
+        public void SetOfferToneLabels(Func<int, string[]> labelsByTone)
+        {
+            offerToneLabels = labelsByTone;
+            offerToneShown = -1;
+            UpdateOfferTone();
+        }
+        public string OfferLabel(int i)
+        {
+            if (!offerActive) return null;
+            if (i < 0 || i >= offerButtons.Count) return null;
+            TextLabel l;
+            return labels.TryGetValue(offerButtons[i], out l) ? l.Text : null;
+        }
+        void UpdateOfferTone()
+        {
+            if (!offerActive || offerToneLabels == null) return;
+            int ti = ToneIndex();
+            if (ti == offerToneShown) return;
+            offerToneShown = ti;
+            string[] texts = offerToneLabels(ti);
+            for (int i = 0; texts != null && i < texts.Length && i < offerButtons.Count; i++)
+            {
+                TextLabel l;
+                if (!labels.TryGetValue(offerButtons[i], out l)) continue;
+                l.Text = Txt.Clean(texts[i]);
+                offerButtons[i].Size = new Vector2(TopicsRect.width, l.TextHeight + 2);
+            }
+        }
+
+        public void EndOffer()
+        {
+            OfferToneLock = false;
+            offerToneLabels = null;
+            offerActive = false;
+            questMeta = "";
+        }
+
+        Button OfferRow(string text, float y, Action onClick)
+        {
+            Button b = new Button();
+            b.Position = new Vector2(0, y);
+            b.BackgroundColor = Color.clear;
+            TextLabel l = new TextLabel();
+            l.Text = Txt.Clean(text);
+            l.Position = new Vector2(1, 1);
+            l.ShadowPosition = new Vector2(1, 1);
+            l.ShadowColor = new Color(0, 0, 0, 0.8f);
+            l.TextColor = ColSelected;
+            b.Components.Add(l);
+            b.Size = new Vector2(TopicsRect.width, l.TextHeight + 2);
+            b.OnMouseClick += (s, p) => { UiClick(); if (onClick != null) onClick(); };
+            labels[b] = l;
+            offerArea.Components.Add(b);
+            return b;
+        }
+
+        // Lines written by the mod into the window's own conversation list (so History and the logbook
+        // see them as well).
+        public void AddNpcLine(string text)
+        {
+            if (string.IsNullOrEmpty(text) || replies == null)
+                return;
+            ListBox.ListItem item;
+            replies.AddItem(text, out item);
+        }
+
+        // v0.32.2 (user): a line said over the menu (idle comments, the last sentence of a quest offer): the subtitle
+        // shows but the topics / answers stay on screen.
+        bool keepMenuNext, keepMenuLine;
+        float keepMenuUntil = -1f;
+        public void AddNpcLineKeepMenu(string text)
+        {
+            if (string.IsNullOrEmpty(text) || replies == null) return;
+            keepMenuNext = true;
+            AddNpcLine(text);
+        }
+
+        void TickKeepMenuLine()
+        {
+            if (!keepMenuLine) return;
+            if (history || talking) { keepMenuLine = false; return; }
+            if (subtitle.Typing) { keepMenuUntil = -1f; return; }
+            float now = Time.unscaledTime;
+            if (keepMenuUntil < 0f) keepMenuUntil = now + Mathf.Min(ReadingSeconds(talkingChars), 8f);
+            if (now >= keepMenuUntil) keepMenuLine = false;
+        }
+
+        public void AddPlayerLine(string text)
+        {
+            if (string.IsNullOrEmpty(text) || replies == null)
+                return;
+            ListBox.ListItem item;
+            replies.AddItem(text, out item);
+            item.textColor = DaggerfallUI.DaggerfallQuestionTextColor;
+        }
+
+        // ---------------- History ----------------
+        // A script: "Name: line" / "You: line", newest at the bottom. Click a line to pick it for
+        // Copy to Logbook. While open, the topics, tone and tabs step aside and the portrait slides right.
+        void UpdateHistory()
+        {
+            bool open = history;
+            historyArea.Enabled = open;
+            topicArea.Enabled = !open && !offerActive;
+            offerArea.Enabled = !open && offerActive;
+            if (toneHeader != null) toneHeader.Enabled = !open;
+            foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt })
+                b.Enabled = !open;
+            foreach (Button b in new[] { tabTalk, tabAsk, tabSocial, tabPlaces, tabPeople, tabThings, tabWork })
+                b.Enabled = !open && !offerActive;
+            foreach (Button b in serviceButtons)
+                b.Enabled = !open && !offerActive;
+            if (offerActive)
+            {
+                foreach (Button b in offerButtons)
+                {
+                    TextLabel l = labels[b];
+                    bool hover = Over(b);
+                    b.BackgroundColor = hover ? Parchment : Color.clear;
+                    l.TextColor = hover ? InkOnParchment : ColSelected;
+                    l.ShadowPosition = hover ? Vector2.zero : new Vector2(1, 1);
+                }
+            }
+            if (!open)
+            {
+                historyWasOpen = false;
+                return;
+            }
+
+            if (replies.Count != historyCount)
+                BuildHistory();
+            if (!historyWasOpen)
+            {
+                historyWasOpen = true;
+                historySelected = -1;
+                ScrollHistoryToEnd();
+            }
+
+            float y = 0;
+            for (int i = 0; i < historyLines.Count; i++)
+            {
+                TextLabel l = historyLines[i];
+                float lh = RowHeightFor(l);
+                bool show = i >= historyFirst && y + lh <= HistoryRect.height;
+                l.Enabled = show;
+                if (!show)
+                    continue;
+                l.Position = new Vector2(0, y);
+                y += lh + 2;
+                bool hover = Over(l);
+                bool question = IsQuestion(i);
+                l.BackgroundColor = hover || i == historySelected ? Parchment : Color.clear;
+                l.TextColor = hover || i == historySelected ? InkOnParchment : question ? ColSelected : ColSubtitle;
+                ListBox.ListItem item = replies.GetItem(i);
+                bool copied = item != null && item.shadowColor == Color.blue;
+                l.ShadowColor = copied ? new Color(0.3f, 0.45f, 1f, 1f) : new Color(0, 0, 0, 0.9f);
+                l.ShadowPosition = hover || i == historySelected ? Vector2.zero : new Vector2(1, 1);
+            }
+            rowsUp.Enabled = historyFirst > 0;
+            rowsDown.Enabled = historyLines.Count > 0 && !historyLines[historyLines.Count - 1].Enabled;
+        }
+
+        bool IsQuestion(int i)
+        {
+            ListBox.ListItem item = replies.GetItem(i);
+            return item != null && item.textColor == DaggerfallUI.DaggerfallQuestionTextColor;
+        }
+
+        void BuildHistory()
+        {
+            bool atEnd = historyLines.Count == 0 || historyLines[historyLines.Count - 1].Enabled;
+            foreach (TextLabel l in historyLines)
+                historyArea.Components.Remove(l);
+            historyLines.Clear();
+            historyCount = replies.Count;
+
+            TextLabel nameLabel = F<TextLabel>("labelNameNPC");
+            string npc = nameLabel != null && !string.IsNullOrEmpty(nameLabel.Text) ? nameLabel.Text.Trim().Split(' ')[0] : "NPC";
+            for (int i = 0; i < replies.Count; i++)
+            {
+                ListBox.ListItem item = replies.GetItem(i);
+                string text = item != null && item.textLabel != null ? item.textLabel.Text : "";
+                TextLabel l = new TextLabel();
+                l.MaxWidth = (int)HistoryRect.width;
+                sizedLabels.Add(l);
+                l.WrapText = true;
+                l.WrapWords = true;
+                l.Text = Txt.Clean((IsQuestion(i) ? "You: " : npc + ": ") + text);
+                int index = i;
+                l.OnMouseClick += (s, p) => { UiClick(); historySelected = historySelected == index ? -1 : index; };
+                historyArea.Components.Add(l);
+                historyLines.Add(l);
+            }
+            if (atEnd)
+                ScrollHistoryToEnd();
+        }
+
+        void ScrollHistoryToEnd()
+        {
+            float h = 0;
+            historyFirst = historyLines.Count;
+            for (int i = historyLines.Count - 1; i >= 0; i--)
+            {
+                h += RowHeightFor(historyLines[i]) + 2;
+                if (h > HistoryRect.height + 3)
+                    break;
+                historyFirst = i;
+            }
+        }
+
+        void ScrollHistory(int delta)
+        {
+            if (delta > 0 && historyLines.Count > 0 && historyLines[historyLines.Count - 1].Enabled)
+                return;
+            historyFirst = Mathf.Clamp(historyFirst + delta, 0, Mathf.Max(0, historyLines.Count - 1));
+        }
+
+        // ---------------- NPC talking: hide the UI ----------------
+        const float TalkGrace = 0.15f;
+
+        // v0.19.11: reading time from the line's length. Short/Medium/Long = base + characters / speed;
+        // Until clicked = stays until a click or key.
+        float ReadingSeconds(int chars)
+        {
+            switch (TalkingTime)
+            {
+                case 0: return Mathf.Clamp(1.0f + chars / 25f, 1.5f, 12f);
+                case 2: return Mathf.Clamp(2.5f + chars / 12f, 3f, 30f);
+                case 3: return 100000f;
+                default: return Mathf.Clamp(1.5f + chars / 17f, 2f, 20f);
+            }
+        }
+
+        int talkingChars;
+
+        // v0.20.0: with typed speech the line stays at least a short hold after it has finished typing.
+        float HoldAfterTyping()
+        {
+            switch (TalkingTime)
+            {
+                case 0: return 0.9f;
+                case 2: return 2.5f;
+                case 3: return 100000f;
+                default: return 1.5f;
+            }
+        }
+
+        float TalkSeconds()
+        {
+            float read = ReadingSeconds(talkingChars);
+            float typing = subtitle != null ? subtitle.SecondsLeft : 0f;
+            return typing > 0f ? Mathf.Max(read, typing + HoldAfterTyping()) : read;
+        }
+
+        void StartTalking()
+        {
+            talkingUntil = Time.unscaledTime + TalkSeconds();
+            talkingStartFrame = Time.frameCount;
+            if (talking)
+                return;
+            talking = true;
+            talkSnapshot.Clear();
+            foreach (BaseScreenComponent c in mainPanel.Components)
+                if (c != null && !KeepWhileTalking(c))
+                    talkSnapshot[c] = c.Enabled;
+        }
+
+        bool KeepWhileTalking(BaseScreenComponent c)
+        {
+            // v0.22.7: the known-info lines stay with the name, and the skill/notice readout must show while the NPC answers.
+            return c == mirror || c == subtitle || c == actionLabel || c == dispositionLabel || c == dispositionValue || c == F<Panel>("panelNameNPC")
+                || c == offerMeta || (c is TextLabel && knownLabels.Contains((TextLabel)c))
+                || (c is TextLabel && feedLabels.Contains((TextLabel)c));   // v0.49.3 (user): notices show the moment they land
+        }
+
+        void UpdateTalking()
+        {
+            // The subtitle belongs to the "NPC is talking" moment: once the dialogue UI is back it goes
+            // (the line stays readable in History).
+            TickKeepMenuLine();
+            if (TalkingHidesUI && !talking && !offerActive && !keepMenuLine)
+                subtitle.Enabled = false;
+            if (!talking)
+                return;
+            bool input = Time.frameCount > talkingStartFrame + 1 &&
+                         (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.anyKeyDown);
+            // v0.19.7: a short grace after the line's time, so a line that follows straight after (greeting swap,
+            // a social line) keeps the menu hidden instead of showing it for a few frames.
+            bool expired = Time.unscaledTime >= talkingUntil + TalkGrace && !DynamicPortraitsBusy();
+            // v0.20.0: a click while the line is still being typed shows the rest of it first.
+            if (input && !history && subtitle.Typing)
+            {
+                subtitle.Complete();
+                talkingUntil = Mathf.Max(Time.unscaledTime + HoldAfterTyping(), Time.unscaledTime + ReadingSeconds(talkingChars) * 0.4f);
+                talkingStartFrame = Time.frameCount;
+                input = false;
+                expired = false;
+            }
+            // v0.28.1 (user): paced speech (guild join) keeps the menu hidden between its lines; the speech queue
+            // moves on by itself or on a click, so the UI no longer flashes in and out between sentences.
+            ConversationModeMain cm = ConversationModeMain.Instance;
+            if (!history && cm != null && cm.SpeechQueuePending)
+            {
+                input = false;
+                expired = false;
+                talkingUntil = Mathf.Max(talkingUntil, Time.unscaledTime);
+            }
+            if (input || expired || history)
+            {
+                StopTalking();
+                // v0.19.7: the snapshot was taken when talking began (often before this frame's layout ran), so
+                // its values can be stale for a frame: re-run the layout's own visibility now (the flicker).
+                SyncRows();
+                UpdateHistory();
+                ApplyLeftMenu();
+                if (!offerActive)
+                    subtitle.Enabled = false;
+                return;
+            }
+            foreach (BaseScreenComponent c in mainPanel.Components)
+                if (c != null && !KeepWhileTalking(c))
+                {
+                    if (!talkSnapshot.ContainsKey(c))
+                        talkSnapshot[c] = c.Enabled;
+                    c.Enabled = false;
+                }
+        }
+
+        void StopTalking()
+        {
+            talking = false;
+            foreach (var kv in talkSnapshot)
+                if (kv.Key != null)
+                    kv.Key.Enabled = kv.Value;
+            talkSnapshot.Clear();
+        }
+
+        // DynamicPortraits: a reaction portrait (overrideTimer > 0) or a voice line (audioSource playing).
+        static MonoBehaviour dpMain;
+        static FieldInfo dpTimer, dpAudio;
+        static bool dpSearched;
+        static float dpRetryAt;
+
+        static bool DynamicPortraitsBusy()
+        {
+            try
+            {
+                // v0.21.3: searched again every few seconds while not found (DP may load late or be recreated),
+                // instead of once per session.
+                if (dpMain == null && (!dpSearched || Time.realtimeSinceStartup >= dpRetryAt))
+                {
+                    dpSearched = true;
+                    dpRetryAt = Time.realtimeSinceStartup + 5f;
+                    foreach (MonoBehaviour mb in UnityEngine.Object.FindObjectsOfType<MonoBehaviour>())
+                    {
+                        if (mb != null && mb.GetType().Name == "DynamicPortraitsMain")
+                        {
+                            dpMain = mb;
+                            const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                            dpTimer = mb.GetType().GetField("overrideTimer", Any);
+                            dpAudio = mb.GetType().GetField("audioSource", Any);
+                            break;
+                        }
+                    }
+                }
+                if (dpMain == null)
+                    return false;
+                if (dpTimer != null && Convert.ToSingle(dpTimer.GetValue(dpMain)) > 0f)
+                    return true;
+                AudioSource a = dpAudio != null ? dpAudio.GetValue(dpMain) as AudioSource : null;
+                return a != null && a.isPlaying;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        // ---------------- Edge anchoring ----------------
+        const float EdgePad = 0f;   // ToneX / right column already keep a few units from the edge
+
+        void AnchorLeft(BaseScreenComponent c)
+        {
+            anchoredLeft.Add(new KeyValuePair<BaseScreenComponent, Vector2>(c, c.Position));
+        }
+
+        void AnchorRight(BaseScreenComponent c)
+        {
+            anchoredRight.Add(new KeyValuePair<BaseScreenComponent, Vector2>(c, c.Position));
+        }
+
+        void ApplyAnchors()
+        {
+            float scale = mainPanel.LocalScale.x;
+            if (scale <= 0f)
+                return;
+            Rect r = mainPanel.Rectangle;
+            // Text is anchored to the sides of the 3D view (in retro mode with aspect correction that is the
+            // pillarboxed area, the bars beside it may hold HUD frames).
+            Rect viewArea = ConversationModeMain.ViewRect();
+            float left = Mathf.Max(0f, (r.xMin - viewArea.xMin) / scale - EdgePad);
+            float right = Mathf.Max(0f, (viewArea.xMax - r.xMax) / scale - EdgePad);
+            foreach (var kv in anchoredLeft)
+                if (kv.Key != null) kv.Key.Position = new Vector2(kv.Value.x - left, kv.Value.y);
+
+            // Portrait: from the top of the 3D view to its bottom, centred, shaped like a square in the world.
+            // The 3D view is the whole screen, or the pillarboxed area of retro mode's aspect correction.
+            // In retro mode the world is also stretched (camera aspect differs from the view's), so the
+            // portrait is stretched the same way to keep lining up with the sprite.
+            if (mirror != null)
+            {
+                float scaleY = mainPanel.LocalScale.y > 0f ? mainPanel.LocalScale.y : scale;
+                Rect view = ConversationModeMain.ViewRect();
+                float camAspect = ConversationModeMain.CameraAspect(view);
+                float k = view.height > 0f && camAspect > 0f ? (view.width / view.height) / camAspect : 1f;
+                float top = (r.yMin - view.yMin) / scaleY;
+                float bottom = (view.yMax - r.yMax) / scaleY;
+                float h = 200f + top + bottom;                       // view height, panel Y units
+                float screenLeft = (r.xMin - view.xMin) / scale;
+                float screenRight = (view.xMax - r.xMax) / scale;
+                float w = 320f + screenLeft + screenRight;            // view width, panel X units
+                float sqW = view.height * k / scale;                  // world-square width at full view height
+                bool wide = view.width > view.height * k + 1f;
+                bool solid = EdgeScan && solidEdges;
+                int fit = EffectiveFit(solid);
+                Vector2 size = new Vector2(sqW, h);
+                float viewCentre = (320f + screenRight - screenLeft) * 0.5f;
+                Vector2 pos = new Vector2(viewCentre - sqW * 0.5f, -top);
+                if ((PortraitAnchor == 1 || PortraitAnchor == 2) && wide)   // explicit editor choice wins over the edge scan
+                {
+                    // Anchored to a side of the view (set per portrait in the editor) instead of a fit mode.
+                    pos = PortraitAnchor == 1 ? new Vector2(-screenLeft, -top) : new Vector2(320f + screenRight - sqW, -top);
+                }
+                else if (PortraitAnchor == 5)
+                {
+                    // Dynamic: zoomed past fill, placed around the clicked point (clamped in PortraitFocus).
+                    float z = Mathf.Max(1f, DynamicZoom);
+                    size = new Vector2(w * z, (view.width / k) / scaleY * z);
+                    pos = new Vector2(-screenLeft + DynamicLeft * w, -top + DynamicTop * h);
+                }
+                else if (fit == 1 && wide)
+                {
+                    size = new Vector2(w, h);
+                    pos = new Vector2(-screenLeft, -top);
+                }
+                else if (fit == 2 && wide)
+                {
+                    // Uniform zoom to the view width; the overflow comes off a quarter at the top, three
+                    // quarters at the bottom, so the face stays in view.
+                    float fillH = (view.width / k) / scaleY;
+                    size = new Vector2(w, fillH);
+                    // Top / Bottom anchors put the whole overflow at the other end.
+                    float cut = PortraitAnchor >= 3 ? AnchorCut : 0.25f;
+                    pos = new Vector2(-screenLeft, -top - (fillH - h) * cut);
+                }
+                if (mirror.Size != size)
+                {
+                    mirror.Size = size;
+                    foreach (LitPanel layer in mirrorLayers)
+                        layer.Size = size;
+                }
+                // Solid-edge portraits don't move aside for History (their edges would show).
+                float target = history && !solid && PortraitAnchor == 0 ? HistoryPortraitShift : 0f;
+                portraitShift = Mathf.MoveTowards(portraitShift, target, Time.unscaledDeltaTime * 400f);
+                if (SlideFraction > 0f)
+                    pos.y += SlideFraction * (200f + bottom - pos.y);
+                mirror.Position = new Vector2(pos.x + portraitShift, pos.y);
+                ConversationModeMain.LookShiftPixels = portraitShift * scale;
+            }
+            foreach (var kv in anchoredRight)
+                if (kv.Key != null) kv.Key.Position = new Vector2(kv.Value.x + right, kv.Value.y);
+        }
+
+        // ---------------- Topic list ----------------
+        float churnStart; int churnCount; bool churnLogged;
+        void SyncRows()
+        {
+            object list = Reflect.Field<object>(window, "listCurrentTopics");
+            string tone = Reflect.Value(window, "selectedTalkTone");
+            if (list != lastTopicList || topics.Count != lastTopicCount || tone != lastTone || aboutShown != AboutRowsWanted()
+                || (socialMode && socialShown != SocialActs.Version) || responseShown != responseVersion || lastRespOnly != RespOnly || menuShown != MenuSignature())
+            {
+                // v0.50.1: a list rebuilt every frame (rows never settle) is logged once with its reasons.
+                if (!churnLogged)
+                {
+                    float now = Time.unscaledTime;
+                    if (now - churnStart > 2f) { churnStart = now; churnCount = 0; }
+                    if (++churnCount > 60)
+                    {
+                        churnLogged = true;
+                        Debug.Log("[ConversationMode] Rows rebuilt every frame: list " + (list != lastTopicList) + ", count " + (topics.Count != lastTopicCount)
+                            + ", tone " + (tone != lastTone) + ", about " + (aboutShown != AboutRowsWanted()) + ", social " + (socialMode && socialShown != SocialActs.Version)
+                            + ", responses " + (responseShown != responseVersion) + ", respOnly " + (lastRespOnly != RespOnly) + ", menu " + menuShown + " -> " + MenuSignature());
+                    }
+                }
+                BuildRows(list as List<TalkManager.ListItem>);
+            }
+            LayoutRows();
+        }
+
+        // v0.36.0 Talk menu step 1 (spec topic-menu-design.md section 3.2): short labels, organisation topics behind
+        // one row with a sub-picker, asked rows sink, new rows first with a marker. SmartTopics off (or any failure)
+        // keeps the flat list in the window's order.
+        public static bool ShortTopics = true;   // Window > ShortTopics
+        public static bool SmartTopics = true;   // Window > SmartTopicList
+        const string OrgHeader = "What do you know about...?";
+        const string NewMark = "+ ";
+        bool orgOpen;                              // the organisation sub-picker is showing
+        string orgGroup;                           // v0.38.3: the kind of organisation picked inside it (null = the kinds)
+        int orgGroupCount;
+        static readonly string[] OrgGroups = { "Guilds", "Temples", "Knightly orders", "Others" };
+
+        static string OrgGroupOf(Row r)
+        {
+            try
+            {
+                DaggerfallConnect.Arena2.FactionFile.FactionData fd;
+                if (r.item != null && GameManager.Instance.PlayerEntity.FactionData.GetFactionData(r.item.factionID, out fd))
+                {
+                    if (fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Temple || Social.GGroup(fd) == (int)DaggerfallConnect.Arena2.FactionFile.GuildGroups.HolyOrder) return OrgGroups[1];
+                    if (fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.KnightlyGuard || Social.GGroup(fd) == (int)DaggerfallConnect.Arena2.FactionFile.GuildGroups.KnightlyOrder) return OrgGroups[2];
+                    if (fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Group || fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.MagicUser
+                        || fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Thieves || fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Generic) return OrgGroups[0];
+                }
+            }
+            catch { }
+            return OrgGroups[3];
+        }
+        static bool smartFailedLogged;
+        static readonly Dictionary<string, HashSet<string>> seenTopics = new Dictionary<string, HashSet<string>>();
+        readonly HashSet<string> newThisTalk = new HashSet<string>();
+        readonly HashSet<string> baselined = new HashSet<string>();   // categories already listed once this talk (first meeting)
+        bool npcSeenBefore;
+
+        // v0.50.1 (user: rows sometimes clickable but not highlighted): every value SyncRows compares is stamped after
+        // any build. The main-menu and response-only builds returned without stamping the about/social/response marks,
+        // so a mark left over from a path (e.g. leaving Ask with About rows shown) rebuilt the list every frame: fresh
+        // buttons never had their hover flag set, so nothing lit up although clicks still landed.
+        void BuildRows(List<TalkManager.ListItem> list)
+        {
+            BuildRowsCore(list);
+            responseShown = responseVersion;
+            lastRespOnly = RespOnly;
+            aboutShown = AboutRowsWanted();
+            if (socialMode) socialShown = SocialActs.Version;
+            menuShown = MenuSignature();
+        }
+
+        void BuildRowsCore(List<TalkManager.ListItem> list)
+        {
+            lastTopicList = list;
+            lastTopicCount = topics.Count;
+            lastTone = Reflect.Value(window, "selectedTalkTone");
+            foreach (Row r in rows)
+                topicArea.Components.Remove(r.button);
+            rows.Clear();
+            if (!keepScroll)
+            {
+                firstRow = 0;
+                selectedRow = int.MinValue;
+            }
+            keepScroll = false;
+
+            object toneObj = null;
+            FieldInfo tf = Reflect.Find(window.GetType(), "selectedTalkTone");
+            if (tf != null) toneObj = tf.GetValue(window);
+
+            if (MenuRows)
+            {
+                menuShown = MenuSignature();
+                AddResponseRows();   // the main menu's contextual responses (never in the Ask step), after the categories
+                AddMenuRows();
+                foreach (Row r in rows)
+                    MakeRowButton(r);
+                return;
+            }
+            menuShown = null;
+            if (RespOnly)
+            {
+                AddResponseRows();
+                foreach (Row r in rows)
+                    MakeRowButton(r);
+                return;
+            }
+            bool socialOnly = socialMode && Reflect.Value(window, "selectedTalkOption") == "TellMeAbout";
+            bool askOnly = askMode && Reflect.Value(window, "selectedTalkOption") == "TellMeAbout";
+            bool worded = CategoriesLeft && askPath && leftTopics && !askMode;
+            int wordTone = ToneIndex();
+            pathGroup = worded ? CurrentGroupPhrase(list, wordTone) : null;
+            bool orgPath = worded && pathCat == "Orgs";
+            if (orgPath) orgOpen = true;
+            navBackIndex = -1;
+            for (int i = 0; i < topics.Count && !askOnly; i++)
+            {
+                string raw = null, shown;
+                TalkManager.ListItem item = list != null && i < list.Count ? list[i] : null;
+                if (worded && item != null && item.type == TalkManager.ListItemType.NavigationBack)
+                {
+                    navBackIndex = i;   // v0.39.1 (user): no "Previous list" row; the sentence header steps back instead
+                    continue;
+                }
+                // v0.39.5 (user): news, where am I and the organisations live in the Ask path, not in Social.
+                bool pathTopic = item != null && item.type == TalkManager.ListItemType.Item && (item.questionType == TalkManager.QuestionType.News
+                    || item.questionType == TalkManager.QuestionType.WhereAmI || item.questionType == TalkManager.QuestionType.OrganizationInfo);
+                if (socialOnly && CategoriesLeft && pathTopic) continue;
+                if (orgPath && !(pathTopic && item.questionType == TalkManager.QuestionType.OrganizationInfo)) continue;
+                if (item != null && item.type == TalkManager.ListItemType.Item && toneObj != null)
+                {
+                    raw = QuestionFor(i, item, toneObj);
+                }
+                if (!string.IsNullOrEmpty(raw))
+                    shown = raw;
+                else
+                {
+                    ListBox.ListItem li = topics.GetItem(i);
+                    shown = li != null && li.textLabel != null ? li.textLabel.Text : "";
+                    raw = null;
+                }
+                string label = shown;
+                if (ShortTopics && raw != null && item != null && !string.IsNullOrEmpty(item.caption))
+                    label = item.caption.Trim();
+                if (worded && item != null && item.type == TalkManager.ListItemType.ItemGroup)
+                    label = GroupPhrase(item.caption, wordTone);   // v0.39.0: e.g. a pawn shop named...
+                else if (CategoriesLeft && (socialOnly || worded) && raw != null && item != null && item.type == TalkManager.ListItemType.Item
+                    && !string.IsNullOrEmpty(item.caption))
+                    label = item.caption.Trim() + RowEnd[Mathf.Clamp(wordTone, 0, 2)];   // v0.48.6: the row finishes the header's sentence
+                rows.Add(new Row
+                {
+                    raw = raw, full = shown, shown = label, key = TopicKey(item), src = i, item = item,
+                    org = item != null && item.type == TalkManager.ListItemType.Item && item.questionType == TalkManager.QuestionType.OrganizationInfo,
+                });
+            }
+            if (socialOnly)
+            {
+                // v0.39.0 (user): Social = the Talk topics plus the social acts (first).
+                socialShown = SocialActs.Version;
+                foreach (KeyValuePair<string, Action> a in SocialActs.Rows())
+                    rows.Add(new Row { full = a.Key, shown = a.Key, kind = 4, act = a.Value });
+            }
+            if (!orgOpen)
+                AddAboutRows();
+            else
+                aboutShown = AboutRowsWanted();
+
+            if (SmartTopics)
+            {
+                List<Row> backup = new List<Row>(rows);
+                try { Arrange(); }
+                catch (Exception e)
+                {
+                    rows.Clear();
+                    rows.AddRange(backup);
+                    orgOpen = false; orgGroup = null;
+                    if (!smartFailedLogged) { smartFailedLogged = true; Debug.LogWarning("[ConversationMode] Topic list regrouping failed, showing the flat list: " + e.Message); }
+                }
+            }
+            if (orgPath) pathGroup = orgGroup != null ? OrgGroupPhrase(orgGroup, wordTone) : null;
+            AddResponseRows();
+            foreach (Row r in rows)
+                MakeRowButton(r);
+        }
+
+        public static bool TopicRelevance = true;   // Window > TopicRelevance
+
+        // How much this topic matters to this NPC: an organisation it belongs to (or one of its kin: same temple
+        // family, its guild's parent) +3, the same kind of organisation (temple, order, guild) +1, and one the player
+        // belongs to +1. Everything else 0 (keeps the window's order).
+        static int Relevance(Row r)
+        {
+            TalkManager.ListItem it = r.item;
+            if (it == null || it.questionType != TalkManager.QuestionType.OrganizationInfo || it.factionID <= 0) return 0;
+            int score = 0;
+            try
+            {
+                TalkManager tm = TalkManager.Instance;
+                var fd = GameManager.Instance.PlayerEntity.FactionData;
+                if (tm != null && tm.StaticNPC != null)
+                {
+                    int npcFaction = tm.StaticNPC.Data.factionID;
+                    if (npcFaction == it.factionID || fd.IsFaction2RelatedToFaction1(npcFaction, it.factionID)) score += 3;
+                    DaggerfallConnect.Arena2.FactionFile.FactionData a, b;
+                    if (fd.GetFactionData(npcFaction, out a) && fd.GetFactionData(it.factionID, out b) && (a.type == b.type || (Social.GGroup(a) == Social.GGroup(b) && Social.GGroup(a) > 0)))
+                        score += 1;
+                }
+                var g = GameManager.Instance.GuildManager.GetGuild(it.factionID);
+                if (g != null && g.IsMember()) score += 1;
+            }
+            catch { }
+            return score;
+        }
+
+        void MakeRowButton(Row row)
+        {
+            row.button = new Button();
+            row.button.BackgroundColor = Color.clear;
+            row.label = new TextLabel();
+            row.label.WrapText = true;
+            row.label.WrapWords = true;
+            sizedLabels.Add(row.label);
+            ApplyFont(row.label);
+            FitRow(row.label, row.shown);
+            row.label.Position = new Vector2(1, 1);
+            row.label.ShadowPosition = new Vector2(1, 1);
+            row.label.ShadowColor = new Color(0, 0, 0, 0.8f);
+            row.button.Components.Add(row.label);
+            row.button.Size = new Vector2(RowWidthFor(row.label), RowHeightFor(row.label));
+            Row captured = row;
+            row.button.OnMouseClick += (s, p) => { UiClick(); RowClicked(captured); };
+            topicArea.Components.Add(row.button);
+        }
+
+        void Arrange()
+        {
+            bool talk = Reflect.Value(window, "selectedTalkOption") == "TellMeAbout";
+            string option = Reflect.Value(window, "selectedTalkOption") ?? "";
+
+            // New topics: rows this NPC did not list before (this game session). On the first meeting each category's
+            // first listing is the baseline, so only topics that appear later during the talk are marked.
+            string npc = TalkManager.Instance != null ? Social.NpcKey(TalkManager.Instance) : null;
+            HashSet<string> seen = null;
+            if (npc != null && !seenTopics.TryGetValue(npc, out seen)) { seen = new HashSet<string>(); seenTopics[npc] = seen; }
+            bool baseline = !npcSeenBefore && baselined.Add(option);
+            foreach (Row r in rows)
+            {
+                if (r.key == null || seen == null || r.kind != 0) continue;   // v0.38.3: Ask rows are never "new" (user: all had a +)
+                if (seen.Add(r.key) && !baseline) newThisTalk.Add(r.key);
+                r.isNew = newThisTalk.Contains(r.key) && !WasAsked(r.key);
+            }
+
+            // v0.36.3 (menu step 3): relevance. Dead ends vanish: a topic this NPC turned out to know nothing about,
+            // once asked. Then rows are scored for this NPC (its own organisations and kindred ones first) and the
+            // score orders rows inside their group; nothing else is hidden.
+            if (TopicRelevance)
+            {
+                int before = rows.Count;
+                rows.RemoveAll(r => r.item != null && r.key != null && WasAsked(r.key)
+                    && r.item.npcKnowledgeAboutItem == TalkManager.NPCKnowledgeAboutItem.DoesNotKnowAboutItem);
+                if (rows.Count != before) Debug.Log("[ConversationMode] Topic list: " + (before - rows.Count) + " dead end(s) hidden.");
+                foreach (Row r in rows) r.score = Relevance(r);
+            }
+
+            // Organisations ("Tell me about <guild/temple/order>", 34 of them in vanilla): one row with a sub-picker.
+            int orgCount = 0;
+            bool orgNew = false;
+            foreach (Row r in rows) if (r.org) { orgCount++; orgNew |= r.isNew; }
+            if (!talk || orgCount < 2)
+                { orgOpen = false; orgGroup = null; }
+            else if (orgOpen)
+            {
+                rows.RemoveAll(r => !r.org);
+                // v0.38.3 (user: still a massive list): a second level by kind of organisation.
+                var groups = new List<string>();
+                var groupNew = new Dictionary<string, bool>();
+                foreach (Row r in rows)
+                {
+                    string g = OrgGroupOf(r);
+                    if (!groups.Contains(g)) { groups.Add(g); groupNew[g] = false; }
+                    groupNew[g] |= r.isNew;
+                }
+                groups.Sort((x, y) => Array.IndexOf(OrgGroups, x).CompareTo(Array.IndexOf(OrgGroups, y)));
+                orgGroupCount = groups.Count;
+                if (groups.Count <= 1) orgGroup = null;
+                if (groups.Count > 1 && orgGroup == null)
+                {
+                    rows.Clear();
+                    foreach (string g in groups)
+                        rows.Add(new Row { shown = OrgPath ? OrgGroupPhrase(g, ToneIndex()) : g, full = g, kind = 5, isNew = groupNew[g] });
+                }
+                else if (orgGroup != null)
+                    rows.RemoveAll(r => OrgGroupOf(r) != orgGroup);
+                if (!OrgPath) rows.Insert(0, new Row { shown = "< " + ConversationModeMain.MenuSay("Back", ToneIndex(), BackRow, false), full = "Back", kind = 3 });   // v0.48.6: a sentence   // the path's header steps back
+            }
+            else
+            {
+                rows.RemoveAll(r => r.org);
+                rows.Add(new Row { shown = OrgHeader, full = OrgHeader, kind = 2, isNew = orgNew });
+            }
+
+            // Order: Back, new, the rest as the window lists them, the organisation row, then everything asked.
+            var order = new Dictionary<Row, int>();
+            for (int i = 0; i < rows.Count; i++) order[rows[i] ] = i;
+            Func<Row, int> group = r => r.kind == 3 || r.kind == 4 ? 0 : r.kind == 5 ? 2 : r.kind == 2 ? 3 : WasAsked(r.key) ? 4 : r.isNew ? 1 : 2;
+            rows.Sort((a, b) =>
+            {
+                int ga = group(a), gb = group(b);
+                if (ga != gb) return ga.CompareTo(gb);
+                if (a.score != b.score) return b.score.CompareTo(a.score);
+                return order[a].CompareTo(order[b]);
+            });
+            foreach (Row r in rows)
+                if (r.isNew && r.kind != 3 && !(CategoriesLeft && askPath)) r.shown = NewMark + r.shown;   // v0.39.1: no marks in the Ask path
+        }
+
+        // ---------------- Expanded Talk (v0.21.0) ----------------
+        // Five "about you" rows at the end of the Talk list. Advanced Dialogue's own "Who are you?" topic is used
+        // when it is there (never two rows asking the name).
+        bool aboutShown;
+
+        bool AboutRowsWanted()
+        {
+            return askMode && AskAvailable() && Reflect.Value(window, "selectedTalkOption") == "TellMeAbout";
+        }
+
+        // ---------------- Ask category + remembered category (v0.36.1, menu step 2) ----------------
+        // Ask holds the questions about the NPC (Expanded Talk); it uses the window's Talk list underneath, with the
+        // topic rows hidden. The last category used with an NPC type (social group + guild) is reopened next time.
+        public static bool RememberCategory = true;   // Window > RememberCategory
+        bool askMode;
+        string reopenCategory;
+        bool reopenPending;
+        int reopenFrames;
+        static readonly Dictionary<string, string> lastCategory = new Dictionary<string, string>();
+
+        void SetAsk(bool on) { SetMode(on, false); }
+
+        // v0.37.0 (menu step 4): Social, like Ask, uses the window's Talk list underneath with its topic rows hidden;
+        // its rows are the social acts open to the player (SocialActs.cs).
+        bool socialMode;
+        int socialShown = -1;
+
+        void SetMode(bool ask, bool social)
+        {
+            if (askMode == ask && socialMode == social) return;
+            askMode = ask;
+            socialMode = social;
+            orgOpen = false; orgGroup = null;
+            lastTopicList = null;
+            firstRow = 0;
+        }
+
+        static string NpcTypeKey()
+        {
+            SocialContext c = Social.Current;
+            if (c == null || c.SocialGroup < 0) return "street";
+            return c.SocialGroup + "|" + (c.GuildGroups.Count > 0 ? c.GuildGroups[0] : -1);
+        }
+
+        void Remember(string category)
+        {
+            if (RememberCategory) lastCategory[NpcTypeKey()] = category;
+        }
+
+        // Called while the menu is free (no history, no quest offer): open the remembered category once.
+        void ReopenCategory(int mask)
+        {
+            string cat = reopenCategory;
+            reopenCategory = null;
+            if (cat == null || !RememberCategory) return;
+            int bit = cat == "Talk" ? 2 : cat == "Ask" ? 1 : cat == "Social" ? 2 : cat == "Places" ? 3 : cat == "People" ? 4 : cat == "Things" ? 5 : -1;
+            if (cat == "Talk") cat = "Social";   // v0.39.0: Talk is part of Social
+            if (bit < 0 || (mask & (1 << bit)) == 0) return;
+            if (CategoriesLeft && bit != 2)
+            {
+                OpenAskMenu();   // v0.39.0: the Ask path starts at its first step
+                return;
+            }
+            Button first = bit <= 2 ? origTellMeAbout : origWhereIs;
+            Button second = bit == 3 ? origLocation : bit == 4 ? origPerson : bit == 5 ? origThings : null;
+            if (CategoriesLeft)
+                EnterCategory(cat, first, second);
+            else
+            {
+                SetMode(bit == 1, bit == 2);
+                Press(first);
+                if (second != null) Press(second);
+            }
+        }
+
+        void AddAboutRows()
+        {
+            aboutShown = AboutRowsWanted();
+            if (!aboutShown)
+                return;
+            bool hasWho = false;
+            List<TalkManager.ListItem> talkList = lastTopicList as List<TalkManager.ListItem>;
+            if (talkList != null)
+                foreach (TalkManager.ListItem it in talkList)
+                {
+                    string t = it != null ? (it.caption ?? "").ToLowerInvariant() : "";
+                    if (t.Contains("who are you") || t.Contains("your name")) { hasWho = true; break; }
+                }
+            string tone = Reflect.Value(window, "selectedTalkTone");
+            for (int q = 0; q < 5; q++)
+            {
+                if (q == (int)AboutTalk.Q.Who && hasWho)
+                    continue;
+                string full = AboutTalk.QuestionLine((AboutTalk.Q)q, tone);
+                if (string.IsNullOrEmpty(full))
+                    continue;
+                string label = full;
+                if (CategoriesLeft && askPath)
+                {
+                    // v0.39.4 (user): in the Ask path each row is a whole question in the chosen tone, said as shown.
+                    string row = AboutTalk.RowLine((AboutTalk.Q)q, tone);
+                    if (!string.IsNullOrEmpty(row)) { label = row; full = PathSentence().TrimEnd('.') + " " + row; }   // v0.48.6: said as one sentence
+                }
+                else if (ShortTopics)
+                {
+                    string plain = AboutTalk.QuestionLine((AboutTalk.Q)q, "Normal");
+                    if (!string.IsNullOrEmpty(plain)) label = plain;
+                }
+                rows.Add(new Row { raw = null, full = full, shown = label, about = q, key = "about|" + q, kind = 1 });
+            }
+        }
+
+        int RowId(Row r) { return r.about >= 0 ? -100 - r.about : r.src; }
+
+        // A question/answer pair into the window's conversation list (vanilla or Advanced Dialogue).
+        public void ShowQA(string question, string answer)
+        {
+            if (window != null && Reflect.HasMethod(window, "SetQuestionAnswerPairInConversationListbox"))
+                Reflect.Invoke(window, "SetQuestionAnswerPairInConversationListbox", question, answer);
+            lastTopicList = null;
+        }
+
+        bool AskAbout(Row row)
+        {
+            if (row == null || row.about < 0)
+                return false;
+            if (!SingleClickAsk && selectedRow != RowId(row))
+            {
+                selectedRow = RowId(row);
+                return true;
+            }
+            selectedRow = RowId(row);
+            string answer = AboutTalk.Answer((AboutTalk.Q)row.about);
+            MarkAsked(row.key);
+            ShowQA(row.full, answer);
+            // v0.49.0 (user): a refused question can be pressed for ("could I still ask..."); a won retry answers it.
+            AboutTalk.Q rq = (AboutTalk.Q)row.about;
+            string said = row.full;
+            ContextualResponses.SetRetry("about|" + row.about, () =>
+            {
+                AboutTalk.ForceOnce = true;
+                string a;
+                try { a = AboutTalk.Answer(rq); } finally { AboutTalk.ForceOnce = false; }
+                ShowQA(said, a);
+            });
+            lastTopicList = null;
+            keepScroll = true;
+            return true;
+        }
+
+        // Known info: what the player has learned about this NPC, under the name on the right.
+        const int KnownMax = 6;
+        const float KnownY = 15f;
+        readonly List<TextLabel> knownLabels = new List<TextLabel>();
+        int knownVersion = -1;
+
+        // v0.22.0: skill-check feedback. Fades in, holds, fades out over ToneFeedback.ShowSeconds (unscaled time,
+        // the game is paused while talking).
+        void UpdateFeedback()
+        {
+            if (offerMeta == null)
+                return;
+            string text;
+            Color col;
+            if (pendingNotice != null)
+            {
+                feedbackText = Txt.Clean(pendingNotice);
+                pendingNotice = null;
+                feedbackColor = ColSelected;
+                feedbackStart = Time.unscaledTime;
+                feedbackSeconds = NoticeSeconds;
+            }
+            else if (ToneFeedback.Poll(out text, out col))
+            {
+                feedbackText = Txt.Clean(text);
+                feedbackColor = col;
+                feedbackStart = Time.unscaledTime;
+                feedbackSeconds = ToneFeedback.ShowSeconds;
+            }
+            float t = Time.unscaledTime - feedbackStart;
+            bool transient = feedbackText != null && t >= 0f && t < feedbackSeconds;
+            string want = null;
+            Color c = ColHeader;
+            if (!history)
+            {
+                if (transient)
+                {
+                    want = feedbackText;
+                    c = feedbackColor;
+                    c.a = Mathf.Clamp01(Mathf.Min(1f, t / 0.25f, (feedbackSeconds - t) / 0.6f));
+                }
+                else if (offerActive && questMeta.Length > 0)
+                    want = questMeta;   // the quest info stands while the offer is open
+            }
+            offerMeta.Enabled = want != null;
+            if (want == null)
+                return;
+            if (want != metaShown)
+            {
+                metaShown = want;
+                offerMeta.Text = Txt.NoCaps(want);
+                // Right-align against the screen edge (base x is re-applied by the anchors).
+                for (int i = 0; i < anchoredRight.Count; i++)
+                    if (anchoredRight[i].Key == offerMeta)
+                        anchoredRight[i] = new KeyValuePair<BaseScreenComponent, Vector2>(offerMeta, new Vector2(316 - offerMeta.TextWidth, MetaY));
+            }
+            offerMeta.TextColor = c;
+            offerMeta.ShadowColor = new Color(0f, 0f, 0f, 0.9f * c.a);
+        }
+
+        void BuildKnownInfo()
+        {
+            knownLabels.Clear();
+            knownVersion = -1;
+            for (int i = 0; i < KnownMax; i++)
+            {
+                TextLabel l = Label("", new Vector2(316 - 40, KnownY + i * RowH), ColNormal);
+                l.Enabled = false;
+                AnchorRight(l);
+                knownLabels.Add(l);
+            }
+        }
+
+        void UpdateKnownInfo()
+        {
+            if (knownLabels.Count == 0)
+                return;
+            bool show = AboutTalk.ShowKnown && AboutTalk.Active && !history && !offerActive;
+            if (!show)
+            {
+                foreach (TextLabel l in knownLabels) l.Enabled = false;
+                return;
+            }
+            if (knownVersion != AboutTalk.factsVersion)
+            {
+                knownVersion = AboutTalk.factsVersion;
+                List<string> lines = AboutTalk.KnownLines() ?? new List<string>();
+                for (int i = 0; i < knownLabels.Count; i++)
+                    knownLabels[i].Text = Txt.Clean(i < lines.Count ? lines[i] : "");
+            }
+            // Right-aligned against the screen edge (widths change with the font settings).
+            for (int k = 0; k < anchoredRight.Count; k++)
+            {
+                int i = knownLabels.IndexOf(anchoredRight[k].Key as TextLabel);
+                if (i >= 0)
+                    anchoredRight[k] = new KeyValuePair<BaseScreenComponent, Vector2>(knownLabels[i], new Vector2(316 - knownLabels[i].TextWidth, KnownY + i * RowH));
+            }
+            foreach (TextLabel l in knownLabels)
+                l.Enabled = !string.IsNullOrEmpty(l.Text);
+        }
+
+        // Player lines are always shown in full (v0.16.1). A row starts at the normal column width; a line that
+        // would need more than two lines there gets a wider row, up to RowMaxWidth (towards the portrait), and
+        // only wraps onto more lines when even that is not enough. Row height leaves room for fonts that draw
+        // taller than the classic glyph height (SDF/replacement fonts), so rows never overlap.
+        const int MaxRowLines = 2;
+        const float RowGap = 4f;
+        const float RowMaxWidth = 160f;
+
+        static void FitRow(TextLabel label, string text)
+        {
+            if (label.Text != text)
+                label.Text = Txt.Clean(text);
+            int w = (int)TopicsRect.width - 2;
+            if (label.MaxWidth != w)
+                label.MaxWidth = w;
+            for (int guard = 0; guard < 40 && label.NumTextLines > MaxRowLines && w < RowMaxWidth - 2; guard++)   // v0.32.4: bounded
+            {
+                w = Mathf.Min(w + 6, (int)RowMaxWidth - 2);
+                label.MaxWidth = w;
+            }
+        }
+
+        // ---------------- Text settings (v0.16.1) ----------------
+        // Text > Font: 0 = leave each label's own font, 1..4 = DFU font slot FONT0000..FONT0003 (font mods
+        // replace these slots, SDF included). Text > FontSize: multiplies every label's own text scale.
+        public static int FontChoice = 0;
+        public static float FontSize = 1f;
+        readonly Dictionary<TextLabel, float> baseScale = new Dictionary<TextLabel, float>();
+        readonly Dictionary<TextLabel, DaggerfallFont> baseFont = new Dictionary<TextLabel, DaggerfallFont>();
+        // v0.41.4: every label is resized (menus too; their row height follows RowH). The font choice applies to all text.
+        readonly HashSet<TextLabel> sizedLabels = new HashSet<TextLabel>();
+        bool fontsChanged;
+        static DaggerfallFont chosenFont;
+        static int chosenFontFor = -1;
+
+        static DaggerfallFont ChosenFont()
+        {
+            if (FontChoice <= 0) return null;
+            if (chosenFontFor != FontChoice)
+            {
+                chosenFontFor = FontChoice;
+                chosenFont = null;
+                try { chosenFont = DaggerfallUI.Instance.GetFont((DaggerfallFont.FontName)Mathf.Clamp(FontChoice - 1, 0, 3)); }
+                catch (Exception e) { Debug.LogWarning("[ConversationMode] Font slot " + (FontChoice - 1) + " not loaded: " + e.Message); }
+            }
+            return chosenFont;
+        }
+
+        void ApplyFont(TextLabel l)
+        {
+            if (l == null) return;
+            float scale;
+            if (!baseScale.TryGetValue(l, out scale))
+            {
+                scale = l.TextScale;
+                baseScale[l] = scale;
+                baseFont[l] = l.Font;
+            }
+            DaggerfallFont f = ChosenFont() ?? baseFont[l];
+            if (f != null && l.Font != f)
+            {
+                l.Font = f;
+                fontsChanged = true;
+            }
+            float want = scale * FontSize;   // v0.41.4: every label, so rows, headers and menus match
+            if (Mathf.Abs(l.TextScale - want) > 0.001f)
+            {
+                l.TextScale = want;
+                fontsChanged = true;
+            }
+        }
+
+        void ApplyFontsUnder(BaseScreenComponent c, int depth)
+        {
+            if (c == null || depth > 8) return;
+            TextLabel l = c as TextLabel;
+            if (l != null) { ApplyFont(l); return; }
+            Panel p = c as Panel;
+            if (p == null) return;
+            foreach (BaseScreenComponent child in p.Components)
+                ApplyFontsUnder(child, depth + 1);
+        }
+
+        void RestoreFonts()
+        {
+            foreach (var kv in baseScale)
+            {
+                if (kv.Key == null) continue;
+                DaggerfallFont f;
+                if (baseFont.TryGetValue(kv.Key, out f) && f != null && kv.Key.Font != f) kv.Key.Font = f;
+                if (Mathf.Abs(kv.Key.TextScale - kv.Value) > 0.001f) kv.Key.TextScale = kv.Value;
+            }
+            baseScale.Clear();
+            baseFont.Clear();
+            sizedLabels.Clear();
+        }
+
+        static float RowWidthFor(TextLabel label)
+        {
+            return Mathf.Max(TopicsRect.width, label.MaxWidth + 2);
+        }
+
+        static float RowHeightFor(TextLabel label)
+        {
+            int lines = Mathf.Max(1, label.NumTextLines);
+            float glyph = label.Font != null ? label.Font.GlyphHeight * label.TextScale : 7f;
+            return Mathf.Max(label.TextHeight, lines * glyph) * 1.25f + 2f;
+        }
+
+        // v0.50.1 (user: rows sometimes clickable but not highlighted): hover from a live hit test of the row's rectangle
+        // against this frame's mouse, not MouseOverComponent. That flag is only set in the component's own Update, so
+        // it lags a frame, is false for a row rebuilt this frame and stays stale on disabled components.
+        bool Over(BaseScreenComponent b)
+        {
+            if (b == null || !b.Enabled) return false;
+            try
+            {
+                Vector2 m = mainPanel != null ? mainPanel.MousePosition : new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
+                if (mainPanel != null && mainPanel.CustomMousePosition == null)
+                    m = new Vector2(InputManager.Instance.MousePosition.x, Screen.height - InputManager.Instance.MousePosition.y);
+                return b.Rectangle.Contains(m);
+            }
+            catch { return b.MouseOverComponent; }
+        }
+
+        // Rows from firstRow down while they fit; the rest are hidden.
+        void LayoutRows()
+        {
+            float y = 0;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                Row r = rows[i];
+                // Labels re-wrap when their scale or font rendering (SDF / replacement fonts) changes, which
+                // happens after they are built: re-limit and re-measure whenever the line count changes.
+                if (r.label.NumTextLines != r.lines)
+                {
+                    FitRow(r.label, r.shown ?? r.full);
+                    r.lines = r.label.NumTextLines;
+                    r.button.Size = new Vector2(RowWidthFor(r.label), RowHeightFor(r.label));
+                }
+                bool show = i >= firstRow && y + r.button.Size.y <= topicHeight;
+                r.button.Enabled = show;
+                if (!show)
+                    continue;
+                r.button.Position = new Vector2(0, y);
+                y += r.button.Size.y + RowGap;
+                bool hover = Over(r.button);
+                r.button.BackgroundColor = hover ? Parchment : Color.clear;
+                r.label.TextColor = hover ? InkOnParchment : (r.grey || WasAsked(r.key)) ? ColAsked : (!SingleClickAsk && RowId(r) == selectedRow && r.kind < 2) ? ColSelected : ColNormal;   // v0.23.19 (user): no yellow for the last clicked row   // v0.23.11 (user): asked = grey even if it was the last one pressed
+                r.label.ShadowPosition = hover ? Vector2.zero : new Vector2(1, 1);
+            }
+            if (!history)
+            {
+                rowsUp.Enabled = firstRow > 0;
+                rowsDown.Enabled = rows.Count > 0 && !rows[rows.Count - 1].button.Enabled;
+            }
+        }
+
+        void ScrollRows(int delta)
+        {
+            if (history)
+            {
+                ScrollHistory(delta);
+                return;
+            }
+            int next = Mathf.Clamp(firstRow + delta, 0, Mathf.Max(0, rows.Count - 1));
+            if (delta > 0 && rows.Count > 0 && rows[rows.Count - 1].button.Enabled)
+                return; // already at the end
+            firstRow = next;
+        }
+
+        // The line the window itself would show for this row: its own UpdateQuestion (so Advanced
+        // Dialogue's custom topics like "Buy an ale" get AD's wording), falling back to TalkManager.
+        string QuestionFor(int index, TalkManager.ListItem item, object toneObj)
+        {
+            try
+            {
+                if (Reflect.HasMethod(window, "UpdateQuestion"))
+                {
+                    Reflect.Invoke(window, "UpdateQuestion", index);
+                    string q = Reflect.Value(window, "currentQuestion");
+                    if (!string.IsNullOrEmpty(q))
+                        return q;
+                }
+                return TalkManager.Instance.GetQuestionText(item, (DaggerfallTalkWindow.TalkTone)toneObj);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        void RowClicked(Row row)
+        {
+            if (row == null)
+                return;
+            if (row.kind == 4 || row.kind == 6 || row.kind == 7)
+            {
+                if (row.act != null) row.act();
+                lastTopicList = null;
+                return;
+            }
+            // v0.39.0: a question asked frees the tone; moving along the path locks it again.
+            askedSinceNav = row.kind <= 1 && (row.item == null || row.item.type == TalkManager.ListItemType.Item);
+            if (row.kind == 5)
+            {
+                orgGroup = row.full;   // v0.38.3: one kind of organisation
+                lastTopicList = null;
+                firstRow = 0;
+                return;
+            }
+            if (row.kind == 2 || row.kind == 3)
+            {
+                if (row.kind == 3 && orgGroup != null && orgGroupCount > 1)
+                    orgGroup = null;          // back to the kinds of organisation
+                else
+                {
+                    orgOpen = row.kind == 2;   // open / close the organisation picker
+                    orgGroup = null;
+                }
+                lastTopicList = null;
+                firstRow = 0;
+                return;
+            }
+            if (row.kind == 1) OtherChoice();
+            if (AskAbout(row))
+                return;
+            int index = row.src;
+            if (index < 0)
+                return;
+            if (!SingleClickAsk && selectedRow != index)
+            {
+                selectedRow = index;
+                topics.SelectIndex(index);
+                return;
+            }
+            OtherChoice();
+            selectedRow = index;
+            topics.SelectIndex(index);   // the window updates its question (and TalkManager's subject) for this row
+            if (row != null && row.raw != null)
+            {
+                // Ask exactly the line that was shown, not a fresh random variant.
+                FieldInfo q = Reflect.Find(window.GetType(), "currentQuestion");
+                List<TalkManager.ListItem> list = lastTopicList as List<TalkManager.ListItem>;
+                FieldInfo tf = Reflect.Find(window.GetType(), "selectedTalkTone");
+                if (list != null && index < list.Count && tf != null)
+                    QuestionFor(index, list[index], tf.GetValue(window));   // restores TalkManager's subject for this row
+                if (q != null)
+                    q.SetValue(window, row.raw);
+
+                // Refusing NPC: brush-off for every question. Advanced Dialogue answers its own topics
+                // (Buy an ale, advice, news, custom dialogue) without TalkManager.GetAnswerText, so the
+                // answer is written here instead of letting the window pick one (which could also cost gold).
+                if (ConversationModeMain.Refused && Reflect.HasMethod(window, "SetQuestionAnswerPairInConversationListbox"))
+                {
+                    string brushOff = TalkPatches.Expand(TalkManager.Instance, ConversationModeMain.RefusalRecord);
+                    Reflect.Invoke(window, "SetQuestionAnswerPairInConversationListbox", row.raw, brushOff);
+                    return;
+                }
+            }
+            object listBefore = Reflect.Field<object>(window, "listCurrentTopics");
+            if (row != null && !ConversationModeMain.Refused)
+                MarkAsked(row.key);
+            Social.AnswerSwallowed = false;
+            topics.UseSelectedItem();
+            if (Social.AnswerSwallowed && row != null)
+                UnmarkAsked(row.key);   // v0.23.14: busted instead of answered -> never asked
+            Social.AnswerSwallowed = false;
+            // Rebuild the rows: the window may have changed wording (AD's "first time" lines) or added topics.
+            lastTopicList = null;
+            keepScroll = Reflect.Field<object>(window, "listCurrentTopics") == listBefore;
+        }
+
+        Button ArrowButton(Button original, Vector2 pos, int delta)
+        {
+            Button b = new Button();
+            b.Position = pos;
+            b.Size = new Vector2(7, 12);
+            b.BackgroundTexture = original.BackgroundTexture;
+            b.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
+            b.OnMouseClick += (s, p) => { UiClick(); ScrollRows(delta); };
+            Add(b);
+            return b;
+        }
+
+        // ---------------- Subtitle ----------------
+        string lastSubtitle;
+        int lastSubtitleIndex = -2;
+        int lastNpcIndex = -1;
+
+        // A Lower (_Low) portrait is chosen by Dynamic Portraits after the window opens. A refusing NPC's greeting
+        // is held back until the portrait has been chosen, then picked to match it (Lower or not) and shown the
+        // frame after (v0.11.21).
+        public static bool PortraitIsLower;
+        bool lowerGreetingDone;
+        bool greetingHeld;
+        int greetingShowFrame = -1;
+        float greetingHoldStart;
+        const float GreetingHoldMax = 0.6f;   // v0.20.6: was 1.0   // seconds; DP without a portrait for this NPC never reports one
+
+        void ResetGreetingHold()
+        {
+            PortraitIsLower = false;
+            lowerGreetingDone = false;
+            greetingHeld = false;
+            greetingShowFrame = -1;
+            greetingHoldStart = Time.realtimeSinceStartup;
+        }
+
+        static Type dpType;
+        static bool DpPortraitChosen()
+        {
+            try
+            {
+                if (dpType == null)
+                    foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+                    {
+                        dpType = a.GetType("DynamicPortraits.DynamicPortraitsMain", false);
+                        if (dpType != null) break;
+                    }
+                Type t = dpType;
+                if (t == null)
+                    return true;
+                PropertyInfo ip = t.GetProperty("Instance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                object inst = ip != null ? ip.GetValue(null, null) : null;
+                if (inst == null)
+                    return true;
+                const BindingFlags I = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                FieldInfo pending = t.GetField("hasPendingRequest", I);
+                FieldInfo anim = t.GetField("activeAnimation", I);
+                if (pending == null || anim == null)
+                    return true;
+                if ((bool)pending.GetValue(inst))
+                    return false;
+                return anim.GetValue(inst) != null;
+            }
+            catch { return true; }
+        }
+
+        static bool DpPending()
+        {
+            try
+            {
+                if (dpType == null) return false;
+                PropertyInfo ip = dpType.GetProperty("Instance", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                object inst = ip != null ? ip.GetValue(null, null) : null;
+                FieldInfo pending = dpType.GetField("hasPendingRequest", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                return inst != null && pending != null && (bool)pending.GetValue(inst);
+            }
+            catch { return false; }
+        }
+
+        void UpdateLowerGreeting()
+        {
+            Texture2D tex = portrait != null ? portrait.BackgroundTexture as Texture2D : null;
+            PortraitIsLower = tex != null && tex.name != null && tex.name.IndexOf("_Low", StringComparison.Ordinal) >= 0;
+            if (lowerGreetingDone)
+            {
+                greetingHeld = Time.frameCount < greetingShowFrame;
+                return;
+            }
+            bool customGreeting = !ConversationModeMain.Refused && RefusalLines.LastGreeting != null;
+            if ((!ConversationModeMain.Refused && !customGreeting) || replies == null)
+            {
+                lowerGreetingDone = true;
+                greetingHeld = false;
+                return;
+            }
+            // v0.20.6 (user: greetings sooner): with Eyes up here on there are no [Lower:] greetings or brush-offs,
+            // so nothing has to wait for Dynamic Portraits' Upper/Lower choice: show the greeting at once.
+            if (Social.Enabled && EyesUpHere.Enabled)
+            {
+                lowerGreetingDone = true;
+                greetingHeld = false;
+                return;
+            }
+            greetingHeld = true;
+            bool chosen = tex != null && (DpPortraitChosen() || (tex.name != null && tex.name.IndexOf('_') >= 0 && !DpPending()));
+            if (!chosen && Time.realtimeSinceStartup - greetingHoldStart < GreetingHoldMax)
+                return;
+            lowerGreetingDone = true;
+            greetingShowFrame = Time.frameCount + 1;
+            if (!PortraitIsLower)
+                return;
+            for (int i = replies.Count - 1; i >= 0; i--)
+            {
+                ListBox.ListItem item = replies.GetItem(i);
+                if (item == null || item.textLabel == null || item.textColor == DaggerfallUI.DaggerfallQuestionTextColor)
+                    continue;
+                if (item.textLabel.Text != (customGreeting ? RefusalLines.LastGreeting : RefusalLines.LastLine))
+                    return;
+                string line = customGreeting
+                    ? RefusalLines.PickGreeting(TalkManager.Instance, RefusalLines.LastGreetingMood, true)
+                    : RefusalLines.Pick(TalkManager.Instance, false);
+                if (!string.IsNullOrEmpty(line))
+                    item.textLabel.Text = Txt.Clean(line);
+                return;
+            }
+        }
+
+        void UpdateSubtitle()
+        {
+            string text = "";
+            for (int i = 0; i < replies.Count; i++)
+            {
+                ListBox.ListItem item = replies.GetItem(i);
+                if (item == null || item.textLabel == null)
+                    continue;
+                // DFU's "modern conversation style" paints a coloured bar behind every reply; drop it.
+                if (item.textLabel.BackgroundColor != Color.clear)
+                    item.textLabel.BackgroundColor = Color.clear;
+                // The subtitle is what the NPC said last (player lines are not subtitled).
+                if (item.textColor != DaggerfallUI.DaggerfallQuestionTextColor)
+                {
+                    text = item.textLabel.Text ?? "";
+                    lastNpcIndex = i;
+                }
+            }
+            if (greetingHeld || ConversationModeMain.SpeechHold)   // v0.24.5: a busted line waits for its turn in the bust sequence
+            {
+                subtitle.Enabled = false;
+                // v0.12.11: the menu belongs to after the greeting, so it is hidden while the greeting waits for
+                // the portrait too (it used to show for a frame or more, then vanish when the line appeared).
+                if (TalkingHidesUI)
+                    StartTalking();
+                return;
+            }
+            subtitle.Enabled = !history && text.Length > 0 && !string.IsNullOrEmpty(speechText);
+            if (lastNpcIndex != lastSubtitleIndex || text != lastSubtitle)
+            {
+                lastSubtitle = text;
+                lastSubtitleIndex = lastNpcIndex;
+                SplitActions(text, out speechText, out actionText);
+                subtitle.Text = Txt.Clean(speechText);
+                actionLabel.Text = Txt.Clean(actionText);
+                talkingChars = text.Length;
+                // v0.20.0: the speech types out in this NPC's own rhythm; an *action* shows first, speech after a beat.
+                string npcKey = null;
+                try { npcKey = Social.NpcKey(TalkManager.Instance); } catch { }
+                subtitle.Begin(npcKey, actionText.Length > 0 ? 0.35f : 0.05f);
+                try { Ejector.OnLineShown(text); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Ejector: " + e.Message); }
+                if (keepMenuNext)
+                {
+                    // v0.32.2: said over the menu; a line still "talking" before it lets the menu back now
+                    keepMenuNext = false;
+                    keepMenuLine = true;
+                    keepMenuUntil = -1f;
+                    if (talking)
+                    {
+                        StopTalking();
+                        SyncRows();
+                        UpdateHistory();
+                        ApplyLeftMenu();
+                    }
+                }
+                else
+                {
+                    keepMenuLine = false;
+                    if (text.Length > 0 && TalkingHidesUI)
+                        StartTalking();
+                }
+            }
+            subtitle.Position = new Vector2(160f - subtitle.TextWidth * 0.5f, SubtitleBottom - subtitle.TextHeight);
+        }
+
+        string speechText = "", actionText = "";
+        static readonly System.Text.RegularExpressions.Regex ActionRx = new System.Text.RegularExpressions.Regex(@"\*([^*]+)\*");
+
+        // v0.19.11: "*slaps you* Keep your eyes to yourself." -> action "slaps you", speech "Keep your eyes...".
+        static void SplitActions(string text, out string speech, out string action)
+        {
+            List<string> acts = new List<string>();
+            foreach (System.Text.RegularExpressions.Match m in ActionRx.Matches(text ?? ""))
+                acts.Add(m.Groups[1].Value.Trim());
+            speech = ActionRx.Replace(text ?? "", " ");
+            speech = System.Text.RegularExpressions.Regex.Replace(speech, @"\s{2,}", " ").Trim();
+            action = string.Join(" ", acts.ToArray());
+            if (action.Length > 0)
+                action = "*" + action + "*";
+        }
+
+        // The action line sits right above the speech (or in its place when the NPC says nothing).
+        void SyncActionLine()
+        {
+            if (actionLabel == null) return;
+            bool show = !history && !greetingHeld && !string.IsNullOrEmpty(actionText)
+                        && (subtitle.Enabled || string.IsNullOrEmpty(speechText)) && (!TalkingHidesUI || talking || offerActive);
+            actionLabel.Enabled = show;
+            if (!show) return;
+            float bottom = string.IsNullOrEmpty(speechText) || !subtitle.Enabled ? SubtitleBottom : subtitle.Position.y - 1f;
+            actionLabel.Position = new Vector2(160f - actionLabel.TextWidth * 0.5f, bottom - actionLabel.TextHeight);
+        }
+
+        void CopyToLogbook()
+        {
+            if (history && historySelected >= 0 && historySelected < replies.Count)
+                replies.SelectIndex(historySelected);
+            else if (replies.Count > 0)
+                replies.SelectIndex(replies.Count - 1);
+            Press(origLogbook);
+        }
+
+        // ---------------- Portrait ----------------
+        void SyncPortrait()
+        {
+            if (portrait == null || mirror == null)
+                return;
+            mirror.Tex = portrait.BackgroundTexture;
+            if (EdgeScan && !solidEdges && CurrentFit() != 0 && mirror.Tex != null && HasSolidEdges(mirror.Tex))
+                solidEdges = true;
+            // DynamicPortraits adds overlay panels (reactions) as children of the portrait panel.
+            int n = 0;
+            foreach (BaseScreenComponent c in portrait.Components)
+            {
+                Panel src = c as Panel;
+                if (src == null || src.BackgroundTexture == null || !src.Enabled)
+                    continue;
+                if (n >= mirrorLayers.Count)
+                {
+                    LitPanel layer = new LitPanel();
+                    layer.Position = Vector2.zero;
+                    layer.Size = mirror.Size;
+                    layer.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
+                    mirror.Components.Add(layer);
+                    mirrorLayers.Add(layer);
+                }
+                mirrorLayers[n].Tex = src.BackgroundTexture;
+                mirrorLayers[n].Enabled = true;
+                n++;
+            }
+            for (int i = n; i < mirrorLayers.Count; i++)
+                mirrorLayers[i].Enabled = false;
+        }
+
+        // ---------------- Restore ----------------
+        public void Restore()
+        {
+            if (topics != null)
+            {
+            }
+            if (mainPanel != null)
+            {
+                if (mirror != null)
+                    mainPanel.Components.Remove(mirror);
+                foreach (BaseScreenComponent c in added)
+                    mainPanel.Components.Remove(c);
+            }
+            if (talking)
+                StopTalking();
+            lastSubtitle = null;
+            lastSubtitleIndex = -2;
+            catBackTitle = null;
+            mirror = null;
+            mirrorLayers.Clear();
+            historyLines.Clear();
+            historyCount = -1;
+            historyArea = null;
+            offerArea = null;
+            offerMeta = null;
+            metaShown = null;
+            offerButtons.Clear();
+            offerActive = false;
+            history = false;
+            historyWasOpen = false;
+            portraitShift = 0f;
+            ConversationModeMain.LookShiftPixels = 0f;
+            anchoredLeft.Clear();
+            anchoredRight.Clear();
+            if (nameLabelRef != null)
+                nameLabelRef.HorizontalAlignment = savedNameAlign;
+            nameLabelRef = null;
+            RestoreFonts();
+            added.Clear();
+            labels.Clear();
+            serviceButtons.Clear();
+            serviceIconLabels.Clear();
+            serviceHover = null;
+            servicesVersion = -1;
+            rows.Clear();
+            topicArea = null;
+            lastTopicList = null;
+            lastTopicCount = -1;
+            for (int i = saved.Count - 1; i >= 0; i--)
+            {
+                Saved s = saved[i];
+                if (s.c == null) continue;
+                s.c.Position = s.pos;
+                s.c.Size = s.size;
+                s.c.Enabled = s.enabled;
+                s.c.BackgroundColor = s.backColor;
+                ListBox lb = s.c as ListBox;
+                if (lb != null)
+                    lb.RectRestrictedRenderArea = new Rect(s.pos, s.size);
+                TextLabel tl = s.c as TextLabel;
+                if (tl != null)
+                    tl.MaxWidth = (int)s.size.x;
+            }
+            saved.Clear();
+            mainPanel = null;
+        }
+
+        // ---------------- Helpers ----------------
+        T F<T>(string name) where T : class
+        {
+            return Reflect.Field<T>(window, name);
+        }
+
+        void Save(BaseScreenComponent c)
+        {
+            saved.Add(new Saved { c = c, pos = c.Position, size = c.Size, enabled = c.Enabled, backColor = c.BackgroundColor });
+        }
+
+        void Move(BaseScreenComponent c, Vector2 pos, Vector2? size)
+        {
+            Save(c);
+            c.Position = pos;
+            if (size.HasValue)
+                c.Size = size.Value;
+        }
+
+        void MoveList(ListBox lb, Vector2 pos, Vector2 size)
+        {
+            Move(lb, pos, size);
+            lb.RectRestrictedRenderArea = new Rect(pos, size);
+        }
+
+        void Hide(BaseScreenComponent c)
+        {
+            if (c == null) return;
+            Save(c);
+            c.Enabled = false;
+        }
+
+        Button Park(string field)
+        {
+            Button b = F<Button>(field);
+            Move(b, new Vector2(-1000, -1000), null);
+            return b;
+        }
+
+        static void Press(Button b)
+        {
+            if (b != null)
+                b.TriggerMouseClick();
+        }
+
+        void Add(BaseScreenComponent c)
+        {
+            mainPanel.Components.Add(c);
+            added.Add(c);
+        }
+
+        TextLabel Label(string text, Vector2 pos, Color color)
+        {
+            TextLabel l = new TextLabel();
+            l.Text = Txt.Clean(text);
+            l.Position = pos;
+            l.TextColor = color;
+            l.ShadowPosition = new Vector2(1, 1);
+            l.ShadowColor = new Color(0, 0, 0, 0.8f);
+            Add(l);
+            return l;
+        }
+
+        // v0.18.1: the game's button click sound (SoundClips.ButtonClick) on the mod's own clickable text and buttons.
+        // Debounced so a vanilla/AD handler that also clicks in the same moment doesn't double it.
+        static float lastClick = -1f;
+        public static void UiClick()
+        {
+            if (Time.realtimeSinceStartup - lastClick < 0.08f) return;
+            lastClick = Time.realtimeSinceStartup;
+            try { DaggerfallUI.Instance.PlayOneShot(DaggerfallWorkshop.SoundClips.ButtonClick); } catch { }
+        }
+
+        readonly Dictionary<Button, Action> buttonActs = new Dictionary<Button, Action>();   // v0.43.2: menu rows reuse them
+        Button OwnButton(string text, float x, float y, float w, Action onClick)
+        {
+            Button b = new Button();
+            b.Position = new Vector2(x, y);
+            b.Size = new Vector2(w, RowH);
+            b.BackgroundColor = Color.clear;
+            b.OnMouseClick += (s, p) => { UiClick(); onClick(); };
+            buttonActs[b] = onClick;
+            TextLabel l = new TextLabel();
+            l.Text = Txt.Clean(text);
+            l.Position = new Vector2(0, 1);
+            l.ShadowPosition = new Vector2(1, 1);
+            l.ShadowColor = new Color(0, 0, 0, 0.8f);
+            l.TextColor = ColNormal;
+            b.Components.Add(l);
+            if (w <= 0)
+                b.Size = new Vector2(l.TextWidth + 2, RowH);
+            labels[b] = l;
+            Add(b);
+            return b;
+        }
+
+        void Paint(Button b, bool selected)
+        {
+            TextLabel l;
+            if (b == null || !labels.TryGetValue(b, out l))
+                return;
+            if (Over(b))
+                l.TextColor = ColHover;
+            else
+                l.TextColor = selected ? ColSelected : ColNormal;
+        }
+    }
+
+    // Reflection that reads the most-derived declaration of a field. Advanced Dialogue redeclares every
+    // protected field of DaggerfallTalkWindow, so the base declaration holds a dead copy.
+    public static class Reflect
+    {
+        // v0.21.3: cached per type, then per name (no key string built on every call: this runs several times a frame).
+        static readonly Dictionary<Type, Dictionary<string, FieldInfo>> cache = new Dictionary<Type, Dictionary<string, FieldInfo>>();
+        const BindingFlags Flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+
+        public static FieldInfo Find(Type rt, string name)
+        {
+            Dictionary<string, FieldInfo> byName;
+            if (!cache.TryGetValue(rt, out byName))
+            {
+                byName = new Dictionary<string, FieldInfo>();
+                cache[rt] = byName;
+            }
+            FieldInfo fi;
+            if (byName.TryGetValue(name, out fi))
+                return fi;
+            for (Type t = rt; t != null && fi == null; t = t.BaseType)
+            {
+                fi = t.GetField(name, Flags);
+                if (t == typeof(DaggerfallTalkWindow))
+                    break;
+            }
+            byName[name] = fi;
+            return fi;
+        }
+
+        public static T Field<T>(object obj, string name) where T : class
+        {
+            FieldInfo fi = Find(obj.GetType(), name);
+            return fi != null ? fi.GetValue(obj) as T : null;
+        }
+
+        public static string Value(object obj, string name)
+        {
+            FieldInfo fi = Find(obj.GetType(), name);
+            if (fi == null) return null;
+            object v = fi.GetValue(obj);
+            return v != null ? v.ToString() : null;
+        }
+
+        public static bool DerivedDeclares(Type rt, string name)
+        {
+            for (Type t = rt; t != null && t != typeof(DaggerfallTalkWindow); t = t.BaseType)
+                if (t.GetField(name, Flags) != null)
+                    return true;
+            return false;
+        }
+
+        public static bool HasMethod(object obj, string method)
+        {
+            for (Type t = obj.GetType(); t != null; t = t.BaseType)
+                if (t.GetMethod(method, Flags) != null)
+                    return true;
+            return false;
+        }
+
+        public static object Invoke(object obj, string method, params object[] args)
+        {
+            for (Type t = obj.GetType(); t != null; t = t.BaseType)
+            {
+                MethodInfo mi = t.GetMethod(method, Flags);
+                if (mi != null)
+                    return mi.Invoke(obj, args);
+            }
+            return null;
+        }
+    }
+
+    // v0.23.7 (user: "You're" showed as "You?re"): Daggerfall's fonts have no typographic quotes/dashes, so
+    // missing glyphs drew as '?'. Every text the conversation shows goes through Clean (AD, vanilla, our lines).
+    public static class Txt
+    {
+        // v0.24.4 (user): text in the conversation UI is never all caps (DFU's service labels, some mod topics
+        // and popup texts are). An all-caps string becomes sentence case; mixed-case text is left alone.
+        public static string NoCaps(string s)
+        {
+            int upper = 0;
+            foreach (char c in s)
+            {
+                if (char.IsLower(c)) return s;
+                if (char.IsUpper(c)) upper++;
+            }
+            if (upper < 2) return s;
+            char[] a = s.ToLowerInvariant().ToCharArray();
+            bool start = true;
+            for (int i = 0; i < a.Length; i++)
+            {
+                char c = a[i];
+                if (char.IsLetter(c))
+                {
+                    bool word = (i == 0 || !char.IsLetter(a[i - 1])) && (i + 1 >= a.Length || !char.IsLetter(a[i + 1]));
+                    if (start || (c == 'i' && word)) a[i] = char.ToUpperInvariant(c);
+                    start = false;
+                }
+                else if (c == '.' || c == '!' || c == '?' || c == '\n')
+                    start = true;
+            }
+            return new string(a);
+        }
+
+        public static string Clean(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return s;
+            s = NoCaps(s);
+            bool any = false;
+            foreach (char c in s) if (c > 126) { any = true; break; }
+            if (!any) return s;
+            var b = new System.Text.StringBuilder(s.Length);
+            foreach (char c in s)
+            {
+                switch (c)
+                {
+                    case '\u2018': case '\u2019': case '\u201A': case '\u201B': case '\u2032': case '\u00B4': case '\u0060': b.Append('\''); break;
+                    case '\u201C': case '\u201D': case '\u201E': case '\u201F': case '\u2033': case '\u00AB': case '\u00BB': b.Append('"'); break;
+                    case '\u2013': case '\u2014': case '\u2015': case '\u2212': b.Append('-'); break;
+                    case '\u2026': b.Append("..."); break;
+                    case '\u00A0': case '\u2009': case '\u200A': case '\u2002': case '\u2003': b.Append(' '); break;
+                    case '\u200B': case '\uFEFF': break;
+                    default: b.Append(c); break;
+                }
+            }
+            return b.ToString();
+        }
+    }
+}

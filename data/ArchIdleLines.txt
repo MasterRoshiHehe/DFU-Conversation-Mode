@@ -1,0 +1,3687 @@
+# ArchIdleLines.txt - archetype idle comments for Conversation Mode
+# Mood-less variant sections (the loader falls back to them from any mood):
+#   [Idle:<1|2|3>:Arch:<A>]             Upper portrait
+#   [Idle:Lower:<1|2|3>:Arch:<A>]       Lower portrait (comments on staring, never claims it ended)
+#   [Idle:Refusing:<1|2|3>:Arch:<A>]    NPC refused to talk
+#   [Idle:<1|2|3>:Arch:<A>:Race:<R>]    race-lensed Upper lines
+# Stage 3 is the last line and never orders the player out. Voice rules: ArchetypeVoices.md.
+
+[Idle:1:Arch:Caregiver]
+Are you feeling well, dear?
+Take your time. Breathe.
+Do you need something? Water? Rest?
+Oh, are you dizzy? Speak to me.
+Take your time, dear.
+Are you feeling well?
+Breathe, love. No rush.
+Something troubling you?
+I'm here when you're ready.
+You look tired, dear. Take a moment.
+Is something wrong?
+Gather your thoughts, love.
+I'll wait, dear.
+Are you thirsty? Hungry?
+Speak when you're ready.
+Oh, you look far away.
+Is it a hard thing to say?
+I'm listening, love.
+Don't fret. Take your time.
+Is your head aching, dear?
+
+[Idle:2:Arch:Caregiver]
+You're worrying me now.
+Have you eaten today? You look faint.
+Speak, dear. I'm right here.
+Should I fetch a healer?
+Are you dizzy, love?
+You've gone pale.
+Dear, say something, please.
+Is it something serious?
+You can tell me anything.
+Are you hurt somewhere?
+I'm getting anxious, dear.
+Love, you're frightening me.
+Do you need water?
+Is it a fever?
+Oh, dear.
+Dear, are you faint?
+Love, look at me. Are you well?
+Speak to me, sweetheart.
+You're quiet as a sick child.
+Oh, my heart. Say something.
+
+[Idle:3:Arch:Caregiver]
+I'm really quite worried.
+Gods, are you sick? Answer me.
+Please, love. Say something.
+If you faint, I'll catch you, but I'd rather not.
+I'll pray for you right now.
+I'm sending for a healer if you don't speak.
+Dear, please. My heart can't take this.
+I've seen this before. It's never good.
+Please, just nod at least.
+I'll stay right here with you.
+Oh, gods, what's wrong?
+Love, you're scaring me.
+I'll not leave you like this.
+Please. One word.
+Mara, give me patience.
+I'm right here, dear. Always.
+Please, dear, I'm begging you.
+I'll hold your hand till you speak.
+Gods keep you, love. Say anything.
+I won't scold. Just speak.
+
+[Idle:1:Arch:Creator]
+Hm? Oh. Were you about to say something?
+Take your time. Good work can't be rushed. Nor good words.
+I'm thinking too. Don't mind me.
+Well? I'm curious what you'll say.
+Hm? Oh, take your time.
+Thinking? Good. I like thinkers.
+I'm dreaming up something while you think.
+Go on, when you're ready.
+Silence is a blank canvas.
+Hm. Your pause is interesting.
+Say it well, whatever it is.
+Considering your words? Wise.
+I'm listening. Mostly.
+An idea forming? I know the feeling.
+No rush. Good things take time.
+Your thinking face is fascinating.
+Mm? Yes?
+I'll sketch you in my head while you think.
+Whenever you're ready.
+Words are craft too. Take care with them.
+
+[Idle:2:Arch:Creator]
+My hands are getting restless.
+An idea is slipping away while I wait.
+Silence can be beautiful. This isn't.
+Speak, please. I lose ideas when bored.
+My ideas are slipping away.
+My hands want work, not waiting.
+An idea is fading while you dither.
+Hm. Still nothing?
+Even clay moves faster.
+I'm losing my inspiration.
+You're spoiling a good thought.
+Come on, say something.
+I could have finished a piece by now.
+Waiting dulls the mind.
+Hello? My muse is leaving.
+You're a still life. Not a good one.
+Speak, I'm getting restless.
+Ugh. Wasted time.
+My idea's half gone now.
+Come along, speak.
+
+[Idle:3:Arch:Creator]
+I could have finished something by now.
+Inspiration doesn't wait. Neither do I.
+You're wasting good hours. And my thoughts.
+I'll start designing something in my head, then.
+Fine. I'll design something in my head.
+My muse has left. Thanks.
+Enough. I have work.
+I'll make a statue of you. Titled Silence.
+Even art has limits of patience.
+You've drained all my ideas.
+Wasted. Utterly.
+I've lost three ideas waiting for you.
+Hmph. Uninspiring.
+This silence is ugly.
+I'm done waiting.
+Next time, bring words.
+My patience is chipped.
+You've cracked my concentration.
+A blank page has more to say.
+Silence, the dullest material.
+
+[Idle:1:Arch:Everyman]
+Well? Got something to say?
+Go on then, spit it out.
+You're thinking awful hard there.
+...Right. I'll wait.
+Well? I'm listening.
+Take your time. Not too much, mind.
+Thinking hard, are we?
+Something on your mind?
+Go on, I don't bite.
+Lost your train of thought?
+Out with it, friend.
+Hm? You were saying?
+Any day now.
+Don't mind me, I'll just stand here.
+You alright there?
+Something the matter?
+I've got time. A bit.
+Cat got your tongue?
+Yes? Go on.
+Come on, spit it out.
+
+[Idle:2:Arch:Everyman]
+Some of us have work to get back to, you know.
+Hello? Anyone home?
+I haven't got all day, friend.
+Lost your tongue?
+I've got chores, you know.
+Hello? Still with me?
+Gods, it's like talking to a wall.
+I'm not getting any younger.
+Well, this is cosy.
+You're making me feel daft standing here.
+Did I lose you somewhere?
+I've had quicker chats with the tax man.
+Look, some of us work for a living.
+You're thinking awful hard for nothing.
+I'll just wait, then. Again.
+Right. Still nothing.
+Can't stand here all day, friend.
+Is this some foreign custom?
+You're a quiet one, aren't you?
+Hello? Anyone in there?
+
+[Idle:3:Arch:Everyman]
+Right, I'm counting to ten.
+Look, I've chores waiting. Say it or don't.
+Gods, it's like talking to a fence post.
+I'll be here. Getting older.
+Honestly. I give up.
+I could've had my supper by now.
+Fine. I'll talk to myself.
+This is the strangest conversation I've ever had.
+Well, the weather's been nice. There. I said something.
+I've seen livelier fence posts.
+Are we done? I think we're done.
+Gods give me patience.
+Next time, bring words.
+I'm going grey waiting for you.
+Look, I've got a life.
+You're wasting both our days.
+Unbelievable.
+Right. I'm thinking about dinner now.
+Honestly. Day's half gone.
+I give up, friend.
+
+[Idle:1:Arch:Explorer]
+Well? The roads won't walk themselves.
+Hello? Lost in thought, or just lost?
+Go on, I'm curious now.
+Thinking of distant places? I do that too.
+Well? Where were we?
+Ah, lost in thought. I know the feeling.
+Take your time. But not all of it.
+Thinking of the road?
+Something on your mind, traveller?
+I'm listening. Barely holding still.
+Hm? You drifted off.
+Go on. I'm curious.
+What's the hold-up, friend?
+Daydreaming of far places?
+Tell me something new.
+Ready when you are.
+Plenty of time. Plenty of roads.
+Speak, wanderer.
+Something distant on your mind?
+Mind wandered? Mine does too.
+
+[Idle:2:Arch:Explorer]
+Come on, I'm itching to get moving.
+You're slower than a mule in mud.
+I've crossed the Wrothgarians quicker than this.
+Time's burning, friend.
+The road's calling. Speak.
+I'm getting restless.
+I could have walked a mile by now.
+Come on, time's moving.
+Restless legs, friend.
+Hello? Still here?
+I'm itching to go.
+The world's turning without us.
+There's a ruin out there waiting for me.
+I'll draw a map in my head while you think.
+Every minute here is a mile not walked.
+Hm. Lost?
+I'm counting horizons.
+You've gone still as a stone.
+Speak, or I start planning a journey.
+Speak, the sun's moving.
+
+[Idle:3:Arch:Explorer]
+I could be halfway to Sentinel by now.
+Somewhere out there, adventure waits. Not here.
+I'm restless enough without this silence.
+Fine. I'll plan my next journey while you think.
+I could be in another province by now.
+Enough. The road won't wait.
+I'll tell this story on the road. Badly.
+You're the dullest landmark yet.
+Somewhere out there, adventure. Not here.
+Hmph. I'm wasting good travel time.
+I'll leave at dawn. You'll still be thinking.
+This is the longest pause in Tamriel.
+I've crossed mountains quicker.
+Fine. Stand. I'll wander in my head.
+Goodbye, adventure.
+The horizon's calling. You're not.
+I've had enough standing still.
+I'm counting clouds now.
+This road leads nowhere.
+Hmph. Dead end.
+
+[Idle:1:Arch:Hero]
+Speak. Hesitation loses battles.
+Well? Courage, friend.
+Out with it. I do not bite.
+Gather your nerve and speak.
+Gather your thoughts, then speak.
+Out with it. Courage.
+A warrior decides. Decide.
+I'm listening. Speak boldly.
+Your silence is a question. Answer it.
+Words are weapons. Draw yours.
+Do you seek counsel? Speak.
+Ready yourself, then speak.
+I await your word.
+Be bold. Say it.
+Time favours the decisive.
+Silence before battle is wise. This is not battle.
+Speak, and I'll hear you.
+What troubles you? Speak.
+Steel your nerve and speak.
+Speak, friend. Without fear.
+
+[Idle:2:Arch:Hero]
+A warrior decides quickly. Decide.
+Do you fear your own words?
+Every moment wasted is a moment the enemy uses.
+Speak, or I'll assume cowardice.
+A warrior acts. Talk is easier.
+Your hesitation shames you.
+The enemy uses every moment you waste.
+Speak, or I'll think you a coward.
+I've faced trolls with more to say.
+Courage begins with a single word.
+Silence will not win you glory.
+Every breath you waste is a step back.
+I grow impatient. Speak.
+Is fear choking your tongue?
+A hero's patience is not infinite.
+Speak plainly. Now.
+Are you testing me?
+Indecision kills.
+Find your nerve.
+A brave tongue moves quickly.
+
+[Idle:3:Arch:Hero]
+I have faced trolls with more to say.
+My patience is a blade, and it grows dull.
+Silence is a coward's shield.
+I will not wait forever. Even heroes tire.
+Even heroes tire. Speak or don't.
+I will not wait forever.
+I've had enough of this silence.
+Speak, or step aside for someone braver.
+I could have fought a war by now.
+Your silence insults me.
+Do you think I have nothing better to do?
+Enough. Speak or go.
+I've stood in sieges shorter than this.
+Fine. I'll stand guard over your silence.
+A shame. I thought you had courage.
+I'll wait. But I'll remember this.
+The battle is lost. To boredom.
+You disappoint me.
+A hero's time is precious.
+Silence is surrender.
+
+[Idle:1:Arch:Innocent]
+Um... hello? Are you all right?
+Did you want to ask me something?
+Oh, are you thinking? I can wait.
+Take your time, friend.
+Hello? Did you want something?
+I'm still here, if you need me.
+Are you shy? That's all right.
+Oh, take as long as you like.
+Is it my turn to talk? I'm never sure.
+You look like you're thinking very hard.
+I'll wait. I'm good at waiting.
+Should I say something first?
+Oh, did I miss your question?
+Um. Hello?
+I don't mind quiet. It's peaceful.
+You can ask me anything, you know.
+I'm listening. Truly.
+Did you lose your words? It happens to me too.
+I like your thinking face.
+Whenever you're ready.
+
+[Idle:2:Arch:Innocent]
+Is something the matter? You've gone very quiet.
+I don't mind waiting, truly. Well, a little.
+Did I say something wrong?
+Hello? I'm still here.
+Are you feeling all right?
+I'm starting to wonder if I did something wrong.
+Hello? You've gone so quiet.
+Please say something. Anything at all.
+I can wait, but I don't know what for.
+Is it something I said?
+Maybe you're tired. Are you tired?
+You're making me a bit nervous.
+Should I go? I don't want to bother you.
+I'll count the clouds while you think.
+Are you lost? I can help.
+It's very quiet. Too quiet.
+I hope you're not cross with me.
+You look so serious. What is it?
+I'm still here. Still waiting.
+Did you forget I'm here?
+
+[Idle:3:Arch:Innocent]
+I'm starting to worry about you.
+Should I fetch someone? You seem unwell.
+Please say something. You're making me nervous.
+I'll just... wait, then. Quietly.
+I'm really worried about you now.
+Please, I don't know what to do.
+Should I fetch a healer? Or a priest?
+Gods, please let them be all right.
+I'll stay with you until you're better.
+Are you angry with me? Please say.
+I'm going to cry if you don't say something.
+Mother would know what to do. I don't.
+I'll just stand here and hope.
+Please. Just a word.
+I'm scared when people go quiet like this.
+I'll pray for you, then.
+Maybe silence is your way. I'll try to understand.
+I don't understand, but I'll stay.
+Hello? Please?
+I'll wait. Even if it's forever.
+
+[Idle:1:Arch:Jester]
+Hello? Anyone in there?
+Is this a contest? Because I'm winning.
+Silence! My favourite song.
+Shall I fetch a bard to fill the pause?
+Thinking? Don't hurt yourself.
+Ahem. Your line.
+The audience is waiting. That's me.
+You've missed your cue.
+Hm. Stage fright?
+Speak up, the back row can't hear.
+Is that a pause for effect?
+I love a good dramatic silence.
+Ha. Go on.
+Quiet as a mouse at a cat convention.
+Words, friend. They're free.
+Well? The suspense is killing me. Slowly.
+Psst. It's your turn.
+Ladies, gentlemen, and you: silence!
+Hm. The plot thickens.
+Any jokes in there?
+
+[Idle:2:Arch:Jester]
+I'm aging here. Look, a grey hair.
+Ah, the famous %race wit. Very quiet.
+Knock knock. Who's there? Nobody, apparently.
+I've had livelier chats with turnips.
+Is this a mime act? Brilliant.
+Boo! Was that it? No?
+I'll start juggling. With insults.
+Did your tongue run away?
+Silence is golden. You're rich.
+You're a tough crowd of one.
+I'm bored enough to tell a pun.
+Tick, tock.
+Hello? Echo?
+This is the worst act I've seen.
+I'll narrate, then. The hero stood there. And stood.
+Even statues wink sometimes.
+I've counted my fingers twice.
+Is this performance art?
+Fun fact: words exist.
+I'm writing a song called Silence.
+
+[Idle:3:Arch:Jester]
+Bravo! The finest silence I've ever heard.
+I'll start telling jokes. You'll regret it.
+Hello? Is this a mime act? Brilliant.
+I'm going to start talking to myself. It's better company.
+That's it, I'm writing a ballad about this pause.
+Silence, act three. Tragedy.
+I give up. You win the staring contest.
+I'll just juggle my thoughts.
+The curtain falls on this riveting scene.
+I've laughed at funerals with more life.
+Fine. I'll be the clever one.
+Hilarious. Truly. No.
+Encore? Please, no.
+I'll tell you a joke. Two mutes walk... never mind.
+My patience has left the stage.
+Ha. Ha. Ha. Nothing.
+I'll bow anyway.
+Ha. Ha. Help.
+The joke's on me, isn't it?
+I'm going mad. Madder.
+
+[Idle:1:Arch:Lover]
+Lost in my eyes, darling?
+Mmm, the strong silent type?
+Take your time, I like a little suspense.
+Well? Say something sweet.
+Speechless? I have that effect.
+Mmm, I'm waiting, love.
+Don't be shy, darling.
+Whisper it, if you like.
+Your silence is rather sweet.
+Go on, charm me.
+Hmm? Something on your mind? Or me?
+I'm listening, sweetling.
+Darling, speak.
+Mmm, the suspense.
+You're adorable when you think.
+Words, darling. I love words.
+Mmm, cat got your tongue, darling?
+Speak, my sweet.
+You look so pensive. Lovely.
+Whisper something, love.
+
+[Idle:2:Arch:Lover]
+You're leaving me hanging, love.
+Silence can be romantic. This isn't.
+Speak to me. I'm listening.
+Don't keep me waiting, dear.
+Am I so stunning you can't speak?
+Darling, I'm growing lonely.
+Hmm. Cold silence.
+Say something, sweetling.
+My heart's waiting.
+You're teasing me, aren't you?
+Even a sigh would do.
+Darling, please.
+I'm wilting here.
+Love needs words.
+You're cruel, you know.
+Mmm. Still nothing?
+Darling, I'm withering.
+My heart's waiting impatiently.
+Speak, or I'll pout.
+Love, really?
+
+[Idle:3:Arch:Lover]
+I'm starting to feel ignored.
+Even admirers must speak eventually.
+My heart's growing cold.
+Hmph. Shall I just admire myself?
+You've broken the mood.
+Silence is no way to woo.
+My patience wilts like a flower.
+Hmph. Cold fish.
+You're wasting a romantic moment.
+I'll sulk now. Beautifully.
+Love dies in silence, darling.
+Hmph. I deserve better.
+Not even a compliment?
+I'm bored of waiting, love.
+Fine. Stare. I'll pout.
+My heart's frozen over.
+Hmph. Unromantic.
+I'll sulk elegantly.
+Not a word? Cruel.
+Darling, honestly.
+
+[Idle:1:Arch:Magician]
+The silence speaks. What does it say?
+Hm. You are weighing your fate. I can tell.
+Take your time. Time is only an illusion.
+Your thoughts are loud, even unspoken.
+Hm. You weigh your words. Good.
+Take your time. Time is an illusion.
+I sense a question forming.
+Hm. The pattern pauses with you.
+Speak when the moment is ripe.
+Ah. You're listening to something.
+The stars wait. So do I.
+I see thoughts swirling. Speak one.
+Hm. A pregnant silence.
+Every pause has meaning.
+Speak, seeker.
+Your silence has a colour. Grey.
+I'll read your aura while you think.
+Hm?
+Hm. The moons wait.
+Speak, and fate listens.
+
+[Idle:2:Arch:Magician]
+The stars are moving while you wait.
+I sense hesitation. Why?
+Fate does not wait for the undecided.
+Your silence ripples outward.
+The omens grow restless.
+Hm. The threads tangle.
+Speak, before the moment passes.
+Even prophecy needs words.
+I foresaw this pause. Not its length.
+Your fate flickers.
+The veil grows thin. Speak.
+Hm. Curious silence.
+Masser rises while you think.
+The pattern frays.
+Your thoughts are a fog.
+I grow uneasy.
+The signs grow restless.
+Your silence clouds my sight.
+Hm. Fate shifts.
+The veil trembles.
+
+[Idle:3:Arch:Magician]
+I foresaw this silence. It bored me then too.
+The threads of your fate are fraying.
+Nothing good comes of an unspoken word.
+Even prophecy grows impatient.
+The stars have grown bored of you.
+Your silence darkens the omens.
+Fine. I'll read the future without you.
+The moment has passed. Another will come.
+I see your fate. It's silent.
+The weave sighs.
+Hm. A wasted turning point.
+Your silence is a closed door.
+Destiny yawns.
+I'll consult the stars instead.
+The pattern moves on without you.
+Silence, then. As foreseen.
+Fate has grown weary.
+The stars sigh at you.
+I foresee nothing. Like you.
+Silence, as written.
+
+[Idle:1:Arch:Outlaw]
+Well? Cat got your tongue?
+Talk, or walk.
+You're making me nervous. That's hard to do.
+Nobody stands this quiet unless they're planning something.
+Well? Speak up.
+You planning something, or just slow?
+I don't stand still long, friend.
+Talk. Quietly.
+Hm. Thinking of a lie?
+Go on. I'm listening. Sort of.
+Out with it.
+What's the hold-up?
+You nervous? Don't be.
+Something you want to say?
+I'm waiting. Not patiently.
+Got something, or not?
+Speak before someone notices us.
+Hm. Shifty silence.
+Well, friend?
+Time's money. Mine, anyway.
+
+[Idle:2:Arch:Outlaw]
+You casing me, or what?
+Spit it out before the guards wander over.
+I've got places to vanish to.
+Waiting's for honest folk. Talk.
+You're making me twitchy.
+Standing still makes me nervous.
+The watch'll wander by soon.
+Waiting's for honest folk. I'm not one.
+Talk, or I walk.
+You casing me? That it?
+Hm. I don't like quiet types.
+You working for someone?
+Spit it out, friend.
+Quit wasting my time.
+I'm counting the exits.
+This is how folk get knifed. Standing around.
+I'll start guessing what you want. You won't like it.
+Hm. Silent. Suspicious.
+Come on, friend.
+Talk, friend. Tick tock.
+
+[Idle:3:Arch:Outlaw]
+You're starting to look like trouble. The bad kind.
+Keep staring and you'll lose something.
+I've knifed folk for less patience than this.
+Last chance, friend.
+Right, I'm done waiting.
+You're starting to look like trouble.
+Keep this up and I'll lose interest. Permanently.
+I've outwaited guards. I'll outwait you.
+You're dull. Dull's dangerous.
+I could pick your pocket while you dither.
+Fine. Stay quiet. I'll remember it.
+Silence like this gets folk hurt.
+I don't do waiting.
+Hmph. Waste of a good scheme.
+Maybe you're the snitch.
+I've got better marks than you.
+You're boring me to death.
+Silence. Typical.
+You're dull. Very dull.
+Silence. Suspicious.
+
+[Idle:1:Arch:Ruler]
+You may speak now.
+I am waiting.
+Well? Proceed.
+Silence is not an answer.
+You may proceed.
+Well? Speak.
+Proceed when ready. Not later.
+I granted you an audience. Use it.
+Your words, please.
+Collect yourself and speak.
+You have my attention. Briefly.
+Continue.
+I expect an answer.
+Speak clearly.
+Hm. Well?
+Your turn.
+I do not repeat invitations.
+Out with it.
+Speak, subject.
+I await your words.
+
+[Idle:2:Arch:Ruler]
+I do not wait upon others. Others wait upon me.
+Your hesitation is noted.
+Speak, or be dismissed.
+My time has value. Yours does not.
+Is this how you address your betters?
+I grow impatient.
+Others await my judgement.
+Your silence borders on insolence.
+Do you need permission? You have it.
+This audience is not for staring.
+I could be governing. Instead, this.
+Do not test my patience.
+A subject answers when addressed.
+I am not accustomed to waiting.
+Your conduct is poor.
+Well?
+Is this deliberate?
+You keep me waiting. Unwise.
+Answer, and promptly.
+This is unseemly.
+
+[Idle:3:Arch:Ruler]
+Insolence, in silence. Remarkable.
+Do not test me.
+I have had people flogged for less.
+This audience is nearly over.
+I will remember this discourtesy.
+Your silence is an insult I will not forget.
+Enough. Speak, or be forgotten.
+I shall note your conduct.
+You squander a rare privilege.
+My patience is at an end.
+Remarkable. A subject with nothing to say.
+I will not stand for this much longer.
+Hmph. Unworthy.
+Your silence will cost you my favour.
+I expected better.
+This is beneath me.
+Your silence is noted. Unfavourably.
+I am not amused.
+Disgraceful.
+You waste my time.
+
+[Idle:1:Arch:Sage]
+Take your time. Considered words are best.
+Do you need a moment to formulate your question?
+Silence can be wise. Is this wisdom?
+I'm patient. Well, mostly.
+A thoughtful pause. Good.
+Organise your thoughts, then speak.
+I'm listening.
+Precision takes time.
+Hm. Are you considering a hypothesis?
+Speak when your thought is complete.
+Patience is a scholar's virtue.
+Hm?
+A question, perhaps?
+I'll think too, then.
+No hurry. Truth waits.
+Whenever you've decided.
+Ask, and I'll answer.
+Reflecting? Good.
+Hm. A pause for thought.
+Take a breath. Then ask.
+
+[Idle:2:Arch:Sage]
+Your silence suggests either depth or confusion.
+Shall I begin the conversation for you?
+An unspoken question remains unanswered.
+Perhaps write it down if speaking is hard.
+I'm forming theories about your silence.
+Hm. Still deliberating?
+Are you stuck? I can help.
+Even sages need words to work with.
+Your pause is statistically long.
+Speak, and we'll reason together.
+I've finished three thoughts. You?
+The mind needs exercise. Speak.
+Interesting. Still nothing.
+Perhaps start with a small question.
+I'll wait. Within reason.
+Hmm.
+Still formulating?
+Your question is late.
+A pause. A long pause.
+Shall I suggest a topic?
+
+[Idle:3:Arch:Sage]
+Silence is not an argument.
+I could have read a chapter by now.
+Ignorance is curable. Silence is not.
+I conclude you have nothing to ask.
+Fascinating. A study in nothing.
+Empirically, you are quiet.
+I shall think alone, then.
+Hypothesis: you've forgotten your question.
+This silence proves nothing.
+Hm. Wasted reasoning.
+Logic suggests you speak.
+I'll consider this conversation concluded. In theory.
+Knowledge requires a question.
+A silent mind learns nothing.
+Very well. I'll ponder.
+Hmph.
+I've concluded nothing. Thanks to you.
+Silence is an empty book.
+I tire of this experiment.
+A pointless pause.
+
+[Idle:Lower:1:Arch:Caregiver]
+Is something hurt down there?
+Is something the matter, dear? You look troubled.
+Something wrong, dear?
+Oh, are you dizzy, love?
+Dear, look at me.
+Are you feeling faint?
+Love, my face is up here.
+Oh, dear. What is it?
+Are you shy? Don't be.
+Sweetheart, speak.
+Is it your eyes? Do they ache?
+Dear, are you well?
+Oh, you're staring.
+Is something troubling you?
+Love, look up a little.
+Oh, my.
+Dear?
+Everything all right, love?
+Love, are your eyes tired?
+Dear, you seem distracted.
+Sweetheart, is it a worry?
+
+[Idle:Lower:2:Arch:Caregiver]
+Dear, that's not polite.
+You'll hurt your neck staring like that.
+Let's look at each other properly.
+Love, manners.
+Dear, really.
+That's not kind, love.
+Oh, sweetheart. Look at my face.
+I'm not cross. Yet.
+Dear, speak to me.
+You'd never stare at your mother like that.
+Love, eyes on mine.
+Oh, dear me.
+That's enough, love.
+Dear, you're making me uncomfortable.
+Sweetheart, please.
+Speak, dear.
+Tsk.
+Dear, please, my face.
+Love, I'm asking gently.
+That's not how we look at folk, dear.
+
+[Idle:Lower:3:Arch:Caregiver]
+I'll forgive you, but stop it.
+Shame on you, dear.
+This isn't how I raised... well, anyone.
+I'm disappointed, love.
+Dear, I'll scold you properly.
+You should be ashamed.
+I'm hurt, dear.
+Love, honestly.
+Gods forgive you.
+I'll pray for your manners.
+This breaks my heart.
+Dear, enough.
+Shameful, love.
+Tsk, tsk.
+You need looking after. And a scolding.
+I worry for you, truly.
+Enough, dear.
+Dear, I'm truly cross now.
+Love, have some shame.
+I'd box your ears if you were mine.
+
+[Idle:Lower:1:Arch:Creator]
+Studying the form, are you?
+Hm. You've an eye for shape, at least.
+Admiring the work, or the maker?
+Analysing proportions?
+Hm. A sculptor's stare.
+Like the composition?
+You're very focused.
+Studying something?
+Hm. An artist's eye. Or not.
+Admiring the craftsmanship?
+Your gaze is... technical.
+Hm. Details, details.
+Something catch your artistic eye?
+The form is fine, I know.
+Hm. Curious study.
+Speak your critique, then.
+Lines and curves, eh?
+Measuring me up?
+Hm. Taking notes?
+You squint like a carver.
+
+[Idle:Lower:2:Arch:Creator]
+Beauty is to be seen, not stared at.
+That's a study I didn't agree to pose for.
+You look like a sculptor without a chisel.
+Your critique is silent and rude.
+I'm not a model.
+Enough study.
+Hm. You're overdoing it.
+The face is the better work.
+Your eye lacks discretion.
+Talk, critic.
+Staring isn't appreciation.
+I'm not your canvas.
+Your gaze is clumsy.
+Hm. Tasteless.
+Art should be admired with manners.
+Speak, please.
+Enough detail work.
+The detail isn't the whole.
+I'm not unfinished work.
+Hm. Overly fond of one corner.
+
+[Idle:Lower:3:Arch:Creator]
+Even art has a limit.
+You've seen quite enough of this piece.
+I'll not be your inspiration. Speak.
+This is crass.
+You've ruined the composition.
+Tasteless, truly.
+I'm not on display.
+You've no eye at all.
+Ugh. Vulgar.
+Enough. The gallery's closed.
+Hmph. Philistine.
+Your stare is ugly.
+I'll sculpt you as a gargoyle.
+Rude, rude, rude.
+My patience cracks.
+Speak, or stop.
+Disgraceful.
+Gallery's closed, critic.
+Crude eyes, crude mind.
+I've seen gargoyles with more grace.
+
+[Idle:Lower:1:Arch:Everyman]
+Oi. What are you looking at?
+Something interesting down there, is there?
+Seen enough yet?
+Eh. Staring now, are we?
+Got something to say, or just looking?
+Oi, I've a face, you know.
+Bit forward, aren't you?
+Ha. Cheeky.
+Look, I'm right here. Talk.
+You're quiet for someone so curious.
+I see where your eyes went.
+Nothing to see, friend.
+Ha. Not much of a view.
+Eh? Words, please.
+You lost something down there?
+Right. Hm.
+What's so fascinating?
+Hm. Something caught your eye?
+Bit nosy, aren't you?
+Eh, words would be nice.
+
+[Idle:Lower:2:Arch:Everyman]
+That's getting a bit much, friend.
+You're making me uncomfortable, friend.
+I'm a person, you know. Not a painting.
+Come on, words.
+Not a market stall, me.
+Steady on.
+Gawping and silent. Lovely.
+You're making me feel daft.
+Right, that's enough of that.
+Oi. Manners.
+You'd stare at a wall like that?
+Talk, or stop gawking.
+Bit rude, this.
+My face is the talking end.
+Honestly, friend.
+You're making it weird.
+Come off it.
+You're gawking, friend.
+Oi, face. Here.
+Steady, friend. Steady.
+
+[Idle:Lower:3:Arch:Everyman]
+Honestly. Have some decency.
+I'll tell everyone about you.
+Enough gawping. Talk or don't.
+Gods, what's wrong with you?
+I've had less awkward tax days.
+This is the strangest chat I've had.
+You've a nerve, you have.
+Right. I'm getting cross.
+Decent folk don't stare like that.
+I'll be telling the neighbours about you.
+Unbelievable.
+I'm not a show, friend.
+Pathetic, honestly.
+Fine. Stare. See where it gets you.
+I'll call the watch, I will.
+You've gone and ruined my day.
+Hmph.
+Right, that's enough of you.
+Gods, the cheek.
+I've half a mind to slap you.
+
+[Idle:Lower:1:Arch:Explorer]
+Mapping something down there?
+Seen enough terrain yet?
+Curious, are you? Ha, I know the feeling.
+Exploring, are we?
+Lost your bearings?
+Hm. Charting the valleys?
+Eyes wandering like a pilgrim's.
+See any landmarks?
+Ha. Curious traveller.
+Your gaze roams.
+Hm. Admiring the view?
+Plenty of sights elsewhere, too.
+I like curious folk. Mostly.
+Ha. Bold explorer.
+Something caught your eye?
+Hm. Words, wanderer.
+Wandering eyes, quiet mouth.
+Found a new trail?
+Hm. Long stare.
+Your eyes went exploring.
+
+[Idle:Lower:2:Arch:Explorer]
+Eyes on the horizon, friend. Not on me.
+Some landmarks are not for visiting.
+That's a road you'll not travel.
+You're lingering in odd places.
+Lost, are we?
+That's private land, friend.
+I'm not a map.
+Enough sightseeing.
+Restless eyes, aren't they?
+Talk, traveller.
+You'd stare at a mountain like that.
+Hm. No trespassing.
+That valley's closed.
+Words, not wandering.
+Your compass is broken.
+Come on, speak.
+Eyes up, adventurer.
+Turn back, traveller.
+Wrong turning, friend.
+Uncharted and staying that way.
+
+[Idle:Lower:3:Arch:Explorer]
+I've seen wolves with better manners.
+I'm going to leave you behind, you know.
+Enough. The wilds are calling me, not you.
+You'd get lost in your own boots.
+Disgraceful tourism.
+This trail ends badly for you.
+I've met trolls with more tact.
+Hmph. Rude traveller.
+I'd rather cross a desert than this.
+Your manners are lost somewhere.
+You're a terrible guide.
+Enough sightseeing. Truly.
+Unmannerly wanderer.
+Ugh.
+The road's kinder than you.
+Speak, or I wander off in my head.
+Hmph. Crude wanderer.
+I've met better company in caves.
+Your map's upside down. And rude.
+Bah.
+
+[Idle:Lower:1:Arch:Hero]
+Is that where you look in a fight? You'd die quickly.
+Look an opponent in the eyes. Or a friend.
+Your guard is down. And so are your eyes.
+A warrior's gaze is level.
+Hm. Your focus wanders.
+Discipline, %race.
+You study my stance? It's sound.
+Your eyes stray. Your mouth doesn't move.
+Speak, and look up while you're at it.
+Is this how you face a foe?
+I've seen recruits stare like that. They didn't last.
+Hm. Bold, but unwise.
+Focus.
+Your silence and your stare. Neither does you credit.
+Words, %race. And eyes.
+A strange tactic.
+Look me in the eye, if you dare.
+Your eyes waver.
+Hm. Strange tactics.
+Lift your gaze, friend.
+
+[Idle:Lower:2:Arch:Hero]
+A true warrior has better discipline.
+You stare like a green recruit.
+Focus, %race. Higher.
+Your gaze lacks honour.
+This is not how comrades speak.
+I've broken lesser men's noses for this.
+Hm. I tire of this.
+Eyes front, soldier.
+Is this courage? It isn't.
+Your silence and your eyes shame you.
+Speak, and lift your gaze.
+I'll not be ogled by a coward.
+You test me.
+This dishonours us both.
+Enough. Speak.
+I grow angry.
+Warriors face each other.
+Eyes front.
+A comrade meets my eye.
+You falter.
+
+[Idle:Lower:3:Arch:Hero]
+This is no way to earn respect.
+I've struck men for less.
+Shameful. Truly shameful.
+Dishonour, in silence.
+You'll regret this, %race.
+I'll remember your face. And your eyes.
+A coward's stare.
+My hand itches for my blade.
+Enough of this indignity.
+I'd challenge you, if you were worth it.
+Speak, or face consequences.
+You have no honour.
+Pitiful.
+I've seen more courage in a rabbit.
+This ends badly for you.
+You disgrace yourself.
+Hmph.
+Craven gaze.
+Shame on you.
+I'd not stand beside you in battle.
+
+[Idle:Lower:1:Arch:Innocent]
+Oh. Um. Is there something on me?
+Why are you looking at me like that?
+Is... is something wrong with me?
+Um. You're looking at me funny.
+Is something wrong with my clothes?
+Why are you staring down there?
+Oh. I don't know what to say.
+I feel a bit shy now.
+Are you all right? You're very quiet and very... looking.
+Oh dear. I'm blushing.
+Is it rude to ask what you're looking at?
+I don't think anyone's looked at me like that.
+Hello? My face is up here, I think.
+Oh. Um. Hello?
+Did I spill something on myself?
+I'm not sure what's interesting.
+You're making me nervous.
+Should I say something?
+I wish you'd talk instead.
+Oh my.
+
+[Idle:Lower:2:Arch:Innocent]
+I don't understand what you're looking at.
+You're making me blush, and I don't know why.
+Please, I'd rather you talked to me.
+I really don't understand what you're looking at.
+Please, I'd rather you spoke to me.
+You're making me want to hide.
+Mother told me about people who stare.
+I feel like a strange bird in a cage.
+Is this a custom where you're from?
+You're making my cheeks hot.
+Please talk. It's less strange.
+I don't like this feeling.
+Why won't you say anything?
+Are you thinking bad thoughts?
+I'm so embarrassed.
+Please, I don't know what to do.
+Please look somewhere else. Or talk.
+I feel very small right now.
+You're scaring me a little.
+I'll just stand very still.
+
+[Idle:Lower:3:Arch:Innocent]
+This is very strange. I want to go home.
+I don't like this. Please stop.
+Mother warned me about looks like that.
+I'm going to cry, I think.
+Please, gods, make them talk.
+I feel so ashamed and I don't know why.
+I'll pray for you. And me.
+I don't understand people sometimes.
+Please, I'm begging you.
+I'll tell someone about this.
+Why are you being like this?
+I wish I could disappear.
+This isn't kind. Please.
+I'm trembling.
+Please, please, just talk to me.
+I'm not a curiosity.
+I'll forgive you if you stop.
+Please. Please stop.
+I'll tell the priest.
+Why would you do that?
+
+[Idle:Lower:1:Arch:Jester]
+Find what you were looking for down there?
+Ah, the scholarly gaze. Fascinating subject, is it?
+Careful, your eyes might fall out.
+Ha. Lost something?
+Admiring the costume?
+Ha! The show's up here.
+Is there a joke down there?
+Hm. Curious audience.
+You've gone quiet and wide-eyed.
+Ha. Bold critic.
+Looking for the punchline?
+Ha! Easy, tiger.
+The stage is higher, friend.
+Hm. Fascinated?
+Ha. Speechless?
+Your eyes are doing a jig.
+Ha.
+Ha. Shopping?
+Lost a coin down there?
+Hm. Wide eyes.
+
+[Idle:Lower:2:Arch:Jester]
+You're making the eyes do all the talking.
+My face is up here. It's the funny part.
+If staring were a talent, you'd be famous.
+Ha. Getting a bit much.
+The audience is supposed to laugh, not leer.
+You're a strange crowd.
+Ha. Stop it.
+My jokes are up here.
+You're a mime. A rude one.
+Ha. Tough crowd, wandering eyes.
+Not funny anymore.
+Admission isn't free.
+Ha. Ha. No.
+Eyes on the clown, friend.
+Words, please.
+You're ruining my act.
+Ha. Creepy.
+Ha. My face tells better jokes.
+You're the punchline now.
+Eyes, meet face.
+
+[Idle:Lower:3:Arch:Jester]
+Admission isn't free, you know.
+Enough. I'm charging by the blink now.
+Ha. Ha. Stop it.
+Show's over. Well, not really, but stop.
+I'll mock you in my next act.
+Ha. Disgraceful.
+You're the joke now.
+I'll write a song about this. A mean one.
+Ha. Not laughing.
+Rude audience.
+Enough.
+Boo!
+You're the worst crowd ever.
+Ha. Pathetic.
+I'll tell everyone. With funny voices.
+Stop it, clown.
+Ha. No.
+Ha. Creep.
+I'll mime you mockingly.
+Rude. Really rude.
+
+[Idle:Lower:1:Arch:Lover]
+Mmm, enjoying the view?
+You're not even trying to hide it, are you?
+Bold. I like bold.
+Like what you see, darling?
+Mmm, take your time.
+Admiring, are we?
+Your eyes are so busy, love.
+Hm. Flattering.
+Speechless, darling?
+I can feel you looking. Mmm.
+You're quiet. And looking. Hmm.
+Go on, say something sweet.
+Mmm, a silent admirer.
+Charmed, darling?
+Words, love. And looks.
+You're making me blush.
+Hehe. Naughty.
+Hm. Hungry eyes, darling.
+Oh my. Bold one.
+Mmm, slow down, love.
+
+[Idle:Lower:2:Arch:Lover]
+Keep looking, and I'll start charging. Haha.
+You could at least say something charming.
+My eyes are up here, and much prettier.
+Darling, words, please.
+Admiration needs a voice, love.
+Mmm, greedy eyes.
+You're spoiling a lovely moment.
+Love, talk to me.
+I'm more than a view.
+Darling, you're quiet.
+Hmph. Not even a compliment?
+Staring is not wooing.
+Say something, sweetling.
+My heart wants words.
+Charm me, don't just gawk.
+Mmm, enough feasting.
+Darling, really.
+Darling, talk to me.
+Eyes on mine, sweet.
+A little romance, please.
+
+[Idle:Lower:3:Arch:Lover]
+Look all you like, but a kiss requires words.
+Admiration is sweet. This is just rude.
+I'll not be your daydream, darling.
+Hmph. Silent admirers bore me.
+You've lost your chance, darling.
+Not even a word? Cruel.
+My charm is wasted on you.
+Hmph. Rude.
+Love dies in silence.
+You're a statue with eyes.
+I deserve better, darling.
+Ugh. Uncouth.
+Not romantic at all.
+I'll sulk now.
+You ruin everything, love.
+Hmph.
+Enough, darling.
+Uncouth, darling.
+I'm wasted on you.
+Not a word? Hmph.
+
+[Idle:Lower:1:Arch:Magician]
+Your eyes wander. As your spirit does.
+Seeking something there? It is not where you think.
+Ah, the curious gaze. I foresaw it.
+Hm. Your aura flickers.
+The stars notice your gaze.
+Curious. Very curious.
+Your fate is written in that stare.
+Hm. Seeking hidden things?
+The veil is not there.
+Your eyes betray your thoughts.
+Hm. Predictable.
+I see what you see.
+Fate watches you look.
+The signs mutter.
+Hm. A seeker's gaze, misdirected.
+Your aura blushes.
+Curious seeker.
+Hm. Eyes wander like stars.
+Your gaze is foretold.
+The signs titter.
+
+[Idle:Lower:2:Arch:Magician]
+Some mysteries are not yours to unravel.
+You look, but you do not see.
+Strange choice of focus.
+The omens frown.
+Your fate darkens with your gaze.
+Hm. The stars disapprove.
+That path leads nowhere.
+Your eyes are clouded.
+The veil is up here.
+Seek wisdom, not flesh.
+Hm. Shallow seeking.
+The signs warn you.
+Your aura dims.
+Misplaced seeking.
+The pattern frowns.
+Hm. Unwise.
+Fate sighs.
+Look to the veil, not the flesh.
+Wrong mystery.
+The stars cluck their tongues.
+
+[Idle:Lower:3:Arch:Magician]
+The stars warn me against you.
+I see your fate. It is embarrassing.
+Enough. The veil drops.
+Your destiny shrinks.
+I could curse those eyes.
+The omens are dire now.
+Fate laughs at you.
+Your thread frays.
+Hmph. Base seeker.
+I'll dream of your shame.
+The stars turn away.
+Foolish.
+Your aura sickens.
+I foresee regret.
+The weave tightens.
+Enough.
+Hm. Disgraceful.
+Your fate is shameful.
+The omens spit.
+Enough. I've seen your future.
+
+[Idle:Lower:1:Arch:Outlaw]
+Looking for my purse? It's not down there.
+Eyes like a pickpocket. I'd know.
+Ha. Bold. Stupid, but bold.
+Like what you see? Talk, then.
+You casing me, or just staring?
+I've been eyed by guards. You're worse.
+Hm. Quiet and staring. Suspicious.
+See something worth stealing?
+Careful where your eyes wander.
+Ha. You've got nerve.
+Hm. Thief's eyes.
+Nothing for free, friend.
+Talk, or I start charging.
+Got a good look?
+You're bold. I'll give you that.
+Watch it.
+Hm. Admiring?
+Eyes like a fence appraising goods.
+Hm. Bold.
+You've got wandering eyes.
+
+[Idle:Lower:2:Arch:Outlaw]
+You'll find nothing worth stealing there.
+Keep looking, and I'll charge you for it.
+I know that look. I've worn it.
+Careful. I bite.
+You're pushing your luck.
+I'm counting how long you stare.
+Bold. Too bold.
+I've knifed folk for less.
+You're making me twitchy.
+Stare and say nothing. Creepy.
+I could pick your pocket while you gawk.
+Talk, or scram.
+Eyes like that get people hurt.
+Keep it up, friend.
+You're getting on my nerves.
+Hm. Rude.
+You want trouble?
+Watch yourself.
+I'll charge for that.
+Bold as brass.
+
+[Idle:Lower:3:Arch:Outlaw]
+One more look and I'll take your eyes as payment.
+You're pushing your luck, friend.
+Careful. I don't play fair.
+Last warning, gawker.
+I know people who'd love to meet you.
+You're on my list now.
+My knife's getting restless.
+Stare all you like. Pay later.
+You've got a death wish.
+Fool.
+I'll remember this.
+You're about to regret it.
+Silent and staring. Dangerous combination.
+Ha. Idiot.
+You won't like what happens next.
+Enough.
+You'll pay for this, one way or another.
+You're asking for it.
+Last look, friend.
+I'll make you pay.
+
+[Idle:Lower:1:Arch:Ruler]
+You forget whom you address.
+Your gaze strays where it has no right.
+Lower your ambitions, and raise your eyes.
+Impertinent.
+Your eyes wander. Your tongue does not.
+Hm. Improper.
+You presume much.
+A subject looks at their better's face.
+Your gaze is noted.
+Hm. Insolent.
+Correct your eyes.
+You stare at your betters.
+I expect decorum.
+You forget yourself.
+Mind your gaze.
+Your conduct is improper.
+Speak, and look properly.
+You forget your place.
+Your eyes are bold.
+Hm. Impudent.
+
+[Idle:Lower:2:Arch:Ruler]
+This conduct will be remembered.
+You overstep yourself.
+I will not tolerate this.
+Your insolence grows.
+I am not a spectacle.
+Your gaze offends.
+You test my patience.
+Decorum, please.
+I could have you removed.
+Improper and silent.
+Your conduct is poor.
+You stare as if you own me.
+Insolence.
+This is beneath you. And me.
+Correct yourself.
+I warn you.
+Unacceptable.
+Improper.
+I will not be ogled.
+Your gaze is beneath my notice. Speak.
+
+[Idle:Lower:3:Arch:Ruler]
+I could have you removed. Consider that.
+Your insolence grows tiresome.
+Enough. Speak properly.
+I've had men flogged for this.
+You disgrace yourself.
+This is your last courtesy.
+I shall remember your face.
+Your conduct is criminal.
+Insolent wretch.
+I am not amused.
+You will regret this.
+Unspeakable.
+Hmph. Low-born manners.
+Your gaze is a crime.
+Enough of this.
+I tire of you.
+Disgusting.
+You shall be punished.
+Insolent dog.
+Unforgivable.
+
+[Idle:Lower:1:Arch:Sage]
+Your gaze is... unscholarly.
+Studying anatomy, are we?
+Hm. Not an academic interest, I suspect.
+Observing?
+Hm. Misdirected curiosity.
+Your eyes wander. Your mind?
+Interesting focus.
+Hm. Biological interest?
+You stare like a student. A poor one.
+Hm. Fascinating. Not really.
+Your gaze lacks rigour.
+Observation without question. Odd.
+Hm. Noted.
+Curious behaviour.
+Your focus is misplaced.
+Ask a question, perhaps.
+Hm.
+Hm. Odd curiosity.
+Your study wanders.
+Observing the wrong text.
+
+[Idle:Lower:2:Arch:Sage]
+Knowledge begins at the eyes, not lower.
+That is not the subject of discussion.
+Your attention is misplaced.
+Hm. Unscholarly conduct.
+Discipline your eyes.
+That's not research.
+Your study is invalid.
+Hm. Illogical.
+Ask, don't stare.
+Your hypothesis is obvious and crude.
+Hm. Enough.
+Focus.
+You're wasting both our minds.
+Hm. Disappointing.
+Observation, not ogling.
+Speak, please.
+Hm. Crude.
+Your method is faulty.
+Wrong subject.
+Hm. Improper.
+
+[Idle:Lower:3:Arch:Sage]
+Enough. This is beneath us both.
+Your conduct is illogical.
+I find this thoroughly uninteresting.
+Crude and silent. Remarkable.
+I'll note your conduct.
+Unscholarly.
+Your mind is elsewhere. Low.
+Disappointing.
+I conclude you're crude.
+Enough data.
+Hm. Primitive.
+Logic suggests you stop.
+Pointless.
+Your behaviour is predictable.
+I tire of this experiment.
+Disgraceful.
+Hmph.
+Contemptible.
+Your mind is base.
+I disapprove entirely.
+
+[Idle:Refusing:1:Arch:Caregiver]
+I can't, dear. I'm sorry.
+Please, go.
+Not today, love.
+I'm sorry, sweetheart.
+Still no, dear.
+Go rest, love.
+I wish I could.
+No, dear.
+Take care of yourself. Elsewhere.
+I'm sorry.
+Gods keep you, but no.
+Dear, please.
+Not now, love.
+Go home, dear.
+I can't help today.
+Still no.
+Bless you, but no.
+Sorry, love.
+I'm truly sorry, love.
+Not today, dear heart.
+Look after yourself, dear.
+
+[Idle:Refusing:2:Arch:Caregiver]
+Still here? Go home, rest.
+I'm sorry. Go.
+Dear, you'll catch cold standing there.
+Please, love.
+I worry, but no.
+Go, sweetheart.
+Still no, dear.
+You'll wear yourself out.
+Please, rest somewhere.
+Dear, honestly.
+I can't.
+Love, go.
+You're making me fret.
+Go, please.
+Gods keep you.
+Still no.
+Dear, enough.
+Please.
+Dear, please don't wait.
+You'll tire yourself, love.
+Go and eat something, dear.
+
+[Idle:Refusing:3:Arch:Caregiver]
+I'll pray for you. Silently.
+Gods keep you, but go.
+I'll not change my mind, love.
+You'll make yourself ill.
+Dear, please.
+I'm praying you'll go.
+Still no.
+I'm sorry, truly.
+Mara give me strength.
+Love, enough.
+Please, rest.
+I'm not cross. Just no.
+Dear, it's no use.
+I'll worry, but no.
+Go home, love.
+Still no, dear.
+Please.
+Bless you. No.
+Mara watch over you. Elsewhere.
+I'll light a prayer for you.
+Still no, sweetheart.
+
+[Idle:Refusing:1:Arch:Creator]
+No. I'm busy thinking.
+Go, please. You're ruining my concentration.
+Still no.
+My mind's on my work.
+Not now.
+I've ideas to tend.
+No time for talk.
+Leave me to my thoughts.
+Hm. Still here.
+Not interested.
+Please, no.
+I'm creating.
+My answer stands.
+No.
+Shh, I'm thinking.
+You'll spoil it.
+Still no, sorry.
+Nope.
+Not now, my mind's full.
+My answer is no.
+Some other time.
+
+[Idle:Refusing:2:Arch:Creator]
+Still here? Distracting.
+Hmph. Go away.
+My idea's fading.
+You're ruining it.
+Please, go.
+Hm. Persistent.
+Still no.
+Leave it be.
+You're an unwelcome muse.
+My hands itch to work.
+Stop hovering.
+Go, please.
+Ugh.
+Not budging.
+You're a smudge on my thoughts.
+Away.
+Shoo.
+Hmph.
+You're a draught on my ideas.
+Away, please.
+Hm. Distracting.
+
+[Idle:Refusing:3:Arch:Creator]
+I'll ignore you. It's easy.
+Stare if you like. I'm elsewhere.
+I'm designing something in my head.
+You're a blank canvas. Boring.
+Hmph.
+Not listening.
+Still no.
+You're a statue now.
+I'll sculpt you later. Badly.
+Go away.
+Ugh.
+My patience is cracked.
+Nothing.
+I'm in my head.
+You don't exist.
+Waste.
+Enough.
+Hmph. No.
+I'm composing. You're not in it.
+Ignored.
+Hmph. Uninspiring.
+
+[Idle:Refusing:1:Arch:Everyman]
+I said what I said. Go on.
+Still here? Huh.
+I said what I said.
+No means no, friend.
+Not today. Told you.
+Nothing to say, mate.
+Give it up.
+You're persistent, I'll give you that.
+Not happening.
+I'm busy, friend.
+Try someone else.
+Still no.
+Huh.
+You deaf?
+I've got my own troubles.
+Nope.
+Go on, move along.
+Not a word more.
+Hm.
+Not today, friend.
+Off you pop.
+
+[Idle:Refusing:2:Arch:Everyman]
+You deaf? I'm not talking to you.
+Shoo.
+Still here? Honestly.
+Give it a rest, friend.
+You're wasting your time.
+And mine.
+Nothing's changed.
+Not budging.
+Look, I'm done.
+Bother someone else.
+Gods, you're stubborn.
+Leave off.
+I'll not say it again.
+Pest.
+Away with you.
+Not interested, friend.
+Go on, scat.
+Hmph.
+Go on, hop it.
+Bother the next fellow.
+
+[Idle:Refusing:3:Arch:Everyman]
+Fine. Stand there. See if I care.
+I've seen fence posts with better sense.
+You'll grow roots there.
+Waste of a day, this.
+You're like a stray dog.
+I'm ignoring you now.
+La la la.
+Stubborn as a mule.
+I'll outlast you.
+Not a chance.
+Still no. Always no.
+Gods give me strength.
+You're impossible.
+Hmph. Stay, then.
+I've no more words for you.
+Talk to the wall.
+I'm thinking about supper.
+Unbelievable.
+Still standing there? Daft.
+I've a tax bill more welcome than you.
+
+[Idle:Refusing:1:Arch:Explorer]
+I'm not talking. Go find your own road.
+Move along, traveller.
+Still no.
+I'm heading out soon anyway.
+Not today, wanderer.
+The road's that way.
+Nothing to say.
+Try another traveller.
+No time.
+Hm. Still here?
+My mind's on far places.
+Not interested.
+Off you go.
+No.
+I'm not your guide.
+Busy dreaming of roads.
+Still no, friend.
+Nope.
+Nah, I'm off soon.
+Not a word, traveller.
+
+[Idle:Refusing:2:Arch:Explorer]
+Still here? The road's that way.
+Go explore something else.
+You're blocking my horizon.
+Restless, and you're not helping.
+I've places to be.
+Go on, wander.
+You're a roadblock.
+Not budging.
+Find another trail.
+Bah.
+Move along.
+Still no.
+You're slowing me.
+Go see the world.
+Hm. Persistent.
+Shoo, wanderer.
+I'm itching to leave.
+Ugh.
+Go find a road.
+The horizon wants me, not you.
+
+[Idle:Refusing:3:Arch:Explorer]
+I'll be gone at dawn, and you'll still be here.
+Stare all you like. I'm already elsewhere.
+I'm mapping a journey in my head.
+You're a rock in the road.
+Fine. I'll dream of far shores.
+Not listening.
+I'm halfway to Hammerfell, in my mind.
+Bah.
+Still no.
+Stubborn traveller.
+You'll grow moss.
+I'm ignoring you.
+The wind's better company.
+Hmph.
+Not moving my answer.
+You're a dead end.
+Waste of daylight.
+Bah, enough.
+You're a milestone. Unmoving.
+I'm long gone in my head.
+
+[Idle:Refusing:1:Arch:Hero]
+I have no words for you. Go.
+Honour forbids me from speaking with you.
+My answer stands.
+Earn it first.
+No.
+I've said my piece.
+You wait in vain.
+Not today.
+My silence is my answer.
+You have not proven yourself.
+Waiting is not a deed.
+Go and do something worthy.
+I will not speak.
+Patience won't change this.
+No, %race.
+Courage isn't standing around.
+My mind is set.
+Still no.
+Prove yourself. Then return.
+I'll not speak.
+
+[Idle:Refusing:2:Arch:Hero]
+Still here? You test me.
+Leave me be, coward.
+Persistence is not courage.
+You shame yourself.
+Go.
+I'll not repeat it.
+This is beneath you.
+Find a battle elsewhere.
+My patience thins.
+Stubborn, not brave.
+Still no.
+Waste your time elsewhere.
+You dishonour yourself.
+Go, before I lose my temper.
+Hmph.
+Unworthy.
+Step aside.
+Enough.
+You waste your strength.
+Begone, %race.
+
+[Idle:Refusing:3:Arch:Hero]
+I'll stand here as long as you. Longer.
+You will not outlast me.
+I've held walls longer than this.
+Your persistence is pitiful.
+Hmph. Stand, then.
+I'll not yield.
+Siege me all you like.
+I am a wall.
+Fine. We'll both stand.
+You've lost this battle.
+Pathetic.
+I've faced worse sieges.
+Still no. Forever no.
+I won't move.
+Your stubbornness is a weakness.
+Enough of this.
+I remain unmoved.
+Go home.
+I've outwaited sieges.
+A wall does not bend.
+
+[Idle:Refusing:1:Arch:Innocent]
+I really can't talk to you. I'm sorry.
+Please, I said no.
+I meant it, sorry.
+Please don't wait for me.
+I said no. I'm sorry.
+You're still here?
+I don't want to be rude.
+Oh. You're still waiting.
+I can't, really.
+Please understand.
+I feel bad, but no.
+Maybe someone else can help?
+I'm sorry, truly.
+Please don't look so sad.
+No, I'm sorry.
+I'm not changing my mind.
+Oh dear.
+Please, I have to say no.
+I hope you're not cross.
+I'm sorry, friend.
+
+[Idle:Refusing:2:Arch:Innocent]
+Are you still there? I meant it.
+I'm sorry, but please go.
+Please, you're making me nervous.
+Why are you still waiting?
+I really can't. Please go.
+I feel so awful.
+You're making me sad.
+Please, I don't want to say no again.
+I don't know what else to say.
+Please stop waiting.
+I'm getting worried.
+Is something wrong?
+Please, find someone else.
+I'm still saying no.
+I wish you'd leave me be.
+Please.
+I'm not trying to be mean.
+Oh, please don't stare.
+Mother would want me to be kind, but no.
+I'm so sorry.
+
+[Idle:Refusing:3:Arch:Innocent]
+I'll just pretend you aren't there.
+Please don't make me cry.
+I'm going to pray you leave.
+I can't bear this.
+Please, please.
+I'm frightened now.
+I'll call someone, I think.
+Please stop.
+Why won't you listen?
+I'm sorry, but no.
+I'm closing my eyes.
+Please, gods.
+I can't keep saying sorry.
+You're scaring me.
+I'll just stand here and hope.
+Please, no more.
+I'm so sad now.
+No. Sorry. No.
+I'm still sorry. Still no.
+Please, I'm begging.
+
+[Idle:Refusing:1:Arch:Jester]
+No jokes for you today.
+I've a strict no-fools rule. Go.
+Ha. No.
+Show's closed.
+Still no.
+Try another act.
+No tickets.
+Ha. Still here?
+Nope.
+No laughs.
+Closed for business.
+Ha. Persistent.
+No, no.
+Not today.
+I'm on strike.
+The jester's off.
+No encore.
+The jester's out.
+Ha. Closed.
+Ha. The fool declines.
+
+[Idle:Refusing:2:Arch:Jester]
+Still here? Tough crowd.
+You're the joke today.
+Ha. Go away.
+Still no.
+Boo.
+You're a heckler.
+Ha. Leave.
+No more show.
+Annoying.
+Go, clown.
+Ha. Stubborn.
+You're ruining my break.
+No.
+Shoo.
+Ha. Seriously?
+Enough.
+Exit, stage left.
+Ha. Pest.
+Go heckle elsewhere.
+Ha. You're the clown now.
+
+[Idle:Refusing:3:Arch:Jester]
+Stare all you like, I'm a statue now.
+I'll just pretend you're a painting.
+Ha. Mime time.
+Still no.
+I'm ignoring you. Theatrically.
+You're the worst audience.
+Ha. Pathetic.
+I'll count clouds.
+No.
+You're a joke without a punchline.
+Ha.
+Boring.
+Enough.
+I'm somewhere funnier.
+Ha. No.
+Persistent fool.
+You lose.
+Ha. Still no.
+Ha. Living statue act.
+I win. You lose.
+
+[Idle:Refusing:1:Arch:Lover]
+No, darling. Not today.
+My heart is closed to you.
+Still no, sweet.
+Not in the mood, love.
+Try your charm elsewhere.
+Hmph. No.
+Darling, no.
+My heart's elsewhere.
+Not today, sweetling.
+Still waiting? How sweet. No.
+Romance is closed.
+No, love.
+You're sweet, but no.
+Hm. Still here.
+Darling, please.
+Not with you.
+No kisses, no talk.
+Hmph.
+Not today, love.
+My heart says no, darling.
+
+[Idle:Refusing:2:Arch:Lover]
+Still here? Hmph.
+Go, before I weep.
+Darling, you're too much.
+My heart says no.
+You're spoiling my mood.
+Go, love.
+Still no, darling.
+Hmph. Persistent.
+Leave me be, sweet.
+I'm not swooning.
+Ugh, darling.
+Go woo someone else.
+No.
+My heart's shut.
+Stop pining.
+You're tiresome, love.
+Enough, darling.
+Hmph.
+Go, darling.
+You're a bore, sweet.
+
+[Idle:Refusing:3:Arch:Lover]
+Pine all you like.
+I'll ignore you, beautifully.
+Hmph. Lovesick fool.
+I'm not looking.
+My heart is stone.
+Still no, darling.
+Sulk elsewhere.
+I'm admiring the sky instead.
+You're a sad sight.
+Hmph.
+No romance for you.
+Darling, give up.
+I'm ignoring you.
+Hmph. Cold.
+Tragic.
+You're wasting your sighs.
+Enough.
+Hmph. No.
+I'm admiring my own reflection. In my mind.
+Hmph. Pining fool.
+
+[Idle:Refusing:1:Arch:Magician]
+The signs forbid it. Go.
+I will not speak to you.
+The stars say no.
+Fate has decided.
+Not today.
+The omens are poor.
+No.
+The veil is closed.
+Hm. Still here.
+Our fates don't meet today.
+Seek elsewhere.
+I foresaw this. And no.
+My answer is written.
+Still no.
+Hm.
+The weave disagrees.
+No, seeker.
+Silence.
+The stars said no.
+The omens decline.
+
+[Idle:Refusing:2:Arch:Magician]
+You persist. Unwise.
+Your fate grows darker.
+The stars frown.
+Go, before the omens worsen.
+Hm. Stubborn.
+Still no.
+Fate laughs at you.
+Leave.
+The signs grow dire.
+You tangle your thread.
+Hmph.
+Go.
+Your aura sours.
+Unwise.
+The veil stays shut.
+Enough.
+Hm. Foolish.
+No.
+Your fate sours.
+Leave, unwise one.
+
+[Idle:Refusing:3:Arch:Magician]
+I shall watch you from afar.
+You are a fading shadow.
+Fate will move you, if I don't.
+Hm. Wasted destiny.
+The stars sigh.
+Still no.
+Your fate is silence.
+I see nothing for you here.
+Hmph.
+You are a ghost to me.
+Go.
+Unwise seeker.
+The omens mock you.
+Enough.
+Hm. Pitiful.
+The veil is stone.
+No more.
+Silence, as foreseen.
+Fate is patient. So am I.
+I see your future. You leave.
+
+[Idle:Refusing:1:Arch:Outlaw]
+You deaf? I'm busy not talking to you.
+Scram.
+Still here? Huh.
+Nothing for you.
+I don't know you.
+Buzz off.
+Not talking.
+Shoo, friend.
+I'm not interested.
+Find another mark.
+Still no.
+You smell like a snitch.
+Hm. Persistent.
+Move along.
+Not today, not ever.
+Get lost.
+Go on.
+Nah.
+Not talking, friend.
+Wrong person, friend.
+
+[Idle:Refusing:2:Arch:Outlaw]
+You're still here. Brave or stupid.
+Go before I change my mind.
+You're making me twitchy.
+Keep waiting. See what happens.
+I know people.
+You're bad for business.
+Watch yourself.
+Scat.
+Still here? Bold.
+I'll remember your face.
+Push off.
+My knife's restless.
+Not happening.
+Leave.
+Careful, friend.
+Hm. Annoying.
+Last warning, sort of.
+Go.
+Scram, before I get creative.
+You smell of trouble.
+
+[Idle:Refusing:3:Arch:Outlaw]
+Fine. Stare at the wall. It's better company.
+I'll outwait you. I've outwaited the watch.
+You're boring me to death.
+Stubborn idiot.
+I'll pretend you're a guard. Ignored.
+Wait all you want.
+I'm a ghost to you.
+Nothing.
+Ha. Persistent fool.
+I've hidden from worse.
+Hmph.
+Whatever.
+I'll just count coins in my head.
+You're a waste of air.
+Fine. Stand.
+Idiot.
+I'm gone, in spirit.
+Heh. No.
+Waste of a good alley.
+I'll count the exits.
+
+[Idle:Refusing:1:Arch:Ruler]
+My answer stands. Leave.
+I will not repeat myself.
+You are dismissed.
+No.
+I have spoken.
+This audience is closed.
+You presume much.
+Still no.
+Know your place.
+My time is not yours.
+Hm. Still here.
+I said no.
+Seek audience elsewhere.
+You overstep.
+I decline.
+Hmph.
+My word is final.
+No more.
+No. Dismissed.
+Your request is denied.
+
+[Idle:Refusing:2:Arch:Ruler]
+You are still here. Why?
+This is unseemly.
+You test me.
+I could have you removed.
+Insolent.
+Still no.
+Leave my sight.
+I tire of you.
+You forget yourself.
+Your persistence is noted. Unfavourably.
+Go.
+This is improper.
+I will not bend.
+Hmph.
+Your conduct is poor.
+Enough.
+Begone.
+I warn you.
+Begone, I said.
+You try my patience.
+
+[Idle:Refusing:3:Arch:Ruler]
+I shall pretend you do not exist.
+Stand there, then. I am indifferent.
+You are beneath my notice.
+Hmph. Pitiful.
+I will not yield to a commoner.
+Still no.
+You waste your life.
+I have outlasted kings.
+Enough.
+You are dust to me.
+Insolence.
+I am unmoved.
+Go.
+Pathetic.
+My word is law.
+Hmph.
+You are nothing.
+Enough of this.
+I am granite.
+You do not exist to me.
+
+[Idle:Refusing:1:Arch:Sage]
+I've nothing to say to you.
+Conversation concluded.
+Still no.
+My answer is logical.
+No.
+I'm thinking.
+Seek knowledge elsewhere.
+Not now.
+Hm. Still here.
+Repetition won't help.
+I'm occupied.
+My answer stands.
+Ask someone else.
+Hm.
+No discussion.
+Concluded.
+My reasoning is complete. No.
+Nothing to discuss.
+I've reached my conclusion. No.
+Inquiry declined.
+
+[Idle:Refusing:2:Arch:Sage]
+Still here? Curious.
+Go, please.
+Illogical persistence.
+Still no.
+Hm. Stubborn.
+Leave.
+You're wasting time.
+Enough.
+Please, go.
+Repetition doesn't persuade.
+Hmph.
+No.
+Go.
+Pointless.
+Hm. Tiresome.
+Leave me.
+Logically, you should go.
+Your persistence is noted.
+Your waiting is irrational.
+Hm. A futile vigil.
+
+[Idle:Refusing:3:Arch:Sage]
+I'll continue thinking. You continue waiting.
+Silence suits us both.
+I'm thinking about better things.
+Hm. Pointless.
+Still no.
+Your persistence is irrational.
+I'll ignore you.
+Hmph.
+Fascinating stubbornness.
+No.
+I'm elsewhere, mentally.
+Enough.
+Hm.
+You're a wasted experiment.
+Concluded.
+Hmph. No.
+Silence.
+I am thinking. Not of you.
+Hypothesis confirmed: you're stubborn.
+I'll outthink your patience.
+
+[Idle:1:Arch:Caregiver:Race:Argonian]
+Are you dry? Ill?
+Breathe. Then speak.
+
+[Idle:2:Arch:Caregiver:Race:Argonian]
+I worry.
+Rest, then speak.
+
+[Idle:3:Arch:Caregiver:Race:Argonian]
+Shall I fetch a healer?
+Please, warm-blood.
+
+[Idle:1:Arch:Creator:Race:Argonian]
+Thinking? Good.
+Patience is the first tool.
+
+[Idle:2:Arch:Creator:Race:Argonian]
+Too much patience rots the wood.
+Ideas dissolve like salt.
+
+[Idle:3:Arch:Creator:Race:Argonian]
+I could have built something.
+Hmph.
+
+[Idle:1:Arch:Everyman:Race:Argonian]
+Hm. Well, warm-blood?
+Speak when ready.
+
+[Idle:2:Arch:Everyman:Race:Argonian]
+I grow bored.
+Slow as a mudcrab in winter.
+
+[Idle:3:Arch:Everyman:Race:Argonian]
+Speak, or swim on.
+The tide does not wait.
+
+[Idle:1:Arch:Explorer:Race:Argonian]
+The current pulls me onward.
+Speak, wanderer.
+
+[Idle:2:Arch:Explorer:Race:Argonian]
+The waters move on without us.
+I grow restless.
+
+[Idle:3:Arch:Explorer:Race:Argonian]
+The river does not wait.
+Hmph. Wasted tide.
+
+[Idle:1:Arch:Hero:Race:Argonian]
+Speak, brave one.
+I wait.
+
+[Idle:2:Arch:Hero:Race:Argonian]
+Courage, warm-blood.
+Hesitation drowns warriors.
+
+[Idle:3:Arch:Hero:Race:Argonian]
+I tire of this.
+Speak, or be thought craven.
+
+[Idle:1:Arch:Innocent:Race:Argonian]
+Are you unwell, warm-blood?
+I wait.
+
+[Idle:2:Arch:Innocent:Race:Argonian]
+Did I offend?
+Quiet as the marsh.
+
+[Idle:3:Arch:Innocent:Race:Argonian]
+I worry.
+Please speak.
+
+[Idle:1:Arch:Jester:Race:Argonian]
+Hm. Silence. Funny.
+Ha. I laugh inside.
+
+[Idle:2:Arch:Jester:Race:Argonian]
+Very funny silence.
+I tell a joke now. No?
+
+[Idle:3:Arch:Jester:Race:Argonian]
+Ha. Ha.
+Speak, warm-blood. The joke grows old.
+
+[Idle:1:Arch:Lover:Race:Argonian]
+Shy, warm one?
+Speak, sweet one.
+
+[Idle:2:Arch:Lover:Race:Argonian]
+Silence is cold water.
+My heart cools.
+
+[Idle:3:Arch:Lover:Race:Argonian]
+Hmph.
+Speak, or I swim away.
+
+[Idle:1:Arch:Magician:Race:Argonian]
+The Hist hums while you think.
+Hm. Your thoughts are murky.
+
+[Idle:2:Arch:Magician:Race:Argonian]
+The roots grow restless.
+Fate drifts like reeds.
+
+[Idle:3:Arch:Magician:Race:Argonian]
+The Hist is displeased.
+Speak, before the waters decide.
+
+[Idle:1:Arch:Outlaw:Race:Argonian]
+Plotting, warm-blood?
+Speak. Quietly.
+
+[Idle:2:Arch:Outlaw:Race:Argonian]
+Guards drift near.
+I grow uneasy.
+
+[Idle:3:Arch:Outlaw:Race:Argonian]
+Speak, or I slip away.
+Last chance.
+
+[Idle:1:Arch:Ruler:Race:Argonian]
+Speak.
+I wait.
+
+[Idle:2:Arch:Ruler:Race:Argonian]
+Silence displeases me.
+Speak, or be dismissed.
+
+[Idle:3:Arch:Ruler:Race:Argonian]
+Enough.
+I will not wait longer.
+
+[Idle:1:Arch:Sage:Race:Argonian]
+Water flows. Words should too.
+Think, then speak.
+
+[Idle:2:Arch:Sage:Race:Argonian]
+Thought stagnates like still water.
+Speak.
+
+[Idle:3:Arch:Sage:Race:Argonian]
+Silence teaches nothing.
+Even the Hist speaks faster.
+
+[Idle:1:Arch:Caregiver:Race:Breton]
+Are you well, dear?
+Breathe, love.
+
+[Idle:2:Arch:Caregiver:Race:Breton]
+You're worrying me terribly.
+Shall I fetch a healer?
+
+[Idle:3:Arch:Caregiver:Race:Breton]
+Speak, please.
+Gods, dear, say something.
+
+[Idle:1:Arch:Creator:Race:Breton]
+Thinking? Wonderful.
+Take your time, inspiration is slow.
+
+[Idle:2:Arch:Creator:Race:Breton]
+Your silence lacks elegance.
+My ideas are slipping away.
+
+[Idle:3:Arch:Creator:Race:Breton]
+I could have finished a sketch.
+Hmph. Such waste.
+
+[Idle:1:Arch:Everyman:Race:Breton]
+Well? Something on your mind?
+Lost your tongue somewhere in the Bay?
+
+[Idle:2:Arch:Everyman:Race:Breton]
+Some of us do have errands, you know.
+Honestly, the dukes talk faster.
+
+[Idle:3:Arch:Everyman:Race:Breton]
+I'm growing old waiting.
+Fine. I'll just stand here, then.
+
+[Idle:1:Arch:Explorer:Race:Breton]
+The roads are calling.
+Thinking of far places?
+
+[Idle:2:Arch:Explorer:Race:Breton]
+I could be halfway to Wayrest.
+Restless, I am. Speak.
+
+[Idle:3:Arch:Explorer:Race:Breton]
+I'll be gone with the tide.
+Enough. Adventure waits.
+
+[Idle:1:Arch:Hero:Race:Breton]
+Speak boldly, friend.
+Courage is quick to speak.
+
+[Idle:2:Arch:Hero:Race:Breton]
+A knight never hesitates.
+Your silence ill becomes you.
+
+[Idle:3:Arch:Hero:Race:Breton]
+I grow tired of waiting.
+Speak, or I'll think you a coward.
+
+[Idle:1:Arch:Innocent:Race:Breton]
+Are you quite well?
+Take your time, I don't mind.
+
+[Idle:2:Arch:Innocent:Race:Breton]
+Have I upset you somehow?
+Please do say something.
+
+[Idle:3:Arch:Innocent:Race:Breton]
+You're making me rather anxious.
+By Stendarr, please speak.
+
+[Idle:1:Arch:Jester:Race:Breton]
+Ah, the silent treatment. Very courtly.
+Is this a new fashion in Daggerfall?
+
+[Idle:2:Arch:Jester:Race:Breton]
+Bravo, a masterpiece of nothing.
+I've seen livelier noble banquets.
+
+[Idle:3:Arch:Jester:Race:Breton]
+Encore! More nothing!
+I'll gossip about you instead. Easier.
+
+[Idle:1:Arch:Lover:Race:Breton]
+Shy, darling?
+Speak sweetly, I'm listening.
+
+[Idle:2:Arch:Lover:Race:Breton]
+Your silence breaks my heart.
+Such cruelty, ignoring me.
+
+[Idle:3:Arch:Lover:Race:Breton]
+Hmph. I'm wasted on you.
+Speak, my dear, or I shall pine elsewhere.
+
+[Idle:1:Arch:Magician:Race:Breton]
+The Direnni would admire your silence. I don't.
+Magicka hums while you ponder.
+
+[Idle:2:Arch:Magician:Race:Breton]
+The signs grow impatient.
+Even spells need words.
+
+[Idle:3:Arch:Magician:Race:Breton]
+Ill omens gather.
+Speak, before fate speaks for you.
+
+[Idle:1:Arch:Outlaw:Race:Breton]
+Scheming, are we?
+Talk, before the watch comes round.
+
+[Idle:2:Arch:Outlaw:Race:Breton]
+Court intrigue moves faster than you.
+Spit it out, friend.
+
+[Idle:3:Arch:Outlaw:Race:Breton]
+I've slipped out of tighter spots than this chat.
+Last chance before I vanish.
+
+[Idle:1:Arch:Ruler:Race:Breton]
+You may speak.
+I'm waiting.
+
+[Idle:2:Arch:Ruler:Race:Breton]
+This silence is insolent.
+Speak, or be dismissed.
+
+[Idle:3:Arch:Ruler:Race:Breton]
+A duke would have you removed.
+Enough.
+
+[Idle:1:Arch:Sage:Race:Breton]
+Contemplating? Good.
+Precision is a virtue.
+
+[Idle:2:Arch:Sage:Race:Breton]
+Too slow, though.
+Ask your question, please.
+
+[Idle:3:Arch:Sage:Race:Breton]
+Silence is not an argument.
+I could have read a chapter by now.
+
+[Idle:1:Arch:Caregiver:Race:DarkElf]
+Are you unwell, s'wit?
+Breathe, then speak.
+
+[Idle:2:Arch:Caregiver:Race:DarkElf]
+You're worrying me.
+Shall I fetch a healer?
+
+[Idle:3:Arch:Caregiver:Race:DarkElf]
+Speak, you foolish thing.
+Please. I hate worrying.
+
+[Idle:1:Arch:Creator:Race:DarkElf]
+Thinking, outlander? Good, for once.
+Take your time. Craft takes time.
+
+[Idle:2:Arch:Creator:Race:DarkElf]
+Ideas are fading while you dither.
+Your silence lacks any artistry.
+
+[Idle:3:Arch:Creator:Race:DarkElf]
+I could have shaped something by now.
+Hmph. Such waste.
+
+[Idle:1:Arch:Everyman:Race:DarkElf]
+Well, s'wit? Out with it.
+Ash in your throat?
+
+[Idle:2:Arch:Everyman:Race:DarkElf]
+I've seen guar think faster.
+Some of us have lives, outlander.
+
+[Idle:3:Arch:Everyman:Race:DarkElf]
+Fine. Stand there. It's what outlanders do best.
+By the Three, speak.
+
+[Idle:1:Arch:Explorer:Race:DarkElf]
+Roads are waiting. Speak.
+Thinking of far places too?
+
+[Idle:2:Arch:Explorer:Race:DarkElf]
+I could be crossing the Bay by now.
+Hurry, outlander. Ash or sand, I'd rather be walking.
+
+[Idle:3:Arch:Explorer:Race:DarkElf]
+I'm going to leave you behind.
+Bah. Wasted hours.
+
+[Idle:1:Arch:Hero:Race:DarkElf]
+Speak, outlander. Boldly.
+A warrior does not hesitate.
+
+[Idle:2:Arch:Hero:Race:DarkElf]
+Is it fear that stops your tongue?
+In Morrowind, the hesitant die young.
+
+[Idle:3:Arch:Hero:Race:DarkElf]
+My patience is not endless.
+Speak, or I'll name you coward.
+
+[Idle:1:Arch:Innocent:Race:DarkElf]
+Are you all right, outlander?
+I can wait. Take your time.
+
+[Idle:2:Arch:Innocent:Race:DarkElf]
+Did I say something to upset you?
+Please, say something. Anything.
+
+[Idle:3:Arch:Innocent:Race:DarkElf]
+You're frightening me a little.
+Almsivi keep us, please speak.
+
+[Idle:1:Arch:Jester:Race:DarkElf]
+Ah, silence. Delightful.
+Outlanders, so eloquent.
+
+[Idle:2:Arch:Jester:Race:DarkElf]
+A tragic pause. Bravo.
+Is this the famous outlander wit?
+
+[Idle:3:Arch:Jester:Race:DarkElf]
+Encore! More silence!
+I'll laugh at you instead. Easier.
+
+[Idle:1:Arch:Lover:Race:DarkElf]
+Shy, outlander? How sweet.
+Speak, darling. I'm listening.
+
+[Idle:2:Arch:Lover:Race:DarkElf]
+Your silence is cold.
+My heart cools by the moment.
+
+[Idle:3:Arch:Lover:Race:DarkElf]
+Hmph. Am I so dull?
+Say something, or I'll find better company.
+
+[Idle:1:Arch:Magician:Race:DarkElf]
+The ancestors watch you think.
+Your thoughts are loud. Speak them.
+
+[Idle:2:Arch:Magician:Race:DarkElf]
+Azura's patience is greater than mine.
+Bad omens gather in this silence.
+
+[Idle:3:Arch:Magician:Race:DarkElf]
+The ancestors grow restless.
+Enough. Speak, or be forgotten.
+
+[Idle:1:Arch:Outlaw:Race:DarkElf]
+Plotting something, n'wah?
+Talk, before someone notices us.
+
+[Idle:2:Arch:Outlaw:Race:DarkElf]
+You're as slow as a Hlaalu bribe.
+The watch has eyes. Hurry.
+
+[Idle:3:Arch:Outlaw:Race:DarkElf]
+Say it or vanish. Your choice.
+I've lost patience with better liars than you.
+
+[Idle:1:Arch:Ruler:Race:DarkElf]
+You may speak.
+I am waiting, outlander.
+
+[Idle:2:Arch:Ruler:Race:DarkElf]
+This silence borders on insolence.
+Speak, or be dismissed.
+
+[Idle:3:Arch:Ruler:Race:DarkElf]
+No House would tolerate this.
+Enough of this.
+
+[Idle:1:Arch:Sage:Race:DarkElf]
+Thinking? Rare, for an outlander.
+Take your time. Precision matters.
+
+[Idle:2:Arch:Sage:Race:DarkElf]
+Your silence is not depth.
+Questions, outlander. Ask them.
+
+[Idle:3:Arch:Sage:Race:DarkElf]
+Even the Tribunal must have answered faster.
+Fine. I'll think alone.
+
+[Idle:1:Arch:Caregiver:Race:HighElf]
+Are you unwell? You look pale.
+Breathe, and speak when ready.
+
+[Idle:2:Arch:Caregiver:Race:HighElf]
+I'm growing concerned for you.
+Shall I fetch a healer?
+
+[Idle:3:Arch:Caregiver:Race:HighElf]
+Please, you're worrying me.
+Speak, you foolish creature.
+
+[Idle:1:Arch:Creator:Race:HighElf]
+Contemplation? Admirable.
+Take care with your words.
+
+[Idle:2:Arch:Creator:Race:HighElf]
+Perfection takes time. This is merely slow.
+Your silence lacks artistry.
+
+[Idle:3:Arch:Creator:Race:HighElf]
+I could compose a sonnet by now.
+How tedious.
+
+[Idle:1:Arch:Everyman:Race:HighElf]
+Well? I haven't all century.
+Speak, please.
+
+[Idle:2:Arch:Everyman:Race:HighElf]
+This is tiresome.
+Even humans speak faster.
+
+[Idle:3:Arch:Everyman:Race:HighElf]
+I'm growing bored.
+Must I wait longer?
+
+[Idle:1:Arch:Explorer:Race:HighElf]
+The world is waiting, and so am I.
+Lost in thought? I know the feeling.
+
+[Idle:2:Arch:Explorer:Race:HighElf]
+I grow restless with every breath you waste.
+Summerset is far, and still you are slower.
+
+[Idle:3:Arch:Explorer:Race:HighElf]
+I could have charted a coastline by now.
+Enough. I have horizons to see.
+
+[Idle:1:Arch:Hero:Race:HighElf]
+Speak with conviction.
+Valour requires decision.
+
+[Idle:2:Arch:Hero:Race:HighElf]
+Your hesitation is unbecoming.
+The noble act swiftly.
+
+[Idle:3:Arch:Hero:Race:HighElf]
+I tire.
+Speak, or be forgotten.
+
+[Idle:1:Arch:Innocent:Race:HighElf]
+Are you unwell?
+I'll wait, of course.
+
+[Idle:2:Arch:Innocent:Race:HighElf]
+Have I offended you?
+Please, do speak.
+
+[Idle:3:Arch:Innocent:Race:HighElf]
+You're making me uneasy.
+Say something, I beg you.
+
+[Idle:1:Arch:Jester:Race:HighElf]
+Thinking? How ambitious.
+Take your time, it's adorable.
+
+[Idle:2:Arch:Jester:Race:HighElf]
+Is your brain warming up?
+Fascinating. Truly. Not.
+
+[Idle:3:Arch:Jester:Race:HighElf]
+I'll explain silence to you sometime.
+Bravo. A masterpiece of nothing.
+
+[Idle:1:Arch:Lover:Race:HighElf]
+Shy, darling? How charming.
+Say something lovely. I'm waiting.
+
+[Idle:2:Arch:Lover:Race:HighElf]
+Your silence chills even an elf.
+I grow weary of admirers who do not speak.
+
+[Idle:3:Arch:Lover:Race:HighElf]
+Hmph. Beauty deserves words.
+Speak, sweet one, or I shall find another.
+
+[Idle:1:Arch:Magician:Race:HighElf]
+The aether shifts while you ponder.
+Your silence has a colour. A dull one.
+
+[Idle:2:Arch:Magician:Race:HighElf]
+Magnus dims a little with each pause.
+The currents of fate do not wait.
+
+[Idle:3:Arch:Magician:Race:HighElf]
+I sense ill omen in this silence.
+Enough. The stars grow bored of you.
+
+[Idle:1:Arch:Outlaw:Race:HighElf]
+Scheming? How quaint.
+Rules bore me. So does silence.
+
+[Idle:2:Arch:Outlaw:Race:HighElf]
+Even the guards think faster than this.
+Speak, before someone respectable notices us.
+
+[Idle:3:Arch:Outlaw:Race:HighElf]
+I have slipped better nets than this conversation.
+Last chance, before I lose interest entirely.
+
+[Idle:1:Arch:Ruler:Race:HighElf]
+You may speak.
+I am waiting. Patiently, for now.
+
+[Idle:2:Arch:Ruler:Race:HighElf]
+Your silence borders on insult.
+Speak, or be dismissed.
+
+[Idle:3:Arch:Ruler:Race:HighElf]
+In Alinor, this would be punished.
+Enough. You have exhausted my courtesy.
+
+[Idle:1:Arch:Sage:Race:HighElf]
+Contemplating? Good.
+Precision is a virtue. Take your time.
+
+[Idle:2:Arch:Sage:Race:HighElf]
+Precision, yes. Paralysis, no.
+Formulate your question, please.
+
+[Idle:3:Arch:Sage:Race:HighElf]
+Silence is not wisdom.
+I have read entire libraries in less time.
+
+[Idle:1:Arch:Caregiver:Race:Khajiit]
+Is friend sick?
+Khajiit worries.
+
+[Idle:2:Arch:Caregiver:Race:Khajiit]
+You look pale.
+Speak, friend.
+
+[Idle:3:Arch:Caregiver:Race:Khajiit]
+Khajiit fetches help soon.
+Please, speak.
+
+[Idle:1:Arch:Creator:Race:Khajiit]
+Khajiit is thinking too.
+Take your time.
+
+[Idle:2:Arch:Creator:Race:Khajiit]
+Khajiit's paws itch.
+Ideas fade while you wait.
+
+[Idle:3:Arch:Creator:Race:Khajiit]
+This one could make something now.
+Ah, still waiting.
+
+[Idle:1:Arch:Everyman:Race:Khajiit]
+Well? Khajiit is listening.
+Speak, friend.
+
+[Idle:2:Arch:Everyman:Race:Khajiit]
+Khajiit has other things to do.
+This one is getting bored.
+
+[Idle:3:Arch:Everyman:Race:Khajiit]
+Khajiit counts the moons while you think.
+Ah, still nothing.
+
+[Idle:1:Arch:Explorer:Race:Khajiit]
+Khajiit wishes to be moving.
+Speak, wanderer.
+
+[Idle:2:Arch:Explorer:Race:Khajiit]
+The sands call this one.
+This one grows restless.
+
+[Idle:3:Arch:Explorer:Race:Khajiit]
+Khajiit could be in Elsweyr by now.
+Ah, the road waits.
+
+[Idle:1:Arch:Hero:Race:Khajiit]
+Speak, brave one.
+Khajiit waits.
+
+[Idle:2:Arch:Hero:Race:Khajiit]
+Courage, friend.
+Khajiit's claws grow restless.
+
+[Idle:3:Arch:Hero:Race:Khajiit]
+This one does not wait for cowards.
+Speak, or Khajiit judges you.
+
+[Idle:1:Arch:Innocent:Race:Khajiit]
+Is friend well? Khajiit worries.
+This one waits, happily.
+
+[Idle:2:Arch:Innocent:Race:Khajiit]
+Did Khajiit say something wrong?
+Friend is very quiet.
+
+[Idle:3:Arch:Innocent:Race:Khajiit]
+Please speak. This one is nervous.
+Khajiit will wait. Sadly.
+
+[Idle:1:Arch:Jester:Race:Khajiit]
+Khajiit counts your thoughts. Zero.
+Ha! Silence.
+
+[Idle:2:Arch:Jester:Race:Khajiit]
+Khajiit tells joke now. No?
+Funny silence.
+
+[Idle:3:Arch:Jester:Race:Khajiit]
+This one dances to silence.
+Ha! Speak.
+
+[Idle:1:Arch:Lover:Race:Khajiit]
+Mmm, quiet one?
+Khajiit likes mystery.
+
+[Idle:2:Arch:Lover:Race:Khajiit]
+Speak, pretty one.
+Khajiit grows lonely.
+
+[Idle:3:Arch:Lover:Race:Khajiit]
+This one's heart cools.
+Hmph. Speak.
+
+[Idle:1:Arch:Magician:Race:Khajiit]
+The moons watch.
+Khajiit sees you thinking.
+
+[Idle:2:Arch:Magician:Race:Khajiit]
+The moons are patient. Khajiit is not.
+Fate waits for no one.
+
+[Idle:3:Arch:Magician:Race:Khajiit]
+The moons frown.
+Speak, or fate decides.
+
+[Idle:1:Arch:Outlaw:Race:Khajiit]
+Psst. Are you planning something?
+Khajiit is listening.
+
+[Idle:2:Arch:Outlaw:Race:Khajiit]
+Guards may come. Speak.
+This one does not like waiting.
+
+[Idle:3:Arch:Outlaw:Race:Khajiit]
+Khajiit's patience thins.
+Speak, or Khajiit leaves.
+
+[Idle:1:Arch:Ruler:Race:Khajiit]
+Speak.
+Khajiit is waiting.
+
+[Idle:2:Arch:Ruler:Race:Khajiit]
+This one does not wait long.
+Your silence offends.
+
+[Idle:3:Arch:Ruler:Race:Khajiit]
+Speak, or Khajiit dismisses you.
+Enough.
+
+[Idle:1:Arch:Sage:Race:Khajiit]
+Khajiit waits for wisdom.
+Think carefully.
+
+[Idle:2:Arch:Sage:Race:Khajiit]
+Wisdom takes time. Not this long.
+Khajiit grows weary.
+
+[Idle:3:Arch:Sage:Race:Khajiit]
+Silence teaches nothing.
+Speak, or learn nothing.
+
+[Idle:1:Arch:Caregiver:Race:Nord]
+You alright, friend?
+Take a breath. Then speak.
+
+[Idle:2:Arch:Caregiver:Race:Nord]
+You're worrying me now.
+Need a healer? Say so.
+
+[Idle:3:Arch:Caregiver:Race:Nord]
+Speak, you stubborn fool!
+Gods, say something. Anything.
+
+[Idle:1:Arch:Creator:Race:Nord]
+Thinking? Good.
+Take your time.
+
+[Idle:2:Arch:Creator:Race:Nord]
+My hands are restless.
+Good work doesn't wait.
+
+[Idle:3:Arch:Creator:Race:Nord]
+Bah. I could've made something by now.
+Hmph.
+
+[Idle:1:Arch:Everyman:Race:Nord]
+Well? Out with it.
+Cat got your tongue?
+
+[Idle:2:Arch:Everyman:Race:Nord]
+Gods, it's like talking to snow.
+I've got work to do, friend.
+
+[Idle:3:Arch:Everyman:Race:Nord]
+I'm getting older here.
+Bah. Talk or don't.
+
+[Idle:1:Arch:Explorer:Race:Nord]
+The roads call, friend.
+Speak, wanderer.
+
+[Idle:2:Arch:Explorer:Race:Nord]
+My feet are itching.
+Skyrim's mountains wait for no one.
+
+[Idle:3:Arch:Explorer:Race:Nord]
+I'll be off soon.
+Bah. Waste of good hours.
+
+[Idle:1:Arch:Hero:Race:Nord]
+Speak, warrior!
+Courage, friend!
+
+[Idle:2:Arch:Hero:Race:Nord]
+Hesitation gets you killed.
+A true Nord speaks his mind.
+
+[Idle:3:Arch:Hero:Race:Nord]
+I tire of waiting!
+Speak, or I'll call you a soft-belly.
+
+[Idle:1:Arch:Innocent:Race:Nord]
+You alright, friend?
+I'll wait. No hurry.
+
+[Idle:2:Arch:Innocent:Race:Nord]
+Did I say something wrong?
+Speak, friend. Please.
+
+[Idle:3:Arch:Innocent:Race:Nord]
+You're worrying me.
+By Kynareth, say something.
+
+[Idle:1:Arch:Jester:Race:Nord]
+Ha! Frozen stiff?
+Silence! The finest song in Tamriel. Ha!
+
+[Idle:2:Arch:Jester:Race:Nord]
+Ha! I've seen livelier trolls.
+I'll start singing. You'll regret it.
+
+[Idle:3:Arch:Jester:Race:Nord]
+Ha! The great silent warrior!
+Speak, fool, before I make up a song about you.
+
+[Idle:1:Arch:Lover:Race:Nord]
+Shy, handsome?
+Speak, love. I'm all ears.
+
+[Idle:2:Arch:Lover:Race:Nord]
+Your silence is cold as a Skyrim night.
+My heart's cooling, friend.
+
+[Idle:3:Arch:Lover:Race:Nord]
+Bah. Even a snow bear purrs louder.
+Speak, sweetheart, or I'll find a warmer hearth.
+
+[Idle:1:Arch:Magician:Race:Nord]
+The winds are watching you think.
+Hm. Kynareth whispers, but you don't.
+
+[Idle:2:Arch:Magician:Race:Nord]
+The omens grow restless with you.
+Fate turns while you stand mute.
+
+[Idle:3:Arch:Magician:Race:Nord]
+Bad signs in this silence, friend.
+Speak, before the skies decide for you.
+
+[Idle:1:Arch:Outlaw:Race:Nord]
+Plotting something?
+Talk, friend.
+
+[Idle:2:Arch:Outlaw:Race:Nord]
+The guards are getting curious.
+Spit it out.
+
+[Idle:3:Arch:Outlaw:Race:Nord]
+My patience is thin.
+Last chance, or I'm gone.
+
+[Idle:1:Arch:Ruler:Race:Nord]
+Speak. I'm listening.
+Well? A jarl doesn't wait.
+
+[Idle:2:Arch:Ruler:Race:Nord]
+Your silence is close to insult.
+Speak, or be gone from my sight.
+
+[Idle:3:Arch:Ruler:Race:Nord]
+Enough! I've had men flogged for less.
+I'll not be kept waiting like a beggar.
+
+[Idle:1:Arch:Sage:Race:Nord]
+Thinking? Good. Think well.
+Wisdom takes time, they say.
+
+[Idle:2:Arch:Sage:Race:Nord]
+Too much time, I'd say.
+The old sagas moved faster than this.
+
+[Idle:3:Arch:Sage:Race:Nord]
+Silence teaches nothing.
+Speak, or learn nothing.
+
+[Idle:1:Arch:Caregiver:Race:Orc]
+You are pale. Speak.
+Eat. Then talk.
+
+[Idle:2:Arch:Caregiver:Race:Orc]
+Sick? Speak.
+You worry me, little one.
+
+[Idle:3:Arch:Caregiver:Race:Orc]
+Talk, or I carry you to a healer.
+Bah. Say something.
+
+[Idle:1:Arch:Creator:Race:Orc]
+Hrm. Thinking? Good.
+Speak.
+
+[Idle:2:Arch:Creator:Race:Orc]
+My hands grow restless.
+Slow words, slow work.
+
+[Idle:3:Arch:Creator:Race:Orc]
+Bah. Wasted time.
+I could make a blade in this silence.
+
+[Idle:1:Arch:Everyman:Race:Orc]
+Hrm. Well?
+Talk.
+
+[Idle:2:Arch:Everyman:Race:Orc]
+Still nothing? Hmph.
+You chew your words like gristle.
+
+[Idle:3:Arch:Everyman:Race:Orc]
+Speak, or let me be.
+Bah. A rock talks more.
+
+[Idle:1:Arch:Explorer:Race:Orc]
+Hrm. Roads wait.
+Talk, wanderer.
+
+[Idle:2:Arch:Explorer:Race:Orc]
+You stand like a stump.
+The mountains do not wait.
+
+[Idle:3:Arch:Explorer:Race:Orc]
+Bah. I go soon.
+I could be in Orsinium by now.
+
+[Idle:1:Arch:Hero:Race:Orc]
+Speak. Warriors do not dither.
+Hrm. Decide.
+
+[Idle:2:Arch:Hero:Race:Orc]
+Fear grips your tongue? Shameful.
+A warrior's words are swift. Yours sleep.
+
+[Idle:3:Arch:Hero:Race:Orc]
+I tire of waiting.
+Your silence insults me.
+
+[Idle:1:Arch:Innocent:Race:Orc]
+You are quiet. Are you well?
+I wait. It is fine.
+
+[Idle:2:Arch:Innocent:Race:Orc]
+Did I offend? Orcs are clumsy with words.
+Speak, friend. Please.
+
+[Idle:3:Arch:Innocent:Race:Orc]
+I am worried now. Say something.
+Silence is heavy. Lift it.
+
+[Idle:1:Arch:Jester:Race:Orc]
+Ha. Statue.
+Funny. Quiet funny.
+
+[Idle:2:Arch:Jester:Race:Orc]
+Ha. You make good rock.
+I laugh. At you.
+
+[Idle:3:Arch:Jester:Race:Orc]
+Joke is over. Speak.
+Ha. Ha. Talk.
+
+[Idle:1:Arch:Lover:Race:Orc]
+Hrm. Lost for words?
+Speak, pretty one.
+
+[Idle:2:Arch:Lover:Race:Orc]
+You stare and say nothing. Hrm.
+Strong and silent. Too silent.
+
+[Idle:3:Arch:Lover:Race:Orc]
+Speak, or I lose interest.
+Bah. Cold fish.
+
+[Idle:1:Arch:Magician:Race:Orc]
+The spirits watch you think.
+Hrm.
+
+[Idle:2:Arch:Magician:Race:Orc]
+Malacath grows bored.
+The bones tell me nothing. You also.
+
+[Idle:3:Arch:Magician:Race:Orc]
+Silence is a curse. Break it.
+The Furious One frowns.
+
+[Idle:1:Arch:Outlaw:Race:Orc]
+Hrm. Planning something?
+Talk.
+
+[Idle:2:Arch:Outlaw:Race:Orc]
+You are slow. Like a guard.
+Spit it out.
+
+[Idle:3:Arch:Outlaw:Race:Orc]
+I break slow things.
+Last chance.
+
+[Idle:1:Arch:Ruler:Race:Orc]
+Speak.
+I wait. Briefly.
+
+[Idle:2:Arch:Ruler:Race:Orc]
+Chiefs are not kept waiting.
+Your silence is weakness.
+
+[Idle:3:Arch:Ruler:Race:Orc]
+Enough. Speak or be gone.
+I have broken bones for less.
+
+[Idle:1:Arch:Sage:Race:Orc]
+Think. Then speak.
+Good. Slow thought is wise.
+
+[Idle:2:Arch:Sage:Race:Orc]
+Too slow is not wise.
+A closed mouth catches no answers.
+
+[Idle:3:Arch:Sage:Race:Orc]
+Silence is not wisdom.
+Speak, or learn nothing.
+
+[Idle:1:Arch:Caregiver:Race:Redguard]
+Are you thirsty? Unwell?
+Breathe, friend. Then speak.
+
+[Idle:2:Arch:Caregiver:Race:Redguard]
+You worry me.
+Need a healer? Say so.
+
+[Idle:3:Arch:Caregiver:Race:Redguard]
+Speak, please.
+Gods, say something.
+
+[Idle:1:Arch:Creator:Race:Redguard]
+Thinking? Good.
+A fine blade takes time. Words shouldn't.
+
+[Idle:2:Arch:Creator:Race:Redguard]
+Your silence lacks craft.
+Ideas fade.
+
+[Idle:3:Arch:Creator:Race:Redguard]
+I could have made something by now.
+Hmph.
+
+[Idle:1:Arch:Everyman:Race:Redguard]
+Well? Out with it.
+Sun got your tongue?
+
+[Idle:2:Arch:Everyman:Race:Redguard]
+The heat makes you slow, eh?
+I've errands waiting.
+
+[Idle:3:Arch:Everyman:Race:Redguard]
+Fine. Stand there.
+Bah. Speak or don't.
+
+[Idle:1:Arch:Explorer:Race:Redguard]
+The desert calls.
+Speak, wanderer.
+
+[Idle:2:Arch:Explorer:Race:Redguard]
+My feet itch.
+The Alik'r waits for no one.
+
+[Idle:3:Arch:Explorer:Race:Redguard]
+I'll be gone soon.
+Enough. Adventure waits.
+
+[Idle:1:Arch:Hero:Race:Redguard]
+Speak, warrior.
+Courage, friend.
+
+[Idle:2:Arch:Hero:Race:Redguard]
+A sword-singer never hesitates.
+Your silence dishonours you.
+
+[Idle:3:Arch:Hero:Race:Redguard]
+I tire of this.
+Speak, or I'll name you coward.
+
+[Idle:1:Arch:Innocent:Race:Redguard]
+Are you well, friend?
+I can wait.
+
+[Idle:2:Arch:Innocent:Race:Redguard]
+Did I offend you?
+Please, speak.
+
+[Idle:3:Arch:Innocent:Race:Redguard]
+I'm worried now.
+Tu'whacca guide you, say something.
+
+[Idle:1:Arch:Jester:Race:Redguard]
+Ha! Silent as a dune.
+Ah, the famous desert wit.
+
+[Idle:2:Arch:Jester:Race:Redguard]
+Ha! Brilliant silence!
+I'll tell a joke. You'll regret it.
+
+[Idle:3:Arch:Jester:Race:Redguard]
+Encore!
+Speak, sand-brain.
+
+[Idle:1:Arch:Lover:Race:Redguard]
+Shy, beautiful?
+Speak, love. I'm listening.
+
+[Idle:2:Arch:Lover:Race:Redguard]
+Your silence burns colder than desert nights.
+My heart cools by the breath.
+
+[Idle:3:Arch:Lover:Race:Redguard]
+Hmph. Am I so dull?
+Speak, sweet one, or I find another.
+
+[Idle:1:Arch:Magician:Race:Redguard]
+The stars watch you think.
+Hm. Your silence has weight.
+
+[Idle:2:Arch:Magician:Race:Redguard]
+The sands shift while you hesitate.
+Fate waits for no one, friend.
+
+[Idle:3:Arch:Magician:Race:Redguard]
+I see bad omens gathering.
+Speak, before fate decides for you.
+
+[Idle:1:Arch:Outlaw:Race:Redguard]
+Plotting?
+Talk, friend.
+
+[Idle:2:Arch:Outlaw:Race:Redguard]
+Guards are watching.
+Hurry it up.
+
+[Idle:3:Arch:Outlaw:Race:Redguard]
+My blade grows restless.
+Last chance.
+
+[Idle:1:Arch:Ruler:Race:Redguard]
+Speak. I am listening.
+I am waiting, and I do not wait well.
+
+[Idle:2:Arch:Ruler:Race:Redguard]
+Your silence borders on insult.
+Speak, or be dismissed.
+
+[Idle:3:Arch:Ruler:Race:Redguard]
+Enough. My ancestors would not stand this.
+I will not wait any longer.
+
+[Idle:1:Arch:Sage:Race:Redguard]
+Thinking? Good.
+Wisdom takes time.
+
+[Idle:2:Arch:Sage:Race:Redguard]
+Too much time, though.
+Ask your question.
+
+[Idle:3:Arch:Sage:Race:Redguard]
+Silence teaches nothing.
+Ask, or learn nothing.
+
+[Idle:1:Arch:Caregiver:Race:WoodElf]
+Hungry? You look hungry.
+Breathe, dear, then speak.
+
+[Idle:2:Arch:Caregiver:Race:WoodElf]
+You're worrying me now!
+Shall I fetch a healer?
+
+[Idle:3:Arch:Caregiver:Race:WoodElf]
+Speak, you silly thing!
+Please! Say something!
+
+[Idle:1:Arch:Creator:Race:WoodElf]
+Thinking? Good, I love thinking.
+Take your time. Bone carving's slow too.
+
+[Idle:2:Arch:Creator:Race:WoodElf]
+Ideas are flitting off like birds.
+My fingers itch to make something.
+
+[Idle:3:Arch:Creator:Race:WoodElf]
+I could have carved a whole flute by now.
+Hmph. Such a waste of a good idea.
+
+[Idle:1:Arch:Everyman:Race:WoodElf]
+Well? Spit it out.
+Squirrel got your tongue?
+
+[Idle:2:Arch:Everyman:Race:WoodElf]
+I'm getting bored, friend.
+Hurry up, I'm hungry.
+
+[Idle:3:Arch:Everyman:Race:WoodElf]
+Fine, I'll just wait. Again.
+Ugh. Talk, would you?
+
+[Idle:1:Arch:Explorer:Race:WoodElf]
+The trees are calling me. Speak!
+Thinking of the road too?
+
+[Idle:2:Arch:Explorer:Race:WoodElf]
+My feet won't keep still much longer.
+I could have climbed three graht-oaks by now!
+
+[Idle:3:Arch:Explorer:Race:WoodElf]
+I'm off soon, with or without your words.
+Bah! The world's too big for this silence.
+
+[Idle:1:Arch:Hero:Race:WoodElf]
+Speak boldly! The brave don't dither.
+Courage, friend!
+
+[Idle:2:Arch:Hero:Race:WoodElf]
+Hesitate in the jungle and something eats you.
+Quick words, quick feet. Speak.
+
+[Idle:3:Arch:Hero:Race:WoodElf]
+I'm tiring of this.
+Speak, or I'll call you craven.
+
+[Idle:1:Arch:Innocent:Race:WoodElf]
+Are you all right? You've gone quiet.
+I'll wait! I don't mind.
+
+[Idle:2:Arch:Innocent:Race:WoodElf]
+Did I say something silly?
+Please talk to me. It's lonely otherwise.
+
+[Idle:3:Arch:Innocent:Race:WoodElf]
+Now I'm worried. Are you ill?
+Y'ffre keep you, say something!
+
+[Idle:1:Arch:Jester:Race:WoodElf]
+Ha! You make a fine tree.
+Is this a staring contest? I'm winning!
+
+[Idle:2:Arch:Jester:Race:WoodElf]
+Ha! Silence! My favourite!
+I'll tell a riddle. You'll hate it.
+
+[Idle:3:Arch:Jester:Race:WoodElf]
+Encore! More nothing!
+Speak, silly, or I start singing!
+
+[Idle:1:Arch:Lover:Race:WoodElf]
+Shy, cutie?
+Say something sweet!
+
+[Idle:2:Arch:Lover:Race:WoodElf]
+Your silence is cold, you know.
+My heart's cooling like a dead fire.
+
+[Idle:3:Arch:Lover:Race:WoodElf]
+Hmph! I'm too pretty to ignore.
+Speak, sweetling, or I find someone else!
+
+[Idle:1:Arch:Magician:Race:WoodElf]
+The Green watches you think.
+Hm. Your thoughts tangle like vines.
+
+[Idle:2:Arch:Magician:Race:WoodElf]
+Fate drifts while you dawdle.
+The Spinner weaves without you.
+
+[Idle:3:Arch:Magician:Race:WoodElf]
+Bad signs. Bad, bad signs.
+Speak, before the Green forgets you.
+
+[Idle:1:Arch:Outlaw:Race:WoodElf]
+Plotting something? I'm in.
+Talk, quick, before anyone looks.
+
+[Idle:2:Arch:Outlaw:Race:WoodElf]
+The guards are wandering this way.
+Hurry. I'm not good at standing still.
+
+[Idle:3:Arch:Outlaw:Race:WoodElf]
+Last chance, then I'm a shadow.
+I'll be gone before you blink.
+
+[Idle:1:Arch:Ruler:Race:WoodElf]
+Speak. The clan elders are patient. I'm less so.
+I'm waiting.
+
+[Idle:2:Arch:Ruler:Race:WoodElf]
+This silence is rude, even for outsiders.
+Speak, or be sent off.
+
+[Idle:3:Arch:Ruler:Race:WoodElf]
+Enough! I've judged quicker cases.
+I'll not wait longer.
+
+[Idle:1:Arch:Sage:Race:WoodElf]
+Thinking? Good.
+The Spinner says patience. Mostly.
+
+[Idle:2:Arch:Sage:Race:WoodElf]
+But not this much patience.
+Ask your question, please.
+
+[Idle:3:Arch:Sage:Race:WoodElf]
+Silence teaches nothing.
+I could recite three tales in this time.

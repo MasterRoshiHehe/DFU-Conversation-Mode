@@ -1,0 +1,1479 @@
+# Conversation Mode - "Eyes up here" lines (Immersive > EyesUpHere).
+# Sections: [Tolerated] noticed but let go, [Busted] caught (view moves up), [EyesUp] patience gone,
+# [Again] same NPC, same day, player looks down again. Optional variants (picked 70% of the time when they fit):
+# :RedLantern (Prostitutes and Red Lantern guild), :Sly (Thieves Guild, Dark Brotherhood, underworld), :Noble.
+# Placeholders: %race %class %man %lad %boy %sir %he %him %his (the player).
+# A loose copy in StreamingAssets/Mods/ConversationMode/EyesUpLines.txt overrides this one.
+
+[Tolerated]
+Ahem.
+I see where your eyes are wandering, %sir.
+Hmm. Go on, then.
+Mind your manners.
+Something caught your eye?
+Hm.
+
+[Tolerated:RedLantern]
+Looking costs nothing. Touching does.
+Like what you see? That part comes later.
+Window shopping, are we?
+
+[Tolerated:Sly]
+I notice everything, %sir. Remember that.
+Eyes like that get people's pockets picked.
+
+[Tolerated:Noble]
+How very common of you.
+Hmph.
+
+[Busted]
+My eyes are up here.
+Up here, %sir.
+Excuse me? Look at me when I'm talking to you.
+Are you listening, or just staring?
+I can see exactly where you're looking.
+Hey! Face's up here.
+
+[Busted:RedLantern]
+Ah ah. You haven't paid for that view yet.
+Eyes up, sweetheart. Coin first.
+
+[Busted:Sly]
+Careful. I've cut purses for less than that look.
+You're not as subtle as you think, %race.
+
+[Busted:Noble]
+How dare you! Look at me properly, you ill-bred %class.
+Do they not teach manners where you come from?
+
+[EyesUp]
+Alright, you've been staring enough. Eyes up here.
+That's enough. Eyes. Up. Here.
+I've been patient, but I'm done. Look at my face, or this conversation ends.
+One more look like that and this conversation is over. Eyes up here.
+
+[EyesUp:RedLantern]
+Enough free looks for one day, %sir. Eyes up here.
+
+[EyesUp:Noble]
+I have tolerated quite enough. You will look me in the eye.
+
+[Again]
+Again? Eyes up here.
+Don't start that again.
+We've been over this. Up here.
+Not again, %sir.
+
+[Slap]
+Keep your eyes to yourself!
+How dare you!
+Pervert!
+Keep your eyes to yourself.
+
+[Slap:RedLantern]
+Naughty.
+That one's free. Eyes up, or the next costs you.
+
+[Slap:Noble]
+Insolent wretch.
+Know your place.
+How dare you.
+
+[Punch]
+Take that!
+Look at that, then.
+Eyes up, %race!
+Eyes. Up.
+
+[Punch:Sly]
+Didn't see that coming, did you?
+
+[Dodged]
+Hold still, you wretch!
+Hold still!
+Blast! Missed!
+Caught staring and now you dodge? Coward.
+You looked. Now stand still and own it.
+Ducking, are we? Gawking takes more nerve, apparently.
+Brave enough to ogle, too craven to take the consequence.
+Dodge all you like. Everyone saw what you did.
+Have the decency to take your punishment.
+You earned that slap. Running from it makes it worse.
+Some nerve. Stare like a lecher, flinch like a mouse.
+Hmph. A real %man would have taken it.
+Shameful. Caught out and still squirming.
+Oh, now you're quick. Where was that speed when you were gawking?
+Own what you did, %race.
+Cowardice on top of rudeness. Lovely.
+Don't you dare dodge me after that.
+That was a coward's move, and you know it.
+You can dodge my hand. You can't dodge the shame.
+Take it like an adult, for pity's sake.
+Not even sorry enough to stand still.
+Sneaky eyes, slippery cheek. Of course.
+I'll remember that you ducked.
+
+[WalkOut]
+That's it. We're done here.
+I've had enough of you. This conversation is over.
+Talk to someone else. I'm finished with you.
+Don't come back today.
+
+[WalkOut:Noble]
+Guards would have you flogged for less. We are finished.
+
+[WalkOut:RedLantern]
+Business is closed. For you, anyway.
+
+[Dismiss]
+That's it. We're done here.
+I've had enough of you. We're done talking.
+Talk to someone else. I'm finished with you.
+Don't bother me again today.
+Enough. I am done with you.
+I've no more patience for you today. This talk is over.
+You've stared once too often. I'm not speaking to you any more.
+That's the last word you'll get out of me today.
+Shameless. I'm done with this conversation.
+I warned you. Now this talk is finished.
+I don't talk to people who look at me like that. We're done.
+You had your chances. No more talking.
+Enough of your eyes and your excuses. I'm finished.
+I won't say another word to you today.
+Have some respect next time. For now, we're done.
+You can talk to the wall. I'm finished with you.
+Don't speak to me again today. I mean it.
+I've heard enough and seen enough. We're done.
+This conversation is over, and you've only yourself to blame.
+You couldn't keep your eyes to yourself, so I'm keeping my words to myself.
+Not another word. Not today.
+I'm done being polite. This talk is over.
+Next time, try manners. This time, we're finished.
+I've no time for leerers. We're done.
+You've worn out your welcome with me. No more talk today.
+Find someone else to stare at and talk to. I'm finished.
+
+[Dismiss:Noble]
+I will not suffer your company a moment longer. We are finished.
+
+[Dismiss:RedLantern]
+Business is closed. For you, anyway.
+
+[Dismiss:Temple]
+The servants of this holy place deserve better, %race. Speak to me again when you have learned some respect.
+
+[Dismiss:Dibella]
+Haha. Even Dibella's patience has limits, darling. Come back tomorrow.
+
+[Dismiss:Mara]
+I... I think we should stop here. I am sorry. Come back tomorrow, please.
+Forgive me. I cannot go on like this. Perhaps tomorrow.
+Oh, I am so flustered. Let us say goodbye for today, please.
+I think we should stop. Mara forgive me. Another day, perhaps.
+
+[ThrowOut]
+{eject}Out! Get out of here!
+{eject}Get out before I have you dragged out!
+{eject}Out. Now.
+
+[ThrowOut:Temple]
+{eject}You shame the gods' servants. Out!
+{eject}Leave. Now.
+
+[ThrowOut:Akatosh]
+{eject}Time is sacred, and you have wasted mine. Out.
+
+[ThrowOut:Kynareth]
+{eject}Go and breathe some fresh air, %race. Outside.
+
+[ThrowOut:Stendarr]
+{eject}Stendarr shows mercy. I'll show you the door.
+
+[ThrowOut:Julianos]
+{eject}A mind that wanders that far belongs outside. Go.
+
+[Fee]
+Looking's not free, %sir. That'll cost you.
+That view costs coin. Pay up.
+For my trouble.
+
+[Fee:RedLantern]
+That one's on your tab, sweetheart.
+Window shopping costs too, %sir.
+
+[Fee:Dibella]
+Dibella's beauty is a gift. Her servants accept offerings.
+
+[Fine]
+Guard! This %man is harassing me!
+You'll pay for that insult.
+Fine this %class for indecency.
+
+[Fine:Stendarr]
+Stendarr's justice is merciful, but it is not free.
+
+[Fine:Zenithar]
+Every insult has its price. Zenithar's ledger says this is yours.
+
+[Curse]
+May your thoughts grow dull and your limbs weary.
+May your thoughts be as dull as your manners.
+Reflect on this.
+
+[Curse:Julianos]
+Julianos teaches that the mind is a temple. Yours needs cleaning.
+
+[Curse:Arkay]
+Arkay keeps the cycle. Let your strength rest.
+
+[Spell]
+Feel the sting, %race!
+Let that teach you!
+Let's see you stare through this.
+
+[Drain]
+Feel your strength leave you.
+You'll remember me.
+
+[Warning]
+One more glance like that, and you won't see anything ever again.
+I'd keep my eyes where they belong, if I were you.
+
+[FinalWarning]
+That was your last warning.
+Do it again. I dare you.
+
+[ThroatCut]
+This is what comes of disrespect.
+You should have listened.
+
+[ThroatDodged]
+Hah! Quick, aren't you?
+Lucky. I'll not miss twice.
+
+[Tolerated:Akatosh]
+Mind where your eyes rest, %race. Time is watching.
+Compose yourself.
+
+[Busted:Akatosh]
+Look upon the Dragon God's servant with respect, not appetite.
+Eyes upward, %race. Akatosh sees all.
+
+[EyesUp:Akatosh]
+Order demands discipline. Raise your eyes, or we are done.
+
+[Again:Akatosh]
+Discipline is a habit, %race. Learn it.
+
+[Tolerated:Arkay]
+The living are curious. Go on.
+Everything ends in time, even staring.
+
+[Busted:Arkay]
+Do not mistake the living for a feast. Eyes up.
+Arkay sees the whole turning of the wheel, %race. Look at my face.
+
+[EyesUp:Arkay]
+I have borne much stranger sights than you. Look me in the eye or go.
+
+[Again:Arkay]
+The wheel turns, and you are at it again.
+
+[Tolerated:Dibella]
+Beauty is meant to be admired, darling. Admire away.
+Dibella made us lovely. It would be rude not to look.
+Look all you wish. You are looking at the goddess's work.
+You have a good eye, darling. The goddess approves.
+I'm flattered, truly. Dibella's gifts are meant to be seen.
+Do take your time, darling. There is much to admire.
+
+[Busted:Dibella]
+Ah, you've caught me noticing you noticing. Now let me see your eyes, darling.
+Eyes up for a moment, darling. I'd like to see that smile of yours.
+You admire the goddess's work, and I admire your honesty. Now admire my eyes.
+Dibella loves beauty, and so do you, apparently. Eyes up now, friend.
+Look at my face, too, darling. It has quite a lot to say.
+Careful, darling. You'll make me blush. Eyes up, before I do.
+
+[EyesUp:Dibella]
+You've admired quite enough for the moment, darling. Come and speak with me properly.
+Admire the soul as well, darling. It's every bit as lovely.
+Look me in the eyes, darling. Dibella teaches that beauty is more than skin.
+Come now, darling. Eyes up, and let us enjoy each other's company.
+
+[Again:Dibella]
+Still admiring? Dibella would be pleased, but eyes up, darling.
+Back at it already, darling? Flattered, but eyes up.
+Again? Beauty does draw the eye. Mine are up here, darling.
+You can't stop, can you? Try, darling. Eyes up.
+
+[Tolerated:Julianos]
+A curious mind observes everything, and a wise one knows when to stop.
+Noted.
+
+[Busted:Julianos]
+Observation without purpose is only idleness. Eyes up.
+Are you studying me, or merely gawking? Do decide.
+
+[EyesUp:Julianos]
+A scholar keeps their eyes on the subject matter. I am not the subject matter.
+
+[Again:Julianos]
+A fault repeated is a lesson unlearned.
+
+[Tolerated:Kynareth]
+The wind carries many things. Do let it carry that look elsewhere.
+The sky is lovely too, you know.
+
+[Busted:Kynareth]
+Look up, %race, there is more to see up here.
+Kynareth gave us eyes for the sky and the faces of friends. Use them so.
+
+[EyesUp:Kynareth]
+The wind tires of you. Look me in the face.
+
+[Again:Kynareth]
+Even a gentle breeze can turn, %race.
+
+[Tolerated:Mara]
+Oh. That is... I mean... please, only a glance.
+I... yes, well. Perhaps a little less looking?
+Oh dear. I'd rather you didn't, friend.
+Please, friend. I'd rather be looked at kindly.
+Oh, I... let us talk, instead, shall we?
+
+[Busted:Mara]
+Oh! My face is up here, please. Please.
+I... please don't look at me like that. I'm not used to it.
+Oh, I... you mustn't. Not from a stranger.
+Mara teaches love, friend, not leering. Please, eyes up.
+My face is up here, friend. If you please.
+Oh dear. Please, look elsewhere. I am quite flustered.
+
+[EyesUp:Mara]
+Please, I beg you. I cannot talk while you look at me so.
+Oh, please stop. I am far too embarrassed for this.
+Eyes up, please, I beg you. Love, yes, but not like this.
+I am sorry, but I truly must ask you to look at my face.
+
+[Again:Mara]
+Oh, again? Please, I'm so embarrassed.
+Please, not again. I do not know where to look.
+Again? I... I really would rather you did not.
+Oh dear, again. Please, friend.
+
+[Tolerated:Stendarr]
+Stendarr watches the righteous and the wandering eye alike.
+Be careful, %race. Mercy runs thin.
+
+[Busted:Stendarr]
+That was unseemly. Eyes up, in Stendarr's name.
+A righteous heart keeps a righteous gaze.
+
+[EyesUp:Stendarr]
+Mercy has a limit. Look at my face, or we are done.
+
+[Again:Stendarr]
+Stendarr's mercy, %race, is not a debt you may keep running.
+
+[Tolerated:Zenithar]
+A look costs nothing, but remember Zenithar weighs everything.
+Pay attention to the business at hand.
+
+[Busted:Zenithar]
+Your eyes are wandering from the matter at hand, %race. Eyes up.
+Honest work keeps eyes honest. Up here.
+
+[EyesUp:Zenithar]
+I have no time for idlers. Look at me properly, or we are done.
+
+[Again:Zenithar]
+Wasted effort, %race. Again and again.
+
+[Dismiss:Akatosh]
+Time is sacred. I will not spend more on you today.
+
+[Dismiss:Arkay]
+We are done, %race. Come back when you have learned restraint.
+
+[Dismiss:Julianos]
+This lesson is over. Return tomorrow, with better manners.
+
+[Dismiss:Kynareth]
+Breathe, %race, and calm yourself. We will speak another day.
+
+[Dismiss:Stendarr]
+We are finished here. Stendarr counsels patience, and you may use some. Return tomorrow.
+
+[Dismiss:Zenithar]
+This is no fruitful trade. Come back tomorrow.
+
+[ThrowOut:Arkay]
+{eject}Not in my presence. Outside, %race.
+{eject}Outside with you, and think on how little time we all have.
+
+[ThrowOut:Dibella]
+{eject}Out, darling. Dibella's servants are to be honoured, not leered at.
+
+[ThrowOut:Mara]
+{eject}I am sorry, but you must leave. Return in kindness.
+
+[ThrowOut:Zenithar]
+{eject}Out. Zenithar's folk do not suffer such conduct.
+
+[Slap:MagesGuild]
+Pay attention.
+
+[Slap:Witches]
+Mind your eyes, %sir.
+
+[Slap:HolyOrder]
+The Divines are not amused.
+
+[Slap:Bards]
+Applause is customary, but I'll accept the blush.
+
+[Slap:Sly]
+Mind your eyes.
+
+[Punch:FightersGuild]
+That's the Guild's opinion.
+Eyes up, %race.
+Keep them there.
+
+[Punch:KnightlyOrder]
+A knight does not suffer insult.
+
+[Punch:Orsinium]
+Orcs do not forget.
+
+[Punch:DarkBrotherHood]
+That's a polite way of saying hello.
+
+[Punch:Vampires]
+Do not mistake my restraint for weakness.
+
+[Spell:MagesGuild]
+Concentrate, %race.
+A little lesson in attention.
+
+[Spell:Necromancers]
+Feel the cold of the grave!
+Wither, %race!
+
+[Spell:Witches]
+Hehehe! Taste a little hex!
+You'll feel that tomorrow.
+
+[Spell:Vampires]
+Cold magic for a cold heart.
+
+[Curse:MagesGuild]
+May your concentration fail as often as your manners.
+
+[Curse:Necromancers]
+May the grave itself regret you.
+
+[Curse:Witches]
+The old powers remember insults.
+
+[Curse:HolyOrder]
+Let your conscience bear weight, %race.
+
+[Curse:Vampires]
+You feel a weariness creep through your bones.
+
+[Drain:Necromancers]
+Thank you for the loan.
+
+[Drain:Vampires]
+Give me a taste of your strength.
+
+[Drain:DarkBrotherHood]
+Consider that a reminder.
+
+[Drain:Witches]
+Your strength flees, my dear. Hehehe.
+
+[Fine:KnightlyOrder]
+Disgraceful conduct. Fine this %class.
+
+[Fine:HolyOrder]
+Respect, %race, is cheaper than this.
+
+[Fee:Bards]
+A glance at the performer is a fee, %sir.
+
+[Fee:Sly]
+For your inconvenience.
+
+[Warning:DarkBrotherHood]
+The Mother does not like impudence. Nor do I.
+Some eyes are best kept closed, %race.
+
+[FinalWarning:DarkBrotherHood]
+Last chance. Truly.
+
+[ThroatCut:DarkBrotherHood]
+Silence.
+
+[ThroatDodged:DarkBrotherHood]
+Hm. You are quicker than you look.
+
+[Busted:MagesGuild]
+Attend to the conversation, %race, not the person.
+A mage studies everything, but chooses what deserves study. Look up.
+
+[Busted:Necromancers]
+My eyes are up here, %race. Be careful where yours rest.
+
+[Busted:Witches]
+Careful, %race. A witch's eye notes everything, and a witch's memory is long.
+
+[Busted:FightersGuild]
+Eyes up, %race, or lose them.
+Do you want a fight or an answer? Look at me.
+
+[Busted:KnightlyOrder]
+Unbecoming. Eyes up.
+A true knight looks a person in the face.
+
+[Busted:HolyOrder]
+Divines preserve us. Eyes up here.
+
+[Busted:Bards]
+Applause comes in other ways, darling. Up here.
+
+[Busted:Orsinium]
+Eyes up, %race. Orcs bite.
+
+[Busted:Vampires]
+I notice where you look. Careful.
+
+[Tolerated:MagesGuild]
+Observation is a mage's virtue, but all things in proportion.
+
+[Tolerated:FightersGuild]
+Heh. Take your look, %race. Let's not make a habit of it.
+
+[Tolerated:Bards]
+Admiring the performer? Naturally. Everyone does.
+
+[Tolerated:KnightlyOrder]
+Compose yourself, %race.
+
+
+
+# ---- Lower portrait tag variants (CM 0.20.10): Look:<Breasts|Butt|Crotch|Multi>, Cloth:<Clothed|Bare|Covering>
+[Tolerated:Look:Breasts]
+My chest is not the conversation, %sir.
+Mind where your eyes are resting.
+Hm. You are quite obvious about it.
+[Tolerated:Look:Butt]
+I know where you are looking, %sir.
+Not subtle, are you?
+Hm. I felt that.
+[Tolerated:Look:Crotch]
+Very low, %sir. Very low.
+That is hardly polite.
+Hm. Pointedly low, that look.
+[Tolerated:Look:Multi]
+You are taking quite a tour, %sir.
+Everywhere but my face, I see.
+Well, you are thorough.
+[Tolerated:Cloth:Clothed]
+I am fully dressed, and still you stare.
+Staring does not make clothes vanish, %race.
+Is there something wrong with what I am wearing?
+[Tolerated:Cloth:Bare]
+Hmph. I know what I look like. Go on, then.
+Yes, yes, I am not dressed. Mind your manners.
+Well. You have seen me. Do not dwell.
+[Tolerated:Cloth:Covering]
+Do you mind? I am doing what I can here.
+I am covering as best I can. Please, be kind.
+This is embarrassing enough without your stare.
+
+[Busted:Look:Breasts]
+Eyes up here, %sir. My chest has no opinion.
+Up! My face is up here!
+You have been staring at my chest. Eyes up.
+[Busted:Look:Butt]
+That is my back end you are staring at. Eyes up!
+Not there! Up here!
+You stare at my backside like it owes you coin.
+[Busted:Look:Crotch]
+Not there! Eyes up, now!
+Where do you think you are looking? Up here!
+That is quite far below the face, %race.
+[Busted:Look:Multi]
+My face is up here, not everywhere else.
+Eyes up! All of them!
+You are staring at everything but my face.
+[Busted:Cloth:Clothed]
+I am clothed, and still I am being stared at. Eyes up.
+Clothes are not an invitation. Eyes up here.
+Even dressed, I can feel that look. Up!
+[Busted:Cloth:Bare]
+Yes, I am not dressed, and that is not your business. Eyes up.
+Bare or not, my eyes are up here.
+You have seen enough. Face. Up here.
+[Busted:Cloth:Covering]
+You can see I am covering up. Have some decency.
+I am trying to cover myself, and you stare harder?
+Look away, %race! Eyes up!
+
+[EyesUp:Look:Breasts]
+That is enough looking at my chest. Eyes up, now.
+Last chance, %sir. My face is above that.
+[EyesUp:Look:Butt]
+You have stared at my backside for the last time. Eyes up.
+Enough. Look at my face or not at all.
+[EyesUp:Look:Crotch]
+That is it. Eyes up, or this talk is over.
+Not down there. Never down there. Face. Now.
+[EyesUp:Look:Multi]
+You are looking everywhere but at me. Eyes. Up. Here.
+Enough sightseeing. Look at my face.
+[EyesUp:Cloth:Clothed]
+Clothes or none, I am done with that stare. Up.
+I am dressed, and yet you stare. Enough.
+[EyesUp:Cloth:Bare]
+I am not hiding, but I am not an exhibit. Eyes up.
+Bare is not an invitation. Eyes up, %race.
+[EyesUp:Cloth:Covering]
+Have mercy, I am covering as I can. Eyes up!
+I am covered as I can be, and you still stare. Enough.
+
+[Again:Look:Breasts]
+The chest again? Up here, %sir.
+[Again:Look:Butt]
+My backside again? We have been through this.
+[Again:Look:Crotch]
+Lower again? Up, I said.
+[Again:Look:Multi]
+Roaming again, I see. Eyes up.
+[Again:Cloth:Clothed]
+Dressed or not, you are doing it again.
+[Again:Cloth:Bare]
+Again? I am not an exhibit, %race.
+[Again:Cloth:Covering]
+Again? I am covering up, can you not see?
+
+[Slap:Look:Breasts]
+Not my chest!
+Eyes up!
+[Slap:Look:Butt]
+Not my backside!
+Look somewhere else!
+[Slap:Look:Crotch]
+Lower again?!
+Pervert!
+[Slap:Look:Multi]
+Everywhere but my face!
+[Slap:Cloth:Clothed]
+Even dressed, you stare!
+[Slap:Cloth:Bare]
+Not like that! Eyes up!
+[Slap:Cloth:Covering]
+I told you to look away!
+Look away!
+
+[Punch:Look:Breasts]
+Not my chest!
+[Punch:Look:Butt]
+Not my backside!
+[Punch:Look:Crotch]
+Down there?!
+[Punch:Look:Multi]
+Eyes up!
+[Punch:Cloth:Clothed]
+Dressed or not, you stare!
+[Punch:Cloth:Bare]
+Bare or not, I am not a show!
+[Punch:Cloth:Covering]
+Look away, I said!
+
+[Dodged:Look:Breasts]
+Missed! Stop staring at my chest!
+[Dodged:Look:Butt]
+Missed! Stop staring at my backside!
+[Dodged:Look:Crotch]
+Missed! Quick on your feet, aren't you?
+[Dodged:Look:Multi]
+Missed! Hold still!
+[Dodged:Cloth:Clothed]
+Missed! You have luck.
+[Dodged:Cloth:Bare]
+Missed! I should have known.
+[Dodged:Cloth:Covering]
+Missed! Blast my clumsy hands!
+
+[Fee:Look:Breasts]
+Looking at the chest costs extra, %sir.
+[Fee:Look:Butt]
+That view has a price, %sir.
+[Fee:Look:Crotch]
+Down there costs more, %sir.
+[Fee:Look:Multi]
+Looking everywhere, are we? That is a larger fee.
+[Fee:Cloth:Clothed]
+Staring at me dressed or not has a price.
+[Fee:Cloth:Bare]
+You saw it, you pay for it, %sir.
+[Fee:Cloth:Covering]
+You have embarrassed me. Pay for it.
+
+[Fine:Look:Breasts]
+Guards! This %man will not stop staring at me!
+[Fine:Look:Butt]
+Guards! Fine this %class for staring at my backside!
+[Fine:Look:Crotch]
+Guards! Fine this lout for leering below the belt!
+[Fine:Look:Multi]
+Guards! This %class has been staring all over me!
+[Fine:Cloth:Clothed]
+Fine this %class for harassing an honest person.
+[Fine:Cloth:Bare]
+I may be undressed, but this is still indecent. Fine this %class!
+[Fine:Cloth:Covering]
+I was covering up, and still this %man stared. Fine them!
+
+[Dismiss:Look:Breasts]
+I am finished with you, %sir. My face is up here, remember.
+[Dismiss:Look:Butt]
+We are finished. Perhaps stare at something else for a while.
+[Dismiss:Look:Crotch]
+This talk is over. Find some manners.
+[Dismiss:Look:Multi]
+We are finished. Take your tour elsewhere.
+[Dismiss:Cloth:Clothed]
+I am dressed, and still I am done with you. Good day.
+[Dismiss:Cloth:Bare]
+Bare I may be, but I decide who talks to me. We are finished.
+[Dismiss:Cloth:Covering]
+I cannot bear this any longer. We are finished.
+
+[ThrowOut:Look:Breasts]
+{eject}Out! Stare at someone else's chest!
+[ThrowOut:Look:Butt]
+{eject}Out! Go and stare at another backside!
+[ThrowOut:Look:Crotch]
+{eject}Out! Take that stare elsewhere!
+[ThrowOut:Look:Multi]
+{eject}Out! Take your wandering eyes with you!
+[ThrowOut:Cloth:Clothed]
+{eject}Out! Dressed or not, you are not welcome!
+[ThrowOut:Cloth:Bare]
+{eject}Out! I will not be gawked at!
+[ThrowOut:Cloth:Covering]
+{eject}Out! Look away and leave me be!
+
+
+# ---- Cloth:Exposed (CM 0.23.4)
+[Tolerated:Cloth:Exposed]
+That outfit draws eyes. I will allow a glance.
+I dressed for attention, but not that much.
+Looking is natural. Lingering is not.
+You are not the first to notice. Do not make it a habit.
+Admire, but quietly.
+[Busted:Cloth:Exposed]
+Yes, I dress boldly. That does not make me a show.
+My clothes are an invitation to nothing. Eyes up.
+Dressed this way or not, my face is up here.
+I chose these clothes. You did not choose to stare. Eyes up.
+A bold outfit is no excuse for rudeness. Up here.
+[EyesUp:Cloth:Exposed]
+Dressing boldly is not an invitation. Eyes up, now.
+I am dressed as I please. Look at my face.
+That is enough staring at what I chose to wear. Eyes up.
+[Again:Cloth:Exposed]
+Again? My outfit has not changed, and neither has my answer.
+Stop staring at my clothes. Up here.
+Still at it? Eyes up.
+[Slap:Cloth:Exposed]
+Dressed this way, and still you stare!
+My clothes are not your business!
+Is that what you think of my outfit?
+[Punch:Cloth:Exposed]
+Bold clothes, bolder fist!
+Eyes up!
+You stare at my clothes?
+[Dodged:Cloth:Exposed]
+Missed! Quick, aren't you?
+Missed! Hold still!
+Missed! I will have another go.
+[Fee:Cloth:Exposed]
+You stared at the outfit. That will cost you.
+Admiring costs extra, %sir.
+[Fine:Cloth:Exposed]
+Guards! This %man will not stop staring at my outfit!
+Guards! Fine this %class for rude staring!
+[Dismiss:Cloth:Exposed]
+I dress as I please, and I speak to whom I please. We are finished.
+That is the end of our talk. Learn some manners.
+[ThrowOut:Cloth:Exposed]
+{eject}Out! I dress as I please, and I will not be gawked at!
+{eject}Out! Take your stare with you!
+
+
+# ---- Cloth:<Part>:<State> (CM 0.23.6): Part = Breasts|Butt|Crotch, State = Clothed|Bare|Covering|Exposed
+[Tolerated:Cloth:Breasts:Clothed]
+I see where you are looking: my covered chest. Be quick about it.
+My covered chest? Look, but do not dwell.
+I am fully covered, and still you stare.
+
+[Tolerated:Cloth:Breasts:Bare]
+I see where you are looking: my bare chest. Be quick about it.
+My bare chest? Look, but do not dwell.
+Bare or not, I am not an exhibit.
+
+[Tolerated:Cloth:Breasts:Covering]
+I see where you are looking: my chest, which I am covering. Be quick about it.
+My chest, which I am covering? Look, but do not dwell.
+I am covering as best I can. Have some decency.
+
+[Tolerated:Cloth:Breasts:Exposed]
+I see where you are looking: my revealing top. Be quick about it.
+My revealing top? Look, but do not dwell.
+I dress boldly. That is no invitation.
+
+[Tolerated:Cloth:Butt:Clothed]
+I see where you are looking: my backside, covered as it is. Be quick about it.
+My backside, covered as it is? Look, but do not dwell.
+I am fully covered, and still you stare.
+
+[Tolerated:Cloth:Butt:Bare]
+I see where you are looking: my bare backside. Be quick about it.
+My bare backside? Look, but do not dwell.
+Bare or not, I am not an exhibit.
+
+[Tolerated:Cloth:Butt:Covering]
+I see where you are looking: my backside, which I am covering. Be quick about it.
+My backside, which I am covering? Look, but do not dwell.
+I am covering as best I can. Have some decency.
+
+[Tolerated:Cloth:Butt:Exposed]
+I see where you are looking: my backside in this daring cut. Be quick about it.
+My backside in this daring cut? Look, but do not dwell.
+I dress boldly. That is no invitation.
+
+[Tolerated:Cloth:Crotch:Clothed]
+I see where you are looking: what lies below my belt, covered as it is. Be quick about it.
+What lies below my belt, covered as it is? Look, but do not dwell.
+I am fully covered, and still you stare.
+
+[Tolerated:Cloth:Crotch:Bare]
+I see where you are looking: what lies below my belt, bare as it is. Be quick about it.
+What lies below my belt, bare as it is? Look, but do not dwell.
+Bare or not, I am not an exhibit.
+
+[Tolerated:Cloth:Crotch:Covering]
+I see where you are looking: what I am covering below the belt. Be quick about it.
+What I am covering below the belt? Look, but do not dwell.
+I am covering as best I can. Have some decency.
+
+[Tolerated:Cloth:Crotch:Exposed]
+I see where you are looking: the daring cut below my belt. Be quick about it.
+The daring cut below my belt? Look, but do not dwell.
+I dress boldly. That is no invitation.
+
+[Busted:Cloth:Breasts:Clothed]
+Your eyes are on my covered chest. Up here!
+You are staring at my covered chest. Eyes up.
+I am fully covered, and still you stare. Eyes up.
+
+[Busted:Cloth:Breasts:Bare]
+Your eyes are on my bare chest. Up here!
+You are staring at my bare chest. Eyes up.
+Bare or not, I am not an exhibit. Eyes up.
+
+[Busted:Cloth:Breasts:Covering]
+Your eyes are on my chest, which I am covering. Up here!
+You are staring at my chest, which I am covering. Eyes up.
+I am covering as best I can. Have some decency. Eyes up.
+
+[Busted:Cloth:Breasts:Exposed]
+Your eyes are on my revealing top. Up here!
+You are staring at my revealing top. Eyes up.
+I dress boldly. That is no invitation. Eyes up.
+
+[Busted:Cloth:Butt:Clothed]
+Your eyes are on my backside, covered as it is. Up here!
+You are staring at my backside, covered as it is. Eyes up.
+I am fully covered, and still you stare. Eyes up.
+
+[Busted:Cloth:Butt:Bare]
+Your eyes are on my bare backside. Up here!
+You are staring at my bare backside. Eyes up.
+Bare or not, I am not an exhibit. Eyes up.
+
+[Busted:Cloth:Butt:Covering]
+Your eyes are on my backside, which I am covering. Up here!
+You are staring at my backside, which I am covering. Eyes up.
+I am covering as best I can. Have some decency. Eyes up.
+
+[Busted:Cloth:Butt:Exposed]
+Your eyes are on my backside in this daring cut. Up here!
+You are staring at my backside in this daring cut. Eyes up.
+I dress boldly. That is no invitation. Eyes up.
+
+[Busted:Cloth:Crotch:Clothed]
+Your eyes are on what lies below my belt, covered as it is. Up here!
+You are staring at what lies below my belt, covered as it is. Eyes up.
+I am fully covered, and still you stare. Eyes up.
+
+[Busted:Cloth:Crotch:Bare]
+Your eyes are on what lies below my belt, bare as it is. Up here!
+You are staring at what lies below my belt, bare as it is. Eyes up.
+Bare or not, I am not an exhibit. Eyes up.
+
+[Busted:Cloth:Crotch:Covering]
+Your eyes are on what I am covering below the belt. Up here!
+You are staring at what I am covering below the belt. Eyes up.
+I am covering as best I can. Have some decency. Eyes up.
+
+[Busted:Cloth:Crotch:Exposed]
+Your eyes are on the daring cut below my belt. Up here!
+You are staring at the daring cut below my belt. Eyes up.
+I dress boldly. That is no invitation. Eyes up.
+
+[EyesUp:Cloth:Breasts:Clothed]
+Enough staring at my covered chest. Eyes up, now.
+I have had enough of you and my covered chest. Look at my face.
+I am fully covered, and still you stare. Enough.
+
+[EyesUp:Cloth:Breasts:Bare]
+Enough staring at my bare chest. Eyes up, now.
+I have had enough of you and my bare chest. Look at my face.
+Bare or not, I am not an exhibit. Enough.
+
+[EyesUp:Cloth:Breasts:Covering]
+Enough staring at my chest, which I am covering. Eyes up, now.
+I have had enough of you and my chest, which I am covering. Look at my face.
+I am covering as best I can. Have some decency. Enough.
+
+[EyesUp:Cloth:Breasts:Exposed]
+Enough staring at my revealing top. Eyes up, now.
+I have had enough of you and my revealing top. Look at my face.
+I dress boldly. That is no invitation. Enough.
+
+[EyesUp:Cloth:Butt:Clothed]
+Enough staring at my backside, covered as it is. Eyes up, now.
+I have had enough of you and my backside, covered as it is. Look at my face.
+I am fully covered, and still you stare. Enough.
+
+[EyesUp:Cloth:Butt:Bare]
+Enough staring at my bare backside. Eyes up, now.
+I have had enough of you and my bare backside. Look at my face.
+Bare or not, I am not an exhibit. Enough.
+
+[EyesUp:Cloth:Butt:Covering]
+Enough staring at my backside, which I am covering. Eyes up, now.
+I have had enough of you and my backside, which I am covering. Look at my face.
+I am covering as best I can. Have some decency. Enough.
+
+[EyesUp:Cloth:Butt:Exposed]
+Enough staring at my backside in this daring cut. Eyes up, now.
+I have had enough of you and my backside in this daring cut. Look at my face.
+I dress boldly. That is no invitation. Enough.
+
+[EyesUp:Cloth:Crotch:Clothed]
+Enough staring at what lies below my belt, covered as it is. Eyes up, now.
+I have had enough of you and what lies below my belt, covered as it is. Look at my face.
+I am fully covered, and still you stare. Enough.
+
+[EyesUp:Cloth:Crotch:Bare]
+Enough staring at what lies below my belt, bare as it is. Eyes up, now.
+I have had enough of you and what lies below my belt, bare as it is. Look at my face.
+Bare or not, I am not an exhibit. Enough.
+
+[EyesUp:Cloth:Crotch:Covering]
+Enough staring at what I am covering below the belt. Eyes up, now.
+I have had enough of you and what I am covering below the belt. Look at my face.
+I am covering as best I can. Have some decency. Enough.
+
+[EyesUp:Cloth:Crotch:Exposed]
+Enough staring at the daring cut below my belt. Eyes up, now.
+I have had enough of you and the daring cut below my belt. Look at my face.
+I dress boldly. That is no invitation. Enough.
+
+[Again:Cloth:Breasts:Clothed]
+My covered chest again? Eyes up.
+You are staring at my chest again.
+I am fully covered, and still you stare. Again?
+
+[Again:Cloth:Breasts:Bare]
+My bare chest again? Eyes up.
+You are staring at my chest again.
+Bare or not, I am not an exhibit. Again?
+
+[Again:Cloth:Breasts:Covering]
+My chest, which I am covering again? Eyes up.
+You are staring at my chest again.
+I am covering as best I can. Have some decency. Again?
+
+[Again:Cloth:Breasts:Exposed]
+My revealing top again? Eyes up.
+You are staring at my top again.
+I dress boldly. That is no invitation. Again?
+
+[Again:Cloth:Butt:Clothed]
+My backside, covered as it is again? Eyes up.
+You are staring at my backside again.
+I am fully covered, and still you stare. Again?
+
+[Again:Cloth:Butt:Bare]
+My bare backside again? Eyes up.
+You are staring at my backside again.
+Bare or not, I am not an exhibit. Again?
+
+[Again:Cloth:Butt:Covering]
+My backside, which I am covering again? Eyes up.
+You are staring at my backside again.
+I am covering as best I can. Have some decency. Again?
+
+[Again:Cloth:Butt:Exposed]
+My backside in this daring cut again? Eyes up.
+You are staring at my backside again.
+I dress boldly. That is no invitation. Again?
+
+[Again:Cloth:Crotch:Clothed]
+What lies below my belt, covered as it is again? Eyes up.
+You are staring at below my belt again.
+I am fully covered, and still you stare. Again?
+
+[Again:Cloth:Crotch:Bare]
+What lies below my belt, bare as it is again? Eyes up.
+You are staring at below my belt again.
+Bare or not, I am not an exhibit. Again?
+
+[Again:Cloth:Crotch:Covering]
+What I am covering below the belt again? Eyes up.
+You are staring at below my belt again.
+I am covering as best I can. Have some decency. Again?
+
+[Again:Cloth:Crotch:Exposed]
+The daring cut below my belt again? Eyes up.
+You are staring at below my belt again.
+I dress boldly. That is no invitation. Again?
+
+[Slap:Cloth:Breasts:Clothed]
+Not my chest!
+Look at my face, not my chest!
+I am fully covered, and still you stare.
+
+[Slap:Cloth:Breasts:Bare]
+Not my chest!
+Look at my face, not my chest!
+Bare or not, I am not an exhibit.
+
+[Slap:Cloth:Breasts:Covering]
+Not my chest!
+Look at my face, not my chest!
+I am covering as best I can. Have some decency.
+
+[Slap:Cloth:Breasts:Exposed]
+Not my top!
+Look at my face, not my top!
+I dress boldly. That is no invitation.
+
+[Slap:Cloth:Butt:Clothed]
+Not my backside!
+Look at my face, not my backside!
+I am fully covered, and still you stare.
+
+[Slap:Cloth:Butt:Bare]
+Not my backside!
+Look at my face, not my backside!
+Bare or not, I am not an exhibit.
+
+[Slap:Cloth:Butt:Covering]
+Not my backside!
+Look at my face, not my backside!
+I am covering as best I can. Have some decency.
+
+[Slap:Cloth:Butt:Exposed]
+Not my backside!
+Look at my face, not my backside!
+I dress boldly. That is no invitation.
+
+[Slap:Cloth:Crotch:Clothed]
+Not below my belt!
+Look at my face, not below my belt!
+I am fully covered, and still you stare.
+
+[Slap:Cloth:Crotch:Bare]
+Not below my belt!
+Look at my face, not below my belt!
+Bare or not, I am not an exhibit.
+
+[Slap:Cloth:Crotch:Covering]
+Not below my belt!
+Look at my face, not below my belt!
+I am covering as best I can. Have some decency.
+
+[Slap:Cloth:Crotch:Exposed]
+Not below my belt!
+Look at my face, not below my belt!
+I dress boldly. That is no invitation.
+
+[Punch:Cloth:Breasts:Clothed]
+Not my chest!
+Eyes up, not at my chest!
+I am fully covered, and still you stare.
+
+[Punch:Cloth:Breasts:Bare]
+Not my chest!
+Eyes up, not at my chest!
+Bare or not, I am not an exhibit.
+
+[Punch:Cloth:Breasts:Covering]
+Not my chest!
+Eyes up, not at my chest!
+I am covering as best I can. Have some decency.
+
+[Punch:Cloth:Breasts:Exposed]
+Not my top!
+Eyes up, not at my top!
+I dress boldly. That is no invitation.
+
+[Punch:Cloth:Butt:Clothed]
+Not my backside!
+Eyes up, not at my backside!
+I am fully covered, and still you stare.
+
+[Punch:Cloth:Butt:Bare]
+Not my backside!
+Eyes up, not at my backside!
+Bare or not, I am not an exhibit.
+
+[Punch:Cloth:Butt:Covering]
+Not my backside!
+Eyes up, not at my backside!
+I am covering as best I can. Have some decency.
+
+[Punch:Cloth:Butt:Exposed]
+Not my backside!
+Eyes up, not at my backside!
+I dress boldly. That is no invitation.
+
+[Punch:Cloth:Crotch:Clothed]
+Not below my belt!
+Eyes up, not at below my belt!
+I am fully covered, and still you stare.
+
+[Punch:Cloth:Crotch:Bare]
+Not below my belt!
+Eyes up, not at below my belt!
+Bare or not, I am not an exhibit.
+
+[Punch:Cloth:Crotch:Covering]
+Not below my belt!
+Eyes up, not at below my belt!
+I am covering as best I can. Have some decency.
+
+[Punch:Cloth:Crotch:Exposed]
+Not below my belt!
+Eyes up, not at below my belt!
+I dress boldly. That is no invitation.
+
+[Dodged:Cloth:Breasts:Clothed]
+Missed! Stop staring at my chest!
+Missed! Hold still, you!
+Missed! I am fully covered, and still you stare.
+
+[Dodged:Cloth:Breasts:Bare]
+Missed! Stop staring at my chest!
+Missed! Hold still, you!
+Missed! Bare or not, I am not an exhibit.
+
+[Dodged:Cloth:Breasts:Covering]
+Missed! Stop staring at my chest!
+Missed! Hold still, you!
+Missed! I am covering as best I can. Have some decency.
+
+[Dodged:Cloth:Breasts:Exposed]
+Missed! Stop staring at my top!
+Missed! Hold still, you!
+Missed! I dress boldly. That is no invitation.
+
+[Dodged:Cloth:Butt:Clothed]
+Missed! Stop staring at my backside!
+Missed! Hold still, you!
+Missed! I am fully covered, and still you stare.
+
+[Dodged:Cloth:Butt:Bare]
+Missed! Stop staring at my backside!
+Missed! Hold still, you!
+Missed! Bare or not, I am not an exhibit.
+
+[Dodged:Cloth:Butt:Covering]
+Missed! Stop staring at my backside!
+Missed! Hold still, you!
+Missed! I am covering as best I can. Have some decency.
+
+[Dodged:Cloth:Butt:Exposed]
+Missed! Stop staring at my backside!
+Missed! Hold still, you!
+Missed! I dress boldly. That is no invitation.
+
+[Dodged:Cloth:Crotch:Clothed]
+Missed! Stop staring at below my belt!
+Missed! Hold still, you!
+Missed! I am fully covered, and still you stare.
+
+[Dodged:Cloth:Crotch:Bare]
+Missed! Stop staring at below my belt!
+Missed! Hold still, you!
+Missed! Bare or not, I am not an exhibit.
+
+[Dodged:Cloth:Crotch:Covering]
+Missed! Stop staring at below my belt!
+Missed! Hold still, you!
+Missed! I am covering as best I can. Have some decency.
+
+[Dodged:Cloth:Crotch:Exposed]
+Missed! Stop staring at below my belt!
+Missed! Hold still, you!
+Missed! I dress boldly. That is no invitation.
+
+[Fee:Cloth:Breasts:Clothed]
+Staring at my covered chest costs extra, %sir.
+You looked at my covered chest. Pay up.
+I am fully covered, and still you stare. It will cost you.
+
+[Fee:Cloth:Breasts:Bare]
+Staring at my bare chest costs extra, %sir.
+You looked at my bare chest. Pay up.
+Bare or not, I am not an exhibit. It will cost you.
+
+[Fee:Cloth:Breasts:Covering]
+Staring at my chest, which I am covering costs extra, %sir.
+You looked at my chest, which I am covering. Pay up.
+I am covering as best I can. Have some decency. It will cost you.
+
+[Fee:Cloth:Breasts:Exposed]
+Staring at my revealing top costs extra, %sir.
+You looked at my revealing top. Pay up.
+I dress boldly. That is no invitation. It will cost you.
+
+[Fee:Cloth:Butt:Clothed]
+Staring at my backside, covered as it is costs extra, %sir.
+You looked at my backside, covered as it is. Pay up.
+I am fully covered, and still you stare. It will cost you.
+
+[Fee:Cloth:Butt:Bare]
+Staring at my bare backside costs extra, %sir.
+You looked at my bare backside. Pay up.
+Bare or not, I am not an exhibit. It will cost you.
+
+[Fee:Cloth:Butt:Covering]
+Staring at my backside, which I am covering costs extra, %sir.
+You looked at my backside, which I am covering. Pay up.
+I am covering as best I can. Have some decency. It will cost you.
+
+[Fee:Cloth:Butt:Exposed]
+Staring at my backside in this daring cut costs extra, %sir.
+You looked at my backside in this daring cut. Pay up.
+I dress boldly. That is no invitation. It will cost you.
+
+[Fee:Cloth:Crotch:Clothed]
+Staring at what lies below my belt, covered as it is costs extra, %sir.
+You looked at what lies below my belt, covered as it is. Pay up.
+I am fully covered, and still you stare. It will cost you.
+
+[Fee:Cloth:Crotch:Bare]
+Staring at what lies below my belt, bare as it is costs extra, %sir.
+You looked at what lies below my belt, bare as it is. Pay up.
+Bare or not, I am not an exhibit. It will cost you.
+
+[Fee:Cloth:Crotch:Covering]
+Staring at what I am covering below the belt costs extra, %sir.
+You looked at what I am covering below the belt. Pay up.
+I am covering as best I can. Have some decency. It will cost you.
+
+[Fee:Cloth:Crotch:Exposed]
+Staring at the daring cut below my belt costs extra, %sir.
+You looked at the daring cut below my belt. Pay up.
+I dress boldly. That is no invitation. It will cost you.
+
+[Fine:Cloth:Breasts:Clothed]
+Guards! This %man is staring at my covered chest!
+Guards! Fine this %class for staring at my chest!
+Guards! I am fully covered, and still you stare.
+
+[Fine:Cloth:Breasts:Bare]
+Guards! This %man is staring at my bare chest!
+Guards! Fine this %class for staring at my chest!
+Guards! Bare or not, I am not an exhibit.
+
+[Fine:Cloth:Breasts:Covering]
+Guards! This %man is staring at my chest, which I am covering!
+Guards! Fine this %class for staring at my chest!
+Guards! I am covering as best I can. Have some decency.
+
+[Fine:Cloth:Breasts:Exposed]
+Guards! This %man is staring at my revealing top!
+Guards! Fine this %class for staring at my top!
+Guards! I dress boldly. That is no invitation.
+
+[Fine:Cloth:Butt:Clothed]
+Guards! This %man is staring at my backside, covered as it is!
+Guards! Fine this %class for staring at my backside!
+Guards! I am fully covered, and still you stare.
+
+[Fine:Cloth:Butt:Bare]
+Guards! This %man is staring at my bare backside!
+Guards! Fine this %class for staring at my backside!
+Guards! Bare or not, I am not an exhibit.
+
+[Fine:Cloth:Butt:Covering]
+Guards! This %man is staring at my backside, which I am covering!
+Guards! Fine this %class for staring at my backside!
+Guards! I am covering as best I can. Have some decency.
+
+[Fine:Cloth:Butt:Exposed]
+Guards! This %man is staring at my backside in this daring cut!
+Guards! Fine this %class for staring at my backside!
+Guards! I dress boldly. That is no invitation.
+
+[Fine:Cloth:Crotch:Clothed]
+Guards! This %man is staring at what lies below my belt, covered as it is!
+Guards! Fine this %class for staring at below my belt!
+Guards! I am fully covered, and still you stare.
+
+[Fine:Cloth:Crotch:Bare]
+Guards! This %man is staring at what lies below my belt, bare as it is!
+Guards! Fine this %class for staring at below my belt!
+Guards! Bare or not, I am not an exhibit.
+
+[Fine:Cloth:Crotch:Covering]
+Guards! This %man is staring at what I am covering below the belt!
+Guards! Fine this %class for staring at below my belt!
+Guards! I am covering as best I can. Have some decency.
+
+[Fine:Cloth:Crotch:Exposed]
+Guards! This %man is staring at the daring cut below my belt!
+Guards! Fine this %class for staring at below my belt!
+Guards! I dress boldly. That is no invitation.
+
+[Dismiss:Cloth:Breasts:Clothed]
+We are finished. Take that stare at my chest elsewhere.
+This talk is over. Learn some manners.
+I am fully covered, and still you stare. We are finished.
+
+[Dismiss:Cloth:Breasts:Bare]
+We are finished. Take that stare at my chest elsewhere.
+This talk is over. Learn some manners.
+Bare or not, I am not an exhibit. We are finished.
+
+[Dismiss:Cloth:Breasts:Covering]
+We are finished. Take that stare at my chest elsewhere.
+This talk is over. Learn some manners.
+I am covering as best I can. Have some decency. We are finished.
+
+[Dismiss:Cloth:Breasts:Exposed]
+We are finished. Take that stare at my top elsewhere.
+This talk is over. Learn some manners.
+I dress boldly. That is no invitation. We are finished.
+
+[Dismiss:Cloth:Butt:Clothed]
+We are finished. Take that stare at my backside elsewhere.
+This talk is over. Learn some manners.
+I am fully covered, and still you stare. We are finished.
+
+[Dismiss:Cloth:Butt:Bare]
+We are finished. Take that stare at my backside elsewhere.
+This talk is over. Learn some manners.
+Bare or not, I am not an exhibit. We are finished.
+
+[Dismiss:Cloth:Butt:Covering]
+We are finished. Take that stare at my backside elsewhere.
+This talk is over. Learn some manners.
+I am covering as best I can. Have some decency. We are finished.
+
+[Dismiss:Cloth:Butt:Exposed]
+We are finished. Take that stare at my backside elsewhere.
+This talk is over. Learn some manners.
+I dress boldly. That is no invitation. We are finished.
+
+[Dismiss:Cloth:Crotch:Clothed]
+We are finished. Take that stare at below my belt elsewhere.
+This talk is over. Learn some manners.
+I am fully covered, and still you stare. We are finished.
+
+[Dismiss:Cloth:Crotch:Bare]
+We are finished. Take that stare at below my belt elsewhere.
+This talk is over. Learn some manners.
+Bare or not, I am not an exhibit. We are finished.
+
+[Dismiss:Cloth:Crotch:Covering]
+We are finished. Take that stare at below my belt elsewhere.
+This talk is over. Learn some manners.
+I am covering as best I can. Have some decency. We are finished.
+
+[Dismiss:Cloth:Crotch:Exposed]
+We are finished. Take that stare at below my belt elsewhere.
+This talk is over. Learn some manners.
+I dress boldly. That is no invitation. We are finished.
+
+[ThrowOut:Cloth:Breasts:Clothed]
+{eject}Out! Take that stare at my chest elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I am fully covered, and still you stare.
+
+[ThrowOut:Cloth:Breasts:Bare]
+{eject}Out! Take that stare at my chest elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! Bare or not, I am not an exhibit.
+
+[ThrowOut:Cloth:Breasts:Covering]
+{eject}Out! Take that stare at my chest elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I am covering as best I can. Have some decency.
+
+[ThrowOut:Cloth:Breasts:Exposed]
+{eject}Out! Take that stare at my top elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I dress boldly. That is no invitation.
+
+[ThrowOut:Cloth:Butt:Clothed]
+{eject}Out! Take that stare at my backside elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I am fully covered, and still you stare.
+
+[ThrowOut:Cloth:Butt:Bare]
+{eject}Out! Take that stare at my backside elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! Bare or not, I am not an exhibit.
+
+[ThrowOut:Cloth:Butt:Covering]
+{eject}Out! Take that stare at my backside elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I am covering as best I can. Have some decency.
+
+[ThrowOut:Cloth:Butt:Exposed]
+{eject}Out! Take that stare at my backside elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I dress boldly. That is no invitation.
+
+[ThrowOut:Cloth:Crotch:Clothed]
+{eject}Out! Take that stare at below my belt elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I am fully covered, and still you stare.
+
+[ThrowOut:Cloth:Crotch:Bare]
+{eject}Out! Take that stare at below my belt elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! Bare or not, I am not an exhibit.
+
+[ThrowOut:Cloth:Crotch:Covering]
+{eject}Out! Take that stare at below my belt elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I am covering as best I can. Have some decency.
+
+[ThrowOut:Cloth:Crotch:Exposed]
+{eject}Out! Take that stare at below my belt elsewhere!
+{eject}Out! I will not be gawked at!
+{eject}Out! I dress boldly. That is no invitation.

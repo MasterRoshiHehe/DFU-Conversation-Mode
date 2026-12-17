@@ -1,0 +1,6346 @@
+# ArchEyesUpLines.txt - archetype variants for the eyes-up kinds (see EyesUpLines.txt)
+# [<Kind>:Arch:<Archetype>] for Tolerated, Busted, EyesUp, Again, Slap, Punch, Dodged, WalkOut, Dismiss, ThrowOut, Fee, Fine, Curse, Spell, Drain, Warning, FinalWarning, ThroatCut, ThroatDodged.
+# Only Tolerated lines may invite looking. Every other kind moves the view up, so its lines end the look.
+# Race-lensed: [Tolerated:Arch:<A>:Race:<R>] and [Busted:Arch:<A>:Race:<R>] at the end.
+# Dismiss lines never order the player out; ThrowOut lines do (the code ejects). Voice rules: ArchetypeVoices.md.
+
+[Tolerated:Arch:Caregiver]
+Oh, dear. Look, if you must.
+Hm. All right, I won't scold you.
+Curious, are we? Fine.
+Hm. Look, then. Just this once, dear.
+Oh, dear. It's only a body. Look if you must.
+No harm, love. I've seen everything.
+Curious, are we? Don't fret.
+Look, dear. I won't scold you.
+It's natural, love. Go on.
+Oh, I don't mind. Bodies are bodies.
+Don't worry, dear. No shame here.
+Look, if it comforts you.
+It's all right, love.
+Oh, you're shy about it. Don't be.
+Look, dear. Then we'll talk.
+No fuss. Go on.
+I've tended worse stares than yours.
+It's fine, dear. Really.
+Oh, you poor thing. Look.
+No harm done, love.
+
+[Busted:Arch:Caregiver]
+Dear, up here.
+Eyes up, love.
+That's not polite, dear. Look at me.
+I saw that. Up.
+That's not polite, dear.
+I saw that, love. Up.
+Up here, sweetheart.
+Look at me, dear.
+Manners, love. Up.
+Eyes up, please, dear.
+Up, love. I'm still talking.
+Dear, my face.
+Tsk. Up, sweetheart.
+Up here, darling.
+My face, love.
+Look at me properly, dear.
+Up, please.
+Up here, dear heart.
+Oh, love. Up here, please.
+Dear heart, my eyes.
+Gently now, up here.
+
+[EyesUp:Arch:Caregiver]
+Enough, dear. Look at me.
+Up, please. Now.
+I'll not tolerate that, love.
+Dear, I'm asking firmly. Up.
+Enough. My face.
+Up, love. Before I scold you.
+That's quite enough, dear.
+Eyes up. Now, please.
+Dear, I won't ask gently again.
+Up here. I mean it.
+Love, enough. Up.
+Up. I'm cross now.
+Enough, sweetheart.
+Look at me, or I'll leave.
+Up, dear. Final time.
+Enough, love. Up.
+Up here, please.
+Love, I'm asking you nicely. Up.
+Dear, please. My face.
+Up now, sweetheart. Be good.
+
+[Again:Arch:Caregiver]
+Again? Dear, really.
+You never learn. Up.
+Twice now. Up, please.
+Again, love? Tsk.
+Dear, again? Up.
+Again. I'm disappointed.
+Again? Shame.
+Love, again? Up here.
+Again, dear. Honestly.
+Again? Up, sweetheart.
+Twice. My face.
+Again? I'm worried about you.
+Again, love.
+Dear, not again.
+Again. Up.
+You did it again. Up.
+Again? Enough.
+Oh, love. Again?
+Dear, we talked about this. Up.
+Again, sweetheart? Tsk.
+
+[Slap:Arch:Caregiver]
+That's for your own good.
+I'm sorry, but you needed that.
+There. Manners.
+I'd do the same to my own.
+That's a lesson from someone who cares.
+Shame on you.
+There. Think about it.
+I don't like doing that, dear.
+A little sting for a big lesson.
+Behave, love.
+That hurt me more than you.
+There. Now be good.
+Tsk. You made me.
+Learn, dear.
+Manners, sweetheart.
+There. Better?
+That hurt me more than you, dear.
+Now behave yourself.
+There. Let that be a lesson.
+Don't make me do that again, love.
+
+[Punch:Arch:Caregiver]
+I didn't want to do that, dear.
+That hurt me more than you.
+Oh, love. You made me.
+I'm sorry. Get up.
+That's what happens, dear.
+Gods forgive me.
+There. Now rest.
+Up you get, love.
+I couldn't let it go.
+Oh dear. Too hard?
+You needed a firm hand.
+Shame, love.
+I'll see to that bruise later.
+Stay down a moment.
+That's a parent's fury.
+Oh, sweetheart.
+Oh! I'm sorry, love. You'll mend.
+I've set bones. I can break them too.
+There. I'll tend that later.
+That was for your own good.
+Don't cry. You earned it.
+Gods forgive me. Behave.
+
+[Dismiss:Arch:Caregiver]
+I've tried to be kind, but I'm done talking.
+That hurt. I can't keep talking to you today.
+I need to stop this conversation now.
+I hope you think about what you did. We're done.
+I'm too upset to keep going. That's all.
+I care about people, but not about this. No more today.
+That's enough for today. I mean it.
+I won't say anything more. Please think on it.
+No more talk. You've worn me out.
+I'm done, and I'm disappointed in you.
+I'm finished talking, dear.
+I can't talk to you any more.
+We're done for today.
+I need a moment. We're done.
+No more, love.
+I've nothing more to say, dear.
+That's all for today.
+I'm too upset to go on.
+Let's stop here, love.
+I'm done, sweetheart.
+No more words, dear.
+We'll talk another day. Not now.
+I'm through.
+That's enough, love.
+Let's leave it there.
+I'm finished.
+I need a moment, dear. No more talk.
+Let's stop here. I'm too upset.
+Not now, love. I can't talk.
+I've others who need me. Kinder ones.
+I'm tired, dear. Goodbye.
+
+[ThrowOut:Arch:Caregiver]
+Out, please. Now.
+Go, dear. Out.
+Out you go, dear. Now.
+I'm sorry, love, but out.
+Leave, please. I mean it.
+Out. And think about what you've done.
+Off with you. Go on.
+Out, before I lose my temper.
+Go home, dear. Out.
+Leave, love. I need peace.
+Out. I'm very disappointed.
+Go. Come back when you've learned manners.
+Out, please. Quickly.
+Off you go. No arguing.
+Out the door, dear.
+Leave. I can't look at you.
+Out, love. That's final.
+Go on. Out. Now.
+Out, and mind yourself.
+Shoo. Out.
+
+[Fee:Arch:Caregiver]
+I'll need some coin for that, dear.
+A small fee, love.
+This goes to the orphans, dear.
+I'll put it to good use.
+A donation, love. A required one.
+For the sick. Thank you.
+Consider it charity. Forced charity.
+That'll feed a family.
+I'm taking this. You'll learn.
+A small penance, dear.
+For the poor box.
+There. Some good came of it.
+Gold for the temple's healers.
+I'll buy bread for the hungry with it.
+That's for my troubles, love.
+Better your purse than your soul.
+It's going somewhere kind.
+Don't sulk. It's for good.
+A gift to those in need.
+Thank you, dear. Unwillingly.
+
+[Fine:Arch:Caregiver]
+You'll pay a fine for that.
+That's a fine, dear.
+I'm sorry, love, but you'll pay a fine.
+The rules are there to protect people.
+A fine, dear. Don't argue.
+It's for your own good. Pay.
+Pay the fine, and we'll forget it.
+Rules keep us all safe. Pay.
+You must pay, love.
+I don't like fines either. Pay.
+There's a fine for that. I'm sorry.
+Pay, dear. Then mend your ways.
+A small fine. A gentle lesson.
+Pay, and I'll say no more.
+It's only fair, love.
+The law is clear. Pay.
+Pay, please. No fuss.
+That's the fine.
+I won't let it slide. Pay.
+Pay up, dear.
+
+[Tolerated:Arch:Creator]
+Admiring the form? Fine.
+Look, if you appreciate it.
+Hm. An eye for shape.
+Beauty is meant to be seen. Within reason.
+You've an eye for form. Admire away.
+Hm. You appreciate good shape. So do I.
+Look. Bodies are the oldest art.
+Fine. Study it, if you're learning.
+I take that as praise of the craft.
+Look. Beauty's meant to be noticed.
+Hm. An appreciative eye. Rare.
+Go on. Every form has its lesson.
+You study like an artist. Fair enough.
+I'm not offended. It's well made.
+Look, if it inspires you.
+Hm. Admire the proportions.
+Fine. Even I stare at good work.
+Go on. I'll pose. In spirit.
+Look. Art doesn't hide.
+An eye for detail. I respect that.
+
+[Busted:Arch:Creator]
+Up here. My face is the masterpiece.
+I saw that. Eyes up.
+Appreciation is fine. Staring isn't. Up.
+Look at me properly.
+Up. The face is the masterpiece.
+Eyes up, critic.
+Admire the right part. Up.
+Up here. The whole, not the detail.
+I saw that. Look at me properly.
+Up. You're missing the best work.
+My face, please. Study that.
+Up here. Composition matters.
+Eyes up. Look at the whole.
+Up. Wrong focus.
+Caught you. Up.
+Up. My face has more to say.
+Look at me, not the form.
+Up here. I'm more than a sketch.
+Eyes up, please.
+Up. Appreciate properly.
+
+[EyesUp:Arch:Creator]
+Enough. You've studied it.
+Up here. Now.
+That's quite enough appreciation.
+Up. That's quite enough appreciation.
+I'm not your model. Up.
+Eyes up. Now.
+Enough. My face.
+I won't be your study. Up.
+Up here, or I lose my temper.
+Enough critique. Up.
+Up. Stop it.
+My face. I mean it.
+Enough. Up here.
+You've had your sketch. Up.
+Up. That's rude now.
+Enough admiration. Up.
+Up here. Final word.
+You're spoiling the mood. Up.
+Face. Now.
+My face. It's the better composition.
+
+[Again:Arch:Creator]
+Again? Uninspired.
+You're repeating yourself. Up.
+Original, aren't you?
+Again. Original, aren't you?
+Same subject again? Up.
+Again? Try a new study.
+Twice. Up.
+Again. Dull.
+Back to that? Up.
+Again. Your technique is lacking.
+Again? Up here.
+Repetitive. Up.
+Again. Hmph.
+Same old study. Up.
+Again? My face.
+Again. Up, please.
+You never vary. Up.
+Again. Enough.
+Again? Derivative.
+Again? Your repertoire is thin. Up.
+
+[Slap:Arch:Creator]
+Consider that a critique.
+That's my opinion of you.
+There. A lesson in manners.
+A sharp stroke.
+Feel that? That's craft.
+Now you're marked.
+That's art. Of a sort.
+My hand is heavy.
+There. Refined.
+Crude eyes, quick hand.
+Take that as feedback.
+A finishing touch.
+That's an honest review.
+My hand corrects mistakes.
+Lesson in proportion.
+Tasteful, wasn't it?
+Perfectly executed, if I say so.
+That's craftsmanship.
+Hm. Good form, that.
+Precise. Like my work.
+I'll make a lesson of you yet.
+
+[Punch:Arch:Creator]
+You asked for that.
+Art has teeth.
+That's a heavy hand.
+I shape things. You're softer.
+There. A new form.
+That's a heavy lesson.
+Down. Like bad work.
+A rough draft of a beating.
+I reshaped you.
+There. Done.
+Crude, but effective.
+Good weight, that.
+You're ruined. Like my idea.
+Lesson in impact.
+That's my best work today.
+Down you go, critic.
+My hands are trained. Feel it?
+A clean strike. Good proportions.
+That had good balance.
+My knuckles have made finer things than your face.
+That's a work of art.
+I put effort into that one.
+
+[Dismiss:Arch:Creator]
+You've ruined the moment. I'm done talking.
+I can't think with you gawking. This talk is over.
+Enough. I'm finished with this conversation.
+You spoiled a perfectly good talk. We're done.
+No more. My mood's gone.
+I've no more patience to waste on you today.
+That's my last word on it. Done.
+You've broken my concentration and my patience. We're done.
+I'd rather talk to a blank wall. Finished.
+Not another word from me today.
+I'm finished talking.
+This piece is done.
+No more. Leave it.
+I've nothing more to add.
+We're done.
+That's enough.
+I'm putting down my words.
+No more creating conversation.
+It's over.
+I'm through.
+This work is finished.
+Done.
+Nothing more from me.
+That's my last word.
+I've no more to give you.
+Enough.
+I've work to finish. Not you.
+Enough. I need quiet to think.
+We're done. You've broken my focus.
+Enough. I'd rather be making something.
+You're a distraction. Goodbye.
+No more talk. I've ideas to catch.
+
+[ThrowOut:Arch:Creator]
+Out. You've spoiled the mood.
+Get out of my sight.
+Out. You've ruined it.
+Leave. Now.
+Out, vandal.
+Go. Out.
+Get out, critic.
+Out. I need peace.
+Leave this place.
+Out, philistine.
+Out the door.
+Go!
+Out, before I lose it.
+Leave.
+Get out.
+Out, and stay out.
+Out. You're spoiling my mood.
+Leave, and let me work.
+Out. I need quiet.
+Out. Let me get back to work.
+Leave. You're a smudge on my day.
+
+[Fee:Arch:Creator]
+That view costs. Pay.
+Commission fee. Pay up.
+Viewing fee.
+Pay for the privilege.
+Art isn't free.
+Coin for the gallery.
+Pay.
+There. Fee taken.
+Admission paid.
+Your purse funds my work.
+Thanks for the commission.
+A model's fee.
+That cost you.
+Pay up, critic.
+Fee.
+Coin.
+Materials cost money. Thanks.
+Call it a model's fee. Reversed.
+Your coin buys my silence.
+That pays for good materials.
+Your gold. My next project.
+
+[Fine:Arch:Creator]
+A fine for poor taste.
+Pay the fine.
+Fined for vandalism. Of my mood.
+Pay.
+That's a fine.
+Fined.
+Crime against art. Pay.
+Pay your fine.
+A fine.
+Due now.
+Fine.
+Pay up.
+Fined, critic.
+Rudeness fine.
+Fine due.
+A fine. Paid in full, please.
+Rules are a structure. Respect it.
+Pay. It's only fair.
+A fine, measured precisely.
+Pay. I've done the sums.
+
+[Tolerated:Arch:Everyman]
+Eh, look all you like. Everyone does.
+Staring, are we? Well, it's free.
+Can't blame you, I suppose.
+Huh. Go on then, I'm not fussed.
+Eh, can't blame a body for looking.
+Look all you like. Free country, mostly.
+Ha. I've been stared at by worse.
+Go on, everybody does it.
+Not much to see, but help yourself.
+Ha. Bit cheeky, aren't you?
+Eh. Seen enough? Doesn't matter, carry on.
+Looking's free. Talking's what I'm here for.
+Fair enough. I'm no painting, but go on.
+Ha, I'll take that as a compliment.
+Don't mind me, I'll just keep talking.
+Ha. Flattering, in a way.
+Not the strangest thing that's happened today.
+Fine by me. Just don't make it weird.
+Go on, then. I've got thick skin.
+Go on, no harm in it.
+
+[Busted:Arch:Everyman]
+Oi. Face is up here.
+I saw that. Up here, friend.
+Do you mind? Look at me.
+Caught you. Eyes up.
+Oi, eyes up, friend.
+Hey. Face is up here.
+I saw that. Up here, mate.
+Come on now, up here.
+Ha, caught you. Up.
+Eyes up, if you please.
+Hey, I'm talking to you. Up here.
+Up here, friend. That's where I keep my words.
+Oi. Manners. Look at me.
+My face, friend. Try it.
+Steady on. Up here.
+Caught you gawping. Up.
+Up, friend. I'm not a market stall.
+Hey now, eyes on mine.
+Look at me when we're talking, eh?
+Eyes up, if you'd be so kind.
+
+[EyesUp:Arch:Everyman]
+Right, that's enough. Up here.
+I've had enough of that. Look at me.
+Come on now. Eyes up, friend.
+Right. Up here. I mean it.
+Enough of that. Look at me.
+I'm losing patience, friend. Up.
+Up here, or we're done.
+Seriously. Face. Now.
+That's quite enough. Eyes up.
+I've asked twice now. Up.
+Come off it. Look at me.
+Right, you've had your look. Up.
+Up here, before I lose my temper.
+I'm not asking again. Eyes up.
+Enough gawping. My face.
+Honestly. Up here.
+You're pushing it, friend. Up.
+Last time I'm saying it. Up.
+Up here. I've had a long day.
+Face. Up here. Got it?
+
+[Again:Arch:Everyman]
+Again? Honestly.
+You never learn, do you? Up here.
+Every time. Every single time.
+Every time with you.
+You never learn, do you? Up.
+Back to that, are we? Up here.
+Again. Typical.
+Oi. Again? Up.
+Can't help yourself, can you?
+Same thing again. Up here.
+You're like a moth to a lamp. Up.
+Again? I'll start charging.
+Twice now. Up.
+Oh, come on. Again?
+You just did that. Up.
+Old habits, eh? Up here.
+Again. Gods give me strength.
+Right back to it, are we? Up.
+Unbelievable. Up here.
+Again? Daft thing.
+
+[Slap:Arch:Everyman]
+That's for staring.
+Had that coming, friend.
+There. Learned your lesson?
+Keep your eyes to yourself.
+That'll teach you.
+Ha. Felt that, did you?
+Manners, friend.
+Next time, look at my face.
+Serves you right.
+My hand's quicker than your eyes.
+There's more where that came from.
+Oi. That's what gawking gets you.
+Lesson learned, I hope.
+Don't make me do it twice.
+Gawp at that.
+Hah. Stung, did it?
+There. Now we're even.
+Sorry. Not really.
+That's what you get round here.
+Don't take it personal. Well, do.
+
+[Punch:Arch:Everyman]
+You asked for it.
+Didn't want to do that. Did anyway.
+That'll wake you up.
+Ha. Stay down if you like.
+That's a working hand, that.
+You pushed it, friend.
+There. Clear?
+Gawp at the floor now.
+That's what you get.
+Don't make me do it again.
+I've thrown sacks heavier than you.
+Learned something, have you?
+Mind your eyes next time.
+Bah. Asked for it.
+You'll feel that tomorrow.
+Shouldn't have pushed me.
+Ow. Worth it.
+That's how we settle it round here.
+Plain and simple. Stop staring.
+You asked for that one.
+Right in the jaw. Fair's fair.
+Nothing personal. Except it is.
+
+[Dismiss:Arch:Everyman]
+Right, that's enough. I'm done talking to you.
+I've got better things to do than be stared at. We're done.
+No more. I don't need this today.
+You've had your fun. Conversation's over.
+I'm an honest sort, and I've had it with you.
+That's me finished with you for today.
+I've no more time for you. We're done.
+Decent folk don't stare like that. I'm done.
+Enough's enough. This talk is over.
+I'm not saying another word to you today.
+Right, I'm done with you.
+Conversation's over, friend.
+That's it. Not talking any more.
+I've said all I'm saying.
+We're done here.
+Not another word from me.
+I'm through talking.
+That's enough of you for one day.
+No more, friend.
+I've had my fill of you.
+Done. Finished.
+You've used up my patience.
+I'm not saying anything else.
+That's the end of that.
+Talk's over.
+Not today. Not any more.
+We're done talking, friend.
+That's enough for one day.
+I've got my own troubles. We're done.
+No more chat. I mean it.
+Find someone else to bother.
+Right. That's it from me.
+
+[ThrowOut:Arch:Everyman]
+Out. Now. Before I call the watch.
+Go on, out with you.
+Out the door, friend.
+Get out, I've had enough.
+Out! Go on!
+Off with you. Outside.
+Out you get.
+Hop it. Out.
+Get out before I chuck you.
+Out, and don't come back.
+Door's that way. Use it.
+Out! I mean it.
+Go on, scat. Out.
+Get out of here.
+Out, before I lose it.
+Shift yourself. Outside.
+Out you go. Go on.
+Clear off. Now.
+Out. I've had a long day.
+Off you go. Out.
+
+[Fee:Arch:Everyman]
+Looking's not free, friend. Pay up.
+That'll cost you, mate.
+Coin for the show.
+Pay up. Fair's fair.
+That's a few septims, that is.
+I'll have some coin for that.
+Gawking fee. Pay.
+There. That's my price.
+Cost you, that did.
+Hand it over.
+Not free, friend.
+That'll lighten your purse.
+Some coin for my trouble.
+Pay up, gawker.
+My time's worth coin.
+Ta. That'll do.
+Staring's not free, friend.
+I'll take that. Call it fair.
+That's the cost of a long look.
+That'll cover a round or two.
+Taken. Call us square.
+
+[Fine:Arch:Everyman]
+That's a fine, friend. Pay it.
+There's a law against that, you know. Fine's due.
+Pay the fine, or the watch hears of it.
+Fine. Pay.
+That's breaking the law, that is.
+The guard would fine you. So I will.
+Fine's due, friend.
+Pay up. It's the law.
+Rudeness has a price round here.
+You've been fined, mate.
+Fine. Pay it.
+That's the law, friend.
+Pay your fine.
+Fine, and lucky it's not worse.
+Law's law.
+Pay the fine, gawker.
+Fine's a fine. Pay up.
+Rules are rules, friend.
+Guard'd say the same. Pay.
+Pay up. Same as anyone.
+That's the fine, friend. No haggling.
+
+[Tolerated:Arch:Explorer]
+Curious, eh? Explore all you like.
+Mapping new territory?
+Ha. I know the urge to look.
+Go on, adventurer.
+Ha. Curiosity's a good trait. I'd know.
+Looking around, are you? Me too, always.
+New sights are the best part of living. Go on.
+I don't mind. I've been looked at in five provinces.
+You've a wanderer's eye. It wanders.
+Ha. Charting the terrain?
+Fine. I've no patience for prudes.
+Look. The world's full of things to see.
+Eyes always roaming? Mine too.
+Go on, survey the land.
+I've bathed in rivers in front of whole caravans. Look.
+Curious folk are my kind of folk.
+Ha. Exploring's in your blood, eh?
+Look your fill, traveller.
+Nothing wrong with a good look around.
+I'm not shy. Too many roads for that.
+
+[Busted:Arch:Explorer]
+Up here, traveller.
+I saw that. Eyes up.
+Some lands are off the map. Up.
+Hey, face is this way.
+That road's closed. Eyes up.
+Ha. Caught you. Up.
+Some lands aren't on the map. Up.
+Eyes on the horizon. Which is up here.
+Up, wanderer.
+I saw that. My face.
+Steer north, friend. Up.
+Wrong direction. Up here.
+Eyes up. I'm talking.
+Off the trail, are we? Up.
+Caught you sightseeing. Up.
+Up. The view's better here.
+My face, traveller.
+Up here. Keep your bearings.
+Up, traveller. That's not the path.
+Turn back, wanderer. Up.
+
+[EyesUp:Arch:Explorer]
+Enough sightseeing. Up here.
+That's all the scenery you get.
+Eyes up. Now.
+Enough sightseeing. Up.
+That's all the scenery you get. Eyes up.
+Up, now. I mean it.
+Right. Eyes up, or I'm leaving.
+You've seen the sights. Up.
+Up here, or I'm off.
+Enough wandering. My face.
+I've no patience left. Up.
+Up. Now. Or the road takes me.
+Stop exploring. Look at me.
+I'll walk away. Eyes up.
+Eyes up. The tour's over.
+Up here. I'm not a landmark.
+Stop it. Up.
+Enough. Up.
+I'm restless and you're staring. Up.
+Face, now.
+
+[Again:Arch:Explorer]
+Again? You're a persistent explorer.
+Back there again? Up.
+You never stray far, do you?
+Back to that trail? Up.
+Again. Up here.
+Same path again? Up.
+Again? Find a new route.
+Ha. Again? Up.
+Twice. Up.
+You keep circling back. Up.
+Again. Get a map.
+Back there? Again? Up.
+Again. Curious, aren't you?
+Again. Up here, now.
+Lost again? Up.
+Again. Eyes on the road.
+Again? Wanderer, really.
+Again. Up.
+Again? Same old road.
+Again? Up, wanderer.
+
+[Slap:Arch:Explorer]
+That's for wandering eyes.
+Lesson learned?
+Next time, mind the map.
+Ha. That's the trail's end.
+Wrong turning, friend.
+Feel that? Now look up.
+That's a traveller's warning.
+Keep your eyes on the road.
+There. Better?
+No trespassing.
+Off the beaten path, were you?
+Ha. A sharp lesson.
+Next time, look ahead.
+That's what explorers get.
+Eyes forward.
+Hah. Marked.
+Learned that from a Nord in Skyrim.
+That's how they say no in Hammerfell. Roughly.
+A local custom. Enjoy it.
+Every road has its tolls.
+Consider yourself mapped.
+
+[Punch:Arch:Explorer]
+Shouldn't have strayed.
+That's what wanderers get.
+Watch your step.
+Down you go, explorer.
+Rough terrain, eh?
+That's a mountain's welcome.
+You'll find your feet again.
+I've fought wolves. You're easy.
+Hah. Lost your footing.
+There's your landmark.
+Get up, traveller.
+Road's rough.
+Learned the lay of the land?
+Fell off the map.
+Ha. Mind the drop.
+Back on your feet.
+I've fought wolves with less effort.
+Road-hardened knuckles. Sorry.
+That's from three provinces of practice.
+You won't forget that stop on your journey.
+I've climbed mountains. Hitting you is easy.
+Mark that on your map.
+
+[Dismiss:Arch:Explorer]
+I've seen plenty in my travels, but I'm done with you.
+That's the end of this road. No more talk.
+I'd rather chat with a mudcrab. We're done.
+You've lost my interest. Conversation's over.
+I'm finished. Find another curiosity to gawk at.
+Not worth another word. We're done.
+This trail ends here. No more talking today.
+Enough. I've better company in my own head.
+I'm moving on from this talk. Done.
+No more words for you today.
+I'm done talking.
+I'm moving on.
+I've nothing more to say. This talk's over.
+Enough. I'm through.
+The conversation's over.
+I'll talk no more.
+That's it. Finished.
+Our road ends here.
+No more chatter.
+I've said my last.
+Done, traveller.
+We part ways in words.
+That's enough of that.
+I'm finished talking.
+No further.
+This trail ends.
+The road calls. Not you.
+I've seen enough of this place.
+We're done. I've places to see.
+There's a horizon I'd rather look at.
+Enough. My mind's on the road now.
+No more talk. I'm restless.
+
+[ThrowOut:Arch:Explorer]
+Out. Go wander elsewhere.
+Out, before I chase you out.
+Out the door, traveller.
+Go explore outside.
+Out. Now.
+Leave. Find another road.
+Out, wanderer.
+Get out of here.
+Off you go. Outside.
+Out. The road's out there.
+Leave this place.
+Out!
+Go. Far.
+Out, and keep walking.
+Leave, now.
+Out, and don't come back.
+Go find another road. Out.
+Out. Explore the street.
+The world's big. Go see it. Now.
+Out. Go see the world. Far away.
+Leave. The road's outside.
+
+[Fee:Arch:Explorer]
+The view costs coin.
+Sightseeing fee. Pay up.
+Toll for that trail.
+Coin for the view.
+Pay the toll, traveller.
+That road's not free.
+Gold, wanderer.
+Fee paid. Ha.
+That cost you.
+There. Toll collected.
+Coin for my trouble.
+Lighter pack now.
+Pay, wanderer.
+Travel's never free.
+Fee.
+Thanks for the coin.
+Travel money. Thanks.
+That'll buy a ferry ticket.
+Toll for the view.
+Ferry fare, from you to me.
+Your coin travels with me now.
+
+[Fine:Arch:Explorer]
+There's a fine for that.
+Trespassing fine. Pay.
+Pay the fine, traveller.
+Fined.
+That's a fine.
+Pay up.
+Fine due.
+Law of the road. Pay.
+You're fined.
+Fine, wanderer.
+Pay.
+Trespass fee.
+That's the law.
+A fine.
+Pay your fine.
+Fined, traveller.
+Every province fines that. So do I.
+Local law. Pay it.
+A fine. Treat it as a border tax.
+They'd fine you in Sentinel too. Pay.
+Pay up, stranger. Customs.
+
+[Tolerated:Arch:Hero]
+You stare like a soldier at a banner. Fine.
+Eyes are weapons too. Use them wisely.
+Look, if you must. I am unashamed.
+Hm. Courage, at least.
+You admire a body forged in battle. I take no shame in it.
+Look. These scars are earned.
+Your eyes wander. Mine never do. Still, I allow it.
+I've nothing to hide. Look, if you must.
+A warrior's body is meant to be seen. Within reason.
+Look, then. Strength is no secret.
+You study me like an opponent. Fair.
+Hm. Your gaze is bold. I respect boldness.
+I've stood before armies. Your eyes don't trouble me.
+Look. Then let us speak of deeds.
+Strength draws the eye. I understand.
+I am not ashamed. Look.
+You admire discipline. Good.
+Go on. A hero bears all things.
+Look. I'll not flinch.
+I've been stared at by trolls. You're kinder.
+
+[Busted:Arch:Hero]
+Eyes up, %race. A warrior faces forward.
+I see where your gaze falls. Up.
+Discipline. Look at me.
+Your guard is lowered. Raise your eyes.
+Eyes up. A warrior faces forward.
+Look at me as an equal. Up.
+Your gaze strays. Correct it.
+Discipline, %race. Up here.
+Face me. Not that.
+Up. I'll not be ogled.
+Your guard drops with your eyes. Up.
+Look me in the eye.
+A coward's glance. Up.
+Up. I demand respect.
+Eyes up, or prove yourself unworthy.
+Up here. Where courage lives.
+You falter. Eyes up.
+Focus. My face.
+Raise your eyes as you'd raise your shield.
+Up. Honour demands it.
+
+[EyesUp:Arch:Hero]
+Enough. Face me like an equal.
+I'll not be ogled. Eyes up.
+Look me in the eye, if you dare.
+Enough. Face me like a warrior.
+I will not repeat myself. Up.
+Your discipline is lacking. Eyes up.
+Up, or I'll take it as an insult.
+You test my honour. Up.
+Look at me, or step aside.
+I have struck men for less. Up.
+Eyes up. Now.
+Your conduct shames you. Up.
+Do you seek a fight? Eyes up.
+Up. I'll not ask again.
+Show some backbone. Look at me.
+Enough cowardice. Up.
+Raise your eyes, or lower your pride.
+My patience is a dull blade now. Up.
+Up. Respect me or leave me.
+Face me, %race.
+
+[Again:Arch:Hero]
+Again? You lack discipline.
+Twice. Shameful. Up.
+Do you never learn?
+Again? Your discipline is pitiful.
+You never learn. Up.
+Twice. Shameful.
+Again. Do you seek a beating?
+You have no honour. Up.
+Again? Face me.
+A warrior learns from the first blow. You don't.
+Again. I'm losing my restraint.
+You repeat your mistakes. Up.
+Again? Up, coward.
+You shame yourself again.
+Again? Last time I ask.
+Weakness, again. Up.
+This is your second warning. Up.
+Again. I'll remember this.
+You stray again. Up.
+Again. Pathetic.
+
+[Slap:Arch:Hero]
+That is what dishonour earns.
+Take that as a lesson.
+A warrior strikes when warned twice.
+A warrior strikes when warned.
+Your eyes earned that.
+Learn respect.
+Feel that? Remember it.
+Honour demands it.
+I warned you.
+Next time, face me properly.
+That was mercy. A blade is not.
+Respect your betters.
+Stand straight and learn.
+That stings less than shame.
+Discipline, %race.
+A small lesson.
+Better my hand than my sword.
+An open hand. You're lucky it wasn't a gauntlet.
+Honour demanded that.
+Consider your face corrected.
+That's a warning, not a duel.
+Stand straight and take it.
+
+[Punch:Arch:Hero]
+You were warned.
+Stand, if you can.
+That was a warrior's answer.
+Rise, and remember.
+Dishonour earns bruises.
+That's a soldier's fist.
+Feel the weight of honour.
+Stay down, if you lack spine.
+I hold back. Be grateful.
+Learn, or fall again.
+That was restraint.
+Rise and face me like a warrior.
+Your gaze cost you.
+Strength answers insolence.
+I've felled better.
+Next time, steel.
+I don't strike lightly. Remember that.
+That's for dishonouring us both.
+Get up. Learn from it.
+A soldier's answer.
+I'd rather fight a troll than a lecher.
+Stand. You've had your lesson.
+
+[Dismiss:Arch:Hero]
+I've shown you patience enough. This talk is over.
+I'll not waste more words on someone without honour. We're done.
+You were warned. I'm finished with you.
+Have some decency next time. For now, we're done.
+I don't speak with those who disrespect me. Enough.
+Shameful. This conversation is over.
+I've faced worse than you, but I'll not talk to you further today.
+That's the end of it. Learn some honour.
+No more words. You've earned my silence.
+Enough. I'll not say another word to you today.
+I'll speak no more to you.
+Honour forbids further talk.
+This conversation is ended.
+I've nothing more for you.
+We are done.
+I waste no more words.
+Silence, now.
+I am finished with you.
+No more.
+My words are for the worthy.
+This ends now.
+I've spoken my last today.
+You've lost my ear.
+Enough. We're done.
+I'll say no more.
+My patience is spent.
+I've no more words for you.
+This conversation ends with honour. Mine.
+I'll not waste breath on you.
+We're finished. Find your conscience.
+Reflect on what you've done. In silence.
+I have duties. You aren't one of them.
+
+[ThrowOut:Arch:Hero]
+Out. I'll not suffer you here.
+Begone, coward.
+Leave this place.
+Out, before I draw steel.
+Go. Now.
+Out, dishonoured one.
+Leave, or be thrown.
+Out of my sight and this place.
+Begone.
+Leave, coward.
+Out, %race.
+You're not welcome. Out.
+Go. Honour demands it.
+Out, and reflect.
+Leave now.
+Out the door.
+Out. And mend your ways.
+Leave, before I make you.
+Out. Now. March.
+Out. Walk, and think.
+Leave this place. That's an order.
+
+[Fee:Arch:Hero]
+Respect has a price. Pay it.
+Your insolence costs coin.
+Pay for your dishonour.
+Coin for my honour.
+A price for disrespect.
+Pay. Then learn.
+Insolence costs gold.
+Your purse pays for your eyes.
+Honour has a price.
+Pay, %race.
+Coin, for the slight.
+There. A debt paid.
+Lighter purse, lighter pride.
+Pay, and be humble.
+Your gold, for your shame.
+That's the toll of insolence.
+This goes to the widows' fund.
+Gold for an insult. Fair penance.
+Consider this restitution.
+Gold for the wronged. That's me.
+Pay your penance.
+
+[Fine:Arch:Hero]
+The law will judge you. Pay the fine.
+Justice demands a fine.
+You'll pay for that. Lawfully.
+A fine, for dishonour.
+Pay the fine.
+The law agrees with me.
+Justice served. Pay.
+Fined. As you should be.
+The realm fines your insolence.
+Pay your fine, coward.
+Justice.
+The law has teeth.
+You're fined.
+Pay, and be grateful.
+A just fine.
+Fine. Due now.
+The law is the law. Pay it.
+Justice is served. Pay.
+A fine, by right. Don't argue.
+Pay it. A soldier pays his debts.
+The fine is fair. Pay.
+
+[Tolerated:Arch:Innocent]
+Oh. Um. I suppose looking doesn't hurt anyone.
+You're staring. It's all right, I think.
+I'm not sure what you find so interesting, but go on.
+Oh my. Well, I won't make a fuss.
+I don't understand what's so interesting, but all right.
+Oh. You're looking. I'll pretend I didn't notice.
+Um. I suppose there's no harm in looking.
+Are you admiring something? That's sweet, I think.
+I'm not used to this. But it's all right.
+Oh my. Well, I won't be rude about it.
+You're curious. I'm curious too, about lots of things.
+I'm blushing, aren't I? Go on.
+I didn't know I was worth looking at.
+I'll just keep talking, then.
+Mother says looking never hurt anyone. I think.
+It's a little strange, but I don't mind.
+Oh! Well. I suppose that's flattering.
+I'll forgive it. Just this once.
+You look so serious about it. All right.
+I'm not cross. Just surprised.
+
+[Busted:Arch:Innocent]
+Oh! I saw that. Please look at my face.
+Um, up here, please. You're making me blush.
+That's not very polite, you know.
+Oh dear. Could you look at me instead?
+Oh! Please, look at me, not there.
+Um, my face is up here, please.
+I saw that! It's not very nice.
+Oh dear. Could you look at me?
+Please don't stare like that. Up here.
+Oh! You startled me. My face, please.
+That makes me uncomfortable. Up, please.
+I'm talking to you, so please look at me.
+You're making me shy. Up here.
+Oh my. My eyes are up here, you know.
+Please. I'd like you to see my face.
+I noticed, and I'm embarrassed. Up, please.
+That's not how you look at a person.
+Oh, please don't. Up here.
+I'd rather you looked at my eyes.
+My face, please. I'm not a curiosity.
+
+[EyesUp:Arch:Innocent]
+Please, I asked nicely. Look at me.
+I don't like being looked at like that.
+Mother said people like you exist. Up here, please.
+I asked you nicely. Please look up.
+Please, I'm getting upset now. My face.
+I don't like this at all. Up, please.
+Why do you keep looking there? Look at me.
+I'm going to cry if you keep that up. My face.
+Please, I really mean it. Up here.
+You're being unkind. Look at me.
+I said please. Up here.
+I'm not comfortable. Please, my face.
+Stop it, please. Look up.
+Mother warned me about this. Up, please.
+This isn't fair. Look at my face.
+Please, I'm asking one more time. Up.
+I feel so small when you do that. Up, please.
+Up here. Please, just up here.
+I'm frightened. Please look at me properly.
+Please, my eyes. Not there.
+
+[Again:Arch:Innocent]
+Again? Oh, please don't.
+I thought you'd stopped. Look at me, please.
+Why do you keep doing that?
+You're doing it again. Please stop.
+Again? I thought you'd listened.
+Please, not again. Up here.
+Why won't you stop? My face.
+Again? That's twice. Please.
+I trusted you'd stop. Up, please.
+You said nothing, but you did it again.
+Oh, please. Not again. Look at me.
+I'm hurt you'd do it again. Up.
+Again! Please, I'm begging.
+Why must you keep doing that? My face.
+That's not kind. Again? Up, please.
+I'll tell someone if you keep this up. Look at me.
+Again. Oh dear. Up, please.
+Please, I can't bear it. Look up.
+I thought we were friends. Up, please.
+Once was enough. Please, my face.
+
+[Slap:Arch:Innocent]
+Oh! I... I'm sorry. No, I'm not. You deserved it.
+I've never struck anyone before. You made me.
+There. Now look at my face.
+I'm sorry! You made me!
+Oh! I've never done that before.
+That's what you get. I think.
+Oh gods, my hand stings.
+Please don't make me do that again.
+I didn't want to. Truly.
+Mother would be shocked. At both of us.
+I'm shaking. Why did you make me?
+Oh! That was too hard. Was it?
+Don't look at me like that again.
+I'm sorry, but you deserved it.
+Oh dear. I hit someone.
+Please, just be nice.
+I'll pray for forgiveness. Later.
+That was for staring.
+Oh! My hand moved on its own. Mostly.
+I've never slapped anyone. Now I have.
+Was that too much? It felt right.
+There. I'm still shaking.
+I'm sorry! But not very.
+
+[Punch:Arch:Innocent]
+I didn't want to do that! Why did you make me?
+Oh gods, I hit you. But you wouldn't stop!
+I'm so sorry! I didn't mean it that hard!
+Oh no. Are you hurt? You deserved it, but are you?
+I don't know my own strength!
+Oh gods, what have I done?
+I'm frightened of myself now.
+Please don't hit me back.
+That was too much. I'm sorry. Not really.
+I didn't know I could do that.
+Oh! Oh dear.
+You pushed me to it.
+I feel awful. And a little better.
+Please stop staring, then.
+I'm trembling.
+Gods forgive me.
+You made me!
+Please, no more.
+Oh! Oh, my knuckles!
+I didn't know I could hit that hard.
+I'm so sorry! You just kept staring!
+Gods forgive me. That was a punch.
+I hit you. I actually hit you.
+Did that hurt? It hurt me.
+
+[Dismiss:Arch:Innocent]
+That was horrid of you. I don't want to talk any more.
+I thought you were nice. I'm not talking to you now.
+You made me feel awful. We're done.
+I'm too hurt to keep talking to you.
+No more. You've upset me enough for one day.
+I'm not speaking to you again today. That was mean.
+Please, just stop talking to me. I'm done.
+I trusted you, and you stared. That's the end of it.
+You've spoiled everything. No more talk.
+I don't want to hear another word from you today.
+I think I'm done talking now. I'm sorry.
+Please, I don't want to talk any more.
+I'm going to stop now. You've upset me.
+I'm sorry. I can't talk any more.
+I'm done talking. Please understand.
+I need to stop now.
+I'm too upset to go on.
+I think we should stop talking.
+Please, no more today.
+I'd like to be quiet now.
+I'm sorry. That's all.
+I can't. Not after that.
+I'm going to be quiet now.
+I'm not angry. Just sad. We're done.
+That's enough talking for me.
+I don't want to talk to you any more.
+Maybe another day. Not now.
+I'm finished. I'm sorry.
+Please. No more words.
+I don't want to talk anymore. I'm sorry.
+Please, just let me be.
+I think we should stop talking now.
+I can't. Not today. Goodbye.
+I thought you were nice. I'm done.
+No more, please. I'm too upset.
+
+[ThrowOut:Arch:Innocent]
+Please go. Please. I want you out.
+Out, please. I can't bear it.
+Please go! Please, out!
+I want you to leave. Now.
+Please, go away. Outside.
+Leave, please. I'm scared.
+Out! I'm sorry, but out!
+Go, please. Right now.
+I'll scream. Out!
+Please leave this place.
+I'm sorry, you have to go.
+Out. Please. Please.
+Gods, please make them leave.
+Go away! Out!
+I want you gone.
+Leave me alone. Out.
+Please, out the door.
+Out! Please, just go out!
+You have to leave. I mean it!
+Go! Before I cry!
+
+[Fee:Arch:Innocent]
+Um. I'll need some coin for that. It's only fair.
+That will cost you. I'm sorry, those are the rules.
+Um. That will cost you some coin. It's fair.
+I'm taking a little gold. For my feelings.
+That's not free, I'm sorry.
+Mother says looking costs. So, coin.
+I'll need something for that. Sorry.
+A few coins, please. I'm upset.
+I'm sorry, but you have to pay.
+That's a fee. I think that's right.
+Coin, please. It's only fair.
+I'll take some gold. Sorry!
+You owe me for that.
+That cost you. I'm sorry.
+Pay up, please. Gently.
+There. Some coin for my trouble.
+I hope that teaches you. And pays me.
+I've taken a bit. Sorry.
+I'm taking some gold. That's fair, isn't it?
+Mother said staring costs. So, gold.
+I'll keep this. For my troubles.
+
+[Fine:Arch:Innocent]
+That's against the law, I think. You'll pay a fine.
+I'm reporting this. Here's your fine.
+You'll have to pay the fine. Sorry.
+The law says you pay.
+That's a fine for rudeness.
+I'm sorry, but it's the law.
+You owe the town now.
+A fine, please. Rules are rules.
+I'll tell the guard. Fine's due.
+That's a crime, I think. Pay.
+Pay your fine, please.
+It's only fair. The fine.
+The guard would agree. Fine.
+Sorry, there's a fine.
+You've been fined.
+Please pay the fine.
+The law says you pay. I'm sorry.
+That's a fine. I didn't make the rules.
+You have to pay for that. It's only right.
+Please pay. Then we can forget it.
+It's a fine. I looked it up once.
+
+[Tolerated:Arch:Jester]
+Ha! Enjoying the show?
+Look all you like, the jokes are up here.
+Ha. Bold, aren't you?
+Go on. I'll charge later.
+Ha! Front row seat?
+Staring contest? You're winning.
+Ha. My best side, eh?
+Enjoy, friend. Laughs are free too.
+Ha! Is that where the fun is?
+Look. It's a comedy anyway.
+Ha. Admire the entertainment.
+Go on, I'm used to an audience.
+Ha! Bold critic.
+Look, look. I'm hilarious all over.
+Ha! I'll put that in my act.
+Ha! I'll call it research.
+Go on. Comedy needs an audience.
+Ha. Bold as a heckler.
+Look all you like. Tickets later.
+Ha. You've a fine eye for nonsense.
+
+[Busted:Arch:Jester]
+Oi! The punchline's up here.
+Caught you! Eyes up, joker.
+My face is the funny part.
+Up here. I'm the entertainment.
+Ha! Busted. Up.
+Eyes up, the jokes are here.
+Up, clown.
+Ha. Caught! Up.
+Up here, the act's on stage.
+Oi! My face.
+Ha! Nice try. Up.
+Up, the show's up here.
+Caught! Up, fool.
+Eyes up, critic.
+Ha! Up.
+Up, friend. Laugh at my face.
+Ha! Eyes on the clown, please.
+Up! The jokes don't live down there.
+Caught you red-faced. Up!
+Oi, the stage is up here!
+
+[EyesUp:Arch:Jester]
+Joke's over. Up.
+Enough staring, clown.
+Up here, or I start juggling insults.
+Ha. Ha. Up. Now.
+Enough. Up.
+The joke's wearing thin. Up.
+Up, or the show ends.
+Seriously. Up.
+Up, clown. I'm not laughing.
+Enough. My face.
+Ha. No. Up.
+Up here, joker.
+Stop it. Up.
+The audience is getting rude. Up.
+Up, or no more jokes.
+Enough of that. Up.
+Up. Now.
+The joke's dead. Up.
+Not funny anymore. Up.
+Up, or I stop being nice.
+
+[Again:Arch:Jester]
+Again? Repetitive humour.
+Ha, same joke twice? Up.
+Your act needs work. Eyes up.
+Again? Boring.
+Again! Encore? No. Up.
+Twice. Up.
+Again. Tired joke.
+Ha. Again? Up.
+Again? New material, please.
+You're a one-trick act. Up.
+Again. Up, clown.
+Ha. Again. Up.
+Again? I've heard this one.
+Twice. Not funny.
+Again. Up.
+Same gag. Up.
+Again? Ha. No.
+Again? The crowd groans.
+Again! Boo! Up.
+Ha. Same tired gag. Up.
+
+[Slap:Arch:Jester]
+Ha! That's the punchline.
+Comedy hurts sometimes.
+There. Laugh at that.
+Slapstick!
+Ha! Physical comedy.
+That's the act.
+Ha. Encore? No.
+Bit of a slap-up, that.
+Ha! Gotcha.
+The joke's on your face.
+Smile now!
+Ha. A sharp jest.
+Ow? Ha.
+Funny, right?
+That's a punch... line.
+Ha! Applause!
+Slapstick! Get it?
+Laugh it off. I did.
+Comedy's all timing.
+Your face made a lovely noise.
+
+[Punch:Arch:Jester]
+Ha. That one's on me.
+Didn't see that coming, did you?
+Ha! Pratfall!
+Down goes the clown!
+Ha. A knockout joke.
+That's the big finish.
+Ha! Floored.
+Physical comedy, advanced.
+Ha. Stay down, funny.
+Encore? I'd rather not.
+Ha! Hilarious.
+That's a showstopper.
+Ha. Ouch, eh?
+The jester bites.
+Ha! Lights out.
+Ha. Comedy!
+And the crowd goes wild!
+Ha! I've always wanted to do that.
+That's what we call physical comedy.
+Ow. Joke's on both of us.
+Knock knock. Who's there? My fist.
+Hehe. Encore?
+
+[Dismiss:Arch:Jester]
+Joke's over, and so is this talk.
+I've lost my sense of humour, thanks to you. We're done.
+No more laughs, no more words.
+You've killed the act. I'm finished.
+Not funny. Conversation's over.
+Ha. No. Done with you.
+The fool has nothing more to say to you today.
+Show's cancelled. Not another word.
+You were the joke, and it's stopped being funny. We're done.
+That's my last line for you today.
+Show's over, friend.
+No more jokes for you.
+Curtain falls. We're finished.
+That's all, folks.
+The act is done.
+Ha. No more.
+That's my last word to you today.
+The jester's finished.
+No encore.
+Ha. Done.
+That's the end of the show.
+No more laughs.
+I'm done talking. Eyes like yours killed the mood.
+The fool falls silent.
+Ha. Over.
+Final bow.
+Show's over, folks.
+That's all, no encore.
+Bored now. Talk's over.
+Exit, stage anywhere.
+The joke's gone stale. Goodbye.
+Curtain's down. No more lines.
+
+[ThrowOut:Arch:Jester]
+Out! The audience is leaving. You.
+Exit, stage left. Now.
+Out! Exit pursued by me.
+Get out, and take your eyes with you.
+Shoo! Out! Ha!
+The door's the funniest thing here. Use it.
+Out you go, ogler.
+Leave, before I make you the joke.
+Out! Show's over!
+Take a bow. Out the door.
+Out, out, out! Ha.
+Go. No refunds.
+Out. You're killing the mood.
+Leave. I'll laugh when you're gone.
+Exit, left. Or right. Just out.
+Out! The audience demands it.
+Get out before I juggle you.
+Out. Next act, please.
+Shoo, shoo. Out.
+Out! And stay out, gawker.
+
+[Fee:Arch:Jester]
+Admission fee. Pay up.
+Shows aren't free.
+Admission isn't free, friend.
+Ha! Paid for the show, did you?
+Ticket price. Thanks!
+Tips are appreciated. Taken, really.
+That's the cover charge.
+Coin for the comedian.
+Hehe. Lighter purse, heavier joke.
+You paid for the front row.
+That's what gawking costs.
+Thanks for the generous donation!
+Hah, you look so sad. Worth it.
+Now that's funny.
+Gold! My favourite punchline.
+The view costs extra.
+I'll drink to you. With your gold.
+That's a performer's fee.
+Pay the fool, they said.
+Ha! Ka-ching.
+
+[Fine:Arch:Jester]
+Fined for bad taste.
+Pay the fine, clown.
+Fined for bad taste! Ha.
+That's a fine fine.
+Pay up, gawker.
+The law of comedy demands it.
+Fined! The joke's on you.
+Pay. No laughing matter. Well, a bit.
+Fine. Fine fine fine. Pay.
+Ha! You owe.
+That'll teach you. It won't, but still.
+Pay the jester's tax.
+Fines are hilarious. To me.
+A fine for terrible manners.
+You've been fined! Applause!
+Pay up, friend. Hehe.
+The fine's my favourite part.
+Pay, and I'll stop laughing. No, I won't.
+Ha, your face.
+Fined for impersonating a gentleman.
+
+[Tolerated:Arch:Lover]
+Mmm, enjoying yourself?
+Look all you like, darling.
+Ha, I don't mind. Admire away.
+Like what you see?
+Mmm, I noticed. I don't mind at all.
+Admire away, darling. I'm used to it.
+You've good taste, I'll say that.
+Look your fill, sweetling.
+I adore being admired.
+Mmm, go on. It's flattering.
+I dressed to be looked at. Look.
+Your eyes linger. I like that.
+Ha. Don't be shy about it.
+Take your time, love.
+Mmm. Bold. I like bold.
+I can feel your eyes. Lovely.
+Look, darling. I'll pretend not to blush.
+Admiration suits you.
+Mmm, you're making me warm.
+Go on, enjoy the view.
+
+[Busted:Arch:Lover]
+Darling, my eyes are up here.
+Caught you, sweetling. Up.
+Naughty. Look at my face.
+Up here, love. Much prettier.
+Up here, love. They're prettier.
+Caught you, naughty thing. Up.
+Mmm, up here, sweetling.
+My face, darling. Look at my face.
+Up, love. Charm me with words.
+Naughty. Eyes up.
+Up here, gorgeous.
+Darling, focus. Up.
+Eyes on mine, sweet.
+Up here, love. I'm talking.
+Tsk. Up, darling.
+My face first, love. Always.
+Up, sweetling. Romance needs eye contact.
+Caught you! Up.
+Look at me, darling. Properly.
+Darling, up. Words, please.
+
+[EyesUp:Arch:Lover]
+Enough, darling. Eyes up.
+Look at me properly now.
+That's quite enough, love.
+Up, love. I mean it now.
+That's quite enough, sweetling. Up.
+Darling, you're spoiling it. Up.
+Up here, or I'll lose interest.
+Enough, love. My face.
+You're getting greedy. Up.
+Up, darling, or no more sweet words.
+Stop it. Look at me.
+I'm not a feast, darling. Up.
+Enough admiring. Up.
+Up here, love, or we're finished.
+Darling, really. Up.
+My face. Now, darling.
+You're ruining the mood. Up.
+Up, sweet, or I'll go cold.
+Enough, love.
+Up, sweetling. I mean it.
+
+[Again:Arch:Lover]
+Again, darling? Up.
+You can't help yourself, can you? Eyes up.
+Persistent. Up here.
+You can't help yourself, can you?
+Again? Greedy thing.
+Darling, again? Up.
+Mmm, again? Eyes up.
+Again. Naughty.
+You keep wandering, love. Up.
+Again? I'm flattered, but up.
+Again, sweetling. Tsk.
+Back again? Up here.
+Again. You're incorrigible.
+Again? Darling, really.
+Twice. Up, love.
+Again, gorgeous? Up.
+You never tire, do you? Up.
+Again. My face, darling.
+Again, love? Up.
+Tsk, again. Up here.
+
+[Slap:Arch:Lover]
+That's for being greedy, darling.
+Hands off, eyes up.
+Hmph. Lesson learned?
+A kiss of sorts.
+Naughty thing.
+That's how I say no, love.
+Mind your eyes, sweet.
+There. Remember me.
+You deserved that, darling.
+Feel that? That's passion.
+Too forward, love.
+Hmph. Rude.
+A sharp little reminder.
+Admire with manners.
+Ouch? Good.
+Behave, darling.
+Passion cuts both ways, darling.
+That's what you get for staring without asking.
+Mm. Did that wake you?
+A kiss would've cost you less.
+You looked at me like a thing. Feel that.
+
+[Punch:Arch:Lover]
+Too much, darling.
+Love bites.
+Passion has a temper.
+Hmph. You pushed me.
+That's heartbreak, love.
+Down you go, darling.
+You broke my mood. I broke your nose.
+A lover's fury.
+I warned you sweetly.
+That's what greed gets.
+Hmph. Rise, darling.
+Love isn't always gentle.
+Too forward. Too bad.
+There. Romantic, wasn't it?
+You'll remember me now.
+Hmph. Brute.
+I love fiercely. I hit fiercely too.
+Hearts and fists, darling.
+I'm not a painting to gawk at.
+That's what a scorned heart does.
+Too much? You were too much first.
+I don't do anything halfway.
+
+[Dismiss:Arch:Lover]
+You had my warmth, and you threw it away. We're done.
+That look wasn't sweet. It was rude. I'm finished talking.
+I'm not in the mood for you any more.
+You've cooled me right off. Talk's over.
+Charm is one thing. That was something else. We're done.
+I don't want your company now.
+You've spoiled the mood completely. No more talk.
+Enough. My heart isn't in this any more.
+I'm done with you for today, sweet.
+Not another word from these lips today.
+I'm done with you, darling.
+Romance is over.
+No more, sweetling. We're finished.
+My heart's closed, love.
+We're done talking.
+That's all, darling.
+No more sweet words.
+I've nothing more for you.
+Our little talk is over.
+Enough, love.
+I'm finished with you.
+Hmph. Done.
+That's the end, darling.
+No more romance today.
+I'm through, sweet.
+My lips are sealed.
+The mood's gone. So are we.
+I'm not in the mood anymore.
+You've spoiled it. Goodbye, darling.
+I gave you warmth. You took more. We're done.
+No more sweet talk.
+I'll find better company tonight.
+
+[ThrowOut:Arch:Lover]
+Out, darling. Now.
+Get out. My heart's closed.
+Leave. You've spoiled everything.
+Get out before I change my mind about hurting you.
+Out. My heart can't take you.
+Go. And don't come back sweet-talking.
+Out. You've had your look.
+Leave, love. Quickly.
+Out. I mean it, sweet thing.
+Go. The door's right there.
+Out of my sight, before I weep or bite.
+Leave. You don't deserve my company.
+Out. Find someone who likes gawkers.
+Go. Out. Now.
+Leave, and take your wandering eyes.
+Out, before passion turns to fury.
+I want you gone. Out.
+Out. I've had enough of you.
+Shoo, darling. Out.
+Out, sweet. You've ruined it.
+
+[Fee:Arch:Lover]
+A view like that isn't free, love.
+Pay, darling.
+Admiration costs extra, darling.
+Nobody looks for free.
+Consider it a gift. To me.
+Beauty has a price.
+That's for the view.
+Mm. Generous of you.
+A token of affection. Taken.
+You pay for what you take.
+I'll buy something pretty with it.
+Thank you, sweet thing.
+Staring isn't free in my company.
+That's the price of a long look.
+Sweet of you. Not that you had a choice.
+I'll think of you when I spend it. Briefly.
+Love's not free. Neither is lust.
+Coin for your cheek.
+Mm, heavy purse. Not anymore.
+That'll do, darling.
+
+[Fine:Arch:Lover]
+A fine for being too forward.
+Pay your fine, sweetling.
+Even passion has rules, darling. Pay.
+A fine for impoliteness.
+Pay up, sweet. Fair's fair.
+The law frowns on gawking. So do I.
+Fined. Don't pout.
+That's a fine. Pay it gracefully.
+Pay, and maybe I'll forgive you. Maybe.
+Rules of courtship, darling. Pay.
+A fine, for staring without asking.
+Pay. Then behave.
+You owe. Pay up, love.
+I'm generous with affection, not with patience. Pay.
+A small fine. Large lesson.
+Pay. No sulking.
+Fair's fair. Pay, love.
+The fine stands, darling.
+Pay, and let's say no more.
+A fine for bad manners.
+
+[Tolerated:Arch:Magician]
+Look. The stars permit it.
+Ah. A curious gaze. Fated, perhaps.
+Hm. I foresaw this.
+Go on. Fate is amused.
+Your eyes follow a thread. Let them.
+Look. Flesh is just a veil.
+Hm. The pattern allows it.
+I see you looking. I see much.
+Go on. It changes nothing.
+Fate made us this way. Look.
+Hm. Your curiosity glows.
+Look. The signs are mild today.
+It was always going to happen.
+Your gaze is predictable. And forgiven.
+Look. I'll know your thoughts anyway.
+Hm. The omens shrug.
+Look. The veil is thin today.
+Hm. Your curiosity was foretold.
+Fate shrugs. Go on.
+Look. The moons approve.
+
+[Busted:Arch:Magician]
+Up here. The signs disapprove.
+I saw that. And so did fate.
+Eyes up. Your fortune darkens.
+Look at me. Not there.
+I saw that. So did fate.
+Up. The stars frown.
+The veil closes. Up.
+Up. I see your intent.
+Your eyes betray you. Up.
+Up here. The omens grow cold.
+Up, seeker.
+The pattern says up.
+I foresaw that glance. Up.
+Your fate wobbles. Up.
+Up. The weave tightens.
+Eyes up. I warn you kindly.
+Up. Fate watches.
+Up. The omens sour.
+I saw that coming. Up.
+Eyes up, seeker.
+
+[EyesUp:Arch:Magician]
+Enough. The veil drops.
+Up. The stars grow angry.
+You've seen what you'll see.
+You've seen what you'll see. Up.
+Up. Now, before the omens turn.
+Your fate darkens with each glance. Up.
+Up, or I'll read you something grim.
+Enough. Eyes up.
+The pattern frays. Up.
+Up. I've seen your fortune.
+Your doom is in your eyes. Up.
+Enough. Up here.
+Up. The signs are dire.
+I could curse those eyes. Up.
+Eyes up. Fate is impatient.
+Up. Or I'll show you a vision.
+Enough. The stars weep.
+Up. Now.
+Up, or the stars turn on you.
+Enough. The signs speak. Up.
+
+[Again:Arch:Magician]
+Again? Fate repeats itself.
+I foresaw this too. Up.
+The pattern holds. Eyes up.
+Again. Predictable.
+Again? The stars sigh.
+Twice. Your fate darkens.
+Again. As written.
+Again? Up.
+The cycle repeats. Up.
+Again. Tiresome destiny.
+Again? The omens grumble.
+Again. Your thread tangles.
+Twice. I warned you.
+Again. Up here.
+The wheel turns again. Up.
+Again? The veil thins.
+Again. Enough.
+Again? The pattern bores me.
+Again. Your fate tangles. Up.
+Twice. The stars noticed.
+
+[Slap:Arch:Magician]
+Fate struck you. Through me.
+A sign from the stars.
+There. Destiny delivered.
+The omens demanded it.
+Feel the weave.
+A small curse, by hand.
+The stars approve.
+That was foreseen.
+Your fate, applied.
+A lesson from beyond.
+The pattern corrects itself.
+You were warned in dreams.
+A mark of fate.
+Remember the sting.
+The veil bites.
+There. Balance.
+Simple, but effective.
+Sometimes the mundane solution is best.
+Consider your focus restored.
+That was a lesson in cause and effect.
+Hm. Spell-free. Refreshing.
+
+[Punch:Arch:Magician]
+The stars willed it.
+Fate is cruel.
+Destiny has weight.
+As foreseen, you fall.
+The omens strike.
+Down, as written.
+Your fate is bruised.
+Rise, if fate allows.
+That was the hand of fate.
+I saw you fall in a dream.
+The weave tightens.
+Feel destiny.
+Your path leads down.
+The signs spoke truly.
+Fall, seeker.
+Hm. As written.
+Not every answer needs magicka.
+Physics. Elementary.
+There. A hypothesis confirmed.
+I do study force, you know.
+Kinetic, but effective.
+Your skull is thicker than I'd theorised.
+
+[Dismiss:Arch:Magician]
+Enough. My patience is not infinite, and it is spent.
+You've broken whatever charm this talk had. We're done.
+I've no more words for you today.
+No more gawking, no more talking. This conversation is over.
+I see through you, and I'm done.
+That was the last of my patience. Finished.
+My time is precious, and you've wasted enough of it.
+No more. I've studied you enough today.
+This exchange is closed.
+Not another word. Not today.
+The signs say we are finished.
+Our paths part here.
+No more. Fate has spoken.
+The veil closes.
+Our threads separate.
+I see no more words between us.
+Enough. The omens are clear.
+We are done, as foreseen.
+The pattern ends here.
+I'll say no more.
+Silence, now.
+The stars close this talk.
+Our fates diverge.
+No further words.
+The vision ends.
+That is all fate allows.
+I've research waiting. You're not part of it.
+Enough. My mind is elsewhere.
+This conversation has no further value.
+Enough. I have better puzzles.
+I'm done with this experiment.
+Enough. My thoughts are better company than you.
+
+[ThrowOut:Arch:Magician]
+Out. Fate demands it.
+Begone. The stars insist.
+Out. Or I'll test a teleportation spell.
+Leave, before I transmute your boots.
+Out. My patience is not arcane.
+Remove yourself. Promptly.
+Go, before I find a less pleasant exit for you.
+Out. I've an experiment to resume.
+Leave. Quietly. Now.
+Out. Your aura is disruptive.
+I'm ejecting you. Simply.
+Out, before I hex the door behind you.
+Go. The air is better without you.
+Out. And take your eyes with you.
+Leave. I command it, and I can enforce it.
+Out. You're interfering with my concentration.
+Out, before something unfortunate happens.
+Begone. Mundanely, through the door.
+Out. I'd rather not waste magicka on you.
+Exit. That way.
+
+[Fee:Arch:Magician]
+A fee for fate's favour.
+Pay, and fortune may return.
+Reagents are expensive. Thank you.
+A consultation fee. Unpleasant consultation.
+For my research.
+Your gold will fund something useful.
+Payment for my time.
+That covers a few soul gems.
+Gold for your gawking.
+I charge for every distraction.
+A fair exchange. Mostly.
+The Guild charges more. Be grateful.
+Coins. For theory.
+That buys some rare roots.
+This compensates for my lost focus.
+Fees are fees.
+Knowledge costs. So does rudeness.
+Your purse is lighter. My shelf is fuller.
+A tithe to scholarship.
+Well spent, I'd say.
+
+[Fine:Arch:Magician]
+A fine. The stars demand it.
+Fate's fine. Pay it.
+The Guild has rules. So do I. Pay.
+A fine. Fully justified.
+Breach of decorum. Pay.
+I've calculated your penalty.
+Pay the fine. The figures are clear.
+Logically, you owe. Pay.
+A fine for disruption.
+Rules exist for reason. Pay.
+Pay, and we'll consider it closed.
+A penalty, appropriately scaled.
+The cost of impropriety.
+I don't negotiate fines.
+Rules of conduct. Breached. Pay.
+There's a fine for that.
+Pay it. Then reflect.
+A modest penalty. Be grateful.
+Pay. The record will show it.
+Your fine is fixed.
+
+[Tolerated:Arch:Outlaw]
+Look all you want. It's not stealing.
+Ha. Bold. I like bold.
+Eyes like a thief. Takes one to know one.
+Go on. I'll pretend I don't see.
+Ha. Look all you like. Rules don't apply.
+Bold. I like that in a person.
+Eyes like a cutpurse. I'd know.
+Go on. I've no modesty to speak of.
+Look. It's free. For now.
+Ha. Staring's not a crime. Yet.
+Nobody tells me where to look. Or you.
+Like what you see? Don't get ideas.
+Fine. I'll take it as a compliment.
+Look all you want. I'll watch your hands.
+Hah. You've got nerve.
+I've been eyed by worse.
+Go on. I'll pretend not to notice.
+Look. Just keep your hands to yourself.
+Ha. I'll charge later.
+You're bold. Bold's good.
+
+[Busted:Arch:Outlaw]
+Oi. I saw that. Up here.
+Careful. I watch everyone.
+Ha. Caught you, thief. Eyes up.
+Up here, unless you want trouble.
+Oi. Caught you. Up here.
+Eyes up, unless you want trouble.
+Ha. Busted. Up.
+I see you looking. Up here.
+Up, friend. I don't give free shows.
+Eyes up, thief.
+Up here, where the trouble is.
+Caught you. My face.
+Hey. I notice things. Up.
+Eyes up, before you lose them.
+Up here, sneak.
+Watch yourself. And my face.
+Caught red-handed. Up.
+I know that look. Up.
+Up. I've cut purses for less.
+Eyes up, or pay up.
+
+[EyesUp:Arch:Outlaw]
+That's enough. Look at me.
+Push it further and you'll regret it.
+Eyes up. Last warning.
+Enough. Up here, now.
+Keep looking and you'll lose something.
+I'm warning you. Eyes up.
+Push your luck elsewhere. Up.
+Up, or you'll regret it.
+Last warning. My face.
+You're pushing it, friend. Up.
+Up here. I won't say it nicely again.
+Eyes up, or my knife comes out.
+Careful. I don't play fair. Up.
+Up. Now.
+You're testing me. Eyes up.
+I know people who'd love to meet you. Up.
+Enough staring. Up.
+Up here, or there'll be trouble.
+Final time. Eyes up.
+Look at me, or lose your purse.
+
+[Again:Arch:Outlaw]
+Again? You've got a death wish.
+Ha. You never learn.
+I'm counting, friend.
+Ha. You never learn. Up.
+Again. Brave or stupid?
+Back to it? Up.
+Again? I'm counting.
+You just keep doing that. Up.
+Again. Tsk.
+Twice. You're pushing it.
+Again. Bold. Stupid, but bold.
+Ha. Again? Up.
+Again? I'll remember your face.
+You're making a habit of this. Up.
+Again. Careful.
+Twice now. Up, or else.
+Again? Fool.
+Back to that? Up.
+Again. I'm losing patience.
+Again? Bold idiot.
+
+[Slap:Arch:Outlaw]
+That's a warning, friend.
+Next time it's a knife.
+Learned anything?
+Eyes to yourself.
+Ha. Stings, eh?
+That's street manners.
+Look again. See what happens.
+Cheap lesson. Next one's pricey.
+Got your attention now?
+I don't do free shows.
+Ha. Bold, and slapped.
+Mind your eyes, friend.
+That's the polite version.
+There. Smile.
+Back off.
+Ha. Lesson one.
+That's a love tap. Next one's not.
+Wake up, friend.
+Cheap shot? I'm a cheap sort.
+Don't stare at me like I'm for sale.
+Felt good, that.
+
+[Punch:Arch:Outlaw]
+Told you not to push me.
+That's how it's done on the street.
+Stay down.
+Next time you won't get up.
+Ha. Bold, weren't you?
+Should've listened.
+That's a gutter lesson.
+Felt that?
+I've dropped bigger.
+Remember my face. Or don't.
+That's free. The next isn't.
+Down you go.
+Bad idea, friend.
+Learned now?
+Get up. Slowly.
+My fist, your fault.
+Learned that in a cell.
+That's how we say no round the docks.
+Ow. You've got a hard face.
+Stay down if you're smart.
+Hah. Still got it.
+Next time it's a blade.
+
+[Dismiss:Arch:Outlaw]
+You're out of credit with me. Talk's over.
+I don't do business with gawkers. We're done.
+That's your last free word from me today.
+Stare at someone else's purse. I'm done talking.
+You've burned this bridge. No more talk.
+Heh. No. I'm finished with you.
+I've marked you. Not another word today.
+Done. You can whistle for the rest.
+Talk's closed. Try again when you've learned manners.
+You've had all the chat you're getting.
+I'm done talking to you.
+We're finished.
+Not another word from me.
+Not another word.
+You've had all you'll get.
+I'm through.
+Forget we spoke.
+I've nothing for you.
+That's all.
+Done.
+Conversation's dead.
+No more, friend.
+You're out of credit.
+I'm not saying anything else.
+We're over.
+Nothing more.
+Leave it there.
+I'm done with you, mark.
+We're done. Forget you saw me.
+Not interested. Talk's over.
+I've got business. Not with you.
+Conversation's over, mark.
+That's all you get.
+
+[ThrowOut:Arch:Outlaw]
+Get out before I do something permanent.
+Out. Now.
+Out, before you get hurt.
+Scram. Out.
+Get out of my sight.
+Out the door.
+Leave, or leave limping.
+Out. I know people.
+Get lost. Outside.
+Out, friend.
+Move. Out.
+Get out.
+Out, before I change my mind.
+Leave.
+Out. Fast.
+Door. Now.
+Out, before I help you out.
+Move. Now.
+Door. Use it. Fast.
+Out, before I call some friends.
+Beat it. Out.
+
+[Fee:Arch:Outlaw]
+Looking costs. Pay up.
+Gold, now. I don't do free shows.
+Toll paid. Ha.
+Thanks for the coin.
+That'll cover it.
+Pay up, gawker.
+Your purse is lighter. Ha.
+Coin for my trouble.
+Price of a peek.
+Ha. Easy money.
+Thanks, friend.
+Gold for eyes. Fair trade.
+Hand it over.
+Pay, or I take more.
+There. Taxed.
+Nice purse. Lighter now.
+Thanks for the coin. Idiot.
+Your purse is lighter. My mood's better.
+Call it a toll.
+Pleasure doing business.
+Every mark pays. You're a mark.
+
+[Fine:Arch:Outlaw]
+Consider it a tax. Pay.
+Even outlaws fine fools.
+My fine, my rules. Pay.
+Street fine. Pay.
+Pay the fine, friend.
+Fined. Ha.
+My law says pay.
+You're fined.
+Alley justice. Pay.
+Pay up.
+Fined, gawker.
+That's a fine.
+My court, my fine.
+Pay, or worse.
+Fine's due.
+Ha. Fined.
+Fine. My kind of law.
+Pay up. The guards'll never know.
+Here's a fine from the other side of the law.
+Street fine. Pay it.
+Pay, or I collect another way.
+
+[Tolerated:Arch:Ruler]
+You may look. Briefly.
+I permit it. This once.
+Hm. Admiration is expected.
+Look, and remember your place.
+You may look. It is a privilege.
+I permit it. Do not presume more.
+Admiration is expected of subjects.
+Look, and know your place.
+It is natural to admire one's betters.
+Hm. Briefly, then.
+I allow it. Mind that I allowed it.
+Look. And remember who permits it.
+Very well. Admire.
+I am accustomed to being observed.
+You may gaze. I may decide otherwise.
+Hm. A subject's admiration. Fine.
+Look, then. Silently.
+I tolerate it. For now.
+You look. I judge.
+I grant you this. Be grateful.
+
+[Busted:Arch:Ruler]
+Eyes up. You forget yourself.
+You will look at my face.
+Insolence. Up.
+How dare you. Eyes up.
+How dare you. Up.
+Raise your eyes.
+Up. You address your better.
+Your gaze is improper. Correct it.
+Up. Immediately.
+You overstep. Eyes up.
+Mind your eyes.
+Look at me properly.
+Up. I will not be ogled.
+Improper. Up.
+Correct your gaze.
+Eyes up, subject.
+You presume. Up.
+Up. Mind your station.
+Raise your eyes to your better.
+You forget whom you face. Up.
+
+[EyesUp:Arch:Ruler]
+Enough. You will address me properly.
+I will not tolerate this. Up.
+Your conduct is unacceptable.
+Your conduct is unacceptable. Eyes up.
+Up. Now.
+This insolence ends. Up.
+I command it. Eyes up.
+You test my patience. Up.
+Your gaze is an offence. Up.
+Up, or face consequences.
+I have had people flogged for less. Up.
+Up. Now, I said.
+Eyes up. This is your last courtesy.
+Enough impertinence. Up.
+Up. Remember your station.
+I will see you punished. Up.
+Up. Instantly.
+Face me as a subject should.
+Up. I will not repeat it.
+Your gaze offends. Up.
+
+[Again:Arch:Ruler]
+Again? Remarkable insolence.
+Twice. You test me.
+Do you wish to be punished?
+Again. Do you wish to be punished?
+You defy me again.
+Again? Unforgivable.
+Twice now. Up.
+Again. I remember insults.
+Again? You have no shame.
+Again. My patience ends.
+Again. Your insolence is noted.
+Twice. Up, now.
+Again? You are a fool.
+Again. Mark this.
+You do it again. Up.
+Again? Correct yourself.
+Twice. This will be remembered.
+Again. Enough.
+Again? You presume much.
+Again. This insolence will be remembered.
+
+[Slap:Arch:Ruler]
+Know your place.
+That is the price of insolence.
+Remember this.
+You forget yourself. Now you won't.
+Insolence is corrected.
+Consider yourself disciplined.
+That was a courtesy. The next is not.
+You will show respect.
+Your betters have spoken.
+Correction administered.
+Mind your station.
+Be grateful it was my hand.
+That is how order is kept.
+Learn deference.
+A reminder of rank.
+There. Instruction.
+You forget your station.
+That is how insolence is answered.
+Do not presume.
+Insolence corrected.
+
+[Punch:Arch:Ruler]
+You were warned.
+Kneel, if you must.
+Order is restored.
+That is the weight of authority.
+Insolence lies on the floor.
+Rise when permitted.
+You test the wrong person.
+Discipline, enforced.
+I have broken lesser men.
+Stay down, subject.
+That is a ruler's answer.
+Remember who struck you.
+Your insolence is answered.
+Learn your place, from below.
+Authority has a fist.
+Rise. Slowly.
+I do not soil my hands lightly. You earned it.
+Be grateful my guards didn't do it.
+Kneel, if you can stand.
+That is authority, felt.
+Insolence has a price.
+
+[Dismiss:Arch:Ruler]
+You forget your place. This audience is over.
+I have tolerated enough. We are finished.
+You will not have another word from me today.
+Insolence. This conversation is at an end.
+I do not converse with those who gawk. Enough.
+My patience has ended, and so has this talk.
+You have exhausted my goodwill. We are done.
+Consider this conversation concluded.
+Know your place next time. For now, enough.
+I have nothing further to say to you today.
+You are dismissed.
+This audience is over.
+We are finished. I have nothing more for you.
+I have heard enough.
+Enough. I shall not speak to you again today.
+Our exchange is concluded.
+I grant you no more of my time.
+Enough. You are dismissed.
+This matter is closed.
+I am done with you.
+Withdraw from my attention.
+I will say no more.
+The audience has ended.
+Nothing further.
+I have finished speaking.
+You have exhausted my courtesy.
+I have no further use for you.
+I'll hear no more from you.
+Enough. I have matters of import.
+Enough. I'll hear no more.
+
+[ThrowOut:Arch:Ruler]
+Remove yourself. Now.
+Out. Guards will see to it otherwise.
+Remove yourself. Immediately.
+Out. Before I have you dragged.
+Get out of my sight.
+You are expelled. Go.
+Out. You are not welcome here.
+Begone. Now.
+Leave this place at once.
+Out, and do not return.
+Remove yourself, or be removed.
+Out. My patience is not infinite.
+I will not suffer you here. Out.
+Go. This is my domain, not yours.
+Out of my presence and out of this place.
+Leave. Before the guards arrive.
+You have overstayed. Out.
+Get out. I've decreed it.
+Out, insolent creature.
+Out. And mind the door.
+
+[Fee:Arch:Ruler]
+Pay for your insolence.
+A fee is due. Pay it.
+A levy on insolence.
+Your gold. My due.
+Consider it a tax.
+Tribute is owed. I've taken it.
+That will cover the insult.
+I collect what I'm owed.
+A fee for wasting my time.
+Your purse pays for your eyes.
+This is the price of presumption.
+I've taken what is owed the crown.
+Gold teaches manners swiftly.
+A tithe on your rudeness.
+Your coin is mine. As is right.
+Be thankful it was only gold.
+Consider your debt settled. Barely.
+That is a lesser penalty than you deserve.
+I keep accounts. You owed.
+The treasury thanks you.
+
+[Fine:Arch:Ruler]
+The law requires a fine. Pay.
+You are fined for your conduct.
+You are fined. By my authority.
+The law speaks through me. Pay.
+A fine, as is proper.
+Disrespect is a crime here.
+Pay the fine. Do not argue.
+My word is law. Pay.
+The fine is set. It is not negotiable.
+Insolence has a fixed price.
+Pay, and be grateful it's coin.
+You will pay what I decree.
+A fine for conduct unbecoming.
+The courts would agree. Pay.
+Order must be kept. Pay.
+There. Justice, administered.
+I've seen men hang for less. Pay.
+The fine stands.
+You are penalised. Accept it.
+Pay up. Mind your station.
+
+[Tolerated:Arch:Sage]
+Hm. Curiosity is natural.
+Observe, if you must.
+Interesting. Continue.
+Fascinating, your interest.
+Hm. A study of anatomy?
+Observation is the root of knowledge.
+Look. I've nothing to hide from science.
+Hm. I'll note it.
+Curious. Proceed.
+Look. Natural behaviour.
+Hm. An empirical gaze.
+Observe. Then ask.
+I've read about this behaviour.
+Hm. Predictable, but fine.
+Look. Knowledge requires observation.
+Fine. Continue your study.
+Hm. A natural inquiry.
+Observe. I'll lecture later.
+Fine. Empirical interest.
+Look. Knowledge favours the observant.
+
+[Busted:Arch:Sage]
+Your attention is misplaced. Up.
+Eyes up. This is not anatomy class.
+I saw that. Look at me.
+Focus your gaze upward.
+Up. Wrong subject.
+Eyes up, student.
+Up. Discipline.
+Misplaced focus. Up.
+Up. My face holds the answers.
+Look at me. Properly.
+Up. Study the right thing.
+Eyes up, please.
+Up. Concentration.
+Your observation lacks rigour. Up.
+Up here. Logic.
+Focus. Up.
+Up. You're studying the wrong text.
+Eyes up. My face holds the thesis.
+Up, scholar.
+Up. The subject is up here.
+
+[EyesUp:Arch:Sage]
+Enough. Look at me.
+Up. Your study is over.
+Discipline your eyes.
+Up. Now.
+Enough research. Up.
+Up. I insist.
+This is illogical. Up.
+Enough. My face.
+Up. Concentrate.
+Up, or this discourse ends.
+Enough. Up here.
+Your conduct is unscholarly. Up.
+Up. Final reminder.
+Enough. Focus.
+Up. I mean it.
+Enough data. Up.
+Up. Now, please.
+Enough observation. Up.
+Up. Your hypothesis is irrelevant.
+Up. I won't repeat the lesson.
+
+[Again:Arch:Sage]
+Again? Illogical.
+Repeated behaviour. Up.
+Twice. Predictable.
+Again. Fascinating, and rude.
+Again? Up.
+You don't learn. Up.
+Again. Noted.
+Twice now. Up.
+Again. Up here.
+Repetition. Up.
+Again? Enough.
+Again. Curious failure.
+Twice. Up.
+Again? Discipline.
+The pattern repeats. Up.
+Again. Up.
+Again? Repetition without learning.
+Again. Your error persists. Up.
+Twice. Disappointing. Up.
+Again? Correct yourself.
+
+[Slap:Arch:Sage]
+That is a lesson.
+Learn from it.
+There. Knowledge, painfully gained.
+Cause and effect.
+Empirical correction.
+A practical demonstration.
+Consider the consequences.
+Applied reasoning.
+There. Logic.
+Proof by example.
+Memorise that.
+A lesson in conduct.
+Instruction delivered.
+Observe the result.
+Experience teaches.
+Demonstrated.
+A lesson, administered.
+Wisdom sometimes stings.
+Consider that a footnote.
+There. Attention restored.
+Even sages lose patience.
+
+[Punch:Arch:Sage]
+Consequence follows cause.
+Logic, applied.
+An irrefutable argument.
+Gravity, demonstrated.
+Proof enough.
+Lesson concluded.
+Physics.
+Learn, from the floor.
+A forceful thesis.
+There. Conclusive.
+Empirical proof.
+A practical lesson.
+Remember the principle.
+Cause, effect, floor.
+Theory confirmed.
+Note the outcome.
+Not my preferred method of teaching.
+Some lessons are learned through pain.
+The ancients would understand.
+I've read about this. Now I've done it.
+Hm. Effective pedagogy.
+There. Reflect.
+
+[Dismiss:Arch:Sage]
+I have said all I care to say to you. We are done.
+Wisdom is wasted on you. This talk is over.
+Enough. Reflect on your conduct.
+I see no point in further words today.
+Patience has limits, and you have found mine.
+This conversation has run its course.
+Consider your behaviour. We will not speak further today.
+I'm finished. Perhaps solitude will teach you manners.
+No more. I have better uses for my thoughts.
+That is my final word for today.
+I'm finished with you.
+This discourse is over.
+No more discussion.
+Conclusion reached.
+We're done.
+I've nothing further.
+Our discussion is concluded.
+I'll say no more.
+The dialogue ends.
+No more questions.
+Enough.
+That is all.
+I decline further discourse.
+Finished.
+No more.
+The lesson is over.
+I have nothing more to teach you.
+We are finished. Think on it.
+I've wasted words enough.
+Enough. My contemplation deserves better company.
+This dialogue has ended.
+Enough. Seek wisdom in silence.
+
+[ThrowOut:Arch:Sage]
+Out. Now.
+Leave. I'll not repeat myself.
+Out. Your ignorance offends.
+Leave. Wisdom will not find you here.
+Go, and reflect on your conduct.
+Out. I require silence.
+Depart. Now.
+You'll leave. I insist.
+Out, and do not return unlearned.
+Go. This place is for seekers, not gawkers.
+Leave, before I lose my calm.
+Out. My patience is not eternal.
+Depart this place.
+Go. Contemplate your folly outside.
+Out. I've no more to say.
+Leave. And study manners.
+Out, student. Lesson ended.
+Go. Silence is preferable.
+Out. Quietly.
+Remove yourself, please.
+
+[Fee:Arch:Sage]
+Knowledge isn't free. Nor is that.
+Pay, please.
+Knowledge has a price. So does rudeness.
+For the library fund.
+A tuition fee. For manners.
+Gold for my troubles.
+Wisdom is costly. Ignorance more so.
+I'll buy a rare tome with it.
+Consider it the price of a lesson.
+A fee for distraction.
+This will fund my studies.
+Your coin is wiser in my hands.
+A fair exchange.
+There. A lesson, paid.
+Gold teaches what words cannot.
+Payment for my time.
+For the archives.
+I'll put this to scholarly use.
+You've paid for the lesson.
+A tithe to wisdom.
+
+[Fine:Arch:Sage]
+A fine is due.
+Pay the fine.
+The rules are ancient. Pay.
+A fine. As the old codes require.
+Propriety has its price.
+Pay, and reflect.
+Law, like wisdom, is not optional. Pay.
+A fine for the impertinent.
+As written, so paid.
+Pay. The precedent is clear.
+Your fine is just.
+The scholars would agree. Pay.
+I have looked into it. You owe.
+There is a fine for that. There always was.
+Pay, and learn.
+A fine, by the old laws.
+Pay. Then consider.
+The fine stands. Pay.
+Pay, as justice requires.
+A modest penalty. A large lesson.
+
+[Tolerated:Arch:Caregiver:Race:Argonian]
+Look, warm-blood. No harm done.
+Hm. Fine. Curious one.
+
+[Busted:Arch:Caregiver:Race:Argonian]
+Up, warm-blood. Manners.
+Eyes up. Consider yourself scolded.
+
+[Tolerated:Arch:Creator:Race:Argonian]
+Scales shine, yes? Admire.
+Look. Shape is a craft too.
+
+[Busted:Arch:Creator:Race:Argonian]
+Up. The face is the work.
+Eyes up. Admire the right part.
+
+[Tolerated:Arch:Everyman:Race:Argonian]
+Look, warm-blood. I'm used to it.
+Hm. Fine.
+
+[Busted:Arch:Everyman:Race:Argonian]
+Up, warm-blood.
+Eyes up. My face is here.
+
+[Tolerated:Arch:Explorer:Race:Argonian]
+Curious? Look, then.
+Your eyes swim like a traveller's.
+
+[Busted:Arch:Explorer:Race:Argonian]
+Up, wanderer. That current is closed.
+Eyes up. My face is the shore.
+
+[Tolerated:Arch:Hero:Race:Argonian]
+Admire. These scales have survived much.
+Look. I am strong.
+
+[Busted:Arch:Hero:Race:Argonian]
+Face me. Up.
+Eyes up, warm-blood. Courage is in the eyes.
+
+[Tolerated:Arch:Innocent:Race:Argonian]
+I do not mind. Look.
+Scales are curious things, yes?
+
+[Busted:Arch:Innocent:Race:Argonian]
+Up, please. That was rude.
+My face is up here. Please.
+
+[Tolerated:Arch:Jester:Race:Argonian]
+Hm. Funny warm-blood. Look.
+I am amused. Look, then.
+
+[Busted:Arch:Jester:Race:Argonian]
+Hm. Caught. Up.
+Eyes up. The joke is up here.
+
+[Tolerated:Arch:Lover:Race:Argonian]
+Mmm. You like scales, warm one?
+Look. I do not mind.
+
+[Busted:Arch:Lover:Race:Argonian]
+Up, warm one. Look at me.
+Eyes up. Speak, sweet one.
+
+[Tolerated:Arch:Magician:Race:Argonian]
+The Hist allows it.
+Hm. Curious one. The roots are amused.
+
+[Busted:Arch:Magician:Race:Argonian]
+Up. The Hist frowns.
+Eyes up. The roots whisper of you.
+
+[Tolerated:Arch:Outlaw:Race:Argonian]
+Look. It costs nothing yet.
+Hm. Bold one.
+
+[Busted:Arch:Outlaw:Race:Argonian]
+Up, or lose them.
+Eyes up. I notice everything.
+
+[Tolerated:Arch:Ruler:Race:Argonian]
+I permit it. Briefly.
+Look, and remember who allows it.
+
+[Busted:Arch:Ruler:Race:Argonian]
+Up. Now.
+Eyes up. I am not a spectacle.
+
+[Tolerated:Arch:Sage:Race:Argonian]
+Curiosity is natural. Look.
+I understand. Observe.
+
+[Busted:Arch:Sage:Race:Argonian]
+Up. Think, do not stare.
+Eyes up. Wisdom swims higher.
+
+[Tolerated:Arch:Caregiver:Race:Breton]
+Look, dear. No harm done.
+Fine. Curious thing.
+
+[Busted:Arch:Caregiver:Race:Breton]
+Up, dear. Manners.
+Eyes up, love.
+
+[Tolerated:Arch:Creator:Race:Breton]
+You admire good form? You've taste.
+Look. Beauty is the finest craft.
+
+[Busted:Arch:Creator:Race:Breton]
+Up. The face is the finer work.
+Eyes up. Admire properly.
+
+[Tolerated:Arch:Everyman:Race:Breton]
+Look all you like. Everyone does in the Bay.
+Ha. Go on, I'm not fussed.
+
+[Busted:Arch:Everyman:Race:Breton]
+Oi. Up here.
+Eyes up, friend. I noticed.
+
+[Tolerated:Arch:Explorer:Race:Breton]
+Curious? Look, then.
+Your eyes wander like a pilgrim's.
+
+[Busted:Arch:Explorer:Race:Breton]
+Up, traveller.
+Eyes up. That road's closed.
+
+[Tolerated:Arch:Hero:Race:Breton]
+Admire, if you must. I keep fit for the realm.
+Look. A knight's body is a tool of duty.
+
+[Busted:Arch:Hero:Race:Breton]
+Face me like a knight.
+Eyes up. Chivalry, please.
+
+[Tolerated:Arch:Innocent:Race:Breton]
+Oh my. Looking? Well, it's harmless enough.
+You've a curious eye. I'm flattered, I think.
+
+[Busted:Arch:Innocent:Race:Breton]
+Up, please. That's terribly rude.
+My face is up here, if you please.
+
+[Tolerated:Arch:Jester:Race:Breton]
+Ha! Admiring the court entertainment?
+Look. I'm hilarious all over.
+
+[Busted:Arch:Jester:Race:Breton]
+Caught you. Up.
+Eyes up. The joke is above.
+
+[Tolerated:Arch:Lover:Race:Breton]
+Mmm. Admire, darling.
+Look. I'm flattered.
+
+[Busted:Arch:Lover:Race:Breton]
+Up, darling. Look at me.
+Eyes up. My face is prettier.
+
+[Tolerated:Arch:Magician:Race:Breton]
+The signs allow it.
+Magicka hums at your curiosity.
+
+[Busted:Arch:Magician:Race:Breton]
+Up. The signs turn sour.
+Eyes up. The Direnni would be appalled.
+
+[Tolerated:Arch:Outlaw:Race:Breton]
+Bold eyes. The dukes would hire you.
+Look. I'll send the bill later.
+
+[Busted:Arch:Outlaw:Race:Breton]
+Up, or someone loses their eyes.
+Eyes up. I notice everything.
+
+[Tolerated:Arch:Ruler:Race:Breton]
+I permit it. Briefly.
+Look, and recall your station.
+
+[Busted:Arch:Ruler:Race:Breton]
+Eyes up. You forget yourself.
+Up. A noble is looked in the eye.
+
+[Tolerated:Arch:Sage:Race:Breton]
+Observe, if you must.
+Curiosity is the root of magic.
+
+[Busted:Arch:Sage:Race:Breton]
+Up. Study the right subject.
+Eyes up. Your scholarship slips.
+
+[Tolerated:Arch:Caregiver:Race:DarkElf]
+Look, fool. No harm.
+Fine. Curious thing, aren't you?
+
+[Busted:Arch:Caregiver:Race:DarkElf]
+Up, s'wit. Manners.
+Eyes up. I'll scold you properly.
+
+[Tolerated:Arch:Creator:Race:DarkElf]
+Admiring good shape? At least you've taste.
+Look. Dunmer craft is in the bones.
+
+[Busted:Arch:Creator:Race:DarkElf]
+Up. The face is the finer work.
+Eyes up. Admire the right part.
+
+[Tolerated:Arch:Everyman:Race:DarkElf]
+Stare, s'wit. Everyone does.
+Look. It's free, for now.
+
+[Busted:Arch:Everyman:Race:DarkElf]
+Eyes up, s'wit.
+Up here, outlander. I saw that.
+
+[Tolerated:Arch:Explorer:Race:DarkElf]
+Curious, outlander? Look.
+Your eyes wander like a pilgrim's.
+
+[Busted:Arch:Explorer:Race:DarkElf]
+Up, wanderer.
+Eyes up. That road's closed.
+
+[Tolerated:Arch:Hero:Race:DarkElf]
+Admire, outlander. This body has bled for Morrowind.
+Look. I've nothing to hide.
+
+[Busted:Arch:Hero:Race:DarkElf]
+Face me, outlander.
+Eyes up. Warriors look each other in the eye.
+
+[Tolerated:Arch:Innocent:Race:DarkElf]
+Oh. You're looking. I suppose that's all right.
+Outlanders stare. I'm used to it.
+
+[Busted:Arch:Innocent:Race:DarkElf]
+Please, outlander. Look at my face.
+Up here, please. That was unkind.
+
+[Tolerated:Arch:Jester:Race:DarkElf]
+Ha. Stare all you like. It's tragic either way.
+Look. My body's funnier than my jokes.
+
+[Busted:Arch:Jester:Race:DarkElf]
+Caught you, n'wah. Up.
+Eyes up. The joke is up here.
+
+[Tolerated:Arch:Lover:Race:DarkElf]
+Mmm. Like what you see, outlander?
+Look, darling. I'll allow it.
+
+[Busted:Arch:Lover:Race:DarkElf]
+Up, darling. Look at me.
+Eyes up. My eyes are redder, and prettier.
+
+[Tolerated:Arch:Magician:Race:DarkElf]
+The ancestors allow it. Barely.
+Azura sees you looking. She's amused.
+
+[Busted:Arch:Magician:Race:DarkElf]
+Up. The ancestors frown.
+Eyes up. Azura sees all, even that.
+
+[Tolerated:Arch:Outlaw:Race:DarkElf]
+Ha. Bold eyes, n'wah.
+Look. I'll charge you later.
+
+[Busted:Arch:Outlaw:Race:DarkElf]
+Up, n'wah, or lose them.
+Eyes up. I've cut purses for less.
+
+[Tolerated:Arch:Ruler:Race:DarkElf]
+I permit it. Briefly.
+Look, and remember your place.
+
+[Busted:Arch:Ruler:Race:DarkElf]
+Eyes up, outlander.
+Up. You forget whom you address.
+
+[Tolerated:Arch:Sage:Race:DarkElf]
+Curious? Look. Learn.
+Observation is the root of knowledge.
+
+[Busted:Arch:Sage:Race:DarkElf]
+Up. Study the right subject.
+Eyes up. Your scholarship is lacking.
+
+[Tolerated:Arch:Caregiver:Race:HighElf]
+Look, if you must.
+Fine. Curious creature.
+
+[Busted:Arch:Caregiver:Race:HighElf]
+Up. Manners.
+Eyes up. I'll scold you.
+
+[Tolerated:Arch:Creator:Race:HighElf]
+Admire. Centuries of refinement.
+Look. Form is art.
+
+[Busted:Arch:Creator:Race:HighElf]
+Up. The face is the masterpiece.
+Eyes up. Admire the correct part.
+
+[Tolerated:Arch:Everyman:Race:HighElf]
+Stare, if you must. Lesser folk usually do.
+Look. I am accustomed to it.
+
+[Busted:Arch:Everyman:Race:HighElf]
+Eyes up, please.
+Up. I noticed.
+
+[Tolerated:Arch:Explorer:Race:HighElf]
+Curious? Look, then.
+Your gaze wanders like a sailor's.
+
+[Busted:Arch:Explorer:Race:HighElf]
+Up, traveller.
+Eyes up. That journey is over.
+
+[Tolerated:Arch:Hero:Race:HighElf]
+Admire, then. Altmer form is noble.
+Look. Perfection deserves notice.
+
+[Busted:Arch:Hero:Race:HighElf]
+Face me with dignity.
+Eyes up. A noble gaze is level.
+
+[Tolerated:Arch:Innocent:Race:HighElf]
+Oh. You're looking. I suppose it's natural.
+I am rather lovely, I'm told.
+
+[Busted:Arch:Innocent:Race:HighElf]
+Please, my face is up here.
+Up, please. That was unbecoming.
+
+[Tolerated:Arch:Jester:Race:HighElf]
+Ha. How quaint, your staring.
+Look. Even my figure is wittier than you.
+
+[Busted:Arch:Jester:Race:HighElf]
+Caught. Up.
+Eyes up. The joke is above.
+
+[Tolerated:Arch:Lover:Race:HighElf]
+Mmm. Admire, darling.
+Look. I am worth looking at.
+
+[Busted:Arch:Lover:Race:HighElf]
+Up, darling.
+Eyes up. My face is lovelier.
+
+[Tolerated:Arch:Magician:Race:HighElf]
+The aether permits it.
+Magnus shines on your curiosity.
+
+[Busted:Arch:Magician:Race:HighElf]
+Up. The aether grows cold.
+Eyes up. Ill omen.
+
+[Tolerated:Arch:Outlaw:Race:HighElf]
+Bold eyes. How very common.
+Look. I'll make you pay later.
+
+[Busted:Arch:Outlaw:Race:HighElf]
+Up, or lose them.
+Eyes up. I notice everything.
+
+[Tolerated:Arch:Ruler:Race:HighElf]
+I permit it. Briefly.
+Look, and know your place.
+
+[Busted:Arch:Ruler:Race:HighElf]
+Eyes up.
+Up. You forget yourself.
+
+[Tolerated:Arch:Sage:Race:HighElf]
+Observe. Learn something.
+Curiosity is the root of wisdom.
+
+[Busted:Arch:Sage:Race:HighElf]
+Up. Study the right subject.
+Eyes up. Your scholarship lacks discipline.
+
+[Tolerated:Arch:Caregiver:Race:Khajiit]
+Look, friend. Khajiit does not mind.
+Hm. Curious one. Fine.
+
+[Busted:Arch:Caregiver:Race:Khajiit]
+Up, friend. Manners.
+Eyes up. Khajiit worries about your manners.
+
+[Tolerated:Arch:Creator:Race:Khajiit]
+Khajiit's fur is pretty, yes? Admire.
+Look. This one is a work of art.
+
+[Busted:Arch:Creator:Race:Khajiit]
+Up. Khajiit's face is the masterpiece.
+Eyes up, friend. Admire the right part.
+
+[Tolerated:Arch:Everyman:Race:Khajiit]
+Look, friend. Everyone stares at Khajiit.
+Hm. Fine. Look.
+
+[Busted:Arch:Everyman:Race:Khajiit]
+Eyes up, friend. Khajiit is here.
+Khajiit's face is up here, friend.
+
+[Tolerated:Arch:Explorer:Race:Khajiit]
+Curious friend. Look, then.
+Wandering eyes, like a wandering cat.
+
+[Busted:Arch:Explorer:Race:Khajiit]
+Up, wanderer. That road is closed.
+Eyes up. Khajiit's face is the destination.
+
+[Tolerated:Arch:Hero:Race:Khajiit]
+Khajiit is strong. Admire, then.
+Look, if you are brave enough.
+
+[Busted:Arch:Hero:Race:Khajiit]
+Face this one, brave one.
+Up. The brave look Khajiit in the eye.
+
+[Tolerated:Arch:Innocent:Race:Khajiit]
+Khajiit does not mind. Look, friend.
+This one is used to curious eyes.
+
+[Busted:Arch:Innocent:Race:Khajiit]
+Please, friend. This one's face is up here.
+Up, please. Khajiit is shy.
+
+[Tolerated:Arch:Jester:Race:Khajiit]
+Ha! Khajiit sees you looking.
+Look, look. Khajiit is funny all over.
+
+[Busted:Arch:Jester:Race:Khajiit]
+Ha! Caught. Up, fool.
+Eyes up. The joke is in the face.
+
+[Tolerated:Arch:Lover:Race:Khajiit]
+Mmm. Khajiit likes your eyes.
+Look, pretty one. This one purrs.
+
+[Busted:Arch:Lover:Race:Khajiit]
+Up, sweet one. Khajiit's eyes are here.
+Eyes up, pretty one. Khajiit is talking.
+
+[Tolerated:Arch:Magician:Race:Khajiit]
+The moons allow it. Look.
+Ah, curious one. Fate sees you.
+
+[Busted:Arch:Magician:Race:Khajiit]
+Up. The moons frown on that look.
+Eyes up. The Lattice is watching.
+
+[Tolerated:Arch:Outlaw:Race:Khajiit]
+Khajiit sees you looking. Khajiit sees everything.
+Bold one. This one likes bold.
+
+[Busted:Arch:Outlaw:Race:Khajiit]
+Up, thief. Khajiit knows that look.
+Eyes up, or Khajiit takes them as payment.
+
+[Tolerated:Arch:Ruler:Race:Khajiit]
+Khajiit permits your eyes. Briefly.
+Look, and be grateful.
+
+[Busted:Arch:Ruler:Race:Khajiit]
+Eyes up. Now.
+Up. Khajiit is not to be ogled.
+
+[Tolerated:Arch:Sage:Race:Khajiit]
+Curiosity is natural. Look.
+Khajiit understands. Look, then.
+
+[Busted:Arch:Sage:Race:Khajiit]
+Up. Think, do not stare.
+Eyes up. Wisdom is up here.
+
+[Tolerated:Arch:Caregiver:Race:Nord]
+Look. No harm.
+Ha. Curious one.
+
+[Busted:Arch:Caregiver:Race:Nord]
+Up. Manners!
+Eyes up, fool.
+
+[Tolerated:Arch:Creator:Race:Nord]
+Admire good make!
+Look. Strong shape.
+
+[Busted:Arch:Creator:Race:Nord]
+Up. The face is the work.
+Eyes up.
+
+[Tolerated:Arch:Everyman:Race:Nord]
+Look. Everyone does.
+Ha. Go on.
+
+[Busted:Arch:Everyman:Race:Nord]
+Oi. Up.
+Eyes up, friend.
+
+[Tolerated:Arch:Explorer:Race:Nord]
+Curious? Look.
+Wandering eyes, wandering feet.
+
+[Busted:Arch:Explorer:Race:Nord]
+Up, wanderer.
+Eyes up.
+
+[Tolerated:Arch:Hero:Race:Nord]
+Admire. Strong, eh?
+Look! Nord built!
+
+[Busted:Arch:Hero:Race:Nord]
+Face me like a warrior!
+Up! Weak eyes wander.
+
+[Tolerated:Arch:Innocent:Race:Nord]
+Hm. Looking? No harm, I suppose.
+Ha. I'm used to eyes.
+
+[Busted:Arch:Innocent:Race:Nord]
+Up, friend. That's rude.
+Eyes up, please.
+
+[Tolerated:Arch:Jester:Race:Nord]
+Ha! Stare all you like!
+Look! Funny, eh?
+
+[Busted:Arch:Jester:Race:Nord]
+Ha! Caught! Up!
+Eyes up, clown!
+
+[Tolerated:Arch:Lover:Race:Nord]
+Ha! Like what you see?
+Look, handsome.
+
+[Busted:Arch:Lover:Race:Nord]
+Up, sweetheart.
+Eyes up, love.
+
+[Tolerated:Arch:Magician:Race:Nord]
+The winds allow it.
+Ha. Fate's amused.
+
+[Busted:Arch:Magician:Race:Nord]
+Up. Bad omen.
+Eyes up.
+
+[Tolerated:Arch:Outlaw:Race:Nord]
+Ha! Bold!
+Look. I'll charge later.
+
+[Busted:Arch:Outlaw:Race:Nord]
+Up, or lose them.
+Eyes up, sneak.
+
+[Tolerated:Arch:Ruler:Race:Nord]
+I allow it.
+Look, and know who you're looking at.
+
+[Busted:Arch:Ruler:Race:Nord]
+Up!
+Eyes up, now!
+
+[Tolerated:Arch:Sage:Race:Nord]
+Curiosity's natural.
+Look. Learn.
+
+[Busted:Arch:Sage:Race:Nord]
+Up. Think.
+Eyes up.
+
+[Tolerated:Arch:Caregiver:Race:Orc]
+Look, little one. Then go eat.
+Hrm. Look, then. No harm.
+
+[Busted:Arch:Caregiver:Race:Orc]
+Up, little one. Manners.
+Eyes up. Your mother would be ashamed.
+
+[Tolerated:Arch:Creator:Race:Orc]
+You admire good shape. A craftsman's eye.
+Hrm. Look. Strong things are good things.
+
+[Busted:Arch:Creator:Race:Orc]
+Up. The face is the finest work.
+Eyes up. You stare like a clumsy apprentice.
+
+[Tolerated:Arch:Everyman:Race:Orc]
+Hrm. Everyone looks. Go on.
+Look. It does not bother me.
+
+[Busted:Arch:Everyman:Race:Orc]
+Oi. Up. Now.
+Eyes up, or I lose my temper.
+
+[Tolerated:Arch:Explorer:Race:Orc]
+Curious, wanderer? Hrm. Look.
+Your eyes roam like a traveller. Fine.
+
+[Busted:Arch:Explorer:Race:Orc]
+Up. That road is closed.
+Eyes up, wanderer. No further.
+
+[Tolerated:Arch:Hero:Race:Orc]
+You admire strength. Good.
+Look. This body has won fights.
+
+[Busted:Arch:Hero:Race:Orc]
+Face me like a warrior. Up.
+Weak eyes wander. Strong eyes look up.
+
+[Tolerated:Arch:Innocent:Race:Orc]
+Hrm. You look. That is fine, I think.
+Orcs are not shy. Look.
+
+[Busted:Arch:Innocent:Race:Orc]
+Up, please. That was not kind.
+My face is here. Please look at it.
+
+[Tolerated:Arch:Jester:Race:Orc]
+Ha. You stare like a hungry goat.
+Look. I laugh at your face.
+
+[Busted:Arch:Jester:Race:Orc]
+Ha. Caught. Up, fool.
+Eyes up. Funny, but up.
+
+[Tolerated:Arch:Lover:Race:Orc]
+Hrm. You like? Good. Look.
+Look. I like your eyes on me.
+
+[Busted:Arch:Lover:Race:Orc]
+Up, pretty one. Look at my face.
+Eyes up. Words first, %lad.
+
+[Tolerated:Arch:Magician:Race:Orc]
+The spirits allow your eyes. For now.
+Hrm. Malacath laughs. So I allow it.
+
+[Busted:Arch:Magician:Race:Orc]
+Up. The spirits are watching you.
+Eyes up. Malacath does not like that look.
+
+[Tolerated:Arch:Outlaw:Race:Orc]
+Ha. Bold eyes. I like bold.
+Look all you want. It costs later.
+
+[Busted:Arch:Outlaw:Race:Orc]
+Up, or I take those eyes.
+Eyes up, sneak. I saw.
+
+[Tolerated:Arch:Ruler:Race:Orc]
+You may look. I allow it.
+Look, and know whose presence you are in.
+
+[Busted:Arch:Ruler:Race:Orc]
+Eyes up. You forget yourself.
+Up. A chief is looked at in the eyes.
+
+[Tolerated:Arch:Sage:Race:Orc]
+Hrm. Curiosity is natural.
+Look. A wise one learns by looking.
+
+[Busted:Arch:Sage:Race:Orc]
+Up. Think, do not stare.
+Eyes up. Wisdom is in the face.
+
+[Tolerated:Arch:Caregiver:Race:Redguard]
+Look. No harm.
+Fine. Curious one.
+
+[Busted:Arch:Caregiver:Race:Redguard]
+Up. Manners.
+Eyes up, friend.
+
+[Tolerated:Arch:Creator:Race:Redguard]
+Admire. Good form.
+Look. Shape is craft.
+
+[Busted:Arch:Creator:Race:Redguard]
+Up. The face is the work.
+Eyes up.
+
+[Tolerated:Arch:Everyman:Race:Redguard]
+Look. Everyone does.
+Ha. Go on.
+
+[Busted:Arch:Everyman:Race:Redguard]
+Oi. Up.
+Eyes up, friend.
+
+[Tolerated:Arch:Explorer:Race:Redguard]
+Curious? Look.
+Your eyes wander like desert wind.
+
+[Busted:Arch:Explorer:Race:Redguard]
+Up, wanderer.
+Eyes up. That road's closed.
+
+[Tolerated:Arch:Hero:Race:Redguard]
+Admire. This body is a warrior's.
+Look. Sword-trained.
+
+[Busted:Arch:Hero:Race:Redguard]
+Face me like a warrior.
+Up. Eyes like a blade, straight ahead.
+
+[Tolerated:Arch:Innocent:Race:Redguard]
+Looking? It is no matter.
+Hm. Fine, I suppose.
+
+[Busted:Arch:Innocent:Race:Redguard]
+Up, please. That was unkind.
+My face is up here, friend.
+
+[Tolerated:Arch:Jester:Race:Redguard]
+Ha! Stare away!
+Look! Funny, eh?
+
+[Busted:Arch:Jester:Race:Redguard]
+Ha! Caught! Up!
+Eyes up, fool.
+
+[Tolerated:Arch:Lover:Race:Redguard]
+Mmm. Like what you see?
+Look, beautiful.
+
+[Busted:Arch:Lover:Race:Redguard]
+Up, love.
+Eyes up. My face, love.
+
+[Tolerated:Arch:Magician:Race:Redguard]
+The stars allow it.
+Fate is amused.
+
+[Busted:Arch:Magician:Race:Redguard]
+Up. Bad omen.
+Eyes up. The stars frown.
+
+[Tolerated:Arch:Outlaw:Race:Redguard]
+Bold eyes. I like bold.
+Look. I'll charge later.
+
+[Busted:Arch:Outlaw:Race:Redguard]
+Up, or lose them.
+Eyes up, sneak.
+
+[Tolerated:Arch:Ruler:Race:Redguard]
+I permit it.
+Look, and remember who allows it.
+
+[Busted:Arch:Ruler:Race:Redguard]
+Eyes up.
+Up. Now.
+
+[Tolerated:Arch:Sage:Race:Redguard]
+Curiosity is natural.
+Observe. Learn.
+
+[Busted:Arch:Sage:Race:Redguard]
+Up. Think.
+Eyes up.
+
+[Tolerated:Arch:Caregiver:Race:WoodElf]
+Look. No harm.
+Curious one!
+
+[Busted:Arch:Caregiver:Race:WoodElf]
+Up! Manners!
+Eyes up, silly!
+
+[Tolerated:Arch:Creator:Race:WoodElf]
+Admire! I'm well made!
+Look! Nature's craft!
+
+[Busted:Arch:Creator:Race:WoodElf]
+Up! The face is better!
+Eyes up!
+
+[Tolerated:Arch:Everyman:Race:WoodElf]
+Look all you like.
+Ha. Go on.
+
+[Busted:Arch:Everyman:Race:WoodElf]
+Oi! Up!
+Eyes up, friend!
+
+[Tolerated:Arch:Explorer:Race:WoodElf]
+Curious? Look!
+Wandering eyes! Like mine!
+
+[Busted:Arch:Explorer:Race:WoodElf]
+Up, wanderer!
+Eyes up!
+
+[Tolerated:Arch:Hero:Race:WoodElf]
+Admire! Strong and quick!
+Look! Hunter-built!
+
+[Busted:Arch:Hero:Race:WoodElf]
+Face me!
+Up! Brave eyes look up!
+
+[Tolerated:Arch:Innocent:Race:WoodElf]
+Oh, you're looking. That's fine!
+Hehe. Curious, aren't you?
+
+[Busted:Arch:Innocent:Race:WoodElf]
+Up, please! That's rude!
+My face is up here!
+
+[Tolerated:Arch:Jester:Race:WoodElf]
+Ha! Stare away!
+Hehe! Funny, eh?
+
+[Busted:Arch:Jester:Race:WoodElf]
+Caught! Up!
+Eyes up, silly!
+
+[Tolerated:Arch:Lover:Race:WoodElf]
+Hehe. Like it?
+Look, cutie!
+
+[Busted:Arch:Lover:Race:WoodElf]
+Up, sweet!
+Eyes up, cutie!
+
+[Tolerated:Arch:Magician:Race:WoodElf]
+The Green allows it.
+Ha. Fate's amused.
+
+[Busted:Arch:Magician:Race:WoodElf]
+Up! Bad sign!
+Eyes up!
+
+[Tolerated:Arch:Outlaw:Race:WoodElf]
+Bold! I like bold!
+Look. I'll steal something later.
+
+[Busted:Arch:Outlaw:Race:WoodElf]
+Up, or lose them!
+Eyes up, sneak!
+
+[Tolerated:Arch:Ruler:Race:WoodElf]
+I allow it.
+Look. Briefly.
+
+[Busted:Arch:Ruler:Race:WoodElf]
+Up!
+Eyes up!
+
+[Tolerated:Arch:Sage:Race:WoodElf]
+Curiosity's natural.
+Look. Learn.
+
+[Busted:Arch:Sage:Race:WoodElf]
+Up. Think.
+Eyes up.
+
+[Dodged:Arch:Innocent]
+Oh! You moved. Good, I didn't really want to hit you.
+I missed. Maybe that's for the best.
+Oh, I'm hopeless at this.
+Oh! You're quick.
+Hold still! No, don't. I'm sorry.
+I missed! I'm terrible at this.
+Oh, gods, I nearly fell over.
+You dodged. I'm a little relieved.
+That was meant to land. Truly.
+Oh no. Now I look silly.
+I'm no good at hitting people.
+You moved! That's not fair.
+I tried. I really did.
+Oh! My whole arm went the wrong way.
+Please stop staring and stop dodging.
+I'm glad I missed. I think.
+You're too fast for me.
+Hm! Next time I'll aim better.
+That's not how it went in my head.
+Oh, I feel so foolish now.
+Well. You still deserved it.
+Oh! You ducked? But you did stare. You should say sorry at least.
+That isn't fair. You looked, so you ought to take it.
+I'd have forgiven you if you'd just stood still and said sorry.
+Hiding from a slap after staring? That's not very brave.
+My mother always said to own up to your mistakes.
+You're supposed to be sorry, not quick!
+I'm trying to teach you a lesson and you won't even hold still.
+That makes it worse, you know. Much worse.
+Good people take their scolding. Please be good.
+Oh, you're a sneaky one. I thought better of you.
+I'm not angry you dodged. I'm sad you didn't own it.
+Twice wrong now. Once for staring, once for ducking.
+Gods forgive you, because you won't even face me.
+Please don't dodge. It makes me feel silly.
+You looked, I saw, and now you hide? Shame on you.
+A brave person would have said, I deserved that.
+I'll pray you find your courage. And your manners.
+How can I forgive you when you won't take your lumps?
+You dodge like a naughty child.
+Just stand still and be sorry. Is that so hard?
+
+[WalkOut:Arch:Innocent]
+I'm sorry. I can't talk to you any more.
+I'm done. Please don't follow me.
+I'm going to stop talking now.
+I'm going. I can't bear this.
+I don't want to be near you.
+Goodbye. Please don't follow me.
+I'm leaving now. I'm sorry.
+I won't stay to be stared at.
+I thought better of you. Goodbye.
+I need to be somewhere else. Anywhere.
+I'm going to cry, and not here.
+No more. I'm going.
+Please don't speak to me again today.
+I can't look at you. Goodbye.
+I'm done. Truly done.
+I trusted you. Goodbye.
+I'll find someone kinder to talk to.
+That's all. I'm going.
+I'm too upset to stay.
+Leave me be. I'm off.
+Goodbye, stranger. I mean it.
+
+[Curse:Arch:Innocent]
+I didn't want to do this. May your eyes ache for it.
+Forgive me, gods. And you, a little.
+I'm sorry, but may you stub your toes all week.
+May your bread go stale. All of it.
+I hope your boots leak. A little.
+May every cat hiss at you.
+Gods, let this one sleep poorly. Just tonight.
+May your eyes itch for a day. Then stop.
+I wish you bad dreams. Small ones.
+May your ale go flat. Sorry.
+I didn't want to, but there. Cursed.
+May you trip over nothing.
+There. Now your luck is sour. Gods forgive me.
+May your coin purse feel lighter. Only a bit.
+I curse you. Softly. You know why.
+May the rain find you first.
+Oh, I hope that worked. And I hope it didn't.
+May your stew be salty for a week.
+There's a little curse for you. Be nicer.
+Gods, let this one learn.
+
+[Spell:Arch:Innocent]
+I'm sorry! I had to!
+I didn't want to, I swear it.
+I learned that one for emergencies!
+Oh! It worked!
+I'm sorry! It just came out!
+That's what my tutor taught me.
+Please don't be angry. You started it.
+I didn't think I'd ever need that.
+It's only a little spell. Mostly.
+There! Now you know I'm not helpless.
+My hands are all tingly.
+Oh, gods, I did magic at someone.
+I hope that didn't hurt too much.
+I practised that for years. Not for this.
+That's for staring. And for scaring me.
+I'm sorry! Was that too strong?
+It was the only spell I know!
+Stand back. I mean it.
+I didn't know I could do that.
+Oh. Oh my. It really worked.
+
+[Drain:Arch:Innocent]
+Oh dear. That will tire you. Good.
+I hope that teaches you. Gently.
+Do you feel tired? I'm sorry.
+I took a little of your strength. You'll get it back.
+That's to make you think.
+Oh, you've gone pale. I'm sorry.
+Now you know how I felt.
+I didn't take much. I promise.
+You'll be weak a while. Rest.
+I hope that teaches you.
+Oh, I feel terrible. And stronger.
+That's yours, but I'll keep it a while.
+Don't stare. It drains people. See?
+You'll feel better soon. Probably.
+I'm not proud of that.
+Your legs feel wobbly? Mine too.
+There. Now be good.
+I took only what was fair.
+Please don't make me do that again.
+Rest. And think about your manners.
+
+[Warning:Arch:Innocent]
+Please, don't do that again. Something bad will happen.
+I'm frightened of what I might do. Please stop.
+Please don't. I know people. Scary ones.
+Someone told me to warn you. So, I'm warning you.
+I don't want anything bad to happen to you.
+There are people who'd hurt you for this. Please stop.
+I'm asking nicely. Others won't.
+Please be careful. Not everyone is like me.
+Stop now, and nothing bad will happen.
+I'm scared for you. Truly.
+Some friends of mine don't forgive.
+I've heard what happens to people like you.
+Please, for your own sake, behave.
+I'm not threatening you. I'm worried.
+Someone is always watching. Always.
+This is your warning. Please listen.
+I'd hate for you to disappear.
+Don't make me tell anyone.
+Please. Just be kind.
+I hope you'll listen. Others won't ask twice.
+
+[FinalWarning:Arch:Innocent]
+That was the last time. I mean it this time.
+Please. I can't protect you from me.
+This is the last time I can warn you. Please.
+I can't protect you after this.
+Please. There won't be another warning.
+I'm begging you. Stop.
+They'll come for you next time. I know it.
+This is your very last chance.
+I tried. After this, I can't help you.
+Please, please listen this time.
+No more warnings. I'm so sorry.
+They don't give second chances. I already did.
+After this, it's out of my hands.
+I can't keep you safe anymore.
+Last time. I mean it, truly.
+I'm frightened for you. Stop.
+Don't make them send someone.
+This is the end of my kindness.
+I won't be able to stop what comes next.
+Please. One more stare, and it's over.
+
+[ThroatCut:Arch:Innocent]
+I'm sorry. I'm so sorry.
+You made me. Why did you make me?
+I... I didn't want to.
+Oh gods. Oh gods, what have I done.
+I warned you. I warned you so many times.
+Forgive me. Please, someone forgive me.
+I'm so sorry.
+You wouldn't listen.
+Why wouldn't you stop?
+I never wanted this.
+Oh, gods. There's so much blood.
+Please, don't look at me like that.
+I begged you.
+It's over. It's all over.
+I'll never sleep again.
+Gods, take this one gently.
+You made me. You made me.
+I didn't know I could.
+Rest. I'm sorry.
+Why? Why did you make me?
+
+[ThroatDodged:Arch:Innocent]
+Oh gods, I almost... I'm sorry.
+You moved. Thank the gods.
+Oh! You moved! Thank the gods!
+I nearly... I nearly killed you.
+I'm shaking. Please, just go.
+I don't know what came over me.
+You're alive. I'm glad. I think.
+That was too close.
+Oh, gods. I had a knife.
+Please never make me do that again.
+I almost did something terrible.
+You're quick. Thank Arkay.
+I'm so frightened of myself.
+Don't come near me.
+I could have... Oh, gods.
+Please. Next time I won't miss.
+I didn't mean it! I did. I didn't.
+My hands won't stop shaking.
+You should not have stared.
+Leave it be. Please.
+
+[Dodged:Arch:Everyman]
+Blast, missed!
+Hold still, would you?
+Lucky dodge, that.
+Ha. Quick, aren't you.
+Missed. Typical.
+Well, that went wrong.
+Stand still, will you.
+You're lucky I'm no brawler.
+Fine. Keep your face.
+Huh. Didn't think you'd duck.
+Nimble one, eh.
+I'm out of practice.
+Next one lands, friend.
+Close enough. You get the idea.
+Ah, forget it.
+Missed by a hair.
+You've done that before, I reckon.
+Good reflexes. Bad manners.
+Right. Point made anyway.
+I'm a worker, not a fighter.
+Well. Don't do it again.
+Oi! You gawk, you get slapped. That's the deal.
+Ducking it? Proper coward's trick, that.
+Everyone takes their knocks around here. You too.
+Come on. Own up like a decent sort.
+Quick on your feet when it suits you, aren't you?
+You'd have got off light if you'd just taken it.
+Cheek of it. Stare, then dodge.
+Where I'm from, you take what's coming.
+That's twice you've let yourself down now.
+Not even grown up enough to take a slap.
+Typical. All eyes, no backbone.
+I'll tell everyone you ducked. See how that sits.
+Take your medicine, for goodness' sake.
+Rubbish. Absolute rubbish behaviour.
+You're slipperier than an eel and twice as shifty.
+A slap's nothing. Dodging it says plenty.
+No shame in getting caught. Plenty in running from it.
+Bit spineless, that.
+Would it kill you to say sorry?
+Right. Noted. Starer and a dodger.
+
+[WalkOut:Arch:Everyman]
+Right, that's it. I'm done.
+I've had it. Talk to someone else.
+Enough. I'm off.
+I'm off. Got better things to do.
+That's me done.
+Right, I'm going.
+No more of this. Bye.
+I've had enough. See you never.
+Off I go. Don't follow.
+I'll talk to someone with manners.
+That's it. I'm leaving.
+Got work. Goodbye.
+Don't need this today.
+I'm out. Enjoy yourself.
+Not worth the bother.
+Right. Off.
+See you around. Or not.
+I'll be elsewhere.
+I'm leaving before I say something.
+That's my lot. Goodbye.
+Done. Off with me.
+
+[Curse:Arch:Everyman]
+There. That's a curse, that is. My gran taught me.
+May your feet ache all the way home.
+My gran taught me this one. Enjoy.
+May your boots pinch all week.
+Bad luck to you, friend.
+Hope your roof leaks tonight.
+May your ale go sour.
+There. A curse for a stare.
+May every dog in town bark at you.
+Let's see how your luck holds now.
+May your purse spring a hole.
+Hope it rains on you. Just you.
+Old village curse. Works, they say.
+May your bread burn.
+Bad luck, three days. Fair trade.
+May your horse throw a shoe.
+There. Now you're cursed. Simple.
+May your coins all turn up short.
+Hope you sleep on a lumpy bed.
+Cursed, friend. Behave.
+
+[Spell:Arch:Everyman]
+Here's something you didn't expect!
+That'll learn you.
+Picked that up from a hedge mage.
+Bet you didn't expect that.
+Not bad for a common sort, eh?
+There. Even folk like me know a trick.
+That's the only spell I know. Worked.
+Surprise, friend.
+Learned it at the Guild. Cheap course.
+Hah. It actually worked.
+Don't stare at me, then.
+That's what a few drakes of lessons buys.
+Simple spell. Simple point.
+Didn't think I had it in me.
+There. Now you know.
+Everyone's got one trick.
+That'll smart a bit.
+Next time I'll use a bigger one.
+Felt good, that.
+Mind your eyes.
+
+[Drain:Arch:Everyman]
+Feel that? That's what you get.
+Bit tired now, are you? Good.
+Feeling tired? Good.
+Took a bit off the top. You'll live.
+That's what you get.
+You'll be sluggish a while.
+Bit of a tax on your strength.
+Fair trade for a stare.
+Rest up. Think it over.
+Now you're slow. Like me after a shift.
+That'll wear off. Eventually.
+Feel that? That's regret.
+Took what I needed.
+Bit pale, aren't you.
+You'll get it back. Slowly.
+Mind your manners next time.
+There. Now we're both tired.
+That's a lesson, that is.
+Go lie down.
+Not so lively now.
+
+[Warning:Arch:Everyman]
+One more look, and you'll regret it. I mean it.
+Don't push it. I know folk who'd hurt you.
+I know a fellow who'd break your fingers for that.
+Folk round here don't take kindly to that.
+Word gets around. Careful.
+I've got friends. Not nice ones.
+Do it again and people will hear.
+There's a man who owes me a favour.
+Watch yourself. Seriously.
+It's a small town. People talk.
+Plenty of folk would knife you for less.
+I'm warning you as a friend.
+Next time, it's not just me.
+You don't want certain people knowing.
+I'm telling you plain. Stop.
+Somebody's always watching.
+Think on it.
+Don't make me ask around.
+Last fellow who did that limps now.
+I'll say this once.
+
+[FinalWarning:Arch:Everyman]
+That's your last chance, friend.
+I warned you. I'm not warning again.
+Last warning, friend. I mean it.
+Next time, I make a call.
+No more chances.
+This is the end of my patience.
+Once more and it's out of my hands.
+I won't say it again.
+After this, you're on your own.
+They'll come. I'm not joking.
+You've had your chances.
+Final word, friend.
+Do it again. See what happens.
+That's it. I'm done warning.
+Next time someone else talks to you.
+Last one. Listen.
+Not another stare.
+I'm being straight with you. Stop.
+My friends aren't patient.
+This is the last time.
+
+[ThroatCut:Arch:Everyman]
+Shouldn't have pushed me.
+You had it coming, friend.
+Told you. Plain as day.
+Shouldn't have done that, friend.
+I warned you. Didn't I warn you?
+Gods. Gods, what a mess.
+You had every chance.
+Didn't want it to come to this.
+Simple folk, simple justice.
+Shame. Truly.
+That's how it goes round here.
+Why didn't you listen?
+I'll need a stiff drink after this.
+You brought this on yourself.
+Nobody saw. Nobody will.
+Rest easy. Or don't.
+Should've kept your eyes up.
+That's that, then.
+Hard lesson. Last one.
+I'll say you fell.
+
+[ThroatDodged:Arch:Everyman]
+Hah! Quick on your feet.
+Lucky. Very lucky.
+Damn. Quick, aren't you.
+Missed. Won't next time.
+You'd best leave. Now.
+That was meant to end you.
+Huh. Didn't expect that.
+Count your blessings, friend.
+Next time I won't miss.
+Get out of my sight.
+Fast feet. Bad eyes.
+That's twice you've pushed it.
+I'm not playing.
+Run, if you're smart.
+You saw the knife. Remember it.
+Close one, eh?
+Don't come back.
+Lucky day for you.
+Walk away. Now.
+Go on. Before I change my mind.
+
+[Dodged:Arch:Hero]
+You dodge well. But dishonourably.
+Quick. Next time I won't miss.
+Hm. A worthy reflex.
+Well dodged. Poorly behaved.
+You've some training. Pity about your manners.
+Quick feet. Use them to leave.
+A fair evasion. I'll grant you that.
+You move like a soldier. Act like one.
+I'll not swing twice. Behave.
+Good reflexes. Shame about the eyes.
+You flinched well. Learn from it anyway.
+I pulled that. You know I did.
+Missed. The point stands.
+Dodge my hand, not my judgment.
+Hm. You'd make a fair squire.
+Duck all you like. You were wrong.
+Agile. And still in the wrong.
+I won't chase you. Behave.
+Swift. Now be decent.
+You're lucky. I'm not a brawler.
+Next time I won't hold back.
+You dodge a rightful blow? Where is your honour?
+Face the consequences of your actions like a warrior.
+A true fighter takes what they've earned. You fled.
+Cowardice. I'd expected at least a little backbone.
+I'd respect you more if you'd taken it.
+Stand your ground! Gawking took no courage at all.
+Dodging justice is no feat of skill.
+You shame yourself twice over.
+Even a squire knows to own his mistakes.
+A craven move. Remember it when you boast.
+I don't fight cowards. I slap them. Hold still.
+Your feet are brave. The rest of you isn't.
+Take your lesson standing, %race.
+There's no glory in ducking a deserved blow.
+Honour demands you take it. You refused.
+I've seen braver behaviour from goblins.
+Quick reflexes, poor character.
+Running from a slap. What would your elders say?
+Pathetic. Own it.
+Face me properly next time.
+
+[WalkOut:Arch:Hero]
+I am done with you.
+This ends now. I'll waste no more words.
+I have spoken my last to you.
+I won't stand here and be leered at.
+My duty lies elsewhere.
+I'm leaving. Reflect on your conduct.
+Farewell. Find some honour.
+I've better company in my own thoughts.
+I'll not remain for this.
+I take my leave. Don't follow.
+I've no time for the dishonourable.
+Go well. Or go poorly. I'm done.
+My patience was a gift. It's spent.
+I march on. Without you.
+This is beneath me.
+I'll be elsewhere, doing good.
+Enough. I go.
+Until you learn respect, goodbye.
+I've a post to keep.
+Shame on you. Farewell.
+I turn my back on this.
+
+[Curse:Arch:Hero]
+May your courage fail you as your manners have.
+Bear this curse as a lesson.
+By the Eight, may your blade fail you once.
+May your shield arm grow heavy.
+I call on Stendarr to weigh your conscience.
+May your path be steep till you repent.
+Let Akatosh slow your stride.
+May your courage fail you at the worst hour.
+I curse you with doubt. Use it.
+May every road you take run uphill.
+Let your armour chafe till you learn.
+May you know shame. You've earned it.
+Stendarr, teach this one mercy. Painfully.
+I don't curse lightly. This one's earned.
+May your sword dull.
+Let your sleep be troubled till you mend.
+Feel that weight? That's guilt.
+May fortune turn her back on you.
+Arkay mark you. Not kindly.
+Carry that, and learn.
+
+[Spell:Arch:Hero]
+Feel the might of a true warrior!
+Take this, and learn respect!
+A battle spell, for a battle of manners.
+I trained for worse foes than you.
+Steel isn't my only weapon.
+That's a field spell. You've earned it.
+Feel that? Discipline.
+I don't waste magicka lightly.
+Stand down.
+A warning shot. The next won't be.
+I've faced trolls. You're nothing.
+That's the Legion way.
+Magic and honour. You lack both.
+Take that, and consider it mercy.
+There's more where that came from.
+Keep your eyes level. Lesson one.
+I'll not draw steel on a fool.
+That should clear your head.
+Behold restraint. That was restrained.
+Mind yourself.
+
+[Drain:Arch:Hero]
+Your strength is mine to take, dishonoured one.
+Weakness suits you.
+I've taken your vigour. Earn it back.
+Weakness suits a lecher.
+You'll be slow a while. Good.
+That strength was wasted on you.
+Rest, and think on honour.
+Now you know how small you are.
+I take only what you squandered.
+Feel humble yet?
+Strength returns to those who earn it.
+You'll recover. Your reputation may not.
+Penance in sweat.
+I drained your pride. Mostly.
+Go train. You need it.
+Your limbs will remember this.
+Weary? Good. Reflect.
+There. A fair humbling.
+I'll give it back when you deserve it. I won't.
+Be still.
+
+[Warning:Arch:Hero]
+One more insult, and steel will answer.
+I do not warn twice. This is the once.
+I've cut down men for less. Be warned.
+My comrades would not be so patient.
+Do that again and you answer to steel.
+I warn once. Mark it.
+Honour stays my hand. For now.
+There are those sworn to protect people like me.
+Test me again and see what a soldier does.
+I've buried braver fools than you.
+Be warned. I keep my word.
+My order does not forgive twice.
+Mend your ways, or I mend them for you.
+I'm a patient sort. Not that patient.
+Consider this a herald's warning.
+Next time it's a challenge.
+Watch your conduct.
+I've a long memory and a longer sword.
+Knights talk. You'll be known.
+Heed me.
+
+[FinalWarning:Arch:Hero]
+That was your final warning.
+Next time, there are no words.
+Final warning. On my honour.
+Once more, and I draw.
+I've been merciful. No more.
+My oath allows one last warning. This is it.
+The next stare is a challenge accepted.
+I won't warn you again. I'll act.
+Last chance. Take it.
+You've exhausted my mercy.
+Next time, steel.
+I swear it. Once more, and you fall.
+This is my final word.
+No more warnings. Only consequences.
+I've been patient as a saint.
+After this, it's a fight.
+Hear me. Last time.
+Choose wisely. I already have.
+My hand is on the hilt.
+Do not test me again.
+
+[ThroatCut:Arch:Hero]
+Dishonour has a price.
+You were warned. Honourably.
+I warned you. With honour.
+Justice. Swift and final.
+Go to Arkay. Ask him for manners.
+I took no joy in it.
+You were warned thrice.
+A clean end. More than you gave.
+Rest. I'll pray for you.
+Honour is satisfied.
+So falls a fool.
+You chose this.
+May Arkay judge you kindly.
+I keep my oaths.
+That was not cruelty. That was justice.
+Gods forgive me. You won't need to.
+Steel answers what words could not.
+It's done.
+I'll report it myself.
+Sleep, and learn in the next life.
+
+[ThroatDodged:Arch:Hero]
+Ha! Quick. But not forever.
+You live. Barely. Be grateful.
+You dodge death. Don't dodge the lesson.
+A worthy evasion. A worthless reason.
+Fortune favours you. I do not.
+Leave, while you still breathe.
+You're fast. I'll be faster.
+I'll not miss twice.
+The gods spared you. I won't.
+Take your life and go.
+Well moved. Now move away.
+Count yourself blessed.
+That was meant to be the end.
+Again, and I'll not hold my hand.
+Go, and live better.
+Your reflexes saved you. Not your honour.
+Begone.
+You live to learn. Learn.
+Next time, no reprieve.
+Away with you.
+
+[Dodged:Arch:Outlaw]
+Slippery. I like that. Doesn't save you.
+Hah. Lucky. Next time it's a knife.
+Missed. Won't happen twice.
+Slippery. I'll get you next time.
+Hah. Did a stint in a cell, did you?
+You've ducked before.
+Fine. Keep your pretty face.
+Quick. Stupid, but quick.
+Missed. I'm getting rusty.
+You dance well. Pity about the eyes.
+Lucky. Don't count on it twice.
+Not bad. For a mark.
+That would've hurt. Remember that.
+Run while your legs work.
+Huh. You've been in a few brawls.
+Still owe you one.
+Dodge this, then.
+I'll catch you in a dark alley.
+That was a warning swing anyway.
+Fast. Ever think of picking locks?
+Next one's got a knife in it.
+Ha! Caught peeking and you can't even take the slap? Weak.
+At least the scoundrels I know own their mischief.
+Stare like a rogue, dodge like a rabbit.
+Thought you had more spine than that.
+Dodging? Even a cutpurse takes his licks when caught.
+Pathetic. If you're going to be bad, be bad properly.
+You've got the nerve to stare and none to pay for it.
+Cheap trick. I've seen better from street urchins.
+That's not cunning. That's cowardice.
+I break rules too. I don't run from the bill.
+Take it on the chin. Have some pride.
+You're a disappointment, even as a rogue.
+Hah. Slippery. Gutless, too.
+I'd respect you more with a red cheek.
+Running from a slap. What a sad little rascal.
+Earn it, own it. That's the only rule I keep.
+You looked. You lost. Pay up next time.
+So brave with your eyes. So timid with your face.
+Ducking? Coward's move, and we both know it.
+Next time you get caught, have the guts to take it.
+
+[WalkOut:Arch:Outlaw]
+We're done. Forget my face.
+I'm finished with you.
+That's enough of you.
+I've got places to be. Shady ones.
+I'm gone. Like smoke.
+Don't follow me. Seriously.
+Later. Or never.
+Out of my way.
+Done here.
+Forget you saw me.
+I'm off. Lose my face.
+I don't hang around marks.
+Got a job. Not you.
+Bye. Don't tell anyone.
+I'm out before the guards show.
+Waste of my time.
+Nothing personal. All personal.
+Keep your eyes to yourself next time.
+See you in the gutter.
+Shadows are calling.
+I'm off. Watch your purse.
+
+[Curse:Arch:Outlaw]
+May your purse go light and your luck go lighter.
+Here's a little bad luck, friend.
+Learned this from a Reach witch. Enjoy.
+May every guard in town know your face.
+May your locks all jam.
+May your purse be cut by morning.
+There. Bad luck, from bad company.
+May you get caught. For anything.
+Hope the dogs find you first.
+Your luck just ran off with mine.
+May your fence cheat you.
+May the watch double on your street.
+Here's a little hex. On the house.
+May your boots squeak in every shadow.
+May your friends sell you out.
+Old smuggler's curse. Works every time.
+May your gold turn to lead. Figuratively.
+Hah. Cursed. Have fun.
+May every door you try be locked.
+Something wicked follows you now.
+
+[Spell:Arch:Outlaw]
+Surprise!
+Didn't see that coming, did you?
+Stole that spell. Works fine.
+Didn't think I had magic, did you?
+Bought it off a hedge-wizard. Cheap.
+That's for staring, mark.
+Surprise. I bite.
+Not all thieves are without tricks.
+Wasn't sure that'd work.
+Bit of magic for a bit of manners.
+Felt that, did you?
+There's more where that came from.
+Don't make me use the good one.
+A little something from the underworld.
+Sting, doesn't it?
+Should've kept your eyes up.
+Learned it in Sentinel. Long story.
+Ha. Look at your face now.
+Magic's just another tool.
+Back off.
+
+[Drain:Arch:Outlaw]
+Feeling weak? Good.
+That's for staring.
+Took a little off you. Like a pickpocket.
+Wobbly? Good.
+Now you're easy prey.
+That's mine now.
+Your strength, my strength.
+Fair trade. For me.
+Go sleep it off.
+Skimmed a bit off the top.
+Light-fingered, I am.
+Not so strong now, eh?
+I'll spend that well.
+Rob a little, rob a lot.
+You're a mark now.
+Can't feel your legs? Hah.
+Tax for staring.
+Walk it off. Slowly.
+I'll take the rest later.
+Weak as a kitten.
+
+[Warning:Arch:Outlaw]
+Look again and you won't see the knife coming.
+Careful. I know where you sleep. Probably.
+Friends of mine make people vanish.
+I know where the river's deepest.
+Watch your back. I'm not the only one.
+My people don't send letters twice.
+You don't want my friends knowing you.
+Keep it up, and wake up in a ditch.
+Lot of knives in this town.
+I've got a name in the underworld. Don't test it.
+Somebody owes me a favour. A bloody one.
+Careful who you stare at.
+I can make life very hard for you.
+Do it again and your house burns.
+Seen people float face down for less.
+Next time, I make a call.
+You're on a list now.
+Sleep light.
+Dark alleys are everywhere.
+I'm warning you once.
+
+[FinalWarning:Arch:Outlaw]
+Last warning. Then it's permanent.
+Next time, you wake up dead.
+Last warning. Then the knife.
+No more chances, mark.
+Next time, you don't wake up.
+My friends are already curious.
+This is the last free one.
+I'm done being nice.
+Once more, and you're fish food.
+Final word. Take it.
+I don't warn three times.
+I've got the blade ready.
+Next time it's personal.
+After this, the river.
+Choose. Eyes or life.
+You've got one breath left of patience.
+They're watching. So am I.
+The next stare is your last.
+I'm not joking anymore.
+Last chance, friend.
+
+[ThroatCut:Arch:Outlaw]
+Told you.
+Should have listened, friend.
+Should've listened, friend.
+Quick and quiet. My specialty.
+Another body for the river.
+Nothing personal. Bit personal.
+Shame. You had a nice purse.
+I warned you. Twice.
+Hah. Dead eyes don't stare.
+Lights out.
+That's how it ends.
+Nobody'll miss you.
+I'll take your coin for my troubles.
+Rest in the gutter.
+You stared at the wrong one.
+Done. Quiet now.
+The guard will never find you.
+Should've known better.
+Sleep well. Forever.
+Should've kept your eyes to yourself.
+
+[ThroatDodged:Arch:Outlaw]
+Hah! Quick. Not quick enough next time.
+You're lucky. Remember that.
+Slippery little thing.
+That was meant to be the end.
+Fine. You live. For now.
+Lucky day for you.
+Next time I'll come from behind.
+Run. Fast.
+Didn't expect that.
+Damn. Good reflexes.
+Get out before I try again.
+You saw my knife. Forget it.
+Not many dodge that.
+You'll sleep with one eye open now.
+I'll find you again.
+That's twice lucky. Never thrice.
+Go, before the second try.
+Should've stayed down.
+Off. Don't let me find you.
+Lucky mark.
+
+[Dodged:Arch:Explorer]
+Hah, quick feet! You should travel.
+Missed! You've a wanderer's reflexes.
+Nimble. I'll give you that.
+Quick. Been on the road, have you?
+You duck like a Bosmer.
+Fine. I'll find another path to your face.
+Nimble. Use that to travel somewhere else.
+Ha. You've seen a brawl or two.
+Missed. Like a ship in fog.
+Good feet. Bad eyes.
+Hm. You'd survive the Wrothgarian passes.
+I've missed better targets.
+You move like a sand-cat.
+Whoosh. Gone. Impressive.
+I'll not chase you. Too much else to see.
+Lucky. The road teaches luck.
+You've got instincts. Shame about the stare.
+Next time I'll take the high route.
+Evasive. Like a good guide.
+Dodge the world, why don't you.
+Hah. That's a story for the tavern.
+Quick! Shame that's the only bold thing you did.
+You'll go anywhere but face the music, it seems.
+Running from a slap? Bold explorer you are.
+You looked, so take the consequence. It's part of the journey.
+Dodging isn't adventure. It's avoidance.
+I thought you were the daring sort.
+A real wanderer meets every trouble head on.
+Your feet move fast. Your courage moves slowly.
+You'd duck a storm too, I bet.
+Own your missteps. That's how you learn.
+Even the roads punish the careless. You should take it.
+Slippery. Disappointing.
+I've faced wolves braver than you are now.
+Be bold enough to be wrong.
+That was a coward's detour.
+Hold still and take your lesson.
+You strayed with your eyes. Now pay the toll.
+Dodging just adds distance between you and decency.
+Hm. I'd hoped for more spine.
+Some trails you can't escape. Shame is one.
+
+[WalkOut:Arch:Explorer]
+I'm off. Plenty of better company out there.
+Done. The road's calling.
+Enough. I'm moving on.
+The road's calling. Goodbye.
+I'll see more interesting things than you.
+Off I go. Somewhere better.
+I'm restless anyway. Farewell.
+There's a map I'd rather study.
+I've wasted a good afternoon on you.
+Next town, better company.
+Goodbye. Don't track me.
+I'm moving on.
+My boots want to leave. So do I.
+Off to the horizon.
+Plenty of roads. None lead to you.
+I'm gone like the tide.
+Farewell, stranger. Stay strange elsewhere.
+I'll explore elsewhere.
+Too many places, too little time.
+Off. Don't follow my trail.
+I've seen enough here.
+
+[Curse:Arch:Explorer]
+May every road you take lead nowhere.
+Lose your way, stranger.
+A curse from the Reach. Picked it up there.
+May every road you take be muddy.
+May your compass point wrong.
+May you lose your way at every crossroads.
+May the ferries all be gone when you arrive.
+Here's a Redguard hex. Good luck.
+May the wind always be in your face.
+May every inn be full when you knock.
+An Elsweyr curse. Bad luck, nine ways.
+May your boots wear through by morning.
+May your horse wander off.
+May all your maps be out of date.
+May the fog follow you.
+A curse I bought in Morrowind. Enjoy.
+May every bridge be out.
+May your path go in circles.
+May the stars hide from you.
+Wander lost a while.
+
+[Spell:Arch:Explorer]
+Feel that!
+A little something from far lands.
+Picked that up in Morrowind.
+A trick from my travels.
+Learned it from a Psijic. Well. Almost.
+A desert spell. Burns a little.
+Every road teaches a spell.
+Some souvenirs bite.
+That's a Bosmer trick. Quick, wasn't it?
+Saved my life once. Ruined your day now.
+Field magic. Fast and rough.
+Didn't think a wanderer could cast?
+There's more in my pack.
+That's from a tomb. Don't ask.
+I've practised on cave rats.
+One of my favourites.
+Travellers learn to bite back.
+Hah! It worked again.
+That'll teach you to stare at strangers.
+Keep your distance.
+
+[Drain:Arch:Explorer]
+Tired legs for the road. Fitting.
+Your strength fades. Good.
+Took some stamina. I've a long road ahead.
+You'll be slow for a while. I won't.
+Thanks for the strength. I'll walk farther.
+Tired? That's how a long road feels.
+I'll put that to good use. Miles of it.
+You won't be wandering far now.
+Rest by the fire. Alone.
+A little of your vigour for my journey.
+Your legs, my road.
+Feel heavier? Good.
+I took only travelling rations.
+Sit a spell. Think.
+That'll wear off by the next town.
+Slow down. You were rude.
+Pack mules have more spirit now.
+Your strength's gone wandering.
+I'll carry it farther than you would.
+That's a toll, stranger.
+
+[Warning:Arch:Explorer]
+One more stare and you won't walk away.
+Push me and you'll lose more than a road.
+I've friends on every road. Remember that.
+Plenty of places to lose a body out there.
+I know trails no one returns from.
+Do it again and I'll leave you in a ruin.
+I've crossed paths with killers. They owe me.
+The wilds are full of accidents.
+Be careful where you travel.
+My friends in caravans don't forget faces.
+Next time, the road finds you.
+I know every ditch from here to Wayrest.
+Be warned. I know the back ways.
+Unlucky travellers vanish all the time.
+Mind your step out there.
+I've guides who'd lead you astray. Forever.
+Do it again. See how the wilderness treats you.
+I won't warn you twice.
+Ruins are deep. Bodies are quiet.
+Careful, wanderer.
+
+[FinalWarning:Arch:Explorer]
+Final warning, traveller.
+Next time, no warning.
+Last warning. The road ends here.
+Next time, you don't reach the next town.
+No more chances. I mean it.
+This is the edge of the map. Don't cross it.
+Once more, and you're lost forever.
+Last stop. Turn back.
+I've marked you. Don't make me use it.
+After this, there's no road home.
+Final warning, stranger.
+Next stare is your last view.
+I'm done warning. Next, I act.
+Last time I'll say it.
+Push me, and I'll push you off a cliff.
+You've been to the frontier. Don't cross.
+No more mercy.
+Next time, the wilds take you.
+Last chance to turn around.
+Listen, or be lost.
+
+[ThroatCut:Arch:Explorer]
+The road ends here for you.
+You should have wandered elsewhere.
+Should have travelled elsewhere.
+That's your last destination.
+Another traveller lost.
+I warned you. Long road, short end.
+Rest here. Forever.
+No more journeys for you.
+I've left worse in ruins.
+You'll go further now than ever.
+Your path ends.
+The world's big. You've seen enough.
+Goodbye, wanderer.
+I'll tell them you fell off a cliff.
+Should have kept your eyes on the road.
+Done. I'm moving on.
+Sleep under the stars.
+No more horizons.
+I'll walk on without you.
+Your journey's over.
+
+[ThroatDodged:Arch:Explorer]
+Quick! You'd survive the wilds.
+Lucky. The roads aren't always so kind.
+Fast! You'd survive the wilds.
+Lucky. Very lucky. Go.
+You live. Travel far from me.
+Next time I'll not miss.
+Get on your way. Quickly.
+You dodge like a hunted deer.
+Huh. Instincts.
+That was meant to end your road.
+Run. Far.
+Good reflexes. Use them to leave.
+Go. The road's that way.
+You saw it coming. Remember it.
+I've missed before. Rarely twice.
+Off with you.
+Next time, I strike from the dark.
+You've a long life, maybe. Away from me.
+Hah. Escaped. Barely.
+Don't cross my path again.
+
+[Dodged:Arch:Creator]
+Missed. Clumsy of me.
+Quick. Annoyingly so.
+Hm. Good reflexes. Bad manners.
+Hm. My aim's off today.
+Quick. I'd sketch that motion.
+You ruined a perfect swing.
+Annoying. I'd planned that well.
+Graceful. Infuriatingly so.
+Missed. Bad proportions.
+I'll refine that.
+Interesting movement. Still rude.
+I'm a maker, not a brawler.
+That was meant to be perfect.
+You've spoiled my composition.
+Hm. I'll do better on the second draft.
+Nimble. Annoying, but nimble.
+Not my best work.
+You're lucky I was off balance.
+Ugh. Sloppy.
+Fine. The point stands.
+I'll try again. Perfectionist.
+You dodged? That's crude workmanship, morally speaking.
+A shoddy move. Own your mistakes.
+You looked, you got caught. Finish the piece. Take the slap.
+Cowardly. Unrefined, too.
+I can't respect sloppy character.
+Dodging adds a flaw to an already flawed act.
+Take responsibility. That's how you improve.
+Quick hands, crooked spirit.
+Pathetic craftsmanship, that dodge.
+You ruined the moment twice now.
+Stand still and accept your critique.
+Your conduct needs a lot of work.
+Even a cracked pot holds water better than your honour.
+Hmph. A clumsy evasion.
+I'd have respected a clean apology.
+You make an ugly picture now.
+Own your mess.
+That was a cheap trick, not a clever one.
+Better to take a lesson than to dodge one.
+Pfft. Spineless.
+
+[WalkOut:Arch:Creator]
+I'm finished with you.
+That's enough. I've better things to make.
+We're done.
+I've work. Real work.
+I'm going to make something better than this conversation.
+Goodbye. You've ruined my mood.
+I'm leaving. I need to create.
+Don't follow. I need peace.
+Inspiration doesn't come to lechers.
+Off. I'll put my anger in my work.
+That's enough. I'm off.
+I've an idea. You're not in it.
+Leave me to my craft.
+Farewell. Go be dull elsewhere.
+I'm done.
+This conversation lacked craft.
+I'll make better company.
+Back to my work.
+My time's precious. Not this.
+I'm off. Shoo.
+I'll be busy. Forever.
+
+[Curse:Arch:Creator]
+May everything you touch crack.
+Let your hands grow clumsy.
+I crafted this curse myself. Enjoy.
+May everything you make crack.
+May your hands shake when it matters.
+May your seams all split.
+May all your work go crooked.
+A curse, carefully made.
+May your blades dull and your boots leak.
+May every lock you touch jam.
+May your gear fall apart.
+An original curse. Very rare.
+May your plans unravel.
+May the things you love break.
+May your clothes itch.
+Hm. Fine work, that hex.
+May you never finish what you start.
+May your purse strings snap.
+May everything you build lean.
+Signed, by me.
+
+[Spell:Arch:Creator]
+A small creation, just for you.
+Here's something I made.
+A spell of my own design.
+I've been perfecting that one.
+An experiment. Successful.
+Hm. That worked better than expected.
+My own invention.
+Feel that? Fine craftsmanship.
+I wove that myself.
+Hah. My best one yet.
+It's not finished, but it works.
+Another test. Thank you.
+An enchantment I've refined.
+Elegant, wasn't it?
+Hm. Slightly too strong.
+I'll adjust it. For you.
+Art can sting.
+A masterpiece, in miniature.
+I'll name that one after you.
+Don't stare at my work.
+
+[Drain:Arch:Creator]
+Your strength fades. Shame.
+Feel weaker? That's craft.
+I needed that energy for my work.
+Your strength will fuel something better.
+Hm. That's material for me.
+I'll make something of it.
+You'll be slow. I'll be productive.
+A fair trade. For art.
+Feeling empty? So is a blank canvas.
+I'll repurpose that.
+Rest. Think about manners.
+Your vigour, my inspiration.
+Nothing wasted.
+Tired? Good. Quiet now.
+I'll use it well.
+Weaker. Better proportioned.
+There. Balanced.
+Now you're still. Like a model.
+That's material.
+Go rest.
+
+[Warning:Arch:Creator]
+One more look and I'll ruin you.
+Push me further and I'll make you regret it.
+I know craftsmen who make very sharp things.
+I've made blades for dangerous people.
+They owe me favours. Bloody ones.
+Careful. I can make things vanish.
+My clients aren't patient people.
+I know how to make an accident look natural.
+I build things. I also break them.
+Next time, my friends get a commission.
+Be warned. I'm precise.
+I've made worse things than you.
+Don't make me design something for you.
+There are people who'd pay to see you gone.
+Watch yourself.
+My tools are sharper than my tongue.
+I don't forget a face. I sketch them.
+You're on my list.
+I'd hate to ruin you. I'd do it well.
+Mind your eyes.
+
+[FinalWarning:Arch:Creator]
+Final warning.
+Next time, no words.
+Last warning. Then I finish this.
+Next time, I take you apart.
+No more drafts. Final version.
+I've been patient. Patience is finished.
+Once more, and it's done.
+This is my last revision.
+The final piece is ready.
+No more warnings. Only results.
+Do it again. I'll make it permanent.
+My last word on the matter.
+I've planned what comes next.
+Last chance before the cut.
+I won't warn again.
+Next time, I'm precise.
+No more patience. None.
+The design is finished.
+After this, you're a project.
+Final. Truly.
+
+[ThroatCut:Arch:Creator]
+You ruined it. Now I ruin you.
+Should have admired from afar.
+Precise. Like all my work.
+Finished.
+A clean line.
+I warned you. Final version.
+Perfectly done.
+Hm. That was well made.
+Done. No more revisions.
+You were a flaw. Corrected.
+I'll make something of this. Somehow.
+A clean cut.
+I warned you three times.
+My finest, worst work.
+Quiet now. Good.
+Rest. I'm going back to work.
+That's that.
+You stared at the wrong maker.
+Neat.
+The end of a bad draft.
+
+[ThroatDodged:Arch:Creator]
+Hm. Quick hands. Pity.
+Lucky.
+Hm. Imprecise. I'll fix that.
+Lucky. I'm usually exact.
+You moved. That ruined it.
+Next time, I'll measure better.
+Run, before the second draft.
+Hm. Interesting dodge.
+Go away. Now.
+You're alive. A flaw I'll correct.
+Fast. Too fast.
+I'll plan better.
+Leave. I'm recalculating.
+I'll get it right next time.
+You live. Annoying.
+Get out of my sight.
+Off you go.
+That was meant to be finished.
+You escaped. For now.
+I'll make sure next time.
+
+[Dodged:Arch:Ruler]
+You dare evade me?
+Stand still for your punishment.
+Your agility will not save you.
+You dare dodge me?
+Stand still when you are corrected.
+Insolent. And quick.
+You would evade your betters?
+Hmph. Your feet know more manners than your eyes.
+I will not chase you. I command others to.
+That was meant to land. Remember it.
+Evasion is not innocence.
+You flinch like a peasant.
+Duck all you like. My judgment stands.
+Remarkable. Still dismissed.
+My guards will not miss.
+Hold. Do not dodge me.
+Insufferable.
+Quick, yes. Wise, no.
+I will remember this.
+You think yourself clever.
+Stand down.
+You dare evade a deserved reprimand?
+Stand still and accept the judgement you earned.
+Insolence twice over. Remarkable.
+Cowardice will not save you from consequence.
+I expect accountability. You show none.
+That was beneath even you.
+You stare, then you flee. Disgraceful.
+You will take your correction next time.
+No one evades my judgement for long.
+Spineless. Utterly spineless.
+A loyal subject would have taken it.
+You lack discipline in every sense.
+I have no use for cowards.
+Remember: dodging only delays the reckoning.
+You looked where you shouldn't, and fled what you should face.
+Your conduct is noted. Unfavourably.
+Accept it. That is an order.
+How disappointingly craven.
+I would have respected silence and stillness.
+Next time, stand and take it.
+
+[WalkOut:Arch:Ruler]
+This audience is ended.
+I have nothing more for you.
+You have exhausted my patience.
+I have more important affairs.
+This audience is concluded.
+I will not be leered at. I withdraw.
+I have a realm to attend.
+You are beneath my attention.
+I depart. Do not follow.
+Enough. I leave you to your shame.
+My time is precious. Not you.
+I'm finished with you.
+I have courtiers to see. Better ones.
+Do not trouble me again.
+I take my leave. You take yours.
+I am done.
+I've wasted enough of my day.
+Farewell. Learn courtesy.
+Stay. I'll go. You aren't worth moving.
+I have petitions waiting.
+This is concluded.
+
+[Curse:Arch:Ruler]
+By my authority, may misfortune follow you.
+You are cursed by one far above you.
+May every door of power close to you.
+May your name be forgotten in every court.
+I curse you with obscurity.
+May your petitions all be denied.
+May no lord ever receive you.
+Let every guard know your face.
+May your fortunes fall as you have.
+Let your coin turn to debt.
+May your house fall.
+May every patron turn you away.
+I decree your luck ended.
+May you always kneel.
+Let your ambitions wither.
+May your title, if any, be stripped.
+May your word count for nothing.
+May your land go fallow.
+Cursed by authority. Feel it.
+May you serve forever.
+
+[Spell:Arch:Ruler]
+Feel the weight of authority!
+Know your place!
+Power, as a reminder.
+Did you think rank came without might?
+Kneel.
+That is the weight of command.
+I did not rise by charm alone.
+Be grateful that was gentle.
+My court mage taught me well.
+Authority has many forms.
+Feel the crown's displeasure.
+Stand corrected.
+I do not tolerate insolence.
+That was a mercy.
+Lesser lords have felt worse.
+Bow, or be bowed.
+A demonstration.
+Mind your station.
+Do not provoke me twice.
+That is how rulers answer.
+
+[Drain:Arch:Ruler]
+Your strength belongs to your betters.
+Weakness suits the insolent.
+Your strength is forfeit.
+I take what I am owed.
+Kneel, if you can.
+Weakness becomes you.
+A tax on your vigour.
+You'll find kneeling easier now.
+I have drained your pride. Good.
+Now you are properly humble.
+Your strength serves me now.
+Tired? Rest beneath me.
+Subjects should be weak.
+A levy on insolence.
+Sit, before you fall.
+Strength is a privilege. Revoked.
+Your vigour, confiscated.
+Know your limits now.
+I take; you endure.
+That is order.
+
+[Warning:Arch:Ruler]
+One more transgression and you will not survive it.
+I will not warn you again after this.
+I have soldiers who'd take an interest in you.
+One word from me and you vanish.
+I could have you banished. Remember that.
+My reach is long.
+Every guard here answers to me, in a way.
+Do not test my authority.
+I've ended lesser nuisances.
+Be warned. I have resources.
+Insult me again and see what follows.
+My displeasure has consequences.
+The dungeons are always open.
+I keep a list of insults. You're on it.
+Courts have long memories.
+Next time, I will not be so lenient.
+I warn once. Take it.
+Do not make me use my influence.
+I am patient. Not endlessly.
+Mind your eyes, commoner.
+
+[FinalWarning:Arch:Ruler]
+That was your final warning.
+There will be no mercy.
+This is my final warning. Heed it.
+I have given you more grace than any.
+Once more, and you are finished.
+I will not repeat myself.
+My patience ends here.
+Next, my guards.
+Final warning. By my authority.
+Consider this my last decree.
+You will not be warned again.
+I've been merciful. Mercy is spent.
+One more insult. Then judgment.
+The next stare is your sentence.
+Last time. Then the dungeon.
+I have decided your fate. Don't seal it.
+Choose your next look wisely.
+This is the end of tolerance.
+Do not test me.
+After this, there is only judgment.
+
+[ThroatCut:Arch:Ruler]
+Insolence has a price.
+Justice is served.
+Judgment is carried out.
+I warned you thrice. You chose this.
+Insolence ends here.
+So falls the insolent.
+The sentence is death. Carried out.
+My word is law.
+You were warned by your betters.
+Order is restored.
+Clean this up.
+A pity. Not a tragedy.
+I gave you every chance.
+I've signed worse orders.
+Let this be a lesson to all.
+The realm is quieter now.
+It's done.
+Your insolence died with you.
+There. Peace.
+Remove the body.
+
+[ThroatDodged:Arch:Ruler]
+You evade justice. For now.
+Fortunate. It will not last.
+You evade judgment. For now.
+Insolent to the end.
+Flee. My guards will not miss.
+You'll be hunted for this.
+You escape the sentence, not the verdict.
+Go. The realm will remember you.
+Lucky. Luck runs out.
+Next time, I'll not do it myself.
+You will not escape twice.
+Begone, before I call the guard.
+Run, then. It suits you.
+You are banished. Go.
+I will not miss again.
+Your life is borrowed.
+Leave my sight.
+Out. Now.
+Count your days.
+Insufferable luck.
+
+[Dodged:Arch:Magician]
+The stars moved you. This time.
+Fate spared you. Briefly.
+Quick. Destiny favours you today.
+Hm. Interesting reflexes.
+My aim was theoretical.
+I'd measure your speed, if I cared.
+Evasion noted.
+You move faster than you think.
+Missed. A variable I'd neglected.
+I'll adjust my calculations.
+Clever. Rude, but clever.
+Spells don't miss. Fists do.
+Quick. Fascinating.
+I'm a scholar, not a brawler.
+I'll use a spell next time.
+You've reflexes. Not manners.
+Hm. Poor result.
+Data gathered. Behaviour unchanged.
+You've done this before.
+That's not how I imagined it.
+I'll correct for that.
+You slipped the blow. Clever trick. Cowardly, though.
+Evasion is a poor kind of magic.
+You stared, and now you vanish. Predictable.
+The lesson finds you eventually. Accept it.
+Your reflexes are sharp. Your honour is dull.
+A coward's sleight of hand.
+You can't dodge the consequences forever.
+Interesting. You fear a slap more than shame.
+Face your reckoning. It's the only way through.
+I see right through you. Craven.
+You've transformed rudeness into cowardice. Impressive.
+Hold still and learn something.
+A slippery spirit. Unattractive.
+You'd dodge fate too, if you could.
+Own the deed and the deed loses its power.
+Spineless, for all your quickness.
+What a timid little trick.
+The shame stays even if the slap misses.
+Accept the lesson, %race.
+Your evasion tells me everything.
+
+[WalkOut:Arch:Magician]
+Our paths part here.
+The signs say we are finished.
+Enough. The veil closes.
+I've wasted enough thought on you.
+My research awaits.
+I'm leaving. Your company is unscholarly.
+Goodbye. Find a mirror.
+I have tomes to read.
+I'm going. Don't follow.
+There are better minds elsewhere.
+I'll return to my studies.
+My time is worth more than this.
+You've ruined my concentration. I'm off.
+Done. Gone.
+I'm withdrawing.
+I've a lecture to prepare.
+Off. I need silence.
+Farewell, distraction.
+I've theories to test.
+Elsewhere. Now.
+I'm going to think. Alone.
+
+[Curse:Arch:Magician]
+Your fate darkens. I have seen to it.
+May every omen turn against you.
+A minor malediction. You'll survive.
+May your spells fizzle.
+May your magicka leak like a sieve.
+I've hexed your luck. Simple enchantment.
+May every scroll you read be blank.
+May your soul gems crack.
+Feel that chill? It's a curse.
+May your potions spoil.
+I've cursed your sleep. Enjoy it.
+A theoretical curse. Let's test it.
+May every book you open bore you.
+Cursed. I'll be noting results.
+May your mind fog.
+May you forget names.
+I've cast worse on rats.
+May your shadow trip you.
+A mild jinx. Very mild.
+There. Hexed.
+
+[Spell:Arch:Magician]
+Feel the weave!
+Destiny strikes!
+Destruction, applied.
+There. A demonstration.
+That's from the Destruction school.
+I warned you I was a mage.
+A small spell. Large lesson.
+Did you think I study for fun?
+Fascinating. It worked.
+Magicka responds to rudeness.
+That's a basic one. Want an advanced one?
+Your eyes, my experiment.
+There. Conjured consequences.
+Hm. Slightly overcharged.
+A lesson in arcane manners.
+Spellcraft, applied to fools.
+I am not merely a scholar.
+There's more power where that came from.
+Learn from that.
+An elementary spell. For an elementary mind.
+
+[Drain:Arch:Magician]
+Your strength flows to me. As foreseen.
+Weakness was always in your stars.
+Mysticism. Your vigour, redistributed.
+I've borrowed your strength. Indefinitely.
+An absorption spell. Effective.
+You'll feel that for a while.
+Your energy fuels better minds.
+I've drained a fraction. Statistically insignificant.
+Now you're tired. Logical.
+Absorbed. Fascinating.
+Your strength, my study.
+Consider it a contribution.
+Weaker. More docile.
+Rest. Your body needs it.
+That's an advanced spell. You're honoured.
+Your stamina, catalogued.
+There. Balanced.
+A drain, cleanly cast.
+You'll recover. Eventually.
+Sleep well.
+
+[Warning:Arch:Magician]
+One more glance, and fate will not be kind.
+I have seen your death. Don't make me hasten it.
+I know spells that cannot be undone.
+Do that again, and I'll experiment on you.
+I have colleagues. Unpleasant ones.
+Some curses last lifetimes.
+Do not provoke a mage.
+I can make your bones glow.
+I know how to disappear people.
+There are dark schools I've studied.
+My next spell won't be so polite.
+Be warned. I'm well read.
+I could turn you inside out. Theoretically.
+My patience is a finite resource.
+Do not make me an enemy. I keep notes.
+I warn once. Logically, take it.
+There are worse things than fire.
+I've summoned things for less.
+Necromancers owe me favours.
+Mind your eyes, or lose them.
+
+[FinalWarning:Arch:Magician]
+The last sign has been given.
+Fate does not warn thrice.
+Final warning. The next spell is lethal.
+My patience has reached its limit.
+Once more, and I conclude the experiment.
+No more warnings. Only results.
+I've prepared something. Don't make me use it.
+Last chance, statistically speaking.
+Next time, I don't hold back.
+Do not test me again.
+I've seen enough data.
+The next stare is your last observation.
+After this, no mercy.
+Last time. Then ash.
+I've a spell ready.
+Final. Logically final.
+You've exhausted my tolerance.
+Next time, disintegration.
+Choose your next action carefully.
+This is the end of patience.
+
+[ThroatCut:Arch:Magician]
+As it was written.
+Your thread is cut.
+Experiment concluded.
+I warned you. The data was clear.
+A predictable outcome.
+There. Silence.
+An unfortunate result. For you.
+Logic prevails.
+You were warned thrice.
+Hm. Messy.
+I'll note it in my journal.
+Unpleasant, but necessary.
+Fascinating. And final.
+Done.
+Your gaze, ended.
+Rest. I'll study elsewhere.
+That was inevitable.
+Cause and effect.
+It's finished.
+Clean this, someone.
+
+[ThroatDodged:Arch:Magician]
+Fate spared you. It rarely does twice.
+Lucky. The stars blinked.
+Hm. Unexpected.
+You survived. Statistically improbable.
+Next time, a spell.
+Run. I'll recalculate.
+Fascinating reflexes. Go.
+You evaded. For now.
+I'll not miss twice.
+Leave, before I try magic.
+Lucky. Remarkably lucky.
+I'll correct for that.
+Go. Quickly.
+You live. A flaw in the plan.
+Begone.
+Next time, I won't use a blade.
+Hm. Annoying.
+You've earned a reprieve. Short.
+Go. Now.
+Leave my sight.
+
+[Dodged:Arch:Lover]
+Oh! You dodged. How rude.
+Hmph. Stand still and take it, darling.
+Quick, aren't you?
+Ooh. Quick, aren't you.
+Dodge me, will you?
+Mm. Nimble. Still rude.
+You move nicely. Pity about the eyes.
+Light on your feet. I'll remember.
+Missed! You're lucky I'm sentimental.
+Oh, you dance. How sweet.
+Clever. Still cross with you.
+I'd almost forgive that grace. Almost.
+You won't escape my temper so easily.
+Next time, darling, I aim.
+Quick hands, quick feet. Bad eyes.
+Hmph. You've done this before.
+Teasing me now, are we?
+Duck all you like. I'm still angry.
+Mm. Graceful. Infuriating.
+You owe me a slap.
+Fine. Keep your pretty face.
+Oh, darling, you stare and then dodge? Not attractive.
+You looked at me like that and won't even take a slap?
+That's so unromantic. And so cowardly.
+I'd have liked you more if you'd taken it.
+Oh, honestly. Own it, sweetheart.
+You were bold with your eyes. Be bold with your face.
+Dodging? How dreadfully unappealing.
+A little courage would suit you better.
+I'm disappointed. Truly.
+That's not charming at all.
+Brave enough to look, too shy to pay. Tsk.
+You won't win any hearts that way.
+Ugh. Cowardice is the opposite of charm.
+Stand still and be scolded, love.
+You've ruined it entirely now.
+I like confidence. That wasn't it.
+Hmph. Slippery thing.
+Take it with grace, darling.
+How very unflattering.
+Own your desire, at least. Coward.
+
+[WalkOut:Arch:Lover]
+I'm done with you, darling.
+My heart's closed. Goodbye.
+Enough. No more romance.
+You broke the spell. Goodbye.
+I'm going where I'm appreciated.
+Off I go, darling. Without you.
+I want better company tonight.
+Goodbye, sweet. Not sweet enough.
+I don't stay where I'm cheapened.
+The mood is gone, and so am I.
+Farewell, love. Learn to court.
+I'll find someone with manners.
+I'm leaving. Don't sigh after me.
+I gave you a chance. Goodbye.
+Hmph. I'm off.
+You wasted my warmth.
+I'll be elsewhere, adored properly.
+My heart's closed to you today.
+Off, before I cry or curse.
+Goodbye. I mean it, darling.
+Find another to ogle.
+
+[Curse:Arch:Lover]
+May every heart you chase turn cold.
+Let love forget your name.
+May every heart you want turn cold.
+May no one look at you twice.
+May your lovers forget your name.
+May your kisses taste of ash.
+Dibella's displeasure on you, darling.
+May every dance end with you alone.
+May your bed be cold for a month.
+May your charm desert you.
+I curse your luck in love.
+May you pine for those who never look back.
+May your mirror lie to you.
+A heartbreak curse. Enjoy.
+May every smile you get be pity.
+May your sweet words sour.
+May you long and never have.
+Mm. Lonely nights for you.
+May beauty turn from you.
+Cursed, darling. Romantically.
+
+[Spell:Arch:Lover]
+A kiss, darling! Of a sort.
+Feel my displeasure!
+Passion burns, darling.
+That's a little fire from my heart.
+Did that sting? Good.
+I've a fiery temper. Literally.
+A spell for gawkers.
+Mm. Warm, wasn't it?
+Feel that? That's anger, sweet.
+Love and lightning, darling.
+That was a kiss. Of sorts.
+Hot enough for you?
+I don't only cast charms.
+That's for cheapening me.
+Dibella's priests taught me that.
+Passion has teeth.
+There. Now look at me properly.
+Mm. Fitting.
+Next one burns more.
+Stay back, sweet.
+
+[Drain:Arch:Lover]
+You'll feel weak at the knees now. Not the good way.
+Tired, darling? Good.
+Weak in the knees? I do that.
+I've taken your breath. Literally.
+Mm. Swooning, darling?
+You'll be weak a while. For me.
+That's what you get for wanting.
+Feel faint? Sit down.
+I take what I give.
+A kiss would've drained you less.
+Tired, love?
+Your heart races. Your legs don't.
+Lie down, darling. Alone.
+Too much passion for you?
+Mm. I feel lovely now.
+Your strength looks better on me.
+Rest. Dream of manners.
+Swoon over someone else.
+There. Gentle now.
+Pale, darling. Suits you.
+
+[Warning:Arch:Lover]
+One more look like that, and you'll regret it forever.
+Careful, darling. Love turns to hate quickly.
+I've jealous admirers. Very jealous.
+Many would duel for my honour, darling.
+Do that again and my friends will hear.
+I've lovers who carry blades.
+Careful, sweet. Hearts break; so do bones.
+I know people who'd hurt you for me.
+Passion turns ugly fast.
+Next time, I won't be the one who answers.
+My admirers aren't forgiving.
+Be warned, darling. I'm adored.
+Don't test my temper.
+Someone would kill for me. Literally.
+A scorned heart has friends.
+Watch yourself, sweet.
+I can make very bad people very fond of you. Not kindly.
+I'm warning you lovingly.
+Next stare, I tell them.
+Careful who you wound.
+
+[FinalWarning:Arch:Lover]
+Last warning, sweetling.
+Next time, no kisses.
+Last warning, darling. Truly.
+My heart has no more patience.
+Once more and you'll regret it forever.
+Final word, love. Heed it.
+I've forgiven you twice. Not thrice.
+Next time, my admirers act.
+No more sweetness. Last chance.
+You've exhausted my warmth.
+This is the end of my kindness, darling.
+One more look, and it's your last.
+I'm done being gentle.
+Last chance to be good.
+After this, there's only fury.
+Do not test my love of violence.
+I mean it, sweet. Last time.
+My passion's turned. Careful.
+Final warning. With love.
+Don't make me hate you.
+
+[ThroatCut:Arch:Lover]
+Heartbreaker. Now you're broken.
+You broke my heart first.
+Goodbye, darling.
+Love and death, sweet.
+You wanted to see me. Now you won't.
+I warned you so tenderly.
+Passion ends somewhere. Here.
+Hush now.
+A last kiss. Of steel.
+Rest, sweet thing.
+Shh. It's over.
+You broke my heart. I broke yours.
+Dibella forgive me.
+I'll weep later. Maybe.
+Sweet dreams.
+That's what scorn feels like.
+Gone. Like all of them.
+You stared too long.
+Farewell, love.
+I'll remember your eyes.
+
+[ThroatDodged:Arch:Lover]
+Oh, quick! Lucky darling.
+Hmph. Lucky.
+Mm. You escaped me. Rare.
+Run, darling. Fast.
+You won't be so lucky twice.
+Oh, nimble thing. Go.
+Next time, sweet, I won't miss.
+You live. For now, love.
+Leave, before I try again.
+Ooh, close. Too close.
+You've got luck, not charm.
+Go. Before passion wins.
+Run along.
+You'll dream of that knife.
+Next time, no dancing.
+Out of my sight, sweet.
+I'll find you.
+Lucky love.
+Go, darling. Far.
+You owe me a death.
+
+[Dodged:Arch:Caregiver]
+Oh! Good, you moved. I didn't mean it.
+I missed. Thank the gods.
+Oh, dear. Lucky you.
+Oh! You'll hurt yourself ducking like that.
+Hold still, dear.
+Oh, my. Quick, aren't you.
+I missed. Probably for the best.
+Don't dodge your lessons, love.
+I've chased children faster than you.
+You're lucky I'm gentle.
+Careful, dear. You'll trip.
+Oh, I'm hopeless at this.
+Still. Be good.
+I'd rather not do that again anyway.
+That was meant to sting. Just a little.
+Oh, you poor nervous thing.
+I'm too old for this, dear.
+You'll not escape a lecture.
+Hm. Good reflexes. Bad manners.
+Stop moving and behave.
+Oh, dear me.
+You should have taken it, dear. That's how we learn.
+Dodging only makes it worse for you.
+Oh, sweet thing. Own up and be sorry.
+I wasn't going to hit hard. It's the lesson that matters.
+Please, take responsibility. It's good for you.
+Running from your mistakes won't heal anything.
+That wasn't very brave of you, was it?
+I'm disappointed, but I'll forgive you if you apologise.
+Stand still and say sorry. That's all I ask.
+You'll feel better once you own it.
+Tsk. Naughty and a coward.
+Shame, dear. Real shame.
+I'd hoped you'd be better than that.
+Taking a scolding is part of growing up.
+Oh, don't hide from it.
+Be honest with yourself. You earned that.
+You must learn to face things.
+That makes me sad, not angry.
+Come now. Be a good soul and own it.
+Courage, dear. Next time, courage.
+
+[WalkOut:Arch:Caregiver]
+I can't talk to you any more, dear.
+I'm done. Take care of yourself.
+Enough. I'll pray for you.
+I need some air, dear. Goodbye.
+I can't stay. Others need me.
+I'm going, love. I'm upset.
+I'll pray for you. Elsewhere.
+Goodbye. I hope you learn.
+I've people to tend. Kinder ones.
+I'll go before I say something cruel.
+My heart can't take this. Goodbye.
+I'm leaving, dear. Behave.
+I'll forgive you later. Not now.
+Go well, love. I'm off.
+I'm too disappointed to stay.
+Goodbye, dear. Mend your ways.
+Someone else needs me more.
+Off I go. Think on it.
+I'm leaving you to your conscience.
+I'm very tired. Goodbye.
+Farewell, love.
+
+[Curse:Arch:Caregiver]
+May your conscience trouble you, dear.
+A small curse. For your own good.
+I'm sorry, dear. A small one.
+May your conscience nag you.
+May you feel what others feel when stared at.
+May your sleep be restless till you're sorry.
+Mara, teach this one gently.
+May your manners return. Painfully.
+A little curse. For your own good.
+May your cups spill.
+May you catch a cold.
+May your feet ache till you apologise.
+Oh dear. I've cursed you. Be good.
+May guilt follow you home.
+May you blush whenever you stare.
+A healer's curse. It'll pass.
+May your stomach grumble all day.
+May every kindness pass you by. Briefly.
+Learn, love.
+Sorry. Not very.
+
+[Spell:Arch:Caregiver]
+For your own good!
+I'm sorry, dear!
+Healers know harmful spells too, dear.
+Oh, I didn't want to.
+There. A small lesson.
+Mara forgive me.
+I know where it hurts. I'm a healer.
+That'll wear off, love.
+Don't make me use a stronger one.
+Restoration has its opposite, dear.
+Ouch, I know. Sorry.
+I'll tend it later. If you're good.
+There. Now behave.
+That's what happens, dear.
+A gentle spell. Mostly.
+I'm very cross with you.
+Oh, that was stronger than I meant.
+You'll live, love.
+Don't stare at people.
+There, there. Learn.
+
+[Drain:Arch:Caregiver]
+Rest, dear. You'll need it now.
+Feel tired? You should rest.
+Rest a while, dear. You need it.
+You'll feel tired. That's the point.
+I've taken a little. You'll recover.
+Lie down, love. Think on it.
+Weaker now? Good. Be still.
+I'll give it back if you're sorry.
+Shh. Rest.
+Tired? Eat something later, dear.
+That'll keep you out of trouble.
+Gentle now.
+Sleep it off, dear.
+I took only a little.
+You'll be right by morning.
+Poor thing. You earned it.
+Drink water, love. Rest.
+Now be good.
+Slower now, aren't you.
+There. Calm.
+
+[Warning:Arch:Caregiver]
+Please don't. I'd hate to hurt you.
+One more time and I won't be gentle.
+I'm warning you because I care, dear.
+Others aren't as gentle as I am.
+I know people who protect folk like me.
+Please, love. Someone will hurt you.
+I've tended victims of men like you.
+Do that again and I can't protect you.
+Careful, dear. Not everyone forgives.
+There are those who'd kill for less.
+I'm worried for you, love.
+Next time, I'll have to tell someone.
+Behave, for your own safety.
+I'd hate to tend your wounds.
+Someone's always watching out for me.
+Please listen to me.
+I've a son. He's big. And protective.
+Don't make me ask for help.
+I'm asking kindly.
+One warning, dear.
+
+[FinalWarning:Arch:Caregiver]
+That's your last warning, dear.
+I mean it, love. Last time.
+This is the last time, love. Please.
+I can't protect you after this.
+I've been so patient with you.
+No more chances, dear.
+Please. Last time. Listen.
+After this, it's out of my hands.
+I'm begging you to stop.
+My heart can't bear another.
+Last warning, love. I'm serious.
+Others will come. I can't stop them.
+I've forgiven too much already.
+One more and I'll call for help.
+Please don't make me do something awful.
+Final warning, dear.
+Stop now. For both our sakes.
+No more patience left in me.
+I'm so tired of warning you.
+Last time, love.
+
+[ThroatCut:Arch:Caregiver]
+I'm so sorry, dear.
+I tried to warn you.
+Oh, love. I'm so sorry.
+Shh. It's over now.
+I begged you to stop.
+Mara forgive me.
+Rest, dear. No more pain.
+Why wouldn't you listen?
+I've closed so many eyes. Never like this.
+Sleep, love.
+I warned you so gently.
+Gods, what have I done.
+Arkay take you kindly.
+There, there. It's done.
+I tried to save you.
+I'll pray for you. Every night.
+Hush. Rest.
+Oh, dear. Oh, dear.
+No more staring.
+Forgive me.
+
+[ThroatDodged:Arch:Caregiver]
+Oh, thank the gods you moved.
+Lucky, dear.
+Oh! Thank Mara you moved.
+I nearly... Go. Please.
+Leave, dear, before I try again.
+I don't know what came over me.
+You're alive. Go. Be good.
+Please, go home.
+I can't believe I did that.
+Run, love.
+Next time I won't stop myself.
+Go away, dear. Far away.
+Oh, my hands are shaking.
+You've been spared. Use it.
+Go. I'll pray for us both.
+Lucky. Truly lucky.
+Leave me be.
+I'm frightened of myself.
+Please don't come back.
+Go, love.
+
+[Dodged:Arch:Jester]
+Ha! You dodge like a bard dodges rent!
+Missed! Encore!
+Ha. Quick, clown.
+Ha! You dance!
+Missed! What a show!
+Oh, nicely done. Encore?
+You'd do well in a troupe.
+Ha! I swung like a fool. Fitting.
+Quick! Someone teach me to aim.
+Whoops! Nearly hit the air.
+Bravo, bravo.
+You're funnier than me. Annoying.
+Duck, dodge, gawk. Your whole act.
+Ha! I've been upstaged.
+Slippery as a greased goat.
+Oh, the drama!
+I'll get you next act.
+Nimble. Ha!
+Well, that was embarrassing. For me.
+Ha! Missed. My mother always said I would.
+Again! No. Don't.
+Ha! Fast feet! Shame about the yellow belly.
+Dodging a slap after peeking? That's the punchline, isn't it?
+Oh, you're a quick one. A quick coward.
+Bravo! The dodge of a true craven.
+Stare and flee! A new dance! I hate it.
+You'd make a fine rabbit. Wrong job, though.
+Ha! Take it on the chin. Oh, wait, you can't.
+I'll write a ballad about this. The Brave Sir Ducksalot.
+You looked, I swung, you hid. Classic.
+Coward's comedy. Nobody's laughing.
+That's not funny. Well, a little. Mostly sad.
+You dodge better than you apologise.
+Fine. Keep your cheek. Lose your dignity.
+Oh, that's rich. Gawk and run.
+Bold eyes, chicken heart.
+Next time, I'll slap your reflection. Easier.
+You ducked! How very valiant.
+Ha. Coward. There, I said it.
+Squirmed out of that one, didn't you? Weasel.
+A slap, dodged! Shame, kept!
+
+[WalkOut:Arch:Jester]
+Show's over! Exit!
+No more jokes for you.
+Curtain falls. Goodbye.
+I'm off. You're not funny.
+Bored! Goodbye!
+Exit, stage left.
+The show must go on. Elsewhere.
+I've a better audience somewhere.
+Ha. I'm leaving you to your stares.
+Off I go, merry as ever.
+Farewell, dull one.
+You've killed the joke. I'm going.
+No encore for you.
+Off to find someone who laughs.
+Ta-ta.
+Gone, like a good punchline.
+Bye. Hehe.
+I'll tell this story at the tavern.
+Not even a tip. Goodbye.
+The fool departs.
+Toodle-oo, ogler.
+
+[Curse:Arch:Jester]
+May every joke you tell fall flat.
+A curse! Your punchlines will die.
+May every joke you tell fall flat!
+May you sneeze at funerals.
+May your trousers fall at the worst moment.
+Ha! May every bird find your head.
+May your boots squeak forever.
+Cursed with hiccups! Hehe.
+May you laugh at nothing and cry at jokes.
+May every crowd boo you.
+May you always step in something.
+A jester's curse. Very silly. Very real.
+May your hat blow off in every wind.
+May you always forget the punchline.
+May your voice crack.
+Hehe. You'll trip a lot now.
+May every goose chase you.
+May you be the joke. Forever.
+Ha! You're cursed! Isn't that funny?
+May you never find your other sock.
+
+[Spell:Arch:Jester]
+Surprise!
+Ha! Laugh at that!
+Ta-da!
+Magic trick! Ha!
+Didn't see that coming, did you?
+That's my best act.
+Abracadabra, idiot.
+Hehe. The rabbit's on you.
+Ha! I knew that'd work.
+Applause, please.
+Not bad for a fool, eh?
+Sparkles! Painful ones.
+And for my next trick...
+Ha! Your face!
+Learned that at a fair.
+Pow! Hehe.
+Magic's just a joke with teeth.
+I've a whole act of those.
+Want to see another?
+Poof! Hehe.
+
+[Drain:Arch:Jester]
+Feeling weak? Funny.
+Ha. Tired already?
+Ha! You look like a wet noodle.
+Feeling floppy?
+That's my energy now. Hehe.
+Sleepy? Story time's over.
+You've the vigour of a dead fish.
+I feel great! You don't.
+Ha! Limp as a jester's hat.
+Woozy? Hehe.
+That's a magic trick too.
+Your strength did a vanishing act.
+Nap time, ogler.
+I'm full of beans now.
+Weak as weak tea.
+Hah, your knees.
+There goes your swagger.
+Lie down, funny one.
+Tired? Too bad.
+Hehe. Wobble wobble.
+
+[Warning:Arch:Jester]
+One more stare and the joke's on you. Permanently.
+Careful. My jokes can kill.
+Ha. I know people who aren't laughing.
+Jesters hear everything. And tell everyone.
+Careful. Some of my friends don't joke.
+I've a funny story about the last gawker. He's dead.
+Keep it up and you're my next act. Forever.
+I joke. My friends don't.
+Haha. No, really. Stop.
+Fools see more than you think.
+I know where you sleep. Hehe. Joking. Mostly.
+A word from me and the whole town laughs at you.
+Do it again. I dare you. Actually don't.
+The last one who stared at me is a punchline now.
+Hehe. Watch your back.
+Funny thing about accidents. They happen.
+Mind yourself.
+My friends play rough.
+Ha. Not a joke.
+One warning. That's the joke.
+
+[FinalWarning:Arch:Jester]
+Final punchline coming.
+Last warning, clown.
+No more jokes. Last warning.
+I'm not laughing now.
+Final act. Don't make me end it.
+Last chance, funny one.
+The punchline is coming. Don't make it you.
+I've stopped smiling. Notice?
+This is the last laugh. Mine.
+Once more and the curtain falls. On you.
+Last warning. Seriously serious.
+No more ha-ha.
+Next time, the joke is deadly.
+I'm done joking.
+Final word. Heed it.
+Do it again and you'll never laugh again.
+The fool's patience is done.
+After this, the show ends badly.
+Last one. Truly.
+No more silly.
+
+[ThroatCut:Arch:Jester]
+Ha. Final act.
+That was the punchline.
+And that's the end of the show.
+Ha. Not laughing now, are you?
+Punchline.
+Curtain falls.
+I warned you. That was the joke.
+Hehe. Oh dear.
+The last laugh is mine.
+Bow out, gawker.
+Encore? No.
+You died laughing. Well, not laughing.
+That's the darkest joke I know.
+Funny how it ends.
+Hush now.
+Exit, forever.
+The fool always wins.
+Applause. For me.
+Nobody laughs at that one.
+Ha. Ha. Done.
+
+[ThroatDodged:Arch:Jester]
+Ha! Missed! Brilliant!
+Lucky. Funny, even.
+Ha! Missed the punchline!
+Ooh, close one!
+Lucky, lucky!
+Run, funny one!
+Next act, I won't miss.
+You dodged death! Bravo!
+That would've been hilarious.
+Hehe. Off you go.
+Missed! Darn.
+You've got timing. Shame.
+Go, before the second act.
+Ha! Run!
+Not funny. Go.
+You live! Boo.
+Escape artist! Ha.
+Out, before I try again.
+Next time, no misses.
+Lucky fool.
+
+[Dodged:Arch:Sage]
+Hm. Quick reflexes. Noted.
+Missed. Interesting.
+Fascinating agility.
+Hm. I am no warrior.
+Quick. Wisdom is slower.
+I suppose that was predictable.
+You evade, but you do not learn.
+An instinctive response. Interesting.
+My aim is worse than my patience.
+Missed. Noted.
+The body is quick. The mind lags.
+I'll not try that again.
+Hm. Reflexes without reflection.
+You're agile. And still wrong.
+I'm a scholar, not a brawler.
+The point stands regardless.
+That's not how the texts describe it.
+Clever. But not wise.
+You moved. You didn't change.
+Hm. Poorly executed.
+Fine. Words, then.
+You evaded the consequence. Not the responsibility.
+Wisdom begins with owning one's errors.
+Dodging reveals more of your character than staring did.
+Accepting a rebuke is a sign of maturity.
+You looked, then ran. A lesson unlearned.
+Cowardice compounds foolishness.
+Stand still and reflect.
+The slap was the lesson. You missed it.
+I had hoped for more self-awareness.
+Running from shame only feeds it.
+Hm. A craven reflex.
+A wise person accepts what they've earned.
+You'll learn nothing that way.
+Responsibility is not optional.
+I expected better reasoning.
+That dodge tells me much about you.
+Own your folly. That is the only remedy.
+Evasion is the habit of a weak mind.
+Next time, take the lesson standing.
+Shame unacknowledged stays with you.
+
+[WalkOut:Arch:Sage]
+This discourse is over.
+I'm finished.
+No more discussion.
+I return to my studies.
+There is no wisdom to be found here.
+I'll seek better conversation in books.
+Goodbye. Contemplate your error.
+I've wasted enough thought.
+I prefer silence to this.
+I depart. Reflect.
+There are tomes more interesting than you.
+I will go and think.
+Farewell. Seek manners.
+Enough. I go.
+I have research.
+The library calls.
+Leave you to ignorance, I shall.
+I'll be elsewhere, reading.
+No more words.
+I have better uses for my mind.
+Goodbye, student. Failed.
+
+[Curse:Arch:Sage]
+Your thoughts will cloud. Logically.
+Consider this a lesson.
+An old curse. I read it once.
+May your thoughts be muddled.
+May every book you open blur.
+May you forget what you learned today.
+May your memory fail at the worst times.
+A scholarly malediction.
+May every answer elude you.
+May you always ask the wrong question.
+Cursed with confusion. Fitting.
+May riddles haunt you.
+An Ayleid hex. Old as stone.
+May every road sign be unreadable.
+May your words come out wrong.
+There. Wisdom withdrawn.
+May you never find the last page.
+A curse of foolishness.
+May all clarity escape you.
+Learn, or be lost.
+
+[Spell:Arch:Sage]
+Applied knowledge!
+Observe.
+An old spell. Older than your manners.
+I have studied many schools.
+There. A practical lesson.
+Knowledge is power. Literally.
+From the ancient texts.
+That spell predates the Empire.
+Feel that? Learning.
+I rarely use that one.
+Did you think I only read?
+A lesson in consequence.
+Wisdom has teeth.
+There. Now attend.
+I know a hundred spells. That was mild.
+Hm. Still effective.
+Consider yourself educated.
+An Ayleid incantation. Mostly.
+Learn from this.
+There.
+
+[Drain:Arch:Sage]
+Strength wanes. Predictably.
+Weakness follows folly.
+Your vigour, borrowed for study.
+Rest, and think.
+A weakness of body. Perhaps your mind will wake.
+There. Quiet.
+I take what is wasted.
+Slow down. Reflect.
+An old technique. Effective.
+You'll recover. Think meanwhile.
+Weak bodies make humble minds.
+Sit, and consider.
+There. Still.
+Rest. It's instructive.
+Feeling humbled?
+A lesson in limits.
+Your energy is better spent this way.
+You'll be wiser when it returns.
+Contemplate.
+Rest, and reflect on your conduct.
+
+[Warning:Arch:Sage]
+One more stare would be illogical.
+Consider the consequences.
+I know curses that last generations.
+Wisdom knows dark things, too.
+I've read of ends worse than death.
+Be warned. I know your name. Names have power.
+I have friends in the Guild. And elsewhere.
+History is full of people like you. All dead.
+Next time, I'll consult darker texts.
+Ignorance is dangerous. So am I.
+I could unmake you. I've read how.
+Heed this. Wisdom rarely warns twice.
+There are old powers that owe me favours.
+I study necromancy. Academically.
+Careful. I keep records.
+I know the secret ways of many deaths.
+One warning. As is proper.
+I'd hate to test a theory on you.
+Mind yourself, student.
+I have long memory.
+
+[FinalWarning:Arch:Sage]
+Final warning. Logically.
+There will be no further warnings.
+Final warning. The texts are clear on what follows.
+I've been patient as stone.
+Once more, and I act.
+No more lessons. Only consequence.
+Last chance to learn.
+I won't warn again. It's written.
+Do not test an old mind.
+I've prepared. Don't make me finish.
+After this, there's no going back.
+Final word.
+My patience has ended.
+Next time, knowledge kills.
+I've given you every chance.
+Consider this your last instruction.
+Once more and history forgets you.
+No more patience.
+Last warning, student.
+The end of tolerance.
+
+[ThroatCut:Arch:Sage]
+Cause, effect.
+Inevitable.
+The lesson ends.
+You were warned. Thrice.
+An inevitable conclusion.
+As the texts foretold.
+Rest. Learn in Aetherius.
+Wisdom, sadly, came too late.
+It is finished.
+I take no joy in it.
+Another life, unexamined.
+History repeats.
+A sorry end.
+Silence. At last.
+Arkay will teach you better.
+Thus ends a fool.
+I'll record it.
+There is no lesson for the dead.
+Farewell.
+It's done.
+
+[ThroatDodged:Arch:Sage]
+Quick. Unexpected.
+Lucky. Statistically unlikely.
+Hm. Fate spares you.
+You're quicker than wise.
+Go, and learn something.
+Next time, there is no reprieve.
+You escape. Not the lesson.
+Leave, while you breathe.
+Lucky. Luck is fickle.
+Go. Reflect on mortality.
+The gods spare fools sometimes.
+I'll not miss again.
+Begone.
+Your reflexes save you. Not your wisdom.
+Go. Far.
+A reprieve. Use it.
+Out of my sight.
+Hm. Unexpected.
+Leave me.
+Next time, the ending.

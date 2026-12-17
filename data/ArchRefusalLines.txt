@@ -1,0 +1,2058 @@
+# ArchRefusalLines.txt - archetype variants for RefusalLines.txt
+# [Arch:<A>] refusal, [Lower:Arch:<A>] refusal while on the Lower portrait, [Press1-4:Arch:<A>] repeated refusals,
+# [Arch:<A>:Race:<R>] race-lensed refusals. {eject} at the start = throws the player out (Press4 only).
+# Voice rules: ArchetypeVoices.md.
+
+[Arch:Caregiver]
+Sorry, dear, I can't right now.
+Not today, love. Look after yourself.
+I've others to care for.
+I'm sorry, dear. Not now.
+Go rest. I can't talk.
+Another time, dear.
+I wish I could help. Not today.
+Gods keep you, but no.
+I'm needed elsewhere, love.
+Forgive me, dear.
+Not now, sweetheart.
+Take care, but no.
+Oh, love, I wish I could. Not now.
+My hands are full of others' troubles today.
+Please don't take it hard, dear. No.
+Come back when you're rested, love.
+I've nothing left to give today, dear.
+Not now, sweetheart. Mind yourself.
+Bless you, but I can't.
+I'm sorry, dear heart. No.
+You look tired. So am I. No.
+
+[Lower:Arch:Caregiver]
+Dear, don't look at me like that. No.
+Staring isn't polite, and no.
+Eyes up, love. And still no.
+Shame on you, dear.
+Dear, that's rude. No.
+Love, mind your eyes. No.
+Tsk. No.
+Not with those manners, dear.
+Sweetheart, no.
+I'm disappointed. No.
+Dear, really. No.
+You need manners. And no.
+Eyes up, then go.
+Not like that, love.
+Shame. No.
+Tsk, tsk. No.
+Dear, that look won't do. No.
+Love, I'd scold my own children for that. No.
+Mind your eyes, sweetheart. And no.
+That's not how a decent soul looks, dear. No.
+No, love. Shame.
+
+[Press1:Arch:Caregiver]
+I'm sorry, still no.
+Please, dear.
+No, love.
+Still no, sweetheart.
+I can't, dear.
+Sorry.
+Go rest.
+Still sorry.
+Not today, dear.
+Please.
+Still no.
+Forgive me.
+No, dear.
+I'm sorry.
+Still can't.
+I'm sorry, love. Still no.
+Dear, no means no.
+Please understand, sweetheart.
+No, dear heart.
+I can't, love. Truly.
+Still sorry, still no.
+
+[Press2:Arch:Caregiver]
+You're upsetting me, dear.
+Please stop.
+Enough.
+Love, please.
+Dear, stop asking.
+You're making me fret.
+Please, sweetheart.
+Enough, love.
+Stop.
+Please go.
+Dear.
+I'm getting upset.
+Love, stop.
+Enough now.
+Please.
+Stop, dear.
+Dear, you're wearing me out.
+Please, love, let it be.
+You're making my heart ache.
+Sweetheart, please stop.
+Dear, I'm fretting now.
+
+[Press3:Arch:Caregiver]
+I'll have to call someone.
+Dear, please.
+Last time.
+I'm cross now.
+Please, go.
+Final warning, dear.
+I'll fetch a guard, love.
+Stop it.
+Enough, dear!
+I mean it.
+Love, go.
+Last chance.
+Please!
+I'm angry.
+Go now.
+Enough!
+Dear!
+Dear, I'll call the guard. I will.
+That's quite enough, love!
+I'm losing my temper, dear.
+You'll make me cross, sweetheart.
+
+[Press4:Arch:Caregiver]
+{eject}Out, please! Now!
+Not another word, dear.
+I'll pray for you. Elsewhere.
+I'm done, love.
+Go home.
+Enough.
+Shame on you.
+No more.
+Leave, dear.
+Gods forgive you.
+Done.
+Go.
+I'm hurt.
+Never again.
+Enough, love.
+Goodbye, dear.
+I'm too upset to speak, dear.
+Shame, love. Shame.
+Mara forgive you. I can't today.
+Not one more word, sweetheart.
+Go and think on what you've done.
+
+[Arch:Creator]
+Not now. I'm in the middle of a thought.
+Sorry, my mind's elsewhere.
+You'll ruin my inspiration.
+I can't. Ideas wait for no one.
+Leave me to think.
+No. Some other time.
+I'm busy dreaming something up.
+Your chatter would spoil it.
+Some other time.
+I'm dreaming something up.
+No, sorry.
+My head's full.
+Busy creating.
+Another day.
+My mind's on a design. Not you.
+I'd rather think than talk today.
+Can't you see I'm working something out?
+Not now. The idea is delicate.
+Leave me to my craft.
+I'm deep in a thought. No.
+Talking breaks the spell. No.
+
+[Lower:Arch:Creator]
+You're staring like a critic. No.
+Admire if you like. But no talk.
+Stare all you want. Still no.
+Not a model, friend.
+I'm not on display. No.
+Your gaze is crude. No.
+Study elsewhere.
+No portraits today.
+You stare, I refuse.
+Crude critic. No.
+Your eyes are clumsy. No.
+Not art for you.
+No modelling.
+Stop studying me. No.
+Your taste is lacking. No.
+Hmph. No.
+Studying the form? I'm not posing. No.
+You gawk like an apprentice. No.
+Admire paintings, not me. No.
+Your gaze is tasteless. No.
+Crude eyes, no conversation.
+
+[Press1:Arch:Creator]
+Still no.
+I'm thinking. Go.
+You're spoiling it.
+No.
+Same answer.
+Still busy.
+Not now.
+Please.
+Still no, sorry.
+My idea's fading.
+Go.
+Nope.
+Busy.
+Hm. No.
+Still thinking.
+Not happening.
+Still thinking. Still no.
+My answer hasn't changed.
+No, I'm creating.
+Please, I said no.
+Not now, truly.
+
+[Press2:Arch:Creator]
+Please, my concentration.
+You're ruining everything.
+Go away.
+Stop.
+Ugh.
+My idea's gone.
+Please, leave.
+Enough.
+You're a distraction.
+Hmph.
+Leave me.
+I'm losing it.
+Stop asking.
+No more.
+Go.
+Shoo.
+You're chipping at my patience.
+Stop hovering.
+Please, my idea's slipping.
+You're a smudge on my work.
+Leave it be.
+
+[Press3:Arch:Creator]
+I'll throw something at you.
+Enough!
+Leave me alone.
+Last warning.
+I'm furious.
+Go away now.
+You've ruined it.
+Stop it!
+Leave!
+Final word.
+Enough of you.
+Out of my sight.
+I mean it.
+Go!
+Done.
+No more!
+You've shattered my focus!
+I'll lose my temper.
+Last chance to leave me be.
+One more word and I'll scream.
+Go, or else.
+
+[Press4:Arch:Creator]
+{eject}Out! You've ruined it.
+Not another word.
+My inspiration is gone. Thanks.
+I'm done.
+Never again.
+Ruined.
+Go.
+Philistine.
+Enough.
+Out of my sight.
+Done.
+Hmph.
+No.
+Leave.
+Never.
+Gone.
+Ugh.
+My idea is dead. You killed it.
+Vandal.
+I'll never finish now.
+
+[Arch:Everyman]
+Not now, friend. I've enough on my plate.
+Busy day. Ask someone else.
+Sorry, can't help you.
+Nah. Not today.
+Got my own troubles, mate.
+Try someone else, would you?
+Look, I don't know anything. Go on.
+I'm just a simple sort. Leave me be.
+Can't stop, friend. Busy.
+I've nothing to say to you.
+Ask someone else, eh?
+Not today, mate.
+I'm not much for talking.
+Got my own worries.
+Sorry, can't help.
+Look, I don't know anything.
+Busy, busy. Sorry.
+Not now, friend.
+I'm keeping my head down today.
+Try the next fellow.
+
+[Lower:Arch:Everyman]
+Oi, eyes off. And no, I'm not talking.
+Seen enough? Good. Now leave me be.
+Gawping won't change my answer.
+Look elsewhere and talk elsewhere.
+Gawp all you like, I'm still not talking.
+Eyes off, and no.
+Staring won't get you anywhere.
+Oi, I'm not talking to a gawker.
+Look elsewhere, ask elsewhere.
+Cheeky. Still no.
+You're staring and I'm not talking.
+Nope. Not with those eyes.
+I'm no painting. And no.
+Seen enough? Then go.
+You're rude, and no.
+I've seen that look. No.
+Not talking to an ogler.
+Ha. Bold. Still no.
+Eyes up, and off you go.
+Manners, friend. And no.
+
+[Press1:Arch:Everyman]
+Still no.
+I told you. Not today.
+You're like a fly, you are.
+No means no, friend.
+Not budging.
+Still busy.
+Same answer.
+Nope.
+Give it up.
+Still not talking.
+Persistent, aren't you?
+No, mate.
+Try someone else.
+Nothing's changed.
+Not happening.
+Still no, friend.
+I'm deaf to you.
+Still busy, friend.
+Not changed my mind.
+Same as before. No.
+Nope, sorry.
+
+[Press2:Arch:Everyman]
+Mate, I'm losing patience.
+What part of no is hard?
+Give it a rest.
+You're getting on my nerves.
+Honestly, friend.
+Pack it in.
+Enough, alright?
+I've had enough.
+Leave it.
+Bother someone else.
+You're a nuisance.
+Gods give me strength.
+I'll get cross.
+Stop asking.
+Really, now.
+Push off.
+Enough.
+Leave off, would you?
+Bother the next fellow.
+You're a right pest.
+Come on, leave it.
+
+[Press3:Arch:Everyman]
+Right, I'm about to call the watch.
+Keep at it and see what happens.
+Honestly, you're worse than the tax man.
+I'll clout you, I will.
+Last warning, friend.
+I'm calling a guard.
+You're asking for trouble.
+Go away, or else.
+I'll lose my temper.
+Watch it.
+I'm serious now.
+You've pushed it.
+Don't make me.
+I'll have the guard on you.
+Final warning.
+That's it.
+You'll regret it.
+I'll fetch the watch, I swear.
+Don't make me clip your ear.
+You're asking for it.
+
+[Press4:Arch:Everyman]
+{eject}Out! Go on, get!
+I'm done. Not a word more.
+That's it. You're on my list now.
+Not another word.
+I'm finished with you.
+Pest.
+You've ruined my day.
+Never again.
+Get lost.
+I'm telling the neighbours.
+Unbelievable.
+Done, done, done.
+Talk to the wall.
+No. Ever.
+Bah.
+I've nothing left to say.
+Out of my sight.
+Done with you.
+I'll not speak to you again.
+Hop it.
+Bah. Gone.
+
+[Arch:Explorer]
+I'm off soon. No time to talk.
+The road's calling me. Not you.
+Sorry, I'm heading out.
+I'm not one for chatter.
+Not now. Maybe on the road someday.
+Go explore someone else.
+I've places to be.
+My mind's on far horizons.
+Not one for chatter today.
+Maybe on the road someday.
+No time, traveller.
+I'm packing up my thoughts.
+Not now.
+Some other road, some other day.
+Sorry, I'm restless.
+My feet are restless. No.
+I'm away soon. Sorry.
+The wilds want me more than you do.
+Not today, wanderer.
+I'm counting roads, not words.
+No, I'm leaving.
+
+[Lower:Arch:Explorer]
+Sightseeing? Not on me.
+Staring won't make me stay.
+Eyes on the road, not on me.
+Not a landmark, friend.
+That's not on the map.
+Wrong trail, traveller.
+You stare like a lost pilgrim. No.
+No sightseeing.
+I'm not a ruin to explore.
+Eyes up, and no.
+That road's closed.
+Not a scenic view. No.
+Your eyes wander. My answer doesn't.
+No trespassing.
+Find another view.
+Ha. No.
+You stare like a lost hiker. No.
+That's not a path for you. No.
+Wrong landmark. No.
+No sightseeing, friend. And no talk.
+Eyes off, and no.
+
+[Press1:Arch:Explorer]
+Still no.
+I'm leaving anyway.
+Persistent, aren't you?
+No.
+Still heading out.
+Same answer.
+Not today.
+Move along.
+Find another road.
+Nope.
+Still no time.
+Busy.
+Off I go, mentally.
+No, wanderer.
+Still restless.
+Not happening.
+Try elsewhere.
+Still on my way out.
+Same answer, traveller.
+No, sorry.
+
+[Press2:Arch:Explorer]
+Move along, traveller.
+You're slowing me down.
+Find another road.
+You're a roadblock.
+Enough.
+Bah.
+You're delaying me.
+Persistent.
+Leave it.
+Not interested.
+Go wander.
+Stop it.
+Hmph.
+You're tiring.
+Off with you.
+Shoo.
+No more.
+You're a fallen tree on my road.
+Go wander, please.
+You're holding me up.
+Leave off.
+
+[Press3:Arch:Explorer]
+I'll leave right now if I must.
+Push off.
+Enough.
+Last warning.
+You're trying my patience.
+Back off.
+Leave me be.
+I've no time.
+Get out of my way.
+Final word.
+Go.
+Done.
+Don't push.
+Seriously.
+Stop.
+Enough of this.
+Go away.
+Enough, wanderer!
+Back off, or I'll shove past.
+Last time.
+
+[Press4:Arch:Explorer]
+{eject}Out of my way!
+Done talking. Gone.
+I'm off. Don't follow.
+Not another word.
+I'm done.
+Bah.
+Goodbye.
+Never.
+Enough.
+Go wander off.
+We're done.
+Off.
+No.
+Shoo.
+Out of my sight.
+Done.
+Gone.
+Gone. On the road.
+Never again.
+Done, wanderer.
+Away with you.
+
+[Arch:Hero]
+I have no words for you. Prove yourself first.
+I speak only with the worthy.
+Your deeds have earned you nothing from me.
+Another time. Perhaps when you've done something.
+I have battles to think on. Not you.
+I don't waste breath on the untested.
+Earn my respect, then we'll talk.
+No. Courage is not just in asking.
+I speak to the worthy. Prove yourself.
+I have no words for you today.
+Your deeds have not earned my ear.
+Another time, perhaps.
+Return when you have done something.
+I'll not waste breath.
+Earn it.
+I await worthier company.
+Not today, %race.
+Courage first. Then words.
+I have battles to consider.
+No.
+
+[Lower:Arch:Hero]
+Stare, then. It won't earn my respect.
+Eyes like that dishonour you. No.
+A warrior's gaze is steady. Yours wanders. No.
+You'll get nothing from me by staring.
+You stare like a coward. No.
+Your eyes dishonour you. No.
+Look me in the face, then ask. No.
+Staring is not courage.
+I'll not speak to an ogler.
+A warrior's gaze is level. Yours isn't. No.
+Your stare shames you.
+No. Not with those eyes.
+Discipline your eyes, then perhaps.
+You earn nothing by staring.
+Dishonourable. No.
+Face me properly. Still no.
+I don't speak to gawkers.
+No, coward.
+Your gaze lacks honour.
+Raise your eyes. Still no.
+
+[Press1:Arch:Hero]
+I've given my answer.
+No means no, even to a hero.
+Persistence is not courage.
+My answer stands.
+I will not repeat it.
+Still no.
+Unchanged.
+Be gone.
+No.
+Earn it first.
+My word is final.
+Still unworthy.
+Your persistence is noted.
+No, %race.
+Unmoved.
+Steel does not bend.
+Again, no.
+Unworthy still.
+My word stands.
+Return with a deed.
+Still no, %race.
+
+[Press2:Arch:Hero]
+You test me.
+I have struck men for less.
+Enough, %race.
+You try my patience.
+Do not push me.
+My hand grows restless.
+Dishonourable persistence.
+I warn you.
+Enough of this.
+Stand down.
+You test a warrior.
+My patience thins.
+Unwise.
+I've said no.
+Back away.
+This shames you.
+I grow angry.
+Desist.
+Your persistence shames you.
+Enough.
+
+[Press3:Arch:Hero]
+Push me again and steel will answer.
+I'll not warn you again.
+You confuse stubbornness with bravery.
+One more word and we fight.
+Final warning.
+I'll draw steel.
+You've exhausted my honour.
+Do you want a duel?
+Back off, or bleed.
+I'm done warning.
+You'll regret this.
+Enough. Truly.
+Step back.
+Next, my blade speaks.
+Last chance.
+Leave now.
+I will not repeat it.
+Steel is near.
+Final warning, %race.
+My blade grows restless.
+Back away now.
+
+[Press4:Arch:Hero]
+{eject}Begone! Before I draw steel.
+No more words. Ever.
+Your honour is gone. Leave mine alone.
+I'm finished with you.
+Coward.
+Never speak to me again.
+You disgrace yourself.
+Silence.
+Dishonour follows you.
+I'm done.
+Not a word more.
+Pathetic.
+Shameful.
+We're finished.
+Go.
+No more.
+Enough.
+Dishonoured.
+I'll not speak to you again.
+Finished.
+
+[Arch:Innocent]
+I'm sorry, I don't think I should talk to you.
+Mother says not to speak with strangers.
+Oh, I... no, I'd rather not. Sorry.
+Please don't be cross, but no.
+I don't feel safe talking to you. I'm sorry.
+Maybe another day? I hope that's all right.
+I'm not supposed to. Truly sorry.
+I'd like to help, but I can't. Not today.
+I'm sorry, I'm not supposed to talk to strangers.
+Oh, please don't be upset, but no.
+I don't think I'm the right person to ask.
+Maybe someone else can help you? I'm sorry.
+I'm a bit frightened. Another time?
+I don't know you, and that scares me a little.
+Please, I'd rather not.
+I'm sorry, I have to say no.
+It's not you. I'm just shy.
+Oh, I can't. Really.
+Please understand. Not today.
+I'm sorry, I really am.
+
+[Lower:Arch:Innocent]
+Oh! Why are you looking at me like that? No, I won't talk.
+Please stop staring. I don't want to talk.
+That look frightens me. Go away, please.
+I don't understand why you're looking there. No.
+You keep looking at me. I don't want to talk.
+Please, that look scares me. No.
+I'd talk if you looked at me nicely. But no.
+Why are you staring? Please go.
+I don't like how you're looking at me.
+Oh, please don't. I won't talk.
+You're making me blush. No.
+That's not a kind look. No.
+Please stop. I'm not talking to you.
+I'm too embarrassed to talk now.
+I feel so strange when you look like that. No.
+Please, I'm shy enough already.
+No. Please look away.
+Your eyes frighten me.
+I don't want to. Not like this.
+I'm going red. Please, no.
+
+[Press1:Arch:Innocent]
+I said no. I'm sorry.
+Please, I really mean it.
+I'm not changing my mind. Sorry.
+I'm sorry, still no.
+Please, I meant it.
+I can't change my mind.
+No, I'm sorry.
+Please don't ask again.
+Truly, no.
+I'm sorry, friend.
+Oh, please.
+Still no, I'm afraid.
+I hope you're not cross.
+I'm so sorry.
+It's still no.
+Please, try someone else.
+I'm not able to.
+Oh dear, still no.
+No, please.
+I really can't.
+
+[Press2:Arch:Innocent]
+You're making me nervous. Please stop.
+Why won't you listen?
+I'm asking nicely. Please go.
+Please, you're scaring me now.
+I've said no twice now.
+You're not listening to me.
+Please, it makes me sad.
+I don't want to be rude.
+Please, stop asking.
+I'll start crying.
+Please, I'm asking nicely.
+Please, I can't.
+It's getting upsetting.
+Please don't push me.
+I'm getting nervous.
+Please, leave me be.
+No. Please.
+I'm trembling.
+Please, I mean it.
+Please, I'm asking so nicely.
+Why won't you listen to me?
+
+[Press3:Arch:Innocent]
+I'll fetch someone if you keep this up.
+I'm getting scared now.
+Please, just leave me alone.
+Please, I'll call someone.
+I'm really scared now.
+Mother said to scream if someone won't stop.
+Please, go away.
+I'm going to cry.
+Why are you doing this?
+I'll fetch the guard.
+Please, please stop.
+I'm so frightened.
+Gods help me.
+Please, I'm begging.
+You're being cruel.
+I'll run.
+Please, no more.
+Someone help, please.
+Please, stop it.
+I'm shaking.
+
+[Press4:Arch:Innocent]
+{eject}Please, please go away! I'll scream!
+I'm not saying another word. Not one.
+Gods help me, why won't you stop?
+I'm not saying anything more. Nothing.
+Please, I can't bear it.
+I'll pray you leave.
+{eject}Please, just go! Go!
+I'm covering my ears.
+Gods, make them stop.
+I won't talk. Ever.
+Please. Please.
+I'm closing my eyes now.
+You're horrible.
+Leave me alone!
+I'll tell everyone.
+Please, mercy.
+Not one more word.
+I'm done.
+Please, please, go away.
+I'll scream next time.
+
+[Arch:Jester]
+Not today, I'm on strike.
+Ha! No.
+Sorry, the jester's closed.
+Ask me tomorrow. Or never.
+My jokes are booked.
+Not in the mood for an audience.
+Ha. No. Next!
+Talk? Me? Ha!
+The show's cancelled.
+No tickets left.
+I'm off duty.
+Ha. Nope.
+Ha. The jester's on holiday.
+No act today, friend.
+Ha. Closed for repairs.
+Sorry, I've lost my sense of humour.
+Not today. Ha. Get it? No.
+Ha! Funny you should ask. No.
+My jests are reserved. No.
+The fool says no.
+No laughing matter. No.
+
+[Lower:Arch:Jester]
+Enjoying the show? It's over.
+Ha! Stare all you like. Still no.
+No tickets left, friend.
+Eyes up, clown. Still no.
+Ha. Shameless. No.
+Show's closed to gawkers.
+Ha. Not for you.
+Eyes up, then go away.
+Rude audience. No.
+Ha. Creepy. No.
+Not that kind of show.
+Admission refused.
+Ha. Nice try.
+Ogle elsewhere.
+No encore.
+Ha. No.
+Ha. Peeping, are we? No.
+Wrong stage, friend. No.
+Ha. Cheeky. No.
+That's not the show. No.
+Ha. Creep. No.
+
+[Press1:Arch:Jester]
+Still no.
+Ha. No.
+Persistent fool.
+Nope.
+Still closed.
+Ha. Still no.
+Same joke. No.
+Not funny.
+No.
+Still off duty.
+Ha.
+No tickets.
+Ha. Again no.
+Go away, clown.
+Encore of no.
+The answer's the same joke.
+No. Ha.
+Still on strike.
+Ha. Nope.
+Ha. Same punchline: no.
+
+[Press2:Arch:Jester]
+Not funny anymore.
+Stop it.
+Enough, clown.
+Ha. Go.
+You're annoying.
+Boo.
+Stop.
+Ha. Enough.
+Heckler.
+Go away.
+Seriously.
+Ha. No more.
+Leave it.
+You're a bore.
+Enough.
+Stop asking.
+Ha. Stop.
+Heckler!
+You're spoiling my holiday.
+Not funny.
+
+[Press3:Arch:Jester]
+I'll stop being funny soon.
+Last warning, joker.
+Ha. No.
+I'm getting angry.
+Final warning.
+Ha. Leave.
+Not laughing.
+Go!
+Enough!
+I mean it.
+Last chance.
+Ha. Seriously.
+Stop!
+Go, fool.
+Final word.
+Out!
+I'm about to stop smiling.
+Last joke: leave.
+Ha. Final warning.
+Go, or I'll be mean.
+Seriously, clown.
+
+[Press4:Arch:Jester]
+{eject}Exit! Now!
+Curtain's down.
+No more.
+Done.
+Ha. Gone.
+Never.
+Out!
+Finished.
+Not funny.
+Go!
+Bah!
+Done, clown.
+No.
+Enough.
+Gone.
+Ha.
+Out of my sight.
+Boo! Off!
+The fool is done.
+Ha. Never.
+Exit, stage anywhere.
+
+[Arch:Lover]
+Not today, darling.
+My heart's elsewhere today.
+Sorry, love. I'm not in the mood.
+Maybe another time, sweet.
+I'm spoken for. In spirit, at least.
+No, dear. Try your charm elsewhere.
+Hmph. Not with you.
+I'll pass, darling.
+My heart isn't in it, love.
+Not with that face, sweet. Sorry.
+Some other time, maybe.
+No, my dear.
+My heart is resting today, darling.
+Not today, sweet. My heart's tired.
+Sorry, love. No romance today.
+I'm not receiving admirers.
+No, darling. Not now.
+My heart's a closed door today.
+Hmph. Another time.
+Not in the mood, sweetling.
+No, dear. Sorry.
+
+[Lower:Arch:Lover]
+Admire all you like. Still no.
+Mmm, staring won't win me.
+Bold eyes, but no.
+Look, darling. Don't touch, don't talk.
+Feast your eyes. Talk? No.
+You're greedy, love. No.
+Charm, not gawking. No.
+Hmph. Rude eyes. No.
+Darling, try words. Still no.
+Nice try. No.
+Look away, sweet. And no.
+My eyes are prettier. Still no.
+You'll get nothing by staring.
+Mmm, no.
+Ogle all day. No.
+Hmph. Not for you.
+Look all you like. Lips sealed.
+Ogling won't open my heart.
+Mmm, rude. No.
+Hungry eyes, empty hands. No.
+No, greedy darling.
+
+[Press1:Arch:Lover]
+Still no, darling.
+You're sweet, but no.
+Persistent, aren't you?
+No, love.
+Still not in the mood.
+Hmph. No.
+Darling, really.
+Same answer.
+No kisses, no talk.
+Nope, sweet.
+Not today.
+Still no.
+Hmph.
+Not happening, love.
+My heart's closed.
+Pining won't help.
+No.
+No, love. Still.
+My heart says no.
+Sweet, but no.
+Not today, still.
+
+[Press2:Arch:Lover]
+Darling, stop.
+You're too much.
+Enough, love.
+Hmph.
+You're tiresome.
+Stop it, sweet.
+Darling, go.
+No more.
+You're spoiling my mood.
+Ugh.
+Leave it, love.
+Enough.
+Stop pining.
+Hmph. Go.
+Too much.
+Darling, enough.
+Stop.
+You're tiresome, darling.
+Love, enough.
+Go, sweet.
+
+[Press3:Arch:Lover]
+My patience is thin, darling.
+You're ruining my mood.
+Last chance.
+Hmph. Final warning.
+I'll slap you, darling.
+Enough!
+Go, love.
+Stop now.
+Don't push me.
+I mean it, sweet.
+Last time.
+Ugh.
+You'll regret it.
+Leave me be!
+Final word.
+Go!
+Hmph!
+Darling, I'm cross!
+One more word, love.
+Last chance, sweet.
+I'll be cruel, darling.
+
+[Press4:Arch:Lover]
+{eject}Out, darling! Now!
+No more. Heart's closed.
+Hmph. Done.
+Never again.
+You broke my mood.
+Gone.
+Done, darling.
+Ugh.
+Hmph.
+Out of my sight.
+Never.
+No.
+Enough.
+Goodbye, love.
+Forget me.
+Heart closed. Forever.
+Hmph. Gone.
+You're dead to me, darling.
+Never, love.
+Goodbye forever.
+
+[Arch:Magician]
+The signs say no.
+Not today. The stars forbid it.
+I foresaw this. And my answer.
+Our fates do not meet today.
+No. The omens are poor.
+Another day, perhaps. Or never.
+I sense nothing good in this.
+The veil is closed to you.
+The moons are wrong for talk.
+My visions show silence.
+Not now, seeker.
+Fate says no.
+The stars are cold. No.
+My sight is clouded. No.
+The moons say silence.
+Not a day for words.
+Fate keeps us apart today.
+The weave forbids it.
+No. I've seen enough.
+The signs are muddied. No.
+Our paths don't cross today.
+
+[Lower:Arch:Magician]
+Your eyes see but do not perceive. No.
+Staring will not open the veil.
+I see your intent. No.
+The stars frown on that gaze.
+Your aura is muddy. No.
+Wrong mystery, seeker. No.
+The signs forbid it.
+Your gaze clouds fate. No.
+No. The omens are disgusted.
+Base seeking earns nothing.
+Your eyes betray you. No.
+I foresaw that stare. And this no.
+Not for you.
+The veil stays shut.
+Hm. No.
+Your fate is silence.
+Your gaze is base. No.
+The stars sneer at that look.
+Wrong mystery. No.
+No veil for you.
+Base eyes, closed veil.
+
+[Press1:Arch:Magician]
+Fate has spoken.
+No.
+The signs are clear.
+As foreseen, no.
+Still no.
+The stars agree.
+Unchanged.
+The omens hold.
+Nothing shifts.
+No, seeker.
+Silence.
+The weave says no.
+As written.
+Still closed.
+Hm. No.
+Fate repeats.
+The stars repeat themselves.
+Still written: no.
+Fate holds.
+Unchanged, seeker.
+
+[Press2:Arch:Magician]
+You defy fate.
+Persistence will not help.
+Enough.
+Unwise.
+Your fate darkens.
+Stop.
+The omens worsen.
+You tangle your thread.
+Hm. Foolish.
+Cease.
+The stars frown.
+Desist.
+You test fate.
+Enough, seeker.
+Leave it.
+Unwise seeker.
+You tug at fate.
+The omens sour.
+Cease, seeker.
+Hm. Persistent.
+
+[Press3:Arch:Magician]
+Your fortune darkens.
+I could curse you.
+Last warning.
+The omens turn deadly.
+I see your doom.
+Final warning.
+One more word.
+Fate grows angry.
+Beware.
+Do not push.
+I'll curse you.
+Last sign.
+Enough.
+The weave tightens.
+Leave now.
+Doom awaits.
+Go.
+I could curse your line.
+Final omen.
+Doom nears.
+
+[Press4:Arch:Magician]
+{eject}Begone, before fate takes you!
+No more.
+The veil is closed.
+Never again.
+Your thread is cut.
+Gone.
+Silence.
+I see no future for you here.
+Enough.
+Out.
+Fate rejects you.
+Done.
+Begone.
+No.
+Forgotten.
+Hm.
+Away.
+You are forgotten by fate.
+No future here.
+The veil is stone.
+
+[Arch:Outlaw]
+I don't talk to strangers. Bad for business.
+Who sent you? Never mind. No.
+You smell like trouble. The wrong kind.
+Nah. I don't know you.
+Move along. I've got eyes on me.
+Not talking. Not today, not ever.
+Buzz off.
+You've got the look of a snitch.
+I don't talk to people I don't know.
+Who's asking? Doesn't matter. No.
+You've got guard written all over you.
+Not interested in whatever you're selling.
+Keep walking, friend.
+I mind my own business. Try it.
+Nothing to say. Nothing to see.
+You've got the wrong person.
+I don't do chats.
+Hm. No.
+Try the next alley.
+Talking's bad for my health.
+
+[Lower:Arch:Outlaw]
+Eyeing me up? Keep your hands where I can see them.
+Staring won't buy you anything.
+I know that look. Not interested.
+Ha. Bold. Still no.
+Ogle all you like. Still not talking.
+Your eyes are pickpockets. No.
+I charge for looks. And I'm closed.
+Caught you looking. Scram.
+Eyes like that, no talk.
+Ha. You wish.
+Not for you.
+Keep staring and lose something.
+Bold eyes, empty hands. No.
+I've seen that look on marks.
+No sale.
+Look elsewhere, friend.
+Eyes like a fence. No.
+You're not paying. No.
+Ha. Creep. No talk.
+Gawk all you like. Nothing.
+No sale, gawker.
+
+[Press1:Arch:Outlaw]
+Told you, no.
+You deaf or just slow?
+Scram.
+Still nothing.
+Nope.
+Same answer.
+Wrong person.
+Go on.
+Not happening.
+Move along.
+Nah.
+Still no.
+Push off.
+You're wasting time.
+Get lost.
+Hm. No.
+Shoo.
+Still no, friend.
+Wrong mark.
+Not my business.
+
+[Press2:Arch:Outlaw]
+Keep this up and you'll lose something.
+I'm warning you, friend.
+Push your luck elsewhere.
+Careful.
+You're making me twitchy.
+I don't like pests.
+Back off.
+Watch yourself.
+I know people.
+You're bad for business.
+Last nice warning.
+Don't test me.
+Walk away.
+Easy, friend.
+My knife's itchy.
+I mean it.
+Leave it.
+You're bad luck.
+Walk, friend.
+Hm. Pest.
+Easy now.
+
+[Press3:Arch:Outlaw]
+I know people who'd love to meet you. In an alley.
+You're starting to annoy me. Bad idea.
+Last warning.
+One more word.
+You'll regret this.
+I'll make you vanish.
+Seriously, back off.
+Final chance.
+My friends are watching.
+Walk, or limp.
+I've buried better.
+Don't push.
+That's it.
+Leave, now.
+You're done.
+Careful.
+Final word.
+My friends are near.
+Final warning.
+Careful, friend.
+You'll vanish.
+
+[Press4:Arch:Outlaw]
+{eject}Get out before I gut you.
+Done. Gone. Forget my face.
+You never saw me. Remember that.
+We're finished.
+Not another word.
+You're dead to me.
+Gone.
+Bah.
+Get lost.
+I'll find you later.
+Never speak to me.
+Done.
+Idiot.
+You'll pay.
+Out of my sight.
+Forget me.
+Enough.
+Forget my face.
+You'll regret it.
+Don't come looking for me.
+
+[Arch:Ruler]
+I do not grant audiences to just anyone.
+You have not earned my attention.
+Not today.
+I have matters of importance to attend.
+Seek another to bother.
+You presume too much.
+My time is not yours.
+No. You are dismissed.
+You are dismissed.
+I do not speak with strangers.
+Your request is denied.
+I have no business with you.
+Petition me through proper channels.
+My calendar has no room for you.
+You lack the standing to ask.
+Approach me through proper forms.
+I do not discuss matters with strangers.
+You are not expected.
+Petitions are heard elsewhere.
+My attention is spoken for.
+Not today. Nor soon.
+
+[Lower:Arch:Ruler]
+Your gaze is insolent. No.
+How dare you look at me so. Dismissed.
+I will not speak to the impertinent.
+Eyes up, and away.
+Your stare offends. No.
+You ogle your betters. Denied.
+Improper. No.
+Insolence earns nothing.
+Your gaze is noted. And refused.
+Raise your eyes. Then, perhaps. No.
+Unseemly. Dismissed.
+I do not converse with gawkers.
+No. Correct yourself first.
+Your conduct disqualifies you.
+Denied, insolent one.
+Begone, ogler.
+Your gaze disqualifies you.
+I will not be ogled into conversation.
+Insolent eyes. Denied.
+Improper. Dismissed.
+No. Correct yourself.
+
+[Press1:Arch:Ruler]
+I have spoken.
+My answer stands.
+Do not test me.
+Denied.
+No.
+I will not repeat myself.
+My word is final.
+Still no.
+You presume.
+Dismissed.
+Unchanged.
+You heard me.
+No audience.
+Refused.
+Begone.
+No means no.
+As I said.
+Denied again.
+I do not reconsider.
+The matter is closed.
+
+[Press2:Arch:Ruler]
+You are insolent.
+I tire of this.
+Enough.
+You test me.
+Persistent insolence.
+I warn you.
+Mind yourself.
+This is unseemly.
+Cease.
+I grow angry.
+You forget your place.
+Enough of this.
+Desist.
+I will not tolerate this.
+Stop.
+Your conduct is poor.
+You tire me.
+You grow tiresome.
+Mind your station.
+This is unbecoming.
+
+[Press3:Arch:Ruler]
+I will have you removed.
+Last warning.
+Do you wish to be punished?
+Guards will see to you.
+You go too far.
+One more word.
+I could have you flogged.
+Final warning.
+Consider your position.
+Enough, I said.
+You risk much.
+This ends now.
+I will not warn again.
+Leave, or be removed.
+Insolence has consequences.
+Final word.
+Begone.
+Guards will remove you.
+You risk flogging.
+You court punishment.
+
+[Press4:Arch:Ruler]
+{eject}Begone from my sight!
+Not another word.
+You are beneath my notice.
+Dismissed. Forever.
+I shall forget you exist.
+Out.
+Never approach me again.
+Insolent wretch.
+You are nothing.
+Enough.
+Begone.
+Silence.
+I am done with you.
+Remove yourself.
+Disgraceful.
+No more.
+Gone.
+You are beneath notice.
+Forgotten.
+Never approach me.
+
+[Arch:Sage]
+I have nothing to say to you.
+Not now. I'm thinking.
+Seek knowledge elsewhere.
+My time is valuable.
+No. Ask someone less occupied.
+I'm afraid not.
+Your questions can wait.
+Silence is my answer.
+I'm occupied with thought.
+Not today.
+No discussion.
+My answer is no.
+I am occupied with a problem.
+Seek another source.
+My thoughts are spoken for.
+I don't discuss trivia today.
+Not now. Thinking.
+Ask a library.
+No. Elsewhere.
+I'm afraid I'm unavailable.
+My answer is silence.
+
+[Lower:Arch:Sage]
+Your gaze is unscholarly. No.
+Stare if you must. Still no.
+Interesting behaviour. No.
+Focus elsewhere, please.
+Crude. No.
+Your study is misdirected. No.
+Illogical staring. No.
+No. Discipline yourself.
+Your eyes wander. No.
+Hm. No.
+Not for you.
+Unscholarly. Denied.
+Your conduct is crude. No.
+Focus. And no.
+Disappointing. No.
+No.
+Crude observation. No.
+Your study is misguided. No.
+No, unscholarly one.
+Illogical gaze. No.
+No. Focus.
+
+[Press1:Arch:Sage]
+Still no.
+Logically, no.
+My answer stands.
+No.
+Unchanged.
+Still occupied.
+Same answer.
+Hm. No.
+No discussion.
+Concluded.
+My reasoning holds.
+Same.
+Repetition changes nothing.
+My conclusion stands.
+Same answer, logically.
+As I said.
+The answer remains negative.
+I've reasoned it through. No.
+Asking twice proves nothing.
+No, as established.
+
+[Press2:Arch:Sage]
+Repetition does not persuade.
+Enough.
+Stop.
+Illogical.
+Hm. Tiresome.
+Desist.
+You're wasting time.
+Stop asking.
+Pointless.
+Cease.
+Enough, please.
+Leave it.
+Tiresome.
+Cease, please.
+Illogical persistence.
+You waste effort.
+Your persistence is irrational.
+Please, this is pointless.
+You're testing my patience, not my logic.
+Stop. Logic insists.
+
+[Press3:Arch:Sage]
+I could summon the guard.
+Last warning.
+Illogical.
+Final warning.
+I'll summon the guard.
+Enough.
+Leave.
+Final word.
+Stop now.
+I mean it.
+Last chance.
+Go.
+Enough!
+Leave me.
+Final.
+Go now.
+Stop.
+Final warning, logically.
+I'll call the guard.
+This is your final notice.
+
+[Press4:Arch:Sage]
+{eject}Leave. Now.
+No more discussion.
+Conclusion: no.
+Done.
+Enough.
+Concluded.
+Gone.
+Never.
+Hmph.
+Finished.
+No.
+Silence.
+Go.
+Ended.
+No more.
+Leave.
+No further discourse.
+I will not discuss anything further.
+Our discourse is over.
+Leave me to my thoughts.
+
+[Arch:Caregiver:Race:Argonian]
+Rest elsewhere. I cannot help.
+Go. Care for yourself.
+
+[Arch:Creator:Race:Argonian]
+I am growing ideas. Do not trample them.
+Patience. Later. Or never.
+
+[Arch:Everyman:Race:Argonian]
+I am busy. Swim on.
+No, warm-blood.
+
+[Arch:Explorer:Race:Argonian]
+The current takes me elsewhere.
+Not now. The river calls.
+
+[Arch:Hero:Race:Argonian]
+Prove your courage. Then speak.
+I talk to the brave.
+
+[Arch:Innocent:Race:Argonian]
+I am sorry. Not today.
+Please understand. No.
+
+[Arch:Jester:Race:Argonian]
+No. That is the whole joke.
+Ha. No.
+
+[Arch:Lover:Race:Argonian]
+Not today, warm one.
+My heart is cold today.
+
+[Arch:Magician:Race:Argonian]
+The Hist does not wish it.
+The roots say no.
+
+[Arch:Outlaw:Race:Argonian]
+Nets have holes. I slip through. Goodbye.
+No. You smell of masters.
+
+[Arch:Ruler:Race:Argonian]
+I do not grant your request.
+No. The water is still. Leave it.
+
+[Arch:Sage:Race:Argonian]
+Silence is deep water. I swim in it.
+No. Think on why.
+
+[Arch:Caregiver:Race:Breton]
+Rest elsewhere, dear.
+I'm sorry, I can't help.
+
+[Arch:Creator:Race:Breton]
+You'd spoil my inspiration.
+Not now, dear.
+
+[Arch:Everyman:Race:Breton]
+Not today, friend. Taxes, you know.
+Busy, busy. Off you go.
+
+[Arch:Explorer:Race:Breton]
+I'm off to Wayrest. Or somewhere. Not here.
+The road calls.
+
+[Arch:Hero:Race:Breton]
+A knight speaks with the worthy.
+Prove yourself, then return.
+
+[Arch:Innocent:Race:Breton]
+Forgive me, I really mustn't.
+I'm sorry, not today.
+
+[Arch:Jester:Race:Breton]
+Ha. No. Most courtly, no.
+Ask me after the next scandal.
+
+[Arch:Lover:Race:Breton]
+Not today, darling.
+My heart's taken. Today.
+
+[Arch:Magician:Race:Breton]
+The signs are poor. No.
+Magicka whispers against it.
+
+[Arch:Outlaw:Race:Breton]
+The dukes have spies. You might be one. No.
+Off with you, before someone notices.
+
+[Arch:Ruler:Race:Breton]
+You lack the standing for an audience.
+Dismissed.
+
+[Arch:Sage:Race:Breton]
+Seek knowledge elsewhere.
+No.
+
+[Arch:Caregiver:Race:DarkElf]
+Go rest elsewhere, fool.
+I can't help you today.
+
+[Arch:Creator:Race:DarkElf]
+You'd only spoil my thoughts.
+No. Go away.
+
+[Arch:Everyman:Race:DarkElf]
+Not today, s'wit.
+I've troubles enough. Go.
+
+[Arch:Explorer:Race:DarkElf]
+I'm leaving soon. Go.
+The road calls. Not you.
+
+[Arch:Hero:Race:DarkElf]
+Earn my respect first, outlander.
+I speak with warriors, not tourists.
+
+[Arch:Innocent:Race:DarkElf]
+I'm sorry, outlander. I shouldn't.
+No. Please don't press me.
+
+[Arch:Jester:Race:DarkElf]
+Ha. An outlander wants to talk. How tragic.
+No. Delightfully no.
+
+[Arch:Lover:Race:DarkElf]
+Not with you, outlander.
+My heart is spoken for. By myself.
+
+[Arch:Magician:Race:DarkElf]
+The ancestors say no.
+Azura does not favour this.
+
+[Arch:Outlaw:Race:DarkElf]
+Go away, n'wah.
+I don't talk to strangers. Especially you.
+
+[Arch:Ruler:Race:DarkElf]
+I do not answer to outlanders.
+You have no standing here.
+
+[Arch:Sage:Race:DarkElf]
+Outlanders ask foolish questions. No.
+I have no time for ignorance.
+
+[Arch:Caregiver:Race:HighElf]
+Rest elsewhere. You look unwell.
+I cannot help you today. Take care.
+
+[Arch:Creator:Race:HighElf]
+You would spoil a composition centuries in the making.
+No. Your presence is inelegant.
+
+[Arch:Everyman:Race:HighElf]
+Not today. Even I have errands.
+I'm occupied. Find someone else.
+
+[Arch:Explorer:Race:HighElf]
+The world awaits me. You do not.
+I have far shores to see. Not you.
+
+[Arch:Hero:Race:HighElf]
+Prove your worth first, then speak to me.
+I speak with the noble of deed. You are not yet.
+
+[Arch:Innocent:Race:HighElf]
+I'm sorry, I'd really rather not.
+Forgive me. Perhaps another day.
+
+[Arch:Jester:Race:HighElf]
+Ha. You want to talk? To me? Adorable.
+What an amusing request. No.
+
+[Arch:Lover:Race:HighElf]
+Not with you, darling. Not ever, I suspect.
+My affections are reserved for the refined.
+
+[Arch:Magician:Race:HighElf]
+The aether advises against this.
+Magnus does not shine on this meeting. No.
+
+[Arch:Outlaw:Race:HighElf]
+Lesser folk and their questions bore me. Go.
+No. And mind yourself around me.
+
+[Arch:Ruler:Race:HighElf]
+You have not earned an audience.
+I do not grant favours to strangers. Dismissed.
+
+[Arch:Sage:Race:HighElf]
+Your questions would bore me. I can tell already.
+Seek knowledge suited to your capacity. Elsewhere.
+
+[Arch:Caregiver:Race:Khajiit]
+Go rest, friend. Khajiit cannot talk.
+This one worries, but cannot help today.
+
+[Arch:Creator:Race:Khajiit]
+Khajiit is dreaming up pretty things. Go.
+Not now. This one's mind is busy.
+
+[Arch:Everyman:Race:Khajiit]
+Khajiit is busy. Go away, friend.
+This one has nothing to say.
+
+[Arch:Explorer:Race:Khajiit]
+This one's paws want to travel. Not talk.
+Khajiit is leaving soon. Sorry.
+
+[Arch:Hero:Race:Khajiit]
+Khajiit talks to the brave. Are you brave? No.
+Prove yourself, then this one listens.
+
+[Arch:Innocent:Race:Khajiit]
+Khajiit is sorry. Not today.
+This one is shy. Please understand.
+
+[Arch:Jester:Race:Khajiit]
+Khajiit has no jokes for you. Ha.
+This one is closed. Like a cat's eye at noon.
+
+[Arch:Lover:Race:Khajiit]
+Not today, pretty one.
+Khajiit's heart is elsewhere.
+
+[Arch:Magician:Race:Khajiit]
+The moons say no.
+Khajiit sees bad things if we talk.
+
+[Arch:Outlaw:Race:Khajiit]
+Khajiit knows nothing. Nothing at all.
+Shh. Go away, before someone sees.
+
+[Arch:Ruler:Race:Khajiit]
+Khajiit does not speak with you today.
+This one decides. No.
+
+[Arch:Sage:Race:Khajiit]
+Khajiit has thought about it. No.
+Wisdom says silence. Khajiit listens.
+
+[Arch:Caregiver:Race:Nord]
+Go rest! You look half frozen.
+Sorry, friend. Can't help today.
+
+[Arch:Creator:Race:Nord]
+Not now. My hands want work, not talk.
+Go. I'm thinking.
+
+[Arch:Everyman:Race:Nord]
+Busy, friend. Go bother someone else.
+Bah. Not now.
+
+[Arch:Explorer:Race:Nord]
+The roads are calling me, not you!
+I'm off soon. No time for chatter.
+
+[Arch:Hero:Race:Nord]
+Earn it first! Then we'll talk.
+Talk is for warriors. Prove you are one.
+
+[Arch:Innocent:Race:Nord]
+Sorry, friend. Not today.
+I'd rather not. No offence meant.
+
+[Arch:Jester:Race:Nord]
+Ha! No! Good one, though.
+Ha! You thought I'd talk? Funny!
+
+[Arch:Lover:Race:Nord]
+Not today, handsome.
+Bah. My heart's not in it.
+
+[Arch:Magician:Race:Nord]
+Bad omens today. No.
+The winds say no, and I listen.
+
+[Arch:Outlaw:Race:Nord]
+Laws? Bah. Talk? Bah. Go.
+Push off, before I push you.
+
+[Arch:Ruler:Race:Nord]
+I don't answer to you.
+Begone. You've no claim on my time.
+
+[Arch:Sage:Race:Nord]
+The sagas say silence is wise.
+No. Think on why.
+
+[Arch:Caregiver:Race:Orc]
+Go eat something. Then go away.
+No. Take care of yourself elsewhere.
+
+[Arch:Creator:Race:Orc]
+My hands work. My mouth rests. Go.
+No. I am making things in my head.
+
+[Arch:Everyman:Race:Orc]
+Hrm. No.
+Busy. Go.
+
+[Arch:Explorer:Race:Orc]
+Roads call. Not you.
+I walk soon. No talk.
+
+[Arch:Hero:Race:Orc]
+Prove your strength first. Then talk.
+Weak ones do not speak to me.
+
+[Arch:Innocent:Race:Orc]
+I am sorry. I do not talk to strangers.
+No. Do not be angry. Just no.
+
+[Arch:Jester:Race:Orc]
+Ha. No. That is the joke.
+Funny. You think I would talk. Ha.
+
+[Arch:Lover:Race:Orc]
+Hrm. You are not my type. Go.
+No. My heart is for my clan.
+
+[Arch:Magician:Race:Orc]
+The bones say no.
+Malacath does not want us talking.
+
+[Arch:Outlaw:Race:Orc]
+Your laws, your questions. Bah. No.
+Go, before I break something.
+
+[Arch:Ruler:Race:Orc]
+Chiefs do not answer to strangers.
+You have no standing. Go.
+
+[Arch:Sage:Race:Orc]
+Wise ones choose silence. I choose it.
+No. You would not understand anyway.
+
+[Arch:Caregiver:Race:Redguard]
+Rest elsewhere, friend. Drink water.
+I'm sorry. I can't help today.
+
+[Arch:Creator:Race:Redguard]
+Not now. A fine idea is forming.
+Go. Craft needs quiet.
+
+[Arch:Everyman:Race:Redguard]
+Not now. Too hot for talk.
+Busy, friend. Go on.
+
+[Arch:Explorer:Race:Redguard]
+The desert calls me. Not you.
+I'm leaving soon. No time.
+
+[Arch:Hero:Race:Redguard]
+Prove your blade first.
+I speak only with the honourable.
+
+[Arch:Innocent:Race:Redguard]
+I'm sorry. Not today.
+Peace be with you, but no.
+
+[Arch:Jester:Race:Redguard]
+Ha. No. That's the joke.
+Funny request. No.
+
+[Arch:Lover:Race:Redguard]
+Not today, beautiful.
+My heart's elsewhere, I'm afraid.
+
+[Arch:Magician:Race:Redguard]
+The stars say no.
+Bad sands between us today.
+
+[Arch:Outlaw:Race:Redguard]
+Crowns, Forebears, guards. I trust none of them, nor you.
+Push off, friend.
+
+[Arch:Ruler:Race:Redguard]
+You have no standing to ask.
+Dismissed. Be grateful I said that much.
+
+[Arch:Sage:Race:Redguard]
+Wisdom says no.
+Some questions are better left in the sand.
+
+[Arch:Caregiver:Race:WoodElf]
+Go eat something first!
+Sorry! Can't help today.
+
+[Arch:Creator:Race:WoodElf]
+I'm busy dreaming something up!
+Go, you'll scare my ideas off.
+
+[Arch:Everyman:Race:WoodElf]
+Busy! Go on, shoo.
+Not now, friend.
+
+[Arch:Explorer:Race:WoodElf]
+The trees are calling me!
+I'm off soon! No time!
+
+[Arch:Hero:Race:WoodElf]
+Prove yourself first!
+I talk to the brave. Are you? Ha. No.
+
+[Arch:Innocent:Race:WoodElf]
+Sorry! Not today, really.
+I'd rather not, sorry!
+
+[Arch:Jester:Race:WoodElf]
+Ha! No! Ha!
+Silly. No.
+
+[Arch:Lover:Race:WoodElf]
+Not today, cutie.
+My heart's somewhere else.
+
+[Arch:Magician:Race:WoodElf]
+The Green says no.
+Bad signs today. Very bad.
+
+[Arch:Outlaw:Race:WoodElf]
+Laws? Never heard of them. Go away.
+Shoo, before someone sees us.
+
+[Arch:Ruler:Race:WoodElf]
+No standing, no talk.
+Dismissed, outsider.
+
+[Arch:Sage:Race:WoodElf]
+The Spinner says no.
+Some stories aren't for you.

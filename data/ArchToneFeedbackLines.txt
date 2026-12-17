@@ -1,0 +1,1066 @@
+# ArchToneFeedbackLines.txt - archetype variants for ToneFeedbackLines.txt
+# [Tone:<Polite|Blunt>:<Win|Lose>:Arch:<A>], narrator lines, gender-neutral (they/them).
+
+[Tone:Polite:Win:Arch:Innocent]
+Your kindness makes them beam.
+They trust your gentle words at once.
+Your courtesy reassures them.
+They seem relieved you are so nice.
+They smile shyly at your manners.
+Your gentle tone makes them brighten.
+They relax, glad you are kind.
+Your soft words win a happy nod.
+They look at you like a new friend.
+Your politeness charms them completely.
+They blush, pleased by your courtesy.
+Your warmth sets them at ease.
+They hang on your kind words.
+You've made their day a little brighter.
+They answer eagerly, encouraged.
+Your patience wins their trust.
+They seem to think you're very nice.
+Your courtesy makes them feel safe.
+They beam at being spoken to so kindly.
+Your manners win them over easily.
+
+[Tone:Polite:Lose:Arch:Innocent]
+Your fine words confuse them a little.
+They don't quite trust such polished talk.
+Your courtesy feels strange to them.
+They smile, unsure what you mean.
+Your flowery speech goes over their head.
+They blink, lost in your fine phrasing.
+They wonder if you're mocking them.
+Your courtly words make them nervous.
+They shrink from such formal talk.
+Your politeness seems too grand for them.
+They fidget, unsure how to answer.
+Your fancy words leave them puzzled.
+They suspect a trick behind your manners.
+They look away, flustered.
+Your polish makes them feel small.
+They don't follow your careful phrasing.
+Your courtesy sounds rehearsed to them.
+They hesitate, uncertain of you.
+Too many fine words. They go quiet.
+They frown, not quite trusting it.
+
+[Tone:Blunt:Win:Arch:Innocent]
+Your honesty puts them at ease.
+They like that you speak plainly.
+Your straight talk wins their trust.
+They nod, glad you didn't dress it up.
+They brighten at your plain words.
+Your simple honesty wins them over.
+They nod eagerly. They understand you.
+Your directness reassures them.
+They like that you don't talk down.
+Plain words, and they open right up.
+They smile. You speak their language.
+Your candour makes them trust you.
+They relax at your straight answer.
+Your honesty earns a warm look.
+They seem glad you're truthful.
+They answer just as plainly.
+Your openness makes them feel safe.
+They nod, relieved by your frankness.
+No riddles, and they love it.
+Your honest tone wins their heart.
+
+[Tone:Blunt:Lose:Arch:Innocent]
+Your bluntness frightens them.
+They flinch at your harsh words.
+Your tone hurts their feelings.
+They look close to tears.
+Your harsh tone makes them shrink.
+They go pale at your bluntness.
+They look hurt by your words.
+Your roughness scares them.
+They step back from your sharp tongue.
+Their eyes go wide and wet.
+Your blunt words wound them.
+They stammer, frightened.
+They look like they want to hide.
+Your tone stings them.
+They tremble at your rough talk.
+Your words land like a slap.
+They go quiet and small.
+They seem close to crying.
+Your bluntness shatters their trust.
+They flinch away from you.
+
+[Tone:Polite:Win:Arch:Everyman]
+Your manners go down well with them.
+They appreciate a bit of courtesy.
+Your politeness earns a friendly nod.
+They warm to you as one of their own.
+They nod, pleased by your manners.
+Your courtesy goes down easy.
+They appreciate being treated decently.
+Your politeness earns a friendly grin.
+They warm to your good manners.
+A bit of courtesy goes a long way with them.
+They chuckle, liking your tone.
+Your manners make them feel respected.
+They relax. You're decent folk.
+Your politeness wins a nod of approval.
+They seem glad of the respect.
+Your courtesy earns their goodwill.
+They answer kindly in return.
+Your manners make you seem trustworthy.
+They like a polite stranger.
+Your courtesy smooths things over.
+
+[Tone:Polite:Lose:Arch:Everyman]
+Your fancy talk puts them off.
+They think you're putting on airs.
+Your courtesy sounds stuck-up to them.
+They roll their eyes at your manners.
+They roll their eyes at your airs.
+They think you're putting on a show.
+Your manners sound stuck-up to them.
+They snort at your fine phrasing.
+They don't trust such smooth talk.
+Your politeness feels like a sales pitch.
+They grimace at your courtly tone.
+Too fancy. They lose interest.
+They suspect you think you're better.
+Your polish rubs them the wrong way.
+They shrug off your fine words.
+They mutter about nobles.
+Your courtesy sounds hollow to them.
+They give you a wary look.
+Your manners make them uneasy.
+They shift, uneasy with your fine talk.
+Your manners make them feel judged.
+
+[Tone:Blunt:Win:Arch:Everyman]
+Your plain talk suits them fine.
+They like someone who says it straight.
+Your bluntness earns their respect.
+They grin at your honest words.
+They grin at your plain talk.
+Your honesty wins them over.
+They nod. You talk like real folk.
+They laugh, liking your straight talk.
+Plain words, plain trust.
+They relax. No nonsense from you.
+Your candour wins a friendly nod.
+They clap you on the back, in spirit.
+Your frankness suits them fine.
+They answer just as bluntly.
+You speak their language.
+They appreciate the honest tone.
+Your directness earns their trust.
+No airs, and they warm to you.
+They nod. Honest talk, honest folk.
+Your plain manner puts them right at ease.
+They seem to think you're one of them.
+
+[Tone:Blunt:Lose:Arch:Everyman]
+Your rough words rub them the wrong way.
+They take your tone as rude.
+Your bluntness gets their back up.
+They bristle at being spoken to like that.
+Your tone puts their back up.
+They bristle at your rudeness.
+They frown at your harsh words.
+Your bluntness offends them.
+They take your words badly.
+They scowl at your tone.
+Too rough. They turn cold.
+Your bluntness sours the mood.
+They don't like being talked to like that.
+They answer curtly.
+Your words rub them raw.
+They look insulted.
+Your rudeness costs you their goodwill.
+They grumble at your tone.
+They stiffen at your harsh talk.
+Your bluntness lands badly.
+
+[Tone:Polite:Win:Arch:Hero]
+Your respect pleases their sense of honour.
+They return your courtesy with dignity.
+Your manners show them you are worthy.
+They acknowledge your honourable words.
+They respect your courteous bearing.
+Your honour shows in your words.
+They nod, as to a fellow knight.
+Your manners speak of discipline.
+They stand straighter, pleased.
+Your courtesy earns a soldier's respect.
+They see honour in your tone.
+Your politeness wins their esteem.
+They answer with matching courtesy.
+Your manners impress them.
+They approve of your dignity.
+Your words carry the right respect.
+They warm to your honourable tone.
+Your courtesy earns a firm nod.
+They treat you as an equal.
+Your manners win their trust.
+
+[Tone:Polite:Lose:Arch:Hero]
+Your courtesy seems weak to them.
+They want courage, not flattery.
+Your polished words lack backbone.
+They think you are hiding behind manners.
+Your flattery makes them suspicious.
+They dislike courtly games.
+Your smooth words ring false to them.
+They prefer deeds to fine phrases.
+Your manners sound like a courtier's tricks.
+They frown at your honeyed tone.
+Too much polish. They grow wary.
+They suspect cowardice behind your words.
+Your courtesy feels evasive to them.
+They want plain words, not flattery.
+Your politeness seems hollow.
+They distrust your silk tongue.
+They square their shoulders, unimpressed.
+Your words sound like a politician's.
+Fancy words. They lose interest.
+They suspect you hide something.
+
+[Tone:Blunt:Win:Arch:Hero]
+Your boldness earns their respect.
+They admire your fearless words.
+Your directness strikes a chord with them.
+They see a fighter in your plain speech.
+They respect your straight words.
+Your bluntness suits a soldier.
+They nod at your honest tone.
+Your directness earns their trust.
+They like a speaker who doesn't flinch.
+Your candour wins their respect.
+Plain speech, honest heart. They approve.
+They answer you just as frankly.
+Your frankness shows courage.
+They grin, liking your boldness.
+Your honesty wins them over.
+They trust your blunt words.
+Your directness earns a firm nod.
+They respect your nerve.
+No flattery. They like that.
+Your plain talk wins them.
+
+[Tone:Blunt:Lose:Arch:Hero]
+Your bluntness insults their honour.
+They take your words as a challenge.
+Your tone offends their pride.
+They stiffen, as if ready for a fight.
+Your rudeness offends their honour.
+They bristle at your disrespect.
+Your bluntness insults them.
+They stiffen at your harsh words.
+Your tone strikes them as dishonourable.
+They frown, ready to answer in steel.
+Your words cross a line.
+They grow cold.
+Your rough tone shows no respect.
+They take offence at your manner.
+Your bluntness insults their pride.
+They narrow their eyes.
+Your harshness costs you their respect.
+They glare at your rudeness.
+Your words land like a challenge.
+They answer coldly.
+
+[Tone:Polite:Win:Arch:Outlaw]
+Your smooth talk amuses them.
+They play along with your manners.
+Your courtesy disarms their suspicion.
+They grin at your polished approach.
+Your manners amuse them. In a good way.
+They smirk, liking your style.
+Your courtesy disarms them.
+They appreciate a smooth talker.
+Your polish earns a sly grin.
+They seem impressed by your charm.
+Your manners intrigue them.
+They warm to your silver tongue.
+Smooth words. They respect the craft.
+They chuckle, liking your charm.
+Your courtesy catches them off guard.
+They grin. You know the game.
+Your manners win a nod of respect.
+They like a smooth operator.
+Your charm works on them.
+They relax, amused by your manners.
+
+[Tone:Polite:Lose:Arch:Outlaw]
+Your manners smell like a trap to them.
+They take your courtesy for a guard's trick.
+Your politeness makes them suspicious.
+They sneer at your fine words.
+They sneer at your fancy talk.
+Your manners sound like a guard's.
+They don't trust a polite stranger.
+Your courtesy reeks of the law.
+They roll their eyes at your airs.
+Your polish sounds like a noble's.
+They suspect a trap.
+Your manners make them wary.
+They scoff at your sweet words.
+Too polite. They smell a snitch.
+They give you a hard look.
+Your courtesy sounds false to them.
+They spit at your fine phrasing.
+Your manners irritate them.
+They don't buy it.
+Your politeness bores them.
+
+[Tone:Blunt:Win:Arch:Outlaw]
+Your street talk wins them over.
+They recognise one of their own.
+Your bluntness earns their trust.
+They like that you speak their language.
+They grin at your rough talk.
+Your bluntness speaks their language.
+They respect your nerve.
+Your straight talk earns a smirk.
+They relax. You're no fancy sort.
+Your bluntness wins their trust.
+They laugh, liking your edge.
+Your directness suits them.
+They nod. You talk like the street.
+Your candour earns respect.
+They like a speaker with teeth.
+Your boldness impresses them.
+They answer just as roughly.
+Plain talk, and they warm up.
+Your grit wins them.
+They trust your hard words.
+
+[Tone:Blunt:Lose:Arch:Outlaw]
+Your tough talk doesn't impress them.
+They've heard harder threats.
+Your bluntness strikes them as amateur.
+They laugh off your rough words.
+Your tone puts their hand near a knife.
+They glare at your rudeness.
+Your bluntness picks a fight.
+They take your words as a threat.
+Your harshness earns a cold look.
+They bristle, ready to brawl.
+Your words cross the wrong line.
+They spit, unimpressed.
+Your tone insults them.
+They narrow their eyes dangerously.
+Your bluntness costs you their trust.
+They mutter a threat.
+Your words land badly.
+They grow cold and dangerous.
+Your rough talk offends them.
+They clench their jaw.
+
+[Tone:Polite:Win:Arch:Explorer]
+Your manners intrigue them.
+They enjoy your worldly courtesy.
+Your politeness hints at far travels.
+They seem curious about you now.
+They warm to your courteous manner.
+Your manners suit a seasoned traveller.
+They smile, enjoying your tone.
+Your courtesy earns a friendly nod.
+They appreciate your worldly manners.
+Your polish hints at far places.
+They brighten at your politeness.
+Your courtesy wins their interest.
+They seem pleased by your manners.
+Your words sound well travelled.
+They relax at your kind tone.
+Your courtesy opens them up.
+They answer warmly.
+Your manners earn their goodwill.
+They like your gracious tone.
+Your politeness wins them over.
+
+[Tone:Polite:Lose:Arch:Explorer]
+Your stiff manners bore them.
+They find your courtesy too tame.
+Your politeness feels like a closed road.
+They grow restless at your formality.
+They find your courtesy too formal.
+Your polish feels like a cage to them.
+They yawn at your fine words.
+Your manners seem stuffy to them.
+They prefer a looser tongue.
+Your courtesy sounds like a city clerk.
+They lose interest in your formality.
+Too polite. They grow restless.
+Your formality puts them off.
+They want adventure, not etiquette.
+Your words feel stale to them.
+They sigh at your stiff tone.
+Your manners seem dull to them.
+They drift, bored.
+Your courtesy feels confining.
+Your courtesy sounds like a customs officer.
+They glance away, restless.
+
+[Tone:Blunt:Win:Arch:Explorer]
+Your frankness excites them.
+They like someone who cuts to the chase.
+Your bluntness feels like fresh air.
+They grin at your directness.
+They grin at your frank talk.
+Your directness suits a wanderer.
+They like your plain words.
+They nod, liking your honesty.
+Your candour wins them over.
+They relax at your easy tone.
+Your directness earns their respect.
+They laugh, liking your boldness.
+Your frankness suits them.
+Plain talk. They warm to you.
+Your bluntness intrigues them.
+They answer just as freely.
+Your honesty earns a smile.
+They trust your straight words.
+Your words feel like the open road.
+They grin like you've shared a road.
+Your frankness earns a traveller's nod.
+
+[Tone:Blunt:Lose:Arch:Explorer]
+Your bluntness feels like a dead end.
+They shrug off your harsh words.
+Your tone sours their curiosity.
+They lose interest at your coarse talk.
+Your bluntness puts them off.
+They frown at your rough tone.
+Your harshness spoils their mood.
+They take offence at your words.
+Your rudeness closes them up.
+They look away, annoyed.
+Your bluntness lands badly.
+They bristle at your tone.
+Your words feel like a slap.
+They grow cold.
+Your rough talk costs you their interest.
+They look ready to move on.
+Your bluntness irritates them.
+They answer shortly.
+Your words sour the mood.
+They seem insulted.
+
+[Tone:Polite:Win:Arch:Creator]
+Your graceful words please their eye for craft.
+They appreciate a well-made sentence.
+Your courtesy charms their artistic side.
+They admire the form of your words.
+They appreciate your careful phrasing.
+Your manners have a craftsman's precision.
+They warm to your elegant words.
+Your courtesy pleases them.
+They admire your well-chosen words.
+Your politeness feels refined.
+They smile at your graceful tone.
+Your manners suit their taste.
+They seem charmed by your words.
+Your courtesy shows care.
+They answer with interest.
+Your manners earn their regard.
+They like your thoughtful tone.
+Your politeness inspires them.
+They nod, appreciating your craft.
+Your words please their ear.
+
+[Tone:Polite:Lose:Arch:Creator]
+Your manners strike them as clumsy.
+Your courtesy feels poorly made.
+They wince at your awkward politeness.
+Your words lack the finish they value.
+Your manners feel clichéd to them.
+They find your courtesy dull.
+Your polish feels mass-produced.
+They frown at your stock phrases.
+Your manners lack originality.
+They seem bored by your formality.
+Your courtesy sounds rehearsed.
+They roll their eyes at your clichés.
+Your words feel hollow to them.
+They want something genuine.
+Your politeness irritates them.
+Your phrasing grates on them.
+They sigh at your stale manners.
+Your courtesy feels uninspired.
+They lose interest.
+Your words feel cheap to them.
+
+[Tone:Blunt:Win:Arch:Creator]
+Your raw honesty inspires them.
+They respect words without decoration.
+Your bluntness sparks their interest.
+They find your plain talk refreshing.
+They like your raw honesty.
+Your bluntness feels genuine.
+They appreciate your directness.
+Your honesty inspires them.
+They grin at your unpolished words.
+Your candour wins them.
+They nod, liking the truth.
+Your directness earns respect.
+They prefer honest roughness.
+Your plain words feel authentic.
+They answer frankly.
+Your bluntness intrigues them.
+They relax at your honesty.
+Your straight talk pleases them.
+They like a truthful voice.
+Your candour wins their trust.
+
+[Tone:Blunt:Lose:Arch:Creator]
+Your crude words offend their taste.
+They cringe at your rough talk.
+Your bluntness spoils the mood for them.
+They find your tone ugly.
+Your bluntness offends their sensibilities.
+They wince at your crude words.
+Your harshness feels clumsy.
+They frown at your rough tone.
+Your words feel careless to them.
+They take offence.
+Your bluntness grates on them.
+They look disappointed.
+Your crude talk puts them off.
+They grow cold.
+Your tone insults them.
+They bristle at your clumsiness.
+Your harshness spoils the mood.
+They answer curtly.
+Your words land badly.
+They seem hurt by your crudeness.
+
+[Tone:Polite:Win:Arch:Ruler]
+Your deference pleases them.
+They accept your courtesy as their due.
+Your respect for their station is noted.
+They approve of your proper manners.
+They approve of your deference.
+Your courtesy pleases their dignity.
+They incline their head, satisfied.
+Your manners show proper respect.
+They seem gratified by your tone.
+Your deference earns their favour.
+They accept your courtesy graciously.
+Your manners befit their station.
+They warm, as to a loyal subject.
+Your respect pleases them.
+They nod, approving.
+Your courtesy earns their esteem.
+They seem to think you know your place.
+Your words flatter their rank.
+They grant you a measured smile.
+Your manners win their regard.
+
+[Tone:Polite:Lose:Arch:Ruler]
+Your courtesy seems presumptuous to them.
+They find your manners overfamiliar.
+Your politeness misses the proper forms.
+They are unimpressed by your attempt at decorum.
+They find your courtesy insufficient.
+Your manners seem presumptuous to them.
+They frown at your familiar tone.
+Your politeness lacks proper deference.
+They seem unimpressed by your manners.
+Your courtesy sounds false to them.
+They suspect flattery.
+Your manners fall short of their standards.
+They dismiss your fine words.
+Your tone seems overly familiar.
+They raise an eyebrow, displeased.
+Your courtesy rings hollow.
+They expected more deference.
+Your manners irritate them.
+They look down on you.
+Your words fail to impress.
+
+[Tone:Blunt:Win:Arch:Ruler]
+Your directness earns a measure of respect.
+They value plain reports.
+Your bluntness shows confidence they respect.
+They nod at your forthright words.
+They respect your boldness. Grudgingly.
+Your directness intrigues them.
+They seem amused by your frankness.
+Your candour earns their notice.
+They appreciate plain counsel.
+Your boldness impresses them.
+They nod at your honest tone.
+Your bluntness earns grudging respect.
+They value a frank advisor.
+Your directness wins their attention.
+They seem to like your nerve.
+Your honesty catches their interest.
+They answer you frankly.
+Your boldness wins favour.
+They respect your candour.
+Your plain words please them.
+
+[Tone:Blunt:Lose:Arch:Ruler]
+Your bluntness is taken as insolence.
+They do not tolerate such a tone.
+Your rough words offend their station.
+They grow cold at your disrespect.
+Your bluntness offends their dignity.
+They are affronted by your tone.
+Your insolence displeases them.
+They stiffen at your disrespect.
+Your rudeness offends their station.
+They regard you coldly.
+Your words border on insolence.
+They narrow their eyes, offended.
+Your tone lacks respect.
+They are clearly displeased.
+Your bluntness insults their rank.
+They answer icily.
+Your words cost you their favour.
+They glare at your impertinence.
+Your rudeness is noted.
+They seem deeply offended.
+
+[Tone:Polite:Win:Arch:Magician]
+Your courtesy seems fated to them.
+They nod, as if they foresaw it.
+Your graceful words please the stars, they say.
+They smile knowingly at your manners.
+They appreciate your precise phrasing.
+Your courtesy suits a learned mind.
+They nod at your measured words.
+Your manners please their intellect.
+They warm to your articulate tone.
+Your politeness seems well-reasoned.
+They find your courtesy refreshing.
+Your manners earn their interest.
+They answer thoughtfully.
+Your words please their mind.
+They seem impressed by your eloquence.
+Your courtesy wins their regard.
+They approve of your careful speech.
+Your manners suit scholarly company.
+They relax, intrigued.
+Your politeness earns respect.
+
+[Tone:Polite:Lose:Arch:Magician]
+Your courtesy rings false to their sight.
+They see through your polished words.
+Your manners strike them as an ill omen.
+They frown, as if reading something dark.
+They find your courtesy inefficient.
+Your flowery words waste their time.
+They frown at your verbosity.
+Your manners seem illogical to them.
+They grow impatient with pleasantries.
+Your courtesy obscures your point.
+They sigh at your verbose tone.
+Your politeness bores their mind.
+They want substance, not manners.
+Your phrasing irritates them.
+They seem unimpressed.
+Your courtesy feels empty.
+They tap their temple, distracted.
+Your words lack precision.
+They lose interest.
+Your manners seem superfluous.
+
+[Tone:Blunt:Win:Arch:Magician]
+Your boldness intrigues them.
+They sense power in your plain words.
+Your bluntness cuts through the veil.
+They smile at your directness.
+They value your concise words.
+Your directness is efficient.
+They nod at your logic.
+Your bluntness saves them time.
+They appreciate precision.
+Your candour pleases their mind.
+They like a clear statement.
+Your directness earns respect.
+They answer just as precisely.
+Your frankness intrigues them.
+They seem pleased by your clarity.
+Your words cut to the point.
+They trust your honest logic.
+Your bluntness impresses them.
+They relax. You're clear.
+Your directness wins them.
+
+[Tone:Blunt:Lose:Arch:Magician]
+Your bluntness disturbs their calm.
+They see bad signs in your harsh tone.
+Your rough words sour their mood.
+They frown at the omen in your voice.
+Your bluntness strikes them as crude.
+They frown at your rough logic.
+Your harshness offends their intellect.
+They find your tone uncouth.
+Your words lack refinement.
+They bristle at your rudeness.
+Your bluntness seems ignorant.
+They grow cold.
+Your tone insults their mind.
+They seem disdainful.
+Your harshness spoils their mood.
+They answer curtly.
+Your crude words put them off.
+They look down on you.
+Your bluntness lands badly.
+They seem offended.
+
+[Tone:Polite:Win:Arch:Lover]
+Your charm makes them blush.
+They melt a little at your courtesy.
+Your sweet words win their heart.
+They smile warmly at your manners.
+They melt at your sweet words.
+Your courtesy feels like a caress.
+They lean in, delighted.
+Your words make their heart flutter.
+They seem utterly charmed.
+Your manners win their affection.
+They laugh softly, pleased.
+Your courtesy feels romantic.
+They gaze at you fondly.
+Your sweet tone wins them.
+They glow at your gentle words.
+Your charm sweeps them off their feet.
+They look at you warmly.
+Your manners win their heart.
+They sigh happily at your charm.
+Your courtesy makes them glow.
+They seem quite taken with you.
+
+[Tone:Polite:Lose:Arch:Lover]
+Your courtesy feels cold to them.
+They wanted passion, not politeness.
+Your manners leave them unmoved.
+They sigh at your stiff words.
+Your manners feel cold to them.
+They find your courtesy distant.
+Your politeness lacks passion.
+They sigh at your stiff tone.
+Your words feel empty to them.
+They want warmth, not formality.
+Your courtesy bores them.
+They seem disappointed.
+Your manners feel calculated.
+They pout at your reserve.
+Your words lack heart.
+They lose interest.
+Your politeness feels like rejection.
+They frown, unmoved.
+Your courtesy feels dull.
+They look away, cool.
+
+[Tone:Blunt:Win:Arch:Lover]
+Your boldness thrills them.
+They like a bit of fire.
+Your directness quickens their pulse.
+They grin at your daring words.
+They love your boldness.
+Your directness thrills them.
+They grin at your daring.
+Your frankness excites them.
+They blush at your boldness.
+Your passion wins them.
+They lean in, intrigued.
+Your bluntness feels honest and warm.
+They laugh, delighted.
+Your directness charms them.
+They like a bold heart.
+Your words stir their passion.
+They seem pleased by your candour.
+Your boldness sweeps them up.
+They smile, enchanted.
+Your honesty wins their affection.
+
+[Tone:Blunt:Lose:Arch:Lover]
+Your rough words wound them.
+They pout at your harsh tone.
+Your bluntness breaks the mood.
+They turn cool at your coarse talk.
+Your harshness wounds them.
+They look hurt by your tone.
+They pull away, stung.
+Your words feel cruel to them.
+They seem heartbroken.
+Your rough tone cools their passion.
+They frown, wounded.
+Your words sting them.
+They turn cold.
+Your bluntness spoils the romance.
+They look away, hurt.
+Your tone breaks their heart a little.
+They answer coolly.
+Your harshness offends them.
+They seem deeply hurt.
+Your words chill their affection.
+They pull back, stung.
+
+[Tone:Polite:Win:Arch:Caregiver]
+Your kindness touches them.
+They're glad you have good manners.
+Your courtesy warms their heart.
+They smile at your gentle words.
+They smile warmly at your manners.
+Your courtesy touches their heart.
+They seem delighted by your kindness.
+Your manners make them feel appreciated.
+They beam, pleased.
+Your gentle words comfort them.
+They nod, approving of your manners.
+Your kindness wins their trust.
+They look at you fondly.
+Your courtesy makes them proud.
+They answer warmly.
+Your manners please them greatly.
+They seem touched.
+Your politeness warms them.
+They relax, comforted.
+Your courtesy wins their heart.
+
+[Tone:Polite:Lose:Arch:Caregiver]
+Your polished words make them worry.
+They sense something false in your manners.
+Your courtesy doesn't reassure them.
+They frown, unconvinced.
+They worry your manners hide something.
+Your formality feels cold to them.
+They seem unsure of your sincerity.
+Your courtesy feels distant.
+They frown, concerned.
+Your politeness seems guarded.
+They want warmth, not ceremony.
+Your manners feel stiff.
+They look at you with worry.
+Your words feel hollow to them.
+They seem saddened.
+Your courtesy lacks heart.
+They hesitate, uncertain.
+Your polish worries them.
+They sigh softly.
+Your manners feel insincere.
+
+[Tone:Blunt:Win:Arch:Caregiver]
+Your honesty reassures them.
+They appreciate plain truth.
+Your directness earns their trust.
+They nod at your sincere words.
+They appreciate your honesty.
+Your plain words comfort them.
+They nod, glad you're truthful.
+Your directness reassures them.
+They trust your candour.
+Your honesty warms them.
+They smile at your frankness.
+Your plain talk earns their trust.
+They relax at your openness.
+Your sincerity touches them.
+They like your honest heart.
+Your directness wins them.
+They answer kindly.
+Your frankness pleases them.
+They seem relieved by your honesty.
+Your words feel genuine.
+
+[Tone:Blunt:Lose:Arch:Caregiver]
+Your harsh words upset them.
+They scold you with a look.
+Your bluntness hurts them.
+They seem disappointed in you.
+Your harshness hurts them.
+They look wounded by your tone.
+Your bluntness saddens them.
+Your words cut deep.
+They frown, hurt.
+Your rough tone upsets them.
+They look at you sadly.
+Your bluntness feels unkind.
+They grow quiet.
+Your words sting them.
+They seem let down.
+Your tone grieves them.
+They answer softly, hurt.
+Your harshness disappoints them.
+They sigh, wounded.
+They shake their head, disappointed.
+Your tone makes them sad.
+
+[Tone:Polite:Win:Arch:Jester]
+Your courtesy amuses them.
+They play along with your manners.
+Your politeness tickles them.
+They bow back, grinning.
+Your manners amuse them.
+They grin at your courtly tone.
+Your politeness makes them laugh.
+They find your courtesy charming.
+Your manners earn a playful bow.
+They chuckle, delighted.
+Your courtesy tickles them.
+They seem entertained.
+Your manners win a wink.
+They laugh along with you.
+Your politeness charms them.
+They answer playfully.
+Your manners earn a grin.
+They seem amused by your polish.
+Your courtesy wins their favour.
+They relax, laughing.
+
+[Tone:Polite:Lose:Arch:Jester]
+Your manners bore them to tears.
+They mock your stiff courtesy.
+Your politeness is too dull for them.
+They yawn at your formality.
+They mock your stiff manners.
+Your courtesy bores them stiff.
+Your politeness seems silly to them.
+They roll their eyes.
+Your manners make them snicker.
+They find your courtesy dull.
+Your polish earns a mocking bow.
+They mimic your tone.
+Your words feel pompous.
+They lose interest.
+Your manners seem ridiculous.
+They snort at your airs.
+Your courtesy falls flat.
+They laugh at you, not with you.
+Your formality kills their mood.
+They bow mockingly at your airs.
+Your stuffiness makes them groan.
+
+[Tone:Blunt:Win:Arch:Jester]
+Your bluntness makes them laugh.
+They enjoy your cheek.
+Your directness delights them.
+They grin at your nerve.
+They laugh at your bold words.
+Your bluntness amuses them.
+They grin, liking your cheek.
+Your directness tickles them.
+They cackle, delighted.
+Your frankness wins a laugh.
+They like your nerve.
+Your boldness entertains them.
+They answer just as cheekily.
+Your bluntness charms them.
+They seem amused.
+Your directness wins them.
+They laugh along.
+Your cheek earns a wink.
+They clap, delighted.
+Your boldness wins their favour.
+
+[Tone:Blunt:Lose:Arch:Jester]
+Your rough words fall flat with them.
+They don't find your tone funny.
+Your bluntness kills the joke.
+They stop smiling.
+Your rough words fall flat.
+They don't find you funny.
+Your bluntness kills their mood.
+They frown at your harshness.
+Your tone sours the joke.
+They stop laughing.
+Your words land badly.
+They look offended.
+Your bluntness bores them.
+They turn cold.
+Your harshness ruins the fun.
+They answer sharply.
+Your tone irritates them.
+They seem unamused.
+Your words sting them.
+They glare at you.
+
+[Tone:Polite:Win:Arch:Sage]
+Your measured words please them.
+They value your careful courtesy.
+Your manners show a thoughtful mind.
+They nod at your well-chosen words.
+They approve of your measured courtesy.
+Your manners show wisdom.
+They nod at your thoughtful words.
+Your politeness pleases them.
+They seem impressed by your restraint.
+Your courtesy earns their regard.
+They answer thoughtfully.
+Your manners suit a wise mind.
+They warm to your patience.
+Your words show respect.
+They seem gratified.
+Your courtesy wins their trust.
+They smile, pleased.
+Your manners earn their approval.
+They relax, attentive.
+Your politeness wins them.
+
+[Tone:Polite:Lose:Arch:Sage]
+Your courtesy seems empty to them.
+They want substance, not ceremony.
+Your manners strike them as hollow.
+They are unimpressed by your formality.
+They find your courtesy superficial.
+Your manners lack substance.
+They sigh at your empty words.
+Your politeness seems rehearsed.
+They want wisdom, not ceremony.
+Your courtesy bores them.
+They seem unimpressed.
+Your manners feel shallow.
+They lose interest.
+Your words lack depth.
+They frown at your flattery.
+Your polish seems vain.
+They look away, unmoved.
+Your courtesy rings hollow.
+They seem disappointed.
+Your manners feel empty.
+
+[Tone:Blunt:Win:Arch:Sage]
+Your plain truth earns their respect.
+They value clarity over ceremony.
+Your directness pleases their mind.
+They nod at your honest logic.
+They value your honest words.
+Your directness shows clarity.
+They nod at your candour.
+Your bluntness speaks truth.
+They appreciate plain wisdom.
+Your frankness pleases them.
+They trust your honest words.
+Your directness earns respect.
+They answer just as plainly.
+Your truthfulness wins them.
+They seem impressed.
+Your candour intrigues them.
+They relax at your honesty.
+Your plain words please them.
+They like a truthful mind.
+Your directness wins their regard.
+
+[Tone:Blunt:Lose:Arch:Sage]
+Your bluntness strikes them as crude.
+They find your tone unreasoned.
+Your harsh words lack thought.
+They dismiss your rough talk.
+Your bluntness seems foolish to them.
+They frown at your crude words.
+Your harshness shows little wisdom.
+They seem disappointed.
+Your tone offends them.
+They grow cold.
+Your words lack thought.
+They regard you coolly.
+Your bluntness seems rash.
+They sigh, unimpressed.
+Your harshness spoils the mood.
+They answer curtly.
+Your crude talk puts them off.
+They look disappointed.
+Your words land badly.
+They seem offended.

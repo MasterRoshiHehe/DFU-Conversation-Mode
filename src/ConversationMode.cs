@@ -1,0 +1,1482 @@
+// Conversation Mode for Daggerfall Unity 1.1.1
+// Oblivion-style talk: camera zooms toward the NPC, the NPC's world sprite is hidden,
+// and the talk window becomes a see-through overlay.
+//
+// Compatibility design: this mod never registers its own Talk window. It watches the UI stack
+// and works on whatever DaggerfallTalkWindow is open (vanilla, Advanced Dialogue's ADTalkWindow,
+// or any other subclass). Everything it changes is restored when the conversation ends.
+
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+using DaggerfallWorkshop;
+using DaggerfallWorkshop.Game;
+using DaggerfallWorkshop.Game.UserInterface;
+using DaggerfallWorkshop.Game.UserInterfaceWindows;
+using DaggerfallWorkshop.Game.Utility.ModSupport;
+using DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings;
+
+namespace ConversationMode
+{
+    public partial class ConversationModeMain : MonoBehaviour
+    {
+        const string LogTag = "[ConversationMode] ";
+        const float SwapStart = 0.8f;   // fraction of the zoom before the sprite/portrait cross-fade starts
+        public const string PortraitTag = "DynamicPortraitTarget";
+
+        static Mod mod;
+        public static ConversationModeMain Instance { get; private set; }
+
+        // ---------------- Settings ----------------
+        // Mode: 0 = Cinematic, 1 = Off (vanilla behaviour)
+        int mode = 0;
+        bool zoomEnabled = true;
+        float zoomFactor = 0.6f;     // target FOV = original FOV * zoomFactor
+        float zoomTime = 0.35f;      // seconds, unscaled
+        bool hideNpcSprite = true;
+        float maxHideDistance = 12f; // metres; never hide an NPC farther than this
+        bool hideHud = true;
+        bool skinEnabled = true;
+        float windowOpacity = 0.55f; // alpha multiplier for the window art
+        float backdropAlpha = 0.15f; // black tint behind the window art
+        bool hideShadowedLayer = true;
+        bool absorbServices = true;    // v0.44.0: General > ServicesInDialogue (was AbsorbServices, parked off in v0.39.6; new key so the new default applies)
+        bool absorbNpcMenus = false;  // v0.34.0: other mods' NPC menus (list pickers, button popups, boxes) become rows  // service popups (tavern, guild, shop) become rows in the conversation
+        bool alwaysTalk = true;      // NPCs who refuse to talk still open the window and brush you off
+        bool oneClickAsk = true;
+        bool portraitLighting = true;   // tint the portrait with the light at the NPC's spot
+        float lightingStrength = 0.85f;
+        bool talkingHidesUi = true;   // hide the dialogue UI while the NPC 'speaks' a new line
+        int talkingTime = 1;   // v0.19.11 Window > TalkingTime
+        int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
+        bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
+        public bool DebugLogOn { get { return debugLog; } }
+
+        // ---------------- Runtime state ----------------
+        DaggerfallTalkWindow activeWindow;
+        public DaggerfallTalkWindow ActiveTalkWindow { get { return activeWindow; } }
+        Camera zoomCamera;
+        float originalFov;
+        bool haveOriginalFov;
+        float fovFrom, fovTo, fovT = 1f;
+        bool restoringFov;
+        float focusBlendFrom, focusBlendTo;
+
+        readonly List<Renderer> hiddenRenderers = new List<Renderer>();
+        bool hudDisabledByUs;
+        readonly List<BaseScreenComponent> hiddenBackdrops = new List<BaseScreenComponent>();
+
+        readonly HashSet<Type> loggedTypes = new HashSet<Type>();
+        readonly Dictionary<DaggerfallTalkWindow, SkinRecord> skins = new Dictionary<DaggerfallTalkWindow, SkinRecord>();
+
+        class SkinRecord
+        {
+            public bool done;
+            public bool failed;
+            public int attempts;
+            public Panel mainPanel;
+            public Texture2D originalBackground;
+            public Texture2D skinnedBackground;
+            public Color originalBackColor;
+            public readonly List<KeyValuePair<Texture2D, Color32[]>> editedTextures = new List<KeyValuePair<Texture2D, Color32[]>>();
+            public readonly List<BaseScreenComponent> disabledComponents = new List<BaseScreenComponent>();
+            public ConversationLayout layout;
+        }
+
+        // Texture fields that hold the per-window button art (sampled from the background at Setup).
+        static readonly string[] ButtonTextureFields =
+        {
+            "textureTellMeAboutGrayedOut", "textureWhereIsGrayedOut",
+            "textureTellMeAboutHighlighted", "textureWhereIsHighlighted",
+            "textureCategoryLocationGrayedOut", "textureCategoryPersonGrayedOut",
+            "textureCategoryThingGrayedOut", "textureCategoryWorkGrayedOut",
+            "textureCategoryLocationHighlighted", "textureCategoryPersonHighlighted",
+            "textureCategoryThingHighlighted", "textureCategoryWorkHighlighted",
+        };
+
+        // ---------------- Mod entry ----------------
+        [Invoke(StateManager.StateTypes.Start, 0)]
+        public static void Init(InitParams initParams)
+        {
+            mod = initParams.Mod;
+            MouthOverlay.mod = mod;
+            VoiceClick.mod = mod;
+            mod.SaveDataInterface = new ImmersiveNames();
+            EyesUpHere.LoadLines(initParams.Mod);
+            AboutTalk.LoadLines(initParams.Mod);
+            ToneFeedback.LoadLines(initParams.Mod);
+            GlanceChecks.LoadLines(initParams.Mod);
+            IdleTalk.LoadLines(initParams.Mod);
+            Web.Load(initParams.Mod);          // v0.41.0 Web.txt (groups and tables every feature reads)
+            Archetypes.Load(initParams.Mod);   // v0.33.0
+            Tastes.Load(initParams.Mod);       // v0.34.1
+            FactionFeelings.Load(initParams.Mod);   // v0.35.2
+            SocialActs.Load(initParams.Mod);        // v0.37.0
+            ContextualResponses.Load(initParams.Mod);       // v0.40.0 ApologyReasons.txt
+            ContextualResponses.LoadLines(initParams.Mod);  // v0.40.0 ContextLines.txt + ArchContextLines.txt
+            Recognition.Load(initParams.Mod);               // v0.51.0 RecognitionLines.txt
+            GuildEnvy.Load(initParams.Mod);         // v0.38.0
+            LoadJoinLines(initParams.Mod);          // v0.38.3
+            Retaliation.LoadTable(initParams.Mod);
+            Retaliation.LoadSounds(initParams.Mod);
+            GameObject go = new GameObject("ConversationMode");
+            DontDestroyOnLoad(go);
+            ConversationModeMain main = go.AddComponent<ConversationModeMain>();
+            RefusalLines.Load(initParams.Mod);
+
+            try
+            {
+                mod.LoadSettingsCallback = main.LoadSettings;
+                mod.LoadSettings();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning(LogTag + "Settings not loaded, using defaults: " + e.Message);
+            }
+
+            // v0.32.7: patched from Update after Daggerfall.Harmony's start-up wipe (see HarmonyLoader.NotBeforeFrame).
+            HarmonyLoader.NotBeforeFrame = Time.frameCount + 2;
+
+            Instance = main;
+            mod.IsReady = true;
+            Debug.Log(LogTag + "Initialised.");
+        }
+
+        void LoadSettings(DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings settings, ModSettingsChange change)
+        {
+            mode = Get(() => settings.GetInt("General", "Mode"), mode);
+            hideHud = Get(() => settings.GetBool("General", "HideHUD"), hideHud);
+            debugLog = Get(() => settings.GetBool("General", "TesterLog"), debugLog);
+            zoomEnabled = Get(() => settings.GetBool("Camera", "Zoom"), zoomEnabled);
+            focusEnabled = Get(() => settings.GetBool("Camera", "PortraitFocus"), focusEnabled);
+            SkewEnabled = Get(() => settings.GetBool("Camera", "SkewPortraits"), SkewEnabled);
+            zoomFactor = Mathf.Clamp(Get(() => settings.GetFloat("Camera", "ZoomFactor"), zoomFactor), 0.2f, 1f);
+            zoomTime = Mathf.Max(0f, Get(() => settings.GetFloat("Camera", "ZoomTime"), zoomTime));
+            noPortraitZoom = Mathf.Clamp(Get(() => settings.GetFloat("Camera", "NoPortraitZoom"), noPortraitZoom), 0.2f, 1f);
+            hideNpcSprite = Get(() => settings.GetBool("NPC", "HideSprite"), hideNpcSprite);
+            ClickLowerEnabled = Get(() => settings.GetBool("NPC", "ClickLower"), ClickLowerEnabled);
+            maxHideDistance = Get(() => settings.GetFloat("NPC", "MaxHideDistance"), maxHideDistance);
+            skinEnabled = Get(() => settings.GetBool("Window", "SeeThrough"), skinEnabled);
+            windowOpacity = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "Opacity"), windowOpacity));
+            backdropAlpha = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "BackdropDarkness"), backdropAlpha));
+            hideShadowedLayer = Get(() => settings.GetBool("Window", "HideShadowedLayer"), hideShadowedLayer);
+            absorbServices = Get(() => settings.GetBool("General", "ServicesInDialogue"), absorbServices);
+            absorbNpcMenus = Get(() => settings.GetBool("General", "AbsorbNpcMenus"), absorbNpcMenus);
+            alwaysTalk = Get(() => settings.GetBool("General", "AlwaysTalk"), alwaysTalk);
+            RefusalLines.Enabled = Get(() => settings.GetBool("General", "CustomLines"), RefusalLines.Enabled);
+            RefusalLines.GreetingsEnabled = RefusalLines.Enabled;   // one global switch (user)
+            talkingHidesUi = Get(() => settings.GetBool("Window", "TalkingHidesUI"), talkingHidesUi);
+            talkingTime = Mathf.Clamp(Get(() => settings.GetInt("Window", "TalkingTime"), talkingTime), 0, 3);
+            portraitLighting = Get(() => settings.GetBool("Window", "PortraitLighting"), portraitLighting);
+            lightingStrength = Get(() => settings.GetFloat("Window", "LightingStrength"), lightingStrength);
+            InWorldPortrait.Enabled = Get(() => settings.GetBool("Window", "PortraitInWorld"), InWorldPortrait.Enabled);
+            InWorldPortrait.Shadows = Get(() => settings.GetBool("Window", "PortraitShadows"), InWorldPortrait.Shadows);
+            PrewarmEnabled = Get(() => settings.GetBool("Window", "Prewarm"), PrewarmEnabled);
+            TalkPatches.AbsorbMessageBoxes = Get(() => settings.GetBool("Window", "PopupsInConversation"), TalkPatches.AbsorbMessageBoxes);
+            ConversationLayout.MetaFeedOn = Get(() => settings.GetBool("Window", "MetaFeed"), ConversationLayout.MetaFeedOn);   // v0.42.1
+            ServiceIconsEnabled = Get(() => settings.GetBool("Window", "ServiceIcons"), ServiceIconsEnabled);
+            InWorldPortrait.BrightnessCap = Get(() => settings.GetFloat("Window", "PortraitBrightnessCap"), InWorldPortrait.BrightnessCap);
+            spriteFade = Get(() => settings.GetBool("Window", "SpriteFade"), spriteFade);
+            portraitFade = Get(() => settings.GetBool("Window", "PortraitFade"), portraitFade);
+            spriteFadeStart = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "SpriteFadeStart"), spriteFadeStart));
+            portraitFadeStart = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "PortraitFadeStart"), portraitFadeStart));
+            ConversationLayout.ShowDisposition = Get(() => settings.GetBool("Window", "ShowDisposition"), ConversationLayout.ShowDisposition);
+            NpcDisposition.Display = Get(() => settings.GetInt("Window", "DispositionDisplay"), NpcDisposition.Display);
+            ConversationLayout.CategoriesLeft = Get(() => settings.GetBool("Window", "CategoriesLeft"), ConversationLayout.CategoriesLeft);
+            ConversationLayout.ShortTopics = Get(() => settings.GetBool("Window", "ShortTopics"), ConversationLayout.ShortTopics);
+            ConversationLayout.SmartTopics = Get(() => settings.GetBool("Window", "SmartTopicList"), ConversationLayout.SmartTopics);
+            ConversationLayout.RememberCategory = Get(() => settings.GetBool("Window", "RememberCategory"), ConversationLayout.RememberCategory);
+            ConversationLayout.TopicRelevance = Get(() => settings.GetBool("Window", "TopicRelevance"), ConversationLayout.TopicRelevance);
+            noStreetPortraits = Get(() => settings.GetBool("Window", "NoStreetPortraits"), noStreetPortraits);
+            DpMood.Enabled = Get(() => settings.GetBool("Mood", "DialogueMood"), DpMood.Enabled);
+            noExteriorPortraits = Get(() => settings.GetBool("Window", "NoExteriorPortraits"), noExteriorPortraits);
+            LitPanel.ShowPortraits = Get(() => settings.GetBool("Window", "ShowPortrait"), LitPanel.ShowPortraits);
+            slideMode = Get(() => settings.GetInt("Window", "SlidePortrait"), slideMode);
+            LitPanel.HideSmall = Get(() => settings.GetBool("Window", "HideSmallPortraits"), LitPanel.HideSmall);
+            ConversationLayout.EdgeScan = Get(() => settings.GetBool("Window", "PortraitEdgeScan"), ConversationLayout.EdgeScan);
+            ConversationLayout.SolidEdgeFit = Mathf.Clamp(Get(() => settings.GetInt("Window", "SolidEdgeFit"), ConversationLayout.SolidEdgeFit), 0, 2);
+            questsInConversation = Get(() => settings.GetBool("General", "QuestsInConversation"), questsInConversation);
+            oneClickAsk = Get(() => settings.GetBool("Window", "OneClickAsk"), oneClickAsk);
+            ConversationLayout.FontChoice = Get(() => settings.GetInt("Text", "Font"), ConversationLayout.FontChoice);
+            ConversationLayout.FontSize = Mathf.Clamp(Get(() => settings.GetFloat("Text", "FontSize"), ConversationLayout.FontSize), 0.6f, 1.6f);
+            Retaliation.SilentEnabled = Get(() => settings.GetBool("Immersive", "SilentTreatment"), Retaliation.SilentEnabled);
+            Retaliation.DemandEnabled = Get(() => settings.GetBool("Immersive", "DemandChoice"), Retaliation.DemandEnabled);
+            Recognition.Enabled = Get(() => settings.GetBool("Immersive", "Recognition"), Recognition.Enabled);
+            AboutTalk.Enabled = Get(() => settings.GetBool("Immersive", "AskAboutThem"), AboutTalk.Enabled);
+            NpcDisposition.SharedEnabled = Get(() => settings.GetBool("Immersive", "SharedDisposition"), NpcDisposition.SharedEnabled);
+            NpcDisposition.ShakeOnLoss = Get(() => settings.GetBool("Immersive", "OpinionShake"), NpcDisposition.ShakeOnLoss);
+            Retaliation.DodgePulseEnabled = Get(() => settings.GetBool("Immersive", "DodgePulse"), Retaliation.DodgePulseEnabled);
+            AboutTalk.ShowKnown = Get(() => settings.GetBool("Immersive", "ShowKnownInfo"), AboutTalk.ShowKnown);
+            TypedLabel.TypingOn = Get(() => settings.GetBool("Text", "TypedSpeech"), TypedLabel.TypingOn);
+            MouthOverlay.Enabled = Get(() => settings.GetBool("Text", "LipSync"), MouthOverlay.Enabled);
+            VoiceClick.Mode = Mathf.Clamp(Get(() => settings.GetInt("Text", "Voice"), VoiceClick.Mode), 0, 2);   // v0.45.0: Off / Generic / Race specific
+            VoiceClick.Enabled = VoiceClick.Mode > 0;
+            RaceBarks.Nya = Get(() => settings.GetBool("Text", "NyaVoices"), RaceBarks.Nya);   // v0.48.3
+            VoiceClick.Volume = Get(() => settings.GetFloat("Text", "VoiceVolume"), VoiceClick.Volume);
+            TypedLabel.Speed = Mathf.Clamp(Get(() => settings.GetFloat("Text", "TypingSpeed"), TypedLabel.Speed), 0.5f, 2.5f);
+            Social.Enabled = Get(() => settings.GetBool("Immersive", "ImmersiveMode"), Social.Enabled);
+            ImmersiveNames.HideNames = Get(() => settings.GetBool("Immersive", "HideNames"), ImmersiveNames.HideNames);
+            EyesUpHere.Enabled = Get(() => settings.GetBool("Immersive", "EyesUpHere"), EyesUpHere.Enabled);
+            ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "ContextualResponses"), ContextualResponses.Enabled);
+            ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "SecondChances"), ContextualResponses.Enabled);   // v0.50.4 (user): the feature is called "Second chances"; old key still read
+            Retaliation.Enabled = Get(() => settings.GetBool("Immersive", "Retaliation"), Retaliation.Enabled);
+            Retaliation.DismissEnabled = Get(() => settings.GetBool("Immersive", "Dismiss"), Retaliation.DismissEnabled);
+            Retaliation.MaxRuthless = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "MaxRuthlessness"), Retaliation.MaxRuthless), 0, 3);
+            Retaliation.Deadly = Get(() => settings.GetBool("Immersive", "DeadlyRetaliation"), Retaliation.Deadly);
+            Retaliation.TempleMode = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "TempleBehaviour"), Retaliation.TempleMode), 0, 1);
+            Retaliation.HitStyle = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "HitStyle"), Retaliation.HitStyle), 0, 2);
+            ToneFeedback.Mode = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "SkillFeedback"), ToneFeedback.Mode), 0, 2);
+            GlanceChecks.Enabled = Get(() => settings.GetBool("Immersive", "GlanceChecks"), GlanceChecks.Enabled);
+            GlanceChecks.IntelligenceGate = Get(() => settings.GetBool("Immersive", "IntelligenceGate"), GlanceChecks.IntelligenceGate);
+            GlanceChecks.RaceAffinity = Get(() => settings.GetBool("Immersive", "RaceAffinity"), GlanceChecks.RaceAffinity);
+            IdleTalk.Enabled = Get(() => settings.GetBool("Immersive", "IdleComments"), IdleTalk.Enabled);
+            Archetypes.Enabled = Get(() => settings.GetBool("Immersive", "Archetypes"), Archetypes.Enabled);
+            Tastes.Enabled = Get(() => settings.GetBool("Immersive", "TasteRemarks"), Tastes.Enabled);
+            GuildKnowledge.Enabled = Get(() => settings.GetBool("Immersive", "GuildSecrecy"), GuildKnowledge.Enabled);
+            FactionFeelings.Enabled = Get(() => settings.GetBool("Immersive", "FactionFeelings"), FactionFeelings.Enabled);
+            GuildEnvy.Enabled = Get(() => settings.GetBool("Immersive", "GuildEnvy"), GuildEnvy.Enabled);
+            // v0.39.12: Persuade setting removed with the minigame (SocialActs.PersuadeMenu keeps the code dormant).
+            SocialActs.BribeOn = Get(() => settings.GetBool("Immersive", "Bribe"), SocialActs.BribeOn);
+            SocialActs.IntimidateOn = Get(() => settings.GetBool("Immersive", "Intimidate"), SocialActs.IntimidateOn);
+            IdleTalk.Delay = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "IdleDelay"), IdleTalk.Delay), 5f, 120f);
+            IdleTalk.StageGap = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "IdleStageGap"), IdleTalk.StageGap), 5f, 120f);
+            EyesUpHere.LewdLines = Get(() => settings.GetBool("Immersive", "LewdLines"), EyesUpHere.LewdLines);
+
+            // Turned on from the in-game settings window: patch now (turning it off is handled by the patch itself).
+            if ((alwaysTalk || RefusalLines.Enabled || RefusalLines.GreetingsEnabled || Social.Enabled) && Instance != null)
+                HarmonyLoader.ApplyPatches();
+
+            // Skins are rebuilt with the new values on the next conversation.
+            RestoreAllSkins();
+            Log("Settings loaded: mode={0} zoom={1}x{2} opacity={3}", mode, zoomEnabled, zoomFactor, windowOpacity);
+        }
+
+        static T Get<T>(Func<T> getter, T fallback)
+        {
+            try { return getter(); }
+            catch { return fallback; }
+        }
+
+        // ---------------- Main loop ----------------
+        // LateUpdate: the talk window's lazy Setup() runs in DaggerfallUI.Update, and the UI is drawn
+        // in OnGUI, so changes made here are in place before the first frame is drawn.
+        void LateUpdate()
+        {
+            try
+            {
+                Tick();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(LogTag + "Error, restoring everything: " + e);
+                EndConversation();
+            }
+        }
+
+        // v0.22.6 (user: lag spikes on open/close): every slow frame in the first seconds after a conversation
+        // opens or closes is logged with what the mod spent in it, to find the cause.
+        float hitchWatchUntil = -1f, hitchFrom;
+        string hitchWhat;
+        static readonly System.Diagnostics.Stopwatch tickWatch = new System.Diagnostics.Stopwatch();
+        static string lastSteps;
+
+        void WatchHitches(string what)
+        {
+            if (!debugLog) return;   // v0.48.4: diagnostics only with the tester log on
+            hitchWhat = what;
+            hitchFrom = Time.realtimeSinceStartup;
+            hitchWatchUntil = hitchFrom + 3f;
+        }
+
+        void CheckHitch(double tickMs)
+        {
+            if (hitchWatchUntil < 0f) return;
+            if (Time.realtimeSinceStartup > hitchWatchUntil) { hitchWatchUntil = -1f; return; }
+            float dt = Time.unscaledDeltaTime * 1000f;
+            if (dt > 70f || tickMs > 15.0)
+                Debug.Log(string.Format(LogTag + "Slow frame {0:0} ms ({1} +{2:0.00} s), Conversation Mode used {3:0.0} ms{4}.",
+                    dt, hitchWhat, Time.realtimeSinceStartup - hitchFrom, tickMs, lastSteps != null ? " [" + lastSteps + "]" : ""));
+            lastSteps = null;
+        }
+
+        static void Step(System.Diagnostics.Stopwatch sw, ref string steps, string name)
+        {
+            double ms = sw.Elapsed.TotalMilliseconds;
+            // v0.32.4: breadcrumbs for freeze reports (the last line in Player.log shows where it stopped)
+            if (Instance != null && Instance.debugLog) Debug.Log("[ConversationMode] [Test] open step done: " + name);
+            if (ms > 2.0) steps = (steps == null ? "" : steps + ", ") + name + " " + ms.ToString("0.0");
+            sw.Reset(); sw.Start();
+        }
+
+        void Tick()
+        {
+            tickWatch.Reset(); tickWatch.Start();
+            try { TickCore(); }
+            finally
+            {
+                tickWatch.Stop();
+                CheckHitch(tickWatch.Elapsed.TotalMilliseconds);
+            }
+        }
+
+        float coinCheckUntil = -1f;
+        int lastGold = -1;
+
+        void TickCore()
+        {
+            if (npcRestorePending && (slideOutTex.Count == 0 || slideOutT >= SpriteReturnAt || Time.realtimeSinceStartup > npcRestoreDeadline))
+                FinishPendingRestore();
+            if (DaggerfallUI.Instance == null)
+                return;
+            IUserInterfaceManager ui = DaggerfallUI.UIManager;
+            if (activeWindow == null && pendingHudRestore.Count > 0)
+                RestorePendingHud(HudRestorePerFrame);
+            if (ui == null)
+                return;
+
+            if ((absorbServices || absorbNpcMenus) && mode == 0)
+                TickServices(ui);
+            if (questsInConversation && mode == 0)
+                TickQuestOffers(ui);
+
+            if (activeWindow == null)
+            {
+                SyncDpClickSetting();   // DP decides Lower/Upper from the click at the next activation
+                if (!HarmonyLoader.Applied && (alwaysTalk || RefusalLines.Enabled || RefusalLines.GreetingsEnabled || Social.Enabled))
+                    HarmonyLoader.ApplyPatches();   // Harmony may only become available after another mod loads it
+                DaggerfallTalkWindow top = ui.TopWindow as DaggerfallTalkWindow;
+                if (top != null && mode == 0)
+                    BeginConversation(top);
+            }
+            else if (!ui.ContainsWindow(activeWindow) || mode != 0)
+            {
+                // Watchdog: talk window closed by any path (Goodbye, Esc, death, load, exception).
+                EndConversation();
+            }
+
+            if (activeWindow != null)
+            {
+                ImmersiveNames.ApplyToWindow(activeWindow);   // before the layout copies the name into the history
+                if (!socialStarted)
+                {
+                    socialStarted = true;
+                    if (debugLog) Debug.Log("[ConversationMode] [Test] open step done: names applied, talk start next");
+                    Social.TalkStart(this);
+                    TesterTalkStart();
+                }
+                if (skinEnabled)
+                    TrySkin(activeWindow);
+                // Cross-fade while zooming: sprite out, portrait in.
+                if (npcSwapPending)
+                {
+                    // Swap only in the last part of the zoom, so it reads as the NPC coming into focus.
+                    float start = Mathf.Clamp(Mathf.Min(spriteFadeStart, 1f - 0.12f / swapDuration), 0f, 0.99f);   // at least ~0.12 s of fade
+                    // The light is read on the first frame of the zoom, before the portrait shows;
+                    // the sprite keeps its own material until its fade starts.
+                    float measureAt = 0f;   // first frame: the portrait is not drawn yet, so it can't spoil the reading
+                    // A per-portrait slide delay holds the slide (and the sprite fade at its end) after the talk opens.
+                    bool delayed = (slideIn && Time.unscaledTime - talkOpenedAt < npcSlideDelay) || OfferSettingUp;
+                    if (!delayed)
+                        swapT = Mathf.Min(1f, swapT + Time.unscaledDeltaTime / swapDuration);
+                    // v0.46.6 (user: portraitless NPCs faded out and back in): while the portrait check is still deciding
+                    // (missing / too small / vanilla face, up to 0.75 s) the sprite fade is held, so an NPC that ends up
+                    // without a portrait never loses its sprite.
+                    if (PortraitCheckPending && swapT > start) swapT = start;
+                    if (swapStage < 2 && swapT >= measureAt)
+                    {
+                        swapT = measureAt;   // hold until the sprite's light has been read
+                        if (swapStage == 0)
+                        {
+                            swapStage = 1;
+                            StartCoroutine(MeasureLight(conversationSerial));
+                        }
+                    }
+                    if (swapStage == 2 && swapT >= start)
+                    {
+                        swapStage = 3;
+                        if (hideNpcSprite && LitPanel.Visible && spriteFade && !spriteHiddenEarly)
+                            StartSpriteFade();
+                    }
+                    float k = Mathf.Clamp01((swapT - start) / (1f - start));
+                    float a = k * k * (3f - 2f * k);
+                    float sp = Mathf.Clamp01(swapT);
+                    ConversationLayout.SlideFraction = slideIn ? 1f - sp * sp * (3f - 2f * sp) : 0f;
+                    // Portrait: sliding ones are opaque; others fade in over the whole zoom. The sprite only
+                    // fades out in the last part (a).
+                    LitPanel.Alpha = swapStage < 2 ? 0f : slideIn ? 1f
+                        : portraitFade ? PortraitFadeAlpha(sp)
+                        : (swapT >= 1f ? 1f : 0f);   // no fade: the portrait appears when the zoom ends
+                    SetSpriteAlpha(1f - a);
+                    if (swapT >= 1f)
+                    {
+                        npcSwapPending = false;
+                        EndSpriteFade();
+                        // v0.23.14: hide first, THEN tell the social rules: a bust right at the opening starts the
+                        // eyes-up pan, which brings the hidden sprite back for the move (was invisible during it).
+                        if (hideNpcSprite && LitPanel.Visible)
+                            HideNpc();
+                        Social.PortraitShown();
+                        diagAt = Time.unscaledTime + 1.0f;
+                    }
+                }
+                KeepNpcHidden();
+                HideScreenDimmers();
+                if (portraitLighting && npcLightPos.HasValue && !InWorldPortrait.Ready)   // v0.21.3: in-world portraits are lit by the scene; the tint is unused there
+                {
+                    PortraitLighting.Update(npcLightPos.Value, lightingStrength, lightSnap);
+                    lightSnap = false;
+                }
+                else
+                    LitPanel.Tint = Color.white;
+                if (hideHud)
+                    HideHudMods(false);
+            }
+
+            UpdateFov();
+            if (activeWindow != null)
+            {
+                TickEyesUp();
+                TickRefocusWatch();
+                TickBustSequence();
+                TickSpeechQueue();
+                TickResponses();   // v0.40.0
+                TickIdle();
+                TickDodgePulse();
+                VoiceClick.Tick();
+                TickFollowCursor();
+                TickWalkOut();
+                TickLowerCheck();
+            }
+            UpdateLookShift();
+            HookTransitions();
+            TickPrewarm();
+            if (diagAt > 0f && Time.unscaledTime >= diagAt)
+            {
+                diagAt = -1f;
+                if (activeWindow != null && LitPanel.Visible)
+                    Debug.Log(LogTag + "Portrait state: " + InWorldPortrait.DiagState() + string.Format(", panel alpha {0:0.00}", LitPanel.Alpha));
+            }
+            TickEject();
+            // v0.39.1 (user: a quest bet took gold without a sound): any change to the player's gold while talking (and
+            // for 2 s after, while quest lines finish) plays the coin sound. Only checked during conversations.
+            if (activeWindow != null || slideOutT < 1f)
+                coinCheckUntil = Time.realtimeSinceStartup + 2f;
+            if (Time.realtimeSinceStartup < coinCheckUntil)
+            {
+                int gold = GameManager.Instance != null && GameManager.Instance.PlayerEntity != null ? GameManager.Instance.PlayerEntity.GoldPieces : -1;
+                if (lastGold >= 0 && gold >= 0 && gold != lastGold) SocialActs.Coin();
+                lastGold = gold;
+            }
+            else lastGold = -1;
+            Retaliation.TickArrest(activeWindow != null || slideOutT < 1f);
+            System.Diagnostics.Stopwatch rw = System.Diagnostics.Stopwatch.StartNew();
+            InWorldPortrait.RenderNow(this);
+            double rms = rw.Elapsed.TotalMilliseconds;
+            if (rms > 3.0) lastSteps = (lastSteps == null ? "" : lastSteps + ", ") + "portrait render " + rms.ToString("0.0");
+        }
+
+        // ---------------- Portrait lighting ----------------
+        Vector3? npcLightPos;
+        bool npcSwapPending;
+        bool spriteHiddenEarly;   // slide-in: sprite hidden at the click, so no light reading / fade from it
+        int swapStage;            // 0 zooming, 1 reading the sprite's light, 2 light read, 3 cross-fading
+        int conversationSerial;
+        float diagAt = -1f;   // v0.20.11: one state line per conversation, 1 s after the portrait should show
+        bool transitionHooked;
+
+        void HookTransitions()
+        {
+            if (transitionHooked) return;
+            transitionHooked = true;
+            PlayerEnterExit.OnTransitionInterior += e => { InWorldPortrait.HardReset("entered a building"); SchedulePrewarm("entered a building"); };
+            PlayerEnterExit.OnTransitionExterior += e => { InWorldPortrait.HardReset("went outside"); SchedulePrewarm("went outside"); };
+            PlayerEnterExit.OnTransitionDungeonInterior += e => { InWorldPortrait.HardReset("entered a dungeon"); SchedulePrewarm("entered a dungeon"); };
+            PlayerEnterExit.OnTransitionDungeonExterior += e => { InWorldPortrait.HardReset("left a dungeon"); SchedulePrewarm("left a dungeon"); };
+        }
+
+        // Right before the cross-fade, the sprite is still drawn by the game's own shader, with every light,
+        // shadow and post effect (Visual Overhaul etc.) applied. Read that frame back and compare it with
+        // the sprite's texture: the ratio is exactly how the scene lights this NPC.
+        System.Collections.IEnumerator MeasureLight(int serial)
+        {
+            yield return new WaitForEndOfFrame();
+            if (serial != conversationSerial || activeWindow == null)
+                yield break;
+            if (spriteHiddenEarly)
+            {
+                swapStage = 2;
+                yield break;
+            }
+            try
+            {
+                if (portraitLighting && !InWorldPortrait.Ready)   // in-world portraits are lit by the scene itself
+                {
+                    Color m = Color.white;
+                    GameObject target = NpcObject();
+                    Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
+                    bool posed = PushLevelPose(cam);   // read with the view that was rendered
+                    bool ok = target != null && cam != null && PortraitLighting.MeasureSprite(target, cam, out m);
+                    if (posed)
+                        PopLevelPose(cam);
+                    if (ok)
+                    {
+                        PortraitLighting.SetMeasured(m);
+                        Debug.Log(string.Format(LogTag + "Portrait light read from the sprite: {0:0.00} {1:0.00} {2:0.00}", m.r, m.g, m.b));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning(LogTag + "Sprite light reading failed: " + ex.Message);
+            }
+            swapStage = 2;
+        }
+
+        // ---------------- Portrait slide ----------------
+        float talkOpenedAt;
+        bool noStreetPortraits = false;
+        float noPortraitZoom = 0.4f;   // FOV fraction for NPCs shown without a portrait (1 = no zoom)
+        bool noExteriorPortraits = true;   // v0.12.12: no portrait for any NPC outdoors (NPCFR does not cover exteriors yet)
+        bool spriteFade = true, portraitFade = true;   // off: the sprite is swapped for the portrait at the end of the zoom
+        float spriteFadeStart = SwapStart, portraitFadeStart = 0f;   // fraction of the zoom when each fade begins
+        int slideMode;   // 0 per NPC (PortraitFocus "SlideIn"), 1 always, 2 never
+        bool slideIn { get { return slideMode == 1 || (slideMode == 0 && npcSlideIn); } }
+        readonly List<Texture2D> slideOutTex = new List<Texture2D>();
+        Rect slideOutRect;
+        Color slideOutTint;
+        float slideOutT = 1f, slideOutDuration = 0.35f;
+
+        float PortraitFadeAlpha(float zoom)
+        {
+            float st = Mathf.Min(portraitFadeStart, 1f - 0.12f / Mathf.Max(0.13f, swapDuration));
+            float k = st >= 0.999f ? (zoom >= 1f ? 1f : 0f) : Mathf.Clamp01((zoom - st) / (1f - st));
+            return k * k * (3f - 2f * k);
+        }
+
+        void StartSlideOut(ConversationLayout layout)
+        {
+            slideOutTex.Clear();
+            if (!slideIn || !LitPanel.Visible || layout == null || !layout.CapturePortrait(out slideOutRect, slideOutTex) || slideOutTex.Count == 0)
+                return;
+            slideOutTint = LitPanel.Tint;
+            slideOutT = 0f;
+            slideOutDuration = zoomEnabled && zoomTime > 0.05f ? zoomTime : 0.3f;
+        }
+
+        // The talk window is gone by now, so the portrait's last frame is drawn here while it slides down.
+        void OnGUI()
+        {
+            if (slideOutT >= 1f || slideOutTex.Count == 0 || Event.current.type != EventType.Repaint)
+                return;
+            slideOutT = Mathf.Min(1f, slideOutT + Time.unscaledDeltaTime / slideOutDuration);
+            if (slideOutT >= SpriteReturnAt)
+                FinishPendingRestore(); // sprite comes back while the slide-out finishes
+            float s = slideOutT * slideOutT * (3f - 2f * slideOutT);
+            Rect r = slideOutRect;
+            r.y += s * (Screen.height - r.y);
+            GUI.depth = 1;
+            Color old = GUI.color;
+            GUI.color = new Color(slideOutTint.r, slideOutTint.g, slideOutTint.b, 1f);
+            foreach (Texture2D t in slideOutTex)
+                if (t != null)
+                {
+                    if (InWorldPortrait.Ready)
+                        InWorldPortrait.Submit(t, r, t, 1f);
+                    else
+                        GUI.DrawTexture(r, t, ScaleMode.StretchToFill, true);
+                }
+            GUI.color = old;
+            if (slideOutT >= 1f)
+            {
+                slideOutTex.Clear();
+                FinishPendingRestore();
+            }
+        }
+
+        bool npcRestorePending;
+        const float SpriteReturnAt = 0.7f; // share of the slide-out after which the NPC sprite shows again
+        float npcRestoreDeadline;
+
+        void FinishPendingRestore()
+        {
+            if (!npcRestorePending)
+                return;
+            npcRestorePending = false;
+            RestoreNpc();
+        }
+        bool lightSnap;
+
+        // Centre of the NPC's sprite (the renderers are hidden later, their bounds stay valid now).
+        Vector3? FindNpcLightPosition()
+        {
+            TalkManager tm = TalkManager.Instance;
+            if (tm == null)
+                return null;
+            GameObject target = null;
+            if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null)
+                target = tm.StaticNPC.gameObject;
+            else if (tm.CurrentNPCType == TalkManager.NPCType.Mobile && tm.MobileNPC != null)
+                target = tm.MobileNPC.Asset != null ? tm.MobileNPC.Asset.gameObject : tm.MobileNPC.gameObject;
+            if (target == null)
+                return null;
+            Renderer r = target.GetComponentInChildren<Renderer>();
+            return r != null ? r.bounds.center : target.transform.position + Vector3.up;
+        }
+
+        // ---------------- Look aside (History) ----------------
+        // While History is open the portrait slides right; the view pans the same distance by shifting the
+        // camera's projection, so it reads as the player glancing aside rather than the NPC moving.
+        public static float LookShiftPixels;
+
+        // Where the 3D view is drawn on screen, in GUI pixels (top-left origin): the whole screen, or the
+        // pillarboxed area when retro mode's aspect correction is on (DaggerfallUI.CustomScreenRect).
+        public static Rect ViewRect()
+        {
+            if (DaggerfallUI.Instance != null && DaggerfallUI.Instance.CustomScreenRect.HasValue)
+                return DaggerfallUI.Instance.CustomScreenRect.Value;
+            return new Rect(0, 0, Screen.width, Screen.height);
+        }
+
+        // The main camera's aspect (retro mode renders to a 320x200 / 640x400 texture whatever the view).
+        public static float CameraAspect(Rect view)
+        {
+            Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
+            if (cam != null && cam.aspect > 0.01f)
+                return cam.aspect;
+            return view.height > 0f ? view.width / view.height : 1f;
+        }
+        Camera shiftedCamera;
+        bool cameraShifted;
+
+        void UpdateLookShift()
+        {
+            Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
+            float px = activeWindow != null ? LookShiftPixels : 0f;
+            float fb = focusActive ? focusBlend : 0f;
+            if (cam == null || (Mathf.Abs(px) < 0.5f && fb < 0.001f) || Screen.width <= 0)
+            {
+                ClearLookShift();
+                return;
+            }
+            if (shiftedCamera != null && shiftedCamera != cam)
+                ClearLookShift();
+            cam.ResetProjectionMatrix();   // picks up the current (zoomed) field of view
+            Matrix4x4 pm = cam.projectionMatrix;
+            Rect view = ViewRect();
+            pm.m02 -= 2f * px / Mathf.Max(1f, view.width);
+            if (fb > 0f)
+            {
+                // Aim at the portrait spot: move its projection to the screen centre.
+                pm.m02 += (pm.m00 * focusTx + focusExtraM02) * fb;
+                pm.m12 += (pm.m11 * focusTy + focusExtraM12) * fb;
+            }
+            cam.projectionMatrix = pm;
+            shiftedCamera = cam;
+            cameraShifted = true;
+        }
+
+        void ClearLookShift()
+        {
+            if (!cameraShifted)
+                return;
+            if (shiftedCamera != null)
+                shiftedCamera.ResetProjectionMatrix();
+            shiftedCamera = null;
+            cameraShifted = false;
+        }
+
+        void BeginConversation(DaggerfallTalkWindow window)
+        {
+            WatchHitches("open");
+            System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+            string steps = null;
+            FinishPendingRestore();
+            activeWindow = window;
+            SkinRecord existing;
+            if (skins.TryGetValue(window, out existing) && existing.layout != null)
+                existing.layout.OnConversationStart();
+            if (servicePopup != null)
+                OnTalkOpenedOverService();
+
+            Type t = window.GetType();
+            if (loggedTypes.Add(t))
+                Debug.Log(LogTag + "Talk window type: " + t.FullName + (t == typeof(DaggerfallTalkWindow) ? " (vanilla)" : " (subclass)"));
+
+            // Zoom starts after the push, so DynamicPortraits has already chosen its _Low variant.
+            // Street NPCs (people walking around towns) can go without a portrait: the sprite stays instead.
+            TalkManager tmNow = TalkManager.Instance;
+            bool outdoors = GameManager.Instance != null && GameManager.Instance.PlayerEnterExit != null && !GameManager.Instance.PlayerEnterExit.IsPlayerInside;
+            LitPanel.HideForThisTalk = (noStreetPortraits && tmNow != null && tmNow.CurrentNPCType == TalkManager.NPCType.Mobile)
+                                       || (noExteriorPortraits && outdoors);
+            CheckPortrait(window);   // v0.19.2: missing / vanilla / non-Lower portraits
+            Step(sw, ref steps, "start");
+            npcSlideIn = false;
+            npcSlideDelay = 0f;
+            talkOpenedAt = Time.unscaledTime;
+            focusAngle = 0;
+            focusView = 0;
+            LitPanel.SkewMap = null;
+            ConversationLayout.PortraitAnchor = 0;
+            ConversationLayout.AnchorCut = 0.25f;
+            ConversationLayout.DynamicLeft = 0f;
+            ConversationLayout.DynamicTop = 0f;
+            {
+                GameObject npcGo = NpcObject();
+                Vector3? c = FindNpcLightPosition();
+                InWorldPortrait.Begin(npcGo, c.HasValue ? c.Value : (npcGo != null ? npcGo.transform.position + Vector3.up : Vector3.zero));
+            }
+            Step(sw, ref steps, "portrait");
+            EnsureCameraHooks();
+            if (zoomEnabled)
+                StartZoomIn();
+            Step(sw, ref steps, "zoom");
+
+            npcLightPos = FindNpcLightPosition();
+            PortraitLighting.Reset();
+            lightSnap = true;
+
+            // The sprite stays until the zoom-in has finished; then it is swapped for the portrait.
+            npcSwapPending = true;
+            LitPanel.Alpha = 0f;
+            swapT = 0f;
+            swapDuration = zoomEnabled && zoomTime > 0.05f ? zoomTime : 0.3f;
+            swapStage = 0;
+            conversationSerial++;
+            InWorldPortrait.ConversationSerial = conversationSerial;
+            // Sliding portraits: the sprite goes the moment the NPC is clicked (the portrait rises in its place).
+            spriteHiddenEarly = false;
+            if (slideIn && hideNpcSprite && LitPanel.Visible && !PortraitCheckPending)
+            {
+                HideNpc();
+                spriteHiddenEarly = true;
+            }
+
+            if (hideHud)
+                HideHudMods(true);
+            Step(sw, ref steps, "hide HUD");
+
+            if (hideHud && DaggerfallUI.Instance.DaggerfallHUD != null && DaggerfallUI.Instance.DaggerfallHUD.Enabled)
+            {
+                DaggerfallUI.Instance.DaggerfallHUD.Enabled = false;
+                hudDisabledByUs = true;
+            }
+            lastSteps = steps;
+            if (debugLog) Debug.Log("[ConversationMode] [Test] open step done: begin finished");
+        }
+
+        // Other mods that darken the screen behind every UI window (UI Backdrop adds a full-screen panel
+        // to the top window's ParentPanel). The conversation should show the world, so hide them while talking.
+        void HideScreenDimmers()
+        {
+            HideScreenDimmers(activeWindow.ParentPanel);
+            if (servicePopup != null)
+                HideScreenDimmers(servicePopup.ParentPanel);
+        }
+
+        void HideScreenDimmers(Panel parent)
+        {
+            if (parent == null)
+                return;
+            foreach (BaseScreenComponent c in parent.Components)
+            {
+                if (c == null || !c.Enabled || c.Name == null)
+                    continue;
+                if (c.Name == "UIBackdropMod.BackdropPanel")
+                {
+                    c.Enabled = false;
+                    if (!hiddenBackdrops.Contains(c))
+                        hiddenBackdrops.Add(c);
+                    Log("Hid screen dimmer '{0}'.", c.Name);
+                }
+            }
+        }
+
+        bool socialStarted;
+
+        void EndConversation()
+        {
+            WatchHitches("close");
+            System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+            string steps = null;
+            TesterTalkEnd();
+            Social.TalkEnd();
+            Step(sw, ref steps, "social");
+            socialStarted = false;
+            lastLowerTags = null;
+            walkOutAt = -1f;
+            FlushBustSequence();
+            ClearSpeechQueue();
+            EndDodgePulse();
+            ResetEyesUp();
+            StartSlideOut(CurrentLayout());
+            LitPanel.SkewMap = null;
+            InWorldPortrait.SkewWorld = null;
+            ConversationLayout.SlideFraction = 0f;
+            ResolveOfferOnEnd();
+            foreach (BaseScreenComponent c in hiddenBackdrops)
+                if (c != null) c.Enabled = true;
+            hiddenBackdrops.Clear();
+            activeWindow = null;
+            Refused = false;
+            npcSwapPending = false;
+            EndSpriteFade();
+            LitPanel.Alpha = 1f;
+            Step(sw, ref steps, "misc");
+            RestoreHudMods();
+            Step(sw, ref steps, "restore HUD");
+            // Sliding portraits: the sprite comes back only once the portrait has slid out (v0.11.20).
+            if (slideOutT < 1f && slideOutTex.Count > 0)
+            {
+                npcRestorePending = true;
+                npcRestoreDeadline = Time.realtimeSinceStartup + slideOutDuration + 1f;
+            }
+            else
+                RestoreNpc();
+            if (hudDisabledByUs)
+            {
+                if (DaggerfallUI.Instance != null && DaggerfallUI.Instance.DaggerfallHUD != null)
+                    DaggerfallUI.Instance.DaggerfallHUD.Enabled = true;
+                hudDisabledByUs = false;
+            }
+            StartZoomOut();
+            Step(sw, ref steps, "npc/zoom");
+            lastSteps = steps;
+        }
+
+        // ---------------- HUD mods ----------------
+        // HUD mods (minimaps, compasses, custom bars) mostly draw with Unity UI canvases or extra cameras,
+        // outside DaggerfallHUD. Hide every active canvas and every on-screen overlay camera while talking.
+        readonly List<Behaviour> hiddenHudBehaviours = new List<Behaviour>();
+        static Type canvasType;
+        static PropertyInfo canvasIsRoot;
+        float nextHudScan;
+        // v0.21.3: whether a component type draws with OnGUI and should be hidden, decided once per type (the scan
+        // runs twice a second over every MonoBehaviour in the scene while talking).
+        static readonly Dictionary<Type, bool> onGuiHide = new Dictionary<Type, bool>();
+
+        void HideHudMods(bool log)
+        {
+            // Rescan a few times a second in case a mod re-enables or creates its UI.
+            if (!log && Time.unscaledTime < nextHudScan)
+                return;
+            nextHudScan = Time.unscaledTime + 0.5f;
+            HideOnGuiMods(log);
+
+            if (canvasType == null)
+                canvasType = Type.GetType("UnityEngine.Canvas, UnityEngine.UIModule");
+            if (canvasType != null)
+            {
+                foreach (UnityEngine.Object o in FindObjectsOfType(canvasType))
+                {
+                    Behaviour b = o as Behaviour;
+                    if (b == null || !b.enabled || !b.gameObject.activeInHierarchy)
+                        continue;
+                    // Only root canvases; nested ones go with their root.
+                    if (canvasIsRoot == null)
+                        canvasIsRoot = canvasType.GetProperty("isRootCanvas");
+                    PropertyInfo isRoot = canvasIsRoot;
+                    if (isRoot != null && !(bool)isRoot.GetValue(b, null))
+                        continue;
+                    b.enabled = false;
+                    hiddenHudBehaviours.Add(b);
+                    if (hidLogged.Add("canvas|" + b.gameObject.name))
+                        Debug.Log(LogTag + "Hid HUD canvas '" + b.gameObject.name + "'.");
+                }
+            }
+
+            Camera main = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
+            foreach (Camera cam in Camera.allCameras)
+            {
+                if (cam == null || cam == main || !cam.enabled || cam.targetTexture != null)
+                    continue;
+                // Never the engine's own cameras: in retro mode with aspect correction the camera that
+                // presents the world (RetroPresentation / ViewportChanger) has a pillarboxed, partial rect,
+                // and hiding it leaves the screen black behind the portrait.
+                if (cam.GetComponent<DaggerfallWorkshop.Utility.RetroPresentation>() != null
+                    || cam.GetComponent<DaggerfallWorkshop.Utility.ViewportChanger>() != null
+                    || cam.GetComponentInParent<DaggerfallWorkshop.Utility.RetroRenderer>() != null
+                    || cam.GetComponentInParent<GameManager>() != null)
+                    continue;
+                // An overlay camera drawing to part of the screen (minimap style), above the main view.
+                Rect r = cam.rect;
+                bool partial = r.width < 0.99f || r.height < 0.99f;
+                if (!partial)
+                    continue;
+                cam.enabled = false;
+                hiddenHudBehaviours.Add(cam);
+                Debug.Log(LogTag + "Hid overlay camera '" + cam.gameObject.name + "'.");
+            }
+        }
+
+        // Mods that draw their HUD in OnGUI (GUI.DrawTexture etc.) are drawn over or under the talk window
+        // regardless of DaggerfallHUD. Disabling the component stops its OnGUI (and its Update, which is
+        // harmless while the game is paused for the conversation).
+        static readonly string[] OnGuiKeep = { "portrait", "dialog", "harmony", "conversation", "talk" };
+
+        // v0.23.5 (user: lag on open): FindObjectsOfType<MonoBehaviour> over a whole town (every billboard is one)
+        // ran on every open and twice a second while talking, and every hidden component was logged each time.
+        // Now the scene is scanned once after each transition / load (Prewarm) and on open only when that scan is
+        // missing or older than OnGuiRescan seconds; while talking only the cached list is re-checked.
+        // Each component type is logged once per session.
+        static readonly List<MonoBehaviour> onGuiCache = new List<MonoBehaviour>();
+        static float onGuiCacheAt = -1000f;
+        const float OnGuiRescan = 120f;
+        static readonly HashSet<string> hidLogged = new HashSet<string>();
+
+        public void ScanOnGuiMods()
+        {
+            onGuiCache.Clear();
+            Assembly own = typeof(ConversationModeMain).Assembly;
+            const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            foreach (MonoBehaviour mb in FindObjectsOfType<MonoBehaviour>())
+            {
+                if (mb == null || !mb.enabled || !mb.gameObject.activeInHierarchy)
+                    continue;
+                Type t = mb.GetType();
+                bool candidate;
+                if (!onGuiHide.TryGetValue(t, out candidate))
+                {
+                    Assembly a0 = t.Assembly;
+                    string an0 = a0.GetName().Name;
+                    candidate = a0 != own
+                        && !(an0 == "Assembly-CSharp" || an0 == "Assembly-CSharp-firstpass" || an0.StartsWith("Unity") || an0.StartsWith("System"))
+                        && t.GetMethod("OnGUI", Any) != null;
+                    onGuiHide[t] = candidate;
+                }
+                if (!candidate)
+                    continue;
+                string an = t.Assembly.GetName().Name;
+                string id = (t.FullName + " " + an + " " + mb.gameObject.name).ToLowerInvariant();
+                bool keep = false;
+                foreach (string k in OnGuiKeep)
+                    if (id.Contains(k)) { keep = true; break; }
+                if (keep)
+                    continue;
+                onGuiCache.Add(mb);
+            }
+            onGuiCacheAt = Time.realtimeSinceStartup;
+        }
+
+        void HideOnGuiMods(bool opening)
+        {
+            if (onGuiCacheAt < 0f || (opening && Time.realtimeSinceStartup - onGuiCacheAt > OnGuiRescan))
+                ScanOnGuiMods();
+            TalkPatches.SuppressModGui = true;
+            foreach (MonoBehaviour mb in onGuiCache)
+            {
+                if (mb == null || !mb.enabled || !mb.gameObject.activeInHierarchy)
+                    continue;
+                if (HarmonyLoader.IsGuiGated(mb.GetType()))
+                    continue;   // its OnGUI is skipped while talking; nothing to disable or re-enable
+                mb.enabled = false;
+                hiddenHudBehaviours.Add(mb);
+                Type t = mb.GetType();
+                if (hidLogged.Add(t.FullName + "|" + mb.gameObject.name))
+                    Debug.Log(LogTag + "Hid OnGUI mod component " + t.FullName + " (" + t.Assembly.GetName().Name + ") on '" + mb.gameObject.name + "'.");
+            }
+        }
+
+        // Mod components hidden during the talk come back a few per frame: re-enabling them all at once
+        // (their OnEnable, first Update and OnGUI) made the frame after the conversation hitch.
+        readonly List<Behaviour> pendingHudRestore = new List<Behaviour>();
+        const int HudRestorePerFrame = 2;
+
+        void RestoreHudMods(bool now = false)
+        {
+            TalkPatches.SuppressModGui = false;
+            pendingHudRestore.AddRange(hiddenHudBehaviours);
+            hiddenHudBehaviours.Clear();
+            if (now)
+                RestorePendingHud(int.MaxValue);
+        }
+
+        void RestorePendingHud(int max)
+        {
+            int n = 0;
+            while (pendingHudRestore.Count > 0 && n < max)
+            {
+                Behaviour b = pendingHudRestore[0];
+                pendingHudRestore.RemoveAt(0);
+                if (b == null)
+                    continue;
+                System.Diagnostics.Stopwatch rsw = System.Diagnostics.Stopwatch.StartNew();
+                try { b.enabled = true; }
+                catch (Exception ex) { Debug.LogWarning(LogTag + "Restoring " + b.GetType().Name + ": " + ex.Message); }
+                double rms = rsw.Elapsed.TotalMilliseconds;
+                if (rms > 5.0)
+                    Debug.Log(string.Format(LogTag + "Re-enabling {0} on '{1}' took {2:0.0} ms.", b.GetType().FullName, b.gameObject != null ? b.gameObject.name : "?", rms));
+                n++;
+            }
+        }
+
+        void OnDestroy()
+        {
+            EndSpriteFade();
+            ClearLookShift();
+            RestoreHudMods(true);
+            RestoreNpc();
+            if (zoomCamera != null && haveOriginalFov)
+                zoomCamera.fieldOfView = originalFov;
+            focusBlend = 0f;
+            focusActive = false;
+        }
+
+        // ---------------- Camera ----------------
+        void StartZoomIn()
+        {
+            Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
+            if (cam == null)
+                return;
+
+            // If a zoom-out is still running, keep the FOV stored before the previous talk.
+            if (!haveOriginalFov || cam != zoomCamera)
+            {
+                originalFov = cam.fieldOfView;
+                haveOriginalFov = true;
+            }
+            zoomCamera = cam;
+            restoringFov = false;
+            fovFrom = cam.fieldOfView;
+            fovTo = originalFov * zoomFactor;
+            focusBlendFrom = focusBlend;
+            if (!LitPanel.Visible)
+            {
+                // v0.12.13: NPCs shown without a portrait (street/exterior settings, portraits off) get their own
+                // plain zoom on the sprite instead of the portrait-spot framing.
+                fovTo = originalFov * noPortraitZoom;
+                focusBlendTo = 0f;
+            }
+            else
+                focusBlendTo = SetupFocus(cam) ? 1f : 0f;
+            fovT = 0f;
+        }
+
+        void StartZoomOut()
+        {
+            if (zoomCamera == null || !haveOriginalFov)
+            {
+                haveOriginalFov = false;
+                return;
+            }
+            restoringFov = true;
+            fovFrom = zoomCamera.fieldOfView;
+            fovTo = originalFov;
+            focusBlendFrom = focusBlend;
+            focusBlendTo = 0f;
+            fovT = 0f;
+        }
+
+        void UpdateFov()
+        {
+            if (zoomCamera == null || !haveOriginalFov || fovT >= 1f)
+                return;
+
+            if (!restoringFov && OfferSettingUp)
+                return;   // v0.23.16: hold the zoom while a quest offer is being generated (see OfferSettingUp)
+            fovT = zoomTime > 0f ? Mathf.Min(1f, fovT + Time.unscaledDeltaTime / zoomTime) : 1f;
+            float s = fovT * fovT * (3f - 2f * fovT); // smoothstep
+            zoomCamera.fieldOfView = Mathf.Lerp(fovFrom, fovTo, s);
+            focusBlend = Mathf.Lerp(focusBlendFrom, focusBlendTo, s);
+
+            if (fovT >= 1f && restoringFov)
+            {
+                zoomCamera.fieldOfView = originalFov;
+                restoringFov = false;
+                haveOriginalFov = false;
+                focusBlend = 0f;
+                focusActive = false;
+            }
+        }
+
+        // ---------------- NPC sprite ----------------
+        void HideNpc()
+        {
+            RestoreNpc();
+            TalkManager tm = TalkManager.Instance;
+            if (tm == null)
+                return;
+
+            GameObject target = null;
+            if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null)
+                target = tm.StaticNPC.gameObject;
+            else if (tm.CurrentNPCType == TalkManager.NPCType.Mobile && tm.MobileNPC != null)
+                target = tm.MobileNPC.Asset != null ? tm.MobileNPC.Asset.gameObject : tm.MobileNPC.gameObject;
+
+            if (target == null)
+            {
+                Log("No NPC object to hide.");
+                return;
+            }
+
+            if (GameManager.Instance.PlayerObject != null)
+            {
+                float d = Vector3.Distance(GameManager.Instance.PlayerObject.transform.position, target.transform.position);
+                if (d > maxHideDistance)
+                {
+                    Log("NPC {0} is {1:0.0} m away, not hiding.", target.name, d);
+                    return;
+                }
+            }
+
+            // Renderers only: never the GameObject or colliders (activation and quests use them).
+            foreach (Renderer r in target.GetComponentsInChildren<Renderer>())
+            {
+                if (r != null && r.enabled)
+                {
+                    r.enabled = false;
+                    hiddenRenderers.Add(r);
+                }
+            }
+            Log("Hid {0} renderer(s) on {1}.", hiddenRenderers.Count, target.name);
+        }
+
+        void KeepNpcHidden()
+        {
+            for (int i = 0; i < hiddenRenderers.Count; i++)
+            {
+                Renderer r = hiddenRenderers[i];
+                if (r != null && r.enabled)
+                    r.enabled = false;
+            }
+        }
+
+        // ---------------- Sprite fade ----------------
+        // Daggerfall's billboard shader is alpha-tested (cut-out), so it can't fade. For the length of the
+        // fade the NPC's renderers get transparent copies of their materials (same texture, UVs and colour),
+        // then the originals are put back and the renderers are switched off as before.
+        float swapT, swapDuration = 0.3f;
+        readonly List<KeyValuePair<Renderer, Material[]>> fadeOriginals = new List<KeyValuePair<Renderer, Material[]>>();
+        readonly List<Material> fadeMaterials = new List<Material>();
+        static Shader fadeShader;
+        static bool fadeShaderSearched;
+
+        void StartSpriteFade()
+        {
+            EndSpriteFade();
+            if (!fadeShaderSearched)
+            {
+                fadeShaderSearched = true;
+                foreach (string n in new[] { "Legacy Shaders/Transparent/Diffuse", "Transparent/Diffuse", "Sprites/Default" })
+                {
+                    fadeShader = Shader.Find(n);
+                    if (fadeShader != null)
+                    {
+                        Debug.Log(LogTag + "Sprite fade shader: " + n);
+                        break;
+                    }
+                }
+                if (fadeShader == null)
+                    Debug.Log(LogTag + "No transparent shader found; the sprite will switch off without a fade.");
+            }
+            if (fadeShader == null)
+                return;
+
+            GameObject target = NpcObject();
+            if (target == null || !WithinHideDistance(target))
+                return;
+            foreach (Renderer r in target.GetComponentsInChildren<Renderer>())
+            {
+                if (r == null || !r.enabled)
+                    continue;
+                Material[] originals = r.sharedMaterials;
+                Material[] copies = new Material[originals.Length];
+                for (int i = 0; i < originals.Length; i++)
+                {
+                    Material src = originals[i];
+                    if (src == null)
+                        continue;
+                    Material m = new Material(fadeShader);
+                    if (src.HasProperty("_MainTex"))
+                    {
+                        m.mainTexture = src.mainTexture;
+                        m.mainTextureOffset = src.mainTextureOffset;
+                        m.mainTextureScale = src.mainTextureScale;
+                    }
+                    m.color = src.HasProperty("_Color") ? src.color : Color.white;
+                    copies[i] = m;
+                    fadeMaterials.Add(m);
+                }
+                fadeOriginals.Add(new KeyValuePair<Renderer, Material[]>(r, originals));
+                r.sharedMaterials = copies;
+            }
+        }
+
+        void SetSpriteAlpha(float a)
+        {
+            foreach (Material m in fadeMaterials)
+            {
+                if (m == null) continue;
+                Color c = m.color;
+                c.a = a;
+                m.color = c;
+            }
+        }
+
+        void EndSpriteFade()
+        {
+            foreach (var kv in fadeOriginals)
+                if (kv.Key != null)
+                    kv.Key.sharedMaterials = kv.Value;
+            fadeOriginals.Clear();
+            foreach (Material m in fadeMaterials)
+                if (m != null) Destroy(m);
+            fadeMaterials.Clear();
+        }
+
+        GameObject NpcObject()
+        {
+            TalkManager tm = TalkManager.Instance;
+            if (tm == null)
+                return null;
+            if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null)
+                return tm.StaticNPC.gameObject;
+            if (tm.CurrentNPCType == TalkManager.NPCType.Mobile && tm.MobileNPC != null)
+                return tm.MobileNPC.Asset != null ? tm.MobileNPC.Asset.gameObject : tm.MobileNPC.gameObject;
+            return null;
+        }
+
+        bool WithinHideDistance(GameObject target)
+        {
+            if (GameManager.Instance.PlayerObject == null)
+                return true;
+            return Vector3.Distance(GameManager.Instance.PlayerObject.transform.position, target.transform.position) <= maxHideDistance;
+        }
+
+        void RestoreNpc()
+        {
+            foreach (Renderer r in hiddenRenderers)
+            {
+                if (r != null) // NPC may have been destroyed
+                    r.enabled = true;
+            }
+            hiddenRenderers.Clear();
+        }
+
+        // ---------------- See-through skin ----------------
+        void TrySkin(DaggerfallTalkWindow window)
+        {
+            SkinRecord rec;
+            if (!skins.TryGetValue(window, out rec))
+            {
+                rec = new SkinRecord();
+                skins[window] = rec;
+            }
+            if (rec.done)
+            {
+                if (rec.layout != null)
+                    rec.layout.Refresh();
+                return;
+            }
+            if (rec.failed)
+                return;
+
+            // Setup() is lazy: wait until the window has built its panels.
+            Panel main = TopField<Panel>(window, "mainPanel");
+            if (main == null)
+            {
+                if (++rec.attempts > 120)
+                {
+                    rec.failed = true;
+                    Debug.LogWarning(LogTag + "Field 'mainPanel' not found on " + window.GetType().FullName + ". See-through skin disabled; zoom and sprite hide still work.");
+                }
+                return;
+            }
+
+            rec.mainPanel = main;
+            rec.originalBackColor = main.BackgroundColor;
+            rec.originalBackground = main.BackgroundTexture;
+
+            // Subclasses that redeclare the base fields (Advanced Dialogue does) run the vanilla Setup too,
+            // leaving a full vanilla layer underneath. Once our layer is see-through it would show.
+            if (hideShadowedLayer)
+                DisableShadowedLayer(window, rec);
+
+            if (layoutMode == 0)
+            {
+                ConversationLayout layout = new ConversationLayout(window);
+                layout.SingleClickAsk = oneClickAsk;
+                layout.TalkingHidesUI = talkingHidesUi;
+                layout.TalkingTime = talkingTime;
+                if (layout.Apply())
+                {
+                    // Button art has the captions baked in: make it fully transparent, labels replace it.
+                    MakeButtonArt(window, rec, 0f);
+                    rec.layout = layout;
+                    rec.done = true;
+                    // v0.12.11: refresh in the same frame, before the first draw, so the menu is already hidden
+                    // for the greeting/zoom instead of showing for one frame first.
+                    layout.Refresh();
+                    Log("Redesign applied to {0}; {1} shadowed widget(s) hidden.", window.GetType().Name, rec.disabledComponents.Count);
+                    return;
+                }
+                Debug.LogWarning(LogTag + "Redesign needs field '" + layout.MissingField + "', not found on " + window.GetType().FullName + ". Using the classic see-through layout.");
+            }
+
+            // 1. Background art, alpha-scaled copy (never edit the original, it may be shared).
+            if (rec.originalBackground != null)
+            {
+                Texture2D copy = AlphaCopy(rec.originalBackground, windowOpacity);
+                if (copy != null)
+                {
+                    rec.skinnedBackground = copy;
+                    main.BackgroundTexture = copy;
+                }
+                else
+                {
+                    Debug.LogWarning(LogTag + "Background texture is not readable (texture replacement?). Window art stays opaque.");
+                }
+            }
+            main.BackgroundColor = new Color(0f, 0f, 0f, backdropAlpha);
+
+            // 2. Button art (per-window textures sampled from the background); edited in place, restorable.
+            MakeButtonArt(window, rec, windowOpacity);
+
+            // 4. Tag the portrait panel so DynamicPortraits (once updated) can find it reliably.
+            Panel portrait = TopField<Panel>(window, "panelPortrait");
+            if (portrait != null && portrait.Tag == null)
+                portrait.Tag = PortraitTag;
+
+            rec.done = true;
+            Log("Skinned {0}: {1} button texture(s), {2} shadowed widget(s) hidden.",
+                window.GetType().Name, rec.editedTextures.Count, rec.disabledComponents.Count);
+        }
+
+        static void MakeButtonArt(DaggerfallTalkWindow window, SkinRecord rec, float alpha)
+        {
+            var seen = new HashSet<Texture2D>();
+            foreach (string name in ButtonTextureFields)
+            {
+                Texture2D tex = TopField<Texture2D>(window, name);
+                if (tex == null || !seen.Add(tex))
+                    continue;
+                Color32[] original;
+                if (AlphaInPlace(tex, alpha, out original))
+                    rec.editedTextures.Add(new KeyValuePair<Texture2D, Color32[]>(tex, original));
+            }
+        }
+
+        void DisableShadowedLayer(DaggerfallTalkWindow window, SkinRecord rec)
+        {
+            Type baseType = typeof(DaggerfallTalkWindow);
+            if (window.GetType() == baseType)
+                return;
+            if (!DerivedDeclares(window.GetType(), "mainPanel"))
+                return; // subclass reuses the base fields: only one layer exists
+
+            // Everything the derived classes reference is live and must stay.
+            var live = new HashSet<object>();
+            for (Type t = window.GetType(); t != null && t != baseType; t = t.BaseType)
+                foreach (FieldInfo f in t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                    if (typeof(BaseScreenComponent).IsAssignableFrom(f.FieldType))
+                    {
+                        object v = f.GetValue(window);
+                        if (v != null) live.Add(v);
+                    }
+
+            Panel native = window.NativePanel;
+            foreach (FieldInfo f in baseType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+            {
+                if (!typeof(BaseScreenComponent).IsAssignableFrom(f.FieldType))
+                    continue;
+                BaseScreenComponent c = f.GetValue(window) as BaseScreenComponent;
+                if (c == null || live.Contains(c) || !c.Enabled)
+                    continue;
+                if (c.Parent != native)
+                    continue; // children of the base mainPanel go with it
+                c.Enabled = false;
+                rec.disabledComponents.Add(c);
+            }
+        }
+
+        void RestoreAllSkins()
+        {
+            foreach (var kv in skins)
+                RestoreSkin(kv.Value);
+            skins.Clear();
+        }
+
+        static void RestoreSkin(SkinRecord rec)
+        {
+            if (!rec.done)
+                return;
+            if (rec.layout != null)
+                rec.layout.Restore();
+            if (rec.mainPanel != null)
+            {
+                if (rec.layout != null || (rec.skinnedBackground != null && rec.mainPanel.BackgroundTexture == rec.skinnedBackground))
+                    rec.mainPanel.BackgroundTexture = rec.originalBackground;
+                rec.mainPanel.BackgroundColor = rec.originalBackColor;
+            }
+            foreach (var kv in rec.editedTextures)
+            {
+                if (kv.Key == null) continue;
+                kv.Key.SetPixels32(kv.Value);
+                kv.Key.Apply(false, false);
+            }
+            foreach (BaseScreenComponent c in rec.disabledComponents)
+                if (c != null) c.Enabled = true;
+            if (rec.skinnedBackground != null)
+                Destroy(rec.skinnedBackground);
+        }
+
+        static Texture2D AlphaCopy(Texture2D src, float alpha)
+        {
+            try
+            {
+                Color32[] px = src.GetPixels32();
+                for (int i = 0; i < px.Length; i++)
+                    px[i].a = (byte)(px[i].a * alpha);
+                Texture2D dst = new Texture2D(src.width, src.height, TextureFormat.ARGB32, false);
+                dst.SetPixels32(px);
+                dst.filterMode = src.filterMode;
+                dst.wrapMode = TextureWrapMode.Clamp;
+                dst.Apply(false, false);
+                return dst;
+            }
+            catch (Exception)
+            {
+                return null; // not readable
+            }
+        }
+
+        static bool AlphaInPlace(Texture2D tex, float alpha, out Color32[] original)
+        {
+            original = null;
+            try
+            {
+                original = tex.GetPixels32();
+                Color32[] px = (Color32[])original.Clone();
+                for (int i = 0; i < px.Length; i++)
+                    px[i].a = (byte)(px[i].a * alpha);
+                tex.SetPixels32(px);
+                tex.Apply(false, false);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        // ---------------- Reflection helpers ----------------
+        // Advanced Dialogue redeclares every protected field of DaggerfallTalkWindow, so the live value
+        // is the one declared on the most-derived type. Walk from the runtime type down to the base.
+        // v0.21.3: one implementation (Reflect, ConversationLayout.cs) instead of a second copy here.
+        static T TopField<T>(object obj, string name) where T : class
+        {
+            return Reflect.Field<T>(obj, name);
+        }
+
+        static bool DerivedDeclares(Type rt, string name)
+        {
+            return Reflect.DerivedDeclares(rt, name);
+        }
+
+        void Log(string format, params object[] args)
+        {
+            if (debugLog)
+                Debug.Log(LogTag + string.Format(format, args));
+        }
+    }
+}
