@@ -294,7 +294,12 @@ namespace ConversationMode
                 : (main.projectionMatrix * main.worldToCameraMatrix).inverse;
             Vector3 eye = main.transform.position;
             float d = main.nearClipPlane * 2f;
-            Vector3 fwd = (inv.MultiplyPoint(new Vector3(0f, 0f, 1f)) - inv.MultiplyPoint(new Vector3(0f, 0f, -1f))).normalized;
+            // v0.51.1 (user: "all upper portraits seem warped now"): the quad must be parallel to the image plane, so
+            // its normal is the view's real forward axis. The ray through the screen centre (ndc 0,0) is NOT that axis
+            // when the projection is shifted (Upright framing shifts the lens up/down, -0.3 tan or more on most Upper
+            // spots): the quad then leaned back ~18 deg and the picture was keystoned (bottom bigger, top squeezed).
+            Matrix4x4 view = portraitCam != null ? portraitCam.worldToCameraMatrix : main.worldToCameraMatrix;
+            Vector3 fwd = view.inverse.MultiplyVector(Vector3.back).normalized;   // camera space looks down -z
             Vector2[] ndc = { new Vector2(-1, 1), new Vector2(1, 1), new Vector2(-1, -1), new Vector2(1, -1) };
             for (int i = 0; i < 4; i++)
             {

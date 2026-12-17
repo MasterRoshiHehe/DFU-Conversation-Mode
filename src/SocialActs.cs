@@ -230,7 +230,8 @@ namespace ConversationMode
         // [Sum:EscalateChance]).
         public static bool Try(SocialContext c, string act, string detail, float chance, float roll, ContextualResponses.Ev e, out float odds)
         {
-            odds = Web.Sum("ActOdds", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Chance", chance } }, e, -1, act);
+            // v0.51.2 TONE RULE (user): the tone the player speaks in always counts ([Sum:ToneFit] inside [Sum:ActOdds]).
+            odds = Web.Sum("ActOdds", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Chance", chance } }, e, ConversationModeMain.CurTone(), act);
             bool ok = roll < odds;
             Debug.Log(string.Format("[ConversationMode] Act {0}{1}: chance {2:0.00} roll {3:0.00} -> {4}.", act,
                 string.IsNullOrEmpty(detail) ? "" : " (" + detail + ")", odds, roll, ok ? "worked" : "failed"));
@@ -419,12 +420,12 @@ namespace ConversationMode
         // chance a refused bribe offends: honest NPCs always; own numbers Greed, Roll 0..1 fixed per NPC and day).
         internal static float BribeAccept(SocialContext c, float ratio, float greed)
         {
-            return Web.Sum("BribeAccept", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Ratio", ratio }, { "Greed", greed } });
+            return Web.Sum("BribeAccept", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Ratio", ratio }, { "Greed", greed } }, null, ConversationModeMain.CurTone());
         }
 
         internal static bool BribeOffends(SocialContext c, float greed, float roll)
         {
-            return Web.Sum("BribeOffended", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Greed", greed }, { "Roll", roll } }) >= 1f;
+            return Web.Sum("BribeOffended", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Greed", greed }, { "Roll", roll } }, null, ConversationModeMain.CurTone()) >= 1f;
         }
 
         public static List<int> BribeOffers(SocialContext c)
@@ -529,7 +530,8 @@ namespace ConversationMode
             float courage = Courage(c);
             float chance = Mathf.Clamp(0.45f + power - (courage - 0.5f), 0.05f, 0.90f);
             var iv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Power", power }, { "Courage", courage } };
-            chance = Web.Sum("IntimidateChance", c, 0f, chance, iv);   // v0.46.0: Web.txt [Sum:IntimidateChance]
+            int tone = ConversationModeMain.CurTone();
+            chance = Web.Sum("IntimidateChance", c, 0f, Web.NoBuiltIn, iv, null, tone);   // v0.46.0: Web.txt [Sum:IntimidateChance]; v0.51.2 Web-only, tone rows
             float roll = Seeded(c.Npc.Key, Social.Today(), 400);
             try { p.TallySkill(DFCareer.Skills.Streetwise, 1); } catch { }
             string kind;
@@ -540,7 +542,7 @@ namespace ConversationMode
                 NpcDisposition.Change(c, "Intimidated", 1, "intimidated");
                 SetBonus(c, 2);
             }
-            else if (Web.Sum("IntimidateBrave", c, 0f, courage > 0.65f ? 1f : 0f, iv) >= 1f)   // v0.46.0: Web.txt [Sum:IntimidateBrave]
+            else if (Web.Sum("IntimidateBrave", c, 0f, Web.NoBuiltIn, iv, null, tone) >= 1f)   // v0.46.0: Web.txt [Sum:IntimidateBrave]
             {
                 kind = "Brave";
                 NpcDisposition.Change(c, "IntimidateBrave", 1, "intimidation stood up to");

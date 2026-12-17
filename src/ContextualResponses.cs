@@ -333,13 +333,13 @@ namespace ConversationMode
         public static float SmoothChance(Ev e, int approach, string kind = null)
         {
             float pc = SocialActs.PersuadeChance(e.C, approach, e.SmoothTries);
-            return Web.Sum("SmoothChanceTotal", e.C, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Persuade", pc } }, e, -1, kind);
+            return Web.Sum("SmoothChanceTotal", e.C, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Persuade", pc } }, e, ConversationModeMain.CurTone(), kind);   // v0.51.2: tone counts (TONE RULE)
         }
 
         // Web.txt [Sum:LookChanceTotal] (Personality, stare tolerance, disposition, severity, [Sum:LookChance]).
         public static float LookChance(Ev e)
         {
-            return Web.Sum("LookChanceTotal", e.C, 0f, Web.NoBuiltIn, e);
+            return Web.Sum("LookChanceTotal", e.C, 0f, Web.NoBuiltIn, e, ConversationModeMain.CurTone());   // v0.51.2: tone counts
         }
 
         // ---------------- Outcomes ----------------
@@ -705,6 +705,18 @@ namespace ConversationMode
                 firstKeys = fk.ToArray();
                 e.WaivedHow = null;
             }
+            // v0.51.2 TONE RULE: replies that notice the tone. "<key>:Tone:<Polite|Normal|Blunt>" for each first key and
+            // for "<what>" are tried first, on a Web.txt [Sum:ToneReplyChance] roll so tone lines never starve the others.
+            int tone = ConversationModeMain.CurTone();
+            if (Roll(e, "toneReply:" + what, e.Serial) < Web.Sum("ToneReplyChance", e.C, 0f, Web.NoBuiltIn, e, tone, what))
+            {
+                string tk = ":Tone:" + ToneName(tone);
+                var tl = new List<string>();
+                if (firstKeys != null) foreach (string k in firstKeys) if (k != null) tl.Add(k + tk);
+                tl.Add(what + tk);
+                if (firstKeys != null) tl.AddRange(firstKeys);
+                firstKeys = tl.ToArray();
+            }
             return Find(e, ev => ev == null ? what : what + ":" + ev, -1, fallback, firstKeys);
         }
 
@@ -829,7 +841,8 @@ namespace ConversationMode
         // What a row shows / what the player says (tokens filled).
         static string Shown(ContextualResponses.Ev e, string frag) { return ContextualResponses.Fill(e, ContextualResponses.RowText(frag), CurTone()); }
         static string Said(ContextualResponses.Ev e, List<string> frags, bool clause = false) { return ContextualResponses.Fill(e, ContextualResponses.JoinSentence(frags, clause), CurTone()); }
-        static int CurTone() { ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : 1; }
+        // v0.51.2: the tone the player speaks in now (0 Polite, 1 Normal, 2 Blunt); every act passes it to Web.txt (TONE RULE).
+        internal static int CurTone() { ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : 1; }
 
         int Tone() { ConversationLayout lay = CurrentLayout(); return lay != null ? lay.ToneIndex() : 1; }
 

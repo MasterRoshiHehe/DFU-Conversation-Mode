@@ -278,6 +278,10 @@ Choice:Brave = +0.25
 !Choice:Brave = +0.10
 True = 0.05*Severity
 NpcFears:Cruelty = +0.15
+# v0.51.2 tone: blunt threats work better ([Sum:IntimidateChance]) but anger more when they fail.
+Tone:Blunt = +0.10
+Tone:Blunt & NpcSocial:Nobility = +0.05
+Tone:Polite = -0.05
 
 # Smooth talk / the old Persuade odds. Choice = the approach: Etiquette | Charm | Street | Force.
 # Own numbers: Used (tries already spent), Pref (the NPC's taste for this approach, about -1..1).
@@ -515,6 +519,13 @@ Choice:Street = Jest
 
 # How the NPC's personality takes each follow-up (added to the smooth-talk chance). Choice = the way.
 [Sum:SmoothWay]
+# v0.51.2 tone: the way fits the tone it is said in.
+Choice:Compliment & Tone:Polite = +0.05
+Choice:Compliment & Tone:Blunt = -0.04
+Choice:Jest & Tone:Blunt = +0.03
+Choice:Jest & Tone:Polite = -0.03
+Choice:Common & Tone:Normal = +0.04
+Choice:Common & Tone:Blunt = +0.02
 Choice:Jest & NpcPrimary:Jester = +0.12
 Choice:Jest & NpcPrimary:Everyman = +0.06
 Choice:Jest & NpcPrimary:Outlaw = +0.06
@@ -889,11 +900,21 @@ True = max(5, round(BasePrice * (1.4 - Greed) * (0.8 + 0.45*Quirk) * (1 + Level/
 [Sum:BribeAccept]
 Ratio >= 1 = clamp(0.25 + Greed*0.6 + (Ratio - 1)*0.35, 0.02, 0.95)
 Ratio < 1 = clamp((Greed - 0.3)*Ratio, 0, 0.5)
+# v0.51.2 tone: a discreet, courteous offer suits nobles and merchants; a plain one suits the underworld.
+Tone:Polite & NpcSocial:Nobility = +0.05
+Tone:Polite & NpcSocial:Merchants = +0.03
+Tone:Blunt & NpcSocial:Underworld = +0.05
+Tone:Blunt & NpcSocial:Nobility = -0.06
+Min = 0
+Max = 0.95
 
 # 1 = a refused bribe offends (honest NPCs always; the not greedy half the time). Own numbers: Greed, Roll (0..1).
 [Sum:BribeOffended]
 Is:Honest = set 1
 !Is:Honest & Greed < 0.3 & Roll < 0.5 = 1
+# v0.51.2 tone: a blunt offer offends the not-so-greedy more often, a polite one less.
+!Is:Honest & Tone:Blunt & Greed < 0.45 & Roll < 0.7 = 1
+!Is:Honest & Tone:Polite & Greed < 0.3 & Roll >= 0.35 = set 0
 
 # ---------------- Threats ----------------
 # The NPC's courage before [Sum:Courage] (own number Quirk 0..1, fixed per NPC).
@@ -903,12 +924,17 @@ True = ArchCourage + (Quirk - 0.5)*0.3
 # The chance a threat works. Own numbers: Power ([Sum:IntimidatePower] + the threat's own weight), Courage.
 [Sum:IntimidateChance]
 True = 0.45 + Power - (Courage - 0.5)
+# v0.51.2 tone: said bluntly a threat lands harder; politely it sounds idle (except to nobles, who hear the menace).
+Tone:Blunt = +0.06
+Tone:Polite & !NpcSocial:Nobility = -0.05
 Min = 0.05
 Max = 0.9
 
 # 1 = a failed threat is stood up to (Brave) instead of just failing.
 [Sum:IntimidateBrave]
 Courage > 0.65 = 1
+# v0.51.2 tone: a blunt threat provokes the fairly brave to stand up to it.
+Tone:Blunt & Courage > 0.55 = 1
 
 # ---------------- Disposition (how the NPC feels about the player) ----------------
 # These run before the talk window opens, so the NPC's numbers are own numbers here: HasArch, ArchUnique (a lore NPC),
@@ -1183,6 +1209,14 @@ All = NpcDisposition <= -10
 # Sensitive questions a day before prying annoys the NPC.
 [Sum:PryLimit]
 True = 3 + trunc(max(0, NpcDisposition)/30)
+# v0.51.2 tone: polite asking buys one more question, blunt prying one less (not in the underworld).
+Tone:Polite = +1
+Tone:Blunt & !NpcSocial:Underworld = -1
+
+# v0.51.2 TONE RULE: 1 = a sensitive question is deflected. Starts from [Group:AboutGuarded]; the tone tips it.
+[Sum:AboutGuard]
+Tone:Polite & NpcDisposition >= -10 = set 0
+Tone:Blunt & NpcDisposition < 10 & !NpcSocial:Underworld & !NpcPrimary:Outlaw = set 1
 
 # 1 = a secretive NPC tells the truth about its guild (own numbers Member = shares it with the player, GuildRank,
 # OpenedUp = a smooth word or bribe opened it up).
@@ -1206,12 +1240,24 @@ True = (ArchForgive - 1)*0.20 + ArchWarmth*0.03 + Disposition/300 + ClassRespect
 # Smooth talk (own number Persuade = [Sum:PersuadeChance] for the way chosen).
 [Sum:SmoothChanceTotal]
 True = Persuade - 0.06*Severity + Sum:SmoothChance
+# v0.51.2 tone (Choice = the smooth-talk kind): courtly words want courtesy, street talk wants plain speech.
+Choice:Courtly & Tone:Polite = +0.06
+Choice:Courtly & Tone:Blunt = -0.08
+Choice:Street & Tone:Blunt = +0.06
+Choice:Street & Tone:Polite = -0.05
+Choice:Lantern & Tone:Polite = -0.03
+Choice:Lantern & Tone:Blunt = +0.03
+Choice:Kin & Tone:Normal = +0.03
 Min = 0.05
 Max = 0.9
 
 # Being allowed to keep looking.
 [Sum:LookChanceTotal]
 True = 0.25 + (PER - 55)/100 + (ArchStareTolerance - 0.5)*0.6 + Disposition/250 - 0.06*Severity + Sum:LookChance
+# v0.51.2 tone: asking politely to keep looking helps; blunt asking hurts unless looks are welcome.
+Tone:Polite = +0.04
+Tone:Blunt & !Is:LooksWelcome = -0.06
+Tone:Blunt & Is:LooksWelcome = +0.03
 Min = 0.05
 Max = 0.85
 
@@ -1257,8 +1303,55 @@ Choice:High & BribeTries >= 1 = 2.5
 # THE ACT PIPELINE: the last step of every act's odds (Choice = Apology | Smooth | Bribe | Intimidate; own number
 # Chance = the act's own table result). Shared limits go here.
 [Sum:ActOdds]
-True = Chance
-Choice:Smooth = set clamp(Chance, 0.05, 0.9)
+True = Chance + Sum:ToneFit
+Choice:Smooth = set clamp(Chance + Sum:ToneFit, 0.05, 0.9)
+Chance <= 0 = set 0
+Min = 0
+Max = 0.95
+
+# ---- v0.51.2 TONE RULE (user 2026-12-17): "tone ALWAYS plays a part". How well the tone the player speaks in suits
+# this NPC and this act, added to every act's odds in [Sum:ActOdds] (Choice = Apology | Smooth | Bribe | Intimidate |
+# Look). Polite / Normal / Blunt = Tone:Polite / Tone:Normal / Tone:Blunt. Every new act with player dialogue adds rows
+# here (or in its own table) so the tone changes the outcome, never only the wording.
+# v0.51.2: the chance a reply first looks for a line that notices the tone ("<key>:Tone:<Polite|Normal|Blunt>"
+# sections; Choice = the reply kind, e.g. Bribe:Accept). Only used when such lines exist.
+[Sum:ToneReplyChance]
+Base = 0.6
+
+[Sum:ToneFit]
+# The skill the tone speaks with (apologies already count it through [Sum:GoodwillTotal]).
+!Choice:Apology = Sum:ToneSkill * 0.5
+# Who likes courtesy.
+Tone:Polite & NpcSocial:Nobility = +0.06
+Tone:Polite & NpcPrimary:Ruler = +0.05
+Tone:Polite & NpcPrimary:Sage = +0.04
+Tone:Polite & NpcPrimary:Innocent = +0.04
+Tone:Polite & NpcPrimary:Caregiver = +0.03
+Tone:Polite & NpcType:Temple = +0.03
+Tone:Polite & NpcSocial:Underworld = -0.04
+Tone:Polite & NpcPrimary:Outlaw = -0.05
+Tone:Polite & NpcPrimary:Jester = -0.03
+# Who likes plain speaking.
+Tone:Blunt & NpcSocial:Underworld = +0.06
+Tone:Blunt & NpcPrimary:Outlaw = +0.06
+Tone:Blunt & NpcPrimary:Hero = +0.03
+Tone:Blunt & NpcPrimary:Everyman = +0.02
+Tone:Blunt & Is:Tough = +0.04
+Tone:Blunt & NpcSocial:Nobility = -0.08
+Tone:Blunt & NpcPrimary:Ruler = -0.06
+Tone:Blunt & NpcPrimary:Innocent = -0.06
+Tone:Blunt & NpcPrimary:Caregiver = -0.04
+Tone:Blunt & NpcFears:Insolence = -0.08
+Tone:Normal & NpcPrimary:Everyman = +0.03
+# A cold NPC takes bluntness worse and courtesy a little better.
+Tone:Blunt & NpcDisposition < 0 = -0.03
+Tone:Polite & NpcDisposition < -20 = +0.03
+# Per act: an apology needs manners. The other acts' own tone rows sit in their tables ([Sum:BribeAccept],
+# [Sum:IntimidateChance], [Sum:SmoothWay], [Sum:SmoothChanceTotal], [Sum:DemandHaggle], [Sum:DemandCallOut],
+# [Sum:LookChanceTotal]); the rows above are the NPC's general taste and count for every act.
+Choice:Apology & Tone:Polite = +0.05
+Choice:Apology & Tone:Blunt = -0.06
+Choice:Apology & Tone:Blunt & NpcSocial:Underworld = +0.04
 
 # Failed apologies before the NPC finds the player pathetic.
 [Sum:PatheticAt]
@@ -1322,6 +1415,11 @@ Base = 0.35
 True = (Mercantile - 40)/150 + (PER - 50)/300 + NpcDisposition/300 - 0.25*Greed
 Fine >= 1 = -0.15
 Is:Honest = -0.10
+# v0.51.2 tone: polite haggling suits merchants and nobles; blunt haggling only works in the underworld.
+Tone:Polite & NpcSocial:Merchants = +0.08
+Tone:Polite & NpcSocial:Nobility = +0.06
+Tone:Blunt = -0.06
+Tone:Blunt & NpcSocial:Underworld = +0.08
 Min = 0.05
 Max = 0.85
 
@@ -1336,6 +1434,9 @@ Base = 0.15
 True = 0.3*Greed
 Is:Honest = +0.15
 Fine >= 1 = +0.10
+# v0.51.2 tone: a blunt haggle offends more, a polite one less.
+Tone:Blunt = +0.10
+Tone:Polite = -0.05
 
 # The chance calling the demand out makes the NPC drop it.
 [Sum:DemandCallOut]
@@ -1344,6 +1445,11 @@ True = (Streetwise - 40)/200 + (PER - 50)/200
 Is:Lewd = +0.15
 NpcArch:Lover = +0.10
 NpcArch:Ruler = -0.15
+# v0.51.2 tone: calling it out needs conviction (blunt), but bluntness is riskier with nobles and rulers.
+Tone:Blunt = +0.05
+Tone:Polite = -0.05
+Tone:Blunt & NpcSocial:Nobility = -0.10
+Tone:Blunt & NpcArch:Ruler = -0.05
 Min = 0.05
 Max = 0.85
 

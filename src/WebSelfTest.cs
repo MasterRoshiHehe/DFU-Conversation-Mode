@@ -306,6 +306,22 @@ namespace ConversationMode
             Call("LookTie", () => ContextualResponses.LookTie(c));
             // Contextual responses: every kind of moment, looked or not, after 0-2 tries
             for (int t = 0; t < 3; t++) { int tone = t; Call("ToneSkill", () => ContextualResponses.ToneSkill(c, tone)); Call("Address", () => ContextualResponses.Address(c, tone)); }
+            // v0.51.2 TONE RULE: every tone against every act and the tone-tipped question gate
+            for (int t = 0; t < 3; t++)
+            {
+                int tone = t;
+                foreach (string act in new[] { "Apology", "Smooth", "Bribe", "Intimidate", "Haggle", "CallOut" })
+                    Call("ToneFit", () => Web.Sum("ToneFit", c, 0f, Web.NoBuiltIn, null, null, tone, act));
+                Call("AboutGuard", () => AboutTalk.Guarded(c, tone));
+                var iv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Power", 0.1f * (n % 5) }, { "Courage", 0.2f * (n % 5) } };
+                Call("IntimidateChance", () => Web.Sum("IntimidateChance", c, 0f, Web.NoBuiltIn, iv, null, tone));
+                Call("IntimidateBrave", () => Web.Sum("IntimidateBrave", c, 0f, Web.NoBuiltIn, iv, null, tone));
+                Call("ThreatAnger", () => Web.Sum("ThreatAnger", c, 0f, Web.NoBuiltIn, null, null, tone, "Fail"));
+                var bv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Ratio", 0.5f + 0.5f * (n % 4) }, { "Greed", 0.2f * (n % 5) }, { "Roll", 0.25f * (n % 4) } };
+                Call("BribeAccept", () => Web.Sum("BribeAccept", c, 0f, Web.NoBuiltIn, bv, null, tone));
+                Call("BribeOffended", () => Web.Sum("BribeOffended", c, 0f, Web.NoBuiltIn, bv, null, tone));
+                Call("PryLimit", () => Web.Sum("PryLimit", c, 0f, Web.NoBuiltIn, null, null, tone));
+            }
             foreach (ContextualResponses.Kind k in Kinds)
             {
                 Call("Severity", () => ContextualResponses.Severity(k, c));
@@ -354,11 +370,11 @@ namespace ConversationMode
                         var dv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Amount", 20f }, { "Fine", k == ContextualResponses.Kind.Penalty ? 1f : 0f }, { "Greed", 0.5f }, { "Gold", 100f } };
                         Call("CanHaggle", () => Web.Is("CanHaggle", c, e));
                         Call("CanCallOut", () => Web.Is("CanCallOut", c, e));
-                        Call("DemandHaggle", () => Web.Sum("DemandHaggle", c, 0f, 0.35f, dv, e, tone));
-                        Call("DemandHaggleShare", () => Web.Sum("DemandHaggleShare", c, 0f, 0.5f, dv, e, tone));
-                        Call("DemandHaggleOffend", () => Web.Sum("DemandHaggleOffend", c, 0f, 0.15f, dv, e, tone));
-                        Call("DemandCallOut", () => Web.Sum("DemandCallOut", c, 0f, 0.4f, dv, e, tone));
-                        Call("DemandRefuseLegal", () => Web.Sum("DemandRefuseLegal", c, 0f, 2f, dv, e, tone, "Refuse"));
+                        Call("DemandHaggle", () => Web.Sum("DemandHaggle", c, 0f, Web.NoBuiltIn, dv, e, tone));
+                        Call("DemandHaggleShare", () => Web.Sum("DemandHaggleShare", c, 0f, Web.NoBuiltIn, dv, e, tone));
+                        Call("DemandHaggleOffend", () => Web.Sum("DemandHaggleOffend", c, 0f, Web.NoBuiltIn, dv, e, tone));
+                        Call("DemandCallOut", () => Web.Sum("DemandCallOut", c, 0f, Web.NoBuiltIn, dv, e, tone));
+                        Call("DemandRefuseLegal", () => Web.Sum("DemandRefuseLegal", c, 0f, Web.NoBuiltIn, dv, e, tone, "Refuse"));
                         Call("DemandRefuse", () => { Web.FirstWord("DemandRefuse", c, "Grudge", e, tone, "Refuse", dv); Web.FirstWord("DemandRefuse", c, "Grudge", e, tone, "Ignored", dv); });
                     }
                     Call("SmoothKinds", () => ConversationModeMain.SmoothKinds(e));

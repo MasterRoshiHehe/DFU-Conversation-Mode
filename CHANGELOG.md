@@ -2,6 +2,15 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.51.3 (2026-12-17)
+- Tone-aware replies: the writer's `[<what>:Tone:<T>]` reply lines (ContextLines, ArchContextLines) are bundled; tone always plays a part in replies.
+
+## 0.51.2 (2026-12-17)
+- Tone rule: the chosen tone affects reactions everywhere.
+
+## 0.51.1 (2026-12-17)
+- Fix: Upper portraits looked warped.
+
 ## 0.51.0 (2026-12-17)
 - Recognition greetings for NPCs met before; lines mentioning the player's name are dropped until the "name known" step.
 

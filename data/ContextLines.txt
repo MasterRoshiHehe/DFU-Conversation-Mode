@@ -4813,3 +4813,437 @@ Fine! Take it!
 Here, here.
 Take it. Easy now.
 Returned!
+
+# ===== Tone replies (CM v0.51.2): [<what>:Tone:<Polite|Normal|Blunt>] notice how the player said it; tried on a 60% roll =====
+
+[Apology:Accept:Tone:Polite]
+Such courtesy. Very well, you're forgiven.
+You apologise beautifully. I accept.
+Well said. Apology accepted.
+Graciously put. Let's forget it.
+Manners like that earn forgiveness. Accepted.
+That was nicely said. All is forgiven.
+
+[Apology:Accept:Tone:Normal]
+Fair enough. Apology accepted.
+All right, I believe you. Forgiven.
+Plainly said. We're fine.
+Good enough. Let's move on.
+Accepted. Let's leave it there.
+All right. No hard feelings.
+
+[Apology:Accept:Tone:Blunt]
+Short and blunt, but I'll take it. Forgiven.
+Not pretty, but honest. Accepted.
+Rough apology. Still, it'll do.
+Blunt, but I believe you. Fine.
+That's hardly an apology, but all right.
+Straight to the point. Forgiven.
+
+[Apology:Refuse:Tone:Polite]
+Pretty words don't mend it. No.
+Very polite. Still not forgiven.
+Your manners are fine. Your eyes weren't. No.
+Lovely speech. I don't accept it.
+Courtesy won't fix this. No.
+Nicely said, but no.
+
+[Apology:Refuse:Tone:Normal]
+No. Saying sorry isn't enough.
+I'm not ready to forgive that.
+No. That doesn't fix it.
+I hear you, but no.
+Not good enough.
+No. I'm still angry.
+
+[Apology:Refuse:Tone:Blunt]
+That's your apology? No.
+Grunting 'sorry' won't do it.
+Try meaning it next time. No.
+Blunt as a club, and about as welcome. No.
+No. That was barely an apology.
+If that's sorry, I'm not forgiving.
+
+[Apology:Pathetic:Tone:Polite]
+All that grovelling courtesy. It's almost sad.
+Such fine words, and so little dignity.
+You bow so low I can't see your face. Stop.
+Polite to the point of pitiful.
+Enough fawning. It's embarrassing.
+Please, the flowery begging is worse.
+
+[Apology:Pathetic:Tone:Normal]
+Stop. This is getting sad.
+You're only making it worse.
+Enough. That's just pathetic.
+All this pleading. Stop it.
+Pathetic. Stop.
+That's sad to watch.
+
+[Apology:Pathetic:Tone:Blunt]
+Mumbling sorry again? Pathetic.
+That's the worst apology I've heard.
+Stop grunting at me. It's pitiful.
+Pathetic, and rude with it.
+Is that all you've got? Sad.
+Barking sorry at me won't work. Pathetic.
+
+[Bribe:Accept:Tone:Polite]
+Such a gracious offer. I accept.
+How refined. Consider it done.
+Offered like a true noble. Agreed.
+Politely paid. We have an understanding.
+Fine manners and fine coin. Very well.
+You do this with such elegance. Accepted.
+
+[Bribe:Accept:Tone:Normal]
+Fair coin. Deal.
+All right, that'll do it.
+Done. We understand each other.
+Fine, it's a deal.
+Coin talks. Agreed.
+All right. Agreed.
+
+[Bribe:Accept:Tone:Blunt]
+No pretty words, just coin. I like that. Done.
+Straight to the point. Deal.
+Blunt and honest. Agreed.
+You know how this works. Done.
+No dancing around it. Fine.
+Plain coin, plain deal. Agreed.
+
+[Bribe:Declined:Tone:Polite]
+How politely you refuse. Your loss.
+A courteous no. Suit yourself.
+Gracefully declined. Then we're done with that.
+Very well. Your manners are better than your purse.
+As you wish. Politely refused.
+A polite no. Fine.
+
+[Bribe:Declined:Tone:Normal]
+Suit yourself.
+Your choice.
+Then that's that.
+Fine. No deal.
+Have it your way.
+All right, never mind.
+
+[Bribe:Declined:Tone:Blunt]
+Too cheap? Fine.
+Grunt no all you like. Your loss.
+No deal, then.
+Then stop wasting my time.
+Fine. No coin, no deal.
+Blunt no. Noted.
+
+[Bribe:Name:Tone:Polite]
+For such a courteous ask, %gold.
+Since you ask so nicely, %gold.
+A refined request deserves a fair price. %gold.
+%gold, and I thank you for asking politely.
+Politely asked. %gold.
+For you, with those manners, %gold.
+
+[Bribe:Name:Tone:Normal]
+%gold. That's my price.
+%gold, and we have a deal.
+I'd say %gold.
+%gold. Take it or leave it.
+%gold should do it.
+Call it %gold.
+
+[Bribe:Name:Tone:Blunt]
+Blunt question, blunt answer. %gold.
+%gold. No haggling.
+You want it straight? %gold.
+%gold, and don't grunt at me about it.
+%gold. Simple.
+Straight up, %gold.
+
+[Bribe:Offended:Tone:Polite]
+Wrapping a bribe in manners doesn't make it clean. How dare you.
+Very politely put, and still an insult.
+Courtesy and corruption. Shameful.
+Fine words for a filthy offer.
+You offer it so sweetly. It's still disgraceful.
+Such polish on such a crude offer.
+
+[Bribe:Offended:Tone:Normal]
+How dare you.
+You think I can be bought? Insulting.
+That's an insult.
+Keep your coin. I'm offended.
+I'm not for sale.
+Shameful offer.
+
+[Bribe:Offended:Tone:Blunt]
+Shoving coin at me? How dare you.
+Crude and insulting.
+You can't just buy me like that.
+Blunt and filthy. No.
+Insulting, and rude with it.
+Waving gold in my face? Disgraceful.
+
+[Intimidate:Success:Tone:Polite]
+Politely threatened. That's somehow worse. Fine.
+Such courtesy, such menace. All right.
+You say it so calmly. I believe you. Fine.
+Well-mannered and frightening. You win.
+A gentle threat is still a threat. Fine.
+All right. Your calm voice scares me more.
+
+[Intimidate:Success:Tone:Normal]
+All right, all right. Fine.
+Fine. No need to go further.
+You've made your point.
+All right. You win.
+Fine. Easy now.
+Enough. I hear you.
+
+[Intimidate:Success:Tone:Blunt]
+All right! No need to snarl!
+Fine! Fine. You've made it clear.
+You mean it, don't you? All right.
+Easy! I believe you.
+All right, you're scary. Fine.
+Fine! Just back off a little.
+
+[Intimidate:Success:Refund:Tone:Polite]
+Politely asked, with menace. Here's your gold.
+So courteous, so frightening. Take it back.
+Fine. Your gold, and with my apologies.
+Take it. Your manners scare me.
+Here. I don't want trouble with someone so calm.
+All right. Your gold. Gently, please.
+
+[Intimidate:Success:Refund:Tone:Normal]
+Fine! Take your gold back.
+All right, here's your coin.
+Here. Take it.
+Fine, your gold.
+All right. Have it back.
+Take it. We're even.
+
+[Intimidate:Success:Refund:Tone:Blunt]
+Here! Take your gold!
+All right! It's yours!
+Fine! Just stop shouting!
+Take it! Take it back!
+Your coin! Here!
+Fine! Have it!
+
+[Smooth:Success:Tone:Polite]
+Such charm. I can't stay cross.
+Beautifully said. All right.
+You do have a way with words. Very well.
+Graciously put. You win me over.
+How could I refuse such courtesy? Fine.
+Lovely manners. Let's leave it there.
+
+[Smooth:Success:Tone:Normal]
+All right, you've talked me round.
+Fine. You've got a point.
+You're good at this. All right.
+Fair enough. You win.
+All right. Let's move past it.
+Can't argue with that. Fine.
+
+[Smooth:Success:Tone:Blunt]
+Straight talk. I respect that. Fine.
+Blunt, but you're not wrong.
+No sweet talk, just sense. All right.
+Fair point, rudely made. Fine.
+You don't mince words. I'll give you that.
+All right, plain speaker. You win.
+
+[Smooth:Fail:Tone:Polite]
+Flowery words won't fix this.
+Very charming. Still no.
+All that courtesy, and nothing behind it.
+Pretty talk. I'm not moved.
+Polished, but empty. No.
+Your manners are fine. Your argument isn't.
+
+[Smooth:Fail:Tone:Normal]
+Nice try. No.
+That doesn't work on me.
+No. I'm not convinced.
+Talk all you want. No.
+Not buying it.
+No, that won't do.
+
+[Smooth:Fail:Tone:Blunt]
+That was rude, not smooth. No.
+Blunt flattery? Really? No.
+You call that charm? No.
+Rough as a cart road. No.
+Not with that tone.
+No. Try some manners.
+
+[Retry:Accept:Tone:Polite]
+Since you ask so nicely, I'll answer that.
+Such good manners. All right, just that one.
+Politely asked. I'll tell you.
+Very well. Courtesy deserves an answer.
+Asked so kindly, I can't refuse. Here it is.
+All right, for your manners.
+
+[Retry:Accept:Tone:Normal]
+All right, I'll answer that.
+Fine, just this one.
+Fair enough. Here it is.
+All right, you win. I'll tell you.
+Fine. That one question.
+All right. Here's your answer.
+
+[Retry:Accept:Tone:Blunt]
+You don't give up, do you? Fine, I'll answer.
+Pushy. Fine, just that one.
+All right, stop pushing. Here it is.
+Blunt, but fine. I'll tell you.
+Fine! Just that one, then.
+All right, all right. I'll answer that.
+
+[Retry:Refuse:Tone:Polite]
+Politely asked, politely refused. No.
+Your manners are lovely. The answer is still no.
+Courtesy won't change it. No.
+Very kindly asked. Still no.
+No, however nicely you put it.
+I appreciate the manners. No.
+
+[Retry:Refuse:Tone:Normal]
+No. I still won't answer.
+Still no.
+Asking again won't change it.
+No, I'd rather not.
+My answer hasn't changed.
+No.
+
+[Retry:Refuse:Tone:Blunt]
+Pushing harder won't work. No.
+Barking at me won't help. No.
+No, and mind your tone.
+Rude and pushy. Still no.
+No. Ask nicely and maybe someday.
+Not with that attitude. No.
+
+[Demand:Paid:Tone:Polite]
+Paid with such grace. We're square.
+Very courteous. Consider it settled.
+Politely paid. Thank you.
+Graciously settled. The matter's closed.
+Fine manners. We're square.
+Thank you. That was handled nicely.
+
+[Demand:Paid:Tone:Normal]
+Paid. We're square.
+Good. That settles it.
+That's that, then.
+Thank you. Closed.
+Settled.
+All right. We're even.
+
+[Demand:Paid:Tone:Blunt]
+Thrown at me, but paid. Fine.
+Rough, but paid. We're square.
+No manners, but the coin's good. Done.
+Paid. Next time, less snarling.
+Fine. Settled, grumbler.
+Paid. Square, barely.
+
+[Demand:Ignored:Tone:Polite]
+Politely changing the subject won't erase the debt.
+Very smooth. I still remember what you owe.
+Courteous, but you still owe me.
+Fine manners. The debt remains.
+Nicely done. Still owed.
+Charming detour. You still owe me.
+
+[Demand:Ignored:Tone:Normal]
+Don't think I've forgotten.
+The debt stands.
+Changing the subject won't help.
+You still owe me.
+I haven't forgotten.
+We'll come back to that.
+
+[Demand:Ignored:Tone:Blunt]
+Grunting about something else won't save you. You owe me.
+Rude and still in debt.
+Don't snap at me. You still owe.
+Blunt dodge. Still owed.
+Brush me off all you like. I remember.
+Changing the subject that rudely? You still owe me.
+
+[Demand:Haggle:Accept:Tone:Polite]
+Asked so courteously. %gold it is.
+For such manners, %gold.
+Graciously haggled. %gold.
+%gold, since you asked so nicely.
+Very well, %gold. You're a polite one.
+Fine manners earn a fair price. %gold.
+
+[Demand:Haggle:Accept:Tone:Normal]
+%gold, then.
+All right, %gold.
+%gold settles it.
+Fine. %gold.
+Fair enough, %gold.
+%gold it is.
+
+[Demand:Haggle:Accept:Tone:Blunt]
+Rough haggling, but fine. %gold.
+Blunt bargainer. %gold.
+%gold, and stop scowling.
+Fine. %gold. Don't push it.
+%gold. You drive a hard bargain.
+All right, %gold, grumbler.
+
+[Demand:CallOut:Win:Tone:Polite]
+You put that so delicately. Fine, no fee.
+Politely caught out. Keep your coin.
+Such tact. You're right. No fee.
+Gracefully argued. Never mind the money.
+You have me, and nicely said. No fee.
+Fair, and kindly put. Forget it.
+
+[Demand:CallOut:Win:Tone:Normal]
+Fair point. No fee.
+You got me. Keep it.
+All right, never mind.
+Can't argue that. Forget the fee.
+Fine. You win.
+True enough. No fee.
+
+[Demand:CallOut:Win:Tone:Blunt]
+Blunt, but true. No fee.
+Rude, but you're right. Keep it.
+Hmph. Fine. No fee.
+You don't mince words. Forget it.
+Plainly put. Never mind the coin.
+All right, smart mouth. No fee.
+
+[Demand:CallOut:Fail:Tone:Polite]
+Very politely said, and still no excuse.
+Courteous blame is still blame. Pay up.
+Nicely put. Wrong, but nicely put.
+Your manners won't get you out of this.
+Polite excuses. Still owed.
+Charming. Still pay.
+
+[Demand:CallOut:Fail:Tone:Normal]
+That's no excuse.
+Nice try. Still owe me.
+Blaming me won't work.
+No. Pay up.
+That's not how it works.
+Still owed.
+
+[Demand:CallOut:Fail:Tone:Blunt]
+How dare you, and so rudely too.
+Rude and wrong. Pay up.
+Snapping at me makes it worse.
+Blunt and insulting. Pay.
+That mouth just raised your debt.
+Watch your tone, and pay.

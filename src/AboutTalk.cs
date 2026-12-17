@@ -100,9 +100,16 @@ namespace ConversationMode
         // v0.46.0: Web.txt [Group:AboutGuarded] (sensitive questions get deflected), [Group:AboutCurt] (the deflection is
         // a flat "No."), [Sum:PryLimit] (sensitive questions a day before it annoys) and [Group:GuildTruth] (a secretive
         // NPC tells the truth; own numbers Member, GuildRank, OpenedUp).
-        internal static bool Guarded(SocialContext c) { return Web.Is("AboutGuarded", c); }
+        // v0.51.2 TONE RULE: [Sum:AboutGuard] starts from the group's answer and lets the tone tip it (polite asking softens a
+        // mild dislike, blunt prying makes the lukewarm clam up).
+        internal static bool Guarded(SocialContext c) { return Guarded(c, ConversationModeMain.CurTone()); }
+        internal static bool Guarded(SocialContext c, int tone)
+        {
+            float start = Web.Is("AboutGuarded", c) ? 1f : 0f;
+            return Web.Sum("AboutGuard", c, start, Web.NoBuiltIn, null, tone) >= 1f;
+        }
         internal static bool Curt(SocialContext c) { return Web.Is("AboutCurt", c); }
-        internal static int PryLimit(SocialContext c) { return Mathf.RoundToInt(Web.Sum("PryLimit", c, 0f, Web.NoBuiltIn)); }
+        internal static int PryLimit(SocialContext c) { return Mathf.RoundToInt(Web.Sum("PryLimit", c, 0f, Web.NoBuiltIn, null, ConversationModeMain.CurTone())); }
         internal static bool GuildTruth(SocialContext c, bool member, int rank, bool openedUp)
         {
             var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Member", member ? 1f : 0f }, { "GuildRank", rank }, { "OpenedUp", openedUp ? 1f : 0f } };
