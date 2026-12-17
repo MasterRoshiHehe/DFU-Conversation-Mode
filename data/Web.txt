@@ -1406,7 +1406,7 @@ Silent = Silent
 Dismissed > 0 = Dismissed
 Busted > 0 = Busted
 Refused = Refused
-Rude = Rude
+Rude = Sum:ServiceRefuseTone >= 1
 Default = None
 
 # v0.46.0: the chance each matching line variant is used (0.7 = 70%); the rest fall through to the next variant.
@@ -1538,3 +1538,96 @@ Max = 0.95
 [Sum:RecognitionWhenChance]
 Base = 0.5
 DaysAway >= 20 = +0.2
+
+# ===================== v0.53.0 TOWN TALK (groundwork, branch unattended-dev) =====================
+# Internal plumbing for the planned name/gossip features. Nothing reads these yet except the self-test.
+# Conditions: TownSize:<None|Hamlet|Small|Medium|Large>.  Numbers: TownBuildings (building count of the location),
+# TownType (DFRegion.LocationTypes: 0 city, 1 hamlet, 2 village, 3 farm, 5 temple, 6 tavern, 8 wealthy home; -1 none),
+# TownHeat (all gossip weight in this town), TownHeard (TownHeat x GossipReach for this NPC),
+# TownAct:<Act> (weight of one act in this town plus the region record).
+
+# How big the place is. Everyone hears everything in a hamlet; a city forgets fast.
+[First:TownSize]
+None = TownType < 0
+Large = TownType == 0 & TownBuildings >= 120
+Medium = TownType == 0
+Medium = TownBuildings >= 60
+Small = TownBuildings >= 20
+Hamlet = TownType >= 1
+Default = None
+
+# How loudly the town hears an act. Choice = the act: an opinion-change reason (BustedStaring, Intimidated,
+# BribeTaken, DemandRefused, HitLanded...), Retaliation<Outcome> (RetaliationFine, RetaliationSpell...) or ThrownOut.
+# 0 = not gossip. Acts with child NPCs are never recorded (code guard).
+[Sum:ActSeverity]
+Choice:BustedStaring = +1
+Choice:Dismissed = +1
+Choice:HitLanded = +3
+Choice:HitDodged = +2
+Choice:Intimidated = +3
+Choice:IntimidateFailed = +2
+Choice:IntimidateBrave = +2
+Choice:BribeTaken = +1
+Choice:BribeTheirPrice = +1
+Choice:BribeOffended = +2
+Choice:DemandRefused = +3
+Choice:DemandIgnored = +2
+Choice:DemandCalledOut = +1
+Choice:RetaliationFee = +1
+Choice:RetaliationFine = +3
+Choice:RetaliationCurse = +3
+Choice:RetaliationSpell = +4
+Choice:RetaliationDrain = +5
+Choice:RetaliationWarning = +6
+Choice:RetaliationArrest = +8
+Choice:ThrownOut = +3
+# who it happened with: the shadow guilds keep quiet about bribes, nobles and guards are talked about
+NpcSocial:Underworld & Choice:BribeTaken = set 0
+NpcSocial:Underworld & Choice:BribeTheirPrice = set 0
+NpcSocial:Nobility = x1.5
+NpcType:KnightlyGuard = x1.5
+# the size of the place
+TownSize:Hamlet = x1.5
+TownSize:Small = x1.3
+TownSize:Large = x0.7
+TownSize:None = x0.5
+Min = 0
+
+# An act this loud is also known region wide.
+[Sum:GossipRegionSeverity]
+Base = 9
+
+# Share of the weight kept per in-game day, and the weight below which an act is forgotten.
+[Sum:GossipDecay]
+Base = 0.8
+[Sum:GossipForget]
+Base = 0.25
+
+# Caps so the save stays small: acts kept per town (the weakest drop), towns kept (the stalest drop).
+[Sum:GossipMaxActs]
+Base = 12
+[Sum:GossipMaxTowns]
+Base = 24
+
+# How much of the town talk this NPC hears.
+[Sum:GossipReach]
+Base = 1
+NpcSocial:Merchants = +0.2
+NpcSocial:Underworld = +0.3
+NpcSocial:Nobility = -0.2
+NpcSocial:Scholars = -0.3
+NpcArch:Jester = +0.2
+NpcArch:Caregiver = +0.2
+NpcArch:Innocent = +0.1
+NpcArch:Sage = -0.2
+NpcArch:Explorer = -0.1
+TownSize:Hamlet = +0.4
+TownSize:Small = +0.2
+TownSize:Large = -0.3
+Min = 0
+Max = 2
+
+
+# v0.53.0 typed name entry (TextEntry.cs, groundwork for the lie row of the name feature): longest name the player may type.
+[Sum:TypedNameMax]
+Base = 20

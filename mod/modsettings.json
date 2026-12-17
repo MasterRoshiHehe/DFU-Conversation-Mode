@@ -626,6 +626,13 @@
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
+                    "Name": "TownGossip",
+                    "Description": "Towns remember what you did there (fights, fines, bribes, being thrown out) for a while; the talk fades over days. Groundwork for later features, nothing visible yet."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
                     "Name": "AskAboutThem",
                     "Description": "Extra Talk rows: who are you, what do you do here, which guild, what are you, what do you think of my race. Each NPC always gives the same answers; touchy questions need good disposition."
                 },

@@ -373,6 +373,7 @@ namespace ConversationMode
         public static void Change(SocialContext c, string key, int tier, string reason, Dictionary<string, float> vars = null)
         {
             if (!Social.Enabled || c == null || c.Npc == null) return;
+            TownTalk.Record(c, key);   // v0.53.0: the act may become town gossip ([Sum:ActSeverity])
             Adjust(c, ChangeAmount(c, key, vars), tier, reason);
         }
 

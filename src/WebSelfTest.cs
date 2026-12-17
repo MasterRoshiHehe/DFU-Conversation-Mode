@@ -154,6 +154,7 @@ namespace ConversationMode
             "TooManyQuestions", "ResponseEnded", "BribeAskedOffended", "BribeOffended", "Intimidated", "IntimidateBrave", "IntimidateFailed", "TonePassed", "ToneFailed" };
 
         static int calls, errors;
+        static readonly string[] TownActs = { "BustedStaring", "Dismissed", "HitLanded", "HitDodged", "Intimidated", "IntimidateFailed", "IntimidateBrave", "BribeTaken", "BribeTheirPrice", "BribeOffended", "DemandRefused", "DemandIgnored", "DemandCalledOut", "RetaliationFee", "RetaliationFine", "RetaliationCurse", "RetaliationSpell", "RetaliationDrain", "RetaliationWarning", "RetaliationArrest", "ThrownOut", "FriendlyAnswer" };   // v0.53.0
         static readonly Dictionary<string, int> errorKinds = new Dictionary<string, int>();
         static readonly List<string> errorExamples = new List<string>();
 
@@ -325,6 +326,14 @@ namespace ConversationMode
                 foreach (int mood in new[] { -1, 0, 1 })
                     Call("ServiceMood", () => Web.FirstWord("ServiceMood", c, "Neutral", null, tone, null, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Mood", mood } }));
                 Call("ToneVariant", () => KhajiitSpeech.Convert("I'm sorry, may I ask about my sword?"));
+                // v0.53.0 town talk groundwork (read-only: nothing is recorded by the self-test)
+                Call("TownSize", () => TownTalk.Size(c));
+                Call("GossipReach", () => Web.Sum("GossipReach", c, 0f, Web.NoBuiltIn));
+                Call("TownHeard", () => TownTalk.Heard(c));
+                Call("TypedNameMax", () => TextEntry.MaxNameLength(c));
+                Call("TypedName", () => TextEntry.CleanName("  ria  of-the  vale ", "Ria Vale", TextEntry.MaxNameLength(c)));
+                foreach (string act in TownActs)
+                    Call("ActSeverity", () => Web.Sum("ActSeverity", c, 0f, Web.NoBuiltIn, null, -1, act));
             }
             foreach (ContextualResponses.Kind k in Kinds)
             {

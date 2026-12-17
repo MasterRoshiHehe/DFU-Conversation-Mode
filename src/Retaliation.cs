@@ -487,6 +487,13 @@ namespace ConversationMode
         // ---------------- Actions. Each returns the line section to say, or null when it could not happen now. ----------------
         public static string Do(SocialContext c, Read r, string action)
         {
+            string done = DoAct(c, r, action);
+            if (done != null) TownTalk.Record(c, "Retaliation" + done);   // v0.53.0: e.g. RetaliationFine, RetaliationSpell
+            return done;
+        }
+
+        static string DoAct(SocialContext c, Read r, string action)
+        {
             switch (action)
             {
                 case "Hit": return Hit(c, r);

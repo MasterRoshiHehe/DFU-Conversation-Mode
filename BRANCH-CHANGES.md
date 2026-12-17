@@ -21,3 +21,31 @@ known-good v0.51.3; merge only after a test run. No release tags from this branc
   player lines in the line files. Note: the planner listed this as "wait for the user"; it is only on this branch,
   turn the setting off or drop the commit if it is not wanted yet.
 - Self-test: ServiceRefuseTone, ServiceMood per tone and mood, Khajiit speech smoke call.
+
+## 0.53.0 (untested)
+- **Fix: rude-tone service refusal.** 0.52.0's `Rude = Rude` row in [First:GrudgeReason] tested a condition that does
+  not exist, so the Web always answered "None" and the rude refusal never played. Now `Rude = Sum:ServiceRefuseTone >= 1`.
+- **Writer batches 4-5.** ContextPathLines: 1,080 [Demand:<reply>(:Fine):<Mood>:Arch:<A>] sections replaced with
+  archetype-voiced versions (Settle / Yield / Deny / Punish groups; ThrowOut lines keep {eject} first; the 24 demand
+  opening sections unchanged). ServiceLines: [Service:Refuse:Rude:<Mood>] (8 lines each). ArchContextLines: 648
+  [<what>:Tone:<T>:Arch:<A>] sections replaced (archetype remark on the tone + the base reply; %gold kept).
+- **Town talk groundwork** (src/TownTalk.cs, setting Immersive > TownGossip, on, in all presets). Nothing visible yet;
+  it is the plumbing the planned name/gossip features read (player-name-design.md 4, 7, 13).
+  - Town size: [First:TownSize] (None / Hamlet / Small / Medium / Large) from the location's building count and type.
+    Web condition `TownSize:<word>`, numbers `TownBuildings`, `TownType`.
+  - Notable acts: every opinion-change reason (NpcDisposition.Change), every retaliation outcome (`Retaliation<Outcome>`)
+    and being thrown out are offered to the town. [Sum:ActSeverity] (Choice = the act; who it was with; town size)
+    decides how loud; 0 = not gossip. Acts with children are never recorded.
+  - Store: one record per town in the Immersive save data, weights decay per day ([Sum:GossipDecay] 0.8, forgotten below
+    [Sum:GossipForget]), capped ([Sum:GossipMaxActs] 12 per town, [Sum:GossipMaxTowns] 24). Acts at
+    [Sum:GossipRegionSeverity] (9) or louder are also kept region wide.
+  - Reading: numbers `TownHeat`, `TownHeard` (x [Sum:GossipReach] per NPC: merchants/underworld/Jester/Caregiver hear
+    more, nobles/scholars/Sage less, small places more), `TownAct:<Act>`.
+  - Tester log (when on) prints "Town talk: <act> +<weight> at <place>".
+- **Typed name entry helper** (src/TextEntry.cs, unused): the vanilla input box as a text box for the future
+  "(Lie) My name is..." row. Name rules: [Sum:TypedNameMax] (20) characters, letters/spaces/apostrophes/hyphens, not
+  empty, not the NPC's own name.
+- Self-test: TownSize, GossipReach, TownHeard, ActSeverity for 22 acts, TypedNameMax, a typed-name clean-up call.
+- Skipped on purpose: Wealth/Afraid/Bored glance lines (the info panel rule since v0.23.3 is identity only, no
+  "Seems"/mood lines; wiring them would break it). Room-rent title card: the nights step is already in the dialogue
+  since 0.44; what is left needs an in-game look at which vanilla box still shows.

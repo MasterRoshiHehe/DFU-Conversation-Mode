@@ -9385,3 +9385,34 @@ Blunt, but I like you. Of course.
 No fuss? Fine by me.
 Straight out? Happy to.
 Sure, plain speaker.
+
+# ===== [Service:Refuse:Rude:<Mood>] (branch): the player asked a proud or touchy NPC bluntly; no service today because of the tone =====
+[Service:Refuse:Rude:Angry]
+Speak to me like that and you get nothing. No service today.
+Bark orders at someone else. I'm not serving you today.
+With that tone? No service from me today.
+I don't serve people who talk to me like a dog. Not today.
+Ask like that again and the answer will still be no. Nothing today.
+Rudeness costs you. No service today.
+You'll get nothing from me today, not after that tone.
+Mind your mouth. No service for you today.
+
+[Service:Refuse:Rude:Neutral]
+Not when you ask like that. No service today.
+A little courtesy would have helped. Not today.
+I'd rather not serve someone so rude. Try tomorrow, with manners.
+That tone won't get you served today.
+No service today. You could have asked nicely.
+I don't care for being spoken to like that. Not today.
+Ask politely tomorrow. Today, no.
+Manners first, service after. Not today.
+
+[Service:Refuse:Rude:Happy]
+I like you, but not that tone. No service today.
+Ask me nicely tomorrow and I'll gladly help. Not today.
+Oh, so blunt. No service today, I'm afraid.
+Ha, not like that. Try again tomorrow, with a please.
+Such a rough way to ask. Nothing today.
+I'll forgive the tone, but I won't serve you today.
+Sweeter words tomorrow, and we'll see. Not today.
+Tsk. No service today, rude one.

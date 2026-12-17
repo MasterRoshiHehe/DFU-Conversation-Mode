@@ -211,6 +211,7 @@ namespace ConversationMode
             "peek", "lookevent", "event", "tone", "choice", "looktie", "refused", "lower", "playerclass", "true", "npcownfaction",
             "npcarch", "npcprimary", "npcsocial", "npcguild", "npcfaction", "npcdeity", "npcrace", "npcgender", "npcfears", "npcroyal", "npctype",
             "used", "tried", "pathetic", "offended", "throwout", "silent",   // v0.46.1
+            "townsize",   // v0.53.0
         };
         static readonly HashSet<string> KnownNumbers = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -226,10 +227,12 @@ namespace ConversationMode
             "TEMPER", "SEED", "ARCHTEMPER", "WITNESSES", "TAVERNNIGHT", "PROFILERUTHLESS", "NPCDISPOSITION", "LEGALREP",
             "GUILD", "GUILDRANK", "HEARSMORE", "NPCUNDERWORLD",
             "KNOWNRANK", "PIETY", "SAMERACE", "SMART", "EXTRA", "GREED",
+            // v0.53.0 town talk
+            "TOWNBUILDINGS", "TOWNTYPE", "TOWNHEAT", "TOWNHEARD",
         };
         public static bool KnownNumber(string s)
         {
-            return KnownNumbers.Contains(s) || s.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("Sum:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("In:", StringComparison.OrdinalIgnoreCase) || IsSkill(s);
+            return KnownNumbers.Contains(s) || s.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("Sum:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("In:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TownAct:", StringComparison.OrdinalIgnoreCase) || IsSkill(s);
         }
 
         public static Cnd Parse(string s)
@@ -346,6 +349,7 @@ namespace ConversationMode
                 case "silent": return c != null && c.Silent;   // v0.46.0: the silent treatment
                 // ---- the NPC ----
                 case "children": return c != null && c.InChain(514);
+                case "townsize": return Same(TownTalk.Size(c), arg);   // v0.53.0 town talk groundwork
                 case "npcarch":
                 {
                     NpcArch a = Archetypes.For(c);
@@ -460,6 +464,10 @@ namespace ConversationMode
                 case "ARCHCOURAGE": { NpcArch a = Archetypes.For(c); return a != null ? a.Courage : 0.5f; }
                 case "ARCHUNIQUE": { NpcArch a = Archetypes.For(c); return a != null && a.Unique != 0 ? 1f : 0f; }
                 case "NPCSEED": return c != null && c.Npc != null ? SocialActs.Seeded(c.Npc.Key, 0, 0) : 0.5f;
+                case "TOWNBUILDINGS": return TownTalk.Buildings();   // v0.53.0 town talk groundwork
+                case "TOWNTYPE": return TownTalk.LocType();
+                case "TOWNHEAT": return TownTalk.Heat(c);
+                case "TOWNHEARD": return TownTalk.Heard(c);
                 case "HOUR": try { return DaggerfallUnity.Instance.WorldTime.Now.Hour; } catch { return 12f; }
             }
             // v0.46.0: Sum:<Name> = another [Sum:] table's value in the same moment (its start 0).
@@ -484,6 +492,8 @@ namespace ConversationMode
                 }
                 finally { depth--; }
             }
+            if (lhs.StartsWith("TownAct:", StringComparison.OrdinalIgnoreCase))   // v0.53.0: weight of one act in town gossip
+                return TownTalk.Act(c, lhs.Substring(8).Trim());
             if (lhs.StartsWith("In:", StringComparison.OrdinalIgnoreCase))   // v0.42.4: Disposition.PlayerIn keys
                 return NpcDisposition.PlayerIn(lhs.Substring(3).Trim(), c != null ? c.Tm : TalkManager.Instance);
             if (lhs.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase))

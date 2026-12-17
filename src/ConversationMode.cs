@@ -203,6 +203,7 @@ namespace ConversationMode
             Retaliation.SilentEnabled = Get(() => settings.GetBool("Immersive", "SilentTreatment"), Retaliation.SilentEnabled);
             Retaliation.DemandEnabled = Get(() => settings.GetBool("Immersive", "DemandChoice"), Retaliation.DemandEnabled);
             Recognition.Enabled = Get(() => settings.GetBool("Immersive", "Recognition"), Recognition.Enabled);
+            TownTalk.Enabled = Get(() => settings.GetBool("Immersive", "TownGossip"), TownTalk.Enabled);   // v0.53.0
             ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
             AboutTalk.Enabled = Get(() => settings.GetBool("Immersive", "AskAboutThem"), AboutTalk.Enabled);
             NpcDisposition.SharedEnabled = Get(() => settings.GetBool("Immersive", "SharedDisposition"), NpcDisposition.SharedEnabled);

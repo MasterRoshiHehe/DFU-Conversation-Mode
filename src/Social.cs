@@ -1627,6 +1627,7 @@ namespace ConversationMode
                 return;
             }
             if (!m.WalkOutPending) Social.NoteDismissed();   // the Dismiss path already counted it
+            TownTalk.Record(Social.Current, "ThrownOut");   // v0.53.0 town talk groundwork
             m.ScheduleWalkOut(0.2f, true);
             Debug.Log("[ConversationMode] Eject line said: you are thrown out once it is read. \"" + text + "\"");
         }

@@ -19,6 +19,7 @@ namespace ConversationMode
         public List<string> KnownNames = new List<string>();
         public List<SocialNpcRecord> SocialNpcs = new List<SocialNpcRecord>();
         public List<LearnedFact> Learned = new List<LearnedFact>();   // v0.21.0 Expanded Talk
+        public List<TownRecord> Towns = new List<TownRecord>();       // v0.53.0 town gossip store (TownTalk.cs)
     }
 
     [FullSerializer.fsObject("v1")]
@@ -44,6 +45,7 @@ namespace ConversationMode
             known.Clear();
             Social.Import(null);
             AboutTalk.Import(null);
+            TownTalk.Import(null);
             return new ImmersiveSaveData();
         }
 
@@ -53,6 +55,7 @@ namespace ConversationMode
             d.KnownNames.AddRange(known);
             d.SocialNpcs = Social.Export();
             d.Learned = AboutTalk.Export();
+            d.Towns = TownTalk.Export();
             return d;
         }
 
@@ -66,6 +69,7 @@ namespace ConversationMode
                         known.Add(n);
             Social.Import(d != null ? d.SocialNpcs : null);
             AboutTalk.Import(d != null ? d.Learned : null);
+            TownTalk.Import(d != null ? d.Towns : null);
             Debug.Log("[ConversationMode] Immersive mode: " + known.Count + " known NPC name(s) restored.");
         }
 
