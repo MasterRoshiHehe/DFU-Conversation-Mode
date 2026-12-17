@@ -425,6 +425,8 @@ True = ArchRace
 NpcRace:Khajiit = Race
 NpcRace:Argonian = Race
 True = Arch
+# v0.52.0 TONE RULE: "<kind>:Tone:<Polite|Normal|Blunt>" lines (answers that notice how the player said it).
+True = Tone
 True = TagsLewd
 True = Tags
 True = Flavour
@@ -1376,9 +1378,23 @@ True = clamp(Anger + Extra, 0, 1)
 # The NPC's mood word for service lines (own number Mood = the window's -1 / 0 / 1 mood).
 [First:ServiceMood]
 Refused = Angry
+# v0.52.0 TONE RULE: how the service was asked for colours the answer.
+Tone:Blunt & Mood <= 0 & NpcSocial:Nobility = Angry
+Tone:Blunt & Mood <= 0 & NpcPrimary:Ruler = Angry
+Tone:Blunt & Mood <= 0 & NpcFears:Insolence = Angry
+Tone:Polite & Mood < 0 & NpcDisposition >= -20 = Neutral
+Tone:Blunt & Mood > 0 & NpcFears:Insolence = Neutral
 Mood < 0 = Angry
 Mood > 0 = Happy
 Default = Neutral
+
+# v0.52.0 TONE RULE: 1 = the NPC refuses a service because of how it was asked (reason "Rude",
+# [Service:Refuse:Rude:<Mood>] lines). Only proud or easily insulted NPCs who already dislike the player.
+[Sum:ServiceRefuseTone]
+Tone:Blunt & NpcFears:Insolence & NpcDisposition < 0 = set 1
+Tone:Blunt & NpcSocial:Nobility & NpcDisposition < -10 = set 1
+Tone:Blunt & NpcPrimary:Ruler & NpcDisposition < -10 = set 1
+Tone:Blunt & NpcSocial:Underworld = set 0
 
 # A grudge closes the services: refused talk, the silent treatment, dismissed by this NPC.
 [Group:ServiceGrudge]
@@ -1390,6 +1406,7 @@ Silent = Silent
 Dismissed > 0 = Dismissed
 Busted > 0 = Busted
 Refused = Refused
+Rude = Rude
 Default = None
 
 # v0.46.0: the chance each matching line variant is used (0.7 = 70%); the rest fall through to the next variant.

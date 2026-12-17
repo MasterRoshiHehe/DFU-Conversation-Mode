@@ -639,6 +639,10 @@ namespace ConversationMode
             return r;
         }
 
+        // v0.52.0: the window's mood as a line-key word (Angry / Neutral / Happy). Fix: the writer's [Retry:Accept|Refuse:<Mood>]
+        // sections were never looked up (the reply asked for Retry:Accept without the mood).
+        public static string MoodWord() { int m; ConversationModeMain.Disposition(out m); return m < 0 ? "Angry" : m > 0 ? "Happy" : "Neutral"; }
+
         public static string ToneName(int tone) { return tone == 0 ? "Polite" : tone == 2 ? "Blunt" : "Normal"; }
 
         // keyFor(ev) builds the key for one event name (null = no event part). seed >= 0: a stable pick per NPC, day and
@@ -842,6 +846,8 @@ namespace ConversationMode
         static string Shown(ContextualResponses.Ev e, string frag) { return ContextualResponses.Fill(e, ContextualResponses.RowText(frag), CurTone()); }
         static string Said(ContextualResponses.Ev e, List<string> frags, bool clause = false) { return ContextualResponses.Fill(e, ContextualResponses.JoinSentence(frags, clause), CurTone()); }
         // v0.51.2: the tone the player speaks in now (0 Polite, 1 Normal, 2 Blunt); every act passes it to Web.txt (TONE RULE).
+        // v0.52.0: -1 when no conversation layout is open (no tone spoken).
+        internal static int SpokenTone() { ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : -1; }
         internal static int CurTone() { ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : 1; }
 
         int Tone() { ConversationLayout lay = CurrentLayout(); return lay != null ? lay.ToneIndex() : 1; }
@@ -1295,14 +1301,14 @@ namespace ConversationMode
             if (ok)
             {
                 ContextualResponses.Win(e, "Apology", false);
-                Speak(line, ContextualResponses.Reply(e, "Retry:Accept", "Oh, very well."), () => AfterTry(e, true));
+                Speak(line, ContextualResponses.Reply(e, "Retry:Accept", "Oh, very well.", "Retry:Accept:" + ContextualResponses.MoodWord()), () => AfterTry(e, true));
                 return;
             }
             e.Tried.Add("Excuse:plea");
             e.ApologyTries++;
             e.Used.Add("Apology");
             ContextualResponses.Lose(e, "Apology", e.ApologyTries - 1);
-            Speak(line, ContextualResponses.Reply(e, "Retry:Refuse", "I said no."), () => AfterTry(e, false));
+            Speak(line, ContextualResponses.Reply(e, "Retry:Refuse", "I said no.", "Retry:Refuse:" + ContextualResponses.MoodWord()), () => AfterTry(e, false));
         }
 
         // ---------------- Apologize ----------------

@@ -491,6 +491,12 @@ namespace ConversationMode
                 if (Enum.IsDefined(typeof(FactionFile.GuildGroups), g)) st["GuildGroup"].Add(Enum.GetName(typeof(FactionFile.GuildGroups), g));
             child = Web.IsChild(c);   // v0.41.0: Web.txt [Group:Children]
             if (child) st["Children"].Add("Children");   // v0.32.0
+            // v0.52.0 TONE RULE: "Tone:<Polite|Normal|Blunt>" = the tone the player speaks in now (a literal step, placed by
+            // Web.txt [List:LineVariants]). Lines answering something the player said can notice how it was said.
+            {
+                int tone = ConversationModeMain.SpokenTone();
+                if (tone >= 0) st["Tone"] = new List<string> { "Tone:" + ContextualResponses.ToneName(tone) };
+            }
             // v0.33.0: a lore NPC's own lines come first, always.
             string uniqueKey = Archetypes.UniqueKey(c.Tm);
             if (uniqueKey != null) st["Unique"].Add(uniqueKey);

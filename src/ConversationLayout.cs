@@ -886,7 +886,7 @@ namespace ConversationMode
                 if (catBackTitle != title)
                 {
                     catBackTitle = title;
-                    labels[catBack].Text = Txt.Clean("< " + title);   // setting Text re-lays the label out: only on change
+                    labels[catBack].Text = Txt.Clean("< " + KhajiitText(title, false));   // setting Text re-lays the label out: only on change
                 }
                 Paint(catBack, false);
                 if (!Over(catBack)) labels[catBack].TextColor = ColHeader;
@@ -1200,6 +1200,23 @@ namespace ConversationMode
                 if (p != null && p.type == TalkManager.ListItemType.ItemGroup && p.listChildItems == list)
                     return GroupPhrase(p.caption, tone);
             return null;
+        }
+
+        // v0.52.0 (user todo): a Khajiit player speaks of itself as "this one" (Immersive > KhajiitSpeech). Our own
+        // dialogue rows, the sentence header and the said line; vanilla topic names (kind 0) and organisations (2) stay.
+        public static bool KhajiitSpeechOn = true;
+        static bool KhajiitPlayer()
+        {
+            try { return KhajiitSpeechOn && GameManager.Instance.PlayerEntity.Race == DaggerfallWorkshop.Game.Entity.Races.Khajiit; } catch { return false; }
+        }
+        internal static string KhajiitText(string text, bool continuation)
+        {
+            return KhajiitPlayer() ? KhajiitSpeech.Convert(text, continuation) : text;
+        }
+        string Kh(Row r, string text)
+        {
+            if (r == null || r.kind == 0 || r.kind == 2 || string.IsNullOrEmpty(text)) return text;
+            return KhajiitText(text, InRespStep || askPath);
         }
 
         void SetButtonText(Button b, string text)
@@ -1715,6 +1732,7 @@ namespace ConversationMode
         {
             if (string.IsNullOrEmpty(text) || replies == null)
                 return;
+            text = KhajiitText(text, false);   // v0.52.0
             ListBox.ListItem item;
             replies.AddItem(text, out item);
             item.textColor = DaggerfallUI.DaggerfallQuestionTextColor;
@@ -2324,7 +2342,7 @@ namespace ConversationMode
             row.label.WrapWords = true;
             sizedLabels.Add(row.label);
             ApplyFont(row.label);
-            FitRow(row.label, row.shown);
+            FitRow(row.label, Kh(row, row.shown));
             row.label.Position = new Vector2(1, 1);
             row.label.ShadowPosition = new Vector2(1, 1);
             row.label.ShadowColor = new Color(0, 0, 0, 0.8f);
@@ -2804,7 +2822,7 @@ namespace ConversationMode
                 // happens after they are built: re-limit and re-measure whenever the line count changes.
                 if (r.label.NumTextLines != r.lines)
                 {
-                    FitRow(r.label, r.shown ?? r.full);
+                    FitRow(r.label, Kh(r, r.shown ?? r.full));
                     r.lines = r.label.NumTextLines;
                     r.button.Size = new Vector2(RowWidthFor(r.label), RowHeightFor(r.label));
                 }

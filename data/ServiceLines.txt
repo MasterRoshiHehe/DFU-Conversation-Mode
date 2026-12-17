@@ -9320,3 +9320,68 @@ I want...
 I'll have...
 I need...
 Get me...
+
+# ===== Tone variants (branch v0.52.0): generic service replies [Service:Reply:<Mood>:Tone:<T>] =====
+
+[Service:Reply:Angry:Tone:Polite]
+Since you ask so politely, fine.
+Your manners save you. Very well.
+Politely asked. All right.
+Fine. Courtesy earns you that much.
+Nicely put. I'll do it.
+
+[Service:Reply:Angry:Tone:Normal]
+Fine.
+All right.
+If I must.
+Let's get it over with.
+Fine. Quickly.
+
+[Service:Reply:Angry:Tone:Blunt]
+Don't bark at me. Fine.
+Rude, but fine.
+Mind your tone. All right.
+Asked like that? Fine, just this once.
+Snapping won't speed me up. Fine.
+
+[Service:Reply:Neutral:Tone:Polite]
+Of course, and thank you for asking so nicely.
+Certainly. It's a pleasure to be asked politely.
+Very well. Kindly asked.
+Gladly. Your manners are appreciated.
+Of course. Thank you.
+
+[Service:Reply:Neutral:Tone:Normal]
+Of course.
+Very well.
+Certainly.
+All right.
+Let's see.
+
+[Service:Reply:Neutral:Tone:Blunt]
+Straight to it, eh? Fine.
+All right, no need to snap.
+Blunt. Very well.
+Fine. Let's get on with it.
+No pleasantries? All right.
+
+[Service:Reply:Happy:Tone:Polite]
+Oh, how polite! Of course.
+With such manners? Gladly.
+Certainly, and thank you for asking so kindly.
+What a pleasure to serve someone so courteous.
+Of course! Lovely of you to ask.
+
+[Service:Reply:Happy:Tone:Normal]
+Of course! Happy to.
+Gladly.
+Certainly!
+Right away.
+With pleasure.
+
+[Service:Reply:Happy:Tone:Blunt]
+Ha, straight to business. Gladly.
+Blunt, but I like you. Of course.
+No fuss? Fine by me.
+Straight out? Happy to.
+Sure, plain speaker.

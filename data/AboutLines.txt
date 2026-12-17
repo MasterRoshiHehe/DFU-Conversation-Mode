@@ -1221,3 +1221,403 @@ Dancing. What else would I be doing?
 I dance. Happy?
 A dancer. Look around.
 I dance. Try a harder one.
+
+# ===== v0.52.0 tone-aware About answers (writer, branch) =====
+[About:Who:Angry:Tone:Polite]
+You ask so nicely I almost want to answer. %npc. That's all.
+Fine manners won't make me like you. I'm %npc.
+Since you asked politely, %npc. Now leave it be.
+Courteous, at least. The name's %npc.
+%npc. Your manners are the only thing I like about you.
+
+[About:Who:Angry:Tone:Normal]
+%npc. Happy now?
+I'm %npc. That's all you're getting.
+%npc. Next question.
+Name's %npc. Don't wear it out.
+%npc. Why do you care?
+
+[About:Who:Angry:Tone:Blunt]
+Ask like that again and you'll get nothing. %npc.
+Barking at me? Fine. %npc.
+%npc, and mind your tone.
+Rude question, short answer. %npc.
+%npc. Learn some manners.
+
+[About:Who:Neutral:Tone:Polite]
+How courteous. I'm %npc.
+Since you ask so nicely, my name is %npc.
+%npc, at your service. Thank you for asking politely.
+Well asked. I'm %npc.
+I'm %npc. It's pleasant to be asked properly.
+
+[About:Who:Neutral:Tone:Normal]
+I'm %npc.
+Name's %npc.
+%npc. And you?
+They call me %npc.
+%npc. Nice to meet you.
+
+[About:Who:Neutral:Tone:Blunt]
+Straight to it, eh? %npc.
+Blunt. Fine. %npc.
+%npc. You could have asked nicer.
+%npc, since you demand it.
+No pleasantries? All right. %npc.
+
+[About:Who:Happy:Tone:Polite]
+How lovely of you to ask. I'm %npc.
+Such good manners! My name is %npc.
+%npc, and the pleasure is mine.
+You ask so kindly. I'm %npc.
+I'm %npc. What a polite thing you are.
+
+[About:Who:Happy:Tone:Normal]
+I'm %npc! Good to meet you.
+%npc. Glad you asked.
+Name's %npc. And yours?
+They call me %npc. Pleasure.
+%npc, friend.
+
+[About:Who:Happy:Tone:Blunt]
+Ha, straight to the point. I'm %npc.
+Blunt one, aren't you? %npc.
+%npc. I like a plain question.
+No fuss? Fine by me. %npc.
+%npc. You don't waste words, I'll give you that.
+
+[About:Role:Angry:Tone:Polite]
+Politely asked, so I'll say this much: I work, same as anyone.
+Your manners are fine. My answer is short: I do my work.
+Since you asked nicely, I get by. That's all.
+Courteous of you. I do what I do, and that's enough.
+I work. Thank you for asking properly, at least.
+
+[About:Role:Angry:Tone:Normal]
+I work. What's it to you?
+I do my job. Leave it at that.
+Enough to get by. Next.
+Same as anyone. Work.
+Why do you want to know?
+
+[About:Role:Angry:Tone:Blunt]
+Snap at me and you get nothing. I work.
+Mind your tone. I do my job.
+Rude question. I work, all right?
+None of your business, asked like that.
+I work. Now ask nicer or not at all.
+
+[About:Role:Neutral:Tone:Polite]
+How kind of you to ask. I do my work and mind my business.
+Politely asked. I get by, like most folk.
+Thank you for asking. A bit of this and that.
+You ask properly, so I'll tell you: I do whatever needs doing.
+Nicely asked. Nothing grand, but honest work.
+
+[About:Role:Neutral:Tone:Normal]
+I get by, like most folk.
+I do my part.
+A bit of this, a bit of that.
+Whatever needs doing.
+Nothing grand. I work.
+
+[About:Role:Neutral:Tone:Blunt]
+Blunt question. I work.
+Straight out? I get by.
+Not much to it. Work.
+You don't waste words. Neither will I. I work.
+I do my job. That's it.
+
+[About:Opinion:Angry:Tone:Polite]
+Since you ask so politely, I'll be honest. I don't care for them.
+Courteous question, sour answer. I've no time for them.
+You ask nicely, so I'll say it plainly. I don't like them.
+Your manners are better than theirs, I'll say that.
+Politely put. My opinion is still poor.
+
+[About:Opinion:Angry:Tone:Normal]
+I've no patience for them.
+I don't like them. Next.
+Why does it matter what I think?
+No kind words from me.
+Don't ask me about them.
+
+[About:Opinion:Angry:Tone:Blunt]
+Rough question, rough answer. I can't stand them.
+Blunt? Fine. I don't like them.
+You want it straight? I don't care for them.
+Mind your tone, but no, I don't like them.
+Ask rudely, get a rude answer. They're no good.
+
+[About:Opinion:Neutral:Tone:Polite]
+Thank you for asking so kindly. I take each as I find them.
+A fair question, nicely put. Some are good, some aren't.
+Since you ask politely, I've no strong feelings either way.
+Well asked. They're people like any others.
+How courteous. It depends on the person, really.
+
+[About:Opinion:Neutral:Tone:Normal]
+Some good, some not.
+Depends on the person.
+I take each as I find them.
+They're all right.
+No strong feelings.
+
+[About:Opinion:Neutral:Tone:Blunt]
+Straight answer? Some good, some bad.
+Blunt question. They're fine, mostly.
+No fuss? Depends on who.
+Plainly, they're people. Some good, some not.
+Can't say more than that.
+
+[About:Opinion:Happy:Tone:Polite]
+What a thoughtful question. I think well of them.
+How kind of you to ask. I like them.
+Nicely asked! I've met some fine ones.
+You ask so politely. I've only good things to say.
+Thank you for asking. They've always treated me well.
+
+[About:Opinion:Happy:Tone:Normal]
+I like them well enough.
+Good folk, mostly.
+I've met some fine ones.
+No complaints from me.
+They're all right by me.
+
+[About:Opinion:Happy:Tone:Blunt]
+Straight out? I like them.
+Blunt question, happy answer. Good folk.
+Good folk. Simple as that.
+Plainly? I think well of them.
+No fuss. I like them.
+
+[About:Repeat:Angry:Tone:Polite]
+Politely asked again, and politely answered again: as I said.
+Your manners haven't changed my answer.
+I already told you, however nicely you ask.
+As I said. Courtesy won't make me repeat it differently.
+Same answer, and thank you for asking nicely, I suppose.
+
+[About:Repeat:Angry:Tone:Normal]
+I already told you.
+As I said.
+Again? Same answer.
+Are you deaf? I answered that.
+Nothing's changed.
+
+[About:Repeat:Angry:Tone:Blunt]
+Shout it twice, get it twice. As I said.
+Asking rudely again won't help.
+I already said. Mind your tone.
+Same answer, and less patience.
+Barking again? I answered that.
+
+[About:Repeat:Neutral:Tone:Polite]
+As I said before, and thank you for asking so nicely.
+Politely asked twice. My answer is the same.
+Nothing's changed, I'm afraid.
+Same as I said a moment ago.
+As I told you before.
+
+[About:Repeat:Neutral:Tone:Normal]
+As I said.
+Same answer.
+I already told you.
+Nothing's changed.
+Like I said.
+
+[About:Repeat:Neutral:Tone:Blunt]
+Same answer. You asked that already.
+Again? As I said.
+I told you already.
+Asked and answered.
+Same thing. Keep up.
+
+[About:Guild:Proud:Angry:Tone:Polite]
+Politely asked. I serve my order, and I'm proud of it.
+Since you ask nicely, I am sworn to my guild. Respect it.
+Courteous, at least. My allegiance is to my order.
+Thank you for your manners. Yes, I serve, proudly.
+Your manners do my order honour. I'm sworn to it.
+
+[About:Guild:Proud:Angry:Tone:Normal]
+I serve my order. Respect that.
+I'm sworn to my guild.
+My order, and I'm proud of it.
+Yes, I serve. What of it?
+I belong to my guild.
+
+[About:Guild:Proud:Angry:Tone:Blunt]
+Rude question. I serve my order, and you'll respect it.
+Mind your tone about my guild.
+I'm sworn to my order. Show some respect.
+Blunt? Fine. My guild, and I'm proud of it.
+Speak of my order with more care.
+
+[About:Guild:Proud:Neutral:Tone:Polite]
+How kind of you to ask. I serve my order proudly.
+Well asked. I am sworn to my guild.
+Thank you for asking. My order means a great deal to me.
+Politely put. Yes, I'm a proud member.
+Nicely asked. I wear my guild's colours with pride.
+
+[About:Guild:Proud:Neutral:Tone:Normal]
+I serve my order proudly.
+I'm sworn to my guild.
+I'm a member, and proud of it.
+My order means a lot to me.
+Yes, I'm in a guild.
+
+[About:Guild:Proud:Neutral:Tone:Blunt]
+Straight out? I serve my order.
+Blunt. Yes, I'm sworn to a guild.
+My guild. Proudly.
+Yes. I serve.
+Plainly, I'm a member.
+
+[About:Guild:Proud:Happy:Tone:Polite]
+What a lovely question. I serve my order, and gladly.
+How kind of you to ask! I'm proud of my guild.
+Thank you for asking. My order is my pride and joy.
+You ask so nicely. Yes, I serve, and I love it.
+Politely asked! I'm a proud member.
+
+[About:Guild:Proud:Happy:Tone:Normal]
+I serve my order, and gladly!
+I'm proud of my guild.
+Yes, and I love it.
+My order's the best thing in my life.
+Proud member!
+
+[About:Guild:Proud:Happy:Tone:Blunt]
+Ha, straight out. My guild, and proud of it.
+Blunt question, happy answer. I serve.
+Yes! My order.
+Plainly? Proud member.
+I serve, and gladly.
+
+[About:Guild:Secretive:Angry:Tone:Polite]
+Politely asked, and politely refused.
+Your manners are fine. My business is still mine.
+Courtesy won't open that door.
+Nicely asked. Still none of your business.
+Thank you for asking. No.
+
+[About:Guild:Secretive:Angry:Tone:Normal]
+That's my business.
+Not telling.
+Leave it.
+None of your concern.
+Drop it.
+
+[About:Guild:Secretive:Angry:Tone:Blunt]
+Asked like that? Definitely not.
+Mind your tone, and mind your business.
+Rude and nosy. No.
+Pry like that and you'll get nothing.
+Barking won't open my mouth.
+
+[About:Guild:Secretive:Neutral:Tone:Polite]
+A polite question. I'd rather not say.
+Kindly asked, but that's private.
+Thank you for asking, but I keep that to myself.
+Nicely put. Still, no.
+I appreciate the manners. I'd rather not say.
+
+[About:Guild:Secretive:Neutral:Tone:Normal]
+I'd rather not say.
+That's private.
+I keep that to myself.
+Not something I talk about.
+Let's leave that.
+
+[About:Guild:Secretive:Neutral:Tone:Blunt]
+Blunt question. Blunt no.
+Prying, are we? No.
+Not asked like that.
+No. Next.
+That's mine to know.
+
+[About:Guild:Secretive:Happy:Tone:Polite]
+How sweetly asked. Still a secret, I'm afraid.
+Kind of you to ask. Some things I keep close.
+Nicely asked! But no.
+Politely put. My lips are sealed, though.
+Thank you for asking. It's private, sorry.
+
+[About:Guild:Secretive:Happy:Tone:Normal]
+Ha. That's a secret.
+Nice try. Private.
+Not telling, sorry.
+Some things stay mine.
+Ask me something else.
+
+[About:Guild:Secretive:Happy:Tone:Blunt]
+Straight out? No, ha.
+Blunt. Still no.
+Nosy one. No.
+Ha. Not telling.
+Direct, but no.
+
+[About:Guild:Neutral:Angry:Tone:Polite]
+Politely asked. I belong to a guild. That's all.
+Your manners earn you this much: I'm a member.
+Since you ask nicely, yes. Leave it there.
+Courteous of you. I'm in a guild.
+I'm a member. Thank you for asking properly.
+
+[About:Guild:Neutral:Angry:Tone:Normal]
+I'm a member. So?
+Yes. Leave it.
+I belong to a guild. Next.
+What's it to you?
+Yes, a guild.
+
+[About:Guild:Neutral:Angry:Tone:Blunt]
+Rude question. I'm a member, all right?
+Mind your tone. Yes.
+Blunt? Fine. A guild.
+Yes. Now drop it.
+Member. Satisfied?
+
+[About:Guild:Neutral:Neutral:Tone:Polite]
+How kind of you to ask. I'm a member, yes.
+Nicely asked. I belong to a guild.
+Thank you for asking. I'm in a guild.
+Well asked. Yes, I'm a member.
+Politely put. Yes, a guild.
+
+[About:Guild:Neutral:Neutral:Tone:Normal]
+I'm a member.
+I belong to a guild.
+Yes, a guild.
+I'm in one, yes.
+That's right.
+
+[About:Guild:Neutral:Neutral:Tone:Blunt]
+Straight out? Yes.
+Blunt. I'm a member.
+Yes. A guild.
+Member.
+Plainly, yes.
+
+[About:Guild:Neutral:Happy:Tone:Polite]
+Lovely of you to ask! I'm a member.
+Nicely asked. Yes, I belong to a guild.
+Thank you for asking! Yes, a guild.
+How polite. I'm a member, gladly.
+Kindly asked! Yes.
+
+[About:Guild:Neutral:Happy:Tone:Normal]
+Yes, I'm a member!
+I belong to a guild.
+Yes, and glad of it.
+That I am!
+A guild, yes.
+
+[About:Guild:Neutral:Happy:Tone:Blunt]
+Ha, straight out. Yes.
+Blunt question. Yes!
+Member, happily.
+Yes, plainly.
+That I am.

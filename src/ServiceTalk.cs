@@ -152,7 +152,7 @@ namespace ConversationMode
             int mood;
             Disposition(out mood);
             string b = Refused ? "Angry" : mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
-            return Web.FirstWord("ServiceMood", Social.Current, b, null, -1, null,
+            return Web.FirstWord("ServiceMood", Social.Current, b, null, CurTone(), null,   // v0.52.0: tone counts
                 new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Mood", mood } }) ?? b;
         }
 
@@ -162,7 +162,8 @@ namespace ConversationMode
             SocialContext c = Social.Current;
             string b = c != null && c.Silent ? "Silent" : c != null && c.Npc != null && c.Npc.Dismissed > 0 ? "Dismissed"
                 : c != null && c.Npc != null && c.Npc.Busted > 0 ? "Busted" : Refused ? "Refused" : "None";
-            string r = c != null ? (Web.FirstWord("GrudgeReason", c, b) ?? b) : b;   // Web.txt [First:GrudgeReason]
+            if (b == "None" && ToneRefusesService(c)) b = "Rude";   // v0.52.0
+            string r = c != null ? (Web.FirstWord("GrudgeReason", c, b, null, CurTone()) ?? b) : b;   // Web.txt [First:GrudgeReason]
             return r == "None" ? null : r;
         }
         static readonly Dictionary<string, string> SvcRefuseWhy = new Dictionary<string, string>
@@ -179,6 +180,9 @@ namespace ConversationMode
             { "Silent:Angry", "No. I'm done talking to you." },
             { "Silent:Neutral", "No. I'm done talking for today." },
             { "Silent:Happy", "No. I've said all I'll say today." },
+            { "Rude:Angry", "Not when you ask like that. No." },
+            { "Rude:Neutral", "Ask me properly and I might. Not like that." },
+            { "Rude:Happy", "Manners first. Then we'll see." },
         };
 
         // v0.46.0: Web.txt [Group:ServiceGrudge] (refused, silent treatment, dismissed today = no services).
@@ -186,7 +190,13 @@ namespace ConversationMode
         {
             SocialContext c = Social.Current;
             bool b = Refused || (c != null && (c.Silent || (c.Npc != null && c.Npc.Dismissed > 0)));
-            return c != null ? Web.Is("ServiceGrudge", c, b) : b;
+            return c != null ? Web.Is("ServiceGrudge", c, b) || ToneRefusesService(c) : b;
+        }
+
+        // v0.52.0 TONE RULE: a service asked for in the wrong tone can be refused (Web.txt [Sum:ServiceRefuseTone], 1 = refuse).
+        static bool ToneRefusesService(SocialContext c)
+        {
+            return c != null && Web.Sum("ServiceRefuseTone", c, 0f, Web.NoBuiltIn, null, CurTone()) >= 1f;
         }
 
         static ContextualResponses.Ev SvcEv()

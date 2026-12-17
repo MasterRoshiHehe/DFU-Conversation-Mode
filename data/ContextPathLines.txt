@@ -26089,1592 +26089,6 @@ Ha, no. Ask me something else.
 You're persistent, but the answer's no.
 Not even for you, I'm afraid.
 
-[Retry:Accept:Angry:Arch:Innocent]
-Oh, dear. Fine, just this once.
-Oh, dear. All right, you'll have your answer, then.
-Oh, dear. You won't let it go, will you? Fine.
-Oh, dear. Ugh. Very well, I'll answer that one.
-Oh, dear. Fine. Here's your answer, and that's all.
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-Well. Fine, just this once.
-Well. All right, you'll have your answer, then.
-Well. You won't let it go, will you? Fine.
-Well. Ugh. Very well, I'll answer that one.
-Well. Fine. Here's your answer, and that's all.
-Oh, you. Fine, just this once.
-Oh, you. All right, you'll have your answer, then.
-Oh, you. You won't let it go, will you? Fine.
-Oh, you. Ugh. Very well, I'll answer that one.
-Oh, you. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Innocent]
-Oh, dear. No. I said no, and I meant it.
-Oh, dear. Asking twice won't change my answer.
-Oh, dear. Drop it. You're not getting an answer.
-Oh, dear. No, and stop pushing.
-Oh, dear. I've given you my answer. It's no.
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-Well. No. I said no, and I meant it.
-Well. Asking twice won't change my answer.
-Well. Drop it. You're not getting an answer.
-Well. No, and stop pushing.
-Well. I've given you my answer. It's no.
-Oh, you. No. I said no, and I meant it.
-Oh, you. Asking twice won't change my answer.
-Oh, you. Drop it. You're not getting an answer.
-Oh, you. No, and stop pushing.
-Oh, you. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Innocent]
-Oh. All right, I'll answer that.
-Oh. Very well, since you ask so nicely.
-Oh. Fair enough, I'll tell you.
-Oh. Oh, all right, here it is.
-Oh. You've talked me round. I'll answer it.
-Um. All right, I'll answer that.
-Um. Very well, since you ask so nicely.
-Um. Fair enough, I'll tell you.
-Um. Oh, all right, here it is.
-Um. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Hm, all right. All right, I'll answer that.
-Hm, all right. Very well, since you ask so nicely.
-Hm, all right. Fair enough, I'll tell you.
-Hm, all right. Oh, all right, here it is.
-Hm, all right. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Innocent]
-Oh. I'm sorry, but my answer is still no.
-Oh. No, I'd still rather not say.
-Oh. Pressing me won't help. It's still no.
-Oh. I'll have to keep that to myself.
-Oh. No, that's one I won't answer.
-Um. I'm sorry, but my answer is still no.
-Um. No, I'd still rather not say.
-Um. Pressing me won't help. It's still no.
-Um. I'll have to keep that to myself.
-Um. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Hm, all right. I'm sorry, but my answer is still no.
-Hm, all right. No, I'd still rather not say.
-Hm, all right. Pressing me won't help. It's still no.
-Hm, all right. I'll have to keep that to myself.
-Hm, all right. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Innocent]
-Oh! Oh, all right, for you.
-Oh! How could I say no? Here you are.
-Oh! Since it's you, I'll answer.
-Oh! You win. I'll tell you.
-Oh! Fine, you've charmed it out of me.
-Hehe. Oh, all right, for you.
-Hehe. How could I say no? Here you are.
-Hehe. Since it's you, I'll answer.
-Hehe. You win. I'll tell you.
-Hehe. Fine, you've charmed it out of me.
-Aww. Oh, all right, for you.
-Aww. How could I say no? Here you are.
-Aww. Since it's you, I'll answer.
-Aww. You win. I'll tell you.
-Aww. Fine, you've charmed it out of me.
-Oh, you. Oh, all right, for you.
-Oh, you. How could I say no? Here you are.
-Oh, you. Since it's you, I'll answer.
-Oh, you. You win. I'll tell you.
-Oh, you. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Innocent]
-Oh! Nice try, but still no.
-Oh! I like you, but I'm still not telling.
-Oh! Ha, no. Ask me something else.
-Oh! You're persistent, but the answer's no.
-Oh! Not even for you, I'm afraid.
-Hehe. Nice try, but still no.
-Hehe. I like you, but I'm still not telling.
-Hehe. Ha, no. Ask me something else.
-Hehe. You're persistent, but the answer's no.
-Hehe. Not even for you, I'm afraid.
-Aww. Nice try, but still no.
-Aww. I like you, but I'm still not telling.
-Aww. Ha, no. Ask me something else.
-Aww. You're persistent, but the answer's no.
-Aww. Not even for you, I'm afraid.
-Oh, you. Nice try, but still no.
-Oh, you. I like you, but I'm still not telling.
-Oh, you. Ha, no. Ask me something else.
-Oh, you. You're persistent, but the answer's no.
-Oh, you. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Everyman]
-Right. Fine, just this once.
-Right. All right, you'll have your answer, then.
-Right. You won't let it go, will you? Fine.
-Right. Ugh. Very well, I'll answer that one.
-Right. Fine. Here's your answer, and that's all.
-Look. Fine, just this once.
-Look. All right, you'll have your answer, then.
-Look. You won't let it go, will you? Fine.
-Look. Ugh. Very well, I'll answer that one.
-Look. Fine. Here's your answer, and that's all.
-Honestly. Fine, just this once.
-Honestly. All right, you'll have your answer, then.
-Honestly. You won't let it go, will you? Fine.
-Honestly. Ugh. Very well, I'll answer that one.
-Honestly. Fine. Here's your answer, and that's all.
-Ugh. Fine, just this once.
-Ugh. All right, you'll have your answer, then.
-Ugh. You won't let it go, will you? Fine.
-Ugh. Ugh. Very well, I'll answer that one.
-Ugh. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Everyman]
-Right. No. I said no, and I meant it.
-Right. Asking twice won't change my answer.
-Right. Drop it. You're not getting an answer.
-Right. No, and stop pushing.
-Right. I've given you my answer. It's no.
-Look. No. I said no, and I meant it.
-Look. Asking twice won't change my answer.
-Look. Drop it. You're not getting an answer.
-Look. No, and stop pushing.
-Look. I've given you my answer. It's no.
-Honestly. No. I said no, and I meant it.
-Honestly. Asking twice won't change my answer.
-Honestly. Drop it. You're not getting an answer.
-Honestly. No, and stop pushing.
-Honestly. I've given you my answer. It's no.
-Ugh. No. I said no, and I meant it.
-Ugh. Asking twice won't change my answer.
-Ugh. Drop it. You're not getting an answer.
-Ugh. No, and stop pushing.
-Ugh. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Everyman]
-Right. All right, I'll answer that.
-Right. Very well, since you ask so nicely.
-Right. Fair enough, I'll tell you.
-Right. Oh, all right, here it is.
-Right. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Fair enough. All right, I'll answer that.
-Fair enough. Very well, since you ask so nicely.
-Fair enough. Fair enough, I'll tell you.
-Fair enough. Oh, all right, here it is.
-Fair enough. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Everyman]
-Right. I'm sorry, but my answer is still no.
-Right. No, I'd still rather not say.
-Right. Pressing me won't help. It's still no.
-Right. I'll have to keep that to myself.
-Right. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Fair enough. I'm sorry, but my answer is still no.
-Fair enough. No, I'd still rather not say.
-Fair enough. Pressing me won't help. It's still no.
-Fair enough. I'll have to keep that to myself.
-Fair enough. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Everyman]
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-Right. Oh, all right, for you.
-Right. How could I say no? Here you are.
-Right. Since it's you, I'll answer.
-Right. You win. I'll tell you.
-Right. Fine, you've charmed it out of me.
-Well, well. Oh, all right, for you.
-Well, well. How could I say no? Here you are.
-Well, well. Since it's you, I'll answer.
-Well, well. You win. I'll tell you.
-Well, well. Fine, you've charmed it out of me.
-Go on, then. Oh, all right, for you.
-Go on, then. How could I say no? Here you are.
-Go on, then. Since it's you, I'll answer.
-Go on, then. You win. I'll tell you.
-Go on, then. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Everyman]
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-Right. Nice try, but still no.
-Right. I like you, but I'm still not telling.
-Right. Ha, no. Ask me something else.
-Right. You're persistent, but the answer's no.
-Right. Not even for you, I'm afraid.
-Well, well. Nice try, but still no.
-Well, well. I like you, but I'm still not telling.
-Well, well. Ha, no. Ask me something else.
-Well, well. You're persistent, but the answer's no.
-Well, well. Not even for you, I'm afraid.
-Go on, then. Nice try, but still no.
-Go on, then. I like you, but I'm still not telling.
-Go on, then. Ha, no. Ask me something else.
-Go on, then. You're persistent, but the answer's no.
-Go on, then. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Hero]
-Enough. Fine, just this once.
-Enough. All right, you'll have your answer, then.
-Enough. You won't let it go, will you? Fine.
-Enough. Ugh. Very well, I'll answer that one.
-Enough. Fine. Here's your answer, and that's all.
-Very well. Fine, just this once.
-Very well. All right, you'll have your answer, then.
-Very well. You won't let it go, will you? Fine.
-Very well. Ugh. Very well, I'll answer that one.
-Very well. Fine. Here's your answer, and that's all.
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-Hold. Fine, just this once.
-Hold. All right, you'll have your answer, then.
-Hold. You won't let it go, will you? Fine.
-Hold. Ugh. Very well, I'll answer that one.
-Hold. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Hero]
-Enough. No. I said no, and I meant it.
-Enough. Asking twice won't change my answer.
-Enough. Drop it. You're not getting an answer.
-Enough. No, and stop pushing.
-Enough. I've given you my answer. It's no.
-Very well. No. I said no, and I meant it.
-Very well. Asking twice won't change my answer.
-Very well. Drop it. You're not getting an answer.
-Very well. No, and stop pushing.
-Very well. I've given you my answer. It's no.
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-Hold. No. I said no, and I meant it.
-Hold. Asking twice won't change my answer.
-Hold. Drop it. You're not getting an answer.
-Hold. No, and stop pushing.
-Hold. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Hero]
-Very well. All right, I'll answer that.
-Very well. Very well, since you ask so nicely.
-Very well. Fair enough, I'll tell you.
-Very well. Oh, all right, here it is.
-Very well. You've talked me round. I'll answer it.
-Fair enough. All right, I'll answer that.
-Fair enough. Very well, since you ask so nicely.
-Fair enough. Fair enough, I'll tell you.
-Fair enough. Oh, all right, here it is.
-Fair enough. You've talked me round. I'll answer it.
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-So be it. All right, I'll answer that.
-So be it. Very well, since you ask so nicely.
-So be it. Fair enough, I'll tell you.
-So be it. Oh, all right, here it is.
-So be it. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Hero]
-Very well. I'm sorry, but my answer is still no.
-Very well. No, I'd still rather not say.
-Very well. Pressing me won't help. It's still no.
-Very well. I'll have to keep that to myself.
-Very well. No, that's one I won't answer.
-Fair enough. I'm sorry, but my answer is still no.
-Fair enough. No, I'd still rather not say.
-Fair enough. Pressing me won't help. It's still no.
-Fair enough. I'll have to keep that to myself.
-Fair enough. No, that's one I won't answer.
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-So be it. I'm sorry, but my answer is still no.
-So be it. No, I'd still rather not say.
-So be it. Pressing me won't help. It's still no.
-So be it. I'll have to keep that to myself.
-So be it. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Hero]
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-Very well. Oh, all right, for you.
-Very well. How could I say no? Here you are.
-Very well. Since it's you, I'll answer.
-Very well. You win. I'll tell you.
-Very well. Fine, you've charmed it out of me.
-Fair. Oh, all right, for you.
-Fair. How could I say no? Here you are.
-Fair. Since it's you, I'll answer.
-Fair. You win. I'll tell you.
-Fair. Fine, you've charmed it out of me.
-So be it. Oh, all right, for you.
-So be it. How could I say no? Here you are.
-So be it. Since it's you, I'll answer.
-So be it. You win. I'll tell you.
-So be it. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Hero]
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-Very well. Nice try, but still no.
-Very well. I like you, but I'm still not telling.
-Very well. Ha, no. Ask me something else.
-Very well. You're persistent, but the answer's no.
-Very well. Not even for you, I'm afraid.
-Fair. Nice try, but still no.
-Fair. I like you, but I'm still not telling.
-Fair. Ha, no. Ask me something else.
-Fair. You're persistent, but the answer's no.
-Fair. Not even for you, I'm afraid.
-So be it. Nice try, but still no.
-So be it. I like you, but I'm still not telling.
-So be it. Ha, no. Ask me something else.
-So be it. You're persistent, but the answer's no.
-So be it. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Outlaw]
-Tch. Fine, just this once.
-Tch. All right, you'll have your answer, then.
-Tch. You won't let it go, will you? Fine.
-Tch. Ugh. Very well, I'll answer that one.
-Tch. Fine. Here's your answer, and that's all.
-Heh. Fine, just this once.
-Heh. All right, you'll have your answer, then.
-Heh. You won't let it go, will you? Fine.
-Heh. Ugh. Very well, I'll answer that one.
-Heh. Fine. Here's your answer, and that's all.
-Pushy. Fine, just this once.
-Pushy. All right, you'll have your answer, then.
-Pushy. You won't let it go, will you? Fine.
-Pushy. Ugh. Very well, I'll answer that one.
-Pushy. Fine. Here's your answer, and that's all.
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Outlaw]
-Tch. No. I said no, and I meant it.
-Tch. Asking twice won't change my answer.
-Tch. Drop it. You're not getting an answer.
-Tch. No, and stop pushing.
-Tch. I've given you my answer. It's no.
-Heh. No. I said no, and I meant it.
-Heh. Asking twice won't change my answer.
-Heh. Drop it. You're not getting an answer.
-Heh. No, and stop pushing.
-Heh. I've given you my answer. It's no.
-Pushy. No. I said no, and I meant it.
-Pushy. Asking twice won't change my answer.
-Pushy. Drop it. You're not getting an answer.
-Pushy. No, and stop pushing.
-Pushy. I've given you my answer. It's no.
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Outlaw]
-Heh. All right, I'll answer that.
-Heh. Very well, since you ask so nicely.
-Heh. Fair enough, I'll tell you.
-Heh. Oh, all right, here it is.
-Heh. You've talked me round. I'll answer it.
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Sure. All right, I'll answer that.
-Sure. Very well, since you ask so nicely.
-Sure. Fair enough, I'll tell you.
-Sure. Oh, all right, here it is.
-Sure. You've talked me round. I'll answer it.
-Huh. All right, I'll answer that.
-Huh. Very well, since you ask so nicely.
-Huh. Fair enough, I'll tell you.
-Huh. Oh, all right, here it is.
-Huh. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Outlaw]
-Heh. I'm sorry, but my answer is still no.
-Heh. No, I'd still rather not say.
-Heh. Pressing me won't help. It's still no.
-Heh. I'll have to keep that to myself.
-Heh. No, that's one I won't answer.
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Sure. I'm sorry, but my answer is still no.
-Sure. No, I'd still rather not say.
-Sure. Pressing me won't help. It's still no.
-Sure. I'll have to keep that to myself.
-Sure. No, that's one I won't answer.
-Huh. I'm sorry, but my answer is still no.
-Huh. No, I'd still rather not say.
-Huh. Pressing me won't help. It's still no.
-Huh. I'll have to keep that to myself.
-Huh. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Outlaw]
-Heh. Oh, all right, for you.
-Heh. How could I say no? Here you are.
-Heh. Since it's you, I'll answer.
-Heh. You win. I'll tell you.
-Heh. Fine, you've charmed it out of me.
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-Clever. Oh, all right, for you.
-Clever. How could I say no? Here you are.
-Clever. Since it's you, I'll answer.
-Clever. You win. I'll tell you.
-Clever. Fine, you've charmed it out of me.
-Sly one. Oh, all right, for you.
-Sly one. How could I say no? Here you are.
-Sly one. Since it's you, I'll answer.
-Sly one. You win. I'll tell you.
-Sly one. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Outlaw]
-Heh. Nice try, but still no.
-Heh. I like you, but I'm still not telling.
-Heh. Ha, no. Ask me something else.
-Heh. You're persistent, but the answer's no.
-Heh. Not even for you, I'm afraid.
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-Clever. Nice try, but still no.
-Clever. I like you, but I'm still not telling.
-Clever. Ha, no. Ask me something else.
-Clever. You're persistent, but the answer's no.
-Clever. Not even for you, I'm afraid.
-Sly one. Nice try, but still no.
-Sly one. I like you, but I'm still not telling.
-Sly one. Ha, no. Ask me something else.
-Sly one. You're persistent, but the answer's no.
-Sly one. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Explorer]
-Huh. Fine, just this once.
-Huh. All right, you'll have your answer, then.
-Huh. You won't let it go, will you? Fine.
-Huh. Ugh. Very well, I'll answer that one.
-Huh. Fine. Here's your answer, and that's all.
-Well. Fine, just this once.
-Well. All right, you'll have your answer, then.
-Well. You won't let it go, will you? Fine.
-Well. Ugh. Very well, I'll answer that one.
-Well. Fine. Here's your answer, and that's all.
-Persistent. Fine, just this once.
-Persistent. All right, you'll have your answer, then.
-Persistent. You won't let it go, will you? Fine.
-Persistent. Ugh. Very well, I'll answer that one.
-Persistent. Fine. Here's your answer, and that's all.
-Hm. Fine, just this once.
-Hm. All right, you'll have your answer, then.
-Hm. You won't let it go, will you? Fine.
-Hm. Ugh. Very well, I'll answer that one.
-Hm. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Explorer]
-Huh. No. I said no, and I meant it.
-Huh. Asking twice won't change my answer.
-Huh. Drop it. You're not getting an answer.
-Huh. No, and stop pushing.
-Huh. I've given you my answer. It's no.
-Well. No. I said no, and I meant it.
-Well. Asking twice won't change my answer.
-Well. Drop it. You're not getting an answer.
-Well. No, and stop pushing.
-Well. I've given you my answer. It's no.
-Persistent. No. I said no, and I meant it.
-Persistent. Asking twice won't change my answer.
-Persistent. Drop it. You're not getting an answer.
-Persistent. No, and stop pushing.
-Persistent. I've given you my answer. It's no.
-Hm. No. I said no, and I meant it.
-Hm. Asking twice won't change my answer.
-Hm. Drop it. You're not getting an answer.
-Hm. No, and stop pushing.
-Hm. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Explorer]
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Huh. All right, I'll answer that.
-Huh. Very well, since you ask so nicely.
-Huh. Fair enough, I'll tell you.
-Huh. Oh, all right, here it is.
-Huh. You've talked me round. I'll answer it.
-All right. All right, I'll answer that.
-All right. Very well, since you ask so nicely.
-All right. Fair enough, I'll tell you.
-All right. Oh, all right, here it is.
-All right. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Explorer]
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Huh. I'm sorry, but my answer is still no.
-Huh. No, I'd still rather not say.
-Huh. Pressing me won't help. It's still no.
-Huh. I'll have to keep that to myself.
-Huh. No, that's one I won't answer.
-All right. I'm sorry, but my answer is still no.
-All right. No, I'd still rather not say.
-All right. Pressing me won't help. It's still no.
-All right. I'll have to keep that to myself.
-All right. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Explorer]
-Ha! Oh, all right, for you.
-Ha! How could I say no? Here you are.
-Ha! Since it's you, I'll answer.
-Ha! You win. I'll tell you.
-Ha! Fine, you've charmed it out of me.
-Ooh. Oh, all right, for you.
-Ooh. How could I say no? Here you are.
-Ooh. Since it's you, I'll answer.
-Ooh. You win. I'll tell you.
-Ooh. Fine, you've charmed it out of me.
-Well! Oh, all right, for you.
-Well! How could I say no? Here you are.
-Well! Since it's you, I'll answer.
-Well! You win. I'll tell you.
-Well! Fine, you've charmed it out of me.
-Bold. Oh, all right, for you.
-Bold. How could I say no? Here you are.
-Bold. Since it's you, I'll answer.
-Bold. You win. I'll tell you.
-Bold. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Explorer]
-Ha! Nice try, but still no.
-Ha! I like you, but I'm still not telling.
-Ha! Ha, no. Ask me something else.
-Ha! You're persistent, but the answer's no.
-Ha! Not even for you, I'm afraid.
-Ooh. Nice try, but still no.
-Ooh. I like you, but I'm still not telling.
-Ooh. Ha, no. Ask me something else.
-Ooh. You're persistent, but the answer's no.
-Ooh. Not even for you, I'm afraid.
-Well! Nice try, but still no.
-Well! I like you, but I'm still not telling.
-Well! Ha, no. Ask me something else.
-Well! You're persistent, but the answer's no.
-Well! Not even for you, I'm afraid.
-Bold. Nice try, but still no.
-Bold. I like you, but I'm still not telling.
-Bold. Ha, no. Ask me something else.
-Bold. You're persistent, but the answer's no.
-Bold. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Creator]
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-Honestly. Fine, just this once.
-Honestly. All right, you'll have your answer, then.
-Honestly. You won't let it go, will you? Fine.
-Honestly. Ugh. Very well, I'll answer that one.
-Honestly. Fine. Here's your answer, and that's all.
-Hm. Fine, just this once.
-Hm. All right, you'll have your answer, then.
-Hm. You won't let it go, will you? Fine.
-Hm. Ugh. Very well, I'll answer that one.
-Hm. Fine. Here's your answer, and that's all.
-Persistent. Fine, just this once.
-Persistent. All right, you'll have your answer, then.
-Persistent. You won't let it go, will you? Fine.
-Persistent. Ugh. Very well, I'll answer that one.
-Persistent. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Creator]
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-Honestly. No. I said no, and I meant it.
-Honestly. Asking twice won't change my answer.
-Honestly. Drop it. You're not getting an answer.
-Honestly. No, and stop pushing.
-Honestly. I've given you my answer. It's no.
-Hm. No. I said no, and I meant it.
-Hm. Asking twice won't change my answer.
-Hm. Drop it. You're not getting an answer.
-Hm. No, and stop pushing.
-Hm. I've given you my answer. It's no.
-Persistent. No. I said no, and I meant it.
-Persistent. Asking twice won't change my answer.
-Persistent. Drop it. You're not getting an answer.
-Persistent. No, and stop pushing.
-Persistent. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Creator]
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Let me think. All right, I'll answer that.
-Let me think. Very well, since you ask so nicely.
-Let me think. Fair enough, I'll tell you.
-Let me think. Oh, all right, here it is.
-Let me think. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Hm, all right. All right, I'll answer that.
-Hm, all right. Very well, since you ask so nicely.
-Hm, all right. Fair enough, I'll tell you.
-Hm, all right. Oh, all right, here it is.
-Hm, all right. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Creator]
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Let me think. I'm sorry, but my answer is still no.
-Let me think. No, I'd still rather not say.
-Let me think. Pressing me won't help. It's still no.
-Let me think. I'll have to keep that to myself.
-Let me think. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Hm, all right. I'm sorry, but my answer is still no.
-Hm, all right. No, I'd still rather not say.
-Hm, all right. Pressing me won't help. It's still no.
-Hm, all right. I'll have to keep that to myself.
-Hm, all right. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Creator]
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-Oh, clever. Oh, all right, for you.
-Oh, clever. How could I say no? Here you are.
-Oh, clever. Since it's you, I'll answer.
-Oh, clever. You win. I'll tell you.
-Oh, clever. Fine, you've charmed it out of me.
-Well. Oh, all right, for you.
-Well. How could I say no? Here you are.
-Well. Since it's you, I'll answer.
-Well. You win. I'll tell you.
-Well. Fine, you've charmed it out of me.
-Hm! Oh, all right, for you.
-Hm! How could I say no? Here you are.
-Hm! Since it's you, I'll answer.
-Hm! You win. I'll tell you.
-Hm! Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Creator]
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-Oh, clever. Nice try, but still no.
-Oh, clever. I like you, but I'm still not telling.
-Oh, clever. Ha, no. Ask me something else.
-Oh, clever. You're persistent, but the answer's no.
-Oh, clever. Not even for you, I'm afraid.
-Well. Nice try, but still no.
-Well. I like you, but I'm still not telling.
-Well. Ha, no. Ask me something else.
-Well. You're persistent, but the answer's no.
-Well. Not even for you, I'm afraid.
-Hm! Nice try, but still no.
-Hm! I like you, but I'm still not telling.
-Hm! Ha, no. Ask me something else.
-Hm! You're persistent, but the answer's no.
-Hm! Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Ruler]
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-Mind yourself. Fine, just this once.
-Mind yourself. All right, you'll have your answer, then.
-Mind yourself. You won't let it go, will you? Fine.
-Mind yourself. Ugh. Very well, I'll answer that one.
-Mind yourself. Fine. Here's your answer, and that's all.
-Enough. Fine, just this once.
-Enough. All right, you'll have your answer, then.
-Enough. You won't let it go, will you? Fine.
-Enough. Ugh. Very well, I'll answer that one.
-Enough. Fine. Here's your answer, and that's all.
-Very well. Fine, just this once.
-Very well. All right, you'll have your answer, then.
-Very well. You won't let it go, will you? Fine.
-Very well. Ugh. Very well, I'll answer that one.
-Very well. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Ruler]
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-Mind yourself. No. I said no, and I meant it.
-Mind yourself. Asking twice won't change my answer.
-Mind yourself. Drop it. You're not getting an answer.
-Mind yourself. No, and stop pushing.
-Mind yourself. I've given you my answer. It's no.
-Enough. No. I said no, and I meant it.
-Enough. Asking twice won't change my answer.
-Enough. Drop it. You're not getting an answer.
-Enough. No, and stop pushing.
-Enough. I've given you my answer. It's no.
-Very well. No. I said no, and I meant it.
-Very well. Asking twice won't change my answer.
-Very well. Drop it. You're not getting an answer.
-Very well. No, and stop pushing.
-Very well. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Ruler]
-Very well. All right, I'll answer that.
-Very well. Very well, since you ask so nicely.
-Very well. Fair enough, I'll tell you.
-Very well. Oh, all right, here it is.
-Very well. You've talked me round. I'll answer it.
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-In that case. All right, I'll answer that.
-In that case. Very well, since you ask so nicely.
-In that case. Fair enough, I'll tell you.
-In that case. Oh, all right, here it is.
-In that case. You've talked me round. I'll answer it.
-So. All right, I'll answer that.
-So. Very well, since you ask so nicely.
-So. Fair enough, I'll tell you.
-So. Oh, all right, here it is.
-So. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Ruler]
-Very well. I'm sorry, but my answer is still no.
-Very well. No, I'd still rather not say.
-Very well. Pressing me won't help. It's still no.
-Very well. I'll have to keep that to myself.
-Very well. No, that's one I won't answer.
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-In that case. I'm sorry, but my answer is still no.
-In that case. No, I'd still rather not say.
-In that case. Pressing me won't help. It's still no.
-In that case. I'll have to keep that to myself.
-In that case. No, that's one I won't answer.
-So. I'm sorry, but my answer is still no.
-So. No, I'd still rather not say.
-So. Pressing me won't help. It's still no.
-So. I'll have to keep that to myself.
-So. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Ruler]
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-Very well. Oh, all right, for you.
-Very well. How could I say no? Here you are.
-Very well. Since it's you, I'll answer.
-Very well. You win. I'll tell you.
-Very well. Fine, you've charmed it out of me.
-Bold. Oh, all right, for you.
-Bold. How could I say no? Here you are.
-Bold. Since it's you, I'll answer.
-Bold. You win. I'll tell you.
-Bold. Fine, you've charmed it out of me.
-Amusing. Oh, all right, for you.
-Amusing. How could I say no? Here you are.
-Amusing. Since it's you, I'll answer.
-Amusing. You win. I'll tell you.
-Amusing. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Ruler]
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-Very well. Nice try, but still no.
-Very well. I like you, but I'm still not telling.
-Very well. Ha, no. Ask me something else.
-Very well. You're persistent, but the answer's no.
-Very well. Not even for you, I'm afraid.
-Bold. Nice try, but still no.
-Bold. I like you, but I'm still not telling.
-Bold. Ha, no. Ask me something else.
-Bold. You're persistent, but the answer's no.
-Bold. Not even for you, I'm afraid.
-Amusing. Nice try, but still no.
-Amusing. I like you, but I'm still not telling.
-Amusing. Ha, no. Ask me something else.
-Amusing. You're persistent, but the answer's no.
-Amusing. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Magician]
-Tsk. Fine, just this once.
-Tsk. All right, you'll have your answer, then.
-Tsk. You won't let it go, will you? Fine.
-Tsk. Ugh. Very well, I'll answer that one.
-Tsk. Fine. Here's your answer, and that's all.
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-Hm. Fine, just this once.
-Hm. All right, you'll have your answer, then.
-Hm. You won't let it go, will you? Fine.
-Hm. Ugh. Very well, I'll answer that one.
-Hm. Fine. Here's your answer, and that's all.
-Persistent. Fine, just this once.
-Persistent. All right, you'll have your answer, then.
-Persistent. You won't let it go, will you? Fine.
-Persistent. Ugh. Very well, I'll answer that one.
-Persistent. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Magician]
-Tsk. No. I said no, and I meant it.
-Tsk. Asking twice won't change my answer.
-Tsk. Drop it. You're not getting an answer.
-Tsk. No, and stop pushing.
-Tsk. I've given you my answer. It's no.
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-Hm. No. I said no, and I meant it.
-Hm. Asking twice won't change my answer.
-Hm. Drop it. You're not getting an answer.
-Hm. No, and stop pushing.
-Hm. I've given you my answer. It's no.
-Persistent. No. I said no, and I meant it.
-Persistent. Asking twice won't change my answer.
-Persistent. Drop it. You're not getting an answer.
-Persistent. No, and stop pushing.
-Persistent. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Magician]
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Let me see. All right, I'll answer that.
-Let me see. Very well, since you ask so nicely.
-Let me see. Fair enough, I'll tell you.
-Let me see. Oh, all right, here it is.
-Let me see. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Curious. All right, I'll answer that.
-Curious. Very well, since you ask so nicely.
-Curious. Fair enough, I'll tell you.
-Curious. Oh, all right, here it is.
-Curious. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Magician]
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Let me see. I'm sorry, but my answer is still no.
-Let me see. No, I'd still rather not say.
-Let me see. Pressing me won't help. It's still no.
-Let me see. I'll have to keep that to myself.
-Let me see. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Curious. I'm sorry, but my answer is still no.
-Curious. No, I'd still rather not say.
-Curious. Pressing me won't help. It's still no.
-Curious. I'll have to keep that to myself.
-Curious. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Magician]
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-Interesting. Oh, all right, for you.
-Interesting. How could I say no? Here you are.
-Interesting. Since it's you, I'll answer.
-Interesting. You win. I'll tell you.
-Interesting. Fine, you've charmed it out of me.
-Hm! Oh, all right, for you.
-Hm! How could I say no? Here you are.
-Hm! Since it's you, I'll answer.
-Hm! You win. I'll tell you.
-Hm! Fine, you've charmed it out of me.
-Clever. Oh, all right, for you.
-Clever. How could I say no? Here you are.
-Clever. Since it's you, I'll answer.
-Clever. You win. I'll tell you.
-Clever. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Magician]
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-Interesting. Nice try, but still no.
-Interesting. I like you, but I'm still not telling.
-Interesting. Ha, no. Ask me something else.
-Interesting. You're persistent, but the answer's no.
-Interesting. Not even for you, I'm afraid.
-Hm! Nice try, but still no.
-Hm! I like you, but I'm still not telling.
-Hm! Ha, no. Ask me something else.
-Hm! You're persistent, but the answer's no.
-Hm! Not even for you, I'm afraid.
-Clever. Nice try, but still no.
-Clever. I like you, but I'm still not telling.
-Clever. Ha, no. Ask me something else.
-Clever. You're persistent, but the answer's no.
-Clever. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Lover]
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-Really. Fine, just this once.
-Really. All right, you'll have your answer, then.
-Really. You won't let it go, will you? Fine.
-Really. Ugh. Very well, I'll answer that one.
-Really. Fine. Here's your answer, and that's all.
-Ugh. Fine, just this once.
-Ugh. All right, you'll have your answer, then.
-Ugh. You won't let it go, will you? Fine.
-Ugh. Ugh. Very well, I'll answer that one.
-Ugh. Fine. Here's your answer, and that's all.
-Tsk. Fine, just this once.
-Tsk. All right, you'll have your answer, then.
-Tsk. You won't let it go, will you? Fine.
-Tsk. Ugh. Very well, I'll answer that one.
-Tsk. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Lover]
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-Really. No. I said no, and I meant it.
-Really. Asking twice won't change my answer.
-Really. Drop it. You're not getting an answer.
-Really. No, and stop pushing.
-Really. I've given you my answer. It's no.
-Ugh. No. I said no, and I meant it.
-Ugh. Asking twice won't change my answer.
-Ugh. Drop it. You're not getting an answer.
-Ugh. No, and stop pushing.
-Ugh. I've given you my answer. It's no.
-Tsk. No. I said no, and I meant it.
-Tsk. Asking twice won't change my answer.
-Tsk. Drop it. You're not getting an answer.
-Tsk. No, and stop pushing.
-Tsk. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Lover]
-Mm. All right, I'll answer that.
-Mm. Very well, since you ask so nicely.
-Mm. Fair enough, I'll tell you.
-Mm. Oh, all right, here it is.
-Mm. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Oh. All right, I'll answer that.
-Oh. Very well, since you ask so nicely.
-Oh. Fair enough, I'll tell you.
-Oh. Oh, all right, here it is.
-Oh. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Lover]
-Mm. I'm sorry, but my answer is still no.
-Mm. No, I'd still rather not say.
-Mm. Pressing me won't help. It's still no.
-Mm. I'll have to keep that to myself.
-Mm. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Oh. I'm sorry, but my answer is still no.
-Oh. No, I'd still rather not say.
-Oh. Pressing me won't help. It's still no.
-Oh. I'll have to keep that to myself.
-Oh. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Lover]
-Mm. Oh, all right, for you.
-Mm. How could I say no? Here you are.
-Mm. Since it's you, I'll answer.
-Mm. You win. I'll tell you.
-Mm. Fine, you've charmed it out of me.
-Oh, you. Oh, all right, for you.
-Oh, you. How could I say no? Here you are.
-Oh, you. Since it's you, I'll answer.
-Oh, you. You win. I'll tell you.
-Oh, you. Fine, you've charmed it out of me.
-Darling. Oh, all right, for you.
-Darling. How could I say no? Here you are.
-Darling. Since it's you, I'll answer.
-Darling. You win. I'll tell you.
-Darling. Fine, you've charmed it out of me.
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Lover]
-Mm. Nice try, but still no.
-Mm. I like you, but I'm still not telling.
-Mm. Ha, no. Ask me something else.
-Mm. You're persistent, but the answer's no.
-Mm. Not even for you, I'm afraid.
-Oh, you. Nice try, but still no.
-Oh, you. I like you, but I'm still not telling.
-Oh, you. Ha, no. Ask me something else.
-Oh, you. You're persistent, but the answer's no.
-Oh, you. Not even for you, I'm afraid.
-Darling. Nice try, but still no.
-Darling. I like you, but I'm still not telling.
-Darling. Ha, no. Ask me something else.
-Darling. You're persistent, but the answer's no.
-Darling. Not even for you, I'm afraid.
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Caregiver]
-Oh, dear. Fine, just this once.
-Oh, dear. All right, you'll have your answer, then.
-Oh, dear. You won't let it go, will you? Fine.
-Oh, dear. Ugh. Very well, I'll answer that one.
-Oh, dear. Fine. Here's your answer, and that's all.
-Honestly. Fine, just this once.
-Honestly. All right, you'll have your answer, then.
-Honestly. You won't let it go, will you? Fine.
-Honestly. Ugh. Very well, I'll answer that one.
-Honestly. Fine. Here's your answer, and that's all.
-Hm. Fine, just this once.
-Hm. All right, you'll have your answer, then.
-Hm. You won't let it go, will you? Fine.
-Hm. Ugh. Very well, I'll answer that one.
-Hm. Fine. Here's your answer, and that's all.
-Well. Fine, just this once.
-Well. All right, you'll have your answer, then.
-Well. You won't let it go, will you? Fine.
-Well. Ugh. Very well, I'll answer that one.
-Well. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Caregiver]
-Oh, dear. No. I said no, and I meant it.
-Oh, dear. Asking twice won't change my answer.
-Oh, dear. Drop it. You're not getting an answer.
-Oh, dear. No, and stop pushing.
-Oh, dear. I've given you my answer. It's no.
-Honestly. No. I said no, and I meant it.
-Honestly. Asking twice won't change my answer.
-Honestly. Drop it. You're not getting an answer.
-Honestly. No, and stop pushing.
-Honestly. I've given you my answer. It's no.
-Hm. No. I said no, and I meant it.
-Hm. Asking twice won't change my answer.
-Hm. Drop it. You're not getting an answer.
-Hm. No, and stop pushing.
-Hm. I've given you my answer. It's no.
-Well. No. I said no, and I meant it.
-Well. Asking twice won't change my answer.
-Well. Drop it. You're not getting an answer.
-Well. No, and stop pushing.
-Well. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Caregiver]
-Oh. All right, I'll answer that.
-Oh. Very well, since you ask so nicely.
-Oh. Fair enough, I'll tell you.
-Oh. Oh, all right, here it is.
-Oh. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Dear me. All right, I'll answer that.
-Dear me. Very well, since you ask so nicely.
-Dear me. Fair enough, I'll tell you.
-Dear me. Oh, all right, here it is.
-Dear me. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Caregiver]
-Oh. I'm sorry, but my answer is still no.
-Oh. No, I'd still rather not say.
-Oh. Pressing me won't help. It's still no.
-Oh. I'll have to keep that to myself.
-Oh. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Dear me. I'm sorry, but my answer is still no.
-Dear me. No, I'd still rather not say.
-Dear me. Pressing me won't help. It's still no.
-Dear me. I'll have to keep that to myself.
-Dear me. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Caregiver]
-Oh! Oh, all right, for you.
-Oh! How could I say no? Here you are.
-Oh! Since it's you, I'll answer.
-Oh! You win. I'll tell you.
-Oh! Fine, you've charmed it out of me.
-Oh, you. Oh, all right, for you.
-Oh, you. How could I say no? Here you are.
-Oh, you. Since it's you, I'll answer.
-Oh, you. You win. I'll tell you.
-Oh, you. Fine, you've charmed it out of me.
-Well. Oh, all right, for you.
-Well. How could I say no? Here you are.
-Well. Since it's you, I'll answer.
-Well. You win. I'll tell you.
-Well. Fine, you've charmed it out of me.
-Bless you. Oh, all right, for you.
-Bless you. How could I say no? Here you are.
-Bless you. Since it's you, I'll answer.
-Bless you. You win. I'll tell you.
-Bless you. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Caregiver]
-Oh! Nice try, but still no.
-Oh! I like you, but I'm still not telling.
-Oh! Ha, no. Ask me something else.
-Oh! You're persistent, but the answer's no.
-Oh! Not even for you, I'm afraid.
-Oh, you. Nice try, but still no.
-Oh, you. I like you, but I'm still not telling.
-Oh, you. Ha, no. Ask me something else.
-Oh, you. You're persistent, but the answer's no.
-Oh, you. Not even for you, I'm afraid.
-Well. Nice try, but still no.
-Well. I like you, but I'm still not telling.
-Well. Ha, no. Ask me something else.
-Well. You're persistent, but the answer's no.
-Well. Not even for you, I'm afraid.
-Bless you. Nice try, but still no.
-Bless you. I like you, but I'm still not telling.
-Bless you. Ha, no. Ask me something else.
-Bless you. You're persistent, but the answer's no.
-Bless you. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Jester]
-Ha. Not funny. Fine, just this once.
-Ha. Not funny. All right, you'll have your answer, then.
-Ha. Not funny. You won't let it go, will you? Fine.
-Ha. Not funny. Ugh. Very well, I'll answer that one.
-Ha. Not funny. Fine. Here's your answer, and that's all.
-Tch. Fine, just this once.
-Tch. All right, you'll have your answer, then.
-Tch. You won't let it go, will you? Fine.
-Tch. Ugh. Very well, I'll answer that one.
-Tch. Fine. Here's your answer, and that's all.
-Pushy, pushy. Fine, just this once.
-Pushy, pushy. All right, you'll have your answer, then.
-Pushy, pushy. You won't let it go, will you? Fine.
-Pushy, pushy. Ugh. Very well, I'll answer that one.
-Pushy, pushy. Fine. Here's your answer, and that's all.
-Oh, very funny. Fine, just this once.
-Oh, very funny. All right, you'll have your answer, then.
-Oh, very funny. You won't let it go, will you? Fine.
-Oh, very funny. Ugh. Very well, I'll answer that one.
-Oh, very funny. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Jester]
-Ha. Not funny. No. I said no, and I meant it.
-Ha. Not funny. Asking twice won't change my answer.
-Ha. Not funny. Drop it. You're not getting an answer.
-Ha. Not funny. No, and stop pushing.
-Ha. Not funny. I've given you my answer. It's no.
-Tch. No. I said no, and I meant it.
-Tch. Asking twice won't change my answer.
-Tch. Drop it. You're not getting an answer.
-Tch. No, and stop pushing.
-Tch. I've given you my answer. It's no.
-Pushy, pushy. No. I said no, and I meant it.
-Pushy, pushy. Asking twice won't change my answer.
-Pushy, pushy. Drop it. You're not getting an answer.
-Pushy, pushy. No, and stop pushing.
-Pushy, pushy. I've given you my answer. It's no.
-Oh, very funny. No. I said no, and I meant it.
-Oh, very funny. Asking twice won't change my answer.
-Oh, very funny. Drop it. You're not getting an answer.
-Oh, very funny. No, and stop pushing.
-Oh, very funny. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Jester]
-Ha. All right, I'll answer that.
-Ha. Very well, since you ask so nicely.
-Ha. Fair enough, I'll tell you.
-Ha. Oh, all right, here it is.
-Ha. You've talked me round. I'll answer it.
-Well, well. All right, I'll answer that.
-Well, well. Very well, since you ask so nicely.
-Well, well. Fair enough, I'll tell you.
-Well, well. Oh, all right, here it is.
-Well, well. You've talked me round. I'll answer it.
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-Oh, you. All right, I'll answer that.
-Oh, you. Very well, since you ask so nicely.
-Oh, you. Fair enough, I'll tell you.
-Oh, you. Oh, all right, here it is.
-Oh, you. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Jester]
-Ha. I'm sorry, but my answer is still no.
-Ha. No, I'd still rather not say.
-Ha. Pressing me won't help. It's still no.
-Ha. I'll have to keep that to myself.
-Ha. No, that's one I won't answer.
-Well, well. I'm sorry, but my answer is still no.
-Well, well. No, I'd still rather not say.
-Well, well. Pressing me won't help. It's still no.
-Well, well. I'll have to keep that to myself.
-Well, well. No, that's one I won't answer.
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-Oh, you. I'm sorry, but my answer is still no.
-Oh, you. No, I'd still rather not say.
-Oh, you. Pressing me won't help. It's still no.
-Oh, you. I'll have to keep that to myself.
-Oh, you. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Jester]
-Ha! Oh, all right, for you.
-Ha! How could I say no? Here you are.
-Ha! Since it's you, I'll answer.
-Ha! You win. I'll tell you.
-Ha! Fine, you've charmed it out of me.
-Oho! Oh, all right, for you.
-Oho! How could I say no? Here you are.
-Oho! Since it's you, I'll answer.
-Oho! You win. I'll tell you.
-Oho! Fine, you've charmed it out of me.
-Well played. Oh, all right, for you.
-Well played. How could I say no? Here you are.
-Well played. Since it's you, I'll answer.
-Well played. You win. I'll tell you.
-Well played. Fine, you've charmed it out of me.
-Hah. Oh, all right, for you.
-Hah. How could I say no? Here you are.
-Hah. Since it's you, I'll answer.
-Hah. You win. I'll tell you.
-Hah. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Jester]
-Ha! Nice try, but still no.
-Ha! I like you, but I'm still not telling.
-Ha! Ha, no. Ask me something else.
-Ha! You're persistent, but the answer's no.
-Ha! Not even for you, I'm afraid.
-Oho! Nice try, but still no.
-Oho! I like you, but I'm still not telling.
-Oho! Ha, no. Ask me something else.
-Oho! You're persistent, but the answer's no.
-Oho! Not even for you, I'm afraid.
-Well played. Nice try, but still no.
-Well played. I like you, but I'm still not telling.
-Well played. Ha, no. Ask me something else.
-Well played. You're persistent, but the answer's no.
-Well played. Not even for you, I'm afraid.
-Hah. Nice try, but still no.
-Hah. I like you, but I'm still not telling.
-Hah. Ha, no. Ask me something else.
-Hah. You're persistent, but the answer's no.
-Hah. Not even for you, I'm afraid.
-
-[Retry:Accept:Angry:Arch:Sage]
-Hmph. Fine, just this once.
-Hmph. All right, you'll have your answer, then.
-Hmph. You won't let it go, will you? Fine.
-Hmph. Ugh. Very well, I'll answer that one.
-Hmph. Fine. Here's your answer, and that's all.
-Patience. Fine, just this once.
-Patience. All right, you'll have your answer, then.
-Patience. You won't let it go, will you? Fine.
-Patience. Ugh. Very well, I'll answer that one.
-Patience. Fine. Here's your answer, and that's all.
-Hm. Fine, just this once.
-Hm. All right, you'll have your answer, then.
-Hm. You won't let it go, will you? Fine.
-Hm. Ugh. Very well, I'll answer that one.
-Hm. Fine. Here's your answer, and that's all.
-Persistent. Fine, just this once.
-Persistent. All right, you'll have your answer, then.
-Persistent. You won't let it go, will you? Fine.
-Persistent. Ugh. Very well, I'll answer that one.
-Persistent. Fine. Here's your answer, and that's all.
-
-[Retry:Refuse:Angry:Arch:Sage]
-Hmph. No. I said no, and I meant it.
-Hmph. Asking twice won't change my answer.
-Hmph. Drop it. You're not getting an answer.
-Hmph. No, and stop pushing.
-Hmph. I've given you my answer. It's no.
-Patience. No. I said no, and I meant it.
-Patience. Asking twice won't change my answer.
-Patience. Drop it. You're not getting an answer.
-Patience. No, and stop pushing.
-Patience. I've given you my answer. It's no.
-Hm. No. I said no, and I meant it.
-Hm. Asking twice won't change my answer.
-Hm. Drop it. You're not getting an answer.
-Hm. No, and stop pushing.
-Hm. I've given you my answer. It's no.
-Persistent. No. I said no, and I meant it.
-Persistent. Asking twice won't change my answer.
-Persistent. Drop it. You're not getting an answer.
-Persistent. No, and stop pushing.
-Persistent. I've given you my answer. It's no.
-
-[Retry:Accept:Neutral:Arch:Sage]
-Hm. All right, I'll answer that.
-Hm. Very well, since you ask so nicely.
-Hm. Fair enough, I'll tell you.
-Hm. Oh, all right, here it is.
-Hm. You've talked me round. I'll answer it.
-On reflection. All right, I'll answer that.
-On reflection. Very well, since you ask so nicely.
-On reflection. Fair enough, I'll tell you.
-On reflection. Oh, all right, here it is.
-On reflection. You've talked me round. I'll answer it.
-Well. All right, I'll answer that.
-Well. Very well, since you ask so nicely.
-Well. Fair enough, I'll tell you.
-Well. Oh, all right, here it is.
-Well. You've talked me round. I'll answer it.
-Let me consider. All right, I'll answer that.
-Let me consider. Very well, since you ask so nicely.
-Let me consider. Fair enough, I'll tell you.
-Let me consider. Oh, all right, here it is.
-Let me consider. You've talked me round. I'll answer it.
-
-[Retry:Refuse:Neutral:Arch:Sage]
-Hm. I'm sorry, but my answer is still no.
-Hm. No, I'd still rather not say.
-Hm. Pressing me won't help. It's still no.
-Hm. I'll have to keep that to myself.
-Hm. No, that's one I won't answer.
-On reflection. I'm sorry, but my answer is still no.
-On reflection. No, I'd still rather not say.
-On reflection. Pressing me won't help. It's still no.
-On reflection. I'll have to keep that to myself.
-On reflection. No, that's one I won't answer.
-Well. I'm sorry, but my answer is still no.
-Well. No, I'd still rather not say.
-Well. Pressing me won't help. It's still no.
-Well. I'll have to keep that to myself.
-Well. No, that's one I won't answer.
-Let me consider. I'm sorry, but my answer is still no.
-Let me consider. No, I'd still rather not say.
-Let me consider. Pressing me won't help. It's still no.
-Let me consider. I'll have to keep that to myself.
-Let me consider. No, that's one I won't answer.
-
-[Retry:Accept:Happy:Arch:Sage]
-Ha. Oh, all right, for you.
-Ha. How could I say no? Here you are.
-Ha. Since it's you, I'll answer.
-Ha. You win. I'll tell you.
-Ha. Fine, you've charmed it out of me.
-Hm! Oh, all right, for you.
-Hm! How could I say no? Here you are.
-Hm! Since it's you, I'll answer.
-Hm! You win. I'll tell you.
-Hm! Fine, you've charmed it out of me.
-Well argued. Oh, all right, for you.
-Well argued. How could I say no? Here you are.
-Well argued. Since it's you, I'll answer.
-Well argued. You win. I'll tell you.
-Well argued. Fine, you've charmed it out of me.
-Curious. Oh, all right, for you.
-Curious. How could I say no? Here you are.
-Curious. Since it's you, I'll answer.
-Curious. You win. I'll tell you.
-Curious. Fine, you've charmed it out of me.
-
-[Retry:Refuse:Happy:Arch:Sage]
-Ha. Nice try, but still no.
-Ha. I like you, but I'm still not telling.
-Ha. Ha, no. Ask me something else.
-Ha. You're persistent, but the answer's no.
-Ha. Not even for you, I'm afraid.
-Hm! Nice try, but still no.
-Hm! I like you, but I'm still not telling.
-Hm! Ha, no. Ask me something else.
-Hm! You're persistent, but the answer's no.
-Hm! Not even for you, I'm afraid.
-Well argued. Nice try, but still no.
-Well argued. I like you, but I'm still not telling.
-Well argued. Ha, no. Ask me something else.
-Well argued. You're persistent, but the answer's no.
-Well argued. Not even for you, I'm afraid.
-Curious. Nice try, but still no.
-Curious. I like you, but I'm still not telling.
-Curious. Ha, no. Ask me something else.
-Curious. You're persistent, but the answer's no.
-Curious. Not even for you, I'm afraid.
-
-# ===== CM v0.50 demand choice: [Demand:Fee|Fine] NPC demands, [Path:Demand:*] player sentence parts =====
-
 [Path:Demand:Lead:Polite]
 About that %gold, %address,...
 As for the %gold you ask,...
@@ -52784,3 +51198,1951 @@ Ha. Nice try. The fine still stands.
 Well argued. Nice try. The fine still stands.
 Ha. Changing the subject? The fine stands.
 Hm! You still owe that fine.
+
+# ===== Retry replies, hand-voiced per archetype (branch): replace the opener+base combos =====
+
+[Retry:Accept:Angry:Arch:Innocent]
+Hmph. You asked so earnestly. I'll answer.
+Hmph. It feels mean to keep refusing. Here's your answer.
+Fine. I suppose it can't hurt to tell you that.
+Fine. It feels mean to keep refusing. Here's your answer.
+Oh, all right. Promise you won't tell? All right.
+Oh, all right. You're not trying to trick me, are you? Fine, I'll say.
+Fine. I don't like keeping things from people anyway.
+Hmph. I suppose it can't hurt to tell you that.
+Oh, all right. It feels mean to keep refusing. Here's your answer.
+Hmph. I don't like keeping things from people anyway.
+Fine. You asked so earnestly. I'll answer.
+Oh, all right. I don't like keeping things from people anyway.
+Fine. Promise you won't tell? All right.
+Fine. All right, just that one. I trust you.
+Hmph. You're not trying to trick me, are you? Fine, I'll say.
+Hmph. All right, just that one. I trust you.
+Fine. You're not trying to trick me, are you? Fine, I'll say.
+Oh, all right. I suppose it can't hurt to tell you that.
+Hmph. Promise you won't tell? All right.
+Oh, all right. All right, just that one. I trust you.
+
+[Retry:Accept:Neutral:Arch:Innocent]
+Well. You're not trying to trick me, are you? Fine, I'll say.
+Well. I don't like keeping things from people anyway.
+Oh. I don't like keeping things from people anyway.
+Oh. Promise you won't tell? All right.
+Um. You're not trying to trick me, are you? Fine, I'll say.
+Oh. I suppose it can't hurt to tell you that.
+Um. I suppose it can't hurt to tell you that.
+Um. Promise you won't tell? All right.
+Um. You asked so earnestly. I'll answer.
+Well. I suppose it can't hurt to tell you that.
+Well. Promise you won't tell? All right.
+Oh. You're not trying to trick me, are you? Fine, I'll say.
+Um. It feels mean to keep refusing. Here's your answer.
+Well. You asked so earnestly. I'll answer.
+Oh. You asked so earnestly. I'll answer.
+Oh. All right, just that one. I trust you.
+Um. All right, just that one. I trust you.
+Well. All right, just that one. I trust you.
+Oh. It feels mean to keep refusing. Here's your answer.
+Well. It feels mean to keep refusing. Here's your answer.
+
+[Retry:Accept:Happy:Arch:Innocent]
+Aww. I don't like keeping things from people anyway.
+Oh! It feels mean to keep refusing. Here's your answer.
+Aww. You asked so earnestly. I'll answer.
+Oh! I suppose it can't hurt to tell you that.
+Oh! You're not trying to trick me, are you? Fine, I'll say.
+Aww. Promise you won't tell? All right.
+Aww. You're not trying to trick me, are you? Fine, I'll say.
+Hehe. You're not trying to trick me, are you? Fine, I'll say.
+Hehe. You asked so earnestly. I'll answer.
+Hehe. It feels mean to keep refusing. Here's your answer.
+Hehe. I suppose it can't hurt to tell you that.
+Hehe. I don't like keeping things from people anyway.
+Aww. I suppose it can't hurt to tell you that.
+Oh! You asked so earnestly. I'll answer.
+Hehe. Promise you won't tell? All right.
+Hehe. All right, just that one. I trust you.
+Oh! Promise you won't tell? All right.
+Oh! All right, just that one. I trust you.
+Oh! I don't like keeping things from people anyway.
+Aww. All right, just that one. I trust you.
+
+[Retry:Refuse:Angry:Arch:Innocent]
+Hmph. I promised I wouldn't. Sorry.
+Hmph. Please don't ask me again. I can't.
+Oh, all right. I just can't. I'm sorry.
+Hmph. It's not mine to tell, I'm sorry.
+Fine. I just can't. I'm sorry.
+Oh, all right. Please don't ask me again. I can't.
+Hmph. No. Please stop asking.
+Fine. No. Please stop asking.
+Oh, all right. I'd feel awful telling you. No.
+Oh, all right. It's not mine to tell, I'm sorry.
+Hmph. I'm sorry, I really can't say.
+Fine. I'm sorry, I really can't say.
+Hmph. I'd feel awful telling you. No.
+Oh, all right. I promised I wouldn't. Sorry.
+Hmph. I just can't. I'm sorry.
+Fine. Please don't ask me again. I can't.
+Fine. It's not mine to tell, I'm sorry.
+Oh, all right. I'm sorry, I really can't say.
+Fine. I'd feel awful telling you. No.
+Fine. I promised I wouldn't. Sorry.
+
+[Retry:Refuse:Neutral:Arch:Innocent]
+Well. I promised I wouldn't. Sorry.
+Um. I'm sorry, I really can't say.
+Well. I'd feel awful telling you. No.
+Um. I just can't. I'm sorry.
+Well. No. Please stop asking.
+Well. It's not mine to tell, I'm sorry.
+Well. I just can't. I'm sorry.
+Oh. I just can't. I'm sorry.
+Oh. No. Please stop asking.
+Well. I'm sorry, I really can't say.
+Oh. I'm sorry, I really can't say.
+Um. It's not mine to tell, I'm sorry.
+Well. Please don't ask me again. I can't.
+Oh. I promised I wouldn't. Sorry.
+Oh. I'd feel awful telling you. No.
+Oh. It's not mine to tell, I'm sorry.
+Um. No. Please stop asking.
+Oh. Please don't ask me again. I can't.
+Um. Please don't ask me again. I can't.
+Um. I promised I wouldn't. Sorry.
+
+[Retry:Refuse:Happy:Arch:Innocent]
+Aww. It's not mine to tell, I'm sorry.
+Oh! No. Please stop asking.
+Hehe. I'd feel awful telling you. No.
+Hehe. It's not mine to tell, I'm sorry.
+Aww. I just can't. I'm sorry.
+Oh! I just can't. I'm sorry.
+Hehe. Please don't ask me again. I can't.
+Aww. Please don't ask me again. I can't.
+Hehe. I just can't. I'm sorry.
+Hehe. I promised I wouldn't. Sorry.
+Oh! I promised I wouldn't. Sorry.
+Aww. I'd feel awful telling you. No.
+Aww. I promised I wouldn't. Sorry.
+Oh! Please don't ask me again. I can't.
+Aww. No. Please stop asking.
+Hehe. No. Please stop asking.
+Oh! It's not mine to tell, I'm sorry.
+Aww. I'm sorry, I really can't say.
+Oh! I'd feel awful telling you. No.
+Hehe. I'm sorry, I really can't say.
+
+[Retry:Accept:Angry:Arch:Everyman]
+Ugh. You win this one. Here it is.
+Right. Fine. No more after this.
+Right. Can't see the harm in it. Here.
+Ugh. Fine. Just that one.
+Right. You win this one. Here it is.
+Ugh. Can't see the harm in it. Here.
+Ugh. Fair's fair. I'll tell you.
+Look. Can't see the harm in it. Here.
+Ugh. Fine. No more after this.
+Ugh. All right, all right. I'll answer.
+Look. Fine. Just that one.
+Right. Fine. Just that one.
+Ugh. All right, you've worn me down. Here's the answer.
+Look. All right, all right. I'll answer.
+Right. Fair's fair. I'll tell you.
+Right. All right, you've worn me down. Here's the answer.
+Look. Fair's fair. I'll tell you.
+Look. All right, you've worn me down. Here's the answer.
+Right. All right, all right. I'll answer.
+Look. You win this one. Here it is.
+
+[Retry:Accept:Neutral:Arch:Everyman]
+Well. You win this one. Here it is.
+Hm. Can't see the harm in it. Here.
+Well. Fair's fair. I'll tell you.
+Well. Fine. Just that one.
+Well. Fine. No more after this.
+Right. You win this one. Here it is.
+Hm. Fair's fair. I'll tell you.
+Hm. All right, you've worn me down. Here's the answer.
+Right. All right, all right. I'll answer.
+Well. All right, all right. I'll answer.
+Hm. Fine. Just that one.
+Right. Can't see the harm in it. Here.
+Well. All right, you've worn me down. Here's the answer.
+Hm. You win this one. Here it is.
+Well. Can't see the harm in it. Here.
+Hm. All right, all right. I'll answer.
+Hm. Fine. No more after this.
+Right. Fine. No more after this.
+Right. Fine. Just that one.
+Right. All right, you've worn me down. Here's the answer.
+
+[Retry:Accept:Happy:Arch:Everyman]
+Ha. Fine. Just that one.
+Right. You win this one. Here it is.
+Right. Fine. No more after this.
+Go on, then. Fine. Just that one.
+Go on, then. Fine. No more after this.
+Right. All right, you've worn me down. Here's the answer.
+Ha. Fair's fair. I'll tell you.
+Ha. Fine. No more after this.
+Ha. Can't see the harm in it. Here.
+Go on, then. Can't see the harm in it. Here.
+Ha. You win this one. Here it is.
+Right. Fair's fair. I'll tell you.
+Ha. All right, you've worn me down. Here's the answer.
+Right. Fine. Just that one.
+Right. All right, all right. I'll answer.
+Go on, then. Fair's fair. I'll tell you.
+Go on, then. All right, you've worn me down. Here's the answer.
+Go on, then. All right, all right. I'll answer.
+Ha. All right, all right. I'll answer.
+Go on, then. You win this one. Here it is.
+
+[Retry:Refuse:Angry:Arch:Everyman]
+Right. Leave it, friend.
+Look. Not my place to say.
+Right. I've said no, and I meant it.
+Look. No. Some things I keep to myself.
+Ugh. Leave it, friend.
+Right. No. Some things I keep to myself.
+Ugh. I've said no, and I meant it.
+Look. I've said no, and I meant it.
+Ugh. No. Ask someone else.
+Ugh. No. Some things I keep to myself.
+Ugh. Nope. Not that one.
+Look. Nope. Not that one.
+Look. I'd rather not, honestly.
+Ugh. Not my place to say.
+Right. No. Ask someone else.
+Look. Leave it, friend.
+Ugh. I'd rather not, honestly.
+Right. I'd rather not, honestly.
+Look. No. Ask someone else.
+Right. Nope. Not that one.
+
+[Retry:Refuse:Neutral:Arch:Everyman]
+Right. I'd rather not, honestly.
+Well. I'd rather not, honestly.
+Hm. Not my place to say.
+Right. Leave it, friend.
+Well. Leave it, friend.
+Hm. I've said no, and I meant it.
+Right. No. Ask someone else.
+Hm. Leave it, friend.
+Right. No. Some things I keep to myself.
+Well. No. Some things I keep to myself.
+Hm. Nope. Not that one.
+Hm. No. Some things I keep to myself.
+Right. I've said no, and I meant it.
+Well. I've said no, and I meant it.
+Hm. No. Ask someone else.
+Well. Nope. Not that one.
+Hm. I'd rather not, honestly.
+Right. Not my place to say.
+Well. No. Ask someone else.
+Right. Nope. Not that one.
+
+[Retry:Refuse:Happy:Arch:Everyman]
+Go on, then. No. Some things I keep to myself.
+Ha. Nope. Not that one.
+Go on, then. Not my place to say.
+Right. I've said no, and I meant it.
+Right. Leave it, friend.
+Ha. Leave it, friend.
+Right. No. Some things I keep to myself.
+Right. No. Ask someone else.
+Ha. I'd rather not, honestly.
+Go on, then. I've said no, and I meant it.
+Go on, then. I'd rather not, honestly.
+Right. Not my place to say.
+Go on, then. No. Ask someone else.
+Right. I'd rather not, honestly.
+Right. Nope. Not that one.
+Ha. I've said no, and I meant it.
+Go on, then. Nope. Not that one.
+Ha. Not my place to say.
+Ha. No. Ask someone else.
+Ha. No. Some things I keep to myself.
+
+[Retry:Accept:Angry:Arch:Hero]
+Enough. On my honour, I'll tell you that much.
+Hmph. Very well. You'll have your answer, and only that.
+Enough. A fair request, fairly pressed. I'll answer.
+Enough. Very well. You'll have your answer, and only that.
+Enough. You've been honest with me, so I'll be honest with you.
+Very well. Fine. Just this one question.
+Hmph. On my honour, I'll tell you that much.
+Hmph. You stood your ground. I'll answer.
+Very well. You stood your ground. I'll answer.
+Very well. On my honour, I'll tell you that much.
+Hmph. A fair request, fairly pressed. I'll answer.
+Very well. You've been honest with me, so I'll be honest with you.
+Hmph. Fine. Just this one question.
+Enough. I respect persistence. Here it is.
+Hmph. You've been honest with me, so I'll be honest with you.
+Very well. A fair request, fairly pressed. I'll answer.
+Hmph. I respect persistence. Here it is.
+Very well. I respect persistence. Here it is.
+Enough. Fine. Just this one question.
+Very well. Very well. You'll have your answer, and only that.
+
+[Retry:Accept:Neutral:Arch:Hero]
+Very well. You've been honest with me, so I'll be honest with you.
+So be it. Very well. You'll have your answer, and only that.
+So be it. A fair request, fairly pressed. I'll answer.
+Hm. A fair request, fairly pressed. I'll answer.
+Hm. Very well. You'll have your answer, and only that.
+Very well. Very well. You'll have your answer, and only that.
+Hm. You've been honest with me, so I'll be honest with you.
+So be it. I respect persistence. Here it is.
+Very well. A fair request, fairly pressed. I'll answer.
+So be it. You've been honest with me, so I'll be honest with you.
+Very well. You stood your ground. I'll answer.
+Very well. On my honour, I'll tell you that much.
+Very well. I respect persistence. Here it is.
+So be it. On my honour, I'll tell you that much.
+Hm. You stood your ground. I'll answer.
+Hm. On my honour, I'll tell you that much.
+Very well. Fine. Just this one question.
+Hm. Fine. Just this one question.
+So be it. You stood your ground. I'll answer.
+Hm. I respect persistence. Here it is.
+
+[Retry:Accept:Happy:Arch:Hero]
+Well met. On my honour, I'll tell you that much.
+Ha. Very well. You'll have your answer, and only that.
+Well met. Fine. Just this one question.
+Very well. You stood your ground. I'll answer.
+Well met. You stood your ground. I'll answer.
+Very well. On my honour, I'll tell you that much.
+Ha. You stood your ground. I'll answer.
+Very well. I respect persistence. Here it is.
+Well met. I respect persistence. Here it is.
+Ha. Fine. Just this one question.
+Well met. A fair request, fairly pressed. I'll answer.
+Very well. You've been honest with me, so I'll be honest with you.
+Ha. You've been honest with me, so I'll be honest with you.
+Very well. A fair request, fairly pressed. I'll answer.
+Ha. On my honour, I'll tell you that much.
+Well met. Very well. You'll have your answer, and only that.
+Ha. A fair request, fairly pressed. I'll answer.
+Very well. Fine. Just this one question.
+Ha. I respect persistence. Here it is.
+Well met. You've been honest with me, so I'll be honest with you.
+
+[Retry:Refuse:Angry:Arch:Hero]
+Enough. No. Honour binds my tongue.
+Very well. That I will not tell. Not to anyone.
+Enough. Press all you like. I keep my oaths.
+Hmph. No. Some things are worth keeping silent for.
+Very well. I've given my answer. It stands.
+Hmph. My word is given. I won't say.
+Enough. That I will not tell. Not to anyone.
+Very well. My word is given. I won't say.
+Hmph. That I will not tell. Not to anyone.
+Enough. My word is given. I won't say.
+Enough. No. Some things are worth keeping silent for.
+Hmph. Press all you like. I keep my oaths.
+Enough. No. Find it out another way.
+Hmph. No. Honour binds my tongue.
+Hmph. No. Find it out another way.
+Very well. Press all you like. I keep my oaths.
+Very well. No. Some things are worth keeping silent for.
+Enough. I've given my answer. It stands.
+Hmph. I've given my answer. It stands.
+Very well. No. Find it out another way.
+
+[Retry:Refuse:Neutral:Arch:Hero]
+So be it. Press all you like. I keep my oaths.
+So be it. No. Find it out another way.
+So be it. That I will not tell. Not to anyone.
+Very well. No. Find it out another way.
+So be it. My word is given. I won't say.
+Hm. Press all you like. I keep my oaths.
+Very well. No. Some things are worth keeping silent for.
+So be it. No. Honour binds my tongue.
+Very well. My word is given. I won't say.
+So be it. I've given my answer. It stands.
+Hm. No. Find it out another way.
+Hm. My word is given. I won't say.
+Very well. No. Honour binds my tongue.
+Very well. Press all you like. I keep my oaths.
+Very well. I've given my answer. It stands.
+So be it. No. Some things are worth keeping silent for.
+Very well. That I will not tell. Not to anyone.
+Hm. No. Honour binds my tongue.
+Hm. No. Some things are worth keeping silent for.
+Hm. That I will not tell. Not to anyone.
+
+[Retry:Refuse:Happy:Arch:Hero]
+Very well. That I will not tell. Not to anyone.
+Ha. Press all you like. I keep my oaths.
+Very well. I've given my answer. It stands.
+Well met. No. Some things are worth keeping silent for.
+Very well. No. Find it out another way.
+Well met. My word is given. I won't say.
+Well met. I've given my answer. It stands.
+Very well. Press all you like. I keep my oaths.
+Very well. My word is given. I won't say.
+Ha. That I will not tell. Not to anyone.
+Ha. No. Find it out another way.
+Very well. No. Some things are worth keeping silent for.
+Well met. No. Honour binds my tongue.
+Ha. No. Honour binds my tongue.
+Well met. Press all you like. I keep my oaths.
+Very well. No. Honour binds my tongue.
+Ha. My word is given. I won't say.
+Well met. No. Find it out another way.
+Well met. That I will not tell. Not to anyone.
+Ha. I've given my answer. It stands.
+
+[Retry:Accept:Angry:Arch:Outlaw]
+Heh. Fine. But you didn't hear it from me.
+Tch. Heh. You're stubborn. I'll tell you.
+Hmph. Heh. You're stubborn. I'll tell you.
+Heh. All right, all right. One answer, no more.
+Hmph. You'd make a good fence, pushing like that. Fine.
+Heh. Heh. You're stubborn. I'll tell you.
+Tch. Keep your voice down. Here it is.
+Hmph. Keep your voice down. Here it is.
+Heh. Fine. That one's on the house.
+Tch. All right, all right. One answer, no more.
+Heh. You'd make a good fence, pushing like that. Fine.
+Tch. Fine. That one's on the house.
+Hmph. All right, all right. One answer, no more.
+Hmph. Fine. That one's on the house.
+Tch. You'd make a good fence, pushing like that. Fine.
+Heh. All right. Just this once, and keep it quiet.
+Hmph. Fine. But you didn't hear it from me.
+Hmph. All right. Just this once, and keep it quiet.
+Heh. Keep your voice down. Here it is.
+Tch. All right. Just this once, and keep it quiet.
+
+[Retry:Accept:Neutral:Arch:Outlaw]
+Heh. Fine. But you didn't hear it from me.
+Sure. Keep your voice down. Here it is.
+Sure. Heh. You're stubborn. I'll tell you.
+Sure. All right. Just this once, and keep it quiet.
+Sure. Fine. But you didn't hear it from me.
+Sure. You'd make a good fence, pushing like that. Fine.
+Heh. Keep your voice down. Here it is.
+Sure. Fine. That one's on the house.
+Heh. Fine. That one's on the house.
+Huh. All right, all right. One answer, no more.
+Huh. You'd make a good fence, pushing like that. Fine.
+Sure. All right, all right. One answer, no more.
+Huh. Fine. But you didn't hear it from me.
+Huh. Fine. That one's on the house.
+Heh. All right, all right. One answer, no more.
+Heh. You'd make a good fence, pushing like that. Fine.
+Heh. Heh. You're stubborn. I'll tell you.
+Heh. All right. Just this once, and keep it quiet.
+Huh. Heh. You're stubborn. I'll tell you.
+Huh. Keep your voice down. Here it is.
+
+[Retry:Accept:Happy:Arch:Outlaw]
+Heh. You'd make a good fence, pushing like that. Fine.
+Clever. All right, all right. One answer, no more.
+Heh. Fine. But you didn't hear it from me.
+Heh. All right. Just this once, and keep it quiet.
+Ha. You'd make a good fence, pushing like that. Fine.
+Heh. Heh. You're stubborn. I'll tell you.
+Ha. All right, all right. One answer, no more.
+Ha. Heh. You're stubborn. I'll tell you.
+Clever. Fine. That one's on the house.
+Clever. Heh. You're stubborn. I'll tell you.
+Ha. All right. Just this once, and keep it quiet.
+Heh. Keep your voice down. Here it is.
+Clever. All right. Just this once, and keep it quiet.
+Ha. Fine. But you didn't hear it from me.
+Ha. Fine. That one's on the house.
+Clever. You'd make a good fence, pushing like that. Fine.
+Heh. All right, all right. One answer, no more.
+Ha. Keep your voice down. Here it is.
+Heh. Fine. That one's on the house.
+Clever. Fine. But you didn't hear it from me.
+
+[Retry:Refuse:Angry:Arch:Outlaw]
+Heh. No. I don't talk.
+Tch. No. Not to you, not to anyone.
+Tch. Nice try. Still no.
+Hmph. Nice try. Still no.
+Tch. No. I don't talk.
+Heh. Nice try. Still no.
+Hmph. No. I don't talk.
+Heh. Forget it. I'm not a snitch.
+Hmph. No. Not to you, not to anyone.
+Hmph. Not a chance. Loose lips get people hurt.
+Tch. I've kept quieter about worse. No.
+Heh. Some things you don't say out loud.
+Hmph. Forget it. I'm not a snitch.
+Heh. No. Not to you, not to anyone.
+Tch. Some things you don't say out loud.
+Tch. Forget it. I'm not a snitch.
+Heh. I've kept quieter about worse. No.
+Hmph. I've kept quieter about worse. No.
+Heh. Not a chance. Loose lips get people hurt.
+Hmph. Some things you don't say out loud.
+
+[Retry:Refuse:Neutral:Arch:Outlaw]
+Huh. I've kept quieter about worse. No.
+Heh. No. I don't talk.
+Heh. No. Not to you, not to anyone.
+Sure. Forget it. I'm not a snitch.
+Heh. Some things you don't say out loud.
+Sure. Not a chance. Loose lips get people hurt.
+Huh. No. I don't talk.
+Huh. No. Not to you, not to anyone.
+Huh. Forget it. I'm not a snitch.
+Huh. Some things you don't say out loud.
+Heh. Not a chance. Loose lips get people hurt.
+Sure. Some things you don't say out loud.
+Heh. Forget it. I'm not a snitch.
+Heh. I've kept quieter about worse. No.
+Huh. Not a chance. Loose lips get people hurt.
+Huh. Nice try. Still no.
+Heh. Nice try. Still no.
+Sure. I've kept quieter about worse. No.
+Sure. No. Not to you, not to anyone.
+Sure. Nice try. Still no.
+
+[Retry:Refuse:Happy:Arch:Outlaw]
+Ha. No. Not to you, not to anyone.
+Ha. Forget it. I'm not a snitch.
+Clever. I've kept quieter about worse. No.
+Ha. Nice try. Still no.
+Clever. No. I don't talk.
+Clever. No. Not to you, not to anyone.
+Heh. I've kept quieter about worse. No.
+Heh. No. Not to you, not to anyone.
+Ha. Some things you don't say out loud.
+Heh. No. I don't talk.
+Clever. Some things you don't say out loud.
+Ha. Not a chance. Loose lips get people hurt.
+Heh. Nice try. Still no.
+Clever. Nice try. Still no.
+Heh. Not a chance. Loose lips get people hurt.
+Clever. Not a chance. Loose lips get people hurt.
+Heh. Some things you don't say out loud.
+Ha. I've kept quieter about worse. No.
+Ha. No. I don't talk.
+Heh. Forget it. I'm not a snitch.
+
+[Retry:Accept:Angry:Arch:Explorer]
+Well. All right, one answer for the road.
+Huh. Fine, I'll tell you. Knowledge should travel.
+Well. Fine, I'll tell you. Knowledge should travel.
+Hm. Huh. You're persistent. I'll answer.
+Huh. All right. I'd want to know too.
+Well. Why not? Here it is.
+Hm. You won't let it go, will you? Fine.
+Hm. All right. I'd want to know too.
+Hm. Fine, I'll tell you. Knowledge should travel.
+Hm. All right, one answer for the road.
+Huh. You won't let it go, will you? Fine.
+Hm. Why not? Here it is.
+Well. Huh. You're persistent. I'll answer.
+Huh. Huh. You're persistent. I'll answer.
+Huh. All right, one answer for the road.
+Well. Curiosity like yours deserves an answer. Here.
+Hm. Curiosity like yours deserves an answer. Here.
+Well. All right. I'd want to know too.
+Well. You won't let it go, will you? Fine.
+Huh. Why not? Here it is.
+
+[Retry:Accept:Neutral:Arch:Explorer]
+Huh. Huh. You're persistent. I'll answer.
+Well. Fine, I'll tell you. Knowledge should travel.
+Hm. Curiosity like yours deserves an answer. Here.
+Well. All right. I'd want to know too.
+Hm. You won't let it go, will you? Fine.
+Well. You won't let it go, will you? Fine.
+Well. Huh. You're persistent. I'll answer.
+Well. Curiosity like yours deserves an answer. Here.
+Huh. All right. I'd want to know too.
+Huh. All right, one answer for the road.
+Hm. Why not? Here it is.
+Hm. All right. I'd want to know too.
+Huh. Fine, I'll tell you. Knowledge should travel.
+Huh. You won't let it go, will you? Fine.
+Huh. Curiosity like yours deserves an answer. Here.
+Hm. Fine, I'll tell you. Knowledge should travel.
+Hm. Huh. You're persistent. I'll answer.
+Huh. Why not? Here it is.
+Hm. All right, one answer for the road.
+Well. Why not? Here it is.
+
+[Retry:Accept:Happy:Arch:Explorer]
+Ooh. All right, one answer for the road.
+Ooh. Huh. You're persistent. I'll answer.
+Ha! Why not? Here it is.
+Ooh. Why not? Here it is.
+Well! Fine, I'll tell you. Knowledge should travel.
+Ooh. All right. I'd want to know too.
+Well! Curiosity like yours deserves an answer. Here.
+Ooh. Fine, I'll tell you. Knowledge should travel.
+Well! Why not? Here it is.
+Ha! You won't let it go, will you? Fine.
+Well! All right. I'd want to know too.
+Well! Huh. You're persistent. I'll answer.
+Ooh. Curiosity like yours deserves an answer. Here.
+Ha! All right. I'd want to know too.
+Ha! All right, one answer for the road.
+Ooh. You won't let it go, will you? Fine.
+Ha! Huh. You're persistent. I'll answer.
+Well! All right, one answer for the road.
+Well! You won't let it go, will you? Fine.
+Ha! Fine, I'll tell you. Knowledge should travel.
+
+[Retry:Refuse:Angry:Arch:Explorer]
+Huh. That's a road I won't take you down.
+Hm. Still no, I'm afraid.
+Well. No. You'll have to find that out yourself.
+Huh. I'd rather not say. Ask about something else.
+Hm. Not that. Anything else, maybe.
+Well. Some trails are better left unwalked. No.
+Huh. No. You'll have to find that out yourself.
+Well. No. That one stays with me.
+Huh. No. That one stays with me.
+Well. Not that. Anything else, maybe.
+Hm. No. That one stays with me.
+Hm. Some trails are better left unwalked. No.
+Well. I'd rather not say. Ask about something else.
+Hm. I'd rather not say. Ask about something else.
+Huh. Not that. Anything else, maybe.
+Huh. Still no, I'm afraid.
+Huh. Some trails are better left unwalked. No.
+Hm. No. You'll have to find that out yourself.
+Hm. That's a road I won't take you down.
+Well. That's a road I won't take you down.
+
+[Retry:Refuse:Neutral:Arch:Explorer]
+Huh. That's a road I won't take you down.
+Well. No. That one stays with me.
+Huh. No. You'll have to find that out yourself.
+Well. Not that. Anything else, maybe.
+Well. Still no, I'm afraid.
+Well. Some trails are better left unwalked. No.
+Huh. Still no, I'm afraid.
+Hm. Not that. Anything else, maybe.
+Huh. No. That one stays with me.
+Well. No. You'll have to find that out yourself.
+Well. That's a road I won't take you down.
+Huh. Not that. Anything else, maybe.
+Hm. Still no, I'm afraid.
+Hm. Some trails are better left unwalked. No.
+Hm. No. That one stays with me.
+Huh. I'd rather not say. Ask about something else.
+Hm. I'd rather not say. Ask about something else.
+Hm. No. You'll have to find that out yourself.
+Huh. Some trails are better left unwalked. No.
+Well. I'd rather not say. Ask about something else.
+
+[Retry:Refuse:Happy:Arch:Explorer]
+Ha! I'd rather not say. Ask about something else.
+Ooh. Still no, I'm afraid.
+Well! Still no, I'm afraid.
+Ha! That's a road I won't take you down.
+Well! No. That one stays with me.
+Ha! Still no, I'm afraid.
+Well! I'd rather not say. Ask about something else.
+Ooh. Not that. Anything else, maybe.
+Well! No. You'll have to find that out yourself.
+Well! Some trails are better left unwalked. No.
+Well! Not that. Anything else, maybe.
+Ooh. I'd rather not say. Ask about something else.
+Well! That's a road I won't take you down.
+Ha! Some trails are better left unwalked. No.
+Ha! No. You'll have to find that out yourself.
+Ooh. Some trails are better left unwalked. No.
+Ha! Not that. Anything else, maybe.
+Ha! No. That one stays with me.
+Ooh. No. You'll have to find that out yourself.
+Ooh. No. That one stays with me.
+
+[Retry:Accept:Angry:Arch:Creator]
+Hmph. You've a good eye for a question. Fine.
+Honestly. All right. I'll answer that one.
+Hmph. All right. You've earned that much.
+Honestly. Fine. Then let me get back to my thoughts.
+Honestly. Fine. I can't think with you asking. Here.
+Tsk. Fine. I can't think with you asking. Here.
+Tsk. All right. I'll answer that one.
+Hmph. Very well. Just that.
+Hmph. All right. I'll answer that one.
+Hmph. Fine. Then let me get back to my thoughts.
+Tsk. Hm. All right, I'll tell you.
+Tsk. Very well. Just that.
+Honestly. Hm. All right, I'll tell you.
+Hmph. Hm. All right, I'll tell you.
+Tsk. All right. You've earned that much.
+Tsk. You've a good eye for a question. Fine.
+Tsk. Fine. Then let me get back to my thoughts.
+Honestly. Very well. Just that.
+Honestly. All right. You've earned that much.
+Honestly. You've a good eye for a question. Fine.
+
+[Retry:Accept:Neutral:Arch:Creator]
+Hm. Hm. All right, I'll tell you.
+Let me think. Fine. Then let me get back to my thoughts.
+Well. All right. You've earned that much.
+Hm. Fine. Then let me get back to my thoughts.
+Let me think. All right. I'll answer that one.
+Hm. All right. You've earned that much.
+Let me think. Very well. Just that.
+Hm. Fine. I can't think with you asking. Here.
+Hm. Very well. Just that.
+Let me think. You've a good eye for a question. Fine.
+Hm. You've a good eye for a question. Fine.
+Well. Hm. All right, I'll tell you.
+Well. All right. I'll answer that one.
+Let me think. Fine. I can't think with you asking. Here.
+Well. Very well. Just that.
+Well. Fine. I can't think with you asking. Here.
+Well. You've a good eye for a question. Fine.
+Let me think. All right. You've earned that much.
+Let me think. Hm. All right, I'll tell you.
+Hm. All right. I'll answer that one.
+
+[Retry:Accept:Happy:Arch:Creator]
+Oh. Very well. Just that.
+Well. You've a good eye for a question. Fine.
+Well. Hm. All right, I'll tell you.
+Ha. Fine. Then let me get back to my thoughts.
+Oh. All right. You've earned that much.
+Well. Very well. Just that.
+Oh. Fine. I can't think with you asking. Here.
+Oh. Fine. Then let me get back to my thoughts.
+Well. All right. I'll answer that one.
+Ha. Hm. All right, I'll tell you.
+Well. Fine. I can't think with you asking. Here.
+Ha. All right. You've earned that much.
+Ha. Very well. Just that.
+Well. All right. You've earned that much.
+Oh. All right. I'll answer that one.
+Ha. Fine. I can't think with you asking. Here.
+Ha. All right. I'll answer that one.
+Ha. You've a good eye for a question. Fine.
+Oh. You've a good eye for a question. Fine.
+Well. Fine. Then let me get back to my thoughts.
+
+[Retry:Refuse:Angry:Arch:Creator]
+Tsk. No. I'm not discussing it.
+Hmph. Not that one.
+Honestly. No, and stop pressing.
+Honestly. Some things aren't finished enough to share. No.
+Hmph. That's mine. No.
+Hmph. No. Leave it alone.
+Honestly. That's mine. No.
+Hmph. No, and stop pressing.
+Honestly. No. I'm not discussing it.
+Honestly. I'd rather keep that to myself.
+Hmph. Some things aren't finished enough to share. No.
+Tsk. Some things aren't finished enough to share. No.
+Honestly. No. Leave it alone.
+Tsk. That's mine. No.
+Hmph. I'd rather keep that to myself.
+Tsk. Not that one.
+Tsk. I'd rather keep that to myself.
+Honestly. Not that one.
+Hmph. No. I'm not discussing it.
+Tsk. No, and stop pressing.
+
+[Retry:Refuse:Neutral:Arch:Creator]
+Hm. I'd rather keep that to myself.
+Well. No. I'm not discussing it.
+Let me think. No, and stop pressing.
+Let me think. That's mine. No.
+Let me think. Not that one.
+Well. Not that one.
+Hm. Some things aren't finished enough to share. No.
+Well. Some things aren't finished enough to share. No.
+Let me think. No. I'm not discussing it.
+Let me think. Some things aren't finished enough to share. No.
+Well. That's mine. No.
+Hm. Not that one.
+Hm. No. Leave it alone.
+Hm. No. I'm not discussing it.
+Well. No. Leave it alone.
+Let me think. No. Leave it alone.
+Well. No, and stop pressing.
+Hm. No, and stop pressing.
+Well. I'd rather keep that to myself.
+Hm. That's mine. No.
+
+[Retry:Refuse:Happy:Arch:Creator]
+Well. No. I'm not discussing it.
+Well. Some things aren't finished enough to share. No.
+Oh. No, and stop pressing.
+Oh. No. Leave it alone.
+Oh. No. I'm not discussing it.
+Oh. Not that one.
+Oh. That's mine. No.
+Ha. I'd rather keep that to myself.
+Well. No. Leave it alone.
+Ha. No. I'm not discussing it.
+Oh. Some things aren't finished enough to share. No.
+Ha. No. Leave it alone.
+Oh. I'd rather keep that to myself.
+Ha. Some things aren't finished enough to share. No.
+Well. That's mine. No.
+Well. Not that one.
+Ha. That's mine. No.
+Well. I'd rather keep that to myself.
+Well. No, and stop pressing.
+Ha. Not that one.
+
+[Retry:Accept:Angry:Arch:Ruler]
+Enough. Persistence noted. You shall have your answer.
+Hmph. I'll allow it. Listen well.
+Hmph. Persistence noted. You shall have your answer.
+Mind yourself. Very well. I grant you that answer.
+Enough. You may have that one. No more.
+Hmph. You've made your case. I'll answer.
+Enough. I'll allow it. Listen well.
+Enough. You've made your case. I'll answer.
+Enough. Fine. Consider it a favour.
+Enough. Very well. I grant you that answer.
+Hmph. I permit it, this once.
+Hmph. Fine. Consider it a favour.
+Enough. I permit it, this once.
+Hmph. Very well. I grant you that answer.
+Hmph. You may have that one. No more.
+Mind yourself. Persistence noted. You shall have your answer.
+Mind yourself. Fine. Consider it a favour.
+Mind yourself. I permit it, this once.
+Mind yourself. You've made your case. I'll answer.
+Mind yourself. You may have that one. No more.
+
+[Retry:Accept:Neutral:Arch:Ruler]
+So. You've made your case. I'll answer.
+So. I permit it, this once.
+Hm. You may have that one. No more.
+Very well. You've made your case. I'll answer.
+Hm. Persistence noted. You shall have your answer.
+Very well. Persistence noted. You shall have your answer.
+So. Very well. I grant you that answer.
+Very well. Fine. Consider it a favour.
+So. Persistence noted. You shall have your answer.
+So. I'll allow it. Listen well.
+Very well. I'll allow it. Listen well.
+So. You may have that one. No more.
+Hm. You've made your case. I'll answer.
+Very well. You may have that one. No more.
+So. Fine. Consider it a favour.
+Hm. Very well. I grant you that answer.
+Very well. Very well. I grant you that answer.
+Hm. I'll allow it. Listen well.
+Very well. I permit it, this once.
+Hm. I permit it, this once.
+
+[Retry:Accept:Happy:Arch:Ruler]
+Amusing. I'll allow it. Listen well.
+Amusing. Fine. Consider it a favour.
+Very well. Fine. Consider it a favour.
+Ha. I permit it, this once.
+Very well. You may have that one. No more.
+Very well. Persistence noted. You shall have your answer.
+Amusing. You may have that one. No more.
+Amusing. Persistence noted. You shall have your answer.
+Very well. I'll allow it. Listen well.
+Ha. You've made your case. I'll answer.
+Amusing. Very well. I grant you that answer.
+Ha. I'll allow it. Listen well.
+Amusing. You've made your case. I'll answer.
+Ha. Very well. I grant you that answer.
+Very well. I permit it, this once.
+Amusing. I permit it, this once.
+Ha. You may have that one. No more.
+Ha. Fine. Consider it a favour.
+Ha. Persistence noted. You shall have your answer.
+Very well. You've made your case. I'll answer.
+
+[Retry:Refuse:Angry:Arch:Ruler]
+Enough. I will not discuss it.
+Hmph. My answer stands.
+Mind yourself. Know your place. No.
+Hmph. I have said no. That is final.
+Mind yourself. You are not entitled to that.
+Hmph. That is not yours to know.
+Hmph. No. And do not ask again.
+Enough. I have said no. That is final.
+Mind yourself. That is not yours to know.
+Mind yourself. No. And do not ask again.
+Mind yourself. I have said no. That is final.
+Enough. That is not yours to know.
+Hmph. I will not discuss it.
+Enough. You are not entitled to that.
+Enough. No. And do not ask again.
+Hmph. You are not entitled to that.
+Mind yourself. My answer stands.
+Hmph. Know your place. No.
+Enough. Know your place. No.
+Enough. My answer stands.
+
+[Retry:Refuse:Neutral:Arch:Ruler]
+Hm. I have said no. That is final.
+Very well. No. And do not ask again.
+So. Know your place. No.
+So. No. And do not ask again.
+So. I have said no. That is final.
+Hm. No. And do not ask again.
+So. You are not entitled to that.
+Very well. Know your place. No.
+Hm. You are not entitled to that.
+So. I will not discuss it.
+Very well. I will not discuss it.
+Hm. That is not yours to know.
+So. That is not yours to know.
+So. My answer stands.
+Very well. I have said no. That is final.
+Hm. My answer stands.
+Very well. You are not entitled to that.
+Hm. I will not discuss it.
+Hm. Know your place. No.
+Very well. That is not yours to know.
+
+[Retry:Refuse:Happy:Arch:Ruler]
+Ha. My answer stands.
+Ha. No. And do not ask again.
+Very well. Know your place. No.
+Very well. I have said no. That is final.
+Very well. You are not entitled to that.
+Ha. Know your place. No.
+Amusing. I have said no. That is final.
+Very well. No. And do not ask again.
+Ha. That is not yours to know.
+Amusing. You are not entitled to that.
+Very well. That is not yours to know.
+Amusing. My answer stands.
+Ha. I have said no. That is final.
+Amusing. That is not yours to know.
+Amusing. I will not discuss it.
+Very well. I will not discuss it.
+Ha. You are not entitled to that.
+Very well. My answer stands.
+Amusing. No. And do not ask again.
+Ha. I will not discuss it.
+
+[Retry:Accept:Angry:Arch:Magician]
+Hmph. Hm. A little truth won't hurt. Here.
+Hm. All right. Listen carefully.
+Tsk. I'll part with that much.
+Tsk. You've pried well. I'll tell you that.
+Hmph. Curiosity rewarded, this once.
+Hmph. I'll part with that much.
+Hm. Curiosity rewarded, this once.
+Hmph. All right. Listen carefully.
+Tsk. Very well. Some knowledge may be shared.
+Hm. Hm. A little truth won't hurt. Here.
+Hm. Fine. But only that one.
+Hmph. Fine. But only that one.
+Hmph. Very well. Some knowledge may be shared.
+Tsk. Curiosity rewarded, this once.
+Hm. Very well. Some knowledge may be shared.
+Tsk. Hm. A little truth won't hurt. Here.
+Hm. You've pried well. I'll tell you that.
+Hmph. You've pried well. I'll tell you that.
+Tsk. Fine. But only that one.
+Tsk. All right. Listen carefully.
+
+[Retry:Accept:Neutral:Arch:Magician]
+Hm. You've pried well. I'll tell you that.
+Hm. Very well. Some knowledge may be shared.
+Curious. All right. Listen carefully.
+Let me see. I'll part with that much.
+Hm. Curiosity rewarded, this once.
+Curious. Curiosity rewarded, this once.
+Hm. Fine. But only that one.
+Curious. I'll part with that much.
+Curious. Fine. But only that one.
+Curious. Hm. A little truth won't hurt. Here.
+Let me see. All right. Listen carefully.
+Hm. I'll part with that much.
+Let me see. Very well. Some knowledge may be shared.
+Let me see. Hm. A little truth won't hurt. Here.
+Hm. Hm. A little truth won't hurt. Here.
+Let me see. Curiosity rewarded, this once.
+Let me see. You've pried well. I'll tell you that.
+Let me see. Fine. But only that one.
+Curious. You've pried well. I'll tell you that.
+Hm. All right. Listen carefully.
+
+[Retry:Accept:Happy:Arch:Magician]
+Interesting. I'll part with that much.
+Ha. Curiosity rewarded, this once.
+Interesting. Curiosity rewarded, this once.
+Ha. Fine. But only that one.
+Hm! All right. Listen carefully.
+Hm! I'll part with that much.
+Ha. I'll part with that much.
+Ha. You've pried well. I'll tell you that.
+Ha. Very well. Some knowledge may be shared.
+Interesting. All right. Listen carefully.
+Ha. All right. Listen carefully.
+Hm! Hm. A little truth won't hurt. Here.
+Interesting. Hm. A little truth won't hurt. Here.
+Hm! Fine. But only that one.
+Ha. Hm. A little truth won't hurt. Here.
+Hm! Very well. Some knowledge may be shared.
+Interesting. You've pried well. I'll tell you that.
+Interesting. Very well. Some knowledge may be shared.
+Interesting. Fine. But only that one.
+Hm! You've pried well. I'll tell you that.
+
+[Retry:Refuse:Angry:Arch:Magician]
+Hmph. No. It's safer you don't know.
+Hmph. You'd not understand it anyway. No.
+Tsk. That door stays shut.
+Tsk. No. That knowledge stays hidden.
+Hmph. I keep my secrets. No.
+Tsk. Ask me again and the answer is still no.
+Hmph. No. That knowledge stays hidden.
+Hmph. Some secrets are not mine to give.
+Tsk. No. It's safer you don't know.
+Hm. I keep my secrets. No.
+Hm. Some secrets are not mine to give.
+Hm. Ask me again and the answer is still no.
+Hmph. That door stays shut.
+Hm. No. It's safer you don't know.
+Tsk. Some secrets are not mine to give.
+Tsk. I keep my secrets. No.
+Hm. No. That knowledge stays hidden.
+Tsk. You'd not understand it anyway. No.
+Hm. You'd not understand it anyway. No.
+Hm. That door stays shut.
+
+[Retry:Refuse:Neutral:Arch:Magician]
+Hm. No. It's safer you don't know.
+Hm. No. That knowledge stays hidden.
+Let me see. That door stays shut.
+Curious. You'd not understand it anyway. No.
+Curious. No. It's safer you don't know.
+Hm. You'd not understand it anyway. No.
+Hm. Ask me again and the answer is still no.
+Curious. Ask me again and the answer is still no.
+Let me see. No. That knowledge stays hidden.
+Let me see. Some secrets are not mine to give.
+Let me see. Ask me again and the answer is still no.
+Curious. No. That knowledge stays hidden.
+Hm. I keep my secrets. No.
+Let me see. You'd not understand it anyway. No.
+Let me see. No. It's safer you don't know.
+Hm. Some secrets are not mine to give.
+Let me see. I keep my secrets. No.
+Curious. That door stays shut.
+Curious. Some secrets are not mine to give.
+Hm. That door stays shut.
+
+[Retry:Refuse:Happy:Arch:Magician]
+Interesting. You'd not understand it anyway. No.
+Ha. That door stays shut.
+Ha. I keep my secrets. No.
+Interesting. Some secrets are not mine to give.
+Hm! That door stays shut.
+Interesting. No. It's safer you don't know.
+Hm! Some secrets are not mine to give.
+Hm! No. That knowledge stays hidden.
+Ha. Some secrets are not mine to give.
+Hm! You'd not understand it anyway. No.
+Interesting. No. That knowledge stays hidden.
+Hm! No. It's safer you don't know.
+Interesting. That door stays shut.
+Ha. No. It's safer you don't know.
+Interesting. I keep my secrets. No.
+Hm! I keep my secrets. No.
+Ha. Ask me again and the answer is still no.
+Ha. No. That knowledge stays hidden.
+Ha. You'd not understand it anyway. No.
+Interesting. Ask me again and the answer is still no.
+
+[Retry:Accept:Angry:Arch:Lover]
+Tsk. How could I say no twice? Here.
+Really. For you? All right.
+Tsk. All right, darling. One answer.
+Tsk. You've charmed it out of me.
+Really. You've charmed it out of me.
+Hmph. Mm. Fine, just that one.
+Hmph. Fine. But you owe me a smile.
+Really. You ask so sweetly. I'll tell you.
+Tsk. For you? All right.
+Hmph. You ask so sweetly. I'll tell you.
+Tsk. You ask so sweetly. I'll tell you.
+Really. All right, darling. One answer.
+Hmph. All right, darling. One answer.
+Really. How could I say no twice? Here.
+Really. Mm. Fine, just that one.
+Hmph. You've charmed it out of me.
+Hmph. For you? All right.
+Tsk. Fine. But you owe me a smile.
+Hmph. How could I say no twice? Here.
+Tsk. Mm. Fine, just that one.
+
+[Retry:Accept:Neutral:Arch:Lover]
+Mm. Mm. Fine, just that one.
+Oh. All right, darling. One answer.
+Well. How could I say no twice? Here.
+Well. For you? All right.
+Oh. You've charmed it out of me.
+Oh. How could I say no twice? Here.
+Mm. You've charmed it out of me.
+Well. You've charmed it out of me.
+Oh. Fine. But you owe me a smile.
+Oh. Mm. Fine, just that one.
+Mm. All right, darling. One answer.
+Well. All right, darling. One answer.
+Mm. You ask so sweetly. I'll tell you.
+Mm. Fine. But you owe me a smile.
+Oh. For you? All right.
+Well. You ask so sweetly. I'll tell you.
+Mm. How could I say no twice? Here.
+Oh. You ask so sweetly. I'll tell you.
+Well. Fine. But you owe me a smile.
+Mm. For you? All right.
+
+[Retry:Accept:Happy:Arch:Lover]
+Oh, you. Mm. Fine, just that one.
+Darling. How could I say no twice? Here.
+Oh, you. You ask so sweetly. I'll tell you.
+Mm. For you? All right.
+Darling. Mm. Fine, just that one.
+Mm. How could I say no twice? Here.
+Oh, you. You've charmed it out of me.
+Oh, you. All right, darling. One answer.
+Mm. Mm. Fine, just that one.
+Mm. You've charmed it out of me.
+Darling. All right, darling. One answer.
+Mm. All right, darling. One answer.
+Darling. You've charmed it out of me.
+Darling. Fine. But you owe me a smile.
+Oh, you. For you? All right.
+Darling. For you? All right.
+Oh, you. How could I say no twice? Here.
+Oh, you. Fine. But you owe me a smile.
+Darling. You ask so sweetly. I'll tell you.
+Mm. You ask so sweetly. I'll tell you.
+
+[Retry:Refuse:Angry:Arch:Lover]
+Tsk. Not even for you, sweet.
+Hmph. No. Some things I keep close.
+Really. Not even for you, sweet.
+Tsk. Mm, no. Ask me something nicer.
+Really. I'd rather keep a little mystery.
+Really. Mm, no. Ask me something nicer.
+Hmph. Not even for you, sweet.
+Hmph. That one's mine. Sorry.
+Hmph. No, and stop pouting.
+Tsk. No, darling.
+Hmph. Mm, no. Ask me something nicer.
+Tsk. I'd rather keep a little mystery.
+Hmph. No, darling.
+Really. No. Some things I keep close.
+Tsk. No, and stop pouting.
+Tsk. No. Some things I keep close.
+Really. That one's mine. Sorry.
+Really. No, and stop pouting.
+Hmph. I'd rather keep a little mystery.
+Really. No, darling.
+
+[Retry:Refuse:Neutral:Arch:Lover]
+Well. Mm, no. Ask me something nicer.
+Oh. No, and stop pouting.
+Well. No. Some things I keep close.
+Oh. No. Some things I keep close.
+Oh. Mm, no. Ask me something nicer.
+Mm. I'd rather keep a little mystery.
+Well. I'd rather keep a little mystery.
+Mm. No, and stop pouting.
+Mm. Not even for you, sweet.
+Well. That one's mine. Sorry.
+Well. No, darling.
+Oh. I'd rather keep a little mystery.
+Oh. That one's mine. Sorry.
+Mm. Mm, no. Ask me something nicer.
+Well. No, and stop pouting.
+Well. Not even for you, sweet.
+Mm. No, darling.
+Oh. Not even for you, sweet.
+Mm. That one's mine. Sorry.
+Oh. No, darling.
+
+[Retry:Refuse:Happy:Arch:Lover]
+Darling. No. Some things I keep close.
+Mm. No, darling.
+Darling. No, darling.
+Oh, you. No, darling.
+Oh, you. Mm, no. Ask me something nicer.
+Mm. No, and stop pouting.
+Mm. No. Some things I keep close.
+Darling. I'd rather keep a little mystery.
+Oh, you. No, and stop pouting.
+Mm. Not even for you, sweet.
+Darling. No, and stop pouting.
+Mm. Mm, no. Ask me something nicer.
+Darling. Not even for you, sweet.
+Oh, you. No. Some things I keep close.
+Darling. Mm, no. Ask me something nicer.
+Darling. That one's mine. Sorry.
+Oh, you. I'd rather keep a little mystery.
+Oh, you. That one's mine. Sorry.
+Mm. I'd rather keep a little mystery.
+Oh, you. Not even for you, sweet.
+
+[Retry:Accept:Angry:Arch:Caregiver]
+Oh, dear. You seem to need it. All right.
+Hm. If it helps you, I'll tell you.
+Hm. You seem to need it. All right.
+Hm. Fine. Just that one, dear.
+Oh, dear. For your sake, here's the answer.
+Oh, dear. If it helps you, I'll tell you.
+Hm. All right. I can see it matters to you.
+Hm. For your sake, here's the answer.
+Honestly. I'll answer. Mind you use it well.
+Oh, dear. All right. I can see it matters to you.
+Honestly. For your sake, here's the answer.
+Oh, dear. Fine. Just that one, dear.
+Honestly. If it helps you, I'll tell you.
+Honestly. I don't want you fretting. Here it is.
+Honestly. You seem to need it. All right.
+Oh, dear. I don't want you fretting. Here it is.
+Honestly. Fine. Just that one, dear.
+Honestly. All right. I can see it matters to you.
+Hm. I don't want you fretting. Here it is.
+Oh, dear. I'll answer. Mind you use it well.
+
+[Retry:Accept:Neutral:Arch:Caregiver]
+Oh. For your sake, here's the answer.
+Dear me. I don't want you fretting. Here it is.
+Oh. I don't want you fretting. Here it is.
+Oh. Fine. Just that one, dear.
+Oh. You seem to need it. All right.
+Well. You seem to need it. All right.
+Oh. I'll answer. Mind you use it well.
+Dear me. Fine. Just that one, dear.
+Dear me. If it helps you, I'll tell you.
+Well. If it helps you, I'll tell you.
+Dear me. All right. I can see it matters to you.
+Well. For your sake, here's the answer.
+Dear me. I'll answer. Mind you use it well.
+Well. Fine. Just that one, dear.
+Well. I don't want you fretting. Here it is.
+Oh. If it helps you, I'll tell you.
+Dear me. For your sake, here's the answer.
+Oh. All right. I can see it matters to you.
+Dear me. You seem to need it. All right.
+Well. I'll answer. Mind you use it well.
+
+[Retry:Accept:Happy:Arch:Caregiver]
+Oh, you. You seem to need it. All right.
+Oh, you. If it helps you, I'll tell you.
+Bless you. Fine. Just that one, dear.
+Bless you. For your sake, here's the answer.
+Bless you. I'll answer. Mind you use it well.
+Oh, you. Fine. Just that one, dear.
+Bless you. I don't want you fretting. Here it is.
+Bless you. All right. I can see it matters to you.
+Bless you. If it helps you, I'll tell you.
+Oh, you. I don't want you fretting. Here it is.
+Bless you. You seem to need it. All right.
+Oh! I don't want you fretting. Here it is.
+Oh! Fine. Just that one, dear.
+Oh, you. I'll answer. Mind you use it well.
+Oh! For your sake, here's the answer.
+Oh! If it helps you, I'll tell you.
+Oh, you. All right. I can see it matters to you.
+Oh! I'll answer. Mind you use it well.
+Oh! You seem to need it. All right.
+Oh! All right. I can see it matters to you.
+
+[Retry:Refuse:Angry:Arch:Caregiver]
+Honestly. No. It's for the best.
+Oh, dear. I'd rather not, for everyone's sake.
+Honestly. I'd rather not, for everyone's sake.
+Oh, dear. No. Trust me on this.
+Honestly. I can't, dear. It might hurt someone.
+Hm. No. It's for the best.
+Hm. I can't, dear. It might hurt someone.
+Hm. It isn't mine to share. No.
+Honestly. No. Trust me on this.
+Oh, dear. It isn't mine to share. No.
+Oh, dear. No. It's for the best.
+Oh, dear. I can't, dear. It might hurt someone.
+Honestly. Please don't ask. I can't.
+Hm. Please don't ask. I can't.
+Honestly. I'm sorry. I won't say.
+Oh, dear. Please don't ask. I can't.
+Hm. I'm sorry. I won't say.
+Hm. I'd rather not, for everyone's sake.
+Hm. No. Trust me on this.
+Honestly. It isn't mine to share. No.
+
+[Retry:Refuse:Neutral:Arch:Caregiver]
+Oh. I can't, dear. It might hurt someone.
+Well. I'm sorry. I won't say.
+Well. I'd rather not, for everyone's sake.
+Oh. No. Trust me on this.
+Well. It isn't mine to share. No.
+Well. I can't, dear. It might hurt someone.
+Dear me. I can't, dear. It might hurt someone.
+Well. Please don't ask. I can't.
+Oh. Please don't ask. I can't.
+Oh. I'd rather not, for everyone's sake.
+Dear me. It isn't mine to share. No.
+Well. No. It's for the best.
+Well. No. Trust me on this.
+Dear me. I'm sorry. I won't say.
+Dear me. No. It's for the best.
+Oh. I'm sorry. I won't say.
+Dear me. I'd rather not, for everyone's sake.
+Oh. It isn't mine to share. No.
+Dear me. Please don't ask. I can't.
+Dear me. No. Trust me on this.
+
+[Retry:Refuse:Happy:Arch:Caregiver]
+Oh, you. No. It's for the best.
+Oh, you. No. Trust me on this.
+Oh, you. It isn't mine to share. No.
+Bless you. Please don't ask. I can't.
+Bless you. It isn't mine to share. No.
+Oh! I'm sorry. I won't say.
+Bless you. I can't, dear. It might hurt someone.
+Bless you. I'd rather not, for everyone's sake.
+Oh, you. I'm sorry. I won't say.
+Oh! No. Trust me on this.
+Oh! Please don't ask. I can't.
+Oh! I'd rather not, for everyone's sake.
+Oh! It isn't mine to share. No.
+Bless you. I'm sorry. I won't say.
+Oh! No. It's for the best.
+Oh, you. I'd rather not, for everyone's sake.
+Oh, you. I can't, dear. It might hurt someone.
+Bless you. No. It's for the best.
+Oh! I can't, dear. It might hurt someone.
+Bless you. No. Trust me on this.
+
+[Retry:Accept:Angry:Arch:Jester]
+Ha. Not funny. All right, one answer, no encore.
+Oh, very funny. Ha. You've pestered it out of me.
+Ha. Not funny. You win. Here's the punchline.
+Oh, very funny. Fine. Don't say I never gave you anything.
+Tch. Fine, fine. The fool will talk.
+Tch. You win. Here's the punchline.
+Tch. Ha. You've pestered it out of me.
+Oh, very funny. All right, one answer, no encore.
+Tch. All right. And that one's free.
+Ha. Not funny. Fine, fine. The fool will talk.
+Tch. Persistence beats wit. Here.
+Oh, very funny. Persistence beats wit. Here.
+Ha. Not funny. Persistence beats wit. Here.
+Oh, very funny. You win. Here's the punchline.
+Tch. All right, one answer, no encore.
+Oh, very funny. All right. And that one's free.
+Ha. Not funny. Fine. Don't say I never gave you anything.
+Tch. Fine. Don't say I never gave you anything.
+Ha. Not funny. Ha. You've pestered it out of me.
+Oh, very funny. Fine, fine. The fool will talk.
+
+[Retry:Accept:Neutral:Arch:Jester]
+Hm. Fine, fine. The fool will talk.
+Hm. Fine. Don't say I never gave you anything.
+Ha. Persistence beats wit. Here.
+Well, well. Fine, fine. The fool will talk.
+Well, well. Ha. You've pestered it out of me.
+Hm. You win. Here's the punchline.
+Hm. Ha. You've pestered it out of me.
+Hm. All right, one answer, no encore.
+Ha. You win. Here's the punchline.
+Hm. Persistence beats wit. Here.
+Ha. All right, one answer, no encore.
+Ha. All right. And that one's free.
+Well, well. Persistence beats wit. Here.
+Ha. Fine. Don't say I never gave you anything.
+Well, well. All right. And that one's free.
+Well, well. Fine. Don't say I never gave you anything.
+Well, well. You win. Here's the punchline.
+Hm. All right. And that one's free.
+Ha. Ha. You've pestered it out of me.
+Well, well. All right, one answer, no encore.
+
+[Retry:Accept:Happy:Arch:Jester]
+Well played. All right, one answer, no encore.
+Well played. Ha. You've pestered it out of me.
+Ha! All right, one answer, no encore.
+Oho! Persistence beats wit. Here.
+Ha! You win. Here's the punchline.
+Oho! Ha. You've pestered it out of me.
+Ha! Fine, fine. The fool will talk.
+Oho! Fine, fine. The fool will talk.
+Well played. Fine, fine. The fool will talk.
+Oho! All right, one answer, no encore.
+Ha! Persistence beats wit. Here.
+Ha! All right. And that one's free.
+Well played. You win. Here's the punchline.
+Well played. All right. And that one's free.
+Well played. Persistence beats wit. Here.
+Well played. Fine. Don't say I never gave you anything.
+Ha! Ha. You've pestered it out of me.
+Oho! All right. And that one's free.
+Ha! Fine. Don't say I never gave you anything.
+Oho! You win. Here's the punchline.
+
+[Retry:Refuse:Angry:Arch:Jester]
+Ha. Not funny. Still no, and that's not a joke.
+Tch. Ha. Nice try. No.
+Ha. Not funny. The fool keeps that one.
+Oh, very funny. Ha. Nice try. No.
+Ha. Not funny. Ha. No. That joke stays untold.
+Ha. Not funny. No. Ask me something funnier.
+Ha. Not funny. Ha. Nice try. No.
+Tch. No. Ask me something funnier.
+Oh, very funny. Ask a hundred times, same answer. No.
+Oh, very funny. Not even for a laugh.
+Oh, very funny. Still no, and that's not a joke.
+Oh, very funny. The fool keeps that one.
+Oh, very funny. No. Ask me something funnier.
+Tch. Still no, and that's not a joke.
+Ha. Not funny. Ask a hundred times, same answer. No.
+Tch. Ha. No. That joke stays untold.
+Oh, very funny. Ha. No. That joke stays untold.
+Ha. Not funny. Not even for a laugh.
+Tch. Ask a hundred times, same answer. No.
+Tch. Not even for a laugh.
+
+[Retry:Refuse:Neutral:Arch:Jester]
+Hm. Ha. Nice try. No.
+Ha. No. Ask me something funnier.
+Hm. Ha. No. That joke stays untold.
+Ha. Not even for a laugh.
+Well, well. Still no, and that's not a joke.
+Well, well. No. Ask me something funnier.
+Ha. Ha. Nice try. No.
+Ha. Ask a hundred times, same answer. No.
+Hm. Ask a hundred times, same answer. No.
+Ha. Still no, and that's not a joke.
+Well, well. Ha. No. That joke stays untold.
+Hm. Still no, and that's not a joke.
+Well, well. Ha. Nice try. No.
+Well, well. Ask a hundred times, same answer. No.
+Well, well. Not even for a laugh.
+Well, well. The fool keeps that one.
+Hm. No. Ask me something funnier.
+Ha. Ha. No. That joke stays untold.
+Hm. Not even for a laugh.
+Hm. The fool keeps that one.
+
+[Retry:Refuse:Happy:Arch:Jester]
+Ha! Ha. No. That joke stays untold.
+Oho! Not even for a laugh.
+Oho! Ha. Nice try. No.
+Well played. Ha. No. That joke stays untold.
+Ha! The fool keeps that one.
+Oho! No. Ask me something funnier.
+Well played. Ask a hundred times, same answer. No.
+Well played. Not even for a laugh.
+Oho! Ask a hundred times, same answer. No.
+Oho! The fool keeps that one.
+Ha! Still no, and that's not a joke.
+Well played. The fool keeps that one.
+Ha! Not even for a laugh.
+Well played. Ha. Nice try. No.
+Ha! No. Ask me something funnier.
+Well played. No. Ask me something funnier.
+Oho! Still no, and that's not a joke.
+Oho! Ha. No. That joke stays untold.
+Well played. Still no, and that's not a joke.
+Ha! Ask a hundred times, same answer. No.
+
+[Retry:Accept:Angry:Arch:Sage]
+Hm. You've earned that answer.
+Patience. Fine. Knowledge sought earnestly should be given.
+Hm. Very well. Persistence is its own argument.
+Hmph. Fine. Knowledge sought earnestly should be given.
+Patience. Hm. I'll share that much.
+Hm. Fine. Knowledge sought earnestly should be given.
+Hm. You've reasoned your way to an answer. Here.
+Patience. All right. Consider it carefully.
+Hmph. Very well. Persistence is its own argument.
+Hmph. Hm. I'll share that much.
+Hm. Hm. I'll share that much.
+Patience. You've reasoned your way to an answer. Here.
+Hm. Very well. That one question.
+Hmph. All right. Consider it carefully.
+Hmph. Very well. That one question.
+Hmph. You've reasoned your way to an answer. Here.
+Patience. Very well. Persistence is its own argument.
+Hmph. You've earned that answer.
+Patience. You've earned that answer.
+Hm. All right. Consider it carefully.
+
+[Retry:Accept:Neutral:Arch:Sage]
+On reflection. All right. Consider it carefully.
+On reflection. You've earned that answer.
+Hm. Hm. I'll share that much.
+On reflection. Fine. Knowledge sought earnestly should be given.
+Indeed. Hm. I'll share that much.
+Indeed. Fine. Knowledge sought earnestly should be given.
+Indeed. All right. Consider it carefully.
+On reflection. Very well. Persistence is its own argument.
+Indeed. You've earned that answer.
+Indeed. Very well. That one question.
+On reflection. You've reasoned your way to an answer. Here.
+Hm. All right. Consider it carefully.
+Indeed. Very well. Persistence is its own argument.
+On reflection. Hm. I'll share that much.
+Hm. You've earned that answer.
+Hm. You've reasoned your way to an answer. Here.
+On reflection. Very well. That one question.
+Hm. Very well. That one question.
+Indeed. You've reasoned your way to an answer. Here.
+Hm. Fine. Knowledge sought earnestly should be given.
+
+[Retry:Accept:Happy:Arch:Sage]
+Hm! Very well. That one question.
+Ha. You've reasoned your way to an answer. Here.
+Hm! Very well. Persistence is its own argument.
+Ha. Fine. Knowledge sought earnestly should be given.
+Ha. Very well. Persistence is its own argument.
+Ha. All right. Consider it carefully.
+Well argued. You've earned that answer.
+Well argued. Very well. Persistence is its own argument.
+Well argued. All right. Consider it carefully.
+Hm! Hm. I'll share that much.
+Hm! All right. Consider it carefully.
+Ha. You've earned that answer.
+Well argued. You've reasoned your way to an answer. Here.
+Well argued. Very well. That one question.
+Well argued. Fine. Knowledge sought earnestly should be given.
+Ha. Very well. That one question.
+Hm! You've reasoned your way to an answer. Here.
+Well argued. Hm. I'll share that much.
+Ha. Hm. I'll share that much.
+Hm! Fine. Knowledge sought earnestly should be given.
+
+[Retry:Refuse:Angry:Arch:Sage]
+Hm. Some answers do more harm than good. No.
+Hm. That is not for sharing.
+Hmph. No. Seek it elsewhere, if you must.
+Patience. That is not for sharing.
+Patience. My silence is deliberate.
+Hm. No. Seek it elsewhere, if you must.
+Hmph. No. Reflect on why I won't say.
+Patience. Some answers do more harm than good. No.
+Hm. No. Wisdom is knowing what to keep.
+Hm. I have considered it. Still no.
+Hm. No. Reflect on why I won't say.
+Hmph. No. Wisdom is knowing what to keep.
+Patience. I have considered it. Still no.
+Hmph. Some answers do more harm than good. No.
+Hmph. My silence is deliberate.
+Hmph. That is not for sharing.
+Hm. My silence is deliberate.
+Patience. No. Reflect on why I won't say.
+Patience. No. Wisdom is knowing what to keep.
+Hmph. I have considered it. Still no.
+
+[Retry:Refuse:Neutral:Arch:Sage]
+Hm. No. Reflect on why I won't say.
+On reflection. My silence is deliberate.
+Hm. My silence is deliberate.
+On reflection. I have considered it. Still no.
+Indeed. No. Wisdom is knowing what to keep.
+Indeed. No. Reflect on why I won't say.
+Indeed. I have considered it. Still no.
+Indeed. No. Seek it elsewhere, if you must.
+Indeed. Some answers do more harm than good. No.
+Indeed. That is not for sharing.
+Hm. That is not for sharing.
+On reflection. That is not for sharing.
+Hm. Some answers do more harm than good. No.
+On reflection. Some answers do more harm than good. No.
+Hm. No. Seek it elsewhere, if you must.
+On reflection. No. Reflect on why I won't say.
+On reflection. No. Seek it elsewhere, if you must.
+On reflection. No. Wisdom is knowing what to keep.
+Indeed. My silence is deliberate.
+Hm. I have considered it. Still no.
+
+[Retry:Refuse:Happy:Arch:Sage]
+Well argued. That is not for sharing.
+Hm! No. Wisdom is knowing what to keep.
+Well argued. No. Reflect on why I won't say.
+Ha. No. Seek it elsewhere, if you must.
+Well argued. No. Seek it elsewhere, if you must.
+Hm! I have considered it. Still no.
+Ha. No. Reflect on why I won't say.
+Well argued. I have considered it. Still no.
+Well argued. No. Wisdom is knowing what to keep.
+Hm! No. Reflect on why I won't say.
+Ha. That is not for sharing.
+Well argued. My silence is deliberate.
+Ha. No. Wisdom is knowing what to keep.
+Hm! That is not for sharing.
+Ha. Some answers do more harm than good. No.
+Well argued. Some answers do more harm than good. No.
+Ha. I have considered it. Still no.
+Hm! No. Seek it elsewhere, if you must.
+Hm! Some answers do more harm than good. No.
+Hm! My silence is deliberate.
+
+# ===== Race variants for retry and demand (branch) =====
+
+[Retry:Accept:Angry:Race:Khajiit]
+Fine. This one will answer, but only that.
+You are a stubborn one. This one tells you.
+Hrr. Very well, this one answers.
+
+[Retry:Accept:Neutral:Race:Khajiit]
+This one will tell you, since you ask again.
+Khajiit sees you will not let it go. Here.
+Very well. This one answers that.
+
+[Retry:Accept:Happy:Race:Khajiit]
+Ah, you charm this one. Here is your answer.
+For a friend, this one will say it.
+This one likes your persistence. Listen.
+
+[Retry:Refuse:Angry:Race:Khajiit]
+No. This one has said no.
+Ask again and this one's claws come out. No.
+This one keeps its secrets. No.
+
+[Retry:Refuse:Neutral:Race:Khajiit]
+This one would rather not say.
+No. Some things Khajiit keeps.
+This one's answer has not changed.
+
+[Retry:Refuse:Happy:Race:Khajiit]
+Ha. Not even for you, this one is sorry.
+This one smiles, but still says no.
+No, friend. This one keeps that one.
+
+[Demand:Fee:Race:Khajiit]
+This one saw those eyes. %gold, now.
+Looking costs, and this one is owed %gold.
+Khajiit does not give a show for free. %gold.
+
+[Demand:Fine:Race:Khajiit]
+The law says %gold. This one will have it.
+%gold, by the guard's word. This one is waiting.
+This one fines you %gold. Pay.
+
+[Retry:Accept:Angry:Race:Argonian]
+Fine. I will answer that, and nothing more.
+You are like a leech. I will tell you.
+Very well. That one answer.
+
+[Retry:Accept:Neutral:Race:Argonian]
+I will answer, since you ask again.
+As the water wears the stone. Here is your answer.
+Very well. Listen.
+
+[Retry:Accept:Happy:Race:Argonian]
+You are patient. I will tell you.
+For you, I will answer.
+Good persistence. Here.
+
+[Retry:Refuse:Angry:Race:Argonian]
+No. I do not say twice what I will not say once.
+Ask again and I will stop listening. No.
+No.
+
+[Retry:Refuse:Neutral:Race:Argonian]
+I would rather not say.
+That stays beneath the water. No.
+My answer is the same.
+
+[Retry:Refuse:Happy:Race:Argonian]
+No, friend. Not that one.
+I am sorry. Still no.
+Some things the marsh keeps. No.
+
+[Demand:Fee:Race:Argonian]
+Your eyes took something. %gold pays for it.
+You stared. Now you owe %gold.
+%gold, for the looking. I am waiting.
+
+[Demand:Fine:Race:Argonian]
+The law asks %gold. I will have it.
+%gold. That is the fine.
+Pay the %gold the law asks.
+
+[Retry:Accept:Angry:Race:Nord]
+Fine! Have your answer, and stop pestering me.
+By the gods, you're stubborn. Here.
+All right. Just that one.
+
+[Retry:Accept:Neutral:Race:Nord]
+Ha, you don't give up. I'll tell you.
+Fair enough. Here it is.
+All right, you've earned it.
+
+[Retry:Accept:Happy:Race:Nord]
+Ha! I like your spirit. Here's your answer.
+Stubborn as a Nord. Fine, I'll tell you.
+All right, friend. Listen.
+
+[Retry:Refuse:Angry:Race:Nord]
+No, and ask again at your peril.
+I said no. A Nord's word stands.
+No.
+
+[Retry:Refuse:Neutral:Race:Nord]
+My answer stands.
+No. Leave it.
+Not that one.
+
+[Retry:Refuse:Happy:Race:Nord]
+Ha, no. Ask me something else.
+Not even over mead. No.
+Still no, friend.
+
+[Demand:Fee:Race:Nord]
+You stared like a starving wolf. %gold.
+That look costs %gold. Pay up.
+%gold, or we settle it another way.
+
+[Demand:Fine:Race:Nord]
+The fine is %gold. Pay it like an honest soul.
+%gold. Pay, and no whining.
+You owe the law %gold.
+
+[Retry:Accept:Angry:Race:DarkElf]
+Fine. Take your answer and be quiet.
+Persistent outlander. Very well.
+Hmph. That one, and no more.
+
+[Retry:Accept:Neutral:Race:DarkElf]
+Very well. I'll answer that.
+You are relentless. Here.
+Fine. Listen closely.
+
+[Retry:Accept:Happy:Race:DarkElf]
+Hm. You've earned that much.
+Very well. For you.
+All right. Here it is.
+
+[Retry:Refuse:Angry:Race:DarkElf]
+No. Do not ask again.
+Pressing a Dunmer is unwise. No.
+No.
+
+[Retry:Refuse:Neutral:Race:DarkElf]
+I will not say.
+My answer stands.
+No. Leave it.
+
+[Retry:Refuse:Happy:Race:DarkElf]
+No, but I admire the effort.
+Still no.
+Not that one.
+
+[Demand:Fee:Race:DarkElf]
+Those eyes cost %gold, outlander.
+You looked. Now you pay %gold.
+%gold. I do not haggle over insults.
+
+[Demand:Fine:Race:DarkElf]
+%gold. The law is plain.
+Pay the %gold fine.
+The fine is %gold. Now.
+
+[Retry:Accept:Angry:Race:HighElf]
+How tiresome. Very well, I'll answer.
+Fine. If it will silence you.
+You may have that answer. Only that.
+
+[Retry:Accept:Neutral:Race:HighElf]
+Very well. I'll indulge you.
+Persistence. How quaint. Here.
+Fine. Listen carefully.
+
+[Retry:Accept:Happy:Race:HighElf]
+Very well. You've been tolerable.
+I'll grant you that answer.
+Hm. You've earned that.
+
+[Retry:Refuse:Angry:Race:HighElf]
+No. Asking twice is beneath you, and me.
+I will not repeat myself. No.
+No.
+
+[Retry:Refuse:Neutral:Race:HighElf]
+My answer has not changed.
+No.
+That is not for you.
+
+[Retry:Refuse:Happy:Race:HighElf]
+No, though you ask nicely.
+Still no.
+Not that one, I'm afraid.
+
+[Demand:Fee:Race:HighElf]
+Gawking costs %gold. Even you can afford that.
+%gold, for your lack of refinement.
+You stared. %gold settles it.
+
+[Demand:Fine:Race:HighElf]
+The fine is %gold. Pay it.
+%gold. The law is not optional.
+Pay the %gold, promptly.
+
+[Retry:Accept:Angry:Race:WoodElf]
+Fine, fine. Here's your answer.
+You're like a burr. All right.
+Just that one, then.
+
+[Retry:Accept:Neutral:Race:WoodElf]
+All right, I'll tell you.
+You don't let go, do you? Here.
+Fine. Listen.
+
+[Retry:Accept:Happy:Race:WoodElf]
+Ha! All right, here it is.
+You're persistent. I like that. Here.
+For you, sure.
+
+[Retry:Refuse:Angry:Race:WoodElf]
+No. Stop asking.
+Not a chance.
+No.
+
+[Retry:Refuse:Neutral:Race:WoodElf]
+I'd rather not.
+No. Leave it.
+Not that.
+
+[Retry:Refuse:Happy:Race:WoodElf]
+Ha, no.
+Not that one, friend.
+Still no.
+
+[Demand:Fee:Race:WoodElf]
+You looked, now you pay. %gold.
+%gold for the staring.
+That'll be %gold.
+
+[Demand:Fine:Race:WoodElf]
+%gold, by law.
+The fine is %gold.
+Pay the %gold.
+
+[Retry:Accept:Angry:Race:Redguard]
+Fine. You've pushed enough. Here.
+Very well, but that's all.
+Take your answer and be done.
+
+[Retry:Accept:Neutral:Race:Redguard]
+Very well. I'll tell you.
+You're persistent. Here it is.
+Fine. That one.
+
+[Retry:Accept:Happy:Race:Redguard]
+Ha. Well pressed. Here it is.
+All right, friend.
+You've earned it. Listen.
+
+[Retry:Refuse:Angry:Race:Redguard]
+No. My word holds.
+Push me again and you'll regret it. No.
+No.
+
+[Retry:Refuse:Neutral:Race:Redguard]
+My answer stands.
+No.
+Not that one.
+
+[Retry:Refuse:Happy:Race:Redguard]
+No, but well tried.
+Still no, friend.
+Not that.
+
+[Demand:Fee:Race:Redguard]
+Your eyes owe me %gold.
+%gold. Pay it.
+That stare costs %gold.
+
+[Demand:Fine:Race:Redguard]
+The fine is %gold.
+%gold, and we're done.
+Pay %gold to the law.
+
+[Retry:Accept:Angry:Race:Breton]
+Oh, very well. Here.
+Fine. If you insist.
+Just that one, then.
+
+[Retry:Accept:Neutral:Race:Breton]
+Very well, I'll answer that.
+You are persistent. Here.
+All right. Listen.
+
+[Retry:Accept:Happy:Race:Breton]
+Oh, all right! Here.
+For you, I'll answer.
+How could I refuse? Here.
+
+[Retry:Refuse:Angry:Race:Breton]
+No. Do stop asking.
+Certainly not.
+No.
+
+[Retry:Refuse:Neutral:Race:Breton]
+I'd prefer not to say.
+No.
+Not that one.
+
+[Retry:Refuse:Happy:Race:Breton]
+No, I'm afraid.
+Still no, sweet.
+Not that.
+
+[Demand:Fee:Race:Breton]
+How rude. %gold, if you please.
+That look costs %gold.
+%gold for your manners.
+
+[Demand:Fine:Race:Breton]
+The fine is %gold.
+%gold, by law.
+Pay %gold, please.
+
+[Retry:Accept:Angry:Race:Orc]
+Fine. Take it and shut up.
+Stubborn. Like an Orc. Here.
+One answer. That's all.
+
+[Retry:Accept:Neutral:Race:Orc]
+All right. Here.
+You don't quit. Fine.
+I'll tell you.
+
+[Retry:Accept:Happy:Race:Orc]
+Ha. Strong will. Here.
+Good. You've earned it.
+All right.
+
+[Retry:Refuse:Angry:Race:Orc]
+No. Ask again and you'll regret it.
+No means no.
+No.
+
+[Retry:Refuse:Neutral:Race:Orc]
+No.
+I won't say.
+Not that.
+
+[Retry:Refuse:Happy:Race:Orc]
+Ha. No.
+Still no.
+Not that one.
+
+[Demand:Fee:Race:Orc]
+You stared. %gold.
+%gold. Now.
+Pay %gold for that.
+
+[Demand:Fine:Race:Orc]
+%gold. The law says so.
+Fine is %gold.
+Pay %gold.

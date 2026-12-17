@@ -321,6 +321,10 @@ namespace ConversationMode
                 Call("BribeAccept", () => Web.Sum("BribeAccept", c, 0f, Web.NoBuiltIn, bv, null, tone));
                 Call("BribeOffended", () => Web.Sum("BribeOffended", c, 0f, Web.NoBuiltIn, bv, null, tone));
                 Call("PryLimit", () => Web.Sum("PryLimit", c, 0f, Web.NoBuiltIn, null, null, tone));
+                Call("ServiceRefuseTone", () => Web.Sum("ServiceRefuseTone", c, 0f, Web.NoBuiltIn, null, null, tone));   // v0.52.0
+                foreach (int mood in new[] { -1, 0, 1 })
+                    Call("ServiceMood", () => Web.FirstWord("ServiceMood", c, "Neutral", null, tone, null, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Mood", mood } }));
+                Call("ToneVariant", () => KhajiitSpeech.Convert("I'm sorry, may I ask about my sword?"));
             }
             foreach (ContextualResponses.Kind k in Kinds)
             {

@@ -619,6 +619,13 @@
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
+                    "Name": "KhajiitSpeech",
+                    "Description": "A Khajiit player speaks of itself as \"this one\" in dialogue choices, like Khajiit NPCs do (\"this one is sorry\", \"may this one ask about...\")."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
                     "Name": "AskAboutThem",
                     "Description": "Extra Talk rows: who are you, what do you do here, which guild, what are you, what do you think of my race. Each NPC always gives the same answers; touchy questions need good disposition."
                 },
