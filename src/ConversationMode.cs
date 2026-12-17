@@ -285,7 +285,9 @@ namespace ConversationMode
 
         void WatchHitches(string what)
         {
-            if (!debugLog) return;   // v0.48.4: diagnostics only with the tester log on
+            // v0.53.1 (user: smooth, no lag): always watched, without the tester log. It only writes a line when a frame
+            // in the 3 s after opening/closing a talk is slow (over 70 ms, or the mod itself over 15 ms), so it costs nothing
+            // otherwise and the next Player.log shows where open/close time goes.
             hitchWhat = what;
             hitchFrom = Time.realtimeSinceStartup;
             hitchWatchUntil = hitchFrom + 3f;

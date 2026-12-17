@@ -49,3 +49,9 @@ known-good v0.51.3; merge only after a test run. No release tags from this branc
 - Skipped on purpose: Wealth/Afraid/Bored glance lines (the info panel rule since v0.23.3 is identity only, no
   "Seems"/mood lines; wiring them would break it). Room-rent title card: the nights step is already in the dialogue
   since 0.44; what is left needs an in-game look at which vanilla box still shows.
+
+## 0.53.1 (untested)
+- **Slow-frame log without the tester log.** In the 3 seconds after a talk opens or closes, any slow frame (over 70 ms,
+  or the mod itself over 15 ms) is written to Player.log with the mod's step times ("Slow frame ..."). Nothing is
+  written on smooth frames, so it costs nothing in normal play. Purpose: measure where open/close time goes before
+  moving per-NPC work to doors/transitions (user mantra: no save bloat, no lag).
