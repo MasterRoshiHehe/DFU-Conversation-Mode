@@ -5414,3 +5414,89 @@ Khajiit gives it back. Happy now?
 Here. This one is not foolish.
 Take your coin. This one yields.
 Gold back. Khajiit backs away.
+
+# v0.54.5 writer: hand-written Race:Khajiit sections (no first person)
+
+[Apology:Accept:Race:Khajiit]
+This one accepts. Let it pass.
+Very well. Khajiit forgives.
+Hrr. Fine. This one forgets it.
+This one hears you. All is forgiven.
+Good. This one holds no grudge.
+
+[Apology:Refuse:Race:Khajiit]
+No. This one does not forgive so easily.
+Words are cheap. This one is still angry.
+Khajiit does not accept this.
+No. This one remembers.
+Sorry is not enough for this one.
+
+[Bribe:Accept:Race:Khajiit]
+Ah, coin. This one likes coin.
+Gold speaks sweetly to this one. Agreed.
+This one accepts. A fine arrangement.
+Khajiit takes it. We understand each other.
+Yes, yes. This one is persuaded.
+
+[Bribe:Refuse:Race:Khajiit]
+This one is not for sale. Not for that.
+Keep your coin. This one is not interested.
+No. That is too little for this one.
+Hrr. No deal.
+This one does not take that.
+
+[Bribe:Offended:Race:Khajiit]
+You think this one can be bought? Insulting.
+How dare you wave coin at this one.
+Khajiit is not a street cat to be bought.
+Shameful. This one is offended.
+Put that away before this one bites.
+
+[Bribe:Name:Race:Khajiit]
+For this one? %gold.
+%gold, and this one is yours to ask.
+This one's price is %gold.
+%gold. Khajiit does not haggle today.
+Hmm. %gold sounds right to this one.
+
+[Bribe:Declined:Race:Khajiit]
+Then this one keeps its silence.
+Suit yourself. This one has other buyers.
+Your loss, walker.
+Too rich for you? Fine.
+Then we are done with that.
+
+[Intimidate:Success:Race:Khajiit]
+Easy, easy. This one yields.
+Hrr. Fine. This one does not want trouble.
+All right! This one hears you.
+Put the threat away. This one gives in.
+Fine. You frighten this one.
+
+[Intimidate:Fail:Race:Khajiit]
+This one is not afraid of you.
+Hah. Your threats are empty to this one.
+Khajiit has faced worse than you.
+This one does not scare so easily.
+Try harder, walker.
+
+[Intimidate:Brave:Race:Khajiit]
+This one's claws are sharper than your words.
+Threaten this one again and see what happens.
+Khajiit does not bow to threats.
+This one stands. Do your worst.
+You will regret that, walker.
+
+[Smooth:Success:Race:Khajiit]
+Hrr. Sweet words. This one forgives.
+You have a honeyed tongue. Very well.
+This one is charmed. Let it pass.
+Clever walker. This one likes you.
+Ah, you know how to speak to Khajiit. Fine.
+
+[Smooth:Fail:Race:Khajiit]
+Pretty words do not fool this one.
+This one has heard better.
+No. Khajiit is not so easily charmed.
+Your tongue is not as smooth as you think.
+Hrr. No.

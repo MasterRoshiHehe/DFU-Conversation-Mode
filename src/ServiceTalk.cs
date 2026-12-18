@@ -104,7 +104,7 @@ namespace ConversationMode
                     StaticNPC npc = npcF != null ? npcF.GetValue(popup) as StaticNPC : null;
                     if (npc != null && Services.HasCustomMerchantService(npc.Data.factionID)) return "Custom";
                     string m = v.ToString();
-                    return m == "Sell" ? "Buy" : m == "Banking" ? "Banking" : "Custom";
+                    return m == "Sell" ? "Sell" : m == "Banking" ? "Banking" : "Custom";
                 }
                 string n = v.ToString();
                 if (n == "BuySpellsMages") return "BuySpells";

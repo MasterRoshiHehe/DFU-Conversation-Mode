@@ -24369,15 +24369,15 @@ any news?
 
 [Menu:Ask:Where:Polite]
 this place?
-where we are?
+the place we're in?
 
 [Menu:Ask:Where:Normal]
 this place?
-this area?
+the place we're in?
 
 [Menu:Ask:Where:Blunt]
 this place?
-around here?
+this place we're in?
 
 [Menu:Ask:Polite:Arch:Innocent]
 If it's not too much trouble, would you tell me about...
@@ -53188,3 +53188,80 @@ Khajiit does not give a show for free. %gold.
 The law says %gold. This one will have it.
 %gold, by the guard's word. This one is waiting.
 This one fines you %gold. Pay.
+
+# v0.54.5 writer: hand-written Race:Khajiit sections (no first person)
+
+[Demand:Paid:Angry:Race:Khajiit]
+Good. Now keep your eyes to yourself.
+Paid. This one is still watching you.
+Fine. We are square, barely.
+
+[Demand:Paid:Neutral:Race:Khajiit]
+Paid. This one is satisfied.
+Good. Then we are square.
+This one thanks you. It is settled.
+
+[Demand:Paid:Happy:Race:Khajiit]
+Ah, thank you. All is well again.
+Paid, and forgiven. This one is happy.
+Good! This one forgets it already.
+
+[Demand:Haggle:Accept:Angry:Race:Khajiit]
+%gold, then. Do not push this one further.
+Fine. %gold. Pay it.
+%gold. This one is tired of you.
+
+[Demand:Haggle:Accept:Neutral:Race:Khajiit]
+%gold. This one accepts.
+Very well, %gold.
+%gold will do for this one.
+
+[Demand:Haggle:Accept:Happy:Race:Khajiit]
+Hah. %gold, then. You bargain like Khajiit.
+%gold. This one likes your nerve.
+Fine, friend. %gold.
+
+[Demand:Haggle:Refuse:Angry:Race:Khajiit]
+No. This one wants all of it.
+Every coin, or this one gets angrier.
+You will pay the full sum.
+
+[Demand:Haggle:Refuse:Neutral:Race:Khajiit]
+No. The full sum, walker.
+This one does not take less.
+The price stands.
+
+[Demand:Haggle:Refuse:Happy:Race:Khajiit]
+Nice try. The full sum, friend.
+Hah. No. All of it.
+This one is fond of you, but no. The full price.
+
+[Demand:Ignored:Angry:Race:Khajiit]
+Do not think this one has forgotten your debt.
+Changing the subject does not fool Khajiit.
+This one still waits for its coin.
+
+[Demand:Ignored:Neutral:Race:Khajiit]
+This one has not forgotten, walker.
+The debt is still there.
+We will come back to that coin.
+
+[Demand:Ignored:Happy:Race:Khajiit]
+Clever, but this one remembers.
+Hah. You still owe this one.
+This one's memory is long, friend.
+
+[Demand:Refused:Grudge:Angry:Race:Khajiit]
+This one will remember this.
+Khajiit does not forget a debt.
+Go, then. This one marks your face.
+
+[Demand:Refused:Grudge:Neutral:Race:Khajiit]
+This one will remember.
+Very well. Khajiit does not forget.
+Keep it. This one remembers you.
+
+[Demand:Refused:Grudge:Happy:Race:Khajiit]
+All right. But this one remembers.
+Shame. This one will not forget.
+Keep your coin. This one keeps the memory.

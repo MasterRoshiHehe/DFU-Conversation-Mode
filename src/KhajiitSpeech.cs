@@ -101,7 +101,7 @@ namespace ConversationMode
                     // I + adverbs + verb
                     int j = i + 1;
                     var between = new List<string>();
-                    while (j + 1 < t.Count && IsSpaceTok(t[j]) && IsWord(t[j + 1]) && Adverbs.Contains(t[j + 1]) && !(t[j + 1].Equals("do", StringComparison.OrdinalIgnoreCase) && j + 3 < t.Count && !IsWord(t[j + 3])))
+                    while (j + 1 < t.Count && IsSpaceTok(t[j]) && IsWord(t[j + 1]) && Adverbs.Contains(t[j + 1]) && !(t[j + 1].Equals("do", StringComparison.OrdinalIgnoreCase) && !(j + 3 < t.Count && IsSpaceTok(t[j + 2]) && IsWord(t[j + 3]))))
                     {
                         between.Add(t[j]); between.Add(t[j + 1]); j += 2;
                     }
@@ -154,6 +154,7 @@ namespace ConversationMode
         {
             string r;
             string lv = v.ToLowerInvariant();
+            if (lv.IndexOf('\'') >= 0) return v;   // v0.54.5: should've, could've ... never take -s
             if (Past.Contains(lv) && lv != "owe") return v;
             if (lv.EndsWith("ed") && lv.Length > 3) return v;
             if (Irregular.TryGetValue(v, out r)) return r;

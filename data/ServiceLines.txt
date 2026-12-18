@@ -9436,3 +9436,62 @@ the %item%price.
 the %item%price, and quickly.
 the %item%price, that's all.
 the %item%price, now.
+
+# v0.54.5 writer: hand-written Race:Khajiit sections (no first person)
+
+[Service:Reply:Angry:Race:Khajiit]
+Fine. This one will do it.
+Hrr. Very well. Quickly, then.
+This one does it, but does not enjoy it.
+Fine. Do not make this one wait.
+Very well. Then we are done.
+
+[Service:Reply:Neutral:Race:Khajiit]
+Of course. This one can do that.
+Yes, yes. Let this one see.
+This one is happy to help.
+Very well. Khajiit will see to it.
+Certainly, walker.
+
+[Service:Reply:Happy:Race:Khajiit]
+Of course, friend! This one is glad to help.
+Ah, gladly! Khajiit is at your service.
+Yes! Let this one take care of it.
+For you? Anything this one can do.
+Wonderful. This one will see to it at once.
+
+[Service:Refuse:Angry:Race:Khajiit]
+No. This one does no business with you today.
+This one is not serving you today. Go find another.
+Not today. This one's patience is gone.
+No service today. Khajiit has said so.
+You get nothing from this one today.
+
+[Service:Refuse:Neutral:Race:Khajiit]
+This one will not serve you today.
+Not today, walker. Perhaps tomorrow.
+No service today. This one is sorry.
+This one would rather not, today.
+Today, no. Ask this one again tomorrow.
+
+[Service:Refuse:Happy:Race:Khajiit]
+This one likes you, but no service today.
+Not today, friend. Tomorrow, perhaps.
+Ah, this one is sorry. No service today.
+Today is not the day. Come back tomorrow, yes?
+This one cannot today. No hard feelings.
+
+[Service:NoGold:Angry:Race:Khajiit]
+No coin? Then this one has nothing for you.
+Your purse is empty. So is this one's patience.
+Come back with gold, or do not come back.
+
+[Service:NoGold:Neutral:Race:Khajiit]
+You do not have enough coin, walker.
+This one needs more gold than that.
+Your purse is too light, friend.
+
+[Service:NoGold:Happy:Race:Khajiit]
+Ah, not enough coin. This one is sorry.
+Too little gold, friend. Come back when your purse is fuller.
+This one would help, but the coin is short.

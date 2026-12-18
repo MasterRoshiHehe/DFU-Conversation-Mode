@@ -2,6 +2,10 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.54.5 (2026-12-18)
+- Fix: shops offered "show me your wares" but the game's shop button only sells your things (buying is from the shelves). The row now says you want to sell.
+- Khajiit speech converter: "I do what I do" and "should've" fixed. Writer: 36 hand-written Race:Khajiit sections (services, Second chances, demands), Ask "Where" rows reworded ("the place we're in?"), 90 lowercase sentence starts fixed in the exposed lines.
+
 ## 0.54.4 (2026-12-18)
 - Fix: buying food and drink at the tavern did nothing. A list answered in the conversation was never set up by the game, so picking an item never reached the tavern; windows are now set up before they are answered.
 - Fix: Order Service's armourer order list and its "Sound good?" box stayed vanilla. When a service closes the conversation itself, its next list/box is now answered in a reopened conversation.
