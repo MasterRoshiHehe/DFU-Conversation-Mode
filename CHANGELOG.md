@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.59.7 (2026-12-18)
+- Zoom switch keeps the same view on the new portrait (no ease back to fit, which read as "zooms out, then in again").
+
 ## 0.59.6 (2026-12-18)
 - Vignette: no longer drawn into the portrait picture (the portrait camera also drew it, so it sat in front of the portrait); own quad from this frame's camera, so it no longer lags.
 

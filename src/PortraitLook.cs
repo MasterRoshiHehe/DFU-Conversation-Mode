@@ -363,7 +363,6 @@ namespace ConversationMode
         {
             switchT += Time.unscaledDeltaTime;
             SocialContext c = Social.Current;
-            float dur = Mathf.Max(0.05f, c != null ? Web.Sum("LookSwitchTime", c, 0f, 0.45f) : 0.45f);
             if (switchT < SwitchHold)
             {
                 // The new framing and picture settle (Dynamic Portraits hands over the new frames a frame late).
@@ -371,12 +370,10 @@ namespace ConversationMode
                 switchFromZ = lookZ; switchFromX = lookOffX; switchFromY = lookOffY;
                 return;
             }
-            float f = Mathf.Clamp01((switchT - SwitchHold) / dur);
-            float e = f * f * (3f - 2f * f);
-            lookZ = Mathf.Lerp(switchFromZ, 1f, e);
-            lookOffX = Mathf.Lerp(switchFromX, 0f, e);
-            lookOffY = Mathf.Lerp(switchFromY, 0f, e);
-            if (f >= 1f) EndSwitchAnim();
+            // v0.59.7 (user: after a switch the view zoomed out and then back in): the new portrait keeps the same
+            // view of the NPC (the user's original ask: "zoomed in at the same amount"); no ease back to fit.
+            ShowSpriteBox(switchToLower, switchBox);
+            EndSwitchAnim();
         }
 
         void EndSwitchAnim()
