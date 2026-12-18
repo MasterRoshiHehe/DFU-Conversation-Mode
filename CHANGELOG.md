@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.59.1 (2026-12-18)
+- Zoom switch crossfades: the old picture is pinned, wrong frames are held back until the new portrait is ready, then the old one fades out over 0.35 s.
+
 ## 0.59.0 (2026-12-18)
 - Box backgrounds placed with the panel's own scale and margins (0.58.9 drew stray black boxes and lines); empty rows don't count; one log line per box.
 
