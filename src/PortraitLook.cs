@@ -73,11 +73,27 @@ namespace ConversationMode
             return new Vector2(x, y);
         }
 
+        // v0.57.1 (user): the view never leaves the portrait. Where what the screen shows is smaller than the portrait,
+        // it stays inside the portrait; where it is larger (zoomed out, small portrait), the portrait stays fully in view.
         void ClampLook()
         {
-            float lim = (lookZ - 1f) + 0.5f;
-            lookOffX = Mathf.Clamp(lookOffX, -lim, lim);
-            lookOffY = Mathf.Clamp(lookOffY, -lim, lim);
+            ConversationLayout lay = CurrentLayout();
+            Rect r = lay != null ? lay.PortraitScreenRect() : new Rect(), v = ViewRect();
+            if (r.width < 2f || r.height < 2f || v.width < 2f || v.height < 2f)
+            {
+                float lim = (lookZ - 1f) + 0.5f;
+                lookOffX = Mathf.Clamp(lookOffX, -lim, lim);
+                lookOffY = Mathf.Clamp(lookOffY, -lim, lim);
+                return;
+            }
+            float z = lookZ;
+            float a = z * (1f - 2f * (r.x - v.x) / v.width) - 1f;
+            float b = 1f - z * (2f * (r.xMax - v.x) / v.width - 1f);
+            lookOffX = Mathf.Clamp(lookOffX, Mathf.Min(a, b), Mathf.Max(a, b));
+            float p = 1f - 2f * (r.y - v.y) / v.height, q = 2f * (r.yMax - v.y) / v.height;
+            float c = 1f - z * p;
+            float d = -1f - z * (1f - q);
+            lookOffY = Mathf.Clamp(lookOffY, Mathf.Min(c, d), Mathf.Max(c, d));
         }
 
         void TickPortraitLook()

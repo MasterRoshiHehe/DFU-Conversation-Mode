@@ -696,6 +696,9 @@ namespace ConversationMode
         public static bool ModeStripOn = true;
         public static bool ViewMode { get; private set; }
         Button btnModeTalk, btnModeView, btnModeInteract;
+        static float ModeBoxH { get { return Mathf.Max(5f, Mathf.Round(6f * FontSize)); } }
+        static float ModeBoxW { get { return ModeBoxH + 3f; } }
+        const float ModeY = 4.5f;
         Panel modeMark;
         readonly Dictionary<BaseScreenComponent, bool> viewSnapshot = new Dictionary<BaseScreenComponent, bool>();
 
@@ -714,12 +717,13 @@ namespace ConversationMode
             Button b;
             if (t != null)
             {
-                w = Mathf.Round(h * t.width / Mathf.Max(1f, t.height));
+                // v0.57.1 (user): one small box per icon, the icon fitted inside it, on the Tone label's line
+                w = ModeBoxW;
                 b = new Button();
-                b.Position = new Vector2(x, 4);
+                b.Position = new Vector2(x, ModeY);
                 b.Size = new Vector2(w, h);
                 b.BackgroundTexture = t;
-                b.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
+                b.BackgroundTextureLayout = BackgroundLayout.ScaleToFit;
                 b.ToolTipText = fallback;
                 b.OnMouseClick += (s, p) => { UiClick(); onClick(); };
                 buttonActs[b] = onClick;
@@ -727,7 +731,7 @@ namespace ConversationMode
             }
             else
             {
-                b = OwnButton(fallback, x, 4, 0, onClick);
+                b = OwnButton(fallback, x, ModeY, 0, onClick);
                 w = b.Size.x;
             }
             AnchorLeft(b);
@@ -736,13 +740,15 @@ namespace ConversationMode
 
         void BuildModeStrip()
         {
-            float x = ToneX + ToneW + 10f, h = 10f, w;
-            btnModeTalk = ModeButton("classic-talk", "Talk", x, h, () => SetViewMode(false), out w); x += w + 5f;
-            btnModeView = ModeButton("classic-info", "View", x, h, () => SetViewMode(!ViewMode), out w); x += w + 5f;
+            // Right next to the Tone label, on its line, all the same size (about the label's letter height).
+            float h = ModeBoxH, w;
+            float x = ToneX + (toneHeader != null ? toneHeader.TextWidth : 18f) + 5f;
+            btnModeTalk = ModeButton("classic-talk", "Talk", x, h, () => SetViewMode(false), out w); x += w + 3f;
+            btnModeView = ModeButton("classic-info", "View", x, h, () => SetViewMode(!ViewMode), out w); x += w + 3f;
             btnModeInteract = ModeButton("classic-grab", "Interact", x, h, () => { }, out w);
             modeMark = new Panel();
             modeMark.BackgroundColor = ColHeader;
-            modeMark.Size = new Vector2(8f, 1f);
+            modeMark.Size = new Vector2(ModeBoxW - 4f, 0.5f);
             Add(modeMark);
             AnchorLeft(modeMark);
         }
@@ -800,7 +806,7 @@ namespace ConversationMode
             btnModeInteract.Enabled = show && AnyInteractAct();
             Button cur = ViewMode ? btnModeView : btnModeTalk;
             modeMark.Enabled = show;
-            modeMark.Position = new Vector2(cur.Position.x + (cur.Size.x - 8f) * 0.5f, cur.Position.y + cur.Size.y + 1f);
+            modeMark.Position = new Vector2(cur.Position.x + 2f, cur.Position.y + cur.Size.y + 0.5f);
             if (!ViewMode) return;
             foreach (BaseScreenComponent c in mainPanel.Components)
                 if (c != null && !KeepWhileTalking(c) && !IsStrip(c))

@@ -2,6 +2,10 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.57.1 (2026-12-18)
+- Talk/View icons: one small box each (about the Tone label's letter height), right next to the Tone label on its line.
+- Portrait look: panning and zooming never leave the portrait's area (a view smaller than the portrait stays inside it; a portrait smaller than the view stays fully on screen).
+
 ## 0.57.0 (2026-12-18)
 - Interaction buttons (user spec research/interaction-buttons-spec.md): Talk / View / Interact icons at the top, right of the tone buttons, using the game's classic interaction-mode icons (talk bubble, eye, hand). View hides every menu (portrait, subtitles, notices and disposition stay) so the look controls have the whole screen; Talk brings the menus back; a quest offer returns to Talk; every conversation starts in Talk. Interact stays hidden until its first physical act exists. Setting Window > InteractionButtons (on).
 
