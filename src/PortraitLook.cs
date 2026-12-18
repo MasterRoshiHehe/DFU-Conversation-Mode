@@ -325,13 +325,7 @@ namespace ConversationMode
 
             Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (fit {1:0.00}), smooth transition.", toLower ? "Lower" : "Upper", cover));
             QueueLookDiag();
-            // v0.59.1 (user: the picture swap still flickers): crossfade. The picture shown now is pinned in place,
-            // frames of the wrong portrait are held back until the new one is ready, then the pinned copy fades out.
-            InWorldPortrait.PinLive();
-            InWorldPortrait.PinnedAlpha = 1f;
-            InWorldPortrait.ExpectUpper(1.5f);
-            InWorldPortrait.ExpectLowerPicture = toLower;
-            switchFadeT = -1f; switchWaitT = 0f;
+            InWorldPortrait.SnapshotFade(c != null ? Web.Sum("LookSwitchFade", c, 0f, 0.3f) : 0.3f);   // v0.59.3 (user): one quick fade of the whole picture
             SocialDp.SetLower(toLower);
             { ConversationLayout lyE = CurrentLayout(); if (lyE != null) lyE.ResetEdges(); }   // v0.58.5 (user: Upper stuck at the Lower zoom): each picture is fitted afresh
             ConversationLayout.PortraitIsLower = toLower;
@@ -356,41 +350,8 @@ namespace ConversationMode
             return true;
         }
 
-        float switchFadeT = -1f, switchWaitT;
-        const float SwitchFade = 0.35f, SwitchWaitMax = 0.6f;
-
-        // Returns true while the crossfade is still running.
-        bool TickSwitchFade()
-        {
-            if (!InWorldPortrait.HasPinned) return false;
-            float dt = Time.unscaledDeltaTime;
-            if (switchFadeT < 0f)
-            {
-                switchWaitT += dt;
-                if (!InWorldPortrait.UpperReady && switchWaitT < SwitchWaitMax) return true;   // new picture not in yet
-                switchFadeT = 0f;
-                InWorldPortrait.ExpectUpper(0f);
-            }
-            switchFadeT += dt;
-            float f = Mathf.Clamp01(switchFadeT / SwitchFade);
-            InWorldPortrait.PinnedAlpha = 1f - f * f * (3f - 2f * f);
-            if (f < 1f) return true;
-            EndSwitchFade();
-            return false;
-        }
-
-        void EndSwitchFade()
-        {
-            if (!InWorldPortrait.HasPinned && switchFadeT < 0f) return;
-            InWorldPortrait.ClearPinned();
-            InWorldPortrait.PinnedAlpha = 1f;
-            InWorldPortrait.ExpectUpper(0f);
-            switchFadeT = -1f;
-        }
-
         void TickSwitchAnim()
         {
-            bool fading = TickSwitchFade();
             switchT += Time.unscaledDeltaTime;
             SocialContext c = Social.Current;
             float dur = Mathf.Max(0.05f, c != null ? Web.Sum("LookSwitchTime", c, 0f, 0.45f) : 0.45f);
@@ -406,14 +367,13 @@ namespace ConversationMode
             lookZ = Mathf.Lerp(switchFromZ, 1f, e);
             lookOffX = Mathf.Lerp(switchFromX, 0f, e);
             lookOffY = Mathf.Lerp(switchFromY, 0f, e);
-            if (f >= 1f && !fading) EndSwitchAnim();
+            if (f >= 1f) EndSwitchAnim();
         }
 
         void EndSwitchAnim()
         {
             if (switchT < 0f) return;
             switchT = -1f;
-            if (!EyesUpBusy) EndSwitchFade();
         }
 
         static string LookRule(Func<EyesUpHere, string> f)

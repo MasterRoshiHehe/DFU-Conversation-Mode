@@ -2,6 +2,11 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.59.3 (2026-12-18)
+- Vignette rebuilt on the portrait composite itself (same mesh, layer and timing, queue 3999); on by default again.
+- Box backgrounds off by default.
+- Zoom switch: the 0.59.1 pinned-quad crossfade is gone; instead the whole picture is snapshotted and faded out as one image over [Sum:LookSwitchFade] 0.3 s.
+
 ## 0.59.2 (2026-12-18)
 - Portrait look respects the portrait's anchor: a left/right (or top/bottom) anchored portrait never pans away from its anchored edge.
 

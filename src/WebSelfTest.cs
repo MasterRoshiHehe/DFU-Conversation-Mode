@@ -341,6 +341,7 @@ namespace ConversationMode
                 Call("LookSwitchCover", () => Web.Sum("LookSwitchCover", c, 0f, Web.NoBuiltIn));
                 Call("LookSwitchFit", () => Web.Sum("LookSwitchFit", c, 0f, Web.NoBuiltIn));   // v0.58.0
                 Call("LookSwitchSize", () => Web.Sum("LookSwitchSize", c, 0f, Web.NoBuiltIn));   // v0.58.4
+                Call("LookSwitchFade", () => Web.Sum("LookSwitchFade", c, 0f, Web.NoBuiltIn));   // v0.59.3
                 Call("SpaceCatch", () => Web.Sum("SpaceCatch", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2.5f }, { "CloseSeconds", 12f }, { "Strikes", 1f } }));
                 Call("SpaceReaction", () => Web.FirstWord("SpaceReaction", c, "Notice", null, -1, null, new Dictionary<string, float> { { "Strikes", 2f } }));
                 Call("SpaceMood", () => Web.FirstWord("SpaceMood", c, "Neutral"));

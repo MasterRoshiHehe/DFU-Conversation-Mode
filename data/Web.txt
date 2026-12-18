@@ -1765,6 +1765,12 @@ Max = 3
 [Sum:LookSwitchTime]
 True = 0.45
 
+# v0.59.3 (user): the zoom switch fades the old picture out as one image over [Sum:LookSwitchFade] seconds.
+[Sum:LookSwitchFade]
+True = 0.3
+Min = 0.05
+Max = 2
+
 # ================= v0.58.0: personal space (user, research/personal-space-spec.md) =================
 # Zooming in on ANY portrait = leaning in. From [Sum:SpaceZoomStart] the NPC may notice how close the player is, one
 # check every [Sum:SpaceCheckEvery] seconds held close at [Sum:SpaceCatch]. Own numbers: Zoom, CloseSeconds (seconds held

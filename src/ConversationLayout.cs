@@ -244,7 +244,7 @@ namespace ConversationMode
         // With no conversation open (or Window > MetaFeed off) the line goes to the game's HUD text instead.
         public static bool MetaFeedOn = true;   // Window > MetaFeed
         // v0.58.9 (tester idea, user's fallback for the vignette): darkened see-through boxes behind each block of text.
-        public static bool BoxBacks = true;       // Window > BoxBackgrounds
+        public static bool BoxBacks = false;       // Window > BoxBackgrounds
         public static float BoxBackAlpha = 0.45f; // Window > BoxBackgroundStrength
         readonly List<Panel> boxBacks = new List<Panel>();
         readonly bool[] boxLogged = new bool[7];

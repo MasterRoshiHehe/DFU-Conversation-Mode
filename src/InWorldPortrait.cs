@@ -255,6 +255,87 @@ namespace ConversationMode
         // transparents and before the camera's image effects.
         static GameObject screenGo, depthGo;
         static MeshRenderer screenMr, depthMr;
+        // v0.59.3: vignette and switch-fade quads ride on the composite's mesh (see Vignette.cs).
+        static GameObject vigGo, snapGo;
+        static MeshRenderer vigMr, snapMr;
+        static Material vigMat, snapMat;
+        static RenderTexture snapRt;
+        static float snapAlpha, snapFadeTime = 0.25f;
+        static int snapTickFrame = -1;
+
+        // v0.59.3 (user: "just have it be a quickish fade between the two"): a copy of the whole portrait picture as
+        // it is now, laid over the screen and faded out as one image while the new portrait takes over underneath.
+        public static void SnapshotFade(float seconds)
+        {
+            if (rt == null || !rt.IsCreated()) return;
+            if (snapRt == null || snapRt.width != rt.width || snapRt.height != rt.height)
+            {
+                if (snapRt != null) { snapRt.Release(); UnityEngine.Object.Destroy(snapRt); }
+                snapRt = new RenderTexture(rt.width, rt.height, 0, rt.format);
+                snapRt.name = "ConversationMode Switch Snapshot";
+            }
+            Graphics.Blit(rt, snapRt);
+            snapAlpha = 1f;
+            snapFadeTime = Mathf.Max(0.05f, seconds);
+        }
+
+        static MeshRenderer ScreenLayer(ref GameObject go, ref Material mat, string name, int queue)
+        {
+            if (go == null)
+            {
+                go = new GameObject(name);
+                UnityEngine.Object.DontDestroyOnLoad(go);
+                go.AddComponent<MeshFilter>();
+                MeshRenderer r = go.AddComponent<MeshRenderer>();
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.receiveShadows = false;
+            }
+            if (mat == null)
+            {
+                mat = new Material(compositeShader);
+                mat.renderQueue = queue;
+            }
+            go.GetComponent<MeshFilter>().sharedMesh = screenMesh;
+            go.layer = screenGo.layer;
+            MeshRenderer mr = go.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            return mr;
+        }
+
+        static void UpdateScreenLayers(bool on)
+        {
+            if (!on || screenGo == null || screenMesh == null || compositeShader == null)
+            {
+                if (vigMr != null) vigMr.enabled = false;
+                if (snapMr != null) snapMr.enabled = false;
+                return;
+            }
+            float va = Vignette.Alpha;
+            vigMr = ScreenLayer(ref vigGo, ref vigMat, "ConversationMode Vignette", 3999);
+            if (va > 0.001f)
+            {
+                vigMat.mainTexture = Vignette.Texture;
+                vigMat.color = new Color(1f, 1f, 1f, va);
+                vigMr.enabled = true;
+                Vignette.LogDrawn(vigGo.layer, vigMat.renderQueue);
+            }
+            else vigMr.enabled = false;
+
+            if (snapTickFrame != Time.frameCount)
+            {
+                snapTickFrame = Time.frameCount;
+                if (snapAlpha > 0f) snapAlpha = Mathf.Max(0f, snapAlpha - Time.unscaledDeltaTime / snapFadeTime);
+            }
+            snapMr = ScreenLayer(ref snapGo, ref snapMat, "ConversationMode Switch Fade", 4001);
+            if (snapAlpha > 0.001f && snapRt != null)
+            {
+                float k = snapAlpha * snapAlpha * (3f - 2f * snapAlpha);
+                snapMat.mainTexture = snapRt;
+                snapMat.color = new Color(1f, 1f, 1f, k);
+                snapMr.enabled = true;
+            }
+            else snapMr.enabled = false;
+        }
         static Material depthMat;
         static Mesh screenMesh;
         static readonly Vector3[] screenVerts = new Vector3[4];
@@ -264,6 +345,7 @@ namespace ConversationMode
         {
             if (!on || main == null || rt == null || compositeShader == null)
             {
+                UpdateScreenLayers(false);
                 if (screenMr != null)
                     screenMr.enabled = false;
                 if (depthMr != null)
@@ -321,6 +403,7 @@ namespace ConversationMode
             screenMesh.triangles = tris;
             screenMesh.RecalculateBounds();
             screenMr.enabled = true;
+            UpdateScreenLayers(true);
 
             // v0.11.17: the composite quad writes no depth, so effects that read the depth buffer (light halos,
             // Visual Overhaul's ambient occlusion / fog / edges) still saw the room behind the portrait and showed
@@ -390,6 +473,9 @@ namespace ConversationMode
                 if (depthGo != null) UnityEngine.Object.Destroy(depthGo);
                 if (screenMesh != null) UnityEngine.Object.Destroy(screenMesh);
                 screenGo = depthGo = null; screenMr = depthMr = null; screenMesh = null;
+                if (vigGo != null) UnityEngine.Object.Destroy(vigGo);
+                if (snapGo != null) UnityEngine.Object.Destroy(snapGo);
+                vigGo = snapGo = null; vigMr = snapMr = null; snapAlpha = 0f;
                 if (compositeMat != null) UnityEngine.Object.Destroy(compositeMat);
                 if (depthMat != null) UnityEngine.Object.Destroy(depthMat);
                 compositeMat = depthMat = null;
@@ -738,6 +824,7 @@ namespace ConversationMode
                     SwapMaterials(true);
                     portraitCam.clearFlags = CameraClearFlags.SolidColor;
                     portraitCam.Render();
+
                     SwapMaterials(false);
                     portraitCam.clearFlags = CameraClearFlags.Depth;
                 }
