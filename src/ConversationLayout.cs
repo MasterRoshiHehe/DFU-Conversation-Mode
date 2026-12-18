@@ -505,6 +505,7 @@ namespace ConversationMode
             toneNormal = OwnButton("Normal", ToneX + 4, y, ToneW, () => ToneClick(1, origNormal)); y += RowH;
             toneBlunt = OwnButton("Blunt", ToneX + 4, y, ToneW, () => ToneClick(2, origBlunt));
             AnchorLeft(tonePolite); AnchorLeft(toneNormal); AnchorLeft(toneBlunt);
+            BuildModeStrip();   // v0.57.0 Talk / View / Interact
 
             // ---- Bottom left, under the topics: history, logbook, goodbye
             btnHistory = OwnButton("History", CommandsX, GoodbyeY - 2 * RowH, 0, () => { history = !history; });
@@ -680,8 +681,137 @@ namespace ConversationMode
             ApplyLeftMenu();
 
             UpdateTalking();
+            TickViewMode();   // v0.57.0
             UpdateOfferTone();
             SyncActionLine();
+        }
+
+        // ---------------- v0.57.0 (user spec research/interaction-buttons-spec.md): Talk / View / Interact ----------------
+        // A horizontal icon strip at the top, right of the tone buttons, with the game's own classic interaction-mode
+        // icons (Resources Icons/classic-talk, classic-info = the eye, classic-grab). Talk = the dialogue UI.
+        // View = every menu hidden (portrait, subtitles, notices, disposition and popups stay), the portrait look
+        // controls (wheel zoom, drag pan, flick, zoom switch) have the whole screen; Talk brings the menus back.
+        // Interact = physical acts; shown only when at least one act can be chosen (none exist yet, so hidden).
+        // Setting Window > InteractionButtons (on).
+        public static bool ModeStripOn = true;
+        public static bool ViewMode { get; private set; }
+        Button btnModeTalk, btnModeView, btnModeInteract;
+        Panel modeMark;
+        readonly Dictionary<BaseScreenComponent, bool> viewSnapshot = new Dictionary<BaseScreenComponent, bool>();
+
+        static Texture2D ModeIcon(string name)
+        {
+            Texture2D t = null;
+            try { t = Resources.Load<Texture2D>("Icons/" + name); } catch { }
+            if (t != null) t.filterMode = FilterMode.Point;
+            else Debug.Log("[ConversationMode] Mode strip: icon Icons/" + name + " not found, text label used.");
+            return t;
+        }
+
+        Button ModeButton(string name, string fallback, float x, float h, Action onClick, out float w)
+        {
+            Texture2D t = ModeIcon(name);
+            Button b;
+            if (t != null)
+            {
+                w = Mathf.Round(h * t.width / Mathf.Max(1f, t.height));
+                b = new Button();
+                b.Position = new Vector2(x, 4);
+                b.Size = new Vector2(w, h);
+                b.BackgroundTexture = t;
+                b.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
+                b.ToolTipText = fallback;
+                b.OnMouseClick += (s, p) => { UiClick(); onClick(); };
+                buttonActs[b] = onClick;
+                Add(b);
+            }
+            else
+            {
+                b = OwnButton(fallback, x, 4, 0, onClick);
+                w = b.Size.x;
+            }
+            AnchorLeft(b);
+            return b;
+        }
+
+        void BuildModeStrip()
+        {
+            float x = ToneX + ToneW + 10f, h = 10f, w;
+            btnModeTalk = ModeButton("classic-talk", "Talk", x, h, () => SetViewMode(false), out w); x += w + 5f;
+            btnModeView = ModeButton("classic-info", "View", x, h, () => SetViewMode(!ViewMode), out w); x += w + 5f;
+            btnModeInteract = ModeButton("classic-grab", "Interact", x, h, () => { }, out w);
+            modeMark = new Panel();
+            modeMark.BackgroundColor = ColHeader;
+            modeMark.Size = new Vector2(8f, 1f);
+            Add(modeMark);
+            AnchorLeft(modeMark);
+        }
+
+        // Physical acts the player can choose now (slap, punch, grope, pickpocket...): none built yet.
+        bool AnyInteractAct() { return false; }
+
+        bool IsStrip(BaseScreenComponent c)
+        {
+            return c == btnModeTalk || c == btnModeView || c == btnModeInteract || c == modeMark;
+        }
+
+        public void SetViewMode(bool on)
+        {
+            if (on == ViewMode) return;
+            ViewMode = on;
+            if (on)
+            {
+                viewSnapshot.Clear();
+                foreach (BaseScreenComponent c in mainPanel.Components)
+                    if (c != null && !KeepWhileTalking(c) && !IsStrip(c))
+                    {
+                        bool en;
+                        viewSnapshot[c] = talking && talkSnapshot.TryGetValue(c, out en) ? en : c.Enabled;
+                    }
+                Debug.Log("[ConversationMode] Mode strip: View (menus hidden, look controls on the whole screen).");
+            }
+            else
+            {
+                foreach (var kv in viewSnapshot)
+                    if (kv.Key != null)
+                    {
+                        if (talking) talkSnapshot[kv.Key] = kv.Value;
+                        else kv.Key.Enabled = kv.Value;
+                    }
+                viewSnapshot.Clear();
+                if (!talking)
+                {
+                    SyncRows();
+                    UpdateHistory();
+                    ApplyLeftMenu();
+                }
+                Debug.Log("[ConversationMode] Mode strip: Talk.");
+            }
+        }
+
+        void TickViewMode()
+        {
+            if (btnModeTalk == null) return;
+            bool strip = ModeStripOn && !history;
+            if (ViewMode && (!strip || offerActive)) SetViewMode(false);   // a quest offer needs its answer rows
+            bool show = strip && (ViewMode || !talking);
+            btnModeTalk.Enabled = show;
+            btnModeView.Enabled = show;
+            btnModeInteract.Enabled = show && AnyInteractAct();
+            Button cur = ViewMode ? btnModeView : btnModeTalk;
+            modeMark.Enabled = show;
+            modeMark.Position = new Vector2(cur.Position.x + (cur.Size.x - 8f) * 0.5f, cur.Position.y + cur.Size.y + 1f);
+            if (!ViewMode) return;
+            foreach (BaseScreenComponent c in mainPanel.Components)
+                if (c != null && !KeepWhileTalking(c) && !IsStrip(c))
+                {
+                    if (!viewSnapshot.ContainsKey(c))
+                    {
+                        bool en;
+                        viewSnapshot[c] = talking && talkSnapshot.TryGetValue(c, out en) ? en : c.Enabled;
+                    }
+                    c.Enabled = false;
+                }
         }
 
         // ---------------- Services (tavern, guild, shop...) ----------------
@@ -1393,6 +1523,7 @@ namespace ConversationMode
         // The talk window is reused between conversations: start each one in the normal view.
         public void OnConversationStart()
         {
+            if (ViewMode) SetViewMode(false);   // v0.57.0: every conversation starts in Talk
             orgOpen = false; orgGroup = null;
             khNpc = -1; khSeen.Clear();   // v0.54.4
             lastRefreshReal = -1f;

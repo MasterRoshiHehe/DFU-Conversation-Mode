@@ -457,6 +457,13 @@
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
+                    "Name": "InteractionButtons",
+                    "Description": "Talk / View / Interact icons at the top, right of the tone. View hides the menus so you can look at the portrait (wheel zoom, drag, flick); subtitles and notices stay. Talk brings the menus back. Interact shows once physical acts exist."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
                     "Name": "Vignette",
                     "Description": "Darken the edges of the world during a conversation. Drawn behind the portrait, so the portrait stays clean."
                 },

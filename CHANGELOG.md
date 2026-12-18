@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.57.0 (2026-12-18)
+- Interaction buttons (user spec research/interaction-buttons-spec.md): Talk / View / Interact icons at the top, right of the tone buttons, using the game's classic interaction-mode icons (talk bubble, eye, hand). View hides every menu (portrait, subtitles, notices and disposition stay) so the look controls have the whole screen; Talk brings the menus back; a quest offer returns to Talk; every conversation starts in Talk. Interact stays hidden until its first physical act exists. Setting Window > InteractionButtons (on).
+
 ## 0.56.2 (2026-12-18)
 - Zoom switch (user): where the editor's Upper and Lower spots overlap on the sprite, zooming into that part of the Upper portrait cuts to the Lower portrait showing the same part of the NPC at the matching zoom; wheel out at fit on Lower cuts back to Upper the same way. The cut to Lower counts as looking down (one check, like a flick). Web.txt [Sum:LookSwitchZoom] 1.3, [Sum:LookSwitchCover] 0.85. Setting Immersive > LookZoomSwitch (on).
 - Fix (0.56.0): screen-placed portraits did not zoom with the look zoom (they were re-fitted to the screen each frame); they are now placed from the un-zoomed view, so the zoom magnifies them.
