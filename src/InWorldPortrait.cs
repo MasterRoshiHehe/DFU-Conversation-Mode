@@ -259,6 +259,8 @@ namespace ConversationMode
         static GameObject vigGo, snapGo;
         static MeshRenderer vigMr, snapMr;
         static Material vigMat, snapMat;
+        static Mesh vigMesh;
+        static readonly Vector3[] vigVerts = new Vector3[4];
         static RenderTexture snapRt;
         static float snapAlpha, snapFadeTime = 0.25f;
         static int snapTickFrame = -1;
@@ -312,8 +314,36 @@ namespace ConversationMode
             }
             float va = Vignette.Alpha;
             vigMr = ScreenLayer(ref vigGo, ref vigMat, "ConversationMode Vignette", 3999);
-            if (va > 0.001f)
+            // v0.59.6 (user: it lagged behind the camera): the composite keeps the corners of the view the portrait was
+            // rendered with (so the portrait stays on the NPC); the vignette belongs to the screen, so it gets its
+            // own quad from the camera's matrices of THIS frame.
+            Camera cam = MainCam();
+            if (va > 0.001f && cam != null)
             {
+                if (vigMesh == null)
+                {
+                    vigMesh = new Mesh();
+                    vigMesh.MarkDynamic();
+                    vigMesh.vertices = vigVerts;
+                    vigMesh.uv = new[] { new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, 0), new Vector2(1, 0) };
+                    vigMesh.triangles = new[] { 0, 1, 2, 2, 1, 3 };
+                    vigMesh.colors = new[] { Color.white, Color.white, Color.white, Color.white };
+                }
+                Matrix4x4 inv = (cam.projectionMatrix * cam.worldToCameraMatrix).inverse;
+                Vector3 eye = cam.transform.position;
+                Vector3 fwd = cam.worldToCameraMatrix.inverse.MultiplyVector(Vector3.back).normalized;
+                float dd = cam.nearClipPlane * 2.5f;   // a hair behind the composite (2x near), so it stays under it
+                Vector2[] cn = { new Vector2(-1, 1), new Vector2(1, 1), new Vector2(-1, -1), new Vector2(1, -1) };
+                for (int i = 0; i < 4; i++)
+                {
+                    Vector3 far = inv.MultiplyPoint(new Vector3(cn[i].x, cn[i].y, 1f));
+                    Vector3 near = inv.MultiplyPoint(new Vector3(cn[i].x, cn[i].y, -1f));
+                    Vector3 dir = (far - near).normalized;
+                    vigVerts[i] = eye + dir * (dd / Mathf.Max(1e-4f, Vector3.Dot(dir, fwd)));
+                }
+                vigMesh.vertices = vigVerts;
+                vigMesh.RecalculateBounds();
+                vigGo.GetComponent<MeshFilter>().sharedMesh = vigMesh;
                 vigMat.mainTexture = Vignette.Texture;
                 vigMat.color = new Color(1f, 1f, 1f, va);
                 vigMr.enabled = true;
@@ -1469,6 +1499,11 @@ namespace ConversationMode
 
         static void RenderPortraits(Camera main, ConversationModeMain owner)
         {
+            // v0.59.6 (user: the vignette sat in front of the portrait): the portrait camera also draws main's layers,
+            // so the vignette and the switch-fade quads must be off while the portrait is rendered (main's pre-cull
+            // turns them back on).
+            if (vigMr != null) vigMr.enabled = false;
+            if (snapMr != null) snapMr.enabled = false;
             bool posed = owner != null && owner.PushLevelPose(main);
             try
             {

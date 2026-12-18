@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.59.6 (2026-12-18)
+- Vignette: no longer drawn into the portrait picture (the portrait camera also drew it, so it sat in front of the portrait); own quad from this frame's camera, so it no longer lags.
+
 ## 0.59.5 (2026-12-18)
 - An NPC reaction to looking (look check line, eyes-up, personal-space step back/warn/dismiss) switches View back to Talk before the line, so menus and controls come back. Logged as "Mode strip: back to Talk (...)".
 
