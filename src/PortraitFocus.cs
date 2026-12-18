@@ -604,7 +604,7 @@ namespace ConversationMode
             if (d.TryGetValue("Anchor", out anchor) && anchor != null && anchor.IsString)
             {
                 string a = anchor.AsString.Trim().ToLowerInvariant();
-                // v0.16.4: "DynamicFollow" = Dynamic, then the view follows the mouse cursor (set per part in the editor).
+                // "DynamicFollow" (old JSONs) now reads as plain Dynamic: cursor-follow was removed in v0.56.1.
                 spot.Follow = a == "dynamicfollow" || a == "dynamic follow" || a == "follow";
                 spot.Anchor = a == "left" ? 1 : a == "right" ? 2 : (a == "top" || a == "up") ? 3 : (a == "bottom" || a == "down") ? 4 : (a == "dynamic" || spot.Follow) ? 5 : 0;
             }
@@ -787,36 +787,6 @@ namespace ConversationMode
             Debug.Log(string.Format(LogTag + "Dynamic anchor: click in square {0:0.00},{1:0.00} -> portrait left {2:0.00} top {3:0.00} (screen fractions), size {4:0.00} screen heights.", cu, cv, leftFrac, topFrac, side));
         }
 
-        // ---------------- Dynamic fit: follow the cursor (v0.16.3) ----------------
-        // The portrait square (followSide screen heights wide, at least the screen) is moved so the cursor's
-        // place on the screen picks the part shown: cursor at the left edge = the portrait's left edge, and so
-        // on. Clamped like DynamicPlace, so no edge ever shows; with Fill exactly only the overflow can be
-        // panned (vertical on a widescreen). Smoothed; the camera projection moves with it so the world
-        // portrait stays on the sprite.
-        bool followCursor;
-        float followAspect = 1f, followSide = 1f, followLeft, followTop;
-
-        void TickFollowCursor()
-        {
-            if (!followCursor || !focusActive || activeWindow == null || EyesUpBusy || focusBlend < 0.999f)
-                return;
-            Rect view = ViewRect();
-            if (view.width <= 1f || view.height <= 1f)
-                return;
-            float mx = Mathf.Clamp01((Input.mousePosition.x - view.x) / view.width);
-            float my = Mathf.Clamp01(((Screen.height - Input.mousePosition.y) - view.y) / view.height);   // 0 = top
-            float aspect = followAspect, side = followSide;
-            float targetLeft = (aspect - side) * mx;
-            float targetTop = (1f - side) * my;
-            float k = 1f - Mathf.Exp(-Time.unscaledDeltaTime * 6f);
-            followLeft = Mathf.Lerp(followLeft, targetLeft, k);
-            followTop = Mathf.Lerp(followTop, targetTop, k);
-            ConversationLayout.DynamicLeft = followLeft / aspect;
-            ConversationLayout.DynamicTop = followTop;
-            focusExtraM02 = -(followLeft + side * 0.5f - aspect * 0.5f) / (aspect * 0.5f);
-            focusExtraM12 = (followTop + side * 0.5f - 0.5f) / 0.5f;
-        }
-
         // The same ray PlayerActivate fires: from the mouse cursor when it is free, else from the crosshair.
         static Ray ActivationRay(Camera cam)
         {
@@ -892,7 +862,6 @@ namespace ConversationMode
         bool SetupFocus(Camera cam)
         {
             focusActive = false;
-            followCursor = false;
             focusTx = focusTy = 0f;
             npcSlideIn = false;
             npcSlideDelay = 0f;
@@ -902,6 +871,7 @@ namespace ConversationMode
             if (tm == null || tm.CurrentNPCType != TalkManager.NPCType.Static || tm.StaticNPC == null)
                 return false;
 
+            lookFlickDir = new Vector2(0f, -1f);   // no spots: Lower is below
             FocusRecord rec = FindFocusRecord(tm.StaticNPC);
             if (rec == null)
                 return false;
@@ -917,9 +887,7 @@ namespace ConversationMode
             if (spot.HasSlide)
                 npcSlideIn = spot.SlideIn;
             npcSlideDelay = spot.SlideDelay;
-            // v0.16.4: Anchor "DynamicFollow" (per part, from the editor): Dynamic, then the view follows the
-            // mouse cursor (TickFollowCursor).
-            followCursor = spot.Follow && spot.Angle != 1;
+            // v0.56.1 (user): the old "DynamicFollow" cursor-follow is gone; portrait look (zoom/pan) replaces it.
             ConversationLayout.PortraitAnchor = spot.Anchor;
             if (!focusEnabled)
                 return false;
@@ -934,6 +902,13 @@ namespace ConversationMode
             float h = b.size.y;
             if (w < 0.01f || h < 0.01f)
                 return false;
+            // v0.56.1: flick direction for portrait look = from the Upper spot to the Lower spot on the sprite
+            // (editor-placed, side by side or above/below). Screen y grows upward, sprite Y grows downward.
+            if (rec.HasUpper && rec.HasLower)
+            {
+                Vector2 dir = new Vector2((rec.Lower.X - rec.Upper.X) * w, -(rec.Lower.Y - rec.Upper.Y) * h);
+                if (dir.sqrMagnitude > 1e-6f) lookFlickDir = dir.normalized;
+            }
 
             Vector3 right = cam.transform.right;
             right.y = 0f;
@@ -1061,10 +1036,6 @@ namespace ConversationMode
                 portraitScale = aspect * Mathf.Max(1f, ConversationLayout.DynamicZoom);
                 focusExtraM02 = -nx;
                 focusExtraM12 = -ny;
-                followAspect = aspect;
-                followSide = portraitScale;
-                followLeft = lf * aspect;
-                followTop = tf;
             }
             else if (focusAngle != 1 && spot.Anchor >= 3 && aspect > 1.01f)
             {

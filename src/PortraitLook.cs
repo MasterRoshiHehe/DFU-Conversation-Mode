@@ -21,6 +21,7 @@ namespace ConversationMode
     {
         public static bool PortraitLookOn = true;
         public static float LookZoomMax = 4f;
+        Vector2 lookFlickDir = new Vector2(0f, -1f);   // screen direction Upper -> Lower (set in SetupFocus)
         public static float FlickSpeed = 2.0f;      // screen heights per second
         public static float FlickDistance = 0.12f;  // share of the screen height
         const float FlickMaxTime = 0.35f;
@@ -126,12 +127,15 @@ namespace ConversationMode
                     float h = Mathf.Max(1f, view.height);
                     Vector2 travel = px - dragStartPx;
                     float dt = Mathf.Max(0.001f, now - dragStartAt);
-                    float dist = Mathf.Abs(travel.y) / h;
+                    float dist = travel.magnitude / h;
                     float speed = dist / dt;
-                    if (dt <= FlickMaxTime && dist >= FlickDistance && speed >= FlickSpeed && Mathf.Abs(travel.y) > Mathf.Abs(travel.x))
+                    // v0.56.1: the flick is measured along the Upper->Lower line set in the editor (lookFlickDir);
+                    // towards Lower goes down to the Lower portrait, the opposite way back up. Within ~40 degrees.
+                    float along = travel.magnitude > 0.5f ? Vector2.Dot(travel.normalized, lookFlickDir) : 0f;
+                    if (dt <= FlickMaxTime && dist >= FlickDistance && speed >= FlickSpeed && Mathf.Abs(along) >= 0.75f)
                     {
                         lookOffX = dragOffX0; lookOffY = dragOffY0;   // a flick is not a pan
-                        Flick(travel.y < 0f);   // screen y grows upward: a downward flick goes to the Lower portrait
+                        Flick(along > 0f);
                     }
                 }
             }

@@ -2000,6 +2000,13 @@ namespace ConversationMode
                 || (c is TextLabel && feedLabels.Contains((TextLabel)c));   // v0.49.3 (user): notices show the moment they land
         }
 
+        // v0.56.1 (user): skipping/finishing a line is keyboard only; mouse buttons are for portrait look
+        // (drag, flick, wheel). Unity's anyKeyDown also fires for mouse buttons, so those are filtered out.
+        public static bool KeySkip()
+        {
+            return Input.anyKeyDown && !Input.GetMouseButtonDown(0) && !Input.GetMouseButtonDown(1) && !Input.GetMouseButtonDown(2);
+        }
+
         void UpdateTalking()
         {
             // The subtitle belongs to the "NPC is talking" moment: once the dialogue UI is back it goes
@@ -2010,7 +2017,7 @@ namespace ConversationMode
             if (!talking)
                 return;
             bool input = Time.frameCount > talkingStartFrame + 1 &&
-                         (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.anyKeyDown);
+                         KeySkip();   // v0.56.1 (user): keys only, the mouse is for looking
             // v0.19.7: a short grace after the line's time, so a line that follows straight after (greeting swap,
             // a social line) keeps the menu hidden instead of showing it for a few frames.
             bool expired = Time.unscaledTime >= talkingUntil + TalkGrace && !DynamicPortraitsBusy();

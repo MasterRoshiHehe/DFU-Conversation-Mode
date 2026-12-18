@@ -105,7 +105,7 @@ namespace ConversationMode
             if (Time.frameCount < speechLineFrame + 3) return false;   // the layout picks the line up first
             float now = Time.realtimeSinceStartup;
             if (now - speechLineAt > 30f) return true;
-            bool click = Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter);
+            bool click = ConversationLayout.KeySkip();
             // v0.28.1: with typing off the menu stays hidden between paced lines, so time the line by its length
             if (!TypedLabel.TypingOn)
                 return click || now - speechLineAt >= Mathf.Min(6f, 1.5f + 0.05f * (speechLine != null ? speechLine.Length : 0));

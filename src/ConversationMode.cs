@@ -451,7 +451,6 @@ namespace ConversationMode
                 TickIdle();
                 TickDodgePulse();
                 VoiceClick.Tick();
-                TickFollowCursor();
                 TickWalkOut();
                 TickLowerCheck();
                 TickPortraitLook();   // v0.56.0

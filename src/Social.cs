@@ -1273,7 +1273,7 @@ namespace ConversationMode
                 {
                     if (Time.frameCount < bustStepFrame + 3) return false;   // the layout picks the line up first
                     if (t > 30f) return true;
-                    if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                    if (ConversationLayout.KeySkip())
                         return true;
                     ConversationLayout lay = CurrentLayout();
                     if (lay == null) return true;

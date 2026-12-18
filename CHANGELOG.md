@@ -2,6 +2,11 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.56.1 (2026-12-18)
+- Portrait look: the flick follows the Upper->Lower line placed in the editor (side by side or above/below); towards the Lower spot = Lower, the opposite way = Upper (vertical when an NPC has no spots).
+- Lines are skipped/finished with keys only; mouse clicks no longer skip (the mouse is for looking).
+- Removed the old "DynamicFollow" cursor-follow view; old JSONs with that anchor read as plain Dynamic.
+
 ## 0.56.0 (2026-12-18)
 - Silent portrait look (user spec research/portrait-look-spec.md, PortraitLook.cs): mouse wheel over the portrait zooms at the cursor (not over menus), click-drag pans, a fast flick down/up switches to the Lower/Upper portrait (real Lower art only, never children). Looking closely at a Lower portrait is checked per seconds of looking ([Sum:LookCheckEvery], [Sum:LookCatchScale] with Zoom, LookSeconds, tone) through the normal caught/eyes-up path; a flick down is one idle-strength check. Zoom resets on a new conversation, stays across topics, resets when the view goes Upper. Settings Immersive > PortraitLook, Window > LookZoomMax/FlickSpeed/FlickDistance (on in all presets). Self-test cases added.
 
