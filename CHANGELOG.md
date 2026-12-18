@@ -4,6 +4,7 @@ Condensed from [docs/development-log.md](docs/development-log.md), which has the
 
 ## 0.57.1 (2026-12-18)
 - Talk/View icons: one small box each (about the Tone label's letter height), right next to the Tone label on its line.
+- Flick direction flipped (user).
 - Portrait look: panning and zooming never leave the portrait's area (a view smaller than the portrait stays inside it; a portrait smaller than the view stays fully on screen).
 
 ## 0.57.0 (2026-12-18)

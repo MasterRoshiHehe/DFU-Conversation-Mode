@@ -162,7 +162,7 @@ namespace ConversationMode
                     if (dt <= FlickMaxTime && dist >= FlickDistance && speed >= FlickSpeed && Mathf.Abs(along) >= 0.75f)
                     {
                         lookOffX = dragOffX0; lookOffY = dragOffY0;   // a flick is not a pan
-                        Flick(along > 0f);
+                        Flick(along < 0f);   // v0.57.1 (user): flipped, dragging the picture away from the Lower spot reveals it
                     }
                 }
             }
