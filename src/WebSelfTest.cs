@@ -335,6 +335,8 @@ namespace ConversationMode
                 Call("RaceLineKey", () => Web.FirstWord("RaceLineKey", c, "Keep"));
                 Call("MenuCategories", () => Web.ListOnly("MenuCategories", c));   // v0.55.0
                 Call("PunchSoak", () => Web.Sum("PunchSoak", c, 0f, Web.NoBuiltIn));   // v0.55.2
+                Call("LookCheckEvery", () => Web.Sum("LookCheckEvery", c, 0f, Web.NoBuiltIn));   // v0.56.0
+                Call("LookCatchScale", () => Web.Sum("LookCatchScale", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2.5f }, { "LookSeconds", 20f } }));
                 Call("PunchWindAmount", () => Web.Sum("PunchWindAmount", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Roll", 0.5f } }));
                 Call("BarkPitchSpan", () => Web.Sum("BarkPitchSpan", c, 0f, Web.NoBuiltIn, null, -1, RaceBarks.GroupOf("Khajiit", "Female", "Nya3")));
                 Call("TypedName", () => TextEntry.CleanName("  ria  of-the  vale ", "Ria Vale", TextEntry.MaxNameLength(c)));

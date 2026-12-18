@@ -425,6 +425,33 @@
                     "Value": true,
                     "Name": "ServiceIcons",
                     "Description": "Services (trade, repair, training, rooms...) show as a row of icon buttons on stone squares. Off: text rows."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 1.0,
+                    "Max": 8.0,
+                    "Value": 4.0,
+                    "Name": "LookZoomMax",
+                    "Description": "How far the mouse wheel can zoom into the portrait (1 = no zoom)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 0.5,
+                    "Max": 6.0,
+                    "Value": 2.0,
+                    "Name": "FlickSpeed",
+                    "Description": "How fast a flick must be to switch Upper/Lower, in screen heights per second. Slow drags only pan."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 0.03,
+                    "Max": 0.5,
+                    "Value": 0.12,
+                    "Name": "FlickDistance",
+                    "Description": "How far a flick must travel to switch Upper/Lower, as a share of the screen height."
                 }
             ]
         },
@@ -799,6 +826,13 @@
                     "Value": 0,
                     "Name": "TempleBehaviour",
                     "Description": "Per deity: each god's servants react their own way (Dibella laughs it off, Julianos clouds your mind, Stendarr calls a fine...). Temples never hurt you either way."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "PortraitLook",
+                    "Description": "Look at the portrait yourself: mouse wheel over it zooms at the cursor, click-drag pans, a fast flick down or up switches to the Lower or Upper portrait. Looking closely at a Lower portrait can get you caught."
                 }
             ]
         }

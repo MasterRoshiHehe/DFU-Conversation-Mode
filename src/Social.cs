@@ -832,6 +832,21 @@ namespace ConversationMode
         // v0.32.0 (user): staring at the Lower portrait while idling can get you caught too, at a lower chance.
         // Returns the NPC's line (bust / tolerated / notice) or null (unnoticed, or no check possible).
         public static float IdleCatchScale = 0.5f;
+        // v0.56.0 portrait look (zoom / pan on the Lower portrait): a check at the caller's scale of the catch chance.
+        public string LookCheck(SocialContext c, float scale, string when)
+        {
+            if (!Active || !Watching(c) || c.Npc.EyesUp) return null;
+            return Check(c, when, Mathf.Clamp(scale, 0f, 1f));
+        }
+
+        // v0.56.0: flicked back down after being told "eyes up" today: caught again at once (as when the portrait opens).
+        public string LookAgain(SocialContext c)
+        {
+            if (!Active || !Watching(c) || !c.Npc.EyesUp) return null;
+            if (ContextualResponses.LookAllowed(c)) { c.Npc.EyesUp = false; return null; }
+            return Bust(c, "Again", 0, null);
+        }
+
         public string IdleCheck(SocialContext c)
         {
             if (!Active || !Watching(c) || c.Npc.EyesUp) return null;

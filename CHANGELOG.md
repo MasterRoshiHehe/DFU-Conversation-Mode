@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.56.0 (2026-12-18)
+- Silent portrait look (user spec research/portrait-look-spec.md, PortraitLook.cs): mouse wheel over the portrait zooms at the cursor (not over menus), click-drag pans, a fast flick down/up switches to the Lower/Upper portrait (real Lower art only, never children). Looking closely at a Lower portrait is checked per seconds of looking ([Sum:LookCheckEvery], [Sum:LookCatchScale] with Zoom, LookSeconds, tone) through the normal caught/eyes-up path; a flick down is one idle-strength check. Zoom resets on a new conversation, stays across topics, resets when the view goes Upper. Settings Immersive > PortraitLook, Window > LookZoomMax/FlickSpeed/FlickDistance (on in all presets). Self-test cases added.
+
 ## 0.55.2 (2026-12-18)
 - Hits retuned (user): slaps 2-7% of max health x strength x ruthlessness, capped at 20%. Punches 8-20% x strength x ruthlessness x [Sum:PunchSoak] (player armour via new web number ARMOR, Endurance, level, Hand-to-Hand), capped at 50%; still never lethal. Punches wind the player 60% of the time for 2-25 stamina ([Sum:PunchWindAmount]).
 

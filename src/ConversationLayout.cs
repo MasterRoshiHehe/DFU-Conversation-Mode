@@ -2881,6 +2881,19 @@ namespace ConversationMode
         // v0.50.1 (user: rows sometimes clickable but not highlighted): hover from a live hit test of the row's rectangle
         // against this frame's mouse, not MouseOverComponent. That flag is only set in the component's own Update, so
         // it lags a frame, is false for a row rebuilt this frame and stays stale on disabled components.
+        // v0.56.0 portrait look: the cursor is on the portrait and not on any menu, history, offer or tone row.
+        public bool PortraitLookHover()
+        {
+            if (mirror == null || !mirror.Enabled || history || offerActive) return false;
+            if (!Over(mirror)) return false;
+            if (Over(topicArea) || Over(historyArea) || Over(offerArea)) return false;
+            foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt })
+                if (Over(b)) return false;
+            foreach (Row r in rows)
+                if (r != null && r.button != null && r.button.Enabled && Over(r.button)) return false;
+            return true;
+        }
+
         bool Over(BaseScreenComponent b)
         {
             if (b == null || !b.Enabled) return false;

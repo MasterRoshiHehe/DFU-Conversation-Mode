@@ -1706,3 +1706,19 @@ True = Together
 True = AboutEarlier
 True = AdvancedDialogue
 True = More
+
+# ================= v0.56.0: silent portrait look (user, research/portrait-look-spec.md) =================
+# Zooming in or panning on a Lower portrait is checked every [Sum:LookCheckEvery] seconds of looking (per second, not
+# per wheel turn or drag), at [Sum:LookCatchScale] of the normal catch chance ([Sum:CatchChance]); idling on the Lower
+# portrait uses 0.5 (IdleCatchScale), and a flick down from Upper to Lower is one idle-strength check. Own numbers:
+# Zoom (1 = fit .. LookZoomMax), LookSeconds (seconds spent looking this conversation). Tone counts.
+[Sum:LookCheckEvery]
+True = 6
+
+[Sum:LookCatchScale]
+True = 0.06 + 0.08*(Zoom - 1)
+True = x(1 + min(LookSeconds, 90)/90)
+Tone:Polite = x0.9
+Tone:Blunt = x1.15
+Min = 0.03
+Max = 0.6

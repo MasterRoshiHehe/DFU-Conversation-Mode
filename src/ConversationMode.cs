@@ -204,6 +204,10 @@ namespace ConversationMode
             Recognition.Enabled = Get(() => settings.GetBool("Immersive", "Recognition"), Recognition.Enabled);
             TownTalk.Enabled = Get(() => settings.GetBool("Immersive", "TownGossip"), TownTalk.Enabled);   // v0.53.0
             ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
+            PortraitLookOn = Get(() => settings.GetBool("Immersive", "PortraitLook"), PortraitLookOn);   // v0.56.0
+            LookZoomMax = Get(() => settings.GetFloat("Window", "LookZoomMax"), LookZoomMax);
+            FlickSpeed = Get(() => settings.GetFloat("Window", "FlickSpeed"), FlickSpeed);
+            FlickDistance = Get(() => settings.GetFloat("Window", "FlickDistance"), FlickDistance);
             AboutTalk.Enabled = Get(() => settings.GetBool("Immersive", "AskAboutThem"), AboutTalk.Enabled);
             NpcDisposition.SharedEnabled = Get(() => settings.GetBool("Immersive", "SharedDisposition"), NpcDisposition.SharedEnabled);
             NpcDisposition.ShakeOnLoss = Get(() => settings.GetBool("Immersive", "OpinionShake"), NpcDisposition.ShakeOnLoss);
@@ -450,6 +454,7 @@ namespace ConversationMode
                 TickFollowCursor();
                 TickWalkOut();
                 TickLowerCheck();
+                TickPortraitLook();   // v0.56.0
             }
             UpdateLookShift();
             HookTransitions();
@@ -657,7 +662,8 @@ namespace ConversationMode
             Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
             float px = activeWindow != null ? LookShiftPixels : 0f;
             float fb = focusActive ? focusBlend : 0f;
-            if (cam == null || (Mathf.Abs(px) < 0.5f && fb < 0.001f) || Screen.width <= 0)
+            bool look = activeWindow != null && LookTransformActive;   // v0.56.0 portrait look
+            if (cam == null || (Mathf.Abs(px) < 0.5f && fb < 0.001f && !look) || Screen.width <= 0)
             {
                 ClearLookShift();
                 return;
@@ -674,6 +680,7 @@ namespace ConversationMode
                 pm.m02 += (pm.m00 * focusTx + focusExtraM02) * fb;
                 pm.m12 += (pm.m11 * focusTy + focusExtraM12) * fb;
             }
+            if (look) ApplyLookTransform(ref pm);
             cam.projectionMatrix = pm;
             shiftedCamera = cam;
             cameraShifted = true;
@@ -716,6 +723,7 @@ namespace ConversationMode
             Step(sw, ref steps, "start");
             npcSlideIn = false;
             npcSlideDelay = 0f;
+            ResetLook("new conversation");   // v0.56.0: zoom resets to fit on a new conversation
             talkOpenedAt = Time.unscaledTime;
             focusAngle = 0;
             focusView = 0;
