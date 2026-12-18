@@ -2,6 +2,25 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.53.3 (2026-12-18)
+- Bark pitch span per voice clip group (Web.txt [Sum:BarkPitchSpan]); the Khajiit "Nya" clips stay close to their recorded pitch.
+- Player dialogue rules baseline (docs/PLAYER-DIALOGUE-RULES.md, DEV-RULES item 0).
+- Service item pickers end in a written line with the item ("I'd like the ale for 2 gold, please.") instead of a bare label.
+- Old apology/let-go rows rewritten to one sentence per row.
+- Slow open/close frames are logged without the tester log (only when a frame is slow).
+
+## 0.53.0 (2026-12-18)
+- Town talk groundwork: town size tag, notable acts recorded as capped, fading town gossip (setting Immersive > TownGossip). Nothing visible yet.
+- Typed-name entry helper (unused, for the planned name feature).
+- Fix: the rude-tone service refusal never triggered.
+- Writer: archetype-voiced demand replies, rude service refusals, tone replies per archetype.
+
+## 0.52.0 (2026-12-18)
+- Tone line variants for every line kind; tone changes service moods and can make proud NPCs refuse a bluntly asked service.
+- Fix: mood-specific replies to a pressed refused question never played.
+- Khajiit player speech: a Khajiit player's own dialogue uses "this one" (setting Immersive > KhajiitSpeech).
+- Writer: tone About answers, tone service replies, archetype and race retry replies.
+
 ## 0.51.3 (2026-12-17)
 - Tone-aware replies: the writer's `[<what>:Tone:<T>]` reply lines (ContextLines, ArchContextLines) are bundled; tone always plays a part in replies.
 
