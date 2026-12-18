@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.54.7 (2026-12-18)
+- Fix: after a service (selling, food...) the "Could you..." path vanished until the conversation was reopened. The NPC's service popup closes itself when its button runs; it is now kept under the conversation, so its services stay.
+
 ## 0.54.6 (2026-12-18)
 - Order Service: when a service closes the conversation and opens a list or box, it is answered in the same frame, so the vanilla scroll never shows. Follow-up windows are set up instead of waiting for a drawn frame. Service steps that cannot run now always log why.
 - Writer: Commission rows ("take on a piece of work for me?"), Craft rows, "no business with you today" refusals; %label drops a trailing " Service".

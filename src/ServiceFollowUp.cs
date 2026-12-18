@@ -385,6 +385,14 @@ namespace ConversationMode
                 if (i < ti) below.Add(w); else above.Add(w);
             }
             if (popupAlive && parked) below.Add(popup);   // a follow-up window that stayed open is dropped
+            // v0.54.7 (user: after selling, the "Could you..." path was gone until the talk was reopened): the NPC's own
+            // service popup closes itself when its button runs (Sell, Food...). It is parked under the talk again, so its
+            // services stay in this conversation; it is closed for good when the conversation ends.
+            if (basePopup != null && !list.Contains(basePopup) && !below.Contains(basePopup))
+            {
+                below.Add(basePopup);
+                Debug.Log(LogTag + "Service '" + entry.Label + "': " + basePopup.GetType().Name + " closed itself; kept under the conversation so its services stay.");
+            }
             DaggerfallPopupWindow np = next as DaggerfallPopupWindow;
             string prompt = null;
             List<ServiceEntry> entries = null;
