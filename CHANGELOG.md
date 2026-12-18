@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.60.7 (2026-12-18)
+- "Earlier today" brush-off lines ([Earlier:*] in RefusalLines.txt, 360 lines: base, 12 archetypes, children, social groups, races, guilds).
+
 ## 0.60.6 (2026-12-18)
 - Second chances: a random brush-off at the greeting offers no Apology (only smooth talk, bribe and threats). Apology needs a cause the player knows: a mark left in this conversation (TalkCause) or the NPC saying the brush-off is about earlier today ([Earlier:*] refusal lines, EarlierSaid). Per-NPC net opinion change today is kept in memory only (never saved).
 - Opening on Lower: [Sum:LookOpenGrace] 2.5 s grace before the first "eyes up here" check; looking up within it means no check.

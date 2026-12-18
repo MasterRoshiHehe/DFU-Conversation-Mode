@@ -2955,3 +2955,442 @@ One more look and this one takes your eyes as payment!
 [Press4:Lower:Race:Ohmes]
 Guards! This lecher will not stop staring at Khajiit!
 Go, before this one makes ribbons of your face!
+
+# ===== Earlier today (CM 0.60.6): refused greeting caused by the player's own acts earlier today. Vague about what happened, no props. =====
+[Earlier:Generic]
+After what you did earlier? I don't think so.
+You again. Not after earlier today.
+I haven't forgotten earlier.
+Not today. Not after earlier.
+After earlier? No.
+I remember you from earlier. No.
+You've done enough for one day.
+Earlier was enough. I'm not talking.
+No. I still remember earlier.
+After that business earlier? Not a chance.
+You've used up my patience for today.
+I'm not talking to you. Not after earlier.
+Earlier today was quite enough, thank you.
+You have a nerve, after earlier.
+Do you think I've forgotten already? No.
+Ask me tomorrow. Today, after earlier, no.
+I've had my fill of you today.
+Not after what happened earlier.
+You. After earlier? Absolutely not.
+No. Earlier settled that.
+
+[Earlier:Arch:Innocent]
+Oh. It's you. I don't want to talk, not after earlier.
+Please, not after earlier. I'm still upset.
+I remember earlier. I don't want to talk.
+You made me feel awful earlier. No.
+I'm still shaken from earlier. Please, no.
+Not today. Earlier hurt my feelings.
+I thought you were nice, until earlier.
+No, please. Earlier was too much.
+I don't want to, not after earlier.
+Earlier wasn't kind. I'm not talking.
+Oh no. Not you again, not today.
+I keep thinking about earlier. No.
+Maybe tomorrow. Not after earlier.
+You scared me earlier. I'd rather not.
+I'm trying to forget earlier. Please, no.
+It's still too soon after earlier.
+No. I haven't got over earlier.
+I trusted you, and then earlier happened.
+Please don't. Earlier was bad enough.
+I'm not ready to talk. Not after earlier.
+
+[Earlier:Arch:Everyman]
+You again? Not after earlier.
+Nah. Earlier was enough.
+After earlier? Pull the other one.
+I remember earlier, you know. No.
+Not today, friend. Not after that.
+Earlier soured me. No.
+I've got better things to do than talk to you today.
+You've got a nerve. After earlier? No.
+I'm not that forgetful. No.
+Today's not your day. Not after earlier.
+No chance, after earlier.
+Come back tomorrow. Maybe.
+I've had my fill of you today.
+Earlier was plenty, thanks.
+Not after that business earlier.
+You want a chat? After earlier? No.
+I'm still sore about earlier.
+Nope. Earlier ruined it.
+Give it a day. Not today.
+Earlier? Yeah, I remember. No.
+
+[Earlier:Arch:Hero]
+After earlier, you'll get no words from me.
+I remember earlier. Honour says no.
+You disgraced yourself earlier. No.
+Not after what you did today.
+I've judged you once today. No.
+Earlier showed me who you are. No.
+No. Earlier was dishonourable.
+I don't speak with those who act as you did earlier.
+You'll earn my ear back. Not today.
+Earlier was beneath you. And me. No.
+I stand by my word. Not after earlier.
+Today, after earlier, no.
+Prove yourself another day. Not now.
+I remember earlier clearly. No.
+You crossed a line earlier. No.
+Not today. Earlier still stands between us.
+A warrior remembers. No.
+No words for you after earlier.
+Earlier was a poor showing. No.
+Try again tomorrow, with better conduct.
+
+[Earlier:Arch:Outlaw]
+You? After earlier? Walk on.
+I remember faces. And earlier. No.
+Earlier was a mistake. Yours. No.
+You've got guts showing up after earlier.
+Not after that stunt earlier.
+Earlier marked you. No.
+I hold grudges. Today, I'm holding one.
+No deal. Not after earlier.
+You owe me for earlier. No talk.
+Earlier? Yeah. Keep moving.
+I don't forget, and I don't forgive in a day.
+Nope. Earlier.
+You're on my list after earlier.
+Push your luck elsewhere. Not after earlier.
+After earlier? You've got nerve.
+Talk tomorrow. Maybe. Today, no.
+I remember earlier. Do you?
+Not a word, after earlier.
+Earlier burned your welcome.
+You again. After that? No.
+
+[Earlier:Arch:Explorer]
+Not after earlier. I'd rather be anywhere else.
+Earlier soured the whole day. No.
+I remember earlier. I'll pass.
+After earlier? I've got roads to think about. No.
+No. Earlier was enough for one day.
+I'm not talking. Not after earlier.
+Today's trail with you ended earlier.
+After earlier, I'd rather be alone.
+No. Earlier still bothers me.
+Find someone else today. Not after earlier.
+Earlier spoiled things. No.
+I've moved on from you today. No.
+Not after what happened earlier.
+Tomorrow, maybe. Today, no.
+You again? After earlier? No.
+Earlier was enough of you.
+I remember earlier. Next time, perhaps.
+No. Earlier still stings.
+I'm keeping my distance after earlier.
+After earlier, no.
+
+[Earlier:Arch:Creator]
+After earlier, I can't stand to talk to you.
+Earlier ruined my whole mood. No.
+I can't think straight after earlier. No.
+Not after earlier. I'm still annoyed.
+No. Earlier spoiled my day.
+Earlier was ugly. I'm not talking.
+I remember earlier. No.
+You broke my concentration earlier. No more.
+Not today. Earlier was enough.
+After earlier, no.
+I'm still fuming about earlier.
+Earlier left a bad taste. No.
+Tomorrow, perhaps. Not today.
+No. Earlier was graceless.
+Earlier? I remember every detail. No.
+You've done enough damage today.
+Not after earlier. Leave it.
+I won't. Not after earlier.
+Earlier was crude. No.
+I've no patience for you after earlier.
+
+[Earlier:Arch:Ruler]
+After earlier, you have no audience with me.
+I remember earlier. You are not welcome.
+Your conduct earlier was unacceptable. No.
+You presume to speak after earlier?
+No. Earlier was an insult.
+I do not forget a slight in a day.
+After earlier? You forget your place.
+My answer, after earlier, is no.
+You lost my favour earlier.
+No. Earlier was quite enough.
+Earlier has not been forgiven.
+I will not speak with you today.
+Your behaviour earlier ends this before it begins.
+Do not presume. Not after earlier.
+Not today. Perhaps not ever.
+Earlier was beneath my notice, and so are you today.
+No. I remember earlier.
+You overstepped earlier. No.
+Earlier settled the matter. No.
+I have nothing for you after earlier.
+
+[Earlier:Arch:Magician]
+After earlier, the signs say no.
+I remember earlier. The answer is no.
+Earlier disturbed things. No.
+No. Earlier lingers.
+Not today. Earlier still clouds the air.
+After earlier? Curious that you'd return. No.
+Earlier was unwise of you. No.
+I don't forget, and earlier was memorable. No.
+No. Earlier spoke for you.
+Not after earlier. Another day.
+Earlier left its mark. No.
+You returned after earlier? Bold. No.
+Earlier answered your question already.
+No. The day turned against you earlier.
+I've seen enough of you today.
+After earlier, nothing.
+Not now. Not after earlier.
+Earlier was a poor omen. No.
+No words for you after earlier.
+Some days are best left alone. No.
+
+[Earlier:Arch:Lover]
+After earlier? You'll have to try harder than that.
+Earlier wasn't charming. No.
+I remember earlier, darling. No.
+Not after earlier. My heart's closed today.
+After earlier, no sweet words will do.
+Earlier ruined the mood. No.
+You'll need more than a smile after earlier.
+No, darling. Earlier.
+Earlier left me cold. No.
+Not today. Earlier still stings.
+After earlier? Mm, no.
+I remember earlier. Win me back tomorrow.
+You spoiled it earlier. No.
+Earlier was not how you treat someone. No.
+No. Earlier.
+Not today, sweet. Earlier.
+After earlier, you'll wait.
+Earlier was unkind. No.
+My door's shut after earlier.
+No. Earlier wasn't romantic in the least.
+
+[Earlier:Arch:Caregiver]
+After earlier, I need some time, dear. No.
+I remember earlier. Not today.
+Earlier hurt, dear. No.
+Not after earlier. I'm sorry, no.
+I'm still upset about earlier.
+Give me a day after earlier.
+No, dear. Earlier was too much.
+Earlier wasn't kind. Not today.
+I'll forgive you, but not today.
+No. Earlier still weighs on me.
+After earlier, I'd rather not.
+Not today, dear. Earlier.
+Earlier upset me. Tomorrow, perhaps.
+I remember earlier, and it still hurts.
+No. Give it time after earlier.
+Not after earlier. I need rest from it.
+Earlier was unkind, dear. No.
+I can't today. Earlier.
+You'll be forgiven. Not today.
+No, dear. Not after earlier.
+
+[Earlier:Arch:Jester]
+After earlier? That's not funny.
+Earlier was a bad joke. No encore.
+You again? After earlier? Ha. No.
+I remember earlier. It didn't make me laugh.
+No. Earlier killed the mood.
+Earlier was the worst act I've seen today.
+Not after earlier. Show's cancelled.
+After earlier? No laughs for you.
+Earlier earned you no applause.
+No. Earlier was a flop.
+Ha. No. Earlier.
+Today's show is closed to you.
+Earlier was a joke, and you were the punchline.
+No. Come back tomorrow with better material.
+After earlier? Tough crowd, and I'm it.
+Not today. Earlier.
+Earlier? Not a laughing matter. No.
+No encore after earlier.
+I'm not in a joking mood. Earlier.
+After earlier, the curtain stays down.
+
+[Earlier:Arch:Sage]
+After earlier, I see no reason to talk.
+I remember earlier. No.
+Earlier taught me enough about you for today.
+No. Earlier was instructive.
+Not after earlier. Another day.
+Earlier was unwise. No.
+After earlier, my answer is no.
+Memory is long. Today, no.
+No. Earlier still stands.
+Not today. Reflect on earlier.
+Earlier was a poor choice. No.
+I have nothing for you after earlier.
+After earlier, silence is wiser.
+No. Earlier spoke clearly.
+Tomorrow may differ. Today, no.
+Earlier revealed enough. No.
+Not after earlier.
+Think on earlier. Then return.
+No. Earlier.
+Earlier closed this door for today.
+
+[Earlier:Faction:Children]
+I'm not talking to you. Not after earlier!
+You were mean earlier. No!
+I remember earlier. I won't play with you.
+No! Not after earlier.
+Earlier wasn't nice. I'm not talking.
+Mum says I don't have to talk to you.
+You were mean before. No.
+Not today! You were mean.
+
+[Earlier:Social:Nobility]
+After earlier? You forget yourself.
+My family remembers slights. No.
+Not after earlier. Good day.
+Your conduct earlier was common. No.
+After earlier, you have no standing with me.
+
+[Earlier:Social:Merchants]
+After earlier? Bad for business. No.
+Earlier cost you my custom.
+No. Earlier was bad business.
+I don't deal with you, not after earlier.
+No more dealings, not after earlier.
+
+[Earlier:Social:Commoners]
+After earlier? Not likely.
+Nah. Earlier.
+I remember earlier. No.
+Not after that earlier.
+No. Earlier was enough.
+
+[Earlier:Social:Scholars]
+After earlier, I have no further interest.
+Earlier was enough of a lesson. No.
+No. Earlier was illuminating.
+My notes on earlier are complete. No.
+Not after earlier.
+
+[Earlier:Social:Underworld]
+After earlier? You've got nerve.
+Earlier got you marked. No.
+No. I remember earlier.
+Keep walking. Earlier.
+Not after earlier.
+
+[Earlier:Race:Khajiit]
+This one remembers earlier. No.
+After earlier? Khajiit says no.
+Not after earlier, walker.
+This one has a long memory. No.
+Earlier was bad. This one will not talk.
+
+[Earlier:Race:Argonian]
+I remember earlier. No.
+After earlier? No, warm-blood.
+Earlier still burns. No.
+Not after earlier.
+The tide turned earlier. No.
+
+[Earlier:Race:Orc]
+After earlier? No.
+Earlier was weak. No.
+An Orc remembers. No.
+Not after earlier.
+Earlier. You know. No.
+
+[Earlier:Race:Nord]
+After earlier? I'll not speak with you.
+Earlier was shameful. No.
+I remember earlier. No.
+Not after earlier.
+A grudge holds a day at least. No.
+
+[Earlier:Race:Redguard]
+After earlier? No.
+Earlier was dishonourable. No.
+I remember earlier. No.
+Not after earlier.
+Earlier cost you my respect today.
+
+[Earlier:Race:Breton]
+After earlier? Certainly not.
+Earlier was quite enough. No.
+I remember earlier. No.
+Not after earlier.
+Earlier was rather rude. No.
+
+[Earlier:Race:DarkElf]
+After earlier? No, outlander.
+Earlier was an insult. No.
+I remember earlier. No.
+Not after earlier.
+Earlier was beneath contempt. No.
+
+[Earlier:Race:HighElf]
+After earlier? How tiresome. No.
+Earlier was crude. No.
+I remember earlier. No.
+Not after earlier.
+Earlier confirmed my opinion. No.
+
+[Earlier:Race:WoodElf]
+After earlier? No.
+Earlier was rotten. No.
+I remember earlier. No.
+Not after earlier.
+Earlier spoiled the day. No.
+
+[Earlier:Guild:FightersGuild]
+After earlier? I'd rather spar a troll.
+Earlier was a poor showing. No.
+
+[Earlier:Guild:MagesGuild]
+After earlier, no. Study your manners.
+Earlier was ill-considered. No.
+
+[Earlier:Guild:ThievesGuild]
+After earlier? I'd sooner pick a guard's pocket.
+Earlier marked you. No.
+
+[Earlier:Guild:DarkBrotherhood]
+After earlier? Be glad I'm only refusing to talk.
+Earlier has been noted. No.
+
+[Earlier:Guild:HolyOrder]
+After earlier, pray for forgiveness. Not from me, today.
+Earlier was no virtue. No.
+
+[Earlier:Guild:KnightlyOrder]
+After earlier? A knight remembers. No.
+Earlier was unchivalrous. No.
+
+[Earlier:Guild:Bards]
+After earlier? That's a sorry tale. No.
+Earlier made a poor song. No.
+
+[Earlier:Guild:Necromancers]
+After earlier? No.
+Earlier was noted. No.
+
+[Earlier:Guild:Witches]
+After earlier? No.
+Earlier left a bad taste. No.
+
+[Earlier:Guild:Archaeologists]
+After earlier? Some things stay buried. No.
+Earlier is a find I'd rather forget. No.
+
+[Earlier:Guild:RedLantern]
+After earlier? Not even for coin.
+Earlier costs extra, and you can't afford it today.
