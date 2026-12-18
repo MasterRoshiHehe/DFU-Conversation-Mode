@@ -709,6 +709,7 @@ namespace ConversationMode
             string steps = null;
             FinishPendingRestore();
             activeWindow = window;
+            ConversationLayout.ClearMeta();   // v0.58.6
             SkinRecord existing;
             if (skins.TryGetValue(window, out existing) && existing.layout != null)
                 existing.layout.OnConversationStart();

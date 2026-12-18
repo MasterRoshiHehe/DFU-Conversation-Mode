@@ -256,6 +256,9 @@ namespace ConversationMode
         static float FeedBottomY { get { return 100f + (FeedMax - 1) * RowH * 0.5f; } }
         readonly List<TextLabel> feedLabels = new List<TextLabel>();
 
+        // v0.58.6 (user): notices from the last conversation don't carry into the next one.
+        public static void ClearMeta() { metaLines.Clear(); }
+
         public static void Meta(string text, Color col)
         {
             if (string.IsNullOrEmpty(text)) return;

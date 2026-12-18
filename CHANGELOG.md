@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.6 (2026-12-18)
+- The right-side notice feed is cleared when a new conversation opens (notices from the last NPC no longer carry over).
+
 ## 0.58.5 (2026-12-18)
 - Back on Upper (flick up or zoom out), the Upper portrait is fitted afresh: the Lower picture's solid-edge Fill-screen size no longer sticks to it.
 
