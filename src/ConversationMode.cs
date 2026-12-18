@@ -318,6 +318,7 @@ namespace ConversationMode
             double ms = sw.Elapsed.TotalMilliseconds;
             // v0.32.4: breadcrumbs for freeze reports (the last line in Player.log shows where it stopped)
             if (Instance != null && Instance.debugLog) Debug.Log("[ConversationMode] [Test] open step done: " + name);
+            FreezeWatch.Step("open step after " + name);
             if (ms > 2.0) steps = (steps == null ? "" : steps + ", ") + name + " " + ms.ToString("0.0");
             sw.Reset(); sw.Start();
         }
@@ -325,11 +326,14 @@ namespace ConversationMode
         void Tick()
         {
             tickWatch.Reset(); tickWatch.Start();
+            FreezeWatch.Beat(activeWindow != null);   // v0.60.8
+            FreezeWatch.Step("frame start");
             try { TickCore(); }
             finally
             {
                 tickWatch.Stop();
                 CheckHitch(tickWatch.Elapsed.TotalMilliseconds);
+                FreezeWatch.Step("frame end (engine / other mods / UI next)");
             }
         }
 
@@ -338,23 +342,28 @@ namespace ConversationMode
 
         void TickCore()
         {
+            FreezeWatch.Step("FinishPendingRestore");
             if (npcRestorePending && (slideOutTex.Count == 0 || slideOutT >= SpriteReturnAt || Time.realtimeSinceStartup > npcRestoreDeadline))
                 FinishPendingRestore();
             if (DaggerfallUI.Instance == null)
                 return;
             IUserInterfaceManager ui = DaggerfallUI.UIManager;
+            FreezeWatch.Step("RestorePendingHud");
             if (activeWindow == null && pendingHudRestore.Count > 0)
                 RestorePendingHud(HudRestorePerFrame);
             if (ui == null)
                 return;
 
+            FreezeWatch.Step("TickServices");
             if ((absorbServices || absorbNpcMenus) && mode == 0)
                 TickServices(ui);
+            FreezeWatch.Step("TickQuestOffers");
             if (questsInConversation && mode == 0)
                 TickQuestOffers(ui);
 
             if (activeWindow == null)
             {
+                FreezeWatch.Step("SyncDpClickSetting");
                 SyncDpClickSetting();   // DP decides Lower/Upper from the click at the next activation
                 if (!HarmonyLoader.Applied && (alwaysTalk || RefusalLines.Enabled || RefusalLines.GreetingsEnabled || Social.Enabled))
                     HarmonyLoader.ApplyPatches();   // Harmony may only become available after another mod loads it
@@ -437,6 +446,7 @@ namespace ConversationMode
                 HideScreenDimmers();
                 if (portraitLighting && npcLightPos.HasValue && !InWorldPortrait.Ready)   // v0.21.3: in-world portraits are lit by the scene; the tint is unused there
                 {
+                    FreezeWatch.Step("PortraitLighting.Update");
                     PortraitLighting.Update(npcLightPos.Value, lightingStrength, lightSnap);
                     lightSnap = false;
                 }
@@ -446,25 +456,41 @@ namespace ConversationMode
                     HideHudMods(false);
             }
 
+            FreezeWatch.Step("UpdateFov");
             UpdateFov();
             if (activeWindow != null)
             {
+                FreezeWatch.Step("TickEyesUp");
                 TickEyesUp();
                 foreach (ISocialRule sr in Social.Rules) { EyesUpHere eu = sr as EyesUpHere; if (eu != null) eu.TickOpenGrace(); }   // v0.60.6
+                FreezeWatch.Step("TickRefocusWatch");
                 TickRefocusWatch();
+                FreezeWatch.Step("TickBustSequence");
                 TickBustSequence();
+                FreezeWatch.Step("TickSpeechQueue");
                 TickSpeechQueue();
+                FreezeWatch.Step("TickResponses");
                 TickResponses();   // v0.40.0
+                FreezeWatch.Step("TickIdle");
                 TickIdle();
+                FreezeWatch.Step("TickDodgePulse");
                 TickDodgePulse();
+                FreezeWatch.Step("VoiceClick.Tick");
                 VoiceClick.Tick();
+                FreezeWatch.Step("TickWalkOut");
                 TickWalkOut();
+                FreezeWatch.Step("TickLowerCheck");
                 TickLowerCheck();
+                FreezeWatch.Step("TickPortraitLook");
                 TickPortraitLook();   // v0.56.0
             }
+            FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
+            FreezeWatch.Step("Vignette.Tick");
             Vignette.Tick(activeWindow != null);   // v0.56.2
+            FreezeWatch.Step("HookTransitions");
             HookTransitions();
+            FreezeWatch.Step("TickPrewarm");
             TickPrewarm();
             if (diagAt > 0f && Time.unscaledTime >= diagAt)
             {
@@ -472,6 +498,7 @@ namespace ConversationMode
                 if (activeWindow != null && LitPanel.Visible)
                     Debug.Log(LogTag + "Portrait state: " + InWorldPortrait.DiagState() + string.Format(", panel alpha {0:0.00}", LitPanel.Alpha));
             }
+            FreezeWatch.Step("TickEject");
             TickEject();
             // v0.39.1 (user: a quest bet took gold without a sound): any change to the player's gold while talking (and
             // for 2 s after, while quest lines finish) plays the coin sound. Only checked during conversations.
@@ -484,8 +511,10 @@ namespace ConversationMode
                 lastGold = gold;
             }
             else lastGold = -1;
+            FreezeWatch.Step("Retaliation.TickArrest");
             Retaliation.TickArrest(activeWindow != null || slideOutT < 1f);
             System.Diagnostics.Stopwatch rw = System.Diagnostics.Stopwatch.StartNew();
+            FreezeWatch.Step("InWorldPortrait.RenderNow");
             InWorldPortrait.RenderNow(this);
             double rms = rw.Elapsed.TotalMilliseconds;
             if (rms > 3.0) lastSteps = (lastSteps == null ? "" : lastSteps + ", ") + "portrait render " + rms.ToString("0.0");

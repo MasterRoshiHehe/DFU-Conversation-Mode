@@ -640,7 +640,9 @@ namespace ConversationMode
         {
             if (mainPanel == null)
                 return;
+            FreezeWatch.Beat(true);   // the talk window's own update also counts as a live frame
 
+            FreezeWatch.Step("layout SyncPortrait");
             SyncPortrait();
             UpdateDisposition();
             UpdateKnownInfo();
@@ -648,14 +650,17 @@ namespace ConversationMode
             UpdateFeedback();
             ApplyAnchors();
 
+            FreezeWatch.Step("layout services");
             if (servicesVersion != ConversationModeMain.ServicesVersion)
                 RebuildServices();
+            FreezeWatch.Step("layout SyncRows");
             SyncRows();
             UpdateLowerGreeting();
             float nowReal = Time.realtimeSinceStartup;
             if (lastRefreshReal > 0f && nowReal - lastRefreshReal > 0.15f && subtitle != null)
                 subtitle.SkipLostTime(nowReal - lastRefreshReal - 1f / 60f);
             lastRefreshReal = nowReal;
+            FreezeWatch.Step("layout subtitle");
             UpdateSubtitle();
             fontsChanged = false;
             ApplyFontsUnder(mainPanel, 0);
@@ -668,6 +673,7 @@ namespace ConversationMode
             replies.Enabled = false;
             convUp.Enabled = false;
             convDown.Enabled = false;
+            FreezeWatch.Step("layout history");
             UpdateHistory();
 
             string option = Reflect.Value(window, "selectedTalkOption");

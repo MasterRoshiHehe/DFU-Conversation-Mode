@@ -168,6 +168,7 @@ namespace ConversationMode
             if (inWindowChange)
                 return;
             inWindowChange = true;
+            FreezeWatch.Step("window change (" + (hookedUi != null && hookedUi.TopWindow != null ? hookedUi.TopWindow.GetType().Name : "-") + ")");
             try
             {
                 if (!questsInConversation || mode != 0 || hookedUi == null)

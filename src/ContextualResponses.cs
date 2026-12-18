@@ -814,6 +814,7 @@ namespace ConversationMode
             ContextualResponses.Pending = null;
             ContextualResponses.Active = e;
             ContextualResponses.Shown(e);
+            FreezeWatch.Step("Second chances rows (" + e.K + ")");
             ShowResponses(e);
         }
 

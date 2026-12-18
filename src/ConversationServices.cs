@@ -197,6 +197,7 @@ namespace ConversationMode
                     return false;
                 }
                 lastOpenTalkFrame = Time.frameCount;
+                FreezeWatch.Step("OpenTalk (" + why + ")");
                 GameManager.Instance.TalkManager.TalkToStaticNPC(npc);
                 // v0.47.2: a questor gets the quest offer window instead of the talk; that is no conversation, so the
                 // quest path may open the real one in the same frame (0.46.8 skipped it and the offer went vanilla).
@@ -692,6 +693,7 @@ namespace ConversationMode
 
         public static bool TalkToNpc_Prefix(TalkManager __instance)
         {
+            FreezeWatch.Step("TalkToNpc (greeting / refusal)");
             NpcDisposition.ApplyAtTalk(__instance);   // v0.25.0 SharedDisposition: before greeting / refusal
             HarmonyLoader.TryPatchDynamicPortraits();
             HarmonyLoader.TryPatchTalkWindow();

@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.60.8 (2026-12-18)
+- Freeze watchdog (always on, memory only): if no frame finishes for 4 s during a conversation, Player.log gets "FREEZE WATCH ... Stuck in: <step>" with the last breadcrumbs, to find a tester's hard freeze.
+
 ## 0.60.7 (2026-12-18)
 - "Earlier today" brush-off lines ([Earlier:*] in RefusalLines.txt, 360 lines: base, 12 archetypes, children, social groups, races, guilds).
 
