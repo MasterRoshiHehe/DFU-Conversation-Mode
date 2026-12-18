@@ -1075,6 +1075,7 @@ namespace ConversationMode
         const float EyesPan = 0.35f, EyesSpriteIn = 0.1f, EyesLowerOut = 0.06f, EyesHold = 0.02f, EyesFadeIn = 0f;   // v0.19.4: Upper appears instantly (no fade)
         float eyesT = -1f;
         bool eyesStarted, eyesAngry, eyesSprite;
+        bool eyesToLower, eyesQuiet;   // v0.58.8: the bust pan run in reverse (flick down) / as the player's own move (flick)
         float eFovFrom, eFovTo, eTxFrom, eTxTo, eTyFrom, eTyTo, eM02From, eM02To, eM12From, eM12To, eSideFrom, eSideTo;
         Vector3 eBackFrom, eBackTo, eCentreFrom, eCentreTo;
 
@@ -1326,6 +1327,24 @@ namespace ConversationMode
         {
             if (eyesT >= 0f || activeWindow == null)
                 return;
+            eyesToLower = false; eyesQuiet = false;
+            StartEyesPan(angry);
+        }
+
+        // v0.58.8 (user: "take what we already have for getting busted and the camera panning up and use that exact
+        // same function and then reverse it"): the portrait-look flick runs the bust pan, both ways, with no mood,
+        // no NPC reaction and no social check.
+        public bool RequestLookPan(bool toLower)
+        {
+            if (eyesT >= 0f || activeWindow == null)
+                return false;
+            eyesToLower = toLower; eyesQuiet = true;
+            StartEyesPan(false);
+            return true;
+        }
+
+        void StartEyesPan(bool angry)
+        {
             eyesAngry = angry;
             eyesStarted = false;
             eyesArrived = false;
@@ -1383,6 +1402,7 @@ namespace ConversationMode
             eyesSprite = false;
             eyesT = -1f;
             eyesStarted = false;
+            eyesToLower = false; eyesQuiet = false;
             poseBlendOn = false;
             forceUpperSpot = false;
             InWorldPortrait.FreezeWorld = false;
@@ -1431,7 +1451,18 @@ namespace ConversationMode
                 bool wasActive = focusActive;
                 fovT = 1f;   // a zoom still running is finished by this move
                 BeginPoseBlend();   // v0.23.5: from the pose shown now, not a jump to the new spot's pose
-                forceUpperSpot = true;
+                if (eyesToLower)
+                {
+                    // Reverse: DP goes Lower first, so SetupFocus frames the Lower spot.
+                    forceUpperSpot = false;
+                    SocialDp.SetLower(true);
+                    ConversationLayout.PortraitIsLower = true;
+                }
+                else
+                {
+                    forceUpperSpot = true;
+                    ConversationLayout.PortraitIsLower = false;
+                }
                 bool ok = cam != null && haveOriginalFov && SetupFocus(cam);
                 if (ok)
                 {
@@ -1449,7 +1480,8 @@ namespace ConversationMode
                 }
                 // Upper now: DP switches straight away, so its frames are loaded long before the camera arrives.
                 InWorldPortrait.ExpectUpper(EyesPan + 1.0f);
-                SocialDp.SetLower(false);
+                InWorldPortrait.ExpectLowerPicture = eyesToLower;
+                if (!eyesToLower) SocialDp.SetLower(false);
                 if (eyesAngry)
                     DpMood.Mood("Ang", 5f, "eyes up here");
                 eUpperInWorld = ok && InWorldPortrait.SkewWorld != null && InWorldPortrait.HasPinned;
@@ -1461,7 +1493,7 @@ namespace ConversationMode
                 }
                 else
                     InWorldPortrait.SuppressLive = InWorldPortrait.HasPinned;
-                Debug.Log("[ConversationMode] Eyes up here: view pans to the Upper portrait" + (ok ? "" : " (no Upper spot, framing kept)")
+                Debug.Log("[ConversationMode] " + (eyesQuiet ? "Portrait look flick" : "Eyes up here") + ": view pans to the " + (eyesToLower ? "Lower" : "Upper") + " portrait" + (ok ? "" : " (no spot, framing kept)")
                     + (eUpperInWorld ? ", Upper already in place." : ", Upper shown on arrival."));
             }
             eyesT += Time.unscaledDeltaTime;

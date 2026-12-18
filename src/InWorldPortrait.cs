@@ -69,15 +69,20 @@ namespace ConversationMode
         public static bool UpperReady;
         static bool rejectLogged;
 
+        // v0.58.8: the same wait works the other way (flick down = the bust pan reversed): then only _Low frames count.
+        public static bool ExpectLowerPicture;
+
         static bool NotUpper(Texture tex)
         {
             string n = tex != null ? tex.name : null;
-            return string.IsNullOrEmpty(n) || n.IndexOf('_') < 0 || n.IndexOf("_Low", StringComparison.Ordinal) >= 0
-                   || tex.width <= 8 || tex.height <= 8;
+            if (string.IsNullOrEmpty(n) || n.IndexOf('_') < 0 || tex.width <= 8 || tex.height <= 8) return true;
+            bool low = n.IndexOf("_Low", StringComparison.Ordinal) >= 0;
+            return ExpectLowerPicture ? !low : low;
         }
 
         public static void ExpectUpper(float seconds)
         {
+            if (seconds <= 0f) ExpectLowerPicture = false;
             ExpectUpperUntil = seconds > 0f ? Time.realtimeSinceStartup + seconds : -1f;
             UpperReady = seconds <= 0f;
             rejectLogged = false;

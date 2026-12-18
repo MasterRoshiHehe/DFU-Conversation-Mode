@@ -49,6 +49,7 @@ namespace ConversationMode
             if (LookTransformActive && debugLog) Debug.Log(LogTag + "Portrait look: reset (" + why + ").");
             if (switchT >= 0f && !EyesUpBusy) EndSwitchAnim();
             switchT = -1f;
+            flickCheckPending = false;
             lookZ = 1f; lookOffX = lookOffY = 0f;
             lookDrag = false;
             lookSeconds = 0f;
@@ -109,6 +110,7 @@ namespace ConversationMode
             if (lookWasLower && !lower) ResetLook("view went to the Upper portrait");
             lookWasLower = lower;
             if (!PortraitLookOn || !LitPanel.Visible || EyesUpBusy || BustSequenceActive) { lookDrag = false; return; }
+            if (flickCheckPending) RunFlickCheck();
             ConversationLayout lay = CurrentLayout();
             bool hover = lay != null && lay.PortraitLookHover();
             float now = Time.unscaledTime;
@@ -404,6 +406,17 @@ namespace ConversationMode
                 + InWorldPortrait.DiagState() + string.Format(", panel alpha {0:0.00} | ", LitPanel.Alpha) + InWorldPortrait.DiagSlots());
         }
 
+        bool flickCheckPending;
+        void RunFlickCheck()
+        {
+            flickCheckPending = false;
+            SocialContext c = Social.Current;
+            if (c == null || !ConversationLayout.PortraitIsLower) return;
+            // About the same odds as idling on the Lower portrait; told "eyes up" today = caught again at once.
+            string line = c.Npc != null && c.Npc.EyesUp ? LookRule(r => r.LookAgain(c)) : LookRule(r => r.IdleCheck(c));
+            if (line != null) SayLookLine(line);
+        }
+
         void Flick(bool toLower)
         {
             SocialContext c = Social.Current;
@@ -417,19 +430,14 @@ namespace ConversationMode
                 if (!LowerArtForThisNpc()) { Debug.Log(LogTag + "Portrait look: flick down ignored (no Lower art)."); return; }
                 Debug.Log(LogTag + "Portrait look: flick down to the Lower portrait.");
                 ResetLook("switch");
-                LookBackDown();
-                if (c != null)
-                {
-                    // About the same odds as idling on the Lower portrait; told "eyes up" today = caught again at once.
-                    string line = c.Npc != null && c.Npc.EyesUp ? LookRule(r => r.LookAgain(c)) : LookRule(r => r.IdleCheck(c));
-                    if (line != null) SayLookLine(line);
-                }
+                RequestLookPan(true);   // v0.58.8 (user): the bust pan, reversed
+                flickCheckPending = c != null;   // the look check runs once the pan has arrived
             }
             else
             {
                 Debug.Log(LogTag + "Portrait look: flick up to the Upper portrait.");
                 ResetLook("switch");
-                LookBackUp();   // v0.58.2 (user): the player's own move, a plain reframe like the flick down (not the bust pan)
+                RequestLookPan(false);   // v0.58.8 (user): the exact bust pan, without the NPC's reaction
             }
         }
     }

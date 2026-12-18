@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.8 (2026-12-18)
+- Portrait-look flick uses the bust ("eyes up here") pan itself: flick up = that pan without the NPC's reaction, flick down = the same pan reversed. The look check after a flick down runs once the pan arrives.
+
 ## 0.58.7 (2026-12-18)
 - Portrait look works on portraits anchored to the left side: only the menu rows and buttons block zoom/pan, not the whole topic column.
 
