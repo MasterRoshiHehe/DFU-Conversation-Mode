@@ -2137,11 +2137,20 @@ namespace ConversationMode
                 || (c is TextLabel && feedLabels.Contains((TextLabel)c));   // v0.49.3 (user): notices show the moment they land
         }
 
-        // v0.56.1 (user): skipping/finishing a line is keyboard only; mouse buttons are for portrait look
-        // (drag, flick, wheel). Unity's anyKeyDown also fires for mouse buttons, so those are filtered out.
+        // Skipping/finishing a line: any key or click; in View mode clicks are for looking, so only keys.
+        static bool KeyboardKeyDown()
+        {
+            foreach (KeyCode k in new[] { KeyCode.Space, KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Escape, KeyCode.Tab, KeyCode.Backspace })
+                if (Input.GetKeyDown(k)) return true;
+            return false;
+        }
+
         public static bool KeySkip()
         {
-            return Input.anyKeyDown && !Input.GetMouseButtonDown(0) && !Input.GetMouseButtonDown(1) && !Input.GetMouseButtonDown(2);
+            // v0.58.3 (user): clicks skip as before; only in View mode (mouse = looking) they don't.
+            bool mouse = Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2);
+            if (mouse && ViewMode) return Input.anyKeyDown && KeyboardKeyDown();
+            return Input.anyKeyDown;
         }
 
         void UpdateTalking()
@@ -2154,7 +2163,7 @@ namespace ConversationMode
             if (!talking)
                 return;
             bool input = Time.frameCount > talkingStartFrame + 1 &&
-                         KeySkip();   // v0.56.1 (user): keys only, the mouse is for looking
+                         KeySkip();   // v0.58.3: clicks too, except in View mode
             // v0.19.7: a short grace after the line's time, so a line that follows straight after (greeting swap,
             // a social line) keeps the menu hidden instead of showing it for a few frames.
             bool expired = Time.unscaledTime >= talkingUntil + TalkGrace && !DynamicPortraitsBusy();

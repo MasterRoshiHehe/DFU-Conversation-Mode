@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.3 (2026-12-18)
+- Fix (user): mouse clicks skip lines again; only in View mode (where the mouse is for looking) clicks don't skip, keys still do.
+
 ## 0.58.2 (2026-12-18)
 - Fix: panning and zooming onto the Lower area never switched (the wide screen showed more than the square portrait, so the overlap stayed under the threshold); only the part showing the portrait counts now.
 - Flick up is now a plain reframe to the Upper portrait (like the flick down), not the "eyes up" bust pan.
