@@ -196,7 +196,7 @@ namespace ConversationMode
                 LastDay = Social.Today() - n % 9, PrevDay = Social.Today() - n % 20
             };
             if (n % 6 == 0) rec.Flags.Add("threatened");
-            var c = new SocialContext { Npc = rec, Disposition = disp, NpcFaction = faction, Gender = n % 2 };
+            var c = new SocialContext { Npc = rec, Disposition = disp, NpcFaction = faction, Gender = n % 2, NpcTags = n % 3 == 0 ? new List<string> { "Ohmes" } : new List<string>() };   // v0.54.0 tags
             c.RaceShown = Races[n % Races.Length];
             int id = faction;
             try
@@ -331,6 +331,8 @@ namespace ConversationMode
                 Call("GossipReach", () => Web.Sum("GossipReach", c, 0f, Web.NoBuiltIn));
                 Call("TownHeard", () => TownTalk.Heard(c));
                 Call("TypedNameMax", () => TextEntry.MaxNameLength(c));
+                Call("BarkAllowed", () => Web.Sum("BarkAllowed", c, 0f, Web.NoBuiltIn, null, -1, "Khajiit_Female_Nya"));
+                Call("RaceLineKey", () => Web.FirstWord("RaceLineKey", c, "Keep"));
                 Call("BarkPitchSpan", () => Web.Sum("BarkPitchSpan", c, 0f, Web.NoBuiltIn, null, -1, RaceBarks.GroupOf("Khajiit", "Female", "Nya3")));
                 Call("TypedName", () => TextEntry.CleanName("  ria  of-the  vale ", "Ria Vale", TextEntry.MaxNameLength(c)));
                 foreach (string act in TownActs)

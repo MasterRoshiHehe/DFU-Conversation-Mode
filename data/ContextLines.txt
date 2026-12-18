@@ -5115,3 +5115,302 @@ Snapping at me makes it worse.
 Blunt and insulting. Pay.
 That mouth just raised your debt.
 Watch your tone, and pay.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Apology:Accept:Peek:Race:Ohmes]
+Hm. This one accepts. Look, then. This one does not mind.
+Khajiit forgives. Easily, this time. Khajiit allows the looking.
+Such pretty sorrow. This one believes it. Look all you like, friend.
+The moons are kind tonight, and so is Khajiit. Eyes are free. Look.
+This one has heard worse apologies. And better. This one accepts. This one is used to admirers. Look.
+Your words are sweet. Sweeter than sugar, almost. Look. Khajiit has nothing to hide.
+Ahh. Khajiit is not one to hold a grudge. Look, then. This one does not mind.
+This one forgives, friend. Khajiit allows the looking.
+Fine, fine. This one's tail is no longer twitching. Look all you like, friend.
+Khajiit accepts your sorry. Eyes are free. Look.
+
+[Apology:Accept:Deflect:Race:Ohmes]
+Hm. This one accepts. Ask once more. Khajiit will tell you.
+Khajiit forgives. Easily, this time. Ask again, friend.
+Such pretty sorrow. This one believes it. This one will speak plainly. Ask again.
+The moons are kind tonight, and so is Khajiit. Ask again. Khajiit is listening.
+This one has heard worse apologies. And better. This one accepts. Put the question again. This one answers now.
+Your words are sweet. Sweeter than sugar, almost. Ask again, and this one will answer.
+Ahh. Khajiit is not one to hold a grudge. Ask once more. Khajiit will tell you.
+This one forgives, friend. Ask again, friend.
+Fine, fine. This one's tail is no longer twitching. This one will speak plainly. Ask again.
+Khajiit accepts your sorry. Ask again. Khajiit is listening.
+
+[Apology:Accept:Refused:Race:Ohmes]
+Hm. This one accepts. Go on. This one has ears.
+Khajiit forgives. Easily, this time. Speak, friend.
+Such pretty sorrow. This one believes it. Tell this one what you need.
+The moons are kind tonight, and so is Khajiit. Khajiit will hear you now.
+This one has heard worse apologies. And better. This one accepts. Speak. This one listens.
+Your words are sweet. Sweeter than sugar, almost. What is it you want of Khajiit?
+Ahh. Khajiit is not one to hold a grudge. Go on. This one has ears.
+This one forgives, friend. Speak, friend.
+Fine, fine. This one's tail is no longer twitching. Tell this one what you need.
+Khajiit accepts your sorry. Khajiit will hear you now.
+
+[Apology:Accept:Dismiss:Race:Ohmes]
+Hm. This one accepts. Stay. We talk more.
+Khajiit forgives. Easily, this time. This one was hasty. Stay.
+Such pretty sorrow. This one believes it. Stay, then. All is well.
+The moons are kind tonight, and so is Khajiit. Stay. This one is not angry now.
+This one has heard worse apologies. And better. This one accepts. Stay a while, friend.
+Your words are sweet. Sweeter than sugar, almost. Khajiit lets you stay.
+Ahh. Khajiit is not one to hold a grudge. Stay. We talk more.
+This one forgives, friend. This one was hasty. Stay.
+Fine, fine. This one's tail is no longer twitching. Stay, then. All is well.
+Khajiit accepts your sorry. Stay. This one is not angry now.
+
+[Bribe:Accept:Peek:Race:Ohmes]
+Ahh, coin. Khajiit understands coin. Look, then. This one does not mind.
+This one accepts your generosity. Khajiit allows the looking.
+Gold speaks a language all Khajiit know. Look all you like, friend.
+A fair price. This one is satisfied. Eyes are free. Look.
+Coin makes this one so very forgiving. This one is used to admirers. Look.
+Khajiit takes it. Of course Khajiit takes it. Look. Khajiit has nothing to hide.
+This one likes the sound of that purse. Look, then. This one does not mind.
+Ahh. Now we understand each other. Khajiit allows the looking.
+Khajiit is pleased with this trade. Look all you like, friend.
+Such shiny apologies. This one approves. Eyes are free. Look.
+
+[Bribe:Accept:Deflect:Race:Ohmes]
+Ahh, coin. Khajiit understands coin. Ask once more. Khajiit will tell you.
+This one accepts your generosity. Ask again, friend.
+Gold speaks a language all Khajiit know. This one will speak plainly. Ask again.
+A fair price. This one is satisfied. Ask again. Khajiit is listening.
+Coin makes this one so very forgiving. Put the question again. This one answers now.
+Khajiit takes it. Of course Khajiit takes it. Ask again, and this one will answer.
+This one likes the sound of that purse. Ask once more. Khajiit will tell you.
+Ahh. Now we understand each other. Ask again, friend.
+Khajiit is pleased with this trade. This one will speak plainly. Ask again.
+Such shiny apologies. This one approves. Ask again. Khajiit is listening.
+
+[Bribe:Accept:Refused:Race:Ohmes]
+Ahh, coin. Khajiit understands coin. Go on. This one has ears.
+This one accepts your generosity. Speak, friend.
+Gold speaks a language all Khajiit know. Tell this one what you need.
+A fair price. This one is satisfied. Khajiit will hear you now.
+Coin makes this one so very forgiving. Speak. This one listens.
+Khajiit takes it. Of course Khajiit takes it. What is it you want of Khajiit?
+This one likes the sound of that purse. Go on. This one has ears.
+Ahh. Now we understand each other. Speak, friend.
+Khajiit is pleased with this trade. Tell this one what you need.
+Such shiny apologies. This one approves. Khajiit will hear you now.
+
+[Bribe:Accept:Dismiss:Race:Ohmes]
+Ahh, coin. Khajiit understands coin. Stay. We talk more.
+This one accepts your generosity. This one was hasty. Stay.
+Gold speaks a language all Khajiit know. Stay, then. All is well.
+A fair price. This one is satisfied. Stay. This one is not angry now.
+Coin makes this one so very forgiving. Stay a while, friend.
+Khajiit takes it. Of course Khajiit takes it. Khajiit lets you stay.
+This one likes the sound of that purse. Stay. We talk more.
+Ahh. Now we understand each other. This one was hasty. Stay.
+Khajiit is pleased with this trade. Stay, then. All is well.
+Such shiny apologies. This one approves. Stay. This one is not angry now.
+
+[Intimidate:Success:Peek:Race:Ohmes]
+Easy, easy. This one does not want trouble. Look, then. This one does not mind.
+Khajiit yields. Put away that look. Khajiit allows the looking.
+Khajiit is no fool. This one backs down. Eyes are free. Look.
+All right. This one will not fight you. This one is used to admirers. Look.
+No need for claws. This one gives way. Look. Khajiit has nothing to hide.
+Hm. This one knows when to bow. Look, then. This one does not mind.
+Khajiit is wise enough to be afraid. Khajiit allows the looking.
+Fine, fine. This one yields. Look all you like, friend.
+Calm yourself. Khajiit listens. Eyes are free. Look.
+
+[Intimidate:Success:Deflect:Race:Ohmes]
+Easy, easy. This one does not want trouble. Ask once more. Khajiit will tell you.
+Khajiit yields. Put away that look. Ask again, friend.
+Khajiit is no fool. This one backs down. Ask again. Khajiit is listening.
+All right. This one will not fight you. Put the question again. This one answers now.
+No need for claws. This one gives way. Ask again, and this one will answer.
+Hm. This one knows when to bow. Ask once more. Khajiit will tell you.
+Khajiit is wise enough to be afraid. Ask again, friend.
+Fine, fine. This one yields. This one will speak plainly. Ask again.
+Calm yourself. Khajiit listens. Ask again. Khajiit is listening.
+
+[Intimidate:Success:Refused:Race:Ohmes]
+Easy, easy. This one does not want trouble. Go on. This one has ears.
+Khajiit yields. Put away that look. Speak, friend.
+Khajiit is no fool. This one backs down. Khajiit will hear you now.
+All right. This one will not fight you. Speak. This one listens.
+No need for claws. This one gives way. What is it you want of Khajiit?
+Hm. This one knows when to bow. Go on. This one has ears.
+Khajiit is wise enough to be afraid. Speak, friend.
+Fine, fine. This one yields. Tell this one what you need.
+Calm yourself. Khajiit listens. Khajiit will hear you now.
+
+[Intimidate:Success:Dismiss:Race:Ohmes]
+Easy, easy. This one does not want trouble. Stay. We talk more.
+Khajiit yields. Put away that look. This one was hasty. Stay.
+Khajiit is no fool. This one backs down. Stay. This one is not angry now.
+All right. This one will not fight you. Stay a while, friend.
+No need for claws. This one gives way. Khajiit lets you stay.
+Hm. This one knows when to bow. Stay. We talk more.
+Khajiit is wise enough to be afraid. This one was hasty. Stay.
+Fine, fine. This one yields. Stay, then. All is well.
+Calm yourself. Khajiit listens. Stay. This one is not angry now.
+
+[Smooth:Success:Peek:Race:Ohmes]
+Ahh, such a sweet tongue. Khajiit likes you. Look, then. This one does not mind.
+Your words purr. This one is charmed. Khajiit allows the looking.
+Clever one. Khajiit approves. Look all you like, friend.
+This one enjoys a silver tongue. Eyes are free. Look.
+Hm. You speak almost like Khajiit. This one is used to admirers. Look.
+Such charm. This one cannot refuse. Look. Khajiit has nothing to hide.
+Ahh. Well said, friend. Look, then. This one does not mind.
+This one is won over. Khajiit allows the looking.
+Khajiit likes the way you talk. Look all you like, friend.
+Sweet words for a sweet ear. Fine. Eyes are free. Look.
+
+[Smooth:Success:Deflect:Race:Ohmes]
+Ahh, such a sweet tongue. Khajiit likes you. Ask once more. Khajiit will tell you.
+Your words purr. This one is charmed. Ask again, friend.
+Clever one. Khajiit approves. This one will speak plainly. Ask again.
+This one enjoys a silver tongue. Ask again. Khajiit is listening.
+Hm. You speak almost like Khajiit. Put the question again. This one answers now.
+Such charm. This one cannot refuse. Ask again, and this one will answer.
+Ahh. Well said, friend. Ask once more. Khajiit will tell you.
+This one is won over. Ask again, friend.
+Khajiit likes the way you talk. This one will speak plainly. Ask again.
+Sweet words for a sweet ear. Fine. Ask again. Khajiit is listening.
+
+[Smooth:Success:Refused:Race:Ohmes]
+Ahh, such a sweet tongue. Khajiit likes you. Go on. This one has ears.
+Your words purr. This one is charmed. Speak, friend.
+Clever one. Khajiit approves. Tell this one what you need.
+This one enjoys a silver tongue. Khajiit will hear you now.
+Hm. You speak almost like Khajiit. Speak. This one listens.
+Such charm. This one cannot refuse. What is it you want of Khajiit?
+Ahh. Well said, friend. Go on. This one has ears.
+This one is won over. Speak, friend.
+Khajiit likes the way you talk. Tell this one what you need.
+Sweet words for a sweet ear. Fine. Khajiit will hear you now.
+
+[Smooth:Success:Dismiss:Race:Ohmes]
+Ahh, such a sweet tongue. Khajiit likes you. Stay. We talk more.
+Your words purr. This one is charmed. This one was hasty. Stay.
+Clever one. Khajiit approves. Stay, then. All is well.
+This one enjoys a silver tongue. Stay. This one is not angry now.
+Hm. You speak almost like Khajiit. Stay a while, friend.
+Such charm. This one cannot refuse. Khajiit lets you stay.
+Ahh. Well said, friend. Stay. We talk more.
+This one is won over. This one was hasty. Stay.
+Khajiit likes the way you talk. Stay, then. All is well.
+Sweet words for a sweet ear. Fine. Stay. This one is not angry now.
+
+[Apology:Refuse:Race:Ohmes]
+No. This one does not forgive so easily.
+Khajiit has a long memory.
+Your sorry is thin as moonlight.
+This one hears words. This one does not believe them.
+No, friend. Not this time.
+Khajiit's tail says no.
+This one is not fooled by a sad face.
+Hmph. No.
+
+[Apology:Pathetic:Race:Ohmes]
+Again with the sorry? This one grows weary.
+Khajiit has heard enough of this.
+You beg like a skeever. Stop.
+This one is tired of your sorrow.
+Enough. Khajiit's patience is gone.
+Again? This one does not want more words.
+Pathetic. Even for a stranger.
+This one stops listening now.
+
+[Bribe:Refuse:Race:Ohmes]
+Khajiit is not for sale today.
+Keep your coin. This one does not want it.
+No. This one has a price, and it is not this.
+Even Khajiit refuses sometimes.
+This one says no to your gold.
+Hm. No. Not for coin.
+Put it away. This one is not buying.
+Khajiit does not take this coin.
+
+[Bribe:Insulted:Race:Ohmes]
+This is what you offer Khajiit? Ha.
+So little? This one is insulted.
+Khajiit spits on such a small sum.
+You think this one is cheap?
+That is barely a sugar's worth.
+This one has been offered more by beggars.
+Ha. Keep it. Buy yourself some manners.
+Such a tiny purse. Such a tiny respect.
+
+[Bribe:Offended:Race:Ohmes]
+Khajiit is honest. Take your coin away.
+This one does not sell honour.
+You insult this one with your gold.
+Not everything has a price, even for Khajiit.
+This one is offended. Truly.
+Shame on you. Khajiit is not bought.
+The moons see what you did. No.
+This one will remember this.
+
+[Intimidate:Fail:Race:Ohmes]
+Ha. This one is not afraid of you.
+Khajiit has seen scarier things in the desert.
+Your threats are like a kitten's hiss.
+No. This one stays where it is.
+Hm. Khajiit does not scare.
+This one has claws too.
+Try harder. Khajiit is unimpressed.
+Such big words. Such small teeth.
+
+[Intimidate:Brave:Race:Ohmes]
+This one has faced worse than you.
+Khajiit does not bow.
+Show your teeth. This one shows claws.
+No. This one is brave today.
+The moons protect this one.
+You do not frighten Khajiit.
+This one stands. Always.
+Ha. This one laughs at your threat.
+
+[Smooth:Fail:Race:Ohmes]
+Sweet words, empty purse. No.
+Khajiit invented that trick.
+This one knows a honey trap.
+No. Your tongue is not smooth enough.
+Ha. You try to charm Khajiit? Cute.
+This one hears the lie in your purr.
+No, friend. Not today.
+Khajiit is not so easily charmed.
+
+[Intimidate:Fail:Refund:Race:Ohmes]
+The coin is this one's now.
+Khajiit keeps what Khajiit is given.
+No. This one does not give back gold.
+Ha. Gold flows to Khajiit, not away.
+This one keeps it. That is the way.
+No refunds from this one.
+Your threat does not open Khajiit's purse.
+Mine now, friend.
+
+[Intimidate:Brave:Refund:Race:Ohmes]
+This one keeps the gold, and keeps standing.
+Threaten all you like. Khajiit keeps it.
+This one is not afraid. The coin stays.
+Claws out. Gold stays.
+No. This one is brave and rich today.
+Khajiit does not give in to bullies.
+The moons say keep it. This one listens to the moons.
+Ha. No.
+
+[Intimidate:Success:Refund:Race:Ohmes]
+Fine, fine! Take it. This one wants no trouble.
+Here. Khajiit returns your gold.
+All of it. Here. Calm yourself.
+Khajiit gives it back. Happy now?
+Here. This one is not foolish.
+Take your coin. This one yields.
+Gold back. Khajiit backs away.
+

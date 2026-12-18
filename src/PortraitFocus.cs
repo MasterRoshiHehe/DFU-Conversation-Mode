@@ -34,6 +34,11 @@ namespace ConversationMode
 
         List<FocusRecord> tagOnlyRecords = new List<FocusRecord>();
 
+        // v0.54.0 (user 2026-12-18): our own extra NPCFR JSON key "NpcTags": ["Ohmes", ...] (NPCFR ignores it). Plain
+        // words, read into the web as NpcTag:<word> (Ohmes-style Khajiit get the Nya voice, no full-cat looks lines...).
+        class TagRecord { public int Archive, Record, ReplaceArchive, ReplaceRecord, Portrait; public List<string> Tags; }
+        static readonly List<TagRecord> npcTagRecords = new List<TagRecord>();
+
         List<FocusRecord> focusRecords;
         bool focusEnabled = true;
         bool npcSlideIn;   // PortraitFocus "SlideIn" of the current NPC's portrait (per part, top level as fallback)
@@ -387,7 +392,8 @@ namespace ConversationMode
 
         void ParseFocusJson(string text)
         {
-            if (string.IsNullOrEmpty(text) || (text.IndexOf("PortraitFocus", StringComparison.Ordinal) < 0 && text.IndexOf("PortraitTags", StringComparison.Ordinal) < 0))
+            if (string.IsNullOrEmpty(text) || (text.IndexOf("PortraitFocus", StringComparison.Ordinal) < 0 && text.IndexOf("PortraitTags", StringComparison.Ordinal) < 0
+                && text.IndexOf("NpcTags", StringComparison.Ordinal) < 0))
                 return;
             if (text[0] == '﻿')
                 text = text.Substring(1);
@@ -399,6 +405,20 @@ namespace ConversationMode
                 if (item == null || !item.IsDictionary)
                     continue;
                 var d = item.AsDictionary;
+                fsData npcTags;
+                if (d.TryGetValue("NpcTags", out npcTags) && npcTags != null && npcTags.IsList)
+                {
+                    var list = new List<string>();
+                    foreach (fsData t in npcTags.AsList)
+                        if (t != null && t.IsString && !string.IsNullOrEmpty(t.AsString.Trim())) list.Add(t.AsString.Trim());
+                    if (list.Count > 0)
+                        npcTagRecords.Add(new TagRecord
+                        {
+                            Archive = JsonInt(d, "TextureArchive"), Record = JsonInt(d, "TextureRecord"),
+                            ReplaceArchive = JsonInt(d, "ReplaceTextureArchive"), ReplaceRecord = JsonInt(d, "ReplaceTextureRecord"),
+                            Portrait = JsonInt(d, "FlatPortrait"), Tags = list,
+                        });
+                }
                 fsData focus;
                 bool hasFocus = d.TryGetValue("PortraitFocus", out focus) && focus != null && focus.IsDictionary;
                 fsData tags;
@@ -818,6 +838,27 @@ namespace ConversationMode
             }
             catch { }
             return new Ray(cam.transform.position, cam.transform.forward);
+        }
+
+        // The NpcTags of the current static NPC's JSON record (texture + portrait both match first, then portrait, then texture).
+        internal List<string> NpcTagsFor(StaticNPC npc)
+        {
+            if (focusRecords == null)
+                LoadFocusRecords();
+            if (npc == null || npcTagRecords.Count == 0)
+                return new List<string>();
+            int archive = npc.Data.billboardArchiveIndex, record = npc.Data.billboardRecordIndex, portrait = CurrentPortraitId();
+            TagRecord byTexture = null, byPortrait = null;
+            foreach (TagRecord r in npcTagRecords)
+            {
+                bool tex = (r.Archive == archive && r.Record == record) || (r.ReplaceArchive == archive && r.ReplaceRecord == record);
+                bool por = portrait >= 0 && r.Portrait == portrait;
+                if (tex && por) return r.Tags;
+                if (tex && byTexture == null) byTexture = r;
+                if (por && byPortrait == null) byPortrait = r;
+            }
+            TagRecord best = byPortrait ?? byTexture;
+            return best != null ? best.Tags : new List<string>();
         }
 
         FocusRecord FindFocusRecord(StaticNPC npc)

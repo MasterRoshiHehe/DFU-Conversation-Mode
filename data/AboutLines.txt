@@ -1621,3 +1621,14 @@ Blunt question. Yes!
 Member, happily.
 Yes, plainly.
 That I am.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[About:Opinion:Angry:Race:Ohmes]
+%target folk? Do not make me say more.
+
+[About:Opinion:Neutral:Race:Ohmes]
+The %target? Plenty of good among them. Plenty of mischief too.
+
+[About:Opinion:Happy:Race:Ohmes]
+The %target? Delightful company, this one believes!
+

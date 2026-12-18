@@ -2022,3 +2022,23 @@ I'm more than a body to look at.
 [Idle:Lower:3:Social:Scholars]
 Enough. My intellect is up here.
 Look up and ask something worthwhile.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Idle:1:Race:Ohmes]
+Khajiit is listening, friend.
+You wish to say something?
+This one waits. Patiently.
+Speak, friend. Khajiit has ears.
+
+[Idle:2:Race:Ohmes]
+Khajiit grows bored.
+Even a sleeping cat is more talkative.
+This one's patience grows thin.
+Do you speak, or only stare?
+
+[Idle:3:Race:Ohmes]
+Khajiit has waited long enough.
+This one has no more patience for silence.
+Speak, or Khajiit will find better company.
+Enough. Khajiit is done waiting.
+

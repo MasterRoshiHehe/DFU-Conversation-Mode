@@ -2,6 +2,10 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.54.0 (2026-12-18)
+- NPC tags from our own NPCFR JSON key "NpcTags" (e.g. ["Ohmes"]); web condition NpcTag:<word>.
+- Ohmes-style Khajiit: only they use the Nya voice clips (Web [Sum:BarkAllowed]); their race lines use Race:Ohmes keys (Khajiit speech without full-cat looks; first version auto-copied from the Khajiit lines without fur/whisker/muzzle lines, writer to replace).
+
 ## 0.53.3 (2026-12-18)
 - Bark pitch span per voice clip group (Web.txt [Sum:BarkPitchSpan]); the Khajiit "Nya" clips stay close to their recorded pitch.
 - Player dialogue rules baseline (docs/PLAYER-DIALOGUE-RULES.md, DEV-RULES item 0).

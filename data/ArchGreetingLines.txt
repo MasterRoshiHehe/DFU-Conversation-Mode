@@ -2091,3 +2091,148 @@ Hello. Ask, and learn.
 [Greet:Happy:Arch:Sage:Race:WoodElf]
 Ah, a clever friend!
 Welcome! Ask anything!
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Greet:Angry:Arch:Caregiver:Race:Ohmes]
+Foolish one, you are hurt again? What?
+Khajiit scolds you. Now speak.
+
+[Greet:Neutral:Arch:Caregiver:Race:Ohmes]
+Are you hungry, friend? Khajiit worries.
+This one sees you are tired. Speak.
+
+[Greet:Happy:Arch:Caregiver:Race:Ohmes]
+You are safe! Khajiit is glad.
+Ah, friend. Come, let this one look at you.
+
+[Greet:Angry:Arch:Creator:Race:Ohmes]
+You spoil this one's thoughts. Speak.
+Clumsy one. What do you want?
+
+[Greet:Neutral:Arch:Creator:Race:Ohmes]
+Khajiit makes pretty things. Do you like pretty things?
+This one admires good work. What do you need?
+
+[Greet:Happy:Arch:Creator:Race:Ohmes]
+Friend! Khajiit has dreamed up something new.
+Ah, you. This one makes better when you are near.
+
+[Greet:Angry:Arch:Everyman:Race:Ohmes]
+What does the stranger want from Khajiit now?
+This one has troubles enough. Speak.
+
+[Greet:Neutral:Arch:Everyman:Race:Ohmes]
+Khajiit greets you. What do you need?
+Ah, hello. Times are hard for Khajiit, but speak.
+
+[Greet:Happy:Arch:Everyman:Race:Ohmes]
+Friend! Khajiit is glad to see you.
+Ah, it is you. This one has missed your face.
+
+[Greet:Angry:Arch:Explorer:Race:Ohmes]
+This one would rather be on the road. Speak.
+Khajiit wastes the sun talking. What?
+
+[Greet:Neutral:Arch:Explorer:Race:Ohmes]
+Have you seen Elsweyr? No? Khajiit misses the sands.
+Where does the road take you, friend?
+
+[Greet:Happy:Arch:Explorer:Race:Ohmes]
+Wanderer! Tell Khajiit of new places.
+Ah! This one hoped you would come. Stories, yes?
+
+[Greet:Angry:Arch:Hero:Race:Ohmes]
+Khajiit does not bow to cowards. Speak.
+You test this one's claws. Talk.
+
+[Greet:Neutral:Arch:Hero:Race:Ohmes]
+Khajiit sees a fighter. What do you seek?
+This one honours the brave. Are you brave?
+
+[Greet:Happy:Arch:Hero:Race:Ohmes]
+Ha! The brave one returns. Khajiit salutes you.
+Friend! This one would fight beside you.
+
+[Greet:Angry:Arch:Innocent:Race:Ohmes]
+This one is sad you were unkind. Speak.
+Khajiit hoped you were good. Hm.
+
+[Greet:Neutral:Arch:Innocent:Race:Ohmes]
+Hello, friend! Khajiit is happy to meet you.
+This one welcomes you. The moons are kind today.
+
+[Greet:Happy:Arch:Innocent:Race:Ohmes]
+You came back! This one is so happy.
+Friend! Khajiit kept a warm thought for you.
+
+[Greet:Angry:Arch:Jester:Race:Ohmes]
+Khajiit laughs at you, not with you. Speak.
+Ah, the clumsy one. What now?
+
+[Greet:Neutral:Arch:Jester:Race:Ohmes]
+Khajiit has a joke. No, wait, you would not get it. Hello!
+This one is very funny. Ask anyone. Hello!
+
+[Greet:Happy:Arch:Jester:Race:Ohmes]
+Ha! Khajiit's favourite fool returns!
+Friend! This one saved a joke for you.
+
+[Greet:Angry:Arch:Lover:Race:Ohmes]
+Khajiit is still hurt. Speak.
+
+[Greet:Neutral:Arch:Lover:Race:Ohmes]
+Mmm. Khajiit likes your scent.
+Hello, pretty one. Speak to this one.
+
+[Greet:Happy:Arch:Lover:Race:Ohmes]
+Ah, you! This one purrs to see you.
+Sweet friend. Come, talk to Khajiit.
+
+[Greet:Angry:Arch:Magician:Race:Ohmes]
+The moons turn from you. Khajiit sees it.
+This one smells bad fortune on you. Speak.
+
+[Greet:Neutral:Arch:Magician:Race:Ohmes]
+The moons whisper of you, friend.
+Khajiit sees much. What do you seek?
+
+[Greet:Happy:Arch:Magician:Race:Ohmes]
+Ah! The Lattice brought you to this one.
+The moons are bright for you. Welcome.
+
+[Greet:Angry:Arch:Outlaw:Race:Ohmes]
+Khajiit knows nothing. Especially for you.
+Speak quickly. This one's patience is a thin moon.
+
+[Greet:Neutral:Arch:Outlaw:Race:Ohmes]
+Psst. Khajiit has heard things. Perhaps you want to hear them?
+This one sees you are not a guard. Good.
+
+[Greet:Happy:Arch:Outlaw:Race:Ohmes]
+Ah, a friend of the shadows! Welcome.
+Khajiit is pleased. Trouble is more fun with you.
+
+[Greet:Angry:Arch:Ruler:Race:Ohmes]
+You forget yourself before this one. Speak.
+Khajiit does not repeat itself. Talk.
+
+[Greet:Neutral:Arch:Ruler:Race:Ohmes]
+This one listens. Speak with care.
+Speak, and Khajiit will judge.
+
+[Greet:Happy:Arch:Ruler:Race:Ohmes]
+Ah. Khajiit is pleased with you. Speak freely.
+You have earned this one's ear.
+
+[Greet:Angry:Arch:Sage:Race:Ohmes]
+Khajiit has no time for foolish questions.
+This one's wisdom is wasted on you. Speak.
+
+[Greet:Neutral:Arch:Sage:Race:Ohmes]
+Khajiit has seen many things. Ask.
+Every grain of sand holds a story. What is yours?
+
+[Greet:Happy:Arch:Sage:Race:Ohmes]
+Ah, a thinking friend. Khajiit welcomes you.
+Wise one! Ask this one anything.
+

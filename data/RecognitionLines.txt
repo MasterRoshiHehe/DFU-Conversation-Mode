@@ -8811,3 +8811,41 @@ Indeed! There you are, after all this time! Hello.
 Splendid. There you are, after all this time! Hello.
 Ah! I was starting to think I'd never see you again.
 Indeed! I was starting to think I'd never see you again.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Recognize:Seen:Angry:Race:Ohmes]
+This one has seen you before. This one did not like it.
+Hmm. This one knows that scent, and is not pleased.
+
+[Recognize:Seen:Neutral:Race:Ohmes]
+This one thinks it has seen you before.
+Your scent is familiar to this one.
+
+[Recognize:Seen:Happy:Race:Ohmes]
+Ah, this one has seen you about! Welcome.
+This one remembers your scent. Hello again.
+
+[Recognize:Familiar:Angry:Race:Ohmes]
+You again. This one remembers.
+This one has not forgotten you.
+
+[Recognize:Familiar:Neutral:Race:Ohmes]
+This one remembers you. What do you need?
+Ah, you return to this one.
+
+[Recognize:Familiar:Happy:Race:Ohmes]
+You are back! This one is pleased.
+This one remembers you fondly. Welcome back.
+
+[Recognize:Regular:Angry:Race:Ohmes]
+Again? This one grows tired of you.
+You are always here. This one is weary of it.
+
+[Recognize:Regular:Neutral:Race:Ohmes]
+You come so often, this one expects you now.
+Again you visit this one. What is it?
+
+[Recognize:Regular:Happy:Race:Ohmes]
+This one's favourite visitor returns!
+Always good to see you. This one is happy.
+

@@ -53146,3 +53146,45 @@ Pay %gold for that.
 %gold. The law says so.
 Fine is %gold.
 Pay %gold.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Retry:Accept:Angry:Race:Ohmes]
+Fine. This one will answer, but only that.
+You are a stubborn one. This one tells you.
+Hrr. Very well, this one answers.
+
+[Retry:Accept:Neutral:Race:Ohmes]
+This one will tell you, since you ask again.
+Khajiit sees you will not let it go. Here.
+Very well. This one answers that.
+
+[Retry:Accept:Happy:Race:Ohmes]
+Ah, you charm this one. Here is your answer.
+For a friend, this one will say it.
+This one likes your persistence. Listen.
+
+[Retry:Refuse:Angry:Race:Ohmes]
+No. This one has said no.
+Ask again and this one's claws come out. No.
+This one keeps its secrets. No.
+
+[Retry:Refuse:Neutral:Race:Ohmes]
+This one would rather not say.
+No. Some things Khajiit keeps.
+This one's answer has not changed.
+
+[Retry:Refuse:Happy:Race:Ohmes]
+Ha. Not even for you, this one is sorry.
+This one smiles, but still says no.
+No, friend. This one keeps that one.
+
+[Demand:Fee:Race:Ohmes]
+This one saw those eyes. %gold, now.
+Looking costs, and this one is owed %gold.
+Khajiit does not give a show for free. %gold.
+
+[Demand:Fine:Race:Ohmes]
+The law says %gold. This one will have it.
+%gold, by the guard's word. This one is waiting.
+This one fines you %gold. Pay.
+

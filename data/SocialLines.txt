@@ -770,3 +770,14 @@ Hm. Draw, I'd say.
 You tried. I'll give you that.
 I'm the same as before.
 Neither warmer nor colder.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Gift:Liked:Race:Ohmes]
+Ahh, a fine gift. Khajiit remembers kindness.
+
+[Flirt:Warm:Race:Ohmes]
+Mm. Khajiit does like the attention.
+
+[Recognize:Friend:Race:Ohmes]
+Friend returns! Khajiit is pleased.
+

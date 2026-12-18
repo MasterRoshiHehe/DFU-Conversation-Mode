@@ -2056,3 +2056,52 @@ Dismissed, outsider.
 [Arch:Sage:Race:WoodElf]
 The Spinner says no.
 Some stories aren't for you.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Arch:Caregiver:Race:Ohmes]
+Go rest, friend. Khajiit cannot talk.
+This one worries, but cannot help today.
+
+[Arch:Creator:Race:Ohmes]
+Khajiit is dreaming up pretty things. Go.
+Not now. This one's mind is busy.
+
+[Arch:Everyman:Race:Ohmes]
+Khajiit is busy. Go away, friend.
+This one has nothing to say.
+
+[Arch:Explorer:Race:Ohmes]
+Khajiit is leaving soon. Sorry.
+
+[Arch:Hero:Race:Ohmes]
+Khajiit talks to the brave. Are you brave? No.
+Prove yourself, then this one listens.
+
+[Arch:Innocent:Race:Ohmes]
+Khajiit is sorry. Not today.
+This one is shy. Please understand.
+
+[Arch:Jester:Race:Ohmes]
+Khajiit has no jokes for you. Ha.
+This one is closed. Like a cat's eye at noon.
+
+[Arch:Lover:Race:Ohmes]
+Not today, pretty one.
+Khajiit's heart is elsewhere.
+
+[Arch:Magician:Race:Ohmes]
+The moons say no.
+Khajiit sees bad things if we talk.
+
+[Arch:Outlaw:Race:Ohmes]
+Khajiit knows nothing. Nothing at all.
+Shh. Go away, before someone sees.
+
+[Arch:Ruler:Race:Ohmes]
+Khajiit does not speak with you today.
+This one decides. No.
+
+[Arch:Sage:Race:Ohmes]
+Khajiit has thought about it. No.
+Wisdom says silence. Khajiit listens.
+

@@ -72,6 +72,22 @@ namespace ConversationMode
         public bool Lower { get { return SocialDp.IsLower() && ConversationModeMain.LowerTextureShown(); } }
         public bool InChain(int id) { return FactionChain.Contains(id); }
         public NpcArch TestArch;          // v0.46.0: the Web self-test's synthetic archetype (never set in play)
+        // v0.54.0: our NPCFR JSON "NpcTags" for this NPC (read on first use, when the portrait is known). The self-test sets it.
+        public List<string> NpcTags;
+        public bool HasTag(string tag)
+        {
+            if (NpcTags == null)
+            {
+                try
+                {
+                    ConversationModeMain m = Main ?? ConversationModeMain.Instance;
+                    NpcTags = m != null && Tm != null && Tm.CurrentNPCType == TalkManager.NPCType.Static ? m.NpcTagsFor(Tm.StaticNPC) : new List<string>();
+                }
+                catch { NpcTags = new List<string>(); }
+            }
+            foreach (string t in NpcTags) if (string.Equals(t, tag, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
     }
 
     public interface ISocialRule
@@ -464,6 +480,18 @@ namespace ConversationMode
         static readonly string[] StepOrder = { "Unique!", "Royal!", "Deity!", "Temple!", "GuildGroup!", "Children!", "ArchLewd", "ArchRace", "Arch",
             "TagsLewd", "Tags", "Flavour", "Social", "Race", "Gender", "Rep", "Night", "Tired", "PlayerRace", "Player", "PlayerClass" };
 
+        // v0.54.0 (user): Web.txt [First:RaceLineKey] may give an NPC another race key for its race line variants, e.g.
+        // Ohmes-style Khajiit (NpcTags in our NPCFR JSON) read [..:Race:Ohmes] lines (Khajiit speech, no full-cat looks)
+        // instead of [..:Race:Khajiit]. "Keep" = no change.
+        static string RaceLineSwap(SocialContext c, string key)
+        {
+            string to = null;
+            try { to = Web.FirstWord("RaceLineKey", c, "Keep"); } catch { }
+            if (string.IsNullOrEmpty(to) || to == "Keep") return key;
+            int i = key.LastIndexOf("Race:", StringComparison.Ordinal);
+            return i < 0 ? key : key.Substring(0, i) + "Race:" + to;
+        }
+
         static bool VoiceRace(SocialContext c)
         {
             string r = null;
@@ -519,7 +547,7 @@ namespace ConversationMode
                         if (Web.Is("Warm", c, c.Disposition >= 40)) st["ArchLewd"].Add(archBase + ":Lewd:Warm");
                         st["ArchLewd"].Add(archBase + ":Lewd");
                     }
-                    if (archKeys.Count > 1) st["ArchRace"].Add(archKeys[0]);
+                    if (archKeys.Count > 1) st["ArchRace"].Add(RaceLineSwap(c, archKeys[0]));
                     st["Arch"].Add(archBase);
                 }
             }
@@ -568,7 +596,7 @@ namespace ConversationMode
             string rk = null;
             try { rk = Archetypes.RaceKey(c.Tm); } catch { }
             if (string.IsNullOrEmpty(rk) && c.Race > 0 && Enum.IsDefined(typeof(Races), c.Race)) rk = Enum.GetName(typeof(Races), c.Race);
-            if (!string.IsNullOrEmpty(rk)) st["Race"].Add("Race:" + rk);
+            if (!string.IsNullOrEmpty(rk)) st["Race"].Add(RaceLineSwap(c, "Race:" + rk));
             if (c.Gender >= 0 && Enum.IsDefined(typeof(Genders), c.Gender)) st["Gender"].Add("Gender:" + Enum.GetName(typeof(Genders), c.Gender));
             st["Rep"].Add("Rep:" + NpcDisposition.Band(c, c.Disposition));   // v0.46.0: Web.txt [First:MoodBand]
             // v0.42.3 (writer): the hour and the player's tiredness (same rules as Web.txt Night / Fatigue < 30).

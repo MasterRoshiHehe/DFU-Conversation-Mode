@@ -203,7 +203,7 @@ namespace ConversationMode
         static readonly HashSet<string> NpcHeads = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "npcarch", "npcprimary", "npcsocial", "npcguild", "npcfaction", "npcdeity", "npcrace", "npcgender", "npcfears",
-            "npcroyal", "npctype", "children", "npcownfaction",
+            "npcroyal", "npctype", "children", "npcownfaction", "npctag",
         };
         static readonly HashSet<string> KnownHeads = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -212,6 +212,7 @@ namespace ConversationMode
             "npcarch", "npcprimary", "npcsocial", "npcguild", "npcfaction", "npcdeity", "npcrace", "npcgender", "npcfears", "npcroyal", "npctype",
             "used", "tried", "pathetic", "offended", "throwout", "silent",   // v0.46.1
             "townsize",   // v0.53.0
+            "npctag",     // v0.54.0
         };
         static readonly HashSet<string> KnownNumbers = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -350,6 +351,7 @@ namespace ConversationMode
                 // ---- the NPC ----
                 case "children": return c != null && c.InChain(514);
                 case "townsize": return Same(TownTalk.Size(c), arg);   // v0.53.0 town talk groundwork
+                case "npctag": return c != null && c.HasTag(arg);   // v0.54.0 our NPCFR JSON "NpcTags"
                 case "npcarch":
                 {
                     NpcArch a = Archetypes.For(c);

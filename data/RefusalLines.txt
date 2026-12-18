@@ -2906,3 +2906,76 @@ One more look and I cut you down!
 [Press4:Lower:Faction:Knight]
 {eject}Begone, lecher, or die on my blade!
 Guards! This knave ogles a knight of the realm!
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Race:Ohmes]
+This one has nothing to say to you.
+Khajiit does not like the look of you, friend. Walk away.
+You have no moon sugar? Then you have no conversation either.
+The moons are not in your favour today. Go.
+This one has heard enough promises from walkers like you.
+{eject}Your tail would twitch too, if you could see yourself. Leave.
+Khajiit is busy. Very busy. Too busy for you.
+The caravans would not trade with you. Neither will this one.
+Go away, before this one's claws grow impatient.
+May your road lead you elsewhere, warm sands and all that.
+
+[Press1:Race:Ohmes]
+Khajiit already said no. Twice is rude.
+This one does not like saying things twice.
+You are like a fly at the sugar, walker.
+
+[Press2:Race:Ohmes]
+Khajiit's tail is twitching. That is not a good sign.
+Pestering, pestering. Khajiit grows weary.
+This one has claws, you know. Sharp ones.
+
+[Press3:Race:Ohmes]
+Khajiit is done being polite with you.
+Keep talking and this one will show you the claws.
+The moons frown on the rude. So does this one.
+
+[Press4:Race:Ohmes]
+Hssss! Go, before Khajiit forgets the law!
+Away! Or this one will make ribbons of your face!
+{eject}Khajiit will not say it again. Leave!
+
+[Lower:Race:Ohmes]
+Excuse Khajiit?!
+What is this one doing, hm?
+What is the meaning of this?
+Shall Khajiit sit for a painter? It would last longer, yes?
+Hssss! A creeping lecher!
+Khajiit's face is up here, walker.
+This one sees where your eyes are going. Hmph.
+You stare like a hungry cat at a fish. Stop it.
+Eyes up, or Khajiit gets angry.
+This one is not merchandise for gawking.
+
+[Press1:Lower:Race:Ohmes]
+This one will not ask nicely again. Eyes up.
+
+[Press2:Lower:Race:Ohmes]
+Look again and this one shows the claws.
+The moons frown on lechers. So does Khajiit.
+
+[Press3:Lower:Race:Ohmes]
+Hssss! Leering fool! Away from Khajiit!
+One more look and this one takes your eyes as payment!
+
+[Press4:Lower:Race:Ohmes]
+Guards! This lecher will not stop staring at Khajiit!
+Go, before this one makes ribbons of your face!
+
+[Player:Race:Ohmes]
+No talking to cats, not today.
+Keep your claws and your moon-sugar to yourself, Khajiit.
+I know your kind. Hands where I can see them.
+Back to Elsweyr with you, furball.
+A Khajiit with questions usually has a thief's reasons.
+
+[Lower:Player:Race:Ohmes]
+Stop leering at me, you mangy cat!
+Is the cat in heat? Eyes up!
+Keep those slitted eyes up, Khajiit!
+

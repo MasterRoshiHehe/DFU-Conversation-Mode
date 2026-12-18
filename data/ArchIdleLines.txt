@@ -3685,3 +3685,148 @@ Ask your question, please.
 [Idle:3:Arch:Sage:Race:WoodElf]
 Silence teaches nothing.
 I could recite three tales in this time.
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Idle:1:Arch:Caregiver:Race:Ohmes]
+Is friend sick?
+Khajiit worries.
+
+[Idle:2:Arch:Caregiver:Race:Ohmes]
+You look pale.
+Speak, friend.
+
+[Idle:3:Arch:Caregiver:Race:Ohmes]
+Khajiit fetches help soon.
+Please, speak.
+
+[Idle:1:Arch:Creator:Race:Ohmes]
+Khajiit is thinking too.
+Take your time.
+
+[Idle:2:Arch:Creator:Race:Ohmes]
+Ideas fade while you wait.
+
+[Idle:3:Arch:Creator:Race:Ohmes]
+This one could make something now.
+Ah, still waiting.
+
+[Idle:1:Arch:Everyman:Race:Ohmes]
+Well? Khajiit is listening.
+Speak, friend.
+
+[Idle:2:Arch:Everyman:Race:Ohmes]
+Khajiit has other things to do.
+This one is getting bored.
+
+[Idle:3:Arch:Everyman:Race:Ohmes]
+Khajiit counts the moons while you think.
+Ah, still nothing.
+
+[Idle:1:Arch:Explorer:Race:Ohmes]
+Khajiit wishes to be moving.
+Speak, wanderer.
+
+[Idle:2:Arch:Explorer:Race:Ohmes]
+The sands call this one.
+This one grows restless.
+
+[Idle:3:Arch:Explorer:Race:Ohmes]
+Khajiit could be in Elsweyr by now.
+Ah, the road waits.
+
+[Idle:1:Arch:Hero:Race:Ohmes]
+Speak, brave one.
+Khajiit waits.
+
+[Idle:2:Arch:Hero:Race:Ohmes]
+Courage, friend.
+Khajiit's claws grow restless.
+
+[Idle:3:Arch:Hero:Race:Ohmes]
+This one does not wait for cowards.
+Speak, or Khajiit judges you.
+
+[Idle:1:Arch:Innocent:Race:Ohmes]
+Is friend well? Khajiit worries.
+This one waits, happily.
+
+[Idle:2:Arch:Innocent:Race:Ohmes]
+Did Khajiit say something wrong?
+Friend is very quiet.
+
+[Idle:3:Arch:Innocent:Race:Ohmes]
+Please speak. This one is nervous.
+Khajiit will wait. Sadly.
+
+[Idle:1:Arch:Jester:Race:Ohmes]
+Khajiit counts your thoughts. Zero.
+Ha! Silence.
+
+[Idle:2:Arch:Jester:Race:Ohmes]
+Khajiit tells joke now. No?
+Funny silence.
+
+[Idle:3:Arch:Jester:Race:Ohmes]
+This one dances to silence.
+Ha! Speak.
+
+[Idle:1:Arch:Lover:Race:Ohmes]
+Mmm, quiet one?
+Khajiit likes mystery.
+
+[Idle:2:Arch:Lover:Race:Ohmes]
+Speak, pretty one.
+Khajiit grows lonely.
+
+[Idle:3:Arch:Lover:Race:Ohmes]
+This one's heart cools.
+Hmph. Speak.
+
+[Idle:1:Arch:Magician:Race:Ohmes]
+The moons watch.
+Khajiit sees you thinking.
+
+[Idle:2:Arch:Magician:Race:Ohmes]
+The moons are patient. Khajiit is not.
+Fate waits for no one.
+
+[Idle:3:Arch:Magician:Race:Ohmes]
+The moons frown.
+Speak, or fate decides.
+
+[Idle:1:Arch:Outlaw:Race:Ohmes]
+Psst. Are you planning something?
+Khajiit is listening.
+
+[Idle:2:Arch:Outlaw:Race:Ohmes]
+Guards may come. Speak.
+This one does not like waiting.
+
+[Idle:3:Arch:Outlaw:Race:Ohmes]
+Khajiit's patience thins.
+Speak, or Khajiit leaves.
+
+[Idle:1:Arch:Ruler:Race:Ohmes]
+Speak.
+Khajiit is waiting.
+
+[Idle:2:Arch:Ruler:Race:Ohmes]
+This one does not wait long.
+Your silence offends.
+
+[Idle:3:Arch:Ruler:Race:Ohmes]
+Speak, or Khajiit dismisses you.
+Enough.
+
+[Idle:1:Arch:Sage:Race:Ohmes]
+Khajiit waits for wisdom.
+Think carefully.
+
+[Idle:2:Arch:Sage:Race:Ohmes]
+Wisdom takes time. Not this long.
+Khajiit grows weary.
+
+[Idle:3:Arch:Sage:Race:Ohmes]
+Silence teaches nothing.
+Speak, or learn nothing.
+

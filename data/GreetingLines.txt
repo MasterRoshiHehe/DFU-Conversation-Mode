@@ -3429,3 +3429,98 @@ Up here, please.
 [Greet:Happy:Lower:Player:Class:Knight]
 Ha! A gallant admirer, %sir knight!
 Cheeky! What brings you?
+
+# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+[Greet:Angry:Race:Ohmes]
+What does the walker want?
+Khajiit is busy. Speak fast.
+Hmph. Speak.
+This one is listening. Barely.
+What now?
+Be quick, walker.
+Khajiit has little time for you.
+Talk, and then go.
+Yes, yes. What?
+This one's tail twitches. Speak quickly.
+
+[Greet:Neutral:Race:Ohmes]
+Greetings, walker.
+Khajiit greets you.
+What does the walker need?
+This one listens.
+Hello, friend. What is it?
+Speak, walker.
+Khajiit has a moment.
+Well met.
+What brings you to this one?
+Yes? Khajiit is here.
+
+[Greet:Happy:Race:Ohmes]
+Ah, friend! Khajiit is pleased to see you!
+Walker! Welcome, welcome!
+This one is happy you came.
+May your road lead to warm sands, friend!
+Khajiit has been waiting for you!
+A friend! What can this one do?
+The moons smile on this meeting!
+Khajiit purrs at the sight of you!
+Welcome, friend of Khajiit.
+Ah, good friend. Speak, I listen.
+
+[Greet:Angry:Player:Race:Ohmes]
+A Khajiit. Watch my purse.
+Speak, cat. Quickly.
+Hmph. Elsweyr sends another.
+What is it, furball?
+Talk fast, Khajiit.
+
+[Greet:Neutral:Player:Race:Ohmes]
+Well met, Khajiit.
+Greetings, child of Elsweyr.
+Hello, Khajiit.
+Ah, a Khajiit. What brings you?
+Welcome, traveller of the sands.
+
+[Greet:Happy:Player:Race:Ohmes]
+A Khajiit friend! Welcome!
+Ah, Elsweyr's finest!
+Friend! Bright moons to you!
+Welcome, Khajiit! Good to see you.
+Ha! A cat I like!
+
+[Greet:Angry:Lower:Race:Ohmes]
+Eyes up, walker! What?
+Khajiit sees that. Speak quickly.
+Hmph. Up here.
+Stop staring. What?
+Khajiit's face is up here. Well?
+Rude. What do you want?
+
+[Greet:Neutral:Lower:Race:Ohmes]
+Up here, walker. What is it?
+Khajiit notices. What do you need?
+Eyes up, friend.
+Hm. What brings you?
+Khajiit's eyes are up here.
+Hello to you too.
+
+[Greet:Happy:Lower:Race:Ohmes]
+Like what you see, walker? Khajiit is flattered!
+Bold! Khajiit purrs.
+Ha! Eyes up, charmer.
+Khajiit likes this one. What is it?
+Cheeky walker! Speak.
+This one is flattered. What do you need?
+
+[Greet:Angry:Lower:Player:Race:Ohmes]
+Keep those slitted eyes up, cat. What?
+Eyes up. What do you want?
+
+[Greet:Neutral:Lower:Player:Race:Ohmes]
+Eyes up, Khajiit. Speak.
+Ahem. My face is up here.
+
+[Greet:Happy:Lower:Player:Race:Ohmes]
+Ha! A purring admirer! Cheeky cat!
+Like what you see? Eyes up, cheeky.
+

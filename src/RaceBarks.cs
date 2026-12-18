@@ -86,6 +86,24 @@ namespace ConversationMode
         const bool SpliceClips = false;
         static bool IsNya(Bark b) { return b.Tag.IndexOf("nya", StringComparison.OrdinalIgnoreCase) >= 0; }
 
+        // v0.54.0 (user): Web.txt [Sum:BarkAllowed] (Choice = clip group) > 0 = this NPC may use the clip; e.g. the Nya clips
+        // only for NPCs tagged Ohmes in our NPCFR JSON ("NpcTags"). Cached per NPC and group.
+        static string allowedFor;
+        static readonly Dictionary<string, bool> allowed = new Dictionary<string, bool>();
+        static bool Allowed(SocialContext c, Bark b)
+        {
+            string who = c != null && c.Npc != null ? c.Npc.Key : "?";
+            if (who != allowedFor) { allowedFor = who; allowed.Clear(); }
+            string group = GroupOf(b.Race, b.Gender, b.Tag);
+            bool ok;
+            if (!allowed.TryGetValue(group, out ok))
+            {
+                ok = Web.Sum("BarkAllowed", c, 0f, Web.NoBuiltIn, null, -1, group) > 0f;
+                allowed[group] = ok;
+            }
+            return ok;
+        }
+
         static List<Bark> For(SocialContext c)
         {
             Load();
@@ -95,7 +113,7 @@ namespace ConversationMode
             var plain = new List<Bark>();
             var nya = new List<Bark>();
             foreach (Bark b in all)
-                if (b.Race == race && (b.Gender == "Any" || b.Gender == g)) (IsNya(b) ? nya : plain).Add(b);
+                if (b.Race == race && (b.Gender == "Any" || b.Gender == g) && Allowed(c, b)) (IsNya(b) ? nya : plain).Add(b);
             List<Bark> r = Nya ? (nya.Count > 0 ? nya : plain) : (plain.Count > 0 ? plain : nya);
             return r.Count > 0 ? r : null;
         }

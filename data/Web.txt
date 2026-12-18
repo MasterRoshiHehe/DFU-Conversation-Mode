@@ -1640,3 +1640,22 @@ Base = 1
 # the Nya clips are already very high pitched: stay close to 1.0
 Choice:Khajiit_Female_Nya = set 0.2
 
+# ===================== v0.54.0 NPC TAGS (user 2026-12-18) =====================
+# Our own NPCFR JSON key "NpcTags": ["Ohmes", ...] on an NPC's record (NPCFR ignores it). Condition NpcTag:<word>.
+# Ohmes-style Khajiit (cat-girl look, Ohmes / Ohmes-raht) versus the cat-folk forms (untagged).
+[Group:Ohmes]
+Any = NpcTag:Ohmes, NpcTag:Ohmes-raht
+
+# Which voice clip groups an NPC may use (Choice = <Race>_<Gender>_<clip tag without digits>); 0 = not this NPC.
+# The Nya clips are only for Ohmes-style Khajiit; other Khajiit keep the clicks until their own clips are added.
+[Sum:BarkAllowed]
+Base = 1
+Choice:Khajiit_Female_Nya & !Is:Ohmes = set 0
+Choice:Khajiit_Male_Nya & !Is:Ohmes = set 0
+
+# The race key an NPC's race line variants use ([<kind>:Race:<key>], [<kind>:Arch:<A>:Race:<key>]). Keep = its race.
+# Ohmes-style Khajiit read Race:Ohmes lines (Khajiit speech without full-cat looks).
+[First:RaceLineKey]
+Ohmes = Is:Ohmes & NpcRace:Khajiit
+Default = Keep
+
