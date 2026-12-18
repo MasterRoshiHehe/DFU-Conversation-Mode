@@ -3049,7 +3049,9 @@ namespace ConversationMode
         {
             if (mirror == null || !mirror.Enabled || history || offerActive) return false;
             if (!Over(mirror)) return false;
-            if (Over(topicArea) || Over(historyArea) || Over(offerArea)) return false;
+            // v0.58.7 (user: a Lower portrait anchored to the left side could not be zoomed or panned): the topic column
+            // covers that side, so only the rows and buttons themselves block the look, not the whole column.
+            if (Over(historyArea) || Over(offerArea)) return false;
             foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt })
                 if (Over(b)) return false;
             foreach (Row r in rows)

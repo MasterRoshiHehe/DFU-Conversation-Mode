@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.7 (2026-12-18)
+- Portrait look works on portraits anchored to the left side: only the menu rows and buttons block zoom/pan, not the whole topic column.
+
 ## 0.58.6 (2026-12-18)
 - The right-side notice feed is cleared when a new conversation opens (notices from the last NPC no longer carry over).
 
