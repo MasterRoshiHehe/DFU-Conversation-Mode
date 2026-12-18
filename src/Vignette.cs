@@ -14,7 +14,7 @@ namespace ConversationMode
     public static class Vignette
     {
         public static bool On = true;
-        public static float Strength = 0.6f;   // darkness at the corners, 0..1
+        public static float Strength = 0.7f;   // darkness at the corners, 0..1
         public static float Size = 0.55f;      // clear middle, share of the half-diagonal
         const float FadeTime = 0.35f;
 
@@ -26,11 +26,14 @@ namespace ConversationMode
         static float texSize = -1f;
         static float fade;
         static readonly Vector3[] verts = new Vector3[4];
+        static readonly Color[] cols = new Color[4];
+        static bool loggedDraw;   // one log line per conversation (v0.57.2)
 
         // Called once per frame from the main update: fades in while a conversation is open.
         public static void Tick(bool talking)
         {
             float target = On && talking && Strength > 0.001f ? 1f : 0f;
+            if (!talking) loggedDraw = false;
             fade = Mathf.MoveTowards(fade, target, Time.unscaledDeltaTime / FadeTime);
         }
 
@@ -64,7 +67,7 @@ namespace ConversationMode
             {
                 Shader sh = Shader.Find("UI/Default");
                 if (sh == null) sh = Shader.Find("Sprites/Default");
-                if (sh == null) return false;
+                if (sh == null) { if (!loggedDraw) { loggedDraw = true; Debug.Log("[ConversationMode] Vignette: no UI/Default or Sprites/Default shader, not drawn."); } return false; }
                 mat = new Material(sh);
                 mat.renderQueue = 3999;
             }
@@ -109,11 +112,20 @@ namespace ConversationMode
             go.transform.position = Vector3.zero;
             go.transform.rotation = Quaternion.identity;
             go.transform.localScale = Vector3.one;
+            float a = Mathf.Clamp01(Strength) * fade;
+            for (int i = 0; i < 4; i++) cols[i] = new Color(1f, 1f, 1f, a);
             mesh.vertices = verts;
+            mesh.colors = cols;
             mesh.RecalculateBounds();
             go.layer = InWorldPortrait.FirstRenderedLayer(c);
-            mat.color = new Color(1f, 1f, 1f, Mathf.Clamp01(Strength) * fade);
+            mat.color = Color.white;
             mr.enabled = true;
+            if (!loggedDraw && fade >= 0.999f)
+            {
+                loggedDraw = true;
+                Debug.Log(string.Format("[ConversationMode] Vignette: drawn (strength {0:0.00}, clear middle {1:0.00}, layer {2}, queue {3}, shader {4}).",
+                    Strength, Size, go.layer, mat.renderQueue, mat.shader != null ? mat.shader.name : "none"));
+            }
         }
 
         public static void PostRender(Camera c)

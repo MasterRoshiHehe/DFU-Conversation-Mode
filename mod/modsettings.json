@@ -472,7 +472,7 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
                     "Min": 0.0,
                     "Max": 1.0,
-                    "Value": 0.6,
+                    "Value": 0.7,
                     "Name": "VignetteStrength",
                     "Description": "How dark the vignette gets at the corners."
                 },

@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.57.2 (2026-12-18)
+- Fix: the vignette never showed (its quad had no vertex colours, and UI/Default multiplies by them). Default strength 0.7; one "Vignette: drawn" log line per conversation.
+
 ## 0.57.1 (2026-12-18)
 - Talk/View icons: one small box each (about the Tone label's letter height), right next to the Tone label on its line.
 - Flick direction flipped (user).
