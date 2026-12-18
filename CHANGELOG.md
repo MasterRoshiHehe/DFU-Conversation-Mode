@@ -2,6 +2,10 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.54.6 (2026-12-18)
+- Order Service: when a service closes the conversation and opens a list or box, it is answered in the same frame, so the vanilla scroll never shows. Follow-up windows are set up instead of waiting for a drawn frame. Service steps that cannot run now always log why.
+- Writer: Commission rows ("take on a piece of work for me?"), Craft rows, "no business with you today" refusals; %label drops a trailing " Service".
+
 ## 0.54.5 (2026-12-18)
 - Fix: shops offered "show me your wares" but the game's shop button only sells your things (buying is from the shelves). The row now says you want to sell.
 - Khajiit speech converter: "I do what I do" and "should've" fixed. Writer: 36 hand-written Race:Khajiit sections (services, Second chances, demands), Ask "Where" rows reworded ("the place we're in?"), 90 lowercase sentence starts fixed in the exposed lines.

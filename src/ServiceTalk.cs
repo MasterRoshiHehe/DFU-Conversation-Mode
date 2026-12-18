@@ -52,14 +52,14 @@ namespace ConversationMode
             { "ReceiveHouse",   new[] { "grant me the house my rank allows?", "give me my house?", "hand over my house." } },
             // v0.48.4 kinds for other mods' services (writer rows in ServiceLines.txt; these are the built-in fallbacks)
             { "LeaveGuild",     new[] { "release me from my membership?", "let me leave the guild?", "let me out of the guild." } },
-            { "Commission",     new[] { "make something to order for me?", "take an order from me?", "take my order." } },
+            { "Commission",     new[] { "take on a piece of work for me?", "take on a piece of work for me?", "take on a piece of work for me." } },
             { "Recharge",       new[] { "recharge an item of mine?", "recharge something for me?", "recharge this." } },
             { "Upgrade",        new[] { "improve some of my gear?", "upgrade my gear?", "upgrade my gear." } },
             { "Travel",         new[] { "arrange passage for me?", "get me passage somewhere?", "get me passage." } },
             { "Hire",           new[] { "find me someone to hire?", "let me hire some help?", "find me a hireling." } },
             { "Heal",           new[] { "tend to my wounds?", "heal me?", "heal me." } },
             { "Bless",          new[] { "give me a blessing?", "bless me?", "bless me." } },
-            { "Craft",          new[] { "craft something for me?", "make me something?", "make me something." } },
+            { "Craft",          new[] { "craft something new for me?", "make me something new?", "make me something new." } },
             { "PayFine",        new[] { "let me settle my fines?", "let me pay off my fines?", "take my fine money." } },
             { "Stable",         new[] { "see to a horse for me?", "sort me out with a horse?", "get me a horse." } },
             { "Custom",         new[] { "let me use your %label service?", "let me use your %label service?", "let me use your %label service." } },
@@ -232,7 +232,7 @@ namespace ConversationMode
             if (entry != null)
             {
                 // v0.48.4 (writer): %label = the button label exactly as shown (no article, case kept).
-                s = s.Replace("%label", (entry.Label ?? "").Trim().TrimEnd('.', '!', '?', ':'));
+                { string lab = (entry.Label ?? "").Trim().TrimEnd('.', '!', '?', ':'); if (lab.EndsWith(" service", StringComparison.OrdinalIgnoreCase)) lab = lab.Substring(0, lab.Length - 8).TrimEnd(); s = s.Replace("%label", lab); }   // v0.54.6: "your Order Service service"
                 s = s.Replace("%service", Txt.NoCaps(entry.Label ?? "").ToLowerInvariant());
             }
             ContextualResponses.Ev e = SvcEv();

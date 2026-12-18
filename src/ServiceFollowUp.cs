@@ -52,13 +52,14 @@ namespace ConversationMode
             if (DaggerfallUI.Instance != null && top == DaggerfallUI.Instance.DaggerfallHUD) return false;
             DaggerfallPopupWindow p = top as DaggerfallPopupWindow;
             if (p == null || top is DaggerfallTalkWindow || top is DaggerfallQuestPopupWindow) return false;
-            if (!p.IsSetup) return false;
             if (!(p is DaggerfallListPickerWindow || p is DaggerfallMessageBox || p is DaggerfallInputMessageBox))
             {
                 Debug.Log(LogTag + "Service follow-up: " + p.GetType().FullName + " (" + (p.GetType().BaseType != null ? p.GetType().BaseType.Name : "-") + ") is a full window or unknown; left alone.");
                 followUntil = -1f;
                 return false;
             }
+            EnsureSetup(p);   // v0.54.6: never wait for the game to draw it first
+            if (!p.IsSetup) return false;
             string prompt;
             List<ServiceEntry> entries = ReadFollowUp(p, out prompt);
             if (entries == null) { followUntil = -1f; return false; }
@@ -269,7 +270,7 @@ namespace ConversationMode
             lay.ClearResponseRows();
             lay.AddPlayerLine(said);
             entry.SaidAs = said;
-            Log("Service follow-up: picked '{0}'.", entry.Label);
+            Debug.Log(LogTag + "Service follow-up: picked '" + entry.Label + "'.");
             string mood = SvcMood();
             string reply = entry.Kind == "Answer" ? null : SvcReply(null, "Service:Reply:" + mood, null);
             if (string.IsNullOrEmpty(reply)) RunService(entry);
@@ -320,12 +321,12 @@ namespace ConversationMode
         {
             DaggerfallTalkWindow talk = activeWindow;
             DaggerfallPopupWindow popup = servicePopup;
-            if (talk == null || popup == null || entry == null || entry.Quest || inPlaceRun) return false;
+            if (talk == null || popup == null || entry == null || entry.Quest || inPlaceRun) { Debug.Log(LogTag + "Service '" + (entry != null ? entry.Label : "?") + "': not run in place (talk " + (talk != null) + ", popup " + (popup != null) + ", quest " + (entry != null && entry.Quest) + ")."); return false; }
             if (!(DaggerfallUI.UIManager is UserInterfaceManager)) return false;
             List<IUserInterfaceWindow> list = StackList();
-            if (list == null || list.Count == 0 || list[list.Count - 1] != talk) return false;
+            if (list == null || list.Count == 0 || list[list.Count - 1] != talk) { Debug.Log(LogTag + "Service '" + entry.Label + "': not run in place, the conversation is not the top window (" + (list != null && list.Count > 0 ? list[list.Count - 1].GetType().Name : "-") + ")."); return false; }
             bool parked = list.Contains(popup);
-            if (parked && list.IndexOf(popup) > list.IndexOf(talk)) return false;
+            if (parked && list.IndexOf(popup) > list.IndexOf(talk)) { Debug.Log(LogTag + "Service '" + entry.Label + "': not run in place, its window is above the conversation."); return false; }
             if (!entry.FollowUp)
             {
                 basePopup = popup;
@@ -357,7 +358,18 @@ namespace ConversationMode
                 ClearService(false);
                 // v0.54.4 (user: Order Service's armourer list + "Sound good?" box stayed vanilla): a service that pops the
                 // talk itself still gets its next list / box / amount answered in the conversation (it reopens).
-                if (!entry.Quest) BeginFollowUp(popup, entry);
+                if (!entry.Quest)
+                {
+                    BeginFollowUp(popup, entry);
+                    // v0.54.6 (user: "the scroll blinks for a frame, I don't want to see it at all"): the window it just
+                    // pushed is answered now, in the same frame, before the game ever draws it.
+                    DaggerfallPopupWindow nw = DaggerfallUI.UIManager.TopWindow as DaggerfallPopupWindow;
+                    if (nw != null && nw != popup && (nw is DaggerfallListPickerWindow || nw is DaggerfallMessageBox || nw is DaggerfallInputMessageBox))
+                    {
+                        EnsureSetup(nw);
+                        if (!TickFollowUp(nw)) Debug.Log(LogTag + "Service follow-up: " + nw.GetType().Name + " could not be answered at once; it shows as it is.");
+                    }
+                }
                 return true;
             }
             IUserInterfaceWindow next = null;

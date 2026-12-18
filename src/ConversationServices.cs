@@ -451,6 +451,8 @@ namespace ConversationMode
             ClearService(true);
             if (talk != null && DaggerfallUI.UIManager.TopWindow == talk)
                 talk.CloseWindow();
+            if (DaggerfallUI.UIManager.TopWindow != popup)
+                Debug.Log(LogTag + "Service '" + entry.Label + "': its window " + popup.GetType().Name + " is gone; nothing to run.");
             if (DaggerfallUI.UIManager.TopWindow == popup)
             {
                 if (!entry.Quest)

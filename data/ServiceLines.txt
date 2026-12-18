@@ -4580,7 +4580,7 @@ I've stopped talking to you, and that includes business.
 I said I'm done talking. No service today.
 Not a word, not a service. Not today.
 I'm giving you the silent treatment, and no service.
-Nothing to say to you, and nothing to sell you today.
+Nothing to say to you, and no business with you today.
 I'm not talking to you today. Don't expect service.
 You'll get neither words nor service from me today.
 I'm ignoring you today, services and all.
@@ -4724,8 +4724,8 @@ No! Not a word, not a service. Not today.
 I'm upset. Not a word, not a service. Not today.
 I'm upset. I'm giving you the silent treatment, and no service.
 Hmph. I'm giving you the silent treatment, and no service.
-Hmph. Nothing to say to you, and nothing to sell you today.
-No! Nothing to say to you, and nothing to sell you today.
+Hmph. Nothing to say to you, and no business with you today.
+No! Nothing to say to you, and no business with you today.
 No! I'm not talking to you today. Don't expect service.
 I'm upset. I'm not talking to you today. Don't expect service.
 I'm upset. You'll get neither words nor service from me today.
@@ -5054,8 +5054,8 @@ Nah. Not a word, not a service. Not today.
 Look, mate. Not a word, not a service. Not today.
 Look, mate. I'm giving you the silent treatment, and no service.
 Oi. I'm giving you the silent treatment, and no service.
-Oi. Nothing to say to you, and nothing to sell you today.
-Nah. Nothing to say to you, and nothing to sell you today.
+Oi. Nothing to say to you, and no business with you today.
+Nah. Nothing to say to you, and no business with you today.
 Nah. I'm not talking to you today. Don't expect service.
 Look, mate. I'm not talking to you today. Don't expect service.
 Look, mate. You'll get neither words nor service from me today.
@@ -5384,8 +5384,8 @@ No. Not a word, not a service. Not today.
 Hear me. Not a word, not a service. Not today.
 Hear me. I'm giving you the silent treatment, and no service.
 Hmph. I'm giving you the silent treatment, and no service.
-Hmph. Nothing to say to you, and nothing to sell you today.
-No. Nothing to say to you, and nothing to sell you today.
+Hmph. Nothing to say to you, and no business with you today.
+No. Nothing to say to you, and no business with you today.
 No. I'm not talking to you today. Don't expect service.
 Hear me. I'm not talking to you today. Don't expect service.
 Hear me. You'll get neither words nor service from me today.
@@ -5714,8 +5714,8 @@ Ha. No. Not a word, not a service. Not today.
 Heh. Not a word, not a service. Not today.
 Heh. I'm giving you the silent treatment, and no service.
 Tch. I'm giving you the silent treatment, and no service.
-Tch. Nothing to say to you, and nothing to sell you today.
-Ha. No. Nothing to say to you, and nothing to sell you today.
+Tch. Nothing to say to you, and no business with you today.
+Ha. No. Nothing to say to you, and no business with you today.
 Ha. No. I'm not talking to you today. Don't expect service.
 Heh. I'm not talking to you today. Don't expect service.
 Heh. You'll get neither words nor service from me today.
@@ -6044,8 +6044,8 @@ No. Not a word, not a service. Not today.
 Hm. Not a word, not a service. Not today.
 Hm. I'm giving you the silent treatment, and no service.
 Ugh. I'm giving you the silent treatment, and no service.
-Ugh. Nothing to say to you, and nothing to sell you today.
-No. Nothing to say to you, and nothing to sell you today.
+Ugh. Nothing to say to you, and no business with you today.
+No. Nothing to say to you, and no business with you today.
 No. I'm not talking to you today. Don't expect service.
 Hm. I'm not talking to you today. Don't expect service.
 Hm. You'll get neither words nor service from me today.
@@ -6374,8 +6374,8 @@ No. Not a word, not a service. Not today.
 Hmph. Not a word, not a service. Not today.
 Hmph. I'm giving you the silent treatment, and no service.
 Tch. I'm giving you the silent treatment, and no service.
-Tch. Nothing to say to you, and nothing to sell you today.
-No. Nothing to say to you, and nothing to sell you today.
+Tch. Nothing to say to you, and no business with you today.
+No. Nothing to say to you, and no business with you today.
 No. I'm not talking to you today. Don't expect service.
 Hmph. I'm not talking to you today. Don't expect service.
 Hmph. You'll get neither words nor service from me today.
@@ -6704,8 +6704,8 @@ Denied. Not a word, not a service. Not today.
 You presume. Not a word, not a service. Not today.
 You presume. I'm giving you the silent treatment, and no service.
 Hmph. I'm giving you the silent treatment, and no service.
-Hmph. Nothing to say to you, and nothing to sell you today.
-Denied. Nothing to say to you, and nothing to sell you today.
+Hmph. Nothing to say to you, and no business with you today.
+Denied. Nothing to say to you, and no business with you today.
 Denied. I'm not talking to you today. Don't expect service.
 You presume. I'm not talking to you today. Don't expect service.
 You presume. You'll get neither words nor service from me today.
@@ -7034,8 +7034,8 @@ No. Not a word, not a service. Not today.
 Hm. Not a word, not a service. Not today.
 Hm. I'm giving you the silent treatment, and no service.
 Tch. I'm giving you the silent treatment, and no service.
-Tch. Nothing to say to you, and nothing to sell you today.
-No. Nothing to say to you, and nothing to sell you today.
+Tch. Nothing to say to you, and no business with you today.
+No. Nothing to say to you, and no business with you today.
 No. I'm not talking to you today. Don't expect service.
 Hm. I'm not talking to you today. Don't expect service.
 Hm. You'll get neither words nor service from me today.
@@ -7364,8 +7364,8 @@ No, darling. Not a word, not a service. Not today.
 Ugh, love. Not a word, not a service. Not today.
 Ugh, love. I'm giving you the silent treatment, and no service.
 Hmph. I'm giving you the silent treatment, and no service.
-Hmph. Nothing to say to you, and nothing to sell you today.
-No, darling. Nothing to say to you, and nothing to sell you today.
+Hmph. Nothing to say to you, and no business with you today.
+No, darling. Nothing to say to you, and no business with you today.
 No, darling. I'm not talking to you today. Don't expect service.
 Ugh, love. I'm not talking to you today. Don't expect service.
 Ugh, love. You'll get neither words nor service from me today.
@@ -7694,8 +7694,8 @@ Hm. Not a word, not a service. Not today.
 I'm sorry, but no. Not a word, not a service. Not today.
 I'm sorry, but no. I'm giving you the silent treatment, and no service.
 No, dear. I'm giving you the silent treatment, and no service.
-No, dear. Nothing to say to you, and nothing to sell you today.
-Hm. Nothing to say to you, and nothing to sell you today.
+No, dear. Nothing to say to you, and no business with you today.
+Hm. Nothing to say to you, and no business with you today.
 Hm. I'm not talking to you today. Don't expect service.
 I'm sorry, but no. I'm not talking to you today. Don't expect service.
 I'm sorry, but no. You'll get neither words nor service from me today.
@@ -8024,8 +8024,8 @@ Boo. Not a word, not a service. Not today.
 Tch. Not a word, not a service. Not today.
 Tch. I'm giving you the silent treatment, and no service.
 Ha! No. I'm giving you the silent treatment, and no service.
-Ha! No. Nothing to say to you, and nothing to sell you today.
-Boo. Nothing to say to you, and nothing to sell you today.
+Ha! No. Nothing to say to you, and no business with you today.
+Boo. Nothing to say to you, and no business with you today.
 Boo. I'm not talking to you today. Don't expect service.
 Tch. I'm not talking to you today. Don't expect service.
 Tch. You'll get neither words nor service from me today.
@@ -8354,8 +8354,8 @@ No. Not a word, not a service. Not today.
 Reason says no. Not a word, not a service. Not today.
 Reason says no. I'm giving you the silent treatment, and no service.
 Hm. I'm giving you the silent treatment, and no service.
-Hm. Nothing to say to you, and nothing to sell you today.
-No. Nothing to say to you, and nothing to sell you today.
+Hm. Nothing to say to you, and no business with you today.
+No. Nothing to say to you, and no business with you today.
 No. I'm not talking to you today. Don't expect service.
 Reason says no. I'm not talking to you today. Don't expect service.
 Reason says no. You'll get neither words nor service from me today.
@@ -9181,38 +9181,38 @@ ask the gods to favour me.
 say a blessing over me.
 
 [Service:Commission:Polite]
-take an order from me?
-make something to order for me?
-take a commission from me?
-let me place an order?
+take on a piece of work for me?
+take a job from me?
+do a piece of work for me?
+see to a job for me?
 
 [Service:Commission:Normal]
-take an order from me?
-make something to order for me?
-take a commission from me?
-let me place an order?
+take on a piece of work for me?
+take a job from me?
+do a piece of work for me?
+see to a job for me?
 
 [Service:Commission:Blunt]
-take an order from me.
-make something to order for me.
-take a commission from me.
-let me place an order.
+take on a piece of work for me.
+take a job from me.
+do a piece of work for me.
+see to a job for me.
 
 [Service:Craft:Polite]
 craft something for me?
-make me something?
+make me something new?
 make an item for me?
 put your craft to work for me?
 
 [Service:Craft:Normal]
 craft something for me?
-make me something?
+make me something new?
 make an item for me?
 put your craft to work for me?
 
 [Service:Craft:Blunt]
 craft something for me.
-make me something.
+make me something new.
 make an item for me.
 put your craft to work for me.
 
