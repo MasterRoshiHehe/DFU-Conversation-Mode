@@ -14,6 +14,25 @@ namespace ConversationMode
 {
     public static class RaceBarks
     {
+        static string spanKey;
+        static float spanVal = 1f;
+
+        public static string GroupOf(string race, string gender, string tag)
+        {
+            string t = (tag ?? "").TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+            return race + "_" + gender + "_" + t;
+        }
+
+        static float PitchSpan(SocialContext c, Bark b)
+        {
+            string group = GroupOf(b.Race, b.Gender, b.Tag);
+            string key = (c != null && c.Npc != null ? c.Npc.Key : "?") + "|" + group;
+            if (key == spanKey) return spanVal;
+            spanKey = key;
+            spanVal = Mathf.Clamp(Web.Sum("BarkPitchSpan", c, 0f, Web.NoBuiltIn, null, -1, group), 0f, 2f);
+            return spanVal;
+        }
+
         class Bark { public string Asset, Race, Gender, Tag; public AudioClip Clip; public bool Tried; }
         static List<Bark> all;
         static readonly Dictionary<string, int> lastPick = new Dictionary<string, int>();
@@ -152,6 +171,11 @@ namespace ConversationMode
             uint h = SpeechVoice.Hash("bark|" + who);
             float own = 0.92f + (h % 1000) / 1000f * 0.16f;                       // 0.92 .. 1.08 per NPC
             float melody = 1f + (VoiceClick.Intonation(text, at, who) - 1f) * 0.5f;
+            // v0.53.3 (user): some clip groups are already pitched (the Khajiit "Nya" clips), so Web.txt
+            // [Sum:BarkPitchSpan] (Choice = <Race>_<Gender>_<tag without digits>) scales how far pitch may move from 1.0.
+            float span = PitchSpan(c, chosen);
+            own = 1f + (own - 1f) * span;
+            melody = 1f + (melody - 1f) * span;
             AudioSource s = VoiceClick.Source();
             s.pitch = own * melody;
             float vol = VoiceClick.Volume;

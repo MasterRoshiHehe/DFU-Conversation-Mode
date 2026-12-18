@@ -331,6 +331,7 @@ namespace ConversationMode
                 Call("GossipReach", () => Web.Sum("GossipReach", c, 0f, Web.NoBuiltIn));
                 Call("TownHeard", () => TownTalk.Heard(c));
                 Call("TypedNameMax", () => TextEntry.MaxNameLength(c));
+                Call("BarkPitchSpan", () => Web.Sum("BarkPitchSpan", c, 0f, Web.NoBuiltIn, null, -1, RaceBarks.GroupOf("Khajiit", "Female", "Nya3")));
                 Call("TypedName", () => TextEntry.CleanName("  ria  of-the  vale ", "Ria Vale", TextEntry.MaxNameLength(c)));
                 foreach (string act in TownActs)
                     Call("ActSeverity", () => Web.Sum("ActSeverity", c, 0f, Web.NoBuiltIn, null, -1, act));

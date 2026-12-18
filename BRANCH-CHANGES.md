@@ -64,3 +64,8 @@ known-good v0.51.3; merge only after a test run. No release tags from this branc
   "Get me the short blades, now."
 - **Rule 2.3 fix (writer):** the 36 old [Row:Apologize|ApologizeAgain|LetGo:...] sections in ContextLines.txt had two
   sentences per row; rewritten (Apologize rows are leads ending ",...", LetGo rows one sentence).
+
+## 0.53.3 (untested)
+- **Bark pitch span per clip group** (user 2026-12-18). Web.txt [Sum:BarkPitchSpan], Choice = <Race>_<Gender>_<tag
+  without digits>, scales how far a race bark's pitch moves from 1.0 (the NPC's own offset 0.92-1.08 and the question
+  melody). Khajiit_Female_Nya = 0.2 (about 0.98-1.02), every other group 1 (unchanged). Self-test case added.

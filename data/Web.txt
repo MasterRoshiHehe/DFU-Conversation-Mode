@@ -1631,3 +1631,12 @@ Max = 2
 # v0.53.0 typed name entry (TextEntry.cs, groundwork for the lie row of the name feature): longest name the player may type.
 [Sum:TypedNameMax]
 Base = 20
+
+# v0.53.3 (user 2026-12-18): how far a race bark's pitch may move from 1.0 (the NPC's own offset and the question/
+# statement melody), per clip group. Choice = <Race>_<Gender>_<clip tag without digits> (CMVoice_Khajiit_Female_Nya3 ->
+# Khajiit_Female_Nya). 1 = normal, 0 = always exactly the recorded pitch.
+[Sum:BarkPitchSpan]
+Base = 1
+# the Nya clips are already very high pitched: stay close to 1.0
+Choice:Khajiit_Female_Nya = set 0.2
+
