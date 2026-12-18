@@ -423,6 +423,21 @@ namespace ConversationMode
                 Time.frameCount - renderedFrame, SuppressLive, ExpectUpperUntil > 0f, baseMaterial != null ? baseMaterial.shader.name : "none");
         }
 
+        // v0.58.4 (user: an invisible square stays where the Lower portrait was after going back to Upper): every slot.
+        public static string DiagSlots()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (KeyValuePair<object, Slot> kv in slots)
+            {
+                Slot s = kv.Value;
+                sb.AppendFormat("[{0}: tex {1}, on {2}, active {3}, pinned {4}, alpha {5:0.00}, age {6}, rect {7:0},{8:0} {9:0}x{10:0}, q {11}] ",
+                    kv.Key, s.tex != null ? s.tex.name : "none", s.mr != null && s.mr.enabled, s.go != null && s.go.activeSelf,
+                    s.pinned, s.alpha, Time.frameCount - s.frame, s.rect.x, s.rect.y, s.rect.width, s.rect.height,
+                    s.mat != null ? s.mat.renderQueue : -1);
+            }
+            return sb.Length > 0 ? sb.ToString().Trim() : "no slots";
+        }
+
         // ---------------- Conversation ----------------
         // Call when the conversation opens.
         public static void Begin(GameObject npc, Vector3 centre)

@@ -2,6 +2,11 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.4 (2026-12-18)
+- Vignette redrawn as a command buffer on the main camera (before transparents), so it sits under the portraits and actually shows.
+- Zoom switch to Lower: most of the view inside the Lower spot + zoomed to about its scale ([Sum:LookSwitchSize]); switch back by zooming out needs 0.5 cover (was 0.85).
+- Logs: every Lower/Upper switch check, and the portrait state (all slots) 0.3 s and 1.5 s after a flick or switch.
+
 ## 0.58.3 (2026-12-18)
 - Fix (user): mouse clicks skip lines again; only in View mode (where the mouse is for looking) clicks don't skip, keys still do.
 

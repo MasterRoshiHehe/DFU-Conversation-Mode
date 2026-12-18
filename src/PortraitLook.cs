@@ -104,6 +104,7 @@ namespace ConversationMode
         void TickPortraitLook()
         {
             if (activeWindow == null) return;
+            TickLookDiag();
             bool lower = ConversationLayout.PortraitIsLower;
             if (lookWasLower && !lower) ResetLook("view went to the Upper portrait");
             lookWasLower = lower;
@@ -260,6 +261,9 @@ namespace ConversationMode
             ClampLook();
         }
 
+        float lookSwitchLogAt;
+        static string BoxStr(Rect b) { return string.Format("x{0:0.000}-{1:0.000} y{2:0.000}-{3:0.000}", b.xMin, b.xMax, b.yMin, b.yMax); }
+
         bool TryZoomSwitch(bool toLower)
         {
             if (!LookZoomSwitch || lookRec == null || !lookRec.HasUpper || !lookRec.HasLower) return false;
@@ -281,22 +285,35 @@ namespace ConversationMode
             float cover;
             if (toLower)
             {
-                // v0.58.0 (user): the switch comes when the view has been moved and zoomed to where the Lower portrait
-                // fits: what the screen shows and the Lower spot mostly overlap (intersection over union).
-                float need = c != null ? Web.Sum("LookSwitchFit", c, 0f, 0.7f) : 0.7f;
-                float inter = CoverOf(box, target) * box.width * box.height;
-                float union = box.width * box.height + target.width * target.height - inter;
-                cover = union > 0f ? inter / union : 0f;
-                if (cover < need) return false;
+                // v0.58.4 (user: the pan+zoom switch never came): the Lower spot is usually smaller than the Upper one and
+                // reaches past its edge, so an overlap score (0.58.0) could never be reached with the view kept inside
+                // the Upper portrait. Now: most of what the screen shows lies inside the Lower spot ([Sum:LookSwitchFit])
+                // and the view is zoomed in at least to the Lower portrait's own scale (view height at most
+                // [Sum:LookSwitchSize] x the Lower spot's height).
+                float need = c != null ? Web.Sum("LookSwitchFit", c, 0f, 0.8f) : 0.8f;
+                float sizeMax = c != null ? Web.Sum("LookSwitchSize", c, 0f, 1.2f) : 1.2f;
+                cover = CoverOf(box, target);
+                float sizeRatio = target.height > 0f ? box.height / target.height : 99f;
+                bool ok = cover >= need && sizeRatio <= sizeMax;
+                if (ok || Time.unscaledTime >= lookSwitchLogAt)
+                {
+                    lookSwitchLogAt = Time.unscaledTime + 1f;
+                    Debug.Log(string.Format(LogTag + "Portrait look: Lower switch check zoom {0:0.00} off ({1:0.00},{2:0.00}) view box {3} Lower spot {4} inside {5:0.00}/{6:0.00} size {7:0.00}/{8:0.00} -> {9}",
+                        lookZ, lookOffX, lookOffY, BoxStr(box), BoxStr(target), cover, need, sizeRatio, sizeMax, ok ? "switch" : "no"));
+                }
+                if (!ok) return false;
             }
             else
             {
-                float need = c != null ? Web.Sum("LookSwitchCover", c, 0f, 0.85f) : 0.85f;
+                float need = c != null ? Web.Sum("LookSwitchCover", c, 0f, 0.5f) : 0.5f;
                 cover = CoverOf(box, target);
+                Debug.Log(string.Format(LogTag + "Portrait look: Upper switch check view box {0} Upper spot {1} inside {2:0.00}/{3:0.00} -> {4}",
+                    BoxStr(box), BoxStr(target), cover, need, cover >= need ? "switch" : "no"));
                 if (cover < need) return false;
             }
 
             Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (fit {1:0.00}), smooth transition.", toLower ? "Lower" : "Upper", cover));
+            QueueLookDiag();
             SocialDp.SetLower(toLower);
             ConversationLayout.PortraitIsLower = toLower;
             Camera cam = zoomCamera != null ? zoomCamera : (GameManager.Instance != null ? GameManager.Instance.MainCamera : null);
@@ -373,11 +390,25 @@ namespace ConversationMode
             return n.IndexOf("_Low", StringComparison.OrdinalIgnoreCase) >= 0 || HasLowArt(n);
         }
 
+        // v0.58.4: portrait state 0.3 s and 1.5 s after a flick or zoom switch (the "invisible square" report).
+        float lookDiagA = -1f, lookDiagB = -1f;
+        void QueueLookDiag() { lookDiagA = Time.unscaledTime + 0.3f; lookDiagB = Time.unscaledTime + 1.5f; }
+        void TickLookDiag()
+        {
+            float now = Time.unscaledTime;
+            bool a = lookDiagA > 0f && now >= lookDiagA, b = lookDiagB > 0f && now >= lookDiagB;
+            if (!a && !b) return;
+            if (a) lookDiagA = -1f; else lookDiagB = -1f;
+            Debug.Log(LogTag + string.Format("Portrait look state ({0}, {1}): ", a ? "0.3 s" : "1.5 s", ConversationLayout.PortraitIsLower ? "Lower" : "Upper")
+                + InWorldPortrait.DiagState() + string.Format(", panel alpha {0:0.00} | ", LitPanel.Alpha) + InWorldPortrait.DiagSlots());
+        }
+
         void Flick(bool toLower)
         {
             SocialContext c = Social.Current;
             bool lower = ConversationLayout.PortraitIsLower;
             if (toLower == lower) return;
+            QueueLookDiag();
             if (toLower)
             {
                 if (!SocialDp.Available) { Debug.Log(LogTag + "Portrait look: flick down ignored (no Dynamic Portraits)."); return; }
