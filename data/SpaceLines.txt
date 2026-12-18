@@ -1,0 +1,49 @@
+# SpaceLines.txt - personal space (CM 0.58.0). The NPC notices the player leaning in (zooming in on any portrait).
+# Keys: [Space:<Notice|StepBack|Warn|Dismiss>:<Angry|Neutral|Happy>] (+ :Tone:<Polite|Normal|Blunt>), plain
+# [Space:<Kind>] as the last fallback. Variants are appended the usual way: :Arch:<A>, :Race:<R>, :Children, :RedLantern...
+# Lines are about closeness only (both portraits), no props, no stage directions. Dismiss = last word (the NPC ends the
+# talk), never tells the player to leave. Children: Notice/StepBack only, gentle. Starter lines below; the writer's batch
+# replaces this file.
+
+[Space:Notice]
+You're rather close.
+That's near enough, I think.
+A little room, if you please.
+Is there something on my face?
+
+[Space:StepBack]
+Give me some room.
+Back up a step.
+Not so close.
+
+[Space:Warn]
+Back off. I mean it.
+Keep your distance.
+Any closer and we're done talking.
+
+[Space:Dismiss]
+That's enough. We're done.
+I've had my fill of this.
+No more. This talk is over.
+
+[Space:Notice:Children]
+You're really close!
+Why are you looking at me like that?
+
+[Space:StepBack:Children]
+Hey, give me some room!
+You're too close.
+
+[Space:Notice:RedLantern]
+Like what you see? Closer costs extra.
+Looking this close is part of the service, love. The service has a price.
+
+[Space:StepBack:RedLantern]
+Easy. Coin first, then closer.
+Not without paying, sweetling.
+
+[Space:Warn:RedLantern]
+You want that close, you pay for it. Otherwise, mind your space.
+
+[Space:Dismiss:RedLantern]
+No coin, no closeness. We're finished for now.

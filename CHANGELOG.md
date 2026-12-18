@@ -2,6 +2,10 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.0 (2026-12-18)
+- Zoom switch reworked (user): Upper -> Lower happens when the view has been moved (drag) and zoomed (wheel) to where the Lower portrait fits ([Sum:LookSwitchFit] overlap 0.7), and it is a smooth transition: the old picture is pinned and fades while the view eases to the new portrait's fit ([Sum:LookSwitchTime] 0.45 s). Wheel out at fit on Lower returns to Upper the same way, ending at the Upper fit (fixes Upper staying at the Lower zoom).
+- Personal space (user spec research/personal-space-spec.md): zooming in on any portrait from [Sum:SpaceZoomStart] 1.5x may be noticed ([Sum:SpaceCatch]: zoom, time held close, earlier reactions, tone, archetype, race manner, awareness, opinion, nobility/royals). Reactions escalate by [First:SpaceReaction]: Notice (view eases back), StepBack (view to fit, wary), Warn (opinion, Second chances "Space"), Dismiss (ends the talk). Children Notice/StepBack only; Red Lantern / Prostitutes no opinion loss; Blunt loses more. Town gossip via [Sum:ActSeverity]. Lines SpaceLines.txt (starter set; writer batch to follow). Setting Immersive > PersonalSpace (on).
+
 ## 0.57.2 (2026-12-18)
 - Fix: the vignette never showed (its quad had no vertex colours, and UI/Default multiplies by them). Default strength 0.7; one "Vignette: drawn" log line per conversation.
 

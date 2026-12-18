@@ -1,6 +1,6 @@
 {
     "ModTitle": "Conversation Mode",
-    "ModVersion": "0.57.2",
+    "ModVersion": "0.58.0",
     "ModAuthor": "MasterRoshiHehe",
     "ContactInfo": "",
     "DFUnity_Version": "1.1.1",
@@ -14,6 +14,7 @@
         "Assets/Game/Mods/ConversationMode/RefusalLines.txt",
         "Assets/Game/Mods/ConversationMode/GreetingLines.txt",
         "Assets/Game/Mods/ConversationMode/EyesUpLines.txt",
+        "Assets/Game/Mods/ConversationMode/SpaceLines.txt",
         "Assets/Game/Mods/ConversationMode/ExposedLewdLines.txt",
         "Assets/Game/Mods/ConversationMode/ExposedWarmLines.txt",
         "Assets/Game/Mods/ConversationMode/ExposedLewdFactionLines.txt",

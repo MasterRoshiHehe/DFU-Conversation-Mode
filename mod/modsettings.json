@@ -872,6 +872,13 @@
                     "Value": true,
                     "Name": "LookZoomSwitch",
                     "Description": "Where the Upper and Lower portraits cover the same part of the NPC, zooming into that part of the Upper portrait switches to the Lower one at the same view, and zooming back out of the Lower one returns to the Upper one. Counts as looking down."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "PersonalSpace",
+                    "Description": "Zooming in on a portrait is leaning in: from 1.5x the NPC may notice how close you are and react (a remark, stepping back, a warning, ending the talk if you keep at it)."
                 }
             ]
         }

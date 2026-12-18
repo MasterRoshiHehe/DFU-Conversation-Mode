@@ -794,6 +794,14 @@ Choice:DemandHaggleOffended = -3
 Choice:DemandCalledOut = -2
 Choice:DemandRefused = -8
 Choice:DemandIgnored = -6
+Choice:SpaceStepBack = -1
+Choice:SpaceWarn = -2
+Choice:SpaceWarn & Blunt >= 1 = -1
+Choice:SpaceDismissed = -6
+Choice:SpaceDismissed & Blunt >= 1 = -2
+Choice:SpaceStepBack & Is:Lewd = set 0
+Choice:SpaceWarn & Is:Lewd = set 0
+Choice:SpaceDismissed & Is:Lewd = set 0
 
 # ---------------- Consequences of a bust (who the NPC is comes from RetaliationTable.txt profiles) ----------------
 # Own numbers: ProfileRuthless / ProfileTolerance / ProfileDismiss (the profile), Member (1 = shares a guild with the
@@ -1603,6 +1611,8 @@ Choice:DemandRefused = +3
 Choice:DemandIgnored = +2
 Choice:DemandCalledOut = +1
 Choice:RetaliationFee = +1
+Choice:SpaceWarn = +1
+Choice:SpaceDismissed = +2
 Choice:RetaliationFine = +3
 Choice:RetaliationCurse = +3
 Choice:RetaliationSpell = +4
@@ -1734,3 +1744,68 @@ True = 1.3
 True = 0.85
 Min = 0.5
 Max = 1
+
+# v0.58.0 (user): Upper -> Lower switches when the view has been moved and zoomed to where the Lower portrait fits:
+# overlap of what the screen shows with the Lower spot (intersection over union) at least [Sum:LookSwitchFit].
+# The switch is a smooth transition of [Sum:LookSwitchTime] seconds (old picture fades, view eases to the fit).
+[Sum:LookSwitchFit]
+True = 0.7
+Min = 0.3
+Max = 0.98
+
+[Sum:LookSwitchTime]
+True = 0.45
+
+# ================= v0.58.0: personal space (user, research/personal-space-spec.md) =================
+# Zooming in on ANY portrait = leaning in. From [Sum:SpaceZoomStart] the NPC may notice how close the player is, one
+# check every [Sum:SpaceCheckEvery] seconds held close at [Sum:SpaceCatch]. Own numbers: Zoom, CloseSeconds (seconds held
+# close), Strikes (personal-space reactions in this conversation). Tone counts.
+[Sum:SpaceZoomStart]
+True = 1.5
+
+[Sum:SpaceCheckEvery]
+True = 4
+
+[Sum:SpaceCatch]
+True = 0.05 + 0.06*(Zoom - 1.5)
+True = x(1 + min(CloseSeconds, 60)/60)
+True = x(1 + 0.25*Strikes)
+True = x(1 + (Sum:Awareness - Sum:Subtlety)/200)
+Tone:Polite = x0.85
+Tone:Blunt = x1.15
+NpcArch:Lover = x0.7
+NpcArch:Jester = x0.8
+NpcArch:Caregiver = x0.9
+NpcArch:Explorer = x0.9
+NpcArch:Ruler = x1.3
+NpcArch:Outlaw = x1.2
+NpcArch:Sage = x1.1
+NpcArch:Innocent = x1.1
+NpcRace:Khajiit = x0.9
+NpcRace:Argonian = x0.9
+NpcRace:HighElf = x1.2
+NpcRace:Breton = x1.05
+NpcSocial:Nobility = x1.2
+NpcRoyal = x1.3
+NpcDisposition >= 40 = x0.8
+NpcDisposition <= -10 = x1.3
+Is:Lewd = x0.9
+Min = 0.01
+Max = 0.6
+
+# Which reaction (own number Strikes = earlier reactions in this conversation). Children: Notice / StepBack only (the code
+# also enforces it). Red Lantern / Prostitutes answer business-minded (lines) and lose no opinion (OpinionChange rows).
+[First:SpaceReaction]
+Is:Children & Strikes >= 1 = StepBack
+Is:Children = Notice
+Strikes >= 3 = Dismiss
+Strikes >= 2 = Warn
+Strikes >= 1 = StepBack
+NpcArch:Ruler = StepBack
+Default = Notice
+
+# The NPC's mood word in the line keys [Space:<Kind>:<Mood>].
+[First:SpaceMood]
+NpcDisposition <= -10 = Angry
+NpcDisposition >= 40 = Happy
+Default = Neutral

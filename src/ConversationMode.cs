@@ -206,6 +206,7 @@ namespace ConversationMode
             ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
             PortraitLookOn = Get(() => settings.GetBool("Immersive", "PortraitLook"), PortraitLookOn);   // v0.56.0
             LookZoomSwitch = Get(() => settings.GetBool("Immersive", "LookZoomSwitch"), LookZoomSwitch);   // v0.56.2
+            PersonalSpaceOn = Get(() => settings.GetBool("Immersive", "PersonalSpace"), PersonalSpaceOn);   // v0.58.0
             LookZoomMax = Get(() => settings.GetFloat("Window", "LookZoomMax"), LookZoomMax);
             FlickSpeed = Get(() => settings.GetFloat("Window", "FlickSpeed"), FlickSpeed);
             FlickDistance = Get(() => settings.GetFloat("Window", "FlickDistance"), FlickDistance);

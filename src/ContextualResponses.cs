@@ -229,6 +229,7 @@ namespace ConversationMode
                 if (o.Equals("Peek", StringComparison.OrdinalIgnoreCase) && e.Peek) return true;
                 if (o.Equals("Talk", StringComparison.OrdinalIgnoreCase) && !e.Peek) return true;
                 if (o.Equals(e.K.ToString(), StringComparison.OrdinalIgnoreCase)) return true;
+                if (o.Equals("Space", StringComparison.OrdinalIgnoreCase) && e.Action == "Space") return true;   // v0.58.0 personal space
             }
             return false;
         }

@@ -54,6 +54,7 @@ namespace ConversationMode
         public bool NoCheckLogged;
         public bool Tolerated; // v0.32.0: a look was noticed and tolerated in this conversation (idle line variant)
         public bool Noticed;  // v0.28.0: a lewd-faction notice line was said in this conversation
+        public int SpaceStrikes;   // v0.58.0: personal-space reactions in this conversation
         public bool Silent;   // v0.20.5: the NPC has stopped answering for the rest of this conversation
         public ConversationModeMain Main;
         public TalkManager Tm;
@@ -452,7 +453,8 @@ namespace ConversationMode
         {
             lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
             string text = RefusalLines.ReadLines(mod, "EyesUpLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ExposedLewdLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ExposedWarmLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ExposedLewdFactionLines.txt") + "\n" + RefusalLines.ReadLines(mod, "LewdFactionLookLines.txt") + "\n" + RefusalLines.ReadLines(mod, "RoyalLines.txt")
-                + "\n" + RefusalLines.ReadLines(mod, "ArchEyesUpLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchLewdLines.txt") + "\n" + RefusalLines.ReadLines(mod, "UniqueLines.txt");   // v0.33.0
+                + "\n" + RefusalLines.ReadLines(mod, "ArchEyesUpLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchLewdLines.txt") + "\n" + RefusalLines.ReadLines(mod, "UniqueLines.txt")   // v0.33.0
+                + "\n" + RefusalLines.ReadLines(mod, "SpaceLines.txt");   // v0.58.0 personal space
             if (string.IsNullOrEmpty(text)) return;
             List<string> cur = null;
             foreach (string raw in text.Split('\n'))
@@ -661,6 +663,18 @@ namespace ConversationMode
                 }
             }
             return PickLine(lines, c, kind);
+        }
+
+        // v0.58.0 personal space: [Space:<Kind>:<Mood>(:Tone:<T>)] then [Space:<Kind>:<Mood>] then [Space:<Kind>], each
+        // with the usual variants appended (Arch, Race, Children, RedLantern...). Tone sections on a [Sum:ToneReplyChance] roll.
+        internal static string SpaceLine(SocialContext c, string kind, string mood, int tone)
+        {
+            string[] tones = { "Polite", "Normal", "Blunt" };
+            string baseKey = "Space:" + kind + ":" + mood;
+            string line = null;
+            if (tone >= 0 && tone < 3 && UnityEngine.Random.value < Web.Sum("ToneReplyChance", c, 0f, 0.5f, null, tone, baseKey))
+                line = PickLine(lines, c, baseKey + ":Tone:" + tones[tone]);
+            return line ?? PickLine(lines, c, baseKey) ?? PickLine(lines, c, "Space:" + kind);
         }
 
         internal static string PickLine(Dictionary<string, List<string>> table, SocialContext c, string kind)

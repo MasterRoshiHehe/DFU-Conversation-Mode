@@ -339,6 +339,10 @@ namespace ConversationMode
                 Call("LookCatchScale", () => Web.Sum("LookCatchScale", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2.5f }, { "LookSeconds", 20f } }));
                 Call("LookSwitchZoom", () => Web.Sum("LookSwitchZoom", c, 0f, Web.NoBuiltIn));   // v0.56.2
                 Call("LookSwitchCover", () => Web.Sum("LookSwitchCover", c, 0f, Web.NoBuiltIn));
+                Call("LookSwitchFit", () => Web.Sum("LookSwitchFit", c, 0f, Web.NoBuiltIn));   // v0.58.0
+                Call("SpaceCatch", () => Web.Sum("SpaceCatch", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2.5f }, { "CloseSeconds", 12f }, { "Strikes", 1f } }));
+                Call("SpaceReaction", () => Web.FirstWord("SpaceReaction", c, "Notice", null, -1, null, new Dictionary<string, float> { { "Strikes", 2f } }));
+                Call("SpaceMood", () => Web.FirstWord("SpaceMood", c, "Neutral"));
                 Call("PunchWindAmount", () => Web.Sum("PunchWindAmount", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Roll", 0.5f } }));
                 Call("BarkPitchSpan", () => Web.Sum("BarkPitchSpan", c, 0f, Web.NoBuiltIn, null, -1, RaceBarks.GroupOf("Khajiit", "Female", "Nya3")));
                 Call("TypedName", () => TextEntry.CleanName("  ria  of-the  vale ", "Ria Vale", TextEntry.MaxNameLength(c)));

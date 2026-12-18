@@ -26,7 +26,10 @@ namespace ConversationMode
         public static bool LookZoomSwitch = true;   // v0.56.2: Immersive > LookZoomSwitch
         FocusRecord lookRec;          // this NPC's editor spots (SetupFocus)
         float lookSpriteHW = 2f;      // sprite height / width
-        Rect lookPendingBox; bool lookPendingLower; float lookPendingUntil = -1f;
+        // v0.58.0 (user): the switch is a smooth transition: the old picture is pinned in the world and fades out while
+        // the view eases from the matching part of the new portrait out to its fit.
+        Rect switchBox; bool switchToLower; float switchT = -1f, switchFromZ, switchFromX, switchFromY;
+        const float SwitchHold = 0.12f;
         Vector2 lookFlickDir = new Vector2(0f, -1f);   // screen direction Upper -> Lower (set in SetupFocus)
         public static float FlickSpeed = 2.0f;      // screen heights per second
         public static float FlickDistance = 0.12f;  // share of the screen height
@@ -44,6 +47,8 @@ namespace ConversationMode
         void ResetLook(string why)
         {
             if (LookTransformActive && debugLog) Debug.Log(LogTag + "Portrait look: reset (" + why + ").");
+            if (switchT >= 0f && !EyesUpBusy) EndSwitchAnim();
+            switchT = -1f;
             lookZ = 1f; lookOffX = lookOffY = 0f;
             lookDrag = false;
             lookSeconds = 0f;
@@ -108,10 +113,9 @@ namespace ConversationMode
             float now = Time.unscaledTime;
 
             // ---- wheel zoom at the cursor ----
+            if (switchT >= 0f) { TickSwitchAnim(); lookDrag = false; return; }
             float wheel = Input.mouseScrollDelta.y;
             bool atFit = lookZ <= 1.0001f;
-            if (hover && Mathf.Abs(wheel) > 0.01f) lookPendingUntil = -1f;
-            else if (lookPendingUntil > now && !lookDrag) ShowSpriteBox(lookPendingLower, lookPendingBox);   // the new framing settles
             if (hover && wheel < -0.01f && atFit && lower && TryZoomSwitch(false)) { lookActiveUntil = now + 1f; wheel = 0f; }
             if (hover && Mathf.Abs(wheel) > 0.01f)
             {
@@ -147,6 +151,7 @@ namespace ConversationMode
                     lookOffY += 2f * d.y / Mathf.Max(1f, view.height);
                     ClampLook();
                     lookActiveUntil = now + 1f;
+                    if (!lower && TryZoomSwitch(true)) { lookDrag = false; return; }   // v0.58.0: moved onto the Lower spot
                 }
                 if (!Input.GetMouseButton(0))
                 {
@@ -169,6 +174,7 @@ namespace ConversationMode
 
             // ---- per-second look checks on the Lower portrait ----
             SocialContext c = Social.Current;
+            TickPersonalSpace(c, now);   // v0.58.0: how close, on any portrait
             bool looking = lower && c != null && (lookZ > 1.05f || now < lookActiveUntil);
             if (!looking) { nextLookCheck = -1f; return; }
             lookSeconds += Time.unscaledDeltaTime;
@@ -266,11 +272,28 @@ namespace ConversationMode
             }
             Rect box;
             if (!VisibleSpriteBox(toLower ? lookRec.Upper : lookRec.Lower, out box)) return false;
-            float need = c != null ? Web.Sum("LookSwitchCover", c, 0f, 0.85f) : 0.85f;
-            float cover = CoverOf(box, SpotBox(toLower ? lookRec.Lower : lookRec.Upper));
-            if (cover < need) return false;
+            Rect target = SpotBox(toLower ? lookRec.Lower : lookRec.Upper);
+            float cover;
+            if (toLower)
+            {
+                // v0.58.0 (user): the switch comes when the view has been moved and zoomed to where the Lower portrait
+                // fits: what the screen shows and the Lower spot mostly overlap (intersection over union).
+                float need = c != null ? Web.Sum("LookSwitchFit", c, 0f, 0.7f) : 0.7f;
+                float inter = CoverOf(box, target) * box.width * box.height;
+                float union = box.width * box.height + target.width * target.height - inter;
+                cover = union > 0f ? inter / union : 0f;
+                if (cover < need) return false;
+            }
+            else
+            {
+                float need = c != null ? Web.Sum("LookSwitchCover", c, 0f, 0.85f) : 0.85f;
+                cover = CoverOf(box, target);
+                if (cover < need) return false;
+            }
 
-            Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (cover {1:0.00}).", toLower ? "Lower" : "Upper", cover));
+            Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (fit {1:0.00}), smooth transition.", toLower ? "Lower" : "Upper", cover));
+            InWorldPortrait.PinLive();   // the old picture stays where it is and fades out over the new one
+            InWorldPortrait.PinnedAlpha = 1f;
             SocialDp.SetLower(toLower);
             ConversationLayout.PortraitIsLower = toLower;
             Camera cam = zoomCamera != null ? zoomCamera : (GameManager.Instance != null ? GameManager.Instance.MainCamera : null);
@@ -283,7 +306,8 @@ namespace ConversationMode
             }
             lookWasLower = toLower;
             ShowSpriteBox(toLower, box);
-            lookPendingBox = box; lookPendingLower = toLower; lookPendingUntil = Time.unscaledTime + 0.35f;
+            switchBox = box; switchToLower = toLower; switchT = 0f;
+            switchFromZ = lookZ; switchFromX = lookOffX; switchFromY = lookOffY;
             if (toLower && c != null)
             {
                 // Counts as looking down (same as a flick): told "eyes up" today = caught again at once.
@@ -291,6 +315,36 @@ namespace ConversationMode
                 if (line != null) SayLookLine(line);
             }
             return true;
+        }
+
+        void TickSwitchAnim()
+        {
+            switchT += Time.unscaledDeltaTime;
+            SocialContext c = Social.Current;
+            float dur = Mathf.Max(0.05f, c != null ? Web.Sum("LookSwitchTime", c, 0f, 0.45f) : 0.45f);
+            if (switchT < SwitchHold)
+            {
+                // The new framing and picture settle (Dynamic Portraits hands over the new frames a frame late).
+                ShowSpriteBox(switchToLower, switchBox);
+                switchFromZ = lookZ; switchFromX = lookOffX; switchFromY = lookOffY;
+                return;
+            }
+            float f = Mathf.Clamp01((switchT - SwitchHold) / dur);
+            float e = f * f * (3f - 2f * f);
+            lookZ = Mathf.Lerp(switchFromZ, 1f, e);
+            lookOffX = Mathf.Lerp(switchFromX, 0f, e);
+            lookOffY = Mathf.Lerp(switchFromY, 0f, e);
+            float fa = Mathf.Clamp01(f / 0.6f);
+            InWorldPortrait.PinnedAlpha = 1f - fa * fa * (3f - 2f * fa);
+            if (f >= 1f) EndSwitchAnim();
+        }
+
+        void EndSwitchAnim()
+        {
+            if (switchT < 0f) return;
+            switchT = -1f;
+            InWorldPortrait.ClearPinned();
+            InWorldPortrait.PinnedAlpha = 1f;
         }
 
         static string LookRule(Func<EyesUpHere, string> f)
