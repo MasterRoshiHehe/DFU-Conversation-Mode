@@ -2,6 +2,20 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.60.6 (2026-12-18)
+- Second chances: a random brush-off at the greeting offers no Apology (only smooth talk, bribe and threats). Apology needs a cause the player knows: a mark left in this conversation (TalkCause) or the NPC saying the brush-off is about earlier today ([Earlier:*] refusal lines, EarlierSaid). Per-NPC net opinion change today is kept in memory only (never saved).
+- Opening on Lower: [Sum:LookOpenGrace] 2.5 s grace before the first "eyes up here" check; looking up within it means no check.
+
+## 0.60.5 (2026-12-18)
+- Mood notices ("They are angrier", "offended", "pathetic", "won't forget this") removed; instead the disposition value glows red/green and shakes left-right (worse) or up-down (better). Setting Window > DispositionFeedback, [Sum:DispFeedbackTime]/[Sum:DispFeedbackShake].
+
+## 0.60.2 - 0.60.4 (2026-12-18)
+- Talk and View buttons each select their own mode (View no longer toggles). View controls (zoom, pan, flick) do nothing in Talk mode; the zoom is kept.
+
+## 0.59.8 - 0.60.1 (2026-12-18)
+- Anchored Lower portraits can be looked at toward the opposite side while the anchored edge stays put.
+- Vignette scrapped (settings removed). Box backgrounds parked and off.
+
 ## 0.59.7 (2026-12-18)
 - Zoom switch keeps the same view on the new portrait (no ease back to fit, which read as "zooms out, then in again").
 

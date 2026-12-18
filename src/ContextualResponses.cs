@@ -79,6 +79,7 @@ namespace ConversationMode
 
         static int serial;
         public static int TierZeroFrame = -10;          // frame of the last vanilla tier-0 (brush-off) answer
+        public static bool EarlierSaid;   // v0.60.6: the brush-off said it is about something the player did earlier today
         public static bool RefusedAtGreeting;           // set by the TalkToNpc patch, raised when the context exists
         public static Ev Pending, Active;
         static readonly Dictionary<string, int> lookAllowed = new Dictionary<string, int>();
@@ -403,7 +404,6 @@ namespace ConversationMode
             cost = Mathf.RoundToInt(Web.Sum("FailCost", c, 0f, cost, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Extra", extra } }, e, -1, how));
             cost = Mathf.Clamp(cost, 1, 8);
             NpcDisposition.Adjust(c, -cost, 1, "response failed (" + how + ", " + e.K + ")");
-            ConversationLayout.Meta(cost >= 4 ? "They are much angrier" : "They are angrier", ConversationLayout.MetaBad);   // v0.43.0
             DpMood.React("Los", "response " + how);
             Debug.Log("[ConversationMode] Second chances: " + how + " failed on " + e.K + ", opinion -" + cost + ".");
         }
@@ -1245,7 +1245,6 @@ namespace ConversationMode
                     if (open && Retaliation.Do(c, r, r.Deity != null ? "Curse" : "Spell") != null) done = outcome;
                     break;
             }
-            if (done == "Grudge") ConversationLayout.Meta("They won't forget this", ConversationLayout.MetaBad);
             Debug.Log("[ConversationMode] Demand: " + choice + " -> " + outcome + (done != outcome ? " (not possible now: grudge)" : "") + ".");
             return done;
         }
@@ -1365,7 +1364,6 @@ namespace ConversationMode
                 // "Pathetic" (user): a second failed apology may make the NPC lose its temper or end the conversation
                 // (archetype anger, severity, tries); no more apologies or smooth talk after it.
                 e.Pathetic = true;
-                ConversationLayout.Meta("They find you pathetic", ConversationLayout.MetaBad);
                 NpcArch a = Archetypes.For(e.C);
                 float anger = 0.10f * e.ApologyTries + (a != null ? a.Anger - 0.3f : 0f) + 0.05f * e.Severity;
                 anger = Web.Sum("PatheticAnger", e.C, 0f, anger, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "ArchTemper", a != null ? a.Anger - 0.3f : 0f } }, e);   // v0.43.1
@@ -1460,7 +1458,6 @@ namespace ConversationMode
                 e.Offended = true;
                 NpcDisposition.Change(e.C, "BribeAskedOffended", 1, "bribe asked for (offended)");
                 DpMood.Mood("Ang", 0f, "offended by a bribe");
-                ConversationLayout.Meta("They are offended", ConversationLayout.MetaBad);
                 string reply = ContextualResponses.Reply(e, "Bribe:Offended", "How dare you.", "Bribe:Offended:" + purpose);
                 if (e.Peek) { string act = ContextualResponses.Escalate(e, Web.Sum("EscalationAnger", e.C, 0f, 0.1f, null, e, -1, "BribeOffended"), false); if (act != null) reply = reply + " " + act; }
                 Speak(line, reply, () => AfterTry(e, false));
@@ -1510,7 +1507,7 @@ namespace ConversationMode
             if (e.K == ContextualResponses.Kind.Refused) ContextualResponses.MarkRefusedTried(e.C);
             // A plain refusal allows one more (higher) offer; an insult or offence ends bribing (offence also smooth talk).
             if (kind != "Refuse") e.Used.Add("Bribe");
-            if (kind == "Offended") { e.Offended = true; ConversationLayout.Meta("They are offended", ConversationLayout.MetaBad); }
+            if (kind == "Offended") { e.Offended = true; }   // v0.60.5 (user): no mood notices; the disposition readout glows/shakes instead
             string fb = kind == "Offended" ? "How dare you." : kind == "Insulted" ? "That? You insult me." : "Keep your coin.";
             string reply = ContextualResponses.Reply(e, "Bribe:" + kind, fb, "Bribe:" + kind + ":" + purpose);
             if (kind == "Offended" && e.Peek)

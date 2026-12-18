@@ -55,6 +55,7 @@ namespace ConversationMode
         public bool Tolerated; // v0.32.0: a look was noticed and tolerated in this conversation (idle line variant)
         public bool Noticed;  // v0.28.0: a lewd-faction notice line was said in this conversation
         public int SpaceStrikes;   // v0.58.0: personal-space reactions in this conversation
+        public int NetAtOpen, BustedAtOpen, DismissedAtOpen;   // v0.60.6: today's marks before this conversation
         public bool Silent;   // v0.20.5: the NPC has stopped answering for the rest of this conversation
         public ConversationModeMain Main;
         public TalkManager Tm;
@@ -193,7 +194,7 @@ namespace ConversationMode
                 r.Dismissed = 0;
                 r.Warnings = 0;
             }
-            ctx = new SocialContext { Main = m, Tm = tm, Npc = r };
+            ctx = new SocialContext { Main = m, Tm = tm, Npc = r, NetAtOpen = NpcDisposition.NetToday(r.Key), BustedAtOpen = r.Busted, DismissedAtOpen = r.Dismissed };
             if (m != null && m.DebugLogOn) Debug.Log("[ConversationMode] [Test] talk start: record ready");
             int mood;
             ctx.Disposition = ConversationModeMain.Disposition(out mood);
@@ -839,6 +840,25 @@ namespace ConversationMode
         public void OnPortraitShown(SocialContext c)
         {
             if (!Watching(c)) return;
+            // v0.60.6 (user): the window opened on Lower because of where the player was looking: a short grace
+            // ([Sum:LookOpenGrace], seconds) before the first check, so there is time to look up first.
+            float grace = Web.Sum("LookOpenGrace", c, 0f, Web.NoBuiltIn);
+            if (grace > 0f)
+            {
+                graceCtx = c;
+                graceUntil = Time.unscaledTime + grace;
+                Debug.Log(string.Format("[ConversationMode] Eyes up here: opened on Lower, {0:0.0}s grace before the first check.", grace));
+                return;
+            }
+            OpeningCheck(c);
+        }
+
+        static SocialContext graceCtx;
+        static float graceUntil;
+        internal static bool InOpenGrace(SocialContext c) { return graceCtx != null && ReferenceEquals(graceCtx, c) && Time.unscaledTime < graceUntil; }
+
+        void OpeningCheck(SocialContext c, bool late = false)
+        {
             if (c.Npc.EyesUp)
             {
                 // Already told today: straight back up.
@@ -846,8 +866,21 @@ namespace ConversationMode
                 return;
             }
             string line = Check(c, "opening");
-            if (line != null)
-                c.Main.AddSocialLine(line);
+            if (line == null) return;
+            if (late) c.Main.SayLookLine(line);   // mid-talk: said like any look reaction
+            else c.Main.AddSocialLine(line);
+        }
+
+        // Called every frame by the conversation: runs the held opening check once the grace is over (if the player is
+        // still looking at the Lower portrait; looked up in time = no check).
+        public void TickOpenGrace()
+        {
+            if (graceCtx == null || Time.unscaledTime < graceUntil) return;
+            SocialContext c = graceCtx;
+            graceCtx = null;
+            if (!ReferenceEquals(c, Social.Current) || !Active || c.Main == null) return;
+            if (!Watching(c)) { Debug.Log("[ConversationMode] Eyes up here: grace over, the player looked up in time (no check)."); return; }
+            OpeningCheck(c, true);
         }
 
         // v0.32.0 (user): staring at the Lower portrait while idling can get you caught too, at a lower chance.
@@ -856,21 +889,21 @@ namespace ConversationMode
         // v0.56.0 portrait look (zoom / pan on the Lower portrait): a check at the caller's scale of the catch chance.
         public string LookCheck(SocialContext c, float scale, string when)
         {
-            if (!Active || !Watching(c) || c.Npc.EyesUp) return null;
+            if (!Active || !Watching(c) || c.Npc.EyesUp || InOpenGrace(c)) return null;
             return Check(c, when, Mathf.Clamp(scale, 0f, 1f));
         }
 
         // v0.56.0: flicked back down after being told "eyes up" today: caught again at once (as when the portrait opens).
         public string LookAgain(SocialContext c)
         {
-            if (!Active || !Watching(c) || !c.Npc.EyesUp) return null;
+            if (!Active || !Watching(c) || !c.Npc.EyesUp || InOpenGrace(c)) return null;
             if (ContextualResponses.LookAllowed(c)) { c.Npc.EyesUp = false; return null; }
             return Bust(c, "Again", 0, null);
         }
 
         public string IdleCheck(SocialContext c)
         {
-            if (!Active || !Watching(c) || c.Npc.EyesUp) return null;
+            if (!Active || !Watching(c) || c.Npc.EyesUp || InOpenGrace(c)) return null;
             return Check(c, "idle", IdleCatchScale);
         }
 

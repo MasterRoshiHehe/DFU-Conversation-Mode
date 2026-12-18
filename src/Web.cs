@@ -453,6 +453,10 @@ namespace ConversationMode
                 case "OPINION": return c != null && c.Npc != null ? c.Npc.Opinion : 0;
                 case "BUSTED": return c != null && c.Npc != null ? c.Npc.Busted : 0;
                 case "DISMISSED": return c != null && c.Npc != null ? c.Npc.Dismissed : 0;
+                // v0.60.6: a cause the player knows about: a mark left in THIS conversation, or the NPC saying out loud
+                // that it is about something earlier today ([Refused:Earlier] brush-off)
+                case "TALKCAUSE": return c != null && c.Npc != null && (c.Npc.Busted > c.BustedAtOpen || c.Npc.Dismissed > c.DismissedAtOpen || NpcDisposition.NetToday(c.Npc.Key) < c.NetAtOpen) ? 1f : 0f;
+                case "EARLIERSAID": return ContextualResponses.EarlierSaid ? 1f : 0f;
                 case "TIMESMET": return c != null && c.Npc != null ? c.Npc.TimesMet : 0;
                 case "SEVERITY": return x.E != null ? x.E.Severity : 0;
                 case "TRIES": return x.E != null ? x.E.ApologyTries + x.E.SmoothTries : 0;

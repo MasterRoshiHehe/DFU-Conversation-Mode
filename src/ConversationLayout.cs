@@ -214,6 +214,10 @@ namespace ConversationMode
         TextLabel nameLabelRef;
         TextLabel dispositionLabel, dispositionValue;
         int dispositionShown = int.MinValue;
+        // v0.60.5 (user): a disposition change makes the readout glow red/green and shake (left-right when it drops,
+        // up-down when it rises) instead of "they are angrier" notices. Window > DispositionFeedback.
+        public static bool DispFeedbackOn = true;
+        float dispAnimT = -1f; int dispAnimSign;
         bool history;
         // History: our own script-style view of the window's conversation list (the list itself stays
         // hidden so the logbook and Advanced Dialogue keep using it untouched).
@@ -244,7 +248,7 @@ namespace ConversationMode
         // With no conversation open (or Window > MetaFeed off) the line goes to the game's HUD text instead.
         public static bool MetaFeedOn = true;   // Window > MetaFeed
         // v0.58.9 (tester idea, user's fallback for the vignette): darkened see-through boxes behind each block of text.
-        public static bool BoxBacks = false;       // Window > BoxBackgrounds
+        public static bool BoxBacks = false;   // v0.60.1 (user): parked, off       // Window > BoxBackgrounds
         public static float BoxBackAlpha = 0.45f; // Window > BoxBackgroundStrength
         readonly List<Panel> boxBacks = new List<Panel>();
         readonly bool[] boxLogged = new bool[7];
@@ -653,7 +657,6 @@ namespace ConversationMode
                 subtitle.SkipLostTime(nowReal - lastRefreshReal - 1f / 60f);
             lastRefreshReal = nowReal;
             UpdateSubtitle();
-            UpdateBoxBacks();
             fontsChanged = false;
             ApplyFontsUnder(mainPanel, 0);
             if (fontsChanged)
@@ -701,6 +704,7 @@ namespace ConversationMode
 
             UpdateTalking();
             TickViewMode();   // v0.57.0
+            UpdateBoxBacks();   // v0.59.9: after talking/View visibility, so boxes follow their content this frame
             UpdateOfferTone();
             SyncActionLine();
         }
@@ -763,7 +767,7 @@ namespace ConversationMode
             float h = ModeBoxH, w;
             float x = ToneX + (toneHeader != null ? toneHeader.TextWidth : 18f) + 5f;
             btnModeTalk = ModeButton("classic-talk", "Talk", x, h, () => SetViewMode(false), out w); x += w + 3f;
-            btnModeView = ModeButton("classic-info", "View", x, h, () => SetViewMode(!ViewMode), out w); x += w + 3f;
+            btnModeView = ModeButton("classic-info", "View", x, h, () => SetViewMode(true), out w); x += w + 3f;
             btnModeInteract = ModeButton("classic-grab", "Interact", x, h, () => { }, out w);
             modeMark = new Panel();
             modeMark.BackgroundColor = ColHeader;
@@ -1641,6 +1645,12 @@ namespace ConversationMode
             }
             int mood;
             int value = ConversationModeMain.Disposition(out mood);
+            if (value != dispositionShown && dispositionShown != int.MinValue && DispFeedbackOn)
+            {
+                dispAnimT = 0f;
+                dispAnimSign = value < dispositionShown ? -1 : 1;
+            }
+            TickDispositionFeedback();
             if (value == dispositionShown && dispositionLabel.TextWidth > 0)
                 return;
             dispositionShown = value;
@@ -1652,6 +1662,31 @@ namespace ConversationMode
                 else if (anchoredRight[i].Key == dispositionValue)
                     anchoredRight[i] = new KeyValuePair<BaseScreenComponent, Vector2>(dispositionValue, new Vector2(316 - dispositionValue.TextWidth, DispositionY + RowH));
             }
+        }
+
+        void TickDispositionFeedback()
+        {
+            Vector2 offset = Vector2.zero;
+            Color col = ColNormal;
+            if (dispAnimT >= 0f)
+            {
+                SocialContext c = Social.Current;
+                float dur = Mathf.Max(0.1f, Web.Sum("DispFeedbackTime", c, 0f, 0.9f));
+                float amp = Web.Sum("DispFeedbackShake", c, 0f, 1.5f);
+                dispAnimT += Time.unscaledDeltaTime;
+                float f = Mathf.Clamp01(dispAnimT / dur);
+                float decay = 1f - f;
+                float wave = Mathf.Sin(dispAnimT * 40f) * amp * decay;
+                offset = dispAnimSign < 0 ? new Vector2(wave, 0f) : new Vector2(0f, wave);
+                Color glow = dispAnimSign < 0 ? new Color(1f, 0.25f, 0.2f) : new Color(0.35f, 1f, 0.35f);
+                col = Color.Lerp(ColNormal, glow, Mathf.Clamp01(decay * 1.5f));
+                dispositionValue.ShadowColor = new Color(glow.r, glow.g, glow.b, 0.6f * decay);
+                if (f >= 1f) { dispAnimT = -1f; dispositionValue.ShadowColor = new Color(0f, 0f, 0f, 0.9f); }
+            }
+            dispositionValue.TextColor = col;
+            for (int i = 0; i < anchoredRight.Count; i++)
+                if (anchoredRight[i].Key == dispositionValue)
+                    anchoredRight[i] = new KeyValuePair<BaseScreenComponent, Vector2>(dispositionValue, new Vector2(316 - dispositionValue.TextWidth + offset.x, DispositionY + RowH + offset.y));
         }
 
         // ---------------- Contextual responses (v0.41.0) ----------------
@@ -3055,41 +3090,111 @@ namespace ConversationMode
         // it lags a frame, is false for a row rebuilt this frame and stays stale on disabled components.
         // v0.58.9: one dark box per block (rows, NPC line, tone, top-right info, feed, name, history), sized to what
         // is shown this frame; nothing shown = no box (View mode hides them all).
-        static bool Shown(BaseScreenComponent c)
+        // v0.60.0 (user: boxes stayed when their fields were gone): a component counts only when it is really drawn:
+        // itself and every parent enabled (rows sit inside the topic column, which hides while the NPC talks), text
+        // not empty, text not faded out. The box takes the strongest text alpha of what it covers, so it fades with it.
+        bool Drawn(BaseScreenComponent c, out float a)
         {
+            a = 0f;
             if (c == null || !c.Enabled) return false;
+            for (BaseScreenComponent p = c.Parent; p != null; p = p.Parent)
+            {
+                if (!p.Enabled) { boxHiddenParent = true; return false; }
+                if (p == mainPanel) break;
+            }
             TextLabel l = c as TextLabel;
-            return l == null || !string.IsNullOrEmpty(l.Text);
+            if (l != null)
+            {
+                if (string.IsNullOrEmpty(l.Text)) return false;
+                a = l.TextColor.a;
+                return a > 0.02f;
+            }
+            a = 1f;
+            return true;
         }
+        bool boxHiddenParent, boxHiddenLogged;
+        float boxA;
 
-        static void Grow(ref Rect u, ref bool any, BaseScreenComponent c)
+        void Grow(ref Rect u, ref bool any, BaseScreenComponent c)
         {
-            if (!Shown(c)) return;
+            float a;
+            if (!Drawn(c, out a)) return;
             Rect r;
             try { r = c.Rectangle; } catch { return; }
             if (r.width < 1f || r.height < 1f) return;
             u = any ? Rect.MinMaxRect(Mathf.Min(u.xMin, r.xMin), Mathf.Min(u.yMin, r.yMin), Mathf.Max(u.xMax, r.xMax), Mathf.Max(u.yMax, r.yMax)) : r;
             any = true;
+            boxA = Mathf.Max(boxA, a);
         }
+
+        // v0.59.9 (user): each box sticks to the screen edge it sits against (solid there) and fades out softly on
+        // every side that is not against anything. The fade lives in a small generated texture per box.
+        const float BoxPad = 2f, BoxFade = 10f, BoxEdgeSnap = 14f;
+        readonly Texture2D[] boxTex = new Texture2D[7];
+        readonly string[] boxTexKey = new string[7];
+
+        Texture2D BoxTexture(int i, float w, float h, int solidMask, float alpha)
+        {
+            string key = string.Format("{0:0}x{1:0}m{2}a{3:0.00}", w, h, solidMask, alpha);
+            if (boxTex[i] != null && boxTexKey[i] == key) return boxTex[i];
+            const int n = 64;
+            Texture2D t = boxTex[i];
+            if (t == null)
+            {
+                t = new Texture2D(n, n, TextureFormat.RGBA32, false);
+                t.wrapMode = TextureWrapMode.Clamp;
+                t.filterMode = FilterMode.Bilinear;
+                boxTex[i] = t;
+            }
+            float fx = Mathf.Clamp(BoxFade / Mathf.Max(1f, w), 0.02f, 0.5f), fy = Mathf.Clamp(BoxFade / Mathf.Max(1f, h), 0.02f, 0.5f);
+            Color32[] px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n, v = 1f - (y + 0.5f) / n;   // v: 0 top, 1 bottom (texture rows go up)
+                    float k = 1f;
+                    if ((solidMask & 1) == 0) k *= Ramp(u / fx);           // left
+                    if ((solidMask & 2) == 0) k *= Ramp((1f - u) / fx);    // right
+                    if ((solidMask & 4) == 0) k *= Ramp(v / fy);           // top
+                    if ((solidMask & 8) == 0) k *= Ramp((1f - v) / fy);    // bottom
+                    px[y * n + x] = new Color32(0, 0, 0, (byte)Mathf.RoundToInt(255f * alpha * k));
+                }
+            t.SetPixels32(px);
+            t.Apply(false);
+            boxTexKey[i] = key;
+            return t;
+        }
+
+        static float Ramp(float t) { t = Mathf.Clamp01(t); return t * t * (3f - 2f * t); }
 
         void SetBack(int i, bool any, Rect u, Rect mp, float sx, float sy)
         {
             if (i >= boxBacks.Count) return;
             Panel b = boxBacks[i];
             if (!any || !BoxBacks || BoxBackAlpha <= 0.001f) { if (b.Enabled) b.Enabled = false; return; }
-            const float pad = 2f;
-            b.Position = new Vector2((u.xMin - mp.xMin) / sx - pad, (u.yMin - mp.yMin) / sy - pad);
-            b.Size = new Vector2(u.width / sx + pad * 2f, u.height / sy + pad * 2f);
-            Color want = new Color(0f, 0f, 0f, Mathf.Clamp01(BoxBackAlpha));
-            if (b.BackgroundColor != want) b.BackgroundColor = want;
+            // Content in panel units, plus the padding.
+            float x0 = (u.xMin - mp.xMin) / sx - BoxPad, y0 = (u.yMin - mp.yMin) / sy - BoxPad;
+            float x1 = (u.xMax - mp.xMin) / sx + BoxPad, y1 = (u.yMax - mp.yMin) / sy + BoxPad;
+            // The screen in panel units.
+            float sL = -mp.xMin / sx, sR = (Screen.width - mp.xMin) / sx, sT = -mp.yMin / sy, sB = (Screen.height - mp.yMin) / sy;
+            int solid = 0;
+            if (x0 - sL <= BoxEdgeSnap) { x0 = sL; solid |= 1; } else x0 -= BoxFade;
+            if (sR - x1 <= BoxEdgeSnap) { x1 = sR; solid |= 2; } else x1 += BoxFade;
+            if (y0 - sT <= BoxEdgeSnap) { y0 = sT; solid |= 4; } else y0 -= BoxFade;
+            if (sB - y1 <= BoxEdgeSnap) { y1 = sB; solid |= 8; } else y1 += BoxFade;
+            float w = x1 - x0, h = y1 - y0;
+            b.Position = new Vector2(x0, y0);
+            b.Size = new Vector2(w, h);
+            if (b.BackgroundColor != Color.clear) b.BackgroundColor = Color.clear;
+            float fadeA = Mathf.Round(Mathf.Clamp01(boxA) * 20f) / 20f;   // quantized: the texture is rebuilt at most 20x per fade
+            if (fadeA <= 0.001f) { if (b.Enabled) b.Enabled = false; return; }
+            b.BackgroundTexture = BoxTexture(i, w, h, solid, Mathf.Clamp01(BoxBackAlpha) * fadeA);
+            b.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
             b.Enabled = true;
             if (!boxLogged[i])
             {
                 boxLogged[i] = true;
-                Rect got;
-                try { got = b.Rectangle; } catch { got = new Rect(); }
-                Debug.Log(string.Format("[ConversationMode] Box background {0}: content {1:0},{2:0} {3:0}x{4:0} px, box {5:0},{6:0} {7:0}x{8:0} px (scale {9:0.00},{10:0.00}).",
-                    i, u.x, u.y, u.width, u.height, got.x, got.y, got.width, got.height, sx, sy));
+                Debug.Log(string.Format("[ConversationMode] Box background {0}: {1:0},{2:0} {3:0}x{4:0} panel units, solid edges {5}.", i, x0, y0, w, h, solid));
             }
         }
 
@@ -3106,34 +3211,40 @@ namespace ConversationMode
             mp = new Rect(mp.xMin + mainPanel.LeftMargin * sx, mp.yMin + mainPanel.TopMargin * sy, mp.width, mp.height);
             Rect u = new Rect(); bool any;
 
-            any = false;   // 0: the choice rows
+            any = false; boxA = 0f;   // 0: the choice rows
             if (!history) foreach (Row r in rows) if (r != null && r.label != null && r.label.Enabled && !string.IsNullOrEmpty(r.label.Text)) Grow(ref u, ref any, r.button);
             SetBack(0, any, u, mp, sx, sy);
 
-            any = false;   // 1: the NPC's line
+            any = false; boxA = 0f;   // 1: the NPC's line
             Grow(ref u, ref any, subtitle); Grow(ref u, ref any, actionLabel);
             SetBack(1, any, u, mp, sx, sy);
 
-            any = false;   // 2: tone
+            any = false; boxA = 0f;   // 2: tone
             Grow(ref u, ref any, toneHeader); Grow(ref u, ref any, tonePolite); Grow(ref u, ref any, toneNormal); Grow(ref u, ref any, toneBlunt);
             SetBack(2, any, u, mp, sx, sy);
 
-            any = false;   // 3: top-right info
+            any = false; boxA = 0f;   // 3: top-right info
             Grow(ref u, ref any, dispositionLabel); Grow(ref u, ref any, dispositionValue);
             foreach (TextLabel l in knownLabels) Grow(ref u, ref any, l);
             SetBack(3, any, u, mp, sx, sy);
 
-            any = false;   // 4: notice feed
+            any = false; boxA = 0f;   // 4: notice feed
             foreach (TextLabel l in feedLabels) Grow(ref u, ref any, l);
             SetBack(4, any, u, mp, sx, sy);
 
-            any = false;   // 5: name
+            any = false; boxA = 0f;   // 5: name
             Grow(ref u, ref any, nameLabelRef);
             SetBack(5, any, u, mp, sx, sy);
 
-            any = false;   // 6: history
+            any = false; boxA = 0f;   // 6: history
             if (history) Grow(ref u, ref any, historyArea);
             SetBack(6, any, u, mp, sx, sy);
+            if (boxHiddenParent && !boxHiddenLogged)
+            {
+                boxHiddenLogged = true;
+                Debug.Log("[ConversationMode] Box backgrounds: left out fields that are switched on but sit in a hidden panel (e.g. menu rows while the NPC talks).");
+            }
+            boxHiddenParent = false;
         }
 
         // v0.56.0 portrait look: the cursor is on the portrait and not on any menu, history, offer or tone row.

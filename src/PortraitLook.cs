@@ -99,15 +99,18 @@ namespace ConversationMode
             // edge, b = right edge on the right edge, c = top edge on the top, d = bottom edge on the bottom.
             int anchor = ConversationLayout.PortraitAnchor;
             float xMin = Mathf.Min(a, b), xMax = Mathf.Max(a, b);
-            if (anchor == 1) xMax = a;
-            else if (anchor == 2) xMin = b;
+            // v0.59.8 (user): only the anchored edge is held; toward the other side the view may go past the portrait
+            // to the edge of the normal screen view (to look at what is outside the frame).
+            float zr = Mathf.Max(0f, z - 1f);
+            if (anchor == 1) { xMax = a; xMin = Mathf.Min(-zr, a); }
+            else if (anchor == 2) { xMin = b; xMax = Mathf.Max(zr, b); }
             lookOffX = Mathf.Clamp(lookOffX, Mathf.Min(xMin, xMax), Mathf.Max(xMin, xMax));
             float p = 1f - 2f * (r.y - v.y) / v.height, q = 2f * (r.yMax - v.y) / v.height;
             float c = 1f - z * p;
             float d = -1f - z * (1f - q);
             float yMin = Mathf.Min(c, d), yMax = Mathf.Max(c, d);
-            if (anchor == 3) yMin = c;
-            else if (anchor == 4) yMax = d;
+            if (anchor == 3) { yMin = c; yMax = Mathf.Max(zr, c); }
+            else if (anchor == 4) { yMax = d; yMin = Mathf.Min(-zr, d); }
             lookOffY = Mathf.Clamp(lookOffY, Mathf.Min(yMin, yMax), Mathf.Max(yMin, yMax));
         }
 
@@ -120,6 +123,13 @@ namespace ConversationMode
             lookWasLower = lower;
             if (!PortraitLookOn || !LitPanel.Visible || EyesUpBusy || BustSequenceActive) { lookDrag = false; return; }
             if (flickCheckPending) RunFlickCheck();
+            // v0.60.3 (user: the View controls kept working in Talk mode): with the mode strip, the look controls
+            // (wheel zoom, drag, flick, zoom switch) only work in View. v0.60.4 (user): Talk keeps the zoom as it is.
+            if (ConversationLayout.ModeStripOn && !ConversationLayout.ViewMode)
+            {
+                lookDrag = false;
+                return;
+            }
             ConversationLayout lay = CurrentLayout();
             bool hover = lay != null && lay.PortraitLookHover();
             float now = Time.unscaledTime;
@@ -403,7 +413,7 @@ namespace ConversationMode
             lay.SetViewMode(false);
         }
 
-        void SayLookLine(string line)
+        internal void SayLookLine(string line)
         {
             ConversationLayout lay = CurrentLayout();
             if (lay == null) return;

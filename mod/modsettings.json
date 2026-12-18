@@ -463,34 +463,9 @@
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
-                    "Value": true,
-                    "Name": "Vignette",
-                    "Description": "Darken the edges of the world during a conversation. Drawn behind the portrait, so the portrait stays clean."
-                },
-                {
-                    "$version": "v1",
-                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
-                    "Min": 0.0,
-                    "Max": 1.0,
-                    "Value": 0.7,
-                    "Name": "VignetteStrength",
-                    "Description": "How dark the vignette gets at the corners."
-                },
-                {
-                    "$version": "v1",
-                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
-                    "Min": 0.0,
-                    "Max": 0.95,
-                    "Value": 0.55,
-                    "Name": "VignetteSize",
-                    "Description": "How much of the middle stays clear (higher = only the far corners darken)."
-                },
-                {
-                    "$version": "v1",
-                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": false,
                     "Name": "BoxBackgrounds",
-                    "Description": "Dark see-through boxes behind the menu rows, the NPC's line, tone, info, notices and name, so text stays readable over busy backgrounds."
+                    "Description": "Dark see-through backgrounds behind the menu rows, the NPC's line, tone, info, notices and name; solid against the screen edge, soft fade elsewhere."
                 },
                 {
                     "$version": "v1",
@@ -500,6 +475,13 @@
                     "Value": 0.45,
                     "Name": "BoxBackgroundStrength",
                     "Description": "How dark the boxes behind the text are."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "DispositionFeedback",
+                    "Description": "When the NPC's disposition changes, the disposition readout glows red or green and shakes (left-right when it drops, up-down when it rises)."
                 }
             ]
         },

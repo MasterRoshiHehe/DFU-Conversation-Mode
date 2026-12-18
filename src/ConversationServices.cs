@@ -740,11 +740,27 @@ namespace ConversationMode
                 ConversationModeMain.Refused = refused;
                 ConversationModeMain.RefusalRecord = record;
                 ConversationLayout.PortraitIsLower = false;   // known once the portrait shows
+                ContextualResponses.EarlierSaid = false;
                 if (refused)
                 {
                     string flavour = RefusalLines.Pick(__instance);
                     if (!string.IsNullOrEmpty(flavour))
                         greeting = flavour;
+                    // v0.60.6 (user): only a cause the player knows allows a sorry. When today's lower opinion comes
+                    // from the player's own acts, the NPC says so; a plain random brush-off offers no apology.
+                    try
+                    {
+                        SocialNpcRecord rec = Social.Record(__instance, false);
+                        bool earlier = rec != null && (NpcDisposition.NetToday(rec.Key) < 0 || (rec.Day == Social.Today() && (rec.Busted > 0 || rec.Dismissed > 0)));
+                        if (earlier && Social.Enabled)
+                        {
+                            greeting = RefusalLines.PickEarlier(__instance);
+                            ContextualResponses.EarlierSaid = true;
+                            Debug.Log("[ConversationMode] Brush-off is about earlier today (opinion " + NpcDisposition.NetToday(rec.Key) + " today, busted " + rec.Busted + ", dismissed " + rec.Dismissed + ").");
+                        }
+                        else Debug.Log("[ConversationMode] Brush-off is random (nothing the player did today): no apology.");
+                    }
+                    catch (Exception ex) { Debug.Log("[ConversationMode] Brush-off cause: " + ex.Message); }
                 }
                 Set(__instance, "npcGreetingText", greeting);
 
@@ -1362,6 +1378,20 @@ namespace ConversationMode
             if (npcData == null) return null;
             FieldInfo f = npcData.GetType().GetField(name, Inst);
             return f != null ? f.GetValue(npcData) : null;
+        }
+
+        // v0.60.6 (user): a brush-off that comes from something the player did earlier today says so out loud, so the
+        // apology offered after it has a cause the player knows. [Earlier:Generic|Arch:<A>|Race:<R>|...] sections
+        // (same variant keys as refusals, no press tiers), built-in lines until the writer's batch is in.
+        static readonly string[] EarlierFallback = {
+            "After what you did earlier? I don't think so.",
+            "You again. Not after earlier today.",
+            "I haven't forgotten earlier. Go away.",
+        };
+        public static string PickEarlier(TalkManager tm)
+        {
+            string l = Enabled ? PickCore(tm, false, "Earlier:", false, false) : null;
+            return !string.IsNullOrEmpty(l) ? l : EarlierFallback[UnityEngine.Random.Range(0, EarlierFallback.Length)];
         }
 
         public static string Pick(TalkManager tm)

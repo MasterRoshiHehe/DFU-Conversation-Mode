@@ -342,6 +342,10 @@ namespace ConversationMode
                 Call("LookSwitchFit", () => Web.Sum("LookSwitchFit", c, 0f, Web.NoBuiltIn));   // v0.58.0
                 Call("LookSwitchSize", () => Web.Sum("LookSwitchSize", c, 0f, Web.NoBuiltIn));   // v0.58.4
                 Call("LookSwitchFade", () => Web.Sum("LookSwitchFade", c, 0f, Web.NoBuiltIn));   // v0.59.3
+                Call("LookOpenGrace", () => Web.Sum("LookOpenGrace", c, 0f, Web.NoBuiltIn));   // v0.60.6
+                Call("PlayerCause", () => Web.Is("PlayerCause", c, null));   // v0.60.6 TalkCause / EarlierSaid
+                Call("DispFeedbackTime", () => Web.Sum("DispFeedbackTime", c, 0f, Web.NoBuiltIn));   // v0.60.5
+                Call("DispFeedbackShake", () => Web.Sum("DispFeedbackShake", c, 0f, Web.NoBuiltIn));
                 Call("SpaceCatch", () => Web.Sum("SpaceCatch", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2.5f }, { "CloseSeconds", 12f }, { "Strikes", 1f } }));
                 Call("SpaceReaction", () => Web.FirstWord("SpaceReaction", c, "Notice", null, -1, null, new Dictionary<string, float> { { "Strikes", 2f } }));
                 Call("SpaceMood", () => Web.FirstWord("SpaceMood", c, "Neutral"));

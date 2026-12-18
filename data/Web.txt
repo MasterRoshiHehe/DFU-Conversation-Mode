@@ -1307,8 +1307,11 @@ All = !Used:Apology, !Pathetic, ApologyTries < 3, Is:PlayerCause
 # player did. Caught staring, slapped/hit for it, fined, dismissed or given the silent treatment count; a refusal at the
 # greeting counts only when this NPC already caught or dismissed the player before. A refused question (Deflect) keeps
 # its plea ("could I still ask..."), which is not a sorry.
+# v0.60.6 (user): a random brush-off has nothing to apologise for (smooth talk, bribe and threats only). Earlier acts
+# count only when the player knows of them: a mark left in THIS conversation (TalkCause) or the NPC saying out loud that
+# it is about earlier today (EarlierSaid, the [Earlier:*] brush-off line).
 [Group:PlayerCause]
-Any = Event:Bust, Event:Hit, Event:Penalty, Event:Dismiss, Event:Silent, Event:Deflect, Busted > 0, Dismissed > 0
+Any = Event:Bust, Event:Hit, Event:Penalty, Event:Dismiss, Event:Silent, Event:Deflect, TalkCause > 0, EarlierSaid > 0
 
 [Group:CanBribe]
 All = !Used:Bribe, BribeTries < 2, !Event:Silent
@@ -1771,6 +1774,13 @@ True = 0.3
 Min = 0.05
 Max = 2
 
+# v0.60.6 (user): the window opened on Lower because of where the player was looking: seconds of grace before the first
+# "eyes up here" check (looking up within it = no check). 0 = check at once.
+[Sum:LookOpenGrace]
+True = 2.5
+Min = 0
+Max = 10
+
 # ================= v0.58.0: personal space (user, research/personal-space-spec.md) =================
 # Zooming in on ANY portrait = leaning in. From [Sum:SpaceZoomStart] the NPC may notice how close the player is, one
 # check every [Sum:SpaceCheckEvery] seconds held close at [Sum:SpaceCatch]. Own numbers: Zoom, CloseSeconds (seconds held
@@ -1824,3 +1834,15 @@ Default = Notice
 NpcDisposition <= -10 = Angry
 NpcDisposition >= 40 = Happy
 Default = Neutral
+
+# v0.60.5 (user): a disposition change makes the readout glow red/green and shake (left-right on a drop, up-down on a
+# rise) for [Sum:DispFeedbackTime] seconds, [Sum:DispFeedbackShake] UI units at the start, fading out.
+[Sum:DispFeedbackTime]
+True = 0.9
+Min = 0.1
+Max = 3
+
+[Sum:DispFeedbackShake]
+True = 1.5
+Min = 0
+Max = 6

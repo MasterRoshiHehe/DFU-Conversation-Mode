@@ -377,6 +377,24 @@ namespace ConversationMode
             Adjust(c, ChangeAmount(c, key, vars), tier, reason);
         }
 
+        // v0.60.6 (user): "Apology appears only when a cause you know about exists". Every opinion change comes from
+        // something the player did (Change keys + Second chances results), so the net change per NPC today tells whether
+        // the player left a bad mark earlier today. Memory only, never saved; forgotten at the next day.
+        static readonly Dictionary<string, KeyValuePair<int, int>> today = new Dictionary<string, KeyValuePair<int, int>>();
+        static void NoteToday(string key, int delta)
+        {
+            if (string.IsNullOrEmpty(key) || delta == 0) return;
+            int d = Social.Today();
+            KeyValuePair<int, int> kv;
+            int net = today.TryGetValue(key, out kv) && kv.Key == d ? kv.Value : 0;
+            today[key] = new KeyValuePair<int, int>(d, net + delta);
+        }
+        public static int NetToday(string key)
+        {
+            KeyValuePair<int, int> kv;
+            return !string.IsNullOrEmpty(key) && today.TryGetValue(key, out kv) && kv.Key == Social.Today() ? kv.Value : 0;
+        }
+
         public static void Adjust(SocialContext c, int delta, int tier, string reason)
         {
             if (!Social.Enabled || c == null || c.Npc == null || delta == 0) return;
@@ -424,6 +442,7 @@ namespace ConversationMode
             catch { }
             Debug.Log(string.Format("[ConversationMode] Opinion {0}: {1} -> {2} ({3:+0;-0}, tier {4}, {5}); disposition {6} -> {7}.",
                 r.Key, old, now, delta, tier, reason, before, after));
+            NoteToday(r.Key, now - old);
             if (now < old && ReferenceEquals(c, Social.Current) && ShakeOnLoss)
                 InWorldPortrait.Shake();   // v0.27.0 (user): the portrait shakes when the NPC thinks less of you
             if (moodAfter != moodBefore && ReferenceEquals(c, Social.Current) && !ConversationModeMain.Refused)
