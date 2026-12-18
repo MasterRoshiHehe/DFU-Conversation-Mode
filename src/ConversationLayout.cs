@@ -247,6 +247,7 @@ namespace ConversationMode
         public static bool BoxBacks = true;       // Window > BoxBackgrounds
         public static float BoxBackAlpha = 0.45f; // Window > BoxBackgroundStrength
         readonly List<Panel> boxBacks = new List<Panel>();
+        readonly bool[] boxLogged = new bool[7];
         public static readonly Color MetaGold = new Color(0.95f, 0.82f, 0.40f);
         public static readonly Color MetaBad = new Color(0.92f, 0.52f, 0.45f);
         public static readonly Color MetaGood = new Color(0.62f, 0.86f, 0.55f);
@@ -444,6 +445,7 @@ namespace ConversationMode
             mainPanel.Components.Add(mirror);
             foreach (BaseScreenComponent c in children) mainPanel.Components.Add(c);
             boxBacks.Clear();
+            for (int i = 0; i < boxLogged.Length; i++) boxLogged[i] = false;
             for (int i = 0; i < 7; i++)   // v0.58.9: above the portrait, below all text
             {
                 Panel bb = new Panel();
@@ -3078,8 +3080,17 @@ namespace ConversationMode
             const float pad = 2f;
             b.Position = new Vector2((u.xMin - mp.xMin) / sx - pad, (u.yMin - mp.yMin) / sy - pad);
             b.Size = new Vector2(u.width / sx + pad * 2f, u.height / sy + pad * 2f);
-            b.BackgroundColor = new Color(0f, 0f, 0f, Mathf.Clamp01(BoxBackAlpha));
+            Color want = new Color(0f, 0f, 0f, Mathf.Clamp01(BoxBackAlpha));
+            if (b.BackgroundColor != want) b.BackgroundColor = want;
             b.Enabled = true;
+            if (!boxLogged[i])
+            {
+                boxLogged[i] = true;
+                Rect got;
+                try { got = b.Rectangle; } catch { got = new Rect(); }
+                Debug.Log(string.Format("[ConversationMode] Box background {0}: content {1:0},{2:0} {3:0}x{4:0} px, box {5:0},{6:0} {7:0}x{8:0} px (scale {9:0.00},{10:0.00}).",
+                    i, u.x, u.y, u.width, u.height, got.x, got.y, got.width, got.height, sx, sy));
+            }
         }
 
         void UpdateBoxBacks()
@@ -3087,12 +3098,16 @@ namespace ConversationMode
             if (boxBacks.Count == 0 || mainPanel == null) return;
             Rect mp;
             try { mp = mainPanel.Rectangle; } catch { return; }
-            float sx = mainPanel.Size.x > 0f ? mp.width / mainPanel.Size.x : 1f, sy = mainPanel.Size.y > 0f ? mp.height / mainPanel.Size.y : 1f;
-            if (sx <= 0f || sy <= 0f) return;
+            // v0.59.0 (user: "black boxes and lines"): children are placed with the panel's LocalScale from its
+            // top-left plus margins, not with Rectangle / Size (those differ when the panel scales to fit).
+            Vector2 ls = mainPanel.LocalScale;
+            float sx = ls.x, sy = ls.y;
+            if (sx <= 0.0001f || sy <= 0.0001f) return;
+            mp = new Rect(mp.xMin + mainPanel.LeftMargin * sx, mp.yMin + mainPanel.TopMargin * sy, mp.width, mp.height);
             Rect u = new Rect(); bool any;
 
             any = false;   // 0: the choice rows
-            if (!history) foreach (Row r in rows) if (r != null) Grow(ref u, ref any, r.button);
+            if (!history) foreach (Row r in rows) if (r != null && r.label != null && r.label.Enabled && !string.IsNullOrEmpty(r.label.Text)) Grow(ref u, ref any, r.button);
             SetBack(0, any, u, mp, sx, sy);
 
             any = false;   // 1: the NPC's line

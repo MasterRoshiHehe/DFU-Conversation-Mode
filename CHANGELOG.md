@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.59.0 (2026-12-18)
+- Box backgrounds placed with the panel's own scale and margins (0.58.9 drew stray black boxes and lines); empty rows don't count; one log line per box.
+
 ## 0.58.9 (2026-12-18)
 - Box backgrounds (Window > BoxBackgrounds, BoxBackgroundStrength 0.45): dark see-through boxes behind the rows, NPC line, tone, info, notices, name and history. Replaces the vignette, which is now off by default.
 
