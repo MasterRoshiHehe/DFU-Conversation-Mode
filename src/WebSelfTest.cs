@@ -333,6 +333,7 @@ namespace ConversationMode
                 Call("TypedNameMax", () => TextEntry.MaxNameLength(c));
                 Call("BarkAllowed", () => Web.Sum("BarkAllowed", c, 0f, Web.NoBuiltIn, null, -1, "Khajiit_Female_Nya"));
                 Call("RaceLineKey", () => Web.FirstWord("RaceLineKey", c, "Keep"));
+                Call("MenuCategories", () => Web.ListOnly("MenuCategories", c));   // v0.55.0
                 Call("BarkPitchSpan", () => Web.Sum("BarkPitchSpan", c, 0f, Web.NoBuiltIn, null, -1, RaceBarks.GroupOf("Khajiit", "Female", "Nya3")));
                 Call("TypedName", () => TextEntry.CleanName("  ria  of-the  vale ", "Ria Vale", TextEntry.MaxNameLength(c)));
                 foreach (string act in TownActs)

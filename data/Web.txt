@@ -1663,3 +1663,21 @@ Choice:Khajiit_Male_Nya & !Is:Ohmes = set 0
 Ohmes = Is:Ohmes & NpcRace:Khajiit
 Default = Keep
 
+# ================= v0.55.0: main menu categories (user 2026-12-18, research/menu-categories-spec.md) =================
+# The main menu shows its categories in THIS order, always (user: "always following the same listed order"). A category
+# with nothing the player can choose right now is skipped; the others never move. One row per category, value = the
+# category. Rows the code knows today: Ask, Services, AboutEarlier (Second chances rows after a cause), AdvancedDialogue
+# (Advanced Dialogue's and other talk topics). Give, Say, Touch, Make, Business, Together and More are reserved: they show
+# once their features exist. The player sees tone-worded sentence openers ([Menu:<Category>:<Tone>]), never these names.
+[List:MenuCategories]
+True = Ask
+True = Services
+True = Give
+True = Say
+True = Touch
+True = Make
+True = Business
+True = Together
+True = AboutEarlier
+True = AdvancedDialogue
+True = More

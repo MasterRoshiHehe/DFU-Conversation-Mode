@@ -1556,6 +1556,20 @@ namespace ConversationMode
                 + "|" + (ConversationModeMain.ServiceLeadShown() ? ConversationModeMain.ServicesVersion : -1);   // v0.44.0
         }
 
+        static readonly string[] MenuOrderBuiltIn = { "Ask", "Services", "Give", "Say", "Touch", "Make", "Business", "Together", "AboutEarlier", "AdvancedDialogue", "More" };
+        static List<string> menuOrder;
+        static List<string> MenuOrder()
+        {
+            if (menuOrder == null)
+            {
+                List<string> l = null;
+                try { l = Web.ListOnly("MenuCategories", null); } catch { }
+                menuOrder = l != null && l.Count > 0 ? l : new List<string>(MenuOrderBuiltIn);
+                if (!menuOrder.Contains("Ask")) menuOrder.Insert(0, "Ask");
+            }
+            return menuOrder;
+        }
+
         void AddMenuRows()
         {
             int t = ToneIndex();
@@ -1570,14 +1584,38 @@ namespace ConversationMode
             };
             if (!askMenu)
             {
-                if ((mask & 4) != 0) add(catSocial, SocialLead(t), true);   // v0.48.6: a lead, never the bare "Social"
-                add(catAsk, AskLead(t), true);
-                // v0.44.0 (user): the NPC's services are a sentence path of the one list, not lower-left buttons.
-                if (ConversationModeMain.ServiceLeadShown())
+                // v0.55.0 (user, menu categories): one row (or group of rows) per category, ALWAYS in the Web.txt
+                // [List:MenuCategories] order; a category with nothing to choose is skipped, the rest never move.
+                // The contextual Second chances rows (already in `rows`) are the AboutEarlier group.
+                var earlier = new List<Row>(rows);
+                rows.Clear();
+                foreach (string cat in MenuOrder())
                 {
-                    string sl = Lead(ConversationModeMain.ServiceLeadText(t));
-                    menu.Add(new Row { full = sl, shown = sl, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenServices(); } });
+                    switch (cat)
+                    {
+                        case "Ask":
+                            add(catAsk, AskLead(t), true);
+                            break;
+                        case "Services":
+                            // v0.44.0 (user): the NPC's services are a sentence path of the one list, not lower-left buttons.
+                            if (ConversationModeMain.ServiceLeadShown())
+                            {
+                                string sl = Lead(ConversationModeMain.ServiceLeadText(t));
+                                menu.Add(new Row { full = sl, shown = sl, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenServices(); } });
+                            }
+                            break;
+                        case "AboutEarlier":
+                            menu.AddRange(earlier);
+                            earlier.Clear();
+                            break;
+                        case "AdvancedDialogue":
+                            // Advanced Dialogue's (and other mods') talk topics: the old "Social" step, own category.
+                            if ((mask & 4) != 0) add(catSocial, SocialLead(t), true);   // v0.48.6: a lead, never the bare "Social"
+                            break;
+                        // Give, Say, Touch, Make, Business, Together, More: reserved, nothing to choose yet.
+                    }
                 }
+                menu.AddRange(earlier);   // never lose a contextual row, even with a Web.txt that leaves AboutEarlier out
             }
             else
             {
