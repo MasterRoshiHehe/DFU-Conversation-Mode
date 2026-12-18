@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.54.8 (2026-12-18)
+- Writer: Normal-tone shop sell rows reworded ("buy a few things off me?").
+
 ## 0.54.7 (2026-12-18)
 - Fix: after a service (selling, food...) the "Could you..." path vanished until the conversation was reopened. The NPC's service popup closes itself when its button runs; it is now kept under the conversation, so its services stay.
 

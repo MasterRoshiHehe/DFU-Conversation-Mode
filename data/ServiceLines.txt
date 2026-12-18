@@ -8701,10 +8701,10 @@ make me an offer on my things?
 buy what I've brought?
 
 [Service:Sell:Normal]
-buy some of my goods?
-look at what I'm selling?
-make me an offer on my things?
-buy what I've brought?
+buy a few things off me?
+take a look at what I've got to sell?
+make me an offer on some of my stuff?
+buy some of my things?
 
 [Service:Sell:Blunt]
 buy some of my goods.
@@ -8953,10 +8953,10 @@ make me an offer on my magic items?
 buy my enchanted goods?
 
 [Service:SellMagicItems:Normal]
-buy some magic items from me?
-look at my enchanted things?
-make me an offer on my magic items?
-buy my enchanted goods?
+buy a few enchanted things off me?
+take a look at the magic items I've got?
+make me an offer on some enchanted stuff?
+buy some of my magic items?
 
 [Service:SellMagicItems:Blunt]
 buy some magic items from me.
