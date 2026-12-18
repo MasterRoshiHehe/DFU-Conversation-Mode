@@ -65,10 +65,12 @@
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
                 "FlickDistance": "0.12",
-                "Vignette": "True",
+                "Vignette": "False",
                 "InteractionButtons": "True",
                 "VignetteStrength": "0.7",
-                "VignetteSize": "0.55"
+                "VignetteSize": "0.55",
+                "BoxBackgrounds": "True",
+                "BoxBackgroundStrength": "0.45"
             },
             "Text": {
                 "Font": "4",
@@ -191,10 +193,12 @@
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
                 "FlickDistance": "0.12",
-                "Vignette": "True",
+                "Vignette": "False",
                 "InteractionButtons": "True",
                 "VignetteStrength": "0.7",
-                "VignetteSize": "0.55"
+                "VignetteSize": "0.55",
+                "BoxBackgrounds": "True",
+                "BoxBackgroundStrength": "0.45"
             },
             "Text": {
                 "Font": "0",
@@ -317,10 +321,12 @@
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
                 "FlickDistance": "0.12",
-                "Vignette": "True",
+                "Vignette": "False",
                 "InteractionButtons": "True",
                 "VignetteStrength": "0.7",
-                "VignetteSize": "0.55"
+                "VignetteSize": "0.55",
+                "BoxBackgrounds": "True",
+                "BoxBackgroundStrength": "0.45"
             },
             "Text": {
                 "Font": "0",

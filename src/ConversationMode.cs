@@ -211,6 +211,8 @@ namespace ConversationMode
             FlickSpeed = Get(() => settings.GetFloat("Window", "FlickSpeed"), FlickSpeed);
             FlickDistance = Get(() => settings.GetFloat("Window", "FlickDistance"), FlickDistance);
             Vignette.On = Get(() => settings.GetBool("Window", "Vignette"), Vignette.On);   // v0.56.2
+            ConversationLayout.BoxBacks = Get(() => settings.GetBool("Window", "BoxBackgrounds"), ConversationLayout.BoxBacks);   // v0.58.9
+            ConversationLayout.BoxBackAlpha = Get(() => settings.GetFloat("Window", "BoxBackgroundStrength"), ConversationLayout.BoxBackAlpha);
             ConversationLayout.ModeStripOn = Get(() => settings.GetBool("Window", "InteractionButtons"), ConversationLayout.ModeStripOn);   // v0.57.0
             Vignette.Strength = Get(() => settings.GetFloat("Window", "VignetteStrength"), Vignette.Strength);
             Vignette.Size = Get(() => settings.GetFloat("Window", "VignetteSize"), Vignette.Size);

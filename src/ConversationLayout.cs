@@ -243,6 +243,10 @@ namespace ConversationMode
         // "Dodged the slap"... Any feature posts with Meta(text, colour). Newest at the bottom, fades after FeedSeconds.
         // With no conversation open (or Window > MetaFeed off) the line goes to the game's HUD text instead.
         public static bool MetaFeedOn = true;   // Window > MetaFeed
+        // v0.58.9 (tester idea, user's fallback for the vignette): darkened see-through boxes behind each block of text.
+        public static bool BoxBacks = true;       // Window > BoxBackgrounds
+        public static float BoxBackAlpha = 0.45f; // Window > BoxBackgroundStrength
+        readonly List<Panel> boxBacks = new List<Panel>();
         public static readonly Color MetaGold = new Color(0.95f, 0.82f, 0.40f);
         public static readonly Color MetaBad = new Color(0.92f, 0.52f, 0.45f);
         public static readonly Color MetaGood = new Color(0.62f, 0.86f, 0.55f);
@@ -439,6 +443,15 @@ namespace ConversationMode
             mainPanel.Components.Clear();
             mainPanel.Components.Add(mirror);
             foreach (BaseScreenComponent c in children) mainPanel.Components.Add(c);
+            boxBacks.Clear();
+            for (int i = 0; i < 7; i++)   // v0.58.9: above the portrait, below all text
+            {
+                Panel bb = new Panel();
+                bb.Enabled = false;
+                bb.BackgroundColor = Color.clear;
+                Add(bb);
+                boxBacks.Add(bb);
+            }
 
             // ---- Name, bottom right
             Panel namePanel = F<Panel>("panelNameNPC");
@@ -638,6 +651,7 @@ namespace ConversationMode
                 subtitle.SkipLostTime(nowReal - lastRefreshReal - 1f / 60f);
             lastRefreshReal = nowReal;
             UpdateSubtitle();
+            UpdateBoxBacks();
             fontsChanged = false;
             ApplyFontsUnder(mainPanel, 0);
             if (fontsChanged)
@@ -3037,6 +3051,76 @@ namespace ConversationMode
         // v0.50.1 (user: rows sometimes clickable but not highlighted): hover from a live hit test of the row's rectangle
         // against this frame's mouse, not MouseOverComponent. That flag is only set in the component's own Update, so
         // it lags a frame, is false for a row rebuilt this frame and stays stale on disabled components.
+        // v0.58.9: one dark box per block (rows, NPC line, tone, top-right info, feed, name, history), sized to what
+        // is shown this frame; nothing shown = no box (View mode hides them all).
+        static bool Shown(BaseScreenComponent c)
+        {
+            if (c == null || !c.Enabled) return false;
+            TextLabel l = c as TextLabel;
+            return l == null || !string.IsNullOrEmpty(l.Text);
+        }
+
+        static void Grow(ref Rect u, ref bool any, BaseScreenComponent c)
+        {
+            if (!Shown(c)) return;
+            Rect r;
+            try { r = c.Rectangle; } catch { return; }
+            if (r.width < 1f || r.height < 1f) return;
+            u = any ? Rect.MinMaxRect(Mathf.Min(u.xMin, r.xMin), Mathf.Min(u.yMin, r.yMin), Mathf.Max(u.xMax, r.xMax), Mathf.Max(u.yMax, r.yMax)) : r;
+            any = true;
+        }
+
+        void SetBack(int i, bool any, Rect u, Rect mp, float sx, float sy)
+        {
+            if (i >= boxBacks.Count) return;
+            Panel b = boxBacks[i];
+            if (!any || !BoxBacks || BoxBackAlpha <= 0.001f) { if (b.Enabled) b.Enabled = false; return; }
+            const float pad = 2f;
+            b.Position = new Vector2((u.xMin - mp.xMin) / sx - pad, (u.yMin - mp.yMin) / sy - pad);
+            b.Size = new Vector2(u.width / sx + pad * 2f, u.height / sy + pad * 2f);
+            b.BackgroundColor = new Color(0f, 0f, 0f, Mathf.Clamp01(BoxBackAlpha));
+            b.Enabled = true;
+        }
+
+        void UpdateBoxBacks()
+        {
+            if (boxBacks.Count == 0 || mainPanel == null) return;
+            Rect mp;
+            try { mp = mainPanel.Rectangle; } catch { return; }
+            float sx = mainPanel.Size.x > 0f ? mp.width / mainPanel.Size.x : 1f, sy = mainPanel.Size.y > 0f ? mp.height / mainPanel.Size.y : 1f;
+            if (sx <= 0f || sy <= 0f) return;
+            Rect u = new Rect(); bool any;
+
+            any = false;   // 0: the choice rows
+            if (!history) foreach (Row r in rows) if (r != null) Grow(ref u, ref any, r.button);
+            SetBack(0, any, u, mp, sx, sy);
+
+            any = false;   // 1: the NPC's line
+            Grow(ref u, ref any, subtitle); Grow(ref u, ref any, actionLabel);
+            SetBack(1, any, u, mp, sx, sy);
+
+            any = false;   // 2: tone
+            Grow(ref u, ref any, toneHeader); Grow(ref u, ref any, tonePolite); Grow(ref u, ref any, toneNormal); Grow(ref u, ref any, toneBlunt);
+            SetBack(2, any, u, mp, sx, sy);
+
+            any = false;   // 3: top-right info
+            Grow(ref u, ref any, dispositionLabel); Grow(ref u, ref any, dispositionValue);
+            foreach (TextLabel l in knownLabels) Grow(ref u, ref any, l);
+            SetBack(3, any, u, mp, sx, sy);
+
+            any = false;   // 4: notice feed
+            foreach (TextLabel l in feedLabels) Grow(ref u, ref any, l);
+            SetBack(4, any, u, mp, sx, sy);
+
+            any = false;   // 5: name
+            Grow(ref u, ref any, nameLabelRef);
+            SetBack(5, any, u, mp, sx, sy);
+
+            any = false;   // 6: history
+            if (history) Grow(ref u, ref any, historyArea);
+            SetBack(6, any, u, mp, sx, sy);
+        }
+
         // v0.56.0 portrait look: the cursor is on the portrait and not on any menu, history, offer or tone row.
         // v0.56.2: the portrait's screen rectangle (GUI pixels, y down), for the zoom switch.
         public Rect PortraitScreenRect()

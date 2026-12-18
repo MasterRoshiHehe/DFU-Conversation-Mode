@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.9 (2026-12-18)
+- Box backgrounds (Window > BoxBackgrounds, BoxBackgroundStrength 0.45): dark see-through boxes behind the rows, NPC line, tone, info, notices, name and history. Replaces the vignette, which is now off by default.
+
 ## 0.58.8 (2026-12-18)
 - Portrait-look flick uses the bust ("eyes up here") pan itself: flick up = that pan without the NPC's reaction, flick down = the same pan reversed. The look check after a flick down runs once the pan arrives.
 

@@ -463,9 +463,9 @@
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
-                    "Value": true,
+                    "Value": false,
                     "Name": "Vignette",
-                    "Description": "Darken the edges of the world during a conversation. Drawn behind the portrait, so the portrait stays clean."
+                    "Description": "Darken the edges of the world during a conversation. Drawn behind the portrait. Off by default: it does not show on every setup (Box backgrounds replace it)."
                 },
                 {
                     "$version": "v1",
@@ -484,6 +484,22 @@
                     "Value": 0.55,
                     "Name": "VignetteSize",
                     "Description": "How much of the middle stays clear (higher = only the far corners darken)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "BoxBackgrounds",
+                    "Description": "Dark see-through boxes behind the menu rows, the NPC's line, tone, info, notices and name, so text stays readable over busy backgrounds."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 0.0,
+                    "Max": 0.9,
+                    "Value": 0.45,
+                    "Name": "BoxBackgroundStrength",
+                    "Description": "How dark the boxes behind the text are."
                 }
             ]
         },

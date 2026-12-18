@@ -13,7 +13,7 @@ namespace ConversationMode
 {
     public static class Vignette
     {
-        public static bool On = true;
+        public static bool On = false;   // v0.58.9: off by default (never showed on the user's setup)
         public static float Strength = 0.7f;   // darkness at the corners, 0..1
         public static float Size = 0.55f;      // clear middle, share of the half-diagonal
         const float FadeTime = 0.35f;
