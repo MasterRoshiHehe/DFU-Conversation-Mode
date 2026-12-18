@@ -707,3 +707,146 @@ Blunt = I was looking at the belt, but I know it looked bad.
 Blunt = I was looking at the sash, bad idea.
 Blunt = the buckle, still my fault.
 Blunt = I was looking at the belt, but I get it.
+
+# ===== Personal space excuses (CM 0.58.0, On = Space). Each line continues the apology lead ("I'm so sorry, %address,..."). =====
+[Excuse:Space]
+On = Space
+Fit = 1
+Lie = false
+Polite = I didn't realise how close I'd come.
+Polite = I had no idea I was standing so near.
+Polite = I lost track of the distance between us.
+Polite = I never meant to crowd you.
+Normal = I didn't notice how close I was.
+Normal = I didn't mean to crowd you.
+Normal = I lost track of where I was standing.
+Normal = I got closer than I meant to.
+Blunt = didn't notice I was that close.
+Blunt = I didn't mean to crowd you.
+Blunt = I got too close.
+Blunt = I lost track, that's all.
+
+[Excuse:SpaceListening]
+On = Space
+Fit = 1
+Lie = false
+Polite = I was listening so closely that I leaned in without thinking.
+Polite = I hung on every word and forgot myself.
+Polite = I only wanted to hear you properly.
+Polite = your words drew me in more than I realised.
+Normal = I was listening and leaned in without thinking.
+Normal = I just wanted to hear you better.
+Normal = I got caught up in what you were saying.
+Normal = I was hanging on every word.
+Blunt = I was listening, that's all.
+Blunt = I wanted to hear you.
+Blunt = I got caught up in it.
+Blunt = I leaned in without thinking.
+
+[Excuse:SpaceEyes]
+On = Space
+When = PER < 40
+Fit = 1
+Lie = false
+Polite = my eyes are not what they ought to be.
+Polite = I see poorly unless I'm near.
+Polite = I struggle to make out faces from any distance.
+Polite = poor sight makes me lean in more than I should.
+Normal = my eyes aren't great.
+Normal = I can't see faces well unless I'm close.
+Normal = bad eyes, I'm afraid.
+Normal = I have to get close to see properly.
+Blunt = bad eyes.
+Blunt = I can't see well from far off.
+Blunt = my sight's poor.
+Blunt = I have to be close to see.
+
+[Excuse:SpaceReading]
+On = Space
+When = INT >= 60
+Fit = 1
+Lie = false
+Polite = I was trying to read your expression.
+Polite = I wanted to understand you better, and I forgot myself.
+Polite = I find faces fascinating, and I lose all sense of distance.
+Polite = I was studying your face rather than minding my manners.
+Normal = I was trying to read your face.
+Normal = I wanted to see what you really thought.
+Normal = faces fascinate me, and I forget myself.
+Normal = I was studying you more than I should.
+Blunt = I was reading your face.
+Blunt = I wanted to see what you meant.
+Blunt = faces interest me.
+Blunt = I was studying you.
+
+[Excuse:SpaceTired]
+On = Space
+When = Fatigue < 30
+Fit = 1
+Lie = false
+Polite = I am so weary that I barely know where I stand.
+Polite = exhaustion has taken my sense of distance.
+Polite = I'm tired enough to forget my manners.
+Polite = I've gone too long without rest.
+Normal = I'm so tired I didn't notice.
+Normal = I'm half asleep on my feet.
+Normal = I'm worn out and not thinking straight.
+Normal = I really need some sleep.
+Blunt = I'm exhausted.
+Blunt = too tired to notice.
+Blunt = I need sleep.
+Blunt = I'm worn out.
+
+[Excuse:SpaceFighter]
+On = Space
+WhenAny = MemberGroup:FightersGuild, MemberGroup:KnightlyOrder
+Fit = 1
+Lie = false
+Polite = training has taught me to close the distance without thinking.
+Polite = I am used to standing near in the training yard.
+Polite = years of sparring have dulled my sense of distance.
+Polite = a fighter's habits follow me everywhere.
+Normal = old training habit, closing the distance.
+Normal = I'm used to sparring partners.
+Normal = fighter's habit, that's all.
+Normal = I forget not everyone's a sparring partner.
+Blunt = fighter's habit.
+Blunt = training habit.
+Blunt = I'm used to sparring.
+Blunt = old habit from drills.
+
+[Excuse:SpaceLantern]
+On = Space
+WhenAny = Member:1300, Member:512, Rep:1300 >= 20, Rep:512 >= 20
+Fit = 1
+Lie = false
+Polite = where I work, closeness is a courtesy, and I forgot myself.
+Polite = the Lantern's ways have made me careless with distance.
+Polite = I spend my days among people who like me near.
+Polite = old habits from the Lantern follow me everywhere.
+Normal = where I work, people like me close.
+Normal = Lantern habits are hard to switch off.
+Normal = I forgot I wasn't at work.
+Normal = I'm used to people wanting me near.
+Blunt = Lantern habit.
+Blunt = close is the job where I work.
+Blunt = occupational hazard.
+Blunt = I forgot I wasn't working.
+
+[Excuse:SpaceNight]
+On = Space
+When = Night
+Fit = 1
+Lie = false
+Polite = it's so dark at this hour that I had to come close to see you.
+Polite = the late hour makes it hard to see anyone clearly.
+Polite = at this hour, faces are hard to make out.
+Polite = the night has made me careless.
+Normal = it's dark, and I couldn't see you well.
+Normal = hard to see anyone this late.
+Normal = I couldn't make out your face in the dark.
+Normal = it's late, and I'm not seeing well.
+Blunt = it's dark.
+Blunt = couldn't see you.
+Blunt = too dark to see from far off.
+Blunt = late hour, bad light.

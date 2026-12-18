@@ -672,6 +672,13 @@ namespace ConversationMode
             string[] tones = { "Polite", "Normal", "Blunt" };
             string baseKey = "Space:" + kind + ":" + mood;
             string line = null;
+            // v0.58.1 (writer/user): Red Lantern and Prostitutes always get their work-minded lines, ahead of archetypes.
+            if (Web.Is("Lewd", c) && !Web.IsChild(c))
+            {
+                List<string> rl;
+                if ((lines.TryGetValue(baseKey + ":RedLantern", out rl) && rl.Count > 0) || (lines.TryGetValue("Space:" + kind + ":RedLantern", out rl) && rl.Count > 0))
+                    return RefusalLines.PlayerTokens(rl[UnityEngine.Random.Range(0, rl.Count)]);
+            }
             if (tone >= 0 && tone < 3 && UnityEngine.Random.value < Web.Sum("ToneReplyChance", c, 0f, 0.5f, null, tone, baseKey))
                 line = PickLine(lines, c, baseKey + ":Tone:" + tones[tone]);
             return line ?? PickLine(lines, c, baseKey) ?? PickLine(lines, c, "Space:" + kind);

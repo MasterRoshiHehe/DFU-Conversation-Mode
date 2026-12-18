@@ -1,49 +1,1943 @@
-# SpaceLines.txt - personal space (CM 0.58.0). The NPC notices the player leaning in (zooming in on any portrait).
-# Keys: [Space:<Notice|StepBack|Warn|Dismiss>:<Angry|Neutral|Happy>] (+ :Tone:<Polite|Normal|Blunt>), plain
-# [Space:<Kind>] as the last fallback. Variants are appended the usual way: :Arch:<A>, :Race:<R>, :Children, :RedLantern...
-# Lines are about closeness only (both portraits), no props, no stage directions. Dismiss = last word (the NPC ends the
-# talk), never tells the player to leave. Children: Notice/StepBack only, gentle. Starter lines below; the writer's batch
-# replaces this file.
+# SpaceLines.txt - personal space (CM 0.58.0, writer batch 2026-12-18). The NPC notices the player leaning in (zooming in on any portrait).
+# Lookup: [Space:<Kind>:<Mood>:Tone:<T>] (ToneReplyChance roll), then [Space:<Kind>:<Mood>], then [Space:<Kind>]; each with the usual variants.
+# Lines are about closeness only (both portraits), no props, no stage directions. Dismiss = last word (the NPC ends the talk),
+# never tells the player to leave. Warn never promises silence. Children: Notice/StepBack only, gentle. RedLantern (512 + 1300 shared):
+# business-minded, never hostile. Khajiit lines say "this one"; Argonians speak in the first person.
 
+# ===== Base =====
 [Space:Notice]
 You're rather close.
 That's near enough, I think.
 A little room, if you please.
 Is there something on my face?
 
+[Space:Notice:Angry]
+You're standing a little too close.
+Do you mind? That's close enough.
+You're breathing on me.
+Close, aren't you? Too close.
+Watch where you put your face.
+I can count your eyelashes from here. Back up.
+That's near enough.
+
+[Space:Notice:Neutral]
+You're rather close.
+That's near enough, I think.
+A little room, if you please.
+Is there something on my face?
+Close, aren't you?
+You've come in a bit near.
+Mind the distance, %address.
+
+[Space:Notice:Happy]
+Oh! You're close.
+Hello there, up close.
+Ha, that's a bit near, isn't it?
+Well, you've certainly got my attention.
+Close enough to whisper, I see.
+Leaning in? Is it that interesting?
+My, you're close.
+
 [Space:StepBack]
+Let me just give us a little room.
+A step back, I think.
+That's better. A bit more space.
+There, that's more comfortable.
+
+[Space:StepBack:Angry]
 Give me some room.
 Back up a step.
 Not so close.
+I'll take my space back, thank you.
+Room. Now.
+There. Stay over there.
+Keep that distance.
+
+[Space:StepBack:Neutral]
+Let me just give us a little room.
+A step back, I think.
+That's better. A bit more space.
+There, that's more comfortable.
+Let's keep a little distance.
+Some room, please.
+There we go. Some breathing space.
+
+[Space:StepBack:Happy]
+Let me give us a little room, hm?
+A touch of space, that's all.
+There. Now I can actually see you.
+Ha, room to breathe. Better.
+Just a step back. No offence.
+A little space never hurt anyone.
+There, comfortable again.
 
 [Space:Warn]
+Back off, please.
+I need you to keep your distance.
+That's too close. Step back.
+I'm asking once. Give me room.
+
+[Space:Warn:Angry]
 Back off. I mean it.
 Keep your distance.
-Any closer and we're done talking.
+One more step in and you'll regret it.
+Back off, or I'll make you.
+I won't tell you again. Back off.
+Out of my face.
+Get your nose out of my business. Back.
+
+[Space:Warn:Neutral]
+Back off, please.
+I need you to keep your distance.
+That's too close. Step back.
+I'm asking once. Give me room.
+Keep back.
+You're crowding me. Stop it.
+Distance, %address. Now.
+
+[Space:Warn:Happy]
+I like you, but back off a little.
+Friendly is fine. This is too close.
+Easy. Back up a bit.
+Careful. You're crowding me.
+Too close, friend. Back up.
+Let's not spoil this. Give me room.
+Back off a step, please. I mean it.
 
 [Space:Dismiss]
+I think we're done talking.
+That's all I have to say.
+We're finished, I think.
+I'd rather not talk any more.
+
+[Space:Dismiss:Angry]
 That's enough. We're done.
 I've had my fill of this.
 No more. This talk is over.
+I'm done with you.
+We're finished here.
+Enough. I've nothing more to say.
+That's the end of it.
 
+[Space:Dismiss:Neutral]
+I think we're done talking.
+That's all I have to say.
+We're finished, I think.
+I'd rather not talk any more.
+That will be all.
+Let's end this here.
+I've said all I'm going to say.
+
+[Space:Dismiss:Happy]
+I'm sorry, but I'm done talking for now.
+Let's leave it there for today.
+That's all for now, I think.
+Another time, perhaps.
+I'll have to end this here, I'm afraid.
+We'll talk another day.
+That's enough for one day.
+
+# ===== Tone of the conversation =====
+[Space:Notice:Angry:Tone:Polite]
+Polite as you are, you're rather close.
+Such good manners, and such a short distance.
+Courteous words, but you're very near.
+Kindly spoken, yet you're close enough to whisper.
+
+[Space:Notice:Angry:Tone:Normal]
+You're a bit close, you know.
+Close, aren't you?
+That's near enough.
+Bit close there.
+
+[Space:Notice:Angry:Tone:Blunt]
+Blunt words, and right in my face too.
+You talk rough and stand close. Lovely.
+Straight to the point, and right on top of me.
+Rude and close. Quite a combination.
+
+[Space:Notice:Neutral:Tone:Polite]
+Polite as you are, you're rather close.
+Such good manners, and such a short distance.
+Courteous words, but you're very near.
+Kindly spoken, yet you're close enough to whisper.
+
+[Space:Notice:Neutral:Tone:Normal]
+You're a bit close, you know.
+Close, aren't you?
+That's near enough.
+Bit close there.
+
+[Space:Notice:Neutral:Tone:Blunt]
+Blunt words, and right in my face too.
+You talk rough and stand close. Lovely.
+Straight to the point, and right on top of me.
+Rude and close. Quite a combination.
+
+[Space:Notice:Happy:Tone:Polite]
+Polite as you are, you're rather close.
+Such good manners, and such a short distance.
+Courteous words, but you're very near.
+Kindly spoken, yet you're close enough to whisper.
+
+[Space:Notice:Happy:Tone:Normal]
+You're a bit close, you know.
+Close, aren't you?
+That's near enough.
+Bit close there.
+
+[Space:Notice:Happy:Tone:Blunt]
+Blunt words, and right in my face too.
+You talk rough and stand close. Lovely.
+Straight to the point, and right on top of me.
+Rude and close. Quite a combination.
+
+[Space:StepBack:Angry:Tone:Polite]
+Your manners are fine. Your distance isn't.
+Let me give us a little room, kindly.
+A step back, if you don't mind. You've been very polite.
+Thank you for being so courteous. A little room, though.
+
+[Space:StepBack:Angry:Tone:Normal]
+A little room.
+Let me step back a bit.
+There. Some space.
+That's better.
+
+[Space:StepBack:Angry:Tone:Blunt]
+Rough talk is one thing. Crowding me is another.
+Talk how you like, but give me room.
+Room first. Then you can bark at me.
+Snap at me from over there.
+
+[Space:StepBack:Neutral:Tone:Polite]
+Your manners are fine. Your distance isn't.
+Let me give us a little room, kindly.
+A step back, if you don't mind. You've been very polite.
+Thank you for being so courteous. A little room, though.
+
+[Space:StepBack:Neutral:Tone:Normal]
+A little room.
+Let me step back a bit.
+There. Some space.
+That's better.
+
+[Space:StepBack:Neutral:Tone:Blunt]
+Rough talk is one thing. Crowding me is another.
+Talk how you like, but give me room.
+Room first. Then you can bark at me.
+Snap at me from over there.
+
+[Space:StepBack:Happy:Tone:Polite]
+Your manners are fine. Your distance isn't.
+Let me give us a little room, kindly.
+A step back, if you don't mind. You've been very polite.
+Thank you for being so courteous. A little room, though.
+
+[Space:StepBack:Happy:Tone:Normal]
+A little room.
+Let me step back a bit.
+There. Some space.
+That's better.
+
+[Space:StepBack:Happy:Tone:Blunt]
+Rough talk is one thing. Crowding me is another.
+Talk how you like, but give me room.
+Room first. Then you can bark at me.
+Snap at me from over there.
+
+[Space:Warn:Angry:Tone:Polite]
+Sweet words won't buy you that close. Back off.
+Courtesy is nice. Distance is nicer. Back off.
+You can be polite from further away. Back off.
+Manners don't cover this. Step back.
+
+[Space:Warn:Angry:Tone:Normal]
+Back off.
+Keep your distance.
+Step back. Now.
+Too close. Back off.
+
+[Space:Warn:Angry:Tone:Blunt]
+You talk to me like that and stand that close? Back off.
+Rude and in my face. Back off.
+Bark all you like, but back off.
+Blunt, are we? Here's blunt: back off.
+
+[Space:Warn:Neutral:Tone:Polite]
+Sweet words won't buy you that close. Back off.
+Courtesy is nice. Distance is nicer. Back off.
+You can be polite from further away. Back off.
+Manners don't cover this. Step back.
+
+[Space:Warn:Neutral:Tone:Normal]
+Back off.
+Keep your distance.
+Step back. Now.
+Too close. Back off.
+
+[Space:Warn:Neutral:Tone:Blunt]
+You talk to me like that and stand that close? Back off.
+Rude and in my face. Back off.
+Bark all you like, but back off.
+Blunt, are we? Here's blunt: back off.
+
+[Space:Warn:Happy:Tone:Polite]
+Sweet words won't buy you that close. Back off.
+Courtesy is nice. Distance is nicer. Back off.
+You can be polite from further away. Back off.
+Manners don't cover this. Step back.
+
+[Space:Warn:Happy:Tone:Normal]
+Back off.
+Keep your distance.
+Step back. Now.
+Too close. Back off.
+
+[Space:Warn:Happy:Tone:Blunt]
+You talk to me like that and stand that close? Back off.
+Rude and in my face. Back off.
+Bark all you like, but back off.
+Blunt, are we? Here's blunt: back off.
+
+[Space:Dismiss:Angry:Tone:Polite]
+Polite words won't fix this. We're done.
+Thank you for your courtesy. This conversation is over.
+You've been kind, but I'm done talking.
+Manners or no, that's the end of it.
+
+[Space:Dismiss:Angry:Tone:Normal]
+We're done.
+That's enough talking.
+I'm finished here.
+Enough for today.
+
+[Space:Dismiss:Angry:Tone:Blunt]
+Rude and pushy. We're done.
+Bark at someone else. I'm finished.
+You've had your say. I've had enough.
+That tone, that closeness. No more.
+
+[Space:Dismiss:Neutral:Tone:Polite]
+Polite words won't fix this. We're done.
+Thank you for your courtesy. This conversation is over.
+You've been kind, but I'm done talking.
+Manners or no, that's the end of it.
+
+[Space:Dismiss:Neutral:Tone:Normal]
+We're done.
+That's enough talking.
+I'm finished here.
+Enough for today.
+
+[Space:Dismiss:Neutral:Tone:Blunt]
+Rude and pushy. We're done.
+Bark at someone else. I'm finished.
+You've had your say. I've had enough.
+That tone, that closeness. No more.
+
+[Space:Dismiss:Happy:Tone:Polite]
+Polite words won't fix this. We're done.
+Thank you for your courtesy. This conversation is over.
+You've been kind, but I'm done talking.
+Manners or no, that's the end of it.
+
+[Space:Dismiss:Happy:Tone:Normal]
+We're done.
+That's enough talking.
+I'm finished here.
+Enough for today.
+
+[Space:Dismiss:Happy:Tone:Blunt]
+Rude and pushy. We're done.
+Bark at someone else. I'm finished.
+You've had your say. I've had enough.
+That tone, that closeness. No more.
+
+# ===== Race manner =====
+[Space:Notice:Angry:Race:Khajiit]
+This one can smell your breath. Too close.
+Close, very close. Khajiit does not like it.
+Hrr. Your face is in this one's whiskers.
+Mind the distance, walker.
+
+[Space:Notice:Neutral:Race:Khajiit]
+You are close to this one, friend.
+So close. Is something on this one's face?
+Khajiit notices you leaning in.
+A little near, hm?
+
+[Space:Notice:Happy:Race:Khajiit]
+Ah, so close! Khajiit is flattered.
+Close enough to count whiskers, yes?
+You lean in like a curious kit. Ha!
+This one sees you very clearly now.
+
+[Space:StepBack:Angry:Race:Khajiit]
+Khajiit takes back the space. Back.
+Give Khajiit room.
+Room, walker. Now.
+Khajiit will stand here. You will stand there.
+
+[Space:StepBack:Neutral:Race:Khajiit]
+Let this one step back a little.
+A little room, for both of us.
+There. Better for this one's whiskers.
+Some space, yes?
+
+[Space:StepBack:Happy:Race:Khajiit]
+A little room, friend. Khajiit still likes you.
+Just a small step back. No offence.
+There. Now this one can see all of you.
+Space is good. Friendship stays.
+
+[Space:Warn:Angry:Race:Khajiit]
+Back off, or this one's claws will remind you.
+Khajiit will not say it again. Back.
+Away from this one's face.
+Back. Now.
+
+[Space:Warn:Neutral:Race:Khajiit]
+Back off, please. This one asks once.
+You crowd Khajiit. Stop.
+Distance, walker.
+Too close. Step back.
+
+[Space:Warn:Happy:Race:Khajiit]
+Easy, friend. Too close for this one.
+Khajiit likes you, but back off a little.
+Careful. You crowd this one.
+Back a step, yes? Then we are friends again.
+
+[Space:Dismiss:Angry:Race:Khajiit]
+Khajiit is done with you.
+Enough. This one has no more words.
+We are finished.
+This one is done talking.
+
+[Space:Dismiss:Neutral:Race:Khajiit]
+This one is done talking for now.
+Enough for today.
+Khajiit has said what there is to say.
+We end it here.
+
+[Space:Dismiss:Happy:Race:Khajiit]
+Another day, friend. This one is done for now.
+Khajiit must end this here. Another time.
+Enough for today, yes?
+We will talk another day.
+
+[Space:Notice:Angry:Race:Argonian]
+You're close enough to taste. Back.
+I don't like you this close.
+My scales itch when you lean in like that.
+Too close, warm-blood.
+
+[Space:Notice:Neutral:Race:Argonian]
+You're close. Very close.
+Is there something on my scales?
+You lean in like a hunter.
+That's near, outsider.
+
+[Space:Notice:Happy:Race:Argonian]
+Ha, close enough to count my scales?
+Curious, are you? That close?
+You lean in like a hatchling.
+Well, now I can see you clearly.
+
+[Space:StepBack:Angry:Race:Argonian]
+I'm taking my room back.
+Give me space.
+Stay there. I'll stay here.
+Room. Now.
+
+[Space:StepBack:Neutral:Race:Argonian]
+A little room, I think.
+Some space between us.
+There. More comfortable.
+Let's not crowd each other.
+
+[Space:StepBack:Happy:Race:Argonian]
+A little room, friend.
+Just a step. No offence.
+There. Now we can talk.
+Space is good for both of us.
+
+[Space:Warn:Angry:Race:Argonian]
+Back off. I don't warn twice.
+Away from my face.
+Back, or you'll learn how swamp folk deal with crowding.
+Keep your distance.
+
+[Space:Warn:Neutral:Race:Argonian]
+Back off, please.
+You're crowding me.
+Keep some distance.
+Step back.
+
+[Space:Warn:Happy:Race:Argonian]
+Easy. Too close, friend.
+I like you, but back off a little.
+Careful. That's too close.
+Back a step, and we're fine.
+
+[Space:Dismiss:Angry:Race:Argonian]
+I'm done with you.
+Enough. No more talking.
+We're finished.
+That's the end of it.
+
+[Space:Dismiss:Neutral:Race:Argonian]
+I'm done talking for now.
+That's enough for today.
+I've said what I'll say.
+We end it here.
+
+[Space:Dismiss:Happy:Race:Argonian]
+Another day, friend.
+I'll end it here for now.
+That's enough for today.
+We'll talk again.
+
+# ===== Children (benign, gentle; Notice/StepBack only) =====
 [Space:Notice:Children]
 You're really close!
 Why are you looking at me like that?
+Is something on my face?
+You're super close.
+
+[Space:Notice:Angry:Children]
+Hey! You're too close!
+Stop it, you're right in my face!
+Why are you so close?
+You're really close. I don't like it.
+
+[Space:Notice:Neutral:Children]
+You're really close!
+Why are you looking at me like that?
+Is something on my face?
+You're super close.
+
+[Space:Notice:Happy:Children]
+Hee, you're so close!
+Are you looking at my freckles?
+You're close! Are you playing a game?
+Boo! Ha, you're so close.
 
 [Space:StepBack:Children]
-Hey, give me some room!
+A little room, please.
 You're too close.
+Can you move back a bit?
+That's too close.
 
+[Space:StepBack:Angry:Children]
+Hey, give me some room!
+You're too close. Back up!
+Stop crowding me!
+Move back a bit!
+
+[Space:StepBack:Neutral:Children]
+A little room, please.
+You're too close.
+Can you move back a bit?
+That's too close.
+
+[Space:StepBack:Happy:Children]
+Back up a bit, hee!
+Room, please! Then we can play.
+A little space, okay?
+Ha, give me room!
+
+# ===== Red Lantern / Prostitutes (business-minded, no hostility) =====
 [Space:Notice:RedLantern]
 Like what you see? Closer costs extra.
-Looking this close is part of the service, love. The service has a price.
+Looking this close is part of the service. The service has a price.
+Leaning in? That's a paying matter.
+Close enough to see the merchandise, I see.
+
+[Space:Notice:Angry:RedLantern]
+Close looks cost coin, and you're not paying.
+Staring that close is billed by the moment.
+You want that close? Pay first.
+No coin, no closeness. Mind it.
+
+[Space:Notice:Neutral:RedLantern]
+Like what you see? Closer costs extra.
+Looking this close is part of the service. The service has a price.
+Leaning in? That's a paying matter.
+Close enough to see the merchandise, I see.
+
+[Space:Notice:Happy:RedLantern]
+Like what you see? I don't blame you.
+Ooh, close. Shall we talk about a price?
+Leaning in? Good taste. Expensive taste.
+That close? Now we're talking business.
 
 [Space:StepBack:RedLantern]
-Easy. Coin first, then closer.
 Not without paying, sweetling.
+A step back. Closer is for paying customers.
+There. Free looks from here, the rest costs.
+Let's keep it professional until coin changes hands.
+
+[Space:StepBack:Angry:RedLantern]
+Easy. Coin first, then closer.
+Not without paying.
+Back up. Free looks are from over there.
+Room, unless you're buying.
+
+[Space:StepBack:Neutral:RedLantern]
+Not without paying, sweetling.
+A step back. Closer is for paying customers.
+There. Free looks from here, the rest costs.
+Let's keep it professional until coin changes hands.
+
+[Space:StepBack:Happy:RedLantern]
+Tease. Coin first, then closer.
+Back a little, sweetling. You'll get closer when we've agreed a price.
+Patience. Close is for later, and later costs.
+There. Now you can see the whole offer.
 
 [Space:Warn:RedLantern]
+Close is a service. Services cost. Back off for now.
+Mind your space unless you're paying.
+Back off, sweetling. Business first.
+No closer without coin.
+
+[Space:Warn:Angry:RedLantern]
 You want that close, you pay for it. Otherwise, mind your space.
+Back off. Touching distance is for paying customers.
+I don't do free samples. Back.
+Pay or back off. Simple.
+
+[Space:Warn:Neutral:RedLantern]
+Close is a service. Services cost. Back off for now.
+Mind your space unless you're paying.
+Back off, sweetling. Business first.
+No closer without coin.
+
+[Space:Warn:Happy:RedLantern]
+Easy, eager one. Settle the price, then come closer.
+Back off a little. Coin buys the rest.
+Ha, keen. Back a step and talk numbers.
+I like keen, but keen pays first.
 
 [Space:Dismiss:RedLantern]
 No coin, no closeness. We're finished for now.
+That's all the free time you get.
+Come back with coin. This talk is done.
+Business hours are over for you.
+
+[Space:Dismiss:Angry:RedLantern]
+No coin, no closeness. We're finished for now.
+Time-wasters get nothing. We're done.
+Free looks are over. So is this talk.
+Business is closed for you today.
+
+[Space:Dismiss:Neutral:RedLantern]
+No coin, no closeness. We're finished for now.
+That's all the free time you get.
+Come back with coin. This talk is done.
+Business hours are over for you.
+
+[Space:Dismiss:Happy:RedLantern]
+Lovely chat, but time is money. We're done for now.
+Come back with a full purse, sweetling.
+That's all the free looks you get today.
+Another time, and bring coin.
+
+# ===== Archetypes (21 per kind) =====
+[Space:Notice:Angry:Arch:Innocent]
+Oh! You're too close, and I don't like it.
+Please, that's too near.
+You're making me nervous, standing so close.
+Why are you so close? It isn't nice.
+That's very close. Too close.
+I don't like being crowded, you know.
+Stop, please. You're right in my face.
+
+[Space:Notice:Neutral:Arch:Innocent]
+Oh! You're very close.
+Goodness, you startled me.
+Is there something on my face?
+You're awfully near.
+Oh my, that's close.
+Hello! Up close, I see.
+Um, you're quite close.
+
+[Space:Notice:Happy:Arch:Innocent]
+Oh! Hello, up close!
+Hee, you're so near.
+Goodness, are you trying to see my eyes?
+You're close! Is something wrong?
+Oh, hi! That's close.
+My, you're curious, aren't you?
+That's close, but I don't mind too much.
+
+[Space:StepBack:Angry:Arch:Innocent]
+I'm going to stand back now.
+Please, some room.
+I need a little space, please.
+There. Please stay over there.
+Not so close, please.
+I'll step back, if you don't mind.
+Room, please. You're scaring me a little.
+
+[Space:StepBack:Neutral:Arch:Innocent]
+Just a little room, please.
+Let me step back, there.
+That's better, isn't it?
+A tiny bit of space, please.
+There. Now I can see you properly.
+Just a step back.
+Some room is nice.
+
+[Space:StepBack:Happy:Arch:Innocent]
+Just a little room, then we can keep talking!
+There, now I can see your whole face.
+A tiny step back. That's all.
+There we go, better!
+Oh, a little space is nicer.
+Just a step back, sorry!
+That's better. Now, where were we?
+
+[Space:Warn:Angry:Arch:Innocent]
+Please back off. I mean it.
+Back away, or I'll call for help.
+Stop it! Back off!
+I said too close. Please back off.
+You're frightening me. Back off.
+No! Back off, please.
+Please, just back off!
+
+[Space:Warn:Neutral:Arch:Innocent]
+Please, back off a little.
+That's too close. Please step back.
+I'm asking nicely. Give me room.
+Back off, please. It's too much.
+Please keep your distance.
+You're crowding me. Please stop.
+Step back, please.
+
+[Space:Warn:Happy:Arch:Innocent]
+I like you, but please back off a little.
+Too close! Please, a little room.
+Easy, please. That's too close.
+Please step back. Then we're friends.
+You're nice, but you're crowding me.
+Back a little, please.
+Too close, even for a friend.
+
+[Space:Dismiss:Angry:Arch:Innocent]
+I don't want to talk any more.
+That's enough. Please, no more.
+I'm done. I don't like this.
+No more talking. Please.
+I'm finished. This isn't nice.
+I won't talk any more today.
+That's all. I'm done.
+
+[Space:Dismiss:Neutral:Arch:Innocent]
+I think I'd like to stop talking now.
+That's all for now, please.
+I'm done talking, I think.
+Maybe we can talk another time.
+I'd rather stop here.
+That's enough for me.
+Let's stop here, please.
+
+[Space:Dismiss:Happy:Arch:Innocent]
+Let's talk another day, all right?
+I'm done for now. Maybe tomorrow!
+That's enough for today, I think.
+Another time, I promise!
+I'll stop here for now.
+We can talk again soon.
+That's all for today.
+
+[Space:Notice:Angry:Arch:Everyman]
+Oi, you're in my face.
+Bit close, mate. Too close.
+You're breathing on me.
+Watch it, you're right on top of me.
+That's close enough, thanks.
+Personal space. Ever heard of it?
+Back up a bit, would you?
+
+[Space:Notice:Neutral:Arch:Everyman]
+Bit close, aren't you?
+You're right up near me there.
+Is there something on my face?
+Close, huh?
+That's near enough, friend.
+You're leaning in a fair bit.
+Steady, that's close.
+
+[Space:Notice:Happy:Arch:Everyman]
+Ha, you're close!
+Up close and friendly, eh?
+Leaning in? Is it a secret?
+Bit near, but I don't mind much.
+Well, hello up close.
+Got something to whisper?
+Close, eh? All right.
+
+[Space:StepBack:Angry:Arch:Everyman]
+Give me some room.
+Back up a step.
+I'll stand here. You stand there.
+Room, please. Now.
+Not so close, eh?
+There. Stay that side.
+I need some room.
+
+[Space:StepBack:Neutral:Arch:Everyman]
+Let's have a bit of room.
+A step back, I think.
+There. That's better.
+Bit of space, eh?
+Easier with some room.
+Just a step back.
+There we go.
+
+[Space:StepBack:Happy:Arch:Everyman]
+Bit of room, that's all.
+There, better for both of us.
+Step back, no offence.
+Room to breathe. Good.
+There, now I can see you.
+Just a step, friend.
+That's better.
+
+[Space:Warn:Angry:Arch:Everyman]
+Back off. I mean it.
+Back off before I make you.
+I won't say it twice. Back.
+Out of my face.
+Back off, or there'll be trouble.
+Enough. Back off.
+Get back.
+
+[Space:Warn:Neutral:Arch:Everyman]
+Back off a bit, eh?
+Keep your distance, friend.
+You're crowding me. Stop.
+Step back, please.
+That's too close. Back off.
+Give me room. I'm asking.
+Easy. Back off.
+
+[Space:Warn:Happy:Arch:Everyman]
+Easy, friend. Too close.
+I like you, but back off.
+Back a step, eh?
+Too close even for friends.
+Careful. You're crowding me.
+Back off a bit, all right?
+Steady. Too close.
+
+[Space:Dismiss:Angry:Arch:Everyman]
+That's it. We're done.
+I've had enough of you.
+No more. I'm finished.
+Done. That's that.
+I'm done talking to you.
+Enough. That's the end of it.
+Right. We're finished.
+
+[Space:Dismiss:Neutral:Arch:Everyman]
+I think we're done.
+That's enough for me.
+I'm finished talking.
+Let's leave it.
+That's all I've got.
+Enough for today.
+We're done here, I reckon.
+
+[Space:Dismiss:Happy:Arch:Everyman]
+Another day, eh?
+That's enough for today.
+Let's leave it there for now.
+We'll talk again.
+I'm done for now, friend.
+That'll do for today.
+Catch you another time.
+
+[Space:Notice:Angry:Arch:Hero]
+You stand too close. I won't allow it.
+Keep a soldier's distance.
+Too close. I'd see that as a threat.
+Mind yourself. You're in my guard.
+That's close enough to draw steel.
+You're inside my reach. Careful.
+Too near. Step out of my guard.
+
+[Space:Notice:Neutral:Arch:Hero]
+You're within arm's reach.
+That's close.
+You're inside my guard, %address.
+A fighter keeps distance. You don't.
+Close. Is something wrong?
+You've come near.
+That's near enough.
+
+[Space:Notice:Happy:Arch:Hero]
+Ha, close as a sparring partner.
+You're close. Brave, at least.
+Inside my guard? Bold.
+Close enough to clasp arms, friend.
+Up close. I respect the nerve.
+Ha, that's near.
+You don't fear getting close.
+
+[Space:StepBack:Angry:Arch:Hero]
+I'll keep my distance.
+Out of my guard. There.
+Room. A proper distance.
+Stay there.
+I'll stand here.
+Not so close. That's how fights start.
+Room, now.
+
+[Space:StepBack:Neutral:Arch:Hero]
+A proper distance.
+A step back. Old habit.
+There. Out of reach.
+Better. I like room to move.
+A step back, I think.
+There, a fair distance.
+Some room.
+
+[Space:StepBack:Happy:Arch:Hero]
+A step back. Habit, friend.
+There. Room enough to bow.
+Better. Now I can see you.
+A fair distance, that's all.
+Just a step. No offence.
+There. Like old drills.
+Room. Then we talk.
+
+[Space:Warn:Angry:Arch:Hero]
+Back off, or draw.
+Step back. Last warning.
+One more step and I'll treat it as an attack.
+Back. Now.
+I've warned you. Back off.
+Out of my guard, or face me.
+Back off. I won't ask again.
+
+[Space:Warn:Neutral:Arch:Hero]
+Back off.
+Step back, please.
+Keep your distance.
+You're crowding me. Stop.
+Back off a pace.
+That's too close. Back.
+Give me room.
+
+[Space:Warn:Happy:Arch:Hero]
+Easy. Back a pace, friend.
+I trust you, but back off.
+Too close, even for allies.
+A pace back, if you please.
+Easy now. Room.
+Back off a step. Then we're fine.
+Careful, friend. Room.
+
+[Space:Dismiss:Angry:Arch:Hero]
+We're done.
+I've said all I'll say.
+Enough. This is over.
+I'm finished with you.
+That ends it.
+No more words.
+Done.
+
+[Space:Dismiss:Neutral:Arch:Hero]
+That's all I have to say.
+We're done here.
+Enough for today.
+I'll end it there.
+That's my last word.
+We're finished.
+That will do.
+
+[Space:Dismiss:Happy:Arch:Hero]
+Another day, friend.
+That's enough for now.
+We'll speak again.
+I'll end it here for today.
+Until next time.
+Enough for one day.
+Later, friend.
+
+[Space:Notice:Angry:Arch:Outlaw]
+You're close enough to get cut.
+Careful. People who get this close lose things.
+In my face? Bad idea.
+You want to keep that nose, back it out.
+Close. Real close. Stupid close.
+I can see your pulse from here. Want me to?
+That's knife distance, friend.
+
+[Space:Notice:Neutral:Arch:Outlaw]
+Close, aren't you?
+You're in my space.
+Looking for something?
+That's close. What do you want?
+Leaning in? Why?
+Bit near for a stranger.
+Close enough to pick a pocket. Mine or yours?
+
+[Space:Notice:Happy:Arch:Outlaw]
+Ha, close. Bold.
+Leaning in? I like nerve.
+Close enough to share a secret, eh?
+You've got guts, standing that near.
+Close. Planning something?
+Ha. Up close and shameless.
+Near enough to plot, I see.
+
+[Space:StepBack:Angry:Arch:Outlaw]
+Back. My space.
+I'll keep my distance. You keep yours.
+Room. Now.
+There. Stay over there.
+Out of my reach. For your sake.
+Back up. I don't like company that close.
+Room, or trouble. Pick.
+
+[Space:StepBack:Neutral:Arch:Outlaw]
+Bit of room.
+Step back. Habit.
+There. I like seeing hands.
+Room. Better.
+A step back. Nothing personal.
+There. Now I can watch you.
+Some space.
+
+[Space:StepBack:Happy:Arch:Outlaw]
+Room, partner. I like to see your hands.
+A step back. Old habit.
+There. Better for both of us.
+Easy. A little room.
+Space, then we talk.
+Just a step. Don't take it hard.
+There. Comfortable.
+
+[Space:Warn:Angry:Arch:Outlaw]
+Back off, or bleed.
+Last warning. Back.
+One more inch and you'll regret it.
+Back off. Now.
+Get out of my face.
+I don't warn twice. Back.
+Back off before I make you.
+
+[Space:Warn:Neutral:Arch:Outlaw]
+Back off.
+You're crowding me. Don't.
+Step back.
+Room. Now.
+Keep your distance.
+Too close. Back.
+Back off, stranger.
+
+[Space:Warn:Happy:Arch:Outlaw]
+Easy, partner. Back off.
+I like you. Back off anyway.
+Too close. Even for friends.
+Back a step, or I get twitchy.
+Careful. Back off a little.
+Room, eh? Then we're good.
+Back off. Nicely.
+
+[Space:Dismiss:Angry:Arch:Outlaw]
+We're done.
+Done. Don't push it.
+I've got nothing for you.
+Enough. Finished.
+That's all you get.
+We're through.
+No more words for you.
+
+[Space:Dismiss:Neutral:Arch:Outlaw]
+We're done.
+That's all.
+Nothing more to say.
+Finished.
+That's enough.
+I'm done talking.
+That's it.
+
+[Space:Dismiss:Happy:Arch:Outlaw]
+Another time, partner.
+Done for now.
+We'll talk another day.
+That's enough for today.
+Later.
+I'm done for now. No hard feelings.
+Some other time.
+
+[Space:Notice:Angry:Arch:Explorer]
+You're in my way. And my face.
+Too close. I hate being boxed in.
+I need room, and you're taking it.
+That's close. Too close.
+You're crowding me like a tight tunnel.
+Back up. I feel trapped.
+Too near. I need air.
+
+[Space:Notice:Neutral:Arch:Explorer]
+You're close.
+That's near, isn't it?
+Leaning in? Studying me?
+Close. Curious about something?
+You've come right up.
+Is there something on my face?
+That's near enough.
+
+[Space:Notice:Happy:Arch:Explorer]
+Ha, curious, are you?
+Close! Found something interesting?
+Studying me like a map?
+Up close. I like curiosity.
+Leaning in? What did you spot?
+Close enough to see the dust on me.
+Ha, you're near.
+
+[Space:StepBack:Angry:Arch:Explorer]
+I need room.
+Back up. I need air.
+Room. I feel boxed in.
+There. Space.
+Stay there. I need room.
+Not so close. I need space to breathe.
+Room, now.
+
+[Space:StepBack:Neutral:Arch:Explorer]
+A bit of room.
+There. Open space.
+A step back. I like room.
+Better. More air.
+Some space.
+Just a step.
+There.
+
+[Space:StepBack:Happy:Arch:Explorer]
+A little room. I'm used to open roads.
+There. Better.
+A step back. Old habit.
+Room to breathe. Good.
+There. Now I can see you.
+Just a step, friend.
+Better.
+
+[Space:Warn:Angry:Arch:Explorer]
+Back off. I mean it.
+Back off. I don't like cages.
+Give me room, or else.
+Back. Now.
+Out of my face.
+Back off before I lose my temper.
+Last time. Back.
+
+[Space:Warn:Neutral:Arch:Explorer]
+Back off a bit.
+You're crowding me.
+Keep your distance.
+Step back.
+Room, please.
+Too close. Back.
+Give me space.
+
+[Space:Warn:Happy:Arch:Explorer]
+Easy. Too close.
+I like you, but back off.
+Back a step, friend.
+Too close. I need my space.
+Room, eh?
+Careful. Back off a little.
+Back off. Then we're fine.
+
+[Space:Dismiss:Angry:Arch:Explorer]
+We're done.
+I've had enough.
+That's all.
+Finished.
+Enough. No more talk.
+That's it.
+Done.
+
+[Space:Dismiss:Neutral:Arch:Explorer]
+That's all for now.
+I think we're done.
+Enough for today.
+I'm finished talking.
+That's enough.
+Let's stop there.
+We're done.
+
+[Space:Dismiss:Happy:Arch:Explorer]
+Another day, then.
+We'll talk again.
+That's enough for now.
+Later, friend.
+Done for today.
+Until the next road crosses.
+Another time.
+
+[Space:Notice:Angry:Arch:Creator]
+You're too close. I can't think.
+You're ruining my focus.
+Too near. It's distracting.
+Back up. I need to concentrate.
+You're blocking my view.
+Close. Too close. Annoying.
+I can't think with you that near.
+
+[Space:Notice:Neutral:Arch:Creator]
+You're close.
+That's near. Studying something?
+Is there something on my face?
+Close. Distracting, a little.
+You've leaned in.
+Near enough.
+That's close.
+
+[Space:Notice:Happy:Arch:Creator]
+Close! Admiring the details?
+Ha, studying me?
+You're close. Like a critic.
+Up close. Looking for flaws?
+Leaning in? Good eye.
+That's near. Curious?
+Close enough to see every detail.
+
+[Space:StepBack:Angry:Arch:Creator]
+Room. I need room to think.
+Back up.
+There. Stay there.
+Space. Now.
+Not so close.
+I need my space.
+Room, please.
+
+[Space:StepBack:Neutral:Arch:Creator]
+A bit of room.
+There. Better view.
+A step back.
+Better perspective.
+Some space.
+There.
+That's better.
+
+[Space:StepBack:Happy:Arch:Creator]
+A step back. Better perspective.
+There. Now you see the whole thing.
+Room to breathe.
+A little distance, that's all.
+Better. Proportions matter.
+Just a step.
+There we go.
+
+[Space:Warn:Angry:Arch:Creator]
+Back off. Now.
+You're in my space. Back.
+Back off before I lose my temper.
+Out of my face.
+Back. I mean it.
+Enough. Back off.
+Give me room.
+
+[Space:Warn:Neutral:Arch:Creator]
+Back off a bit.
+Too close. Step back.
+Keep your distance.
+You're crowding me.
+Room, please.
+Back.
+Step back.
+
+[Space:Warn:Happy:Arch:Creator]
+Easy. Too close.
+Back a step. Better view anyway.
+I like you, but back off.
+Too close, friend.
+Careful. Room.
+Back off a little.
+Step back. Then we're fine.
+
+[Space:Dismiss:Angry:Arch:Creator]
+We're done.
+Enough. I've work to think about.
+That's all.
+Finished.
+No more.
+Done.
+I'm done talking.
+
+[Space:Dismiss:Neutral:Arch:Creator]
+That's all for now.
+We're done, I think.
+Enough for today.
+I'm finished.
+That will do.
+Let's stop there.
+Done talking.
+
+[Space:Dismiss:Happy:Arch:Creator]
+Another day.
+That's enough for now.
+We'll talk again.
+Later, friend.
+Enough for today.
+Another time.
+That's all for today.
+
+[Space:Notice:Angry:Arch:Ruler]
+You presume to stand so close?
+You forget yourself. And your distance.
+No one stands that near to me uninvited.
+Your proximity is an insult.
+You are within my presence. Too far within.
+Know your place. It is further back.
+You stand where only my trusted may.
+
+[Space:Notice:Neutral:Arch:Ruler]
+You stand rather close.
+That is near enough.
+You forget the proper distance.
+Close. Unusually so.
+You've come too near, %address.
+A respectful distance is customary.
+That is close.
+
+[Space:Notice:Happy:Arch:Ruler]
+Close. Bold of you.
+You forget yourself, but I'll allow it a moment.
+Near. Seeking my favour?
+Such closeness. Ambitious.
+Ha, you stand near the throne, so to speak.
+Close. I'll pretend I didn't notice.
+Near. Very well, for now.
+
+[Space:StepBack:Angry:Arch:Ruler]
+Back. A proper distance.
+You will keep your distance.
+There. Stay there.
+Room. As is proper.
+Step back to where you belong.
+Distance. Now.
+I will have my space.
+
+[Space:StepBack:Neutral:Arch:Ruler]
+A proper distance, I think.
+There. As is customary.
+Room, please.
+A step back.
+There. That is proper.
+Better.
+Some distance.
+
+[Space:StepBack:Happy:Arch:Ruler]
+A proper distance, but no offence taken.
+There. Now we may speak properly.
+A step back. Decorum, you understand.
+Better. Etiquette matters.
+There. Much more fitting.
+Just a step. Propriety.
+Room. Then we continue.
+
+[Space:Warn:Angry:Arch:Ruler]
+Back off. Now.
+You will back away, or answer for it.
+Do not test me. Back.
+One more step and you'll regret it.
+Back off. I command it.
+Away. Immediately.
+Back. I will not repeat myself.
+
+[Space:Warn:Neutral:Arch:Ruler]
+Back off.
+Keep your distance.
+Step back. I insist.
+You crowd me. Stop it.
+Distance, if you please.
+Too close. Back.
+Back away.
+
+[Space:Warn:Happy:Arch:Ruler]
+Back off a step, please. Even favour has limits.
+I like you, but back off.
+Too close, even for a favourite.
+A step back. Decorum.
+Careful. Back off.
+Back a little. Then we're fine.
+Room, if you please.
+
+[Space:Dismiss:Angry:Arch:Ruler]
+This audience is over.
+You are dismissed from my attention.
+We are finished.
+I have nothing more for you.
+Enough. This is ended.
+No more words. Done.
+I am done with you.
+
+[Space:Dismiss:Neutral:Arch:Ruler]
+This conversation is over.
+That will be all.
+We are finished.
+I have said what I will say.
+Enough for today.
+That concludes it.
+No more for now.
+
+[Space:Dismiss:Happy:Arch:Ruler]
+That will be all for today.
+Another time, perhaps.
+We will speak again.
+Enough for now.
+I'll end it here for today.
+Until another day.
+That is all, for now.
+
+[Space:Notice:Angry:Arch:Magician]
+You stand within my circle. Unwise.
+Too close. The air between us grows thin.
+You crowd my aura.
+Closer, and you'll learn why mages keep room.
+You trespass on my space.
+Such nearness invites misfortune.
+Back from my space, or feel it.
+
+[Space:Notice:Neutral:Arch:Magician]
+You stand very near.
+Close. Curious.
+Is there something written on my face?
+You lean in as if to read me.
+Near. Interesting.
+You've come close, %address.
+That is close.
+
+[Space:Notice:Happy:Arch:Magician]
+Close. Drawn in, are you?
+Ha, curious as a familiar.
+Leaning in? The mystery calls you.
+Near. Studying the enigma?
+Close enough to share a secret.
+You lean in like an apprentice.
+Close. Fascinating.
+
+[Space:StepBack:Angry:Arch:Magician]
+Out of my space.
+Room. Now.
+There. Remain outside it.
+I'll have my space.
+Back. My circle.
+Distance.
+Stay there.
+
+[Space:StepBack:Neutral:Arch:Magician]
+A little room.
+There. Better.
+A step back.
+Room for the air to settle.
+Some distance.
+There.
+Better.
+
+[Space:StepBack:Happy:Arch:Magician]
+A little room. The best mysteries need it.
+There. Better.
+A step back. Nothing personal.
+Room to breathe.
+There. Now I see you clearly.
+Just a step.
+Better.
+
+[Space:Warn:Angry:Arch:Magician]
+Back off, before I make you.
+Last warning. Back.
+Step back, or regret it.
+Away from me.
+Back off. I won't ask twice.
+Back, or learn something unpleasant.
+Back off. Now.
+
+[Space:Warn:Neutral:Arch:Magician]
+Back off.
+Keep your distance.
+You crowd me.
+Step back.
+Room, please.
+Too close.
+Back.
+
+[Space:Warn:Happy:Arch:Magician]
+Easy. Back off a little.
+I like curiosity, but back off.
+Too close, friend.
+A step back. Then we continue.
+Careful. Room.
+Back a little.
+Back off. Gently.
+
+[Space:Dismiss:Angry:Arch:Magician]
+We are done.
+Enough. No more.
+Finished.
+This ends now.
+I've nothing more for you.
+That's all.
+Done.
+
+[Space:Dismiss:Neutral:Arch:Magician]
+That is all for now.
+We are finished.
+Enough.
+I've said enough.
+That will do.
+Let us stop here.
+No more.
+
+[Space:Dismiss:Happy:Arch:Magician]
+Another day, perhaps.
+Enough for now.
+We'll speak again.
+Until another time.
+That's all for today.
+Later.
+Another time.
+
+[Space:Notice:Angry:Arch:Lover]
+Close, and not in the way I like.
+You're close, but not charming. Back up.
+That's too near for a stranger.
+Close? You haven't earned close.
+Too close, and too rude.
+Not like that. Too close.
+You're crowding me. Not romantic.
+
+[Space:Notice:Neutral:Arch:Lover]
+Oh, close.
+Leaning in? Interesting.
+Close enough to whisper, are we?
+My, you're near.
+Like what you see?
+That's close.
+You've drawn near.
+
+[Space:Notice:Happy:Arch:Lover]
+Mm, close. I don't mind.
+Like what you see?
+Leaning in? Go on, then.
+Close. Bold. I like it.
+Oh, near enough to whisper.
+My, my. Close.
+Is that a hint?
+
+[Space:StepBack:Angry:Arch:Lover]
+Back. You haven't earned close.
+Room. Now.
+Not like that. Back up.
+There. Stay there.
+Room, please.
+Not so close.
+Keep it at a distance.
+
+[Space:StepBack:Neutral:Arch:Lover]
+A little room, darling.
+There. Anticipation is half the fun.
+Just a step back.
+Patience. Room.
+There.
+A bit of distance.
+Better.
+
+[Space:StepBack:Happy:Arch:Lover]
+A little room. Anticipation, darling.
+There. Now you can look properly.
+A step back. Make me miss you.
+Not yet. A little room.
+There. Better view, isn't it?
+Just a step. Tease.
+Patience, darling.
+
+[Space:Warn:Angry:Arch:Lover]
+Back off. Now.
+Close is earned. Back.
+Back off before I lose my temper.
+Out of my face.
+Back off. Not interested.
+No. Back.
+Back off.
+
+[Space:Warn:Neutral:Arch:Lover]
+Back off a little.
+Too close. Step back.
+Keep your distance, darling.
+Back off, please.
+Room.
+Back a step.
+You're crowding me.
+
+[Space:Warn:Happy:Arch:Lover]
+Easy, darling. Back off a little.
+Not so fast. Back off.
+I like you, but back off.
+Patience. Back a step.
+Too eager. Back off a little.
+Back off, sweet. Slowly.
+Careful. Room.
+
+[Space:Dismiss:Angry:Arch:Lover]
+We're done.
+No more. I've lost interest.
+Finished.
+That's all.
+Done with you.
+Enough.
+I'm done.
+
+[Space:Dismiss:Neutral:Arch:Lover]
+That's all for now.
+We're done, darling.
+Enough for today.
+I'm finished talking.
+Let's leave it there.
+That will do.
+Another time.
+
+[Space:Dismiss:Happy:Arch:Lover]
+Another time, darling.
+I'll leave you wanting more.
+Enough for now. Miss me.
+We'll talk again.
+That's all for today, sweet.
+Later, darling.
+Until next time.
+
+[Space:Notice:Angry:Arch:Caregiver]
+Dear, you're far too close.
+That's too near, and you know it.
+Please, you're crowding me.
+Too close, dear. I don't like it.
+You're right on top of me.
+Mind your distance, please.
+That's not a kind way to stand.
+
+[Space:Notice:Neutral:Arch:Caregiver]
+Oh, you're close, dear.
+Is something wrong? You're very near.
+You're leaning in. Are you all right?
+Close, aren't you?
+Is there something on my face?
+My, that's near.
+Are you feeling well? You're close.
+
+[Space:Notice:Happy:Arch:Caregiver]
+Oh, hello, dear. Close!
+Leaning in? Do you need something?
+You're close. Is everything all right?
+My, you're near. Can I help?
+Close as family, I see.
+Oh, there you are. Right there.
+Close, dear. That's all right.
+
+[Space:StepBack:Angry:Arch:Caregiver]
+A little room, please.
+Please stand back.
+There. Stay there, dear.
+Room, please.
+Not so close, please.
+I need some space.
+Back a little, dear.
+
+[Space:StepBack:Neutral:Arch:Caregiver]
+A little room, dear.
+There. More comfortable.
+Just a step back.
+Better for both of us.
+Some space.
+There we are.
+That's better.
+
+[Space:StepBack:Happy:Arch:Caregiver]
+A little room, dear. There.
+There. Now I can see you.
+Just a step back. No harm done.
+Room to breathe, both of us.
+There we are.
+Better, dear.
+Just a little space.
+
+[Space:Warn:Angry:Arch:Caregiver]
+Back off, please. I mean it.
+That's enough. Back off.
+Back off, or I'll call someone.
+Please, step back. Now.
+Back. I won't ask again.
+Stop crowding me.
+Back off, please.
+
+[Space:Warn:Neutral:Arch:Caregiver]
+Back off a little, dear.
+You're crowding me.
+Please step back.
+Keep your distance, please.
+Room, dear.
+Too close. Back.
+Back a step, please.
+
+[Space:Warn:Happy:Arch:Caregiver]
+Easy, dear. Back off a little.
+I like you, but back off.
+Too close, dear.
+Just a step back, please.
+Careful. Room.
+Back a little, dear.
+Back off a bit, sweetheart.
+
+[Space:Dismiss:Angry:Arch:Caregiver]
+I'm done talking, dear.
+That's enough for me.
+No more, please.
+We're finished.
+I've nothing more to say.
+Enough.
+That's all.
+
+[Space:Dismiss:Neutral:Arch:Caregiver]
+That's all for now, dear.
+Let's stop here.
+Enough for today.
+I'm finished talking.
+Another time, dear.
+That will do.
+Let's leave it.
+
+[Space:Dismiss:Happy:Arch:Caregiver]
+Another day, dear.
+That's enough for now. Take care.
+We'll talk again.
+Enough for today, dear.
+Look after yourself.
+Until next time.
+Another time.
+
+[Space:Notice:Angry:Arch:Jester]
+Close enough to count my teeth. Want to keep yours?
+Ha. No. Too close.
+You're in my face. Not funny.
+Personal space. Look it up.
+Close? Joke's over.
+Back up, or I'll start charging rent.
+That's close. Close and unfunny.
+
+[Space:Notice:Neutral:Arch:Jester]
+Close! Am I that interesting?
+Is there something on my face? Besides my face?
+Leaning in for the punchline?
+That's close. Comedy needs distance.
+You're near. Should I be worried?
+Close. Very close. Hello.
+Ha, close.
+
+[Space:Notice:Happy:Arch:Jester]
+Ha! Close! Going to kiss me or tell me a secret?
+Leaning in for the punchline? Here it is: back up.
+Close! Front row seat, eh?
+That's near. I'll charge for front row.
+Hello, nose. Nice to meet you.
+Close enough to steal my jokes.
+Ha, closer than my last audience.
+
+[Space:StepBack:Angry:Arch:Jester]
+Room. Now.
+Back up. Not funny.
+There. Stay there.
+Room, please.
+Not so close. Seriously.
+I need space.
+Back a step.
+
+[Space:StepBack:Neutral:Arch:Jester]
+A bit of room. Comedy needs it.
+There. Better.
+A step back.
+Room for the joke to land.
+Some space.
+There.
+Better.
+
+[Space:StepBack:Happy:Arch:Jester]
+A step back. The jokes land better from there.
+There. Now you can see the whole show.
+Room for the bow.
+A little space. For dramatic effect.
+There. Better angle.
+Just a step. Ta-da.
+Better.
+
+[Space:Warn:Angry:Arch:Jester]
+Back off. Not joking.
+Back off, or this ends badly.
+Out of my face. Now.
+Back. I mean it.
+Back off. Last warning.
+No more jokes. Back.
+Back off.
+
+[Space:Warn:Neutral:Arch:Jester]
+Back off, eh?
+Too close. Step back.
+Keep your distance.
+You're crowding the stage.
+Room, please.
+Back a step.
+Back off.
+
+[Space:Warn:Happy:Arch:Jester]
+Easy. Back off a little.
+Back off, or I'll tell a worse joke.
+I like you. Back off anyway.
+Too close. Even my mother stands further back.
+Back a step. Show's better from there.
+Room, friend.
+Back off, gently.
+
+[Space:Dismiss:Angry:Arch:Jester]
+Show's over.
+No more. Finished.
+That's the end of the act.
+Done.
+Curtain.
+Enough.
+We're done.
+
+[Space:Dismiss:Neutral:Arch:Jester]
+That's all for now.
+Show's over for today.
+Enough.
+I'm done talking.
+That's the act.
+Let's stop there.
+Done.
+
+[Space:Dismiss:Happy:Arch:Jester]
+Show's over for today. Same time tomorrow?
+That's the last act.
+Another day, friend.
+Enough for now. Tip your entertainer.
+Later.
+Curtain call. Another time.
+Until the next show.
+
+[Space:Notice:Angry:Arch:Sage]
+You crowd me. That is not wisdom.
+Too close. I cannot think.
+Your nearness disturbs my thoughts.
+You stand where reason says you should not.
+Too near. Mind yourself.
+Distance is a courtesy. You forgot it.
+Close. Unwisely so.
+
+[Space:Notice:Neutral:Arch:Sage]
+You stand very close.
+Close. Curious about something?
+Is something on my face?
+You lean in as if to read me.
+That is near.
+You have come close.
+Interesting. You lean in.
+
+[Space:Notice:Happy:Arch:Sage]
+Close. Seeking wisdom up close?
+Ha, curious mind.
+Leaning in. A student's instinct.
+Close. Do you see something I don't?
+Near. Curiosity is good.
+Close enough to whisper a question.
+Ah, close. Interesting.
+
+[Space:StepBack:Angry:Arch:Sage]
+Room. I need room to think.
+Back.
+There. Remain there.
+Distance, please.
+Room.
+Not so close.
+Space.
+
+[Space:StepBack:Neutral:Arch:Sage]
+A little room.
+There. Better for thinking.
+A step back.
+Distance gives perspective.
+Some space.
+There.
+Better.
+
+[Space:StepBack:Happy:Arch:Sage]
+A step back. Perspective helps.
+There. Now we can think clearly.
+A little room for thought.
+Distance helps the mind.
+There.
+Just a step.
+Better.
+
+[Space:Warn:Angry:Arch:Sage]
+Back off. Now.
+Step back, or regret it.
+Back. I won't repeat it.
+You test my patience. Back.
+Back off.
+Away from me.
+Back.
+
+[Space:Warn:Neutral:Arch:Sage]
+Back off.
+Keep your distance.
+Step back, please.
+You crowd me.
+Room.
+Too close.
+Back.
+
+[Space:Warn:Happy:Arch:Sage]
+Easy. Back off a little.
+I like curiosity, but back off.
+Too close, friend.
+A step back, please.
+Room, please.
+Back a little.
+Careful. Room.
+
+[Space:Dismiss:Angry:Arch:Sage]
+We are done.
+Enough.
+I have nothing more to say.
+Finished.
+No more.
+That's all.
+Done.
+
+[Space:Dismiss:Neutral:Arch:Sage]
+That is enough for today.
+We are finished.
+I have said enough.
+Let us stop here.
+That will do.
+No more for now.
+Enough.
+
+[Space:Dismiss:Happy:Arch:Sage]
+Another day.
+Enough for now. Think on it.
+We'll speak again.
+That is all for today.
+Until next time.
+Another time.
+Later.
