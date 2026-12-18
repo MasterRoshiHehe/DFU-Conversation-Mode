@@ -323,6 +323,12 @@ namespace ConversationMode
                 if (bf != null) quality = ((PlayerGPS.DiscoveredBuilding)bf.GetValue(servicePopup)).quality;
             }
             catch { }
+            // v0.54.2 fix: the game's CalculateRoomCost shows a "free for Heart's Day" message box whenever the cost is 0
+            // (one night on Heart's Day, day 46). Our rows price every length up front, so that box popped up just from
+            // opening the step. Same rule without the box; any other length still goes through the game's formula.
+            int dayOfYear = 0;
+            try { dayOfYear = DaggerfallUnity.Instance.WorldTime.DaggerfallDateTime.DayOfYear; } catch { }
+            if (dayOfYear == 46 && days == 1) return 0;
             return FormulaHelper.CalculateTradePrice(FormulaHelper.CalculateRoomCost(days), quality, false);
         }
 
@@ -339,7 +345,7 @@ namespace ConversationMode
             {
                 int days = RoomDays[i];
                 int price = RoomPrice(days);
-                string frag = (rented ? RoomMore[i] : RoomNew[i]) + (free ? "" : " at %gold") + end;
+                string frag = (rented ? RoomMore[i] : RoomNew[i]) + (free || price <= 0 ? "" : " at %gold") + end;   // v0.54.2: no "at 0 gold" on Heart's Day
                 rows.Add(Row(SvcFill(frag, tone, price, entry), false, () => SpeakService(entry, With(frags, frag), days, price)));
             }
             ServiceStep(lay, rows, frags, entry, () => OpenServices());

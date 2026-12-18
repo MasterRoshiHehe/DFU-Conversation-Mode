@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.54.2 (2026-12-18)
+- Fix: opening the room-rent step on Heart's Day popped up the game's "room is free" box; the free night now reads without "at 0 gold".
+
 ## 0.54.1 (2026-12-18)
 - Writer's hand-written Race:Ohmes lines (179 sections) replace the auto copies.
 
