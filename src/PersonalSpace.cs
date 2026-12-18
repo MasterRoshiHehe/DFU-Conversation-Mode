@@ -67,17 +67,17 @@ namespace ConversationMode
                     ClampLook();
                     break;
                 case "StepBack":
-                    ResetLook("personal space: step back");
+                    ResetLook("personal space: step back"); ExitViewMode("personal space");
                     if (!child) { DpMood.Mood("Ang", 4f, "personal space"); NpcDisposition.Change(c, "SpaceStepBack", 1, "crowded (step back)", ov); }
                     break;
                 case "Warn":
-                    ResetLook("personal space: warning");
+                    ResetLook("personal space: warning"); ExitViewMode("personal space");
                     DpMood.Mood("Ang", 8f, "personal space warning");
                     NpcDisposition.Change(c, "SpaceWarn", 1, "crowded (warned)", ov);
                     ContextualResponses.Raise(c, ContextualResponses.Kind.Bust, "Space", false);
                     break;
                 case "Dismiss":
-                    ResetLook("personal space: dismissed");
+                    ResetLook("personal space: dismissed"); ExitViewMode("personal space");
                     DpMood.Mood("Ang", 0f, "personal space dismissal");
                     c.Npc.WalkedOut = true;
                     c.Npc.Dismissed++;

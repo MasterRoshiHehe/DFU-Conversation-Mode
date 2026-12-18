@@ -810,7 +810,7 @@ namespace ConversationMode
                     UpdateHistory();
                     ApplyLeftMenu();
                 }
-                Debug.Log("[ConversationMode] Mode strip: Talk.");
+                Debug.Log("[ConversationMode] Mode strip: Talk" + (talking ? " (NPC talking, menus return after the line)." : "."));
             }
         }
 

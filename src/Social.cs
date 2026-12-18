@@ -1327,6 +1327,7 @@ namespace ConversationMode
         {
             if (eyesT >= 0f || activeWindow == null)
                 return;
+            ExitViewMode("eyes up here");
             eyesToLower = false; eyesQuiet = false;
             StartEyesPan(angry);
         }

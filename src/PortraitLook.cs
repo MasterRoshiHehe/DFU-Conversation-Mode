@@ -396,10 +396,21 @@ namespace ConversationMode
             return null;
         }
 
+        // v0.59.5 (user: View mode got stuck after the NPC spoke): an NPC reaction to the player's looking ends the
+        // look, so View hands back to Talk BEFORE the line plays (menus restored first, then hidden for the line).
+        void ExitViewMode(string why)
+        {
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null || !ConversationLayout.ViewMode) return;
+            Debug.Log(LogTag + "Mode strip: back to Talk (" + why + ").");
+            lay.SetViewMode(false);
+        }
+
         void SayLookLine(string line)
         {
             ConversationLayout lay = CurrentLayout();
             if (lay == null) return;
+            ExitViewMode("NPC reacts to the look");
             if (BustSequenceActive || EyesUpBusy || WalkOutPending) AddSocialLine(line);
             else lay.AddNpcLineKeepMenu(line);
         }
