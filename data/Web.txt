@@ -1275,7 +1275,14 @@ True = ArchPref + (Quirk - 0.5)*1.2
 # settings stay in code. Used:<act> = already used this moment; Pathetic = a 2nd failed apology; Offended = an
 # offended bribe.
 [Group:CanApologize]
-All = !Used:Apology, !Pathetic, ApologyTries < 3
+All = !Used:Apology, !Pathetic, ApologyTries < 3, Is:PlayerCause
+
+# v0.55.1 (user: "I have nothing to apologize for" after a plain brush-off greeting): a sorry needs something the
+# player did. Caught staring, slapped/hit for it, fined, dismissed or given the silent treatment count; a refusal at the
+# greeting counts only when this NPC already caught or dismissed the player before. A refused question (Deflect) keeps
+# its plea ("could I still ask..."), which is not a sorry.
+[Group:PlayerCause]
+Any = Event:Bust, Event:Hit, Event:Penalty, Event:Dismiss, Event:Silent, Event:Deflect, Busted > 0, Dismissed > 0
 
 [Group:CanBribe]
 All = !Used:Bribe, BribeTries < 2, !Event:Silent

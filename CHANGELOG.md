@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.55.1 (2026-12-18)
+- Fix: Apologize was offered after a plain brush-off greeting. An apology now needs a player cause (Web.txt [Group:PlayerCause]): caught staring, hit or fined for it, dismissed, silent treatment, a refused question's plea, or an earlier bust/dismissal by this NPC.
+
 ## 0.55.0 (2026-12-18)
 - Main menu categories (user spec research/menu-categories-spec.md): Web.txt [List:MenuCategories] sets one fixed order (Ask, Services, Give, Say, Touch, Make, Business, Together, AboutEarlier, AdvancedDialogue, More). Categories with nothing to choose are hidden; the rest never move. Today's rows: Ask, Services, Second chances rows (About earlier), Advanced Dialogue/other talk topics (the old Social row, now after them). Give/Say/Touch/Make/Business/Together/More are reserved until their features exist. Self-test case added.
 
