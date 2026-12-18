@@ -347,7 +347,7 @@ namespace ConversationMode
             }
         }
 
-        static int FirstRenderedLayer(Camera cam)
+        internal static int FirstRenderedLayer(Camera cam)
         {
             if ((cam.cullingMask & 1) != 0)
                 return 0;
@@ -1499,7 +1499,7 @@ namespace ConversationMode
                 float need = SkewSlideDrop;
                 Rect view = ConversationModeMain.ViewRect();
                 Vector3 eye = cam.transform.position;
-                Matrix4x4 inv = (cam.projectionMatrix * cam.worldToCameraMatrix).inverse;
+                Matrix4x4 inv = (ConversationModeMain.WithoutLook(cam.projectionMatrix) * cam.worldToCameraMatrix).inverse;
                 Vector3 dir = RayDir(inv, view, new Vector2(view.center.x, view.yMax), eye);
                 float denom = Vector3.Dot(dir, -n);
                 if (denom > 1e-4f)
@@ -1540,7 +1540,9 @@ namespace ConversationMode
             Rect view = ConversationModeMain.ViewRect();
             if (view.width < 1f || view.height < 1f)
                 return false;
-            Matrix4x4 inv = (cam.projectionMatrix * cam.worldToCameraMatrix).inverse;
+            // v0.56.2: placed from the view WITHOUT the portrait-look zoom, so the zoom magnifies the portrait
+            // like the world behind it (before, the quad was re-fitted to the screen rect and never zoomed).
+            Matrix4x4 inv = (ConversationModeMain.WithoutLook(cam.projectionMatrix) * cam.worldToCameraMatrix).inverse;
             Vector3 eye = cam.transform.position;
 
             // Plane facing the camera (billboard style: upright, turned toward the viewer) through the NPC.

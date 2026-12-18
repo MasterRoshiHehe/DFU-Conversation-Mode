@@ -1722,3 +1722,15 @@ Tone:Polite = x0.9
 Tone:Blunt = x1.15
 Min = 0.03
 Max = 0.6
+
+# v0.56.2 (user): zoom switch. Where the editor's Upper and Lower spots overlap on the sprite, zooming into the Upper
+# portrait cuts to the Lower one at the same view once the zoom is at least [Sum:LookSwitchZoom] and at least
+# [Sum:LookSwitchCover] of what the screen shows lies inside the Lower spot (zooming out at fit on Lower cuts back with
+# the same cover rule). The cut to Lower counts as looking down (one idle-strength check, like a flick).
+[Sum:LookSwitchZoom]
+True = 1.3
+
+[Sum:LookSwitchCover]
+True = 0.85
+Min = 0.5
+Max = 1

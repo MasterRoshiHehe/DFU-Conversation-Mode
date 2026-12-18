@@ -452,6 +452,31 @@
                     "Value": 0.12,
                     "Name": "FlickDistance",
                     "Description": "How far a flick must travel to switch Upper/Lower, as a share of the screen height."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "Vignette",
+                    "Description": "Darken the edges of the world during a conversation. Drawn behind the portrait, so the portrait stays clean."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 0.0,
+                    "Max": 1.0,
+                    "Value": 0.6,
+                    "Name": "VignetteStrength",
+                    "Description": "How dark the vignette gets at the corners."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 0.0,
+                    "Max": 0.95,
+                    "Value": 0.55,
+                    "Name": "VignetteSize",
+                    "Description": "How much of the middle stays clear (higher = only the far corners darken)."
                 }
             ]
         },
@@ -833,6 +858,13 @@
                     "Value": true,
                     "Name": "PortraitLook",
                     "Description": "Look at the portrait yourself: mouse wheel over it zooms at the cursor, click-drag pans, a fast flick down or up switches to the Lower or Upper portrait. Looking closely at a Lower portrait can get you caught."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "LookZoomSwitch",
+                    "Description": "Where the Upper and Lower portraits cover the same part of the NPC, zooming into that part of the Upper portrait switches to the Lower one at the same view, and zooming back out of the Lower one returns to the Upper one. Counts as looking down."
                 }
             ]
         }

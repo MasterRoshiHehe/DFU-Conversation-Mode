@@ -99,8 +99,9 @@ namespace ConversationMode
                 if (!InWorldPortrait.IsPortraitCamera(c))
                     Instance.PushLevelPose(c);
                 InWorldPortrait.PreCull(c, Instance);
+                Vignette.PreCull(c);   // v0.56.2
             };
-            Camera.onPostRender += c => { if (Instance != null) Instance.PopLevelPose(c); InWorldPortrait.PostRender(c); };
+            Camera.onPostRender += c => { if (Instance != null) Instance.PopLevelPose(c); InWorldPortrait.PostRender(c); Vignette.PostRender(c); };
         }
 
         // v0.19.8: hit recoil (user: a slap kicks the view to a random side). Render-only like the Level pose:
@@ -872,6 +873,7 @@ namespace ConversationMode
                 return false;
 
             lookFlickDir = new Vector2(0f, -1f);   // no spots: Lower is below
+            lookRec = null;
             FocusRecord rec = FindFocusRecord(tm.StaticNPC);
             if (rec == null)
                 return false;
@@ -904,6 +906,8 @@ namespace ConversationMode
                 return false;
             // v0.56.1: flick direction for portrait look = from the Upper spot to the Lower spot on the sprite
             // (editor-placed, side by side or above/below). Screen y grows upward, sprite Y grows downward.
+            lookRec = rec;
+            lookSpriteHW = h / w;
             if (rec.HasUpper && rec.HasLower)
             {
                 Vector2 dir = new Vector2((rec.Lower.X - rec.Upper.X) * w, -(rec.Lower.Y - rec.Upper.Y) * h);

@@ -64,7 +64,10 @@
                 "ServiceIcons": "True",
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
-                "FlickDistance": "0.12"
+                "FlickDistance": "0.12",
+                "Vignette": "True",
+                "VignetteStrength": "0.6",
+                "VignetteSize": "0.55"
             },
             "Text": {
                 "Font": "4",
@@ -115,7 +118,8 @@
                 "MaxRuthlessness": "3",
                 "DeadlyRetaliation": "True",
                 "TempleBehaviour": "0",
-                "PortraitLook": "True"
+                "PortraitLook": "True",
+                "LookZoomSwitch": "True"
             }
         }
     },
@@ -184,7 +188,10 @@
                 "ServiceIcons": "True",
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
-                "FlickDistance": "0.12"
+                "FlickDistance": "0.12",
+                "Vignette": "True",
+                "VignetteStrength": "0.6",
+                "VignetteSize": "0.55"
             },
             "Text": {
                 "Font": "0",
@@ -235,7 +242,8 @@
                 "MaxRuthlessness": "3",
                 "DeadlyRetaliation": "False",
                 "TempleBehaviour": "0",
-                "PortraitLook": "True"
+                "PortraitLook": "True",
+                "LookZoomSwitch": "True"
             }
         }
     },
@@ -304,7 +312,10 @@
                 "ServiceIcons": "True",
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
-                "FlickDistance": "0.12"
+                "FlickDistance": "0.12",
+                "Vignette": "True",
+                "VignetteStrength": "0.6",
+                "VignetteSize": "0.55"
             },
             "Text": {
                 "Font": "0",
@@ -355,7 +366,8 @@
                 "MaxRuthlessness": "3",
                 "DeadlyRetaliation": "False",
                 "TempleBehaviour": "0",
-                "PortraitLook": "True"
+                "PortraitLook": "True",
+                "LookZoomSwitch": "True"
             }
         }
     }

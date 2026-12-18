@@ -2,6 +2,11 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.56.2 (2026-12-18)
+- Zoom switch (user): where the editor's Upper and Lower spots overlap on the sprite, zooming into that part of the Upper portrait cuts to the Lower portrait showing the same part of the NPC at the matching zoom; wheel out at fit on Lower cuts back to Upper the same way. The cut to Lower counts as looking down (one check, like a flick). Web.txt [Sum:LookSwitchZoom] 1.3, [Sum:LookSwitchCover] 0.85. Setting Immersive > LookZoomSwitch (on).
+- Fix (0.56.0): screen-placed portraits did not zoom with the look zoom (they were re-fitted to the screen each frame); they are now placed from the un-zoomed view, so the zoom magnifies them.
+- Vignette (user): during a conversation the world darkens toward the screen edges, drawn behind the portrait (the portrait stays clean, menus on top), also in view mode. Settings Window > Vignette (on), VignetteStrength 0.6, VignetteSize 0.55.
+
 ## 0.56.1 (2026-12-18)
 - Portrait look: the flick follows the Upper->Lower line placed in the editor (side by side or above/below); towards the Lower spot = Lower, the opposite way = Upper (vertical when an NPC has no spots).
 - Lines are skipped/finished with keys only; mouse clicks no longer skip (the mouse is for looking).

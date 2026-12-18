@@ -2889,6 +2889,13 @@ namespace ConversationMode
         // against this frame's mouse, not MouseOverComponent. That flag is only set in the component's own Update, so
         // it lags a frame, is false for a row rebuilt this frame and stays stale on disabled components.
         // v0.56.0 portrait look: the cursor is on the portrait and not on any menu, history, offer or tone row.
+        // v0.56.2: the portrait's screen rectangle (GUI pixels, y down), for the zoom switch.
+        public Rect PortraitScreenRect()
+        {
+            try { return mirror != null && mirror.Enabled ? mirror.Rectangle : new Rect(); }
+            catch { return new Rect(); }
+        }
+
         public bool PortraitLookHover()
         {
             if (mirror == null || !mirror.Enabled || history || offerActive) return false;

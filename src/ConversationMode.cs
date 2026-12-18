@@ -205,9 +205,13 @@ namespace ConversationMode
             TownTalk.Enabled = Get(() => settings.GetBool("Immersive", "TownGossip"), TownTalk.Enabled);   // v0.53.0
             ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
             PortraitLookOn = Get(() => settings.GetBool("Immersive", "PortraitLook"), PortraitLookOn);   // v0.56.0
+            LookZoomSwitch = Get(() => settings.GetBool("Immersive", "LookZoomSwitch"), LookZoomSwitch);   // v0.56.2
             LookZoomMax = Get(() => settings.GetFloat("Window", "LookZoomMax"), LookZoomMax);
             FlickSpeed = Get(() => settings.GetFloat("Window", "FlickSpeed"), FlickSpeed);
             FlickDistance = Get(() => settings.GetFloat("Window", "FlickDistance"), FlickDistance);
+            Vignette.On = Get(() => settings.GetBool("Window", "Vignette"), Vignette.On);   // v0.56.2
+            Vignette.Strength = Get(() => settings.GetFloat("Window", "VignetteStrength"), Vignette.Strength);
+            Vignette.Size = Get(() => settings.GetFloat("Window", "VignetteSize"), Vignette.Size);
             AboutTalk.Enabled = Get(() => settings.GetBool("Immersive", "AskAboutThem"), AboutTalk.Enabled);
             NpcDisposition.SharedEnabled = Get(() => settings.GetBool("Immersive", "SharedDisposition"), NpcDisposition.SharedEnabled);
             NpcDisposition.ShakeOnLoss = Get(() => settings.GetBool("Immersive", "OpinionShake"), NpcDisposition.ShakeOnLoss);
@@ -456,6 +460,7 @@ namespace ConversationMode
                 TickPortraitLook();   // v0.56.0
             }
             UpdateLookShift();
+            Vignette.Tick(activeWindow != null);   // v0.56.2
             HookTransitions();
             TickPrewarm();
             if (diagAt > 0f && Time.unscaledTime >= diagAt)

@@ -7,7 +7,9 @@
 //     looking (per second, not per action: wheel spam neither farms nor dodges it), at [Sum:LookCatchScale] of the
 //     normal catch chance (own numbers Zoom, LookSeconds; tone rows). Switching Upper -> Lower is one idle-strength check.
 //   - Zoom resets to fit on a new conversation and stays across topics. A bust (view moves up) resets it.
-// Settings: Immersive > PortraitLook (on), Window > LookZoomMax, Window > FlickSpeed, Window > FlickDistance.
+//   - v0.56.2: where the editor's Upper and Lower spots overlap, zooming into that part of the Upper portrait cuts to the
+//     Lower portrait at the same view ([Sum:LookSwitchZoom], [Sum:LookSwitchCover]); zooming out at fit on Lower cuts back.
+// Settings: Immersive > PortraitLook (on), Immersive > LookZoomSwitch (on), Window > LookZoomMax, Window > FlickSpeed, Window > FlickDistance.
 // The view change is one more transform on the camera projection (UpdateLookShift): no per-frame heavy work.
 
 using System;
@@ -21,6 +23,10 @@ namespace ConversationMode
     {
         public static bool PortraitLookOn = true;
         public static float LookZoomMax = 4f;
+        public static bool LookZoomSwitch = true;   // v0.56.2: Immersive > LookZoomSwitch
+        FocusRecord lookRec;          // this NPC's editor spots (SetupFocus)
+        float lookSpriteHW = 2f;      // sprite height / width
+        Rect lookPendingBox; bool lookPendingLower; float lookPendingUntil = -1f;
         Vector2 lookFlickDir = new Vector2(0f, -1f);   // screen direction Upper -> Lower (set in SetupFocus)
         public static float FlickSpeed = 2.0f;      // screen heights per second
         public static float FlickDistance = 0.12f;  // share of the screen height
@@ -87,6 +93,10 @@ namespace ConversationMode
 
             // ---- wheel zoom at the cursor ----
             float wheel = Input.mouseScrollDelta.y;
+            bool atFit = lookZ <= 1.0001f;
+            if (hover && Mathf.Abs(wheel) > 0.01f) lookPendingUntil = -1f;
+            else if (lookPendingUntil > now && !lookDrag) ShowSpriteBox(lookPendingLower, lookPendingBox);   // the new framing settles
+            if (hover && wheel < -0.01f && atFit && lower && TryZoomSwitch(false)) { lookActiveUntil = now + 1f; wheel = 0f; }
             if (hover && Mathf.Abs(wheel) > 0.01f)
             {
                 float zn = Mathf.Clamp(lookZ * Mathf.Pow(1.15f, wheel), 1f, Mathf.Max(1f, LookZoomMax));
@@ -98,6 +108,7 @@ namespace ConversationMode
                 if (zn <= 1.0001f) { lookOffX *= 0.5f; lookOffY *= 0.5f; }
                 ClampLook();
                 lookActiveUntil = now + 1f;
+                if (wheel > 0f && !lower) TryZoomSwitch(true);
             }
 
             // ---- drag pan / flick ----
@@ -152,6 +163,118 @@ namespace ConversationMode
             float scale = Web.Sum("LookCatchScale", c, 0f, 0.25f, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Zoom", lookZ }, { "LookSeconds", lookSeconds } }, null, CurTone());
             string line = LookRule(r => r.LookCheck(c, scale, "look"));
             if (line != null) SayLookLine(line);
+        }
+
+        // v0.56.2: the projection without the portrait-look zoom (screen-placed portraits are placed from it, so the
+        // zoom magnifies them like the world).
+        public static Matrix4x4 WithoutLook(Matrix4x4 pm)
+        {
+            ConversationModeMain m = Instance;
+            if (m == null || m.activeWindow == null || !m.LookTransformActive || m.lookZ < 0.001f) return pm;
+            for (int col = 0; col < 4; col++)
+            {
+                float w = pm[3, col];
+                pm[0, col] = (pm[0, col] - m.lookOffX * w) / m.lookZ;
+                pm[1, col] = (pm[1, col] - m.lookOffY * w) / m.lookZ;
+            }
+            return pm;
+        }
+
+        // ---- v0.56.2 (user): zoom switch where the Upper and Lower spots overlap on the sprite ----
+        // Sprite fractions: X 0..1 left to right, Y 0..1 top to bottom; a spot is a square Size sprite-heights tall.
+        Rect SpotBox(FocusSpot sp)
+        {
+            float sw = sp.Size * lookSpriteHW;
+            return Rect.MinMaxRect(sp.X - sw * 0.5f, sp.Y - sp.Size * 0.5f, sp.X + sw * 0.5f, sp.Y + sp.Size * 0.5f);
+        }
+
+        static float CoverOf(Rect a, Rect b)
+        {
+            float w = Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin);
+            float h = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
+            if (w <= 0f || h <= 0f || a.width <= 0f || a.height <= 0f) return 0f;
+            return w * h / (a.width * a.height);
+        }
+
+        // The part of the sprite the screen shows now (the portrait image maps onto its spot square).
+        bool VisibleSpriteBox(FocusSpot sp, out Rect box)
+        {
+            box = new Rect();
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null) return false;
+            Rect r = lay.PortraitScreenRect(), v = ViewRect();
+            if (r.width < 2f || r.height < 2f || v.width < 2f || v.height < 2f) return false;
+            float nx0 = (-1f - lookOffX) / lookZ, nx1 = (1f - lookOffX) / lookZ;
+            float ny0 = (-1f - lookOffY) / lookZ, ny1 = (1f - lookOffY) / lookZ;
+            float gx0 = v.x + (nx0 + 1f) * 0.5f * v.width, gx1 = v.x + (nx1 + 1f) * 0.5f * v.width;
+            float gyTop = v.y + (1f - ny1) * 0.5f * v.height, gyBot = v.y + (1f - ny0) * 0.5f * v.height;
+            float u0 = (gx0 - r.x) / r.width, u1 = (gx1 - r.x) / r.width;
+            float v0 = (gyTop - r.y) / r.height, v1 = (gyBot - r.y) / r.height;
+            float sw = sp.Size * lookSpriteHW;
+            box = Rect.MinMaxRect(sp.X + (u0 - 0.5f) * sw, sp.Y + (v0 - 0.5f) * sp.Size, sp.X + (u1 - 0.5f) * sw, sp.Y + (v1 - 0.5f) * sp.Size);
+            return true;
+        }
+
+        // Zoom/pan so the given sprite box fills the view on the spot now shown.
+        void ShowSpriteBox(bool lowerSpot, Rect box)
+        {
+            if (lookRec == null) return;
+            FocusSpot sp = lowerSpot ? lookRec.Lower : lookRec.Upper;
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null) return;
+            Rect r = lay.PortraitScreenRect(), v = ViewRect();
+            if (r.width < 2f || r.height < 2f || v.width < 2f || v.height < 2f || sp.Size <= 0f) return;
+            float sw = sp.Size * lookSpriteHW;
+            float u0 = (box.xMin - sp.X) / sw + 0.5f, u1 = (box.xMax - sp.X) / sw + 0.5f;
+            float v0 = (box.yMin - sp.Y) / sp.Size + 0.5f, v1 = (box.yMax - sp.Y) / sp.Size + 0.5f;
+            float gx0 = r.x + u0 * r.width, gx1 = r.x + u1 * r.width, gy0 = r.y + v0 * r.height, gy1 = r.y + v1 * r.height;
+            float nx0 = (gx0 - v.x) / v.width * 2f - 1f, nx1 = (gx1 - v.x) / v.width * 2f - 1f;
+            float nyTop = 1f - (gy0 - v.y) / v.height * 2f, nyBot = 1f - (gy1 - v.y) / v.height * 2f;
+            if (nyTop - nyBot < 1e-4f) return;
+            float z = Mathf.Clamp(2f / (nyTop - nyBot), 1f, Mathf.Max(1f, LookZoomMax));
+            lookZ = z;
+            lookOffX = -z * (nx0 + nx1) * 0.5f;
+            lookOffY = -z * (nyTop + nyBot) * 0.5f;
+            ClampLook();
+        }
+
+        bool TryZoomSwitch(bool toLower)
+        {
+            if (!LookZoomSwitch || lookRec == null || !lookRec.HasUpper || !lookRec.HasLower) return false;
+            SocialContext c = Social.Current;
+            if (toLower)
+            {
+                if (!SocialDp.Available || (c != null && Web.IsChild(c)) || !LowerArtForThisNpc()) return false;
+                float minZoom = c != null ? Web.Sum("LookSwitchZoom", c, 0f, 1.3f) : 1.3f;
+                if (lookZ < minZoom) return false;
+            }
+            Rect box;
+            if (!VisibleSpriteBox(toLower ? lookRec.Upper : lookRec.Lower, out box)) return false;
+            float need = c != null ? Web.Sum("LookSwitchCover", c, 0f, 0.85f) : 0.85f;
+            float cover = CoverOf(box, SpotBox(toLower ? lookRec.Lower : lookRec.Upper));
+            if (cover < need) return false;
+
+            Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (cover {1:0.00}).", toLower ? "Lower" : "Upper", cover));
+            SocialDp.SetLower(toLower);
+            ConversationLayout.PortraitIsLower = toLower;
+            Camera cam = zoomCamera != null ? zoomCamera : (GameManager.Instance != null ? GameManager.Instance.MainCamera : null);
+            if (cam != null && haveOriginalFov && SetupFocus(cam))
+            {
+                // A cut, not a move: the same part of the NPC stays on screen, only the picture changes.
+                cam.fieldOfView = fovTo;
+                fovT = 1f;
+                focusBlend = focusBlendFrom = focusBlendTo = 1f;
+            }
+            lookWasLower = toLower;
+            ShowSpriteBox(toLower, box);
+            lookPendingBox = box; lookPendingLower = toLower; lookPendingUntil = Time.unscaledTime + 0.35f;
+            if (toLower && c != null)
+            {
+                // Counts as looking down (same as a flick): told "eyes up" today = caught again at once.
+                string line = c.Npc != null && c.Npc.EyesUp ? LookRule(r => r.LookAgain(c)) : LookRule(r => r.IdleCheck(c));
+                if (line != null) SayLookLine(line);
+            }
+            return true;
         }
 
         static string LookRule(Func<EyesUpHere, string> f)
