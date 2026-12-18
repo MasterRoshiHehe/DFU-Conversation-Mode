@@ -186,7 +186,6 @@ namespace ConversationMode
             ConversationLayout.CategoriesLeft = Get(() => settings.GetBool("Window", "CategoriesLeft"), ConversationLayout.CategoriesLeft);
             ConversationLayout.ShortTopics = Get(() => settings.GetBool("Window", "ShortTopics"), ConversationLayout.ShortTopics);
             ConversationLayout.SmartTopics = Get(() => settings.GetBool("Window", "SmartTopicList"), ConversationLayout.SmartTopics);
-            ConversationLayout.RememberCategory = Get(() => settings.GetBool("Window", "RememberCategory"), ConversationLayout.RememberCategory);
             ConversationLayout.TopicRelevance = Get(() => settings.GetBool("Window", "TopicRelevance"), ConversationLayout.TopicRelevance);
             noStreetPortraits = Get(() => settings.GetBool("Window", "NoStreetPortraits"), noStreetPortraits);
             DpMood.Enabled = Get(() => settings.GetBool("Mood", "DialogueMood"), DpMood.Enabled);

@@ -421,8 +421,12 @@ True = Temple!
 True = GuildGroup!
 True = Children!
 True = ArchLewd
+# v0.54.4 (user met a first-person Khajiit): a Khajiit's own race lines always win when the section exists (no 70%
+# roll), unless an exposed-portrait lewd step came first. Lines without a Khajiit section are put into "this one"
+# speech by the code (Immersive > KhajiitSpeech).
+NpcRace:Khajiit = ArchRace!
+NpcRace:Khajiit = Race!
 True = ArchRace
-NpcRace:Khajiit = Race
 NpcRace:Argonian = Race
 True = Arch
 # v0.52.0 TONE RULE: "<kind>:Tone:<Polite|Normal|Blunt>" lines (answers that notice how the player said it).

@@ -2,6 +2,14 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.54.4 (2026-12-18)
+- Fix: buying food and drink at the tavern did nothing. A list answered in the conversation was never set up by the game, so picking an item never reached the tavern; windows are now set up before they are answered.
+- Fix: Order Service's armourer order list and its "Sound good?" box stayed vanilla. When a service closes the conversation itself, its next list/box is now answered in a reopened conversation.
+- Khajiit NPCs: every NPC line still in the first person (our lines without a Khajiit variant, vanilla answers, quest text) is put into "this one" speech; each converted line is logged once. Race:Khajiit lines now always win when a section exists (Web.txt [List:LineVariants]).
+
+## 0.54.3 (2026-12-18)
+- Every conversation starts at the main menu, even when re-entering with the same NPC (RememberCategory setting removed).
+
 ## 0.54.2 (2026-12-18)
 - Fix: opening the room-rent step on Heart's Day popped up the game's "room is free" box; the free night now reads without "at 0 gold".
 

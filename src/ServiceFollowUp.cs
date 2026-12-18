@@ -339,6 +339,7 @@ namespace ConversationMode
             inPlaceRun = true;
             try
             {
+                EnsureSetup(popup);   // v0.54.4
                 if (entry.FromMenu) hudSeenAt = Time.realtimeSinceStartup;
                 if (entry.Run != null) entry.Run();
                 else if (entry.Button != null) entry.Button.TriggerMouseClick();
@@ -352,8 +353,11 @@ namespace ConversationMode
             if (ti < 0)
             {
                 // The handler closed the conversation itself: whatever it opened is shown as it is.
-                Debug.Log(LogTag + "Service '" + entry.Label + "' closed the conversation itself.");
+                Debug.Log(LogTag + "Service '" + entry.Label + "' closed the conversation itself; its next window is answered in a reopened conversation.");
                 ClearService(false);
+                // v0.54.4 (user: Order Service's armourer list + "Sound good?" box stayed vanilla): a service that pops the
+                // talk itself still gets its next list / box / amount answered in the conversation (it reopens).
+                if (!entry.Quest) BeginFollowUp(popup, entry);
                 return true;
             }
             IUserInterfaceWindow next = null;
@@ -408,6 +412,26 @@ namespace ConversationMode
             else
                 BackToBaseServices();
             return true;
+        }
+
+        // v0.54.4 (user: "buying food and drinks from the innkeeper doesn't work"): a window answered in the conversation
+        // is never drawn, so the game never ran its Setup(). A list picker only wires its list to OnItemPicked in Setup,
+        // so picking "Ale" did nothing (no gold, no health). The window is set up first, the way the game would.
+        static MethodInfo setupMethod;
+        static FieldInfo isSetupField;
+        static void EnsureSetup(DaggerfallPopupWindow w)
+        {
+            if (w == null || w.IsSetup) return;
+            try
+            {
+                if (setupMethod == null) setupMethod = typeof(DaggerfallBaseWindow).GetMethod("Setup", BindingFlags.Instance | BindingFlags.NonPublic);
+                if (isSetupField == null) isSetupField = typeof(DaggerfallBaseWindow).GetField("isSetup", BindingFlags.Instance | BindingFlags.NonPublic);
+                if (setupMethod == null || isSetupField == null) return;
+                setupMethod.Invoke(w, null);   // virtual: runs the window's own Setup
+                isSetupField.SetValue(w, true);
+                Debug.Log(LogTag + "Service: set up " + w.GetType().Name + " before answering it in the conversation.");
+            }
+            catch (Exception ex) { Debug.LogWarning(LogTag + "Service: setting up " + w.GetType().Name + " failed: " + (ex.InnerException ?? ex).Message); }
         }
 
         // The chain is over: the NPC's own services come back (if its popup still lives under the talk).

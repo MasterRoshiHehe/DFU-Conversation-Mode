@@ -1213,6 +1213,42 @@ namespace ConversationMode
         {
             return KhajiitPlayer() ? KhajiitSpeech.Convert(text, continuation) : text;
         }
+        // v0.54.4 (user: "I spoke to a khajiit that spoke in first person"): every NPC line a Khajiit says (ours, the
+        // writer's fallbacks without a Race:Khajiit variant, vanilla answers and quest text) is put into "this one"
+        // speech when it still has I / me / my. Same rules and setting as the player side (Immersive > KhajiitSpeech).
+        // Each converted line is logged once, so the writer can see which lines still lack a Khajiit variant.
+        int khNpc = -1;
+        readonly Dictionary<ListBox.ListItem, string> khSeen = new Dictionary<ListBox.ListItem, string>();
+        static readonly HashSet<string> khLogged = new HashSet<string>();
+        bool KhajiitNpc()
+        {
+            if (khNpc < 0)
+            {
+                string r = null;
+                try { if (TalkManager.Instance != null) r = Archetypes.RaceKey(TalkManager.Instance); } catch { }
+                khNpc = KhajiitSpeechOn && r == "Khajiit" ? 1 : 0;
+            }
+            return khNpc == 1;
+        }
+        string KhajiitNpcText(string text)
+        {
+            if (string.IsNullOrEmpty(text) || !KhajiitNpc()) return text;
+            try { return KhajiitSpeech.Convert(text, false); } catch { return text; }
+        }
+        void KhajiitNpcItem(ListBox.ListItem item)
+        {
+            if (!KhajiitNpc() || item.textLabel == null) return;
+            string t = item.textLabel.Text;
+            string seen;
+            if (string.IsNullOrEmpty(t) || (khSeen.TryGetValue(item, out seen) && seen == t)) return;
+            string k = KhajiitNpcText(t);
+            khSeen[item] = k;
+            if (k == t) return;
+            item.textLabel.Text = k;
+            if (khLogged.Add(t) && khLogged.Count <= 300)
+                Debug.Log("[ConversationMode] Khajiit voice: first-person line put into Khajiit speech: \"" + t + "\"");
+        }
+
         string Kh(Row r, string text)
         {
             if (r == null || r.kind == 0 || r.kind == 2 || string.IsNullOrEmpty(text)) return text;
@@ -1358,6 +1394,7 @@ namespace ConversationMode
         public void OnConversationStart()
         {
             orgOpen = false; orgGroup = null;
+            khNpc = -1; khSeen.Clear();   // v0.54.4
             lastRefreshReal = -1f;
             newThisTalk.Clear();
             baselined.Clear();
@@ -1370,8 +1407,16 @@ namespace ConversationMode
             askedSinceNav = false;
             pathCat = null;
             pathGroup = null;
-            reopenPending = RememberCategory;
+            // v0.54.3 (user): every conversation starts at the main menu, even with the same NPC again: no remembered
+            // category, no open response step, no tone lock left over.
+            reopenPending = false;
+            reopenCategory = null;
             reopenFrames = 0;
+            responseRows = null;
+            respHeader = null;
+            respBack = null;
+            ResponseToneLock = false;
+            OfferToneLock = false;
             ToneFeedback.Reset();
             feedbackStart = -100f;
             feedbackText = null;
@@ -2448,7 +2493,7 @@ namespace ConversationMode
         // ---------------- Ask category + remembered category (v0.36.1, menu step 2) ----------------
         // Ask holds the questions about the NPC (Expanded Talk); it uses the window's Talk list underneath, with the
         // topic rows hidden. The last category used with an NPC type (social group + guild) is reopened next time.
-        public static bool RememberCategory = true;   // Window > RememberCategory
+        public static bool RememberCategory = false;   // v0.54.3: removed (user: always start at the main menu); setting no longer read
         bool askMode;
         string reopenCategory;
         bool reopenPending;
@@ -3075,7 +3120,8 @@ namespace ConversationMode
                 ListBox.ListItem item = replies.GetItem(i);
                 if (item == null || item.textLabel == null || item.textColor == DaggerfallUI.DaggerfallQuestionTextColor)
                     continue;
-                if (item.textLabel.Text != (customGreeting ? RefusalLines.LastGreeting : RefusalLines.LastLine))
+                string said = customGreeting ? RefusalLines.LastGreeting : RefusalLines.LastLine;
+                if (item.textLabel.Text != said && item.textLabel.Text != KhajiitNpcText(said))
                     return;
                 string line = customGreeting
                     ? RefusalLines.PickGreeting(TalkManager.Instance, RefusalLines.LastGreetingMood, true)
@@ -3100,6 +3146,8 @@ namespace ConversationMode
                 // The subtitle is what the NPC said last (player lines are not subtitled).
                 if (item.textColor != DaggerfallUI.DaggerfallQuestionTextColor)
                 {
+                    KhajiitNpcItem(item);   // v0.54.4
+
                     text = item.textLabel.Text ?? "";
                     lastNpcIndex = i;
                 }

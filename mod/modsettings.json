@@ -187,13 +187,6 @@
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
-                    "Name": "RememberCategory",
-                    "Description": "The topic category you used last with a kind of NPC (guards, merchants, a guild...) opens by itself the next time you talk to one."
-                },
-                {
-                    "$version": "v1",
-                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
-                    "Value": true,
                     "Name": "TopicRelevance",
                     "Description": "Topics are ordered by what this person would know about: a priest lists their own temple and its kin first, a guild member their guild. Topics they turned out to know nothing about disappear once asked."
                 },
