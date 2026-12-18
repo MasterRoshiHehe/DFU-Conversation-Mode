@@ -315,6 +315,7 @@ namespace ConversationMode
             Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (fit {1:0.00}), smooth transition.", toLower ? "Lower" : "Upper", cover));
             QueueLookDiag();
             SocialDp.SetLower(toLower);
+            { ConversationLayout lyE = CurrentLayout(); if (lyE != null) lyE.ResetEdges(); }   // v0.58.5 (user: Upper stuck at the Lower zoom): each picture is fitted afresh
             ConversationLayout.PortraitIsLower = toLower;
             Camera cam = zoomCamera != null ? zoomCamera : (GameManager.Instance != null ? GameManager.Instance.MainCamera : null);
             if (cam != null && haveOriginalFov && SetupFocus(cam))

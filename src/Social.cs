@@ -1113,6 +1113,7 @@ namespace ConversationMode
         public void LookBackUp()
         {
             if (activeWindow == null) return;
+            { ConversationLayout lyE = CurrentLayout(); if (lyE != null) lyE.ResetEdges(); }   // v0.58.5: the Upper picture gets its own fit (Lower's solid edges kept it at Fill screen)
             SocialDp.SetLower(false);
             ConversationLayout.PortraitIsLower = false;
             forceUpperSpot = false;

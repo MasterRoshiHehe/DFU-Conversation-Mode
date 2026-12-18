@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.5 (2026-12-18)
+- Back on Upper (flick up or zoom out), the Upper portrait is fitted afresh: the Lower picture's solid-edge Fill-screen size no longer sticks to it.
+
 ## 0.58.4 (2026-12-18)
 - Vignette redrawn as a command buffer on the main camera (before transparents), so it sits under the portraits and actually shows.
 - Zoom switch to Lower: most of the view inside the Lower spot + zoomed to about its scale ([Sum:LookSwitchSize]); switch back by zooming out needs 0.5 cover (was 0.85).
