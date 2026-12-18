@@ -615,7 +615,8 @@ namespace ConversationMode
                 h.Pct = pct;
                 h.Amount = Mathf.Max(1, Mathf.RoundToInt(p.MaxHealth * pct));
                 if (h.Punch && UnityEngine.Random.value < Web.Sum("PunchWinds", c, 0f, 0.3f))   // Web.txt [Sum:PunchWinds]
-                    h.Fatigue = UnityEngine.Random.Range(2, 6);
+                    h.Fatigue = Mathf.RoundToInt(Web.Sum("PunchWindAmount", c, 0f, UnityEngine.Random.Range(2, 6),   // v0.55.2
+                        new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Roll", UnityEngine.Random.value } }));
             }
             PendingHit = h;
             Debug.Log(string.Format("[ConversationMode] Consequences: {0} rolled ({1}), played in sequence.", h.Punch ? "punch" : "slap", h.Dodged ? "dodge" : h.Amount + " HP"));

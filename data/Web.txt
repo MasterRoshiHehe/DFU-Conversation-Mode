@@ -875,13 +875,31 @@ Min = 0.02
 Max = 0.4
 
 # The share of max health a blow takes. Own numbers: Roll (0..1), Punch (1 = a punch), Ruthless.
+# v0.55.2 (user): a slap tops out at 20% of max health; a punch is weighed against the player ([Sum:PunchSoak]: worn
+# armour, Endurance, level, Hand-to-Hand) and can go much higher, up to half of max health. Nothing is ever lethal (the
+# code always leaves 1 HP, and nobody strikes a player under [Sum:HurtFloor]).
 [Sum:HitShare]
-Punch >= 1 = (0.05 + 0.07*Roll) * (1 + 0.15*Ruthless) * Sum:HitDamage
-Punch < 1 = (0.02 + 0.04*Roll) * (1 + 0.15*Ruthless) * Sum:HitDamage
+Punch >= 1 = min(0.50, (0.08 + 0.12*Roll) * (1 + 0.15*Ruthless) * Sum:HitDamage * Sum:PunchSoak)
+Punch < 1 = min(0.20, (0.02 + 0.05*Roll) * (1 + 0.15*Ruthless) * Sum:HitDamage)
 
-# A punch also winds the player (2..5 stamina).
+# How much of a punch the player takes (1 = all). Armour: 0 naked/clothes, 3 leather, 9 steel, 21 daedric (ARMOR).
+[Sum:PunchSoak]
+Base = 1
+True = -ARMOR/30
+True = -(END - 50)/200
+True = -(LEVEL - 1)/60
+True = -(HandToHand - 30)/300
+Min = 0.25
+Max = 1.4
+
+# A punch winds the player (this chance), for [Sum:PunchWindAmount] stamina (own number Roll 0..1).
 [Sum:PunchWinds]
-True = 0.3
+True = 0.6
+
+[Sum:PunchWindAmount]
+True = round((4 + 8*Roll) * Sum:NpcStrength/50 * Sum:PunchSoak)
+Min = 2
+Max = 25
 
 # A fee or fine. Own numbers: ProfileFee (RetaliationTable.txt), Roll (0..1).
 [Sum:FeeAmount]

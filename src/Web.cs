@@ -217,7 +217,7 @@ namespace ConversationMode
         static readonly HashSet<string> KnownNumbers = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "STR", "INT", "WIL", "AGI", "END", "PER", "SPD", "LUC", "LEVEL", "GOLD", "FATIGUE", "HEALTH", "DISPOSITION", "OPINION",
-            "SEVERITY", "BUSTED", "DISMISSED", "TIMESMET", "FEAR", "CLASSRESPECT", "RANK", "TRIES",
+            "SEVERITY", "BUSTED", "DISMISSED", "ARMOR", "TIMESMET", "FEAR", "CLASSRESPECT", "RANK", "TRIES",
             // v0.42.0
             "BESTWEAPON", "BESTFIGHT", "BESTMAGIC", "BESTRANK", "ETIQUETTEMOD", "STREETWISEMOD", "APOLOGYTRIES", "SMOOTHTRIES",
             // v0.46.0
@@ -438,6 +438,14 @@ namespace ConversationMode
                 case "SPD": return p.Stats.LiveSpeed;
                 case "LUC": return p.Stats.LiveLuck;
                 case "LEVEL": return p.Level;
+                case "ARMOR":   // v0.55.2: the player's worn armour, averaged over the body: 0 naked/clothes, 3 leather, 9 steel, 21 daedric
+                    {
+                        sbyte[] av = p.ArmorValues;
+                        if (av == null || av.Length == 0) return 0f;
+                        float sum = 0f;
+                        foreach (sbyte a in av) sum += Mathf.Max(0, 100 - a) / 5f;
+                        return sum / av.Length;
+                    }
                 case "GOLD": return p.GoldPieces;
                 case "FATIGUE": return p.MaxFatigue > 0 ? 100f * p.CurrentFatigue / p.MaxFatigue : 100f;
                 case "HEALTH": return p.MaxHealth > 0 ? 100f * p.CurrentHealth / p.MaxHealth : 100f;

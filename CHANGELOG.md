@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.55.2 (2026-12-18)
+- Hits retuned (user): slaps 2-7% of max health x strength x ruthlessness, capped at 20%. Punches 8-20% x strength x ruthlessness x [Sum:PunchSoak] (player armour via new web number ARMOR, Endurance, level, Hand-to-Hand), capped at 50%; still never lethal. Punches wind the player 60% of the time for 2-25 stamina ([Sum:PunchWindAmount]).
+
 ## 0.55.1 (2026-12-18)
 - Fix: Apologize was offered after a plain brush-off greeting. An apology now needs a player cause (Web.txt [Group:PlayerCause]): caught staring, hit or fined for it, dismissed, silent treatment, a refused question's plea, or an earlier bust/dismissal by this NPC.
 
