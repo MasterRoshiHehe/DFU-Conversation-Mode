@@ -3430,7 +3430,8 @@ Up here, please.
 Ha! A gallant admirer, %sir knight!
 Cheeky! What brings you?
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Greet:Angry:Race:Ohmes]
 What does the walker want?
 Khajiit is busy. Speak fast.
@@ -3442,6 +3443,8 @@ Khajiit has little time for you.
 Talk, and then go.
 Yes, yes. What?
 This one's tail twitches. Speak quickly.
+This one's ears caught you coming. What now?
+Do not stare at the ears. Speak.
 
 [Greet:Neutral:Race:Ohmes]
 Greetings, walker.
@@ -3454,6 +3457,8 @@ Khajiit has a moment.
 Well met.
 What brings you to this one?
 Yes? Khajiit is here.
+This one's ears heard your step. Hello.
+Yes, the ears are real. What do you need?
 
 [Greet:Happy:Race:Ohmes]
 Ah, friend! Khajiit is pleased to see you!
@@ -3466,27 +3471,8 @@ The moons smile on this meeting!
 Khajiit purrs at the sight of you!
 Welcome, friend of Khajiit.
 Ah, good friend. Speak, I listen.
-
-[Greet:Angry:Player:Race:Ohmes]
-A Khajiit. Watch my purse.
-Speak, cat. Quickly.
-Hmph. Elsweyr sends another.
-What is it, furball?
-Talk fast, Khajiit.
-
-[Greet:Neutral:Player:Race:Ohmes]
-Well met, Khajiit.
-Greetings, child of Elsweyr.
-Hello, Khajiit.
-Ah, a Khajiit. What brings you?
-Welcome, traveller of the sands.
-
-[Greet:Happy:Player:Race:Ohmes]
-A Khajiit friend! Welcome!
-Ah, Elsweyr's finest!
-Friend! Bright moons to you!
-Welcome, Khajiit! Good to see you.
-Ha! A cat I like!
+This one's ears perked up when you came! Hello!
+Ah, a visitor! This one's tail is glad of it.
 
 [Greet:Angry:Lower:Race:Ohmes]
 Eyes up, walker! What?
@@ -3511,16 +3497,3 @@ Ha! Eyes up, charmer.
 Khajiit likes this one. What is it?
 Cheeky walker! Speak.
 This one is flattered. What do you need?
-
-[Greet:Angry:Lower:Player:Race:Ohmes]
-Keep those slitted eyes up, cat. What?
-Eyes up. What do you want?
-
-[Greet:Neutral:Lower:Player:Race:Ohmes]
-Eyes up, Khajiit. Speak.
-Ahem. My face is up here.
-
-[Greet:Happy:Lower:Player:Race:Ohmes]
-Ha! A purring admirer! Cheeky cat!
-Like what you see? Eyes up, cheeky.
-

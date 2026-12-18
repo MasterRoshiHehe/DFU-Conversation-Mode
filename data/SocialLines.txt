@@ -771,7 +771,8 @@ You tried. I'll give you that.
 I'm the same as before.
 Neither warmer nor colder.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Gift:Liked:Race:Ohmes]
 Ahh, a fine gift. Khajiit remembers kindness.
 
@@ -780,4 +781,3 @@ Mm. Khajiit does like the attention.
 
 [Recognize:Friend:Race:Ohmes]
 Friend returns! Khajiit is pleased.
-

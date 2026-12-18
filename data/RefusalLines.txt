@@ -2907,18 +2907,7 @@ One more look and I cut you down!
 {eject}Begone, lecher, or die on my blade!
 Guards! This knave ogles a knight of the realm!
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
-[Race:Ohmes]
-This one has nothing to say to you.
-Khajiit does not like the look of you, friend. Walk away.
-You have no moon sugar? Then you have no conversation either.
-The moons are not in your favour today. Go.
-This one has heard enough promises from walkers like you.
-{eject}Your tail would twitch too, if you could see yourself. Leave.
-Khajiit is busy. Very busy. Too busy for you.
-The caravans would not trade with you. Neither will this one.
-Go away, before this one's claws grow impatient.
-May your road lead you elsewhere, warm sands and all that.
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
 
 [Press1:Race:Ohmes]
 Khajiit already said no. Twice is rude.
@@ -2966,16 +2955,3 @@ One more look and this one takes your eyes as payment!
 [Press4:Lower:Race:Ohmes]
 Guards! This lecher will not stop staring at Khajiit!
 Go, before this one makes ribbons of your face!
-
-[Player:Race:Ohmes]
-No talking to cats, not today.
-Keep your claws and your moon-sugar to yourself, Khajiit.
-I know your kind. Hands where I can see them.
-Back to Elsweyr with you, furball.
-A Khajiit with questions usually has a thief's reasons.
-
-[Lower:Player:Race:Ohmes]
-Stop leering at me, you mangy cat!
-Is the cat in heat? Eyes up!
-Keep those slitted eyes up, Khajiit!
-

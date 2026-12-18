@@ -2092,7 +2092,8 @@ Hello. Ask, and learn.
 Ah, a clever friend!
 Welcome! Ask anything!
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Greet:Angry:Arch:Caregiver:Race:Ohmes]
 Foolish one, you are hurt again? What?
 Khajiit scolds you. Now speak.
@@ -2235,4 +2236,3 @@ Every grain of sand holds a story. What is yours?
 [Greet:Happy:Arch:Sage:Race:Ohmes]
 Ah, a thinking friend. Khajiit welcomes you.
 Wise one! Ask this one anything.
-

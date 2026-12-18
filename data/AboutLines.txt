@@ -1622,7 +1622,30 @@ Member, happily.
 Yes, plainly.
 That I am.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
+[About:Race:Ohmes:Angry]
+Khajiit. Can you not see this?
+Khajiit is Khajiit. What more is there?
+Khajiit, as you see. Do not stare.
+Khajiit. Ohmes, if you must know. Stop staring at the ears.
+Khajiit, with ears and tail. Satisfied?
+This one is Ohmes. Khajiit all the same. Next question.
+
+[About:Race:Ohmes:Neutral]
+Khajiit are the cat-folk of Elsweyr.
+Khajiit. Of Elsweyr, where the moons dance.
+This one is Khajiit, of the Ohmes. Ears and tail, as you see.
+Khajiit of Elsweyr. Ohmes, born under the moons.
+Ohmes. Khajiit, though some outlanders do not believe it until they see the tail.
+
+[About:Race:Ohmes:Happy]
+Khajiit, and happy to say so! The moons guide us!
+This one is Khajiit! Walk in warmth, friend!
+Khajiit, friend! Ohmes, ears and tail and all!
+This one is Ohmes, a child of the moons. Khajiit through and through!
+Khajiit! The ears give it away, yes?
+
 [About:Opinion:Angry:Race:Ohmes]
 %target folk? Do not make me say more.
 
@@ -1631,4 +1654,3 @@ The %target? Plenty of good among them. Plenty of mischief too.
 
 [About:Opinion:Happy:Race:Ohmes]
 The %target? Delightful company, this one believes!
-

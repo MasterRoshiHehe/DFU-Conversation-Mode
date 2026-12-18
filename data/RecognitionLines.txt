@@ -8812,7 +8812,8 @@ Splendid. There you are, after all this time! Hello.
 Ah! I was starting to think I'd never see you again.
 Indeed! I was starting to think I'd never see you again.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Recognize:Seen:Angry:Race:Ohmes]
 This one has seen you before. This one did not like it.
 Hmm. This one knows that scent, and is not pleased.
@@ -8848,4 +8849,3 @@ Again you visit this one. What is it?
 [Recognize:Regular:Happy:Race:Ohmes]
 This one's favourite visitor returns!
 Always good to see you. This one is happy.
-

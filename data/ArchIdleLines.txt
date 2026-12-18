@@ -3686,7 +3686,8 @@ Ask your question, please.
 Silence teaches nothing.
 I could recite three tales in this time.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Idle:1:Arch:Caregiver:Race:Ohmes]
 Is friend sick?
 Khajiit worries.
@@ -3829,4 +3830,3 @@ Khajiit grows weary.
 [Idle:3:Arch:Sage:Race:Ohmes]
 Silence teaches nothing.
 Speak, or learn nothing.
-

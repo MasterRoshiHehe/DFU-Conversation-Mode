@@ -2057,7 +2057,8 @@ Dismissed, outsider.
 The Spinner says no.
 Some stories aren't for you.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Arch:Caregiver:Race:Ohmes]
 Go rest, friend. Khajiit cannot talk.
 This one worries, but cannot help today.
@@ -2104,4 +2105,3 @@ This one decides. No.
 [Arch:Sage:Race:Ohmes]
 Khajiit has thought about it. No.
 Wisdom says silence. Khajiit listens.
-

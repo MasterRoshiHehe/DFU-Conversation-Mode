@@ -53147,7 +53147,8 @@ Pay %gold for that.
 Fine is %gold.
 Pay %gold.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Retry:Accept:Angry:Race:Ohmes]
 Fine. This one will answer, but only that.
 You are a stubborn one. This one tells you.
@@ -53187,4 +53188,3 @@ Khajiit does not give a show for free. %gold.
 The law says %gold. This one will have it.
 %gold, by the guard's word. This one is waiting.
 This one fines you %gold. Pay.
-

@@ -2023,7 +2023,8 @@ I'm more than a body to look at.
 Enough. My intellect is up here.
 Look up and ask something worthwhile.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Idle:1:Race:Ohmes]
 Khajiit is listening, friend.
 You wish to say something?
@@ -2041,4 +2042,3 @@ Khajiit has waited long enough.
 This one has no more patience for silence.
 Speak, or Khajiit will find better company.
 Enough. Khajiit is done waiting.
-

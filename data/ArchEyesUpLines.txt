@@ -6345,99 +6345,147 @@ Hm. Unexpected.
 Leave me.
 Next time, the ending.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Tolerated:Arch:Caregiver:Race:Ohmes]
 Look, friend. Khajiit does not mind.
 Hm. Curious one. Fine.
+Look, then. This one's tail does not mind an audience.
+The ears are real, yes. Look all you like.
 
 [Busted:Arch:Caregiver:Race:Ohmes]
 Up, friend. Manners.
 Eyes up. Khajiit worries about your manners.
+Eyes up, past the tail, to this one's face.
+This one's ears heard exactly where your eyes went.
 
 [Tolerated:Arch:Creator:Race:Ohmes]
 Look. This one is a work of art.
+Look, then. This one's tail does not mind an audience.
+The ears are real, yes. Look all you like.
 
 [Busted:Arch:Creator:Race:Ohmes]
 Up. Khajiit's face is the masterpiece.
 Eyes up, friend. Admire the right part.
+Eyes up, past the tail, to this one's face.
+This one's ears heard exactly where your eyes went.
 
 [Tolerated:Arch:Everyman:Race:Ohmes]
 Look, friend. Everyone stares at Khajiit.
 Hm. Fine. Look.
+Look, then. This one's tail does not mind an audience.
+The ears are real, yes. Look all you like.
 
 [Busted:Arch:Everyman:Race:Ohmes]
 Eyes up, friend. Khajiit is here.
 Khajiit's face is up here, friend.
+Eyes up, past the tail, to this one's face.
+This one's ears heard exactly where your eyes went.
 
 [Tolerated:Arch:Explorer:Race:Ohmes]
 Curious friend. Look, then.
 Wandering eyes, like a wandering cat.
+This one sees you admiring the tail. It is a good tail.
+Curious about the legs? This one walks well on them.
 
 [Busted:Arch:Explorer:Race:Ohmes]
 Up, wanderer. That road is closed.
 Eyes up. Khajiit's face is the destination.
+The tail is not for staring at. Up.
+Those are this one's legs, not a sideshow. Eyes up.
 
 [Tolerated:Arch:Hero:Race:Ohmes]
 Khajiit is strong. Admire, then.
 Look, if you are brave enough.
+This one sees you admiring the tail. It is a good tail.
+Curious about the legs? This one walks well on them.
 
 [Busted:Arch:Hero:Race:Ohmes]
 Face this one, brave one.
 Up. The brave look Khajiit in the eye.
+The tail is not for staring at. Up.
+Those are this one's legs, not a sideshow. Eyes up.
 
 [Tolerated:Arch:Innocent:Race:Ohmes]
 Khajiit does not mind. Look, friend.
 This one is used to curious eyes.
+Look, then. This one's tail does not mind an audience.
+The ears are real, yes. Look all you like.
 
 [Busted:Arch:Innocent:Race:Ohmes]
 Please, friend. This one's face is up here.
 Up, please. Khajiit is shy.
+Eyes up, past the tail, to this one's face.
+This one's ears heard exactly where your eyes went.
 
 [Tolerated:Arch:Jester:Race:Ohmes]
 Ha! Khajiit sees you looking.
 Look, look. Khajiit is funny all over.
+This one sees you admiring the tail. It is a good tail.
+Curious about the legs? This one walks well on them.
 
 [Busted:Arch:Jester:Race:Ohmes]
 Ha! Caught. Up, fool.
 Eyes up. The joke is in the face.
+The tail is not for staring at. Up.
+Those are this one's legs, not a sideshow. Eyes up.
 
 [Tolerated:Arch:Lover:Race:Ohmes]
 Mmm. Khajiit likes your eyes.
 Look, pretty one. This one purrs.
+This one sees you admiring the tail. It is a good tail.
+Curious about the legs? This one walks well on them.
 
 [Busted:Arch:Lover:Race:Ohmes]
 Up, sweet one. Khajiit's eyes are here.
 Eyes up, pretty one. Khajiit is talking.
+The tail is not for staring at. Up.
+Those are this one's legs, not a sideshow. Eyes up.
 
 [Tolerated:Arch:Magician:Race:Ohmes]
 The moons allow it. Look.
 Ah, curious one. Fate sees you.
+Look, then. This one's tail does not mind an audience.
+The ears are real, yes. Look all you like.
 
 [Busted:Arch:Magician:Race:Ohmes]
 Up. The moons frown on that look.
 Eyes up. The Lattice is watching.
+Eyes up, past the tail, to this one's face.
+This one's ears heard exactly where your eyes went.
 
 [Tolerated:Arch:Outlaw:Race:Ohmes]
 Khajiit sees you looking. Khajiit sees everything.
 Bold one. This one likes bold.
+This one sees you admiring the tail. It is a good tail.
+Curious about the legs? This one walks well on them.
 
 [Busted:Arch:Outlaw:Race:Ohmes]
 Up, thief. Khajiit knows that look.
 Eyes up, or Khajiit takes them as payment.
+The tail is not for staring at. Up.
+Those are this one's legs, not a sideshow. Eyes up.
 
 [Tolerated:Arch:Ruler:Race:Ohmes]
 Khajiit permits your eyes. Briefly.
 Look, and be grateful.
+Look, then. This one's tail does not mind an audience.
+The ears are real, yes. Look all you like.
 
 [Busted:Arch:Ruler:Race:Ohmes]
 Eyes up. Now.
 Up. Khajiit is not to be ogled.
+Eyes up, past the tail, to this one's face.
+This one's ears heard exactly where your eyes went.
 
 [Tolerated:Arch:Sage:Race:Ohmes]
 Curiosity is natural. Look.
 Khajiit understands. Look, then.
+This one sees you admiring the tail. It is a good tail.
+Curious about the legs? This one walks well on them.
 
 [Busted:Arch:Sage:Race:Ohmes]
 Up. Think, do not stare.
 Eyes up. Wisdom is up here.
-
+The tail is not for staring at. Up.
+Those are this one's legs, not a sideshow. Eyes up.

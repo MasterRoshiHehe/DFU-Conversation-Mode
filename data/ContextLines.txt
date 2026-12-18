@@ -5116,7 +5116,8 @@ Blunt and insulting. Pay.
 That mouth just raised your debt.
 Watch your tone, and pay.
 
-# ===== v0.54.0 Race:Ohmes (auto copy of the Race:Khajiit sections without fur/whisker/muzzle/mane/paw lines; writer to replace) =====
+# ===== v0.54.0 Race:Ohmes sections (writer): REPLACE the auto copy. Khajiit speech, Ohmes looks (ears, tail, cat legs and feet, fangs; no fur, muzzle, whiskers, paws) =====
+
 [Apology:Accept:Peek:Race:Ohmes]
 Hm. This one accepts. Look, then. This one does not mind.
 Khajiit forgives. Easily, this time. Khajiit allows the looking.
@@ -5413,4 +5414,3 @@ Khajiit gives it back. Happy now?
 Here. This one is not foolish.
 Take your coin. This one yields.
 Gold back. Khajiit backs away.
-
