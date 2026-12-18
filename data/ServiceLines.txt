@@ -9416,3 +9416,23 @@ Such a rough way to ask. Nothing today.
 I'll forgive the tone, but I won't serve you today.
 Sweeter words tomorrow, and we'll see. Not today.
 Tsk. No service today, rude one.
+
+# ===== [Service:Pick:Item:<Tone>] (branch): continues "I'd like..." (Service:Pick:Lead) =====
+# %item = cleaned label, %price = " for 2 gold" WITH its leading space and "for", or empty when free.
+[Service:Pick:Item:Polite]
+the %item%price, if you please.
+the %item%price, please.
+the %item%price, if that's no trouble.
+the %item%price, thank you kindly.
+
+[Service:Pick:Item:Normal]
+the %item%price, please.
+the %item%price.
+the %item%price, if that's all right.
+the %item%price, thanks.
+
+[Service:Pick:Item:Blunt]
+the %item%price.
+the %item%price, and quickly.
+the %item%price, that's all.
+the %item%price, now.

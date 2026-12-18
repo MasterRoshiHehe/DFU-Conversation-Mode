@@ -55,3 +55,12 @@ known-good v0.51.3; merge only after a test run. No release tags from this branc
   or the mod itself over 15 ms) is written to Player.log with the mod's step times ("Slow frame ..."). Nothing is
   written on smooth frames, so it costs nothing in normal play. Purpose: measure where open/close time goes before
   moving per-NPC work to doors/transitions (user mantra: no save bloat, no lag).
+
+## 0.53.2 (untested)
+- **PLAYER-DIALOGUE-RULES.md** (user baseline, 2026-12-18) added to docs/ and as DEV-RULES item 0.
+- **Service item pickers follow rule 2.4.** The final row is a written line with the item in it
+  ([Service:Pick:Item:<Tone>], writer: "the %item%price, please.") instead of the bare label. Samples:
+  "I'd be grateful for the ale for 2 gold, if you please." / "I'll take the room for 1 day for 10 gold, please." /
+  "Get me the short blades, now."
+- **Rule 2.3 fix (writer):** the 36 old [Row:Apologize|ApologizeAgain|LetGo:...] sections in ContextLines.txt had two
+  sentences per row; rewritten (Apologize rows are leads ending ",...", LetGo rows one sentence).

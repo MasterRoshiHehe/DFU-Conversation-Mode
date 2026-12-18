@@ -1,5 +1,6 @@
 # Conversation Mode development rules (from v0.48.0, user 2026-12-17)
 
+0. **Player dialogue baseline (user 2026-12-18).** `PLAYER-DIALOGUE-RULES.md` is the absolute baseline for all player dialogue (Ask, Second chances, services, recognition replies, gifts, everything later). Where it differs from item 4 or ContextKeys.md "THE SENTENCE RULE", it wins. Before shipping any new path, print three sample full sentences per tone (joined, as the history will read them) for review.
 1. **Rules live in the Web.** Every gameplay rule (odds, prices, groups, thresholds, opinion changes, response gating, line variant order) is a row in `Web.txt`, read through `Web.cs` (`Web.Sum/First/Best/List/Is`, `Web.FirstNumberOnly`, `Web.ListOnly`). Never add a new hard-coded C# formula or threshold. A loose `StreamingAssets/Mods/.../Web.txt` overrides the bundled one.
 2. **New features add Web rows.** A new feature adds its tags/groups and its `Web.txt` rows, plus a case in `WebSelfTest.cs` where a parity value exists. New rules go straight into Web.txt with the helpers above (no built-in copy).
 3. **Stays in code:** child-safety checks (`Web.IsChild` = faction chain 514 OR [Group:Children], Web.txt can only widen it; `Retaliation.CanHit` keeps its own check), mod settings, and engine mechanics (windows, camera, portraits, audio).

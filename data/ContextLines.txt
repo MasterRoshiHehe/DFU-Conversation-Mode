@@ -3,292 +3,160 @@
 # Event-less reply keys (e.g. [Apology:Refuse]) are the last fallback. No props, no stage directions.
 
 [Row:Apologize:Peek:Polite]
-Please, allow me to apologise.
-Forgive me. Let me explain myself.
-I owe you an apology. May I?
-Please, hear my apology.
-I'm sorry. Let me make this right.
-Allow me to explain, if you'd be so kind.
+I'm so sorry, %address, for staring,...
+Please forgive my eyes, %address,...
+I beg your pardon for looking,...
 
 [Row:Apologize:Peek:Normal]
-Let me apologise.
-Wait, I can explain.
-Sorry. Hear me out.
-Look, let me say sorry properly.
-Hang on. Let me explain.
-I owe you an apology.
+Sorry for staring,...
+Sorry, %address, about the looking,...
+I'm sorry I stared,...
 
 [Row:Apologize:Peek:Blunt]
-All right, all right. Let me explain.
-Fine. I'll say sorry.
-Hold on. It's not what it looks like.
-Easy. Let me explain.
-Look. Sorry, all right?
-Calm down. I can explain.
+Fine, sorry for staring,...
+All right, sorry I looked,...
+Look, sorry about that,...
 
 [Row:Apologize:Deflect:Polite]
-Forgive me, I spoke out of turn.
-Please, let me apologise for the question.
-I'm sorry. Allow me to explain why I asked.
-My apologies. May I explain?
-I didn't mean to offend. Let me explain.
-Pardon the question. Allow me to apologise.
+Forgive me for prying, %address,...
+I'm sorry I asked, %address,...
+Pardon the question,...
 
 [Row:Apologize:Deflect:Normal]
-Sorry. Let me explain why I asked.
-Wait, I didn't mean it like that.
-Let me apologise for that.
-Sorry. Hear me out.
-I didn't mean to pry. Let me explain.
-My mistake. Let me explain.
+Sorry, I didn't mean to pry,...
+Sorry for asking,...
+My mistake for asking,...
 
 [Row:Apologize:Deflect:Blunt]
-Fine. Sorry I asked. Let me explain.
-All right. Didn't mean to pry.
-Easy. It was just a question.
-Look, sorry. Let me explain.
-No need to bite. Let me explain.
-All right. Sorry. Hear me out.
+Fine, sorry I asked,...
+All right, sorry,...
+Sorry for prying,...
 
 [Row:Apologize:Refused:Polite]
-Forgive the intrusion. Let me apologise.
-I'm sorry to have troubled you. May I explain?
-Forgive me. I started badly. Let me apologise.
-My apologies. Please, a moment.
-I beg your pardon. Let me make amends.
-Please, I mean no harm. Let me explain.
+Forgive the intrusion, %address,...
+I'm sorry to have troubled you,...
+I beg your pardon, %address,...
 
 [Row:Apologize:Refused:Normal]
-Sorry to bother you. Let me explain.
-Wait. Let me apologise.
-Sorry. Bad start. Hear me out.
-Look, I'm sorry. One moment.
-Let me say sorry first.
-Sorry. Just a moment of your time.
+Sorry to bother you,...
+Sorry, %address,...
+I'm sorry, I started badly,...
 
 [Row:Apologize:Refused:Blunt]
-Fine. Sorry. Now listen.
-All right. My apologies. Happy?
-Look, sorry. Just hear me out.
-Easy. Let me explain.
-Sorry, all right? Now one moment.
-Calm down. Let me say sorry.
+Sorry to bother you,...
+All right, sorry,...
+Fine, I'm sorry,...
 
 [Row:Apologize:Dismiss:Polite]
-Please, let me apologise first.
-Forgive me. I'd like to make amends.
-Please, allow me to apologise.
-I'm sorry. Let me set this right.
-I beg your pardon. Hear me, please.
-Please. I owe you an apology.
+Please, %address, before you send me off, I am sorry,...
+Forgive me, %address,...
+I'm truly sorry,...
 
 [Row:Apologize:Dismiss:Normal]
-Wait. Let me apologise.
-Sorry. Let me fix this.
-Hang on. I owe you an apology.
-Hear me out. Please.
-Look, I'm sorry. Let me explain.
-Don't shut me out. Let me apologise.
+Wait, I'm sorry,...
+Hold on, I'm sorry,...
+Sorry, %address,...
 
 [Row:Apologize:Dismiss:Blunt]
-All right. I'll apologise.
-Fine. Sorry. Hear me out.
-Hold on. Let me explain.
-Look. Sorry, all right?
-Easy. Let me say something.
-Don't be like that. Let me explain.
+Wait, sorry,...
+Hold on, sorry,...
+All right, I'm sorry,...
 
 [Row:ApologizeAgain:Peek:Polite]
-Please, let me try that again.
-Forgive me. Allow me one more apology.
-I expressed myself badly. May I try again?
-Please, one more chance to apologise.
-I beg you, hear me once more.
-Let me try to explain better.
+Please let me try once more, I am sorry for staring,...
+Forgive me, I said it badly, I'm sorry for looking,...
 
 [Row:ApologizeAgain:Peek:Normal]
-Let me try that again.
-Wait, that came out wrong.
-One more try. Please.
-Let me explain better.
-Hang on. Let me try again.
-That wasn't right. Let me try again.
+Let me try again, I'm sorry I stared,...
+That came out wrong, sorry for staring,...
 
 [Row:ApologizeAgain:Peek:Blunt]
-All right. Again. Sorry.
-Fine. Let me try again.
-Look. Once more.
-Hold on. Let me say it better.
-Fine. Second try.
-Again, then. Sorry.
+Let me try again, sorry I stared,...
+Look, I mean it, sorry,...
 
 [Row:ApologizeAgain:Deflect:Polite]
-Please, let me try that again.
-Forgive me. Allow me another apology.
-I put that badly. May I try again?
-Please, hear me once more.
-Let me explain myself better.
-One more chance, if you'd allow it.
+Please let me try once more, I am sorry for prying,...
+Forgive me, I said it badly, I'm sorry I asked,...
 
 [Row:ApologizeAgain:Deflect:Normal]
-Let me try that again.
-That came out wrong. Again.
-One more try.
-Let me explain better.
-Wait. Again.
-Sorry. Let me try again.
+Let me try again, sorry for prying,...
+That came out wrong, I'm sorry I asked,...
 
 [Row:ApologizeAgain:Deflect:Blunt]
-Fine. Again.
-All right. Once more.
-Look. Let me try again.
-Second try.
-Fine. Sorry. Again.
-Again, then.
+Let me try again, sorry I asked,...
+I mean it, sorry,...
 
 [Row:ApologizeAgain:Refused:Polite]
-Please, let me try once more.
-Forgive me. May I try again?
-I put that badly. Once more, please.
-Please, one more moment.
-Allow me another apology.
-Let me try to make it right.
+Please let me try once more, %address,...
+Forgive me, I said it badly,...
 
 [Row:ApologizeAgain:Refused:Normal]
-Let me try that again.
-One more try.
-That came out wrong.
-Wait. Again.
-Let me say it better.
-Please. Once more.
+Let me try that again,...
+That came out wrong, I'm sorry,...
 
 [Row:ApologizeAgain:Refused:Blunt]
-Fine. Again.
-All right. Once more.
-Second try.
-Look. Again.
-Fine. Sorry. Again.
-Again, then.
+Let me try again,...
+I mean it, sorry,...
 
 [Row:ApologizeAgain:Dismiss:Polite]
-Please, let me try once more.
-Forgive me. Allow me another word.
-I put that badly. May I try again?
-Please, one more chance.
-Let me try to make amends properly.
-Hear me once more, I beg you.
+Please, one more word, I truly am sorry,...
+Forgive me, let me put it better,...
 
 [Row:ApologizeAgain:Dismiss:Normal]
-Let me try that again.
-That came out wrong. Again.
-One more try.
-Wait. Let me fix it.
-Let me say it better.
-Please. Again.
+Wait, let me try again, I'm sorry,...
+Hang on, I do mean it,...
 
 [Row:ApologizeAgain:Dismiss:Blunt]
-Fine. Again.
-All right. Once more.
-Look. Second try.
-Fine. Sorry. Again.
-Again, then.
-Hold on. Again.
+Wait, I mean it,...
+Hold on, sorry, really,...
 
 [Row:LetGo:Peek:Polite]
-Let us put this behind us.
-I'll say no more about it.
-Very well. Let's move on.
-I'll leave it there.
-Let's speak of something else.
-Perhaps we should move on.
+Very well, I'll leave it there, %address.
+Let us leave it there, then.
 
 [Row:LetGo:Peek:Normal]
-Let's just drop it.
-Never mind.
-Fine. Moving on.
-Forget it.
-Let's talk about something else.
-Leave it.
+Fine, I'll drop it.
+All right, never mind, then.
 
 [Row:LetGo:Peek:Blunt]
-Whatever. Moving on.
-Forget it.
-Fine. Drop it.
-Not worth the fuss.
-Moving on.
-Get over it.
+Forget it, then.
+Fine, whatever.
 
 [Row:LetGo:Deflect:Polite]
-Very well. I'll ask something else.
-Forgive me. Let's move on.
-I'll not press the matter.
-As you wish. Another question, then.
-Let's leave it there.
-I understand. Let's move on.
+Very well, I won't press you, %address.
+Let us leave the question, then.
 
 [Row:LetGo:Deflect:Normal]
-Fine. Forget I asked.
-Never mind, then.
-Moving on.
-All right. Something else.
-Forget it.
-Let's drop it.
+All right, forget I asked.
+Never mind the question, then.
 
 [Row:LetGo:Deflect:Blunt]
-Fine. Keep your secrets.
-Whatever. Next.
-Forget it.
-Don't then.
-Fine. Moving on.
-Suit yourself.
+Forget I asked.
+Fine, keep it to yourself.
 
 [Row:LetGo:Refused:Polite]
-Very well. I'll let you be.
-As you wish.
-I'll not trouble you further.
-Let's leave it there.
-I understand. Never mind.
-Perhaps another time.
+Very well, I'll not trouble you further, %address.
+As you wish, I'll leave it be.
 
 [Row:LetGo:Refused:Normal]
-Fine. Never mind.
-Forget it.
-All right. Your choice.
-Never mind, then.
-Moving on.
-Fair enough.
+All right, never mind, then.
+Fine, I'll leave it.
 
 [Row:LetGo:Refused:Blunt]
-Fine. Be that way.
-Whatever.
-Forget it.
-Suit yourself.
-Your loss.
-Fine.
+Fine, have it your way.
+Forget it, then.
 
 [Row:LetGo:Dismiss:Polite]
-Very well. Let's leave it.
-As you wish.
-I'll say no more.
-Let's put it behind us.
-I understand.
-Then let's move on.
+Very well, %address, I'll leave it there.
+As you wish, then.
 
 [Row:LetGo:Dismiss:Normal]
-Fine. Drop it.
-Never mind.
-Forget it.
-All right.
-Moving on.
-Let's leave it.
+All right, have it your way.
+Fine, I'll leave it there.
 
 [Row:LetGo:Dismiss:Blunt]
-Whatever.
-Fine. Sulk, then.
-Forget it.
-Suit yourself.
-Not worth it.
-Fine.
+Fine, whatever.
+Forget it, then.
 
 [Apology:Accept:Peek]
 Very well. Apology accepted.

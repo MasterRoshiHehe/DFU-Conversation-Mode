@@ -207,7 +207,9 @@ namespace ConversationMode
                     rows.Add(new ConversationLayout.ResponseRow { Labels = new[] { own, own, own }, Opens = true, Act = () => FollowOwnAmount() });
                     continue;
                 }
-                string item = ItemPhrase(entry.Label) + end;
+                // v0.53.2 PLAYER-DIALOGUE-RULES 2.4: the final row is a written line with the item in it
+                // ([Service:Pick:Item:<Tone>], "the %item%price, please."), never the bare label after "...".
+                string item = ItemRow(entry.Label, tone, end);
                 string said = JoinFollow(lead, item, tone);
                 rows.Add(new ConversationLayout.ResponseRow { Labels = new[] { item, item, item }, Act = () => FollowPick(entry, said) });
             }
@@ -224,6 +226,21 @@ namespace ConversationMode
         static string JoinFollow(string lead, string item, int tone)
         {
             return SvcFill(ContextualResponses.JoinSentence(new List<string> { lead, item }, false), tone, -1, null);
+        }
+
+        static readonly string[] ItemRowFallback = { "the %item%price, please.", "the %item%price.", "the %item%price." };
+
+        static string ItemRow(string label, int tone, string end)
+        {
+            string phrase = ItemPhrase(label);
+            string price = "";
+            var m = System.Text.RegularExpressions.Regex.Match(phrase, @"^(.*?)( for \d+ gold)$");
+            if (m.Success) { phrase = m.Groups[1].Value.Trim(); price = m.Groups[2].Value; }
+            phrase = System.Text.RegularExpressions.Regex.Replace(phrase, @"^(the|a|an|some)\s+", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            if (phrase.Length == 0) return ItemPhrase(label) + end;
+            string t = SvcSay("Service:Pick:Item", tone, ItemRowFallback, false);
+            if (t == null || t.IndexOf("%item", StringComparison.Ordinal) < 0) t = ItemRowFallback[Mathf.Clamp(tone, 0, 2)];
+            return t.Replace("%item", phrase).Replace("%price", price);
         }
 
         // "Short Blades" -> "short blades"; keeps capitals of names (a word with a capital after the first letter, or "I").
