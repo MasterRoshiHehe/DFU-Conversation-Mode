@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.59.2 (2026-12-18)
+- Portrait look respects the portrait's anchor: a left/right (or top/bottom) anchored portrait never pans away from its anchored edge.
+
 ## 0.59.1 (2026-12-18)
 - Zoom switch crossfades: the old picture is pinned, wrong frames are held back until the new portrait is ready, then the old one fades out over 0.35 s.
 

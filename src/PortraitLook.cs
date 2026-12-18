@@ -95,11 +95,20 @@ namespace ConversationMode
             float z = lookZ;
             float a = z * (1f - 2f * (r.x - v.x) / v.width) - 1f;
             float b = 1f - z * (2f * (r.xMax - v.x) / v.width - 1f);
-            lookOffX = Mathf.Clamp(lookOffX, Mathf.Min(a, b), Mathf.Max(a, b));
+            // v0.59.2 (user): an anchored portrait never leaves its anchored edge. a = left edge on the screen's left
+            // edge, b = right edge on the right edge, c = top edge on the top, d = bottom edge on the bottom.
+            int anchor = ConversationLayout.PortraitAnchor;
+            float xMin = Mathf.Min(a, b), xMax = Mathf.Max(a, b);
+            if (anchor == 1) xMax = a;
+            else if (anchor == 2) xMin = b;
+            lookOffX = Mathf.Clamp(lookOffX, Mathf.Min(xMin, xMax), Mathf.Max(xMin, xMax));
             float p = 1f - 2f * (r.y - v.y) / v.height, q = 2f * (r.yMax - v.y) / v.height;
             float c = 1f - z * p;
             float d = -1f - z * (1f - q);
-            lookOffY = Mathf.Clamp(lookOffY, Mathf.Min(c, d), Mathf.Max(c, d));
+            float yMin = Mathf.Min(c, d), yMax = Mathf.Max(c, d);
+            if (anchor == 3) yMin = c;
+            else if (anchor == 4) yMax = d;
+            lookOffY = Mathf.Clamp(lookOffY, Mathf.Min(yMin, yMax), Mathf.Max(yMin, yMax));
         }
 
         void TickPortraitLook()
