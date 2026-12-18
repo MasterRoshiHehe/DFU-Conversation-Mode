@@ -26,8 +26,8 @@ namespace ConversationMode
         public static bool LookZoomSwitch = true;   // v0.56.2: Immersive > LookZoomSwitch
         FocusRecord lookRec;          // this NPC's editor spots (SetupFocus)
         float lookSpriteHW = 2f;      // sprite height / width
-        // v0.58.0 (user): the switch is a smooth transition: the old picture is pinned in the world and fades out while
-        // the view eases from the matching part of the new portrait out to its fit.
+        // v0.58.0 (user): the switch is a smooth transition: the view eases from the matching part of the new portrait
+        // out to its fit (v0.58.2: no pinned copy any more, it left a see-through square while it faded).
         Rect switchBox; bool switchToLower; float switchT = -1f, switchFromZ, switchFromX, switchFromY;
         const float SwitchHold = 0.12f;
         Vector2 lookFlickDir = new Vector2(0f, -1f);   // screen direction Upper -> Lower (set in SetupFocus)
@@ -273,6 +273,11 @@ namespace ConversationMode
             Rect box;
             if (!VisibleSpriteBox(toLower ? lookRec.Upper : lookRec.Lower, out box)) return false;
             Rect target = SpotBox(toLower ? lookRec.Lower : lookRec.Upper);
+            // v0.58.2: only the part of the screen that shows the portrait counts (a wide screen shows more than the
+            // square portrait, which kept the overlap under the threshold and the switch never came).
+            Rect own = SpotBox(toLower ? lookRec.Upper : lookRec.Lower);
+            box = Rect.MinMaxRect(Mathf.Max(box.xMin, own.xMin), Mathf.Max(box.yMin, own.yMin), Mathf.Min(box.xMax, own.xMax), Mathf.Min(box.yMax, own.yMax));
+            if (box.width <= 0f || box.height <= 0f) return false;
             float cover;
             if (toLower)
             {
@@ -292,8 +297,6 @@ namespace ConversationMode
             }
 
             Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (fit {1:0.00}), smooth transition.", toLower ? "Lower" : "Upper", cover));
-            InWorldPortrait.PinLive();   // the old picture stays where it is and fades out over the new one
-            InWorldPortrait.PinnedAlpha = 1f;
             SocialDp.SetLower(toLower);
             ConversationLayout.PortraitIsLower = toLower;
             Camera cam = zoomCamera != null ? zoomCamera : (GameManager.Instance != null ? GameManager.Instance.MainCamera : null);
@@ -334,8 +337,6 @@ namespace ConversationMode
             lookZ = Mathf.Lerp(switchFromZ, 1f, e);
             lookOffX = Mathf.Lerp(switchFromX, 0f, e);
             lookOffY = Mathf.Lerp(switchFromY, 0f, e);
-            float fa = Mathf.Clamp01(f / 0.6f);
-            InWorldPortrait.PinnedAlpha = 1f - fa * fa * (3f - 2f * fa);
             if (f >= 1f) EndSwitchAnim();
         }
 
@@ -343,8 +344,6 @@ namespace ConversationMode
         {
             if (switchT < 0f) return;
             switchT = -1f;
-            InWorldPortrait.ClearPinned();
-            InWorldPortrait.PinnedAlpha = 1f;
         }
 
         static string LookRule(Func<EyesUpHere, string> f)
@@ -398,7 +397,7 @@ namespace ConversationMode
             {
                 Debug.Log(LogTag + "Portrait look: flick up to the Upper portrait.");
                 ResetLook("switch");
-                RequestEyesUp(false);
+                LookBackUp();   // v0.58.2 (user): the player's own move, a plain reframe like the flick down (not the bust pan)
             }
         }
     }

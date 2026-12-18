@@ -1109,6 +1109,23 @@ namespace ConversationMode
             Debug.Log("[ConversationMode] Second chances: view back to the Lower portrait (look allowed).");
         }
 
+        // v0.58.2: the player flicks back up (portrait look): the same reframe as LookBackDown, to the Upper portrait.
+        public void LookBackUp()
+        {
+            if (activeWindow == null) return;
+            SocialDp.SetLower(false);
+            ConversationLayout.PortraitIsLower = false;
+            forceUpperSpot = false;
+            Camera cam = zoomCamera != null ? zoomCamera : (GameManager.Instance != null ? GameManager.Instance.MainCamera : null);
+            if (cam != null && haveOriginalFov && SetupFocus(cam))
+            {
+                fovFrom = cam.fieldOfView;
+                fovT = 0f;
+                focusBlendFrom = focusBlend;
+                focusBlendTo = 1f;
+            }
+        }
+
         public void ScheduleWalkOut(float seconds, bool throwOut = false)
         {
             walkOutAt = Time.realtimeSinceStartup + seconds;

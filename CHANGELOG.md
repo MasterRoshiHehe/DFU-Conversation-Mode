@@ -2,6 +2,11 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.58.2 (2026-12-18)
+- Fix: panning and zooming onto the Lower area never switched (the wide screen showed more than the square portrait, so the overlap stayed under the threshold); only the part showing the portrait counts now.
+- Flick up is now a plain reframe to the Upper portrait (like the flick down), not the "eyes up" bust pan.
+- Fix: a see-through square where the Lower portrait was after switching back (the faded pinned copy); the zoom switch no longer pins a copy.
+
 ## 0.58.1 (2026-12-18)
 - Writer: full personal-space lines (SpaceLines.txt, 1,444 lines: moods, tones, races, children, Red Lantern, 21 per archetype per kind) and 8 "Space" apology excuses.
 - Red Lantern / Prostitutes always get their work-minded space lines (ahead of archetype variants).
