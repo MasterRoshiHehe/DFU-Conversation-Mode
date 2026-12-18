@@ -38,7 +38,7 @@ namespace ConversationMode
         float lookZ = 1f, lookOffX, lookOffY;
         bool lookDrag;
         Vector2 dragStartPx, dragLastPx;
-        float dragStartAt, dragOffX0, dragOffY0;
+        float dragStartAt, dragOffX0, dragOffY0, dragWantX, dragWantY;
         float lookSeconds, lookActiveUntil = -1f, nextLookCheck = -1f;
         bool lookWasLower;
 
@@ -151,6 +151,7 @@ namespace ConversationMode
                 dragStartPx = dragLastPx = px;
                 dragStartAt = now;
                 dragOffX0 = lookOffX; dragOffY0 = lookOffY;
+                dragWantX = dragWantY = 0f;
             }
             if (lookDrag)
             {
@@ -161,6 +162,8 @@ namespace ConversationMode
                 {
                     lookOffX += 2f * d.x / Mathf.Max(1f, view.width);
                     lookOffY += 2f * d.y / Mathf.Max(1f, view.height);
+                    dragWantX += 2f * d.x / Mathf.Max(1f, view.width);
+                    dragWantY += 2f * d.y / Mathf.Max(1f, view.height);
                     ClampLook();
                     lookActiveUntil = now + 1f;
                     if (!lower && TryZoomSwitch(true)) { lookDrag = false; return; }   // v0.58.0: moved onto the Lower spot
@@ -176,7 +179,13 @@ namespace ConversationMode
                     // v0.56.1: the flick is measured along the Upper->Lower line set in the editor (lookFlickDir);
                     // towards Lower goes down to the Lower portrait, the opposite way back up. Within ~40 degrees.
                     float along = travel.magnitude > 0.5f ? Vector2.Dot(travel.normalized, lookFlickDir) : 0f;
-                    if (dt <= FlickMaxTime && dist >= FlickDistance && speed >= FlickSpeed && Mathf.Abs(along) >= 0.75f)
+                    // v0.59.4 (user: a quick pan down on Lower jumped back to Upper): a flick only counts when the drag
+                    // could not pan (already at the portrait's edge that way, or not zoomed in); a drag that moved
+                    // the view is a pan, however fast.
+                    float want = Mathf.Sqrt(dragWantX * dragWantX + dragWantY * dragWantY);
+                    float moved = Mathf.Sqrt((lookOffX - dragOffX0) * (lookOffX - dragOffX0) + (lookOffY - dragOffY0) * (lookOffY - dragOffY0));
+                    bool panned = want > 0.0001f && moved > want * 0.25f;
+                    if (!panned && dt <= FlickMaxTime && dist >= FlickDistance && speed >= FlickSpeed && Mathf.Abs(along) >= 0.75f)
                     {
                         lookOffX = dragOffX0; lookOffY = dragOffY0;   // a flick is not a pan
                         Flick(along < 0f);   // v0.57.1 (user): flipped, dragging the picture away from the Lower spot reveals it

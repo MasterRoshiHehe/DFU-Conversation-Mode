@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.59.4 (2026-12-18)
+- A fast drag that pans the view is never a flick; a flick only counts when the drag could not pan (at the edge that way, or not zoomed in).
+
 ## 0.59.3 (2026-12-18)
 - Vignette rebuilt on the portrait composite itself (same mesh, layer and timing, queue 3999); on by default again.
 - Box backgrounds off by default.
