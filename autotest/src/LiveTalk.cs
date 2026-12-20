@@ -58,6 +58,8 @@ namespace CMAutoTest
                 yield return Scenario("Ask repeat", "asking the same thing again + reload reset...", AskRepeatScenario);
                 yield return Scenario("Recognition greetings", "recognition greetings...", RecognitionScenario);
                 yield return Scenario("Second chances", "Second chances acts (bribe, threat, moving on)...", SecondChanceActsScenario);
+                yield return Scenario("Second chances", "refusal lifted by a won Second chance (CM 0.77.18)...", RefusalLiftScenario);
+                yield return Scenario("Ask about the NPC", "organisation Ask path (CM 0.77.19)...", OrgPathScenario);
                 yield return Scenario("Interact (raised fists)", "raised fists...", FistsScenario);
                 yield return Scenario("Eyes-up and staring", "eyes-up stares and retaliation...", StareScenario);
                 yield return Scenario("Personal space", "personal space (leaning in, up to 90 s)...", SpaceScenario);

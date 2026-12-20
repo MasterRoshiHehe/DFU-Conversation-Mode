@@ -74,9 +74,12 @@ namespace CMAutoTest
         static readonly object logLock = new object();
         public static bool Capturing;
 
+        // 0.8.2: CM 0.77.18 logs "Second chances: <how> won on <Kind> also lifts the greeting refusal." (plain Log line)
+        public static int RefusalLiftLines;
         public static void OnLog(string text, string stack, LogType type)
         {
             if (!Capturing) return;
+            if (text != null && text.Contains("also lifts the greeting refusal")) System.Threading.Interlocked.Increment(ref RefusalLiftLines);
             bool cm = text != null && text.Contains("[ConversationMode]");
             if (type == LogType.Log) return;
             if (type == LogType.Warning && !cm && !(text != null && text.Contains("Failed to load asset"))) return;
