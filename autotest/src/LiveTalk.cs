@@ -36,6 +36,7 @@ namespace CMAutoTest
             if (api > 0 && Cm.M("CMTest", "Services", 0) == null) Report.NotCovered.Add("Service buttons inside the talk (buy, train, repair, spells...): CMTest lists only the dialogue rows, so service NPCs are checked for the services entry but their services are not pressed.");
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
             tree.Length = 0; Blocked.Clear(); infraDone = false; warmed = false;
+            runStartUtc = DateTime.UtcNow;
             // 0.5.0: one live scenario per CM framework (Scenarios1/2.cs), each in its own report section
             if (api > 0)
             {
@@ -50,6 +51,19 @@ namespace CMAutoTest
                 yield return Scenario("Player tags", "player tags and news delivery...", TagScenario);
                 yield return Scenario("Ripple and child warning", "child warnings...", ChildWarnScenario);
                 yield return Scenario("Long-term memory and grudges", "long-term memory, grudges, absence...", MemoryScenario);
+                // 0.6.0: the systems the codebase handoff listed that 0.5.0 did not test live
+                yield return Scenario("Archetypes", "archetypes...", ArchetypeScenario);
+                yield return Scenario("Menus and sentence path", "menus and steps...", MenuScenario);
+                yield return Scenario("Ask about the NPC", "Ask about the NPC (answers, prying, guarded)...", AskAboutScenario);
+                yield return Scenario("Ask repeat", "asking the same thing again + reload reset...", AskRepeatScenario);
+                yield return Scenario("Recognition greetings", "recognition greetings...", RecognitionScenario);
+                yield return Scenario("Second chances", "Second chances acts (bribe, threat, moving on)...", SecondChanceActsScenario);
+                yield return Scenario("Interact (raised fists)", "raised fists...", FistsScenario);
+                yield return Scenario("Eyes-up and staring", "eyes-up stares and retaliation...", StareScenario);
+                yield return Scenario("Personal space", "personal space (leaning in, up to 90 s)...", SpaceScenario);
+                yield return Scenario("Idle comments", "idle comments (waits for the idle timer)...", IdleScenario);
+                yield return Scenario("Guild join and leave", "guild join / leave rows...", GuildJoinScenario);
+                yield return Scenario("Opinion and disposition", "tone roll once per day...", ToneRollScenario);
             }
             else Report.NotCovered.Add("Live framework scenarios: the CM build has no CMTest hooks.");
             if (Cm.T("Witness") != null)
@@ -112,6 +126,8 @@ namespace CMAutoTest
                 if (t.Synthetic) { Npcs.Despawn(t); Npcs.RealBuilding(snap); }
                 yield return null;
             }
+            if (api > 0) { PerTalkReport(); ServiceCommentReport(); }
+            FreezeCheck();
             if (abortWhy == null) yield return Scenario("Save round trip", "save round trip and new-game reset...", SaveScenario);
             if (abortWhy == null && AutoTestMain.Outdoor) { IEnumerator od = OutdoorPhase(); while (od.MoveNext() && abortWhy == null) yield return od.Current; }
             else if (abortWhy == null) Report.NotCovered.Add("Outdoor parts (Test > Outdoor is off).");
@@ -186,6 +202,8 @@ namespace CMAutoTest
                 }
             }
             catch (Exception e) { warns.Add("context: " + e.Message); }
+            { string keep = Report.Section; PerTalkChecks(t.Label); Report.Section = keep; }
+            if (api >= 2) try { ClearPicked(); } catch { }
             // portrait
             try
             {
@@ -217,6 +235,7 @@ namespace CMAutoTest
                 var walk = Walk(t, win, checks, fails, warns);
                 while (walk.MoveNext()) { yield return walk.Current; if (abortWhy != null) yield break; }
             }
+            if (api >= 2) try { tasteLines += PickedWith("Taste:").Count; } catch { }
             int eventsAfter = Cm.TryGet<int>("Events", "Count", -1);
             if (eventsBefore >= 0 && eventsAfter >= 0) checks.Add("events stored +" + (eventsAfter - eventsBefore));
             // close it again
@@ -410,7 +429,58 @@ namespace CMAutoTest
             if (emptyAnswers > 0) checks.Add(emptyAnswers + " row(s) changed rows without an NPC line");
         }
 
-        string lastPress;
+        string lastPress, lastOpened; List<string> linesAtClose;
+        readonly List<string> svcDoneOk = new List<string>(), svcDoneBad = new List<string>(), svcFactBad = new List<string>(); int svcFactOk;
+
+        // ServiceAfter (CM 0.62): a full window opened over the talk and closed again -> the NPC comments, unless
+        // Web [First:ServiceOutcome] says None for "nothing done" with this kind.
+        void CheckServiceComment(TestNpc t, string label, string kind, string window)
+        {
+            try
+            {
+                if (!Convert.ToBoolean(Cm.Get("ConversationModeMain", "ServiceComments"))) return;
+                var now = Lines(60);
+                bool newLine = linesAtClose == null || now.Count != linesAtClose.Count || (now.Count > 0 && linesAtClose.Count > 0 && now[now.Count - 1] != linesAtClose[linesAtClose.Count - 1]);
+                object ctx = Ctx();
+                string outcome = ctx != null ? WebFirst("ServiceOutcome", ctx, "Done", ToneNow(), kind, V("GoldPaid", 0, "GoldGot", 0, "Items", 0, "Spells", 0, "Gold", GameManager.Instance.PlayerEntity.GoldPieces)) : "?";
+                string what = t.Label + " / " + label + " (" + kind + ", " + window + ", outcome " + outcome + ")";
+                if (outcome == "None") return;
+                if (newLine) svcDoneOk.Add(what + ": " + Report.OneLine(now.Count > 0 ? now[now.Count - 1] : "", 70));
+                else svcDoneBad.Add(what + ": no comment line after the window closed");
+            }
+            catch (Exception e) { svcDoneBad.Add(t.Label + " / " + label + ": check failed " + e.Message); }
+        }
+
+        // Every service used with a static NPC is saved once in its learned fact "Services" (quests, join, leave excluded).
+        void CheckServicesFact(TestNpc t, List<string> labels, IList list)
+        {
+            try
+            {
+                object ctx = Ctx(); if (ctx == null || labels.Count == 0) return;
+                string key = KeyOf(ctx); if (key == null || key.StartsWith("M|")) return;
+                string f = Fact(key, "Services") ?? "";
+                var saved = new List<string>(f.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries));
+                var missing = new List<string>(); var dup = new List<string>();
+                foreach (var o in list)
+                {
+                    string label = Convert.ToString(Cm.GetOn(o, "Label")), kind = Convert.ToString(Cm.GetOn(o, "Kind"));
+                    if (!labels.Contains(label) || kind == "Join" || kind == "LeaveGuild" || kind == "Quest") continue;
+                    int n = saved.FindAll(s => s == label).Count;
+                    if (n == 0) missing.Add(label + " (" + kind + ")"); else if (n > 1) dup.Add(label);
+                }
+                if (missing.Count == 0 && dup.Count == 0) svcFactOk++;
+                else svcFactBad.Add(t.Label + ": saved '" + f + "'" + (missing.Count > 0 ? ", missing " + string.Join(", ", missing.ToArray()) : "") + (dup.Count > 0 ? ", twice " + string.Join(", ", dup.ToArray()) : ""));
+            }
+            catch (Exception e) { svcFactBad.Add(t.Label + ": check failed " + e.Message); }
+        }
+
+        void ServiceCommentReport()
+        {
+            Report.Section = "Services and service comments";
+            if (svcDoneOk.Count + svcDoneBad.Count == 0) Report.Add(R.INFO, "service comments after full windows", "no full service window was opened in this run (talk loop off or no such services)");
+            else Report.Add(svcDoneBad.Count == 0 ? R.PASS : R.FAIL, "the NPC comments after a full service window closes ([Service:Done:...])", svcDoneOk.Count + " commented" + (svcDoneBad.Count > 0 ? "; MISSING: " + string.Join(" | ", svcDoneBad.ToArray()) : "") + (svcDoneOk.Count > 0 ? " || e.g. " + string.Join(" | ", svcDoneOk.GetRange(0, Math.Min(4, svcDoneOk.Count)).ToArray()) : ""));
+            if (svcFactOk + svcFactBad.Count > 0) Report.Add(svcFactBad.Count == 0 ? R.PASS : R.FAIL, "every service used is saved once in the NPC's learned facts (Services)", svcFactOk + " NPC(s) right" + (svcFactBad.Count > 0 ? "; WRONG: " + string.Join(" | ", svcFactBad.ToArray()) : ""));
+        }
 
         // CM 0.77.3+: the open NPC's services (CMTest.Services / PressService), pressed once each in the Normal tone.
         // Full windows (shop, spell maker...) are closed by PressAndWatch; follow-up steps are pressed one level deep.
@@ -454,17 +524,20 @@ namespace CMAutoTest
                     }
                 }
                 if (lastPress == "dead") warns.Add("service \"" + label + "\" did nothing when pressed");
+                string opened = lastOpened;
                 for (int b = 0; b < 4; b++) { try { Cm.Call("CMTest", "Back"); } catch { } yield return null; }
                 // let the NPC's after-service comment (ServiceAfter) arrive before the next press
-                float w = Time.realtimeSinceStartup + 0.8f; while (Time.realtimeSinceStartup < w) yield return null;
+                float w = Time.realtimeSinceStartup + 1.2f; while (Time.realtimeSinceStartup < w) yield return null;
+                if (opened != null && lastPress != "closed") CheckServiceComment(t, label, kind, opened);
             }
+            CheckServicesFact(t, labels, list);
             checks.Add("services pressed " + labels.Count + "/" + list.Count + (labels.Count > 0 ? ": " + string.Join(", ", labels.ToArray()) : "") + (skipped.Count > 0 ? " (quest services skipped: " + string.Join(", ", skipped.ToArray()) + ")" : ""));
         }
 
         const float RowsChangedGrace = 0.6f;
         IEnumerator PressAndWatch(TestNpc t, int index, RowInfo row, int depth, List<string> windowsOpened, Func<object> pressAction = null)
         {
-            lastPress = "ok";
+            lastPress = "ok"; lastOpened = null;
             walkPresses++;
             pressing = true;
             string beforeRows = Sig(Rows()), beforeLine = NpcLine();
@@ -496,6 +569,7 @@ namespace CMAutoTest
                         yield return null;
                     }
                     if (DaggerfallUI.UIManager.TopWindow is DaggerfallHUD) lastPress = "closed";
+                    lastOpened = top.GetType().Name; linesAtClose = Lines(60); 
                     break;
                 }
                 string line = NpcLine(), rows = Sig(Rows());

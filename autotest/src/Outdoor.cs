@@ -137,6 +137,24 @@ namespace CMAutoTest
             int nudge2 = Convert.ToInt32(Cm.Call("AreaOpinion", "MobileNudge", ctx));
             Report.Add(gossip2 <= gossip && nudge2 <= nudge && Math.Abs(nudge2) <= 5 ? R.PASS : R.FAIL, "brawls heard in town lower the street NPC's nudge (pipeline: TownTalk.Record)", "gossip " + gossip.ToString("0.0") + " -> " + gossip2.ToString("0.0") + ", nudge " + nudge + " -> " + nudge2);
             CloseTalkWindows(); yield return null;
+            // RC3: street NPCs are never recognised, however often the player talks to them
+            if (Cm.ApiVersion >= 2 && mob)
+            {
+                Report.Section = "Recognition greetings";
+                var hits = new List<string>();
+                for (int k = 0; k < 3; k++)
+                {
+                    ClearPicked();
+                    GameManager.Instance.TalkManager.TalkToMobileNPC(mob);
+                    float u2 = Time.realtimeSinceStartup + OpenTimeout;
+                    while (Time.realtimeSinceStartup < u2 && !(DaggerfallUI.UIManager.TopWindow is DaggerfallTalkWindow)) yield return null;
+                    IEnumerator w = Wait(0.6f); while (w.MoveNext()) yield return w.Current;
+                    hits.AddRange(PickedWith("Recognize:"));
+                    CloseTalkWindows(); yield return null; yield return null;
+                }
+                Report.Add(hits.Count == 0 ? R.PASS : R.FAIL, "a street NPC is never greeted as known (3 more talks)", hits.Count == 0 ? "none" : string.Join(", ", hits.ToArray()));
+                Report.Section = "Area opinion on street NPCs (outdoor)";
+            }
         }
     }
 }

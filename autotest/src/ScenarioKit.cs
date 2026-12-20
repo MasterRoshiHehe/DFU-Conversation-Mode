@@ -45,7 +45,19 @@ namespace CMAutoTest
             new[] { "Race prejudice", "Ask > opinion of your race answered with a prejudice level value" },
             new[] { "Save round trip", "CM data exported through its save interface, re-imported and exported again: identical; every system's state (events, tags, memories, warn marks, facts) survives" },
             new[] { "Per-save memory isolation", "new-game reset clears every system, then the snapshot restore brings it all back" },
-            new[] { "Infrastructure (talk open)", "Harmony guards (CM, DP), DP mood patch, scene cache" },
+            new[] { "Infrastructure (talk open)", "Harmony guards (CM, DP), DP mood patch, scene cache, no freeze-watch report during the run" },
+            new[] { "Archetypes", "same NPC keeps its archetype across talks, 9 days and a load; archetype spread over every NPC talked to (none over 40% from 40 NPCs)" },
+            new[] { "Faction feelings, envy, tastes", "every talk: feelings +-10, envy +-8, ceiling 20-30, unearned = clamp(standing+temper+feelings+envy); taste check ran after answers" },
+            new[] { "Menus and sentence path", "main menu categories open non-empty steps, Back returns, tone changes step wording, main menu back after an answer" },
+            new[] { "Ask about the NPC", "same question twice = same answer, fact saved; prying past [Sum:PryLimit] costs TooManyQuestions + Deflect; guarded NPC deflects the guild question" },
+            new[] { "Ask repeat", "a vanilla topic asked 6 times: counted, stages as [Sum:AskRepeatPatience]/[First:AskRepeatStage], '...' at stage 3, opinion cost per stage" },
+            new[] { "Interact (raised fists)", "RaiseFists: reaction, opinion per table, its line, no second reaction within 10 s, never at a child" },
+            new[] { "Personal space", "View mode + zoom 3x held: reactions escalate, PersonalSpace event, dismissal walk-out blocked, zoom 1 stops it" },
+            new[] { "Idle comments", "real idle timer gives stage 1; IdleNow stages 2 and 3; no 4th" },
+            new[] { "Guild join and leave", "a guild hall service NPC's Join/Leave row reaches the step, the sandbox blocks the real membership change" },
+            new[] { "Quest offers in the talk", "NOT TESTED on purpose: accepting a quest would start a real quest (the quest machine is not part of the test snapshot)" },
+            new[] { "Glance checks (info panel)", "NOT TESTED yet: glance results go only to the info panel; no CMTest reader for the panel lines exists" },
+            new[] { "Eyes-up and staring", "Stare: tolerated look costs patience, caught = bust + CaughtPeeking + opinion drop + Second chances rows, again-bust, retaliation profiles of 3 factions, never a child" },
         };
 
         void BuildCoverage()
@@ -241,6 +253,7 @@ namespace CMAutoTest
             yield return null; yield return null;
             ctxOpen = Ctx();
             if (ctxOpen == null) Report.Add(R.FAIL, "open talk: " + what, "talk window open but Social.Current is null");
+            else { string keep = Report.Section; PerTalkChecks(what); Report.Section = keep; }
         }
 
         IEnumerator CloseAll() { CloseTalkWindows(); yield return null; yield return null; }
