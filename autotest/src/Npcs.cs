@@ -190,6 +190,8 @@ namespace CMAutoTest
             return null;
         }
 
+        public static void Track(GameObject go) { if (go && !spawned.Contains(go)) spawned.Add(go); }
+
         public static void Despawn(TestNpc t)
         {
             if (t == null || t.Npc == null) return;

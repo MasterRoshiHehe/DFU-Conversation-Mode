@@ -3061,6 +3061,8 @@ Choice:Donation = Donated
 Choice:SpaceStepBack = PersonalSpace
 Choice:SpaceWarn = PersonalSpace
 Choice:SpaceDismissed = PersonalSpace
+# v0.77.8: an accepted apology (Second chances) - a gentle deed that lifts a child's warning ([List:ChildWarnLiftKinds])
+Choice:ApologyAccepted = Apologised
 Default = None
 
 # Severity 1..3 (3 = catastrophic: may spread region wide later). Choice = the kind. The catastrophic list so far: assaulting a noble.

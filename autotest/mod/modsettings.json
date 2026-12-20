@@ -19,7 +19,7 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "LiveTalk",
-                    "Description": "Open real talk windows (room NPCs and test NPCs placed in front of you) and press through the dialogue choices."
+                    "Description": "Also walk every room NPC / faction sample / service NPC through its dialogue choices (the framework scenarios always run)."
                 },
                 {
                     "$version": "v1",
@@ -48,6 +48,13 @@
                     "Value": true,
                     "Name": "WebSelfTest",
                     "Description": "Run CM's Web self-test (all Web.txt rules on synthetic NPCs) as part of the test."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "Outdoor",
+                    "Description": "At the end, step outside the building (like the trans_out console command) and run the outdoor parts (witnesses across city blocks, street NPCs). You stay outside when the test ends."
                 },
                 {
                     "$version": "v1",

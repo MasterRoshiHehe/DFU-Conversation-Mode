@@ -18,7 +18,9 @@ namespace CMAutoTest
     {
         public static readonly List<Result> Results = new List<Result>();
         public static readonly List<string> NotCovered = new List<string>();
-        public static readonly StringBuilder Extra = new StringBuilder();   // long blocks (WebSelfTest report, row trees)
+        public static readonly StringBuilder Extra = new StringBuilder();
+        public static readonly StringBuilder Coverage = new StringBuilder();   // per-system coverage table (top of the report)
+        public static readonly List<string> Popups = new List<string>();       // popups the test closed itself   // long blocks (WebSelfTest report, row trees)
         public static string Section = "Setup";
         public static string Step = "";                                     // shown next to captured log errors
         public static DateTime Started;
@@ -26,7 +28,7 @@ namespace CMAutoTest
 
         public static void Reset()
         {
-            Results.Clear(); NotCovered.Clear(); Extra.Length = 0; counts.Clear(); logs.Clear(); logOrder.Clear();
+            Results.Clear(); NotCovered.Clear(); Extra.Length = 0; Coverage.Length = 0; Popups.Clear(); counts.Clear(); logs.Clear(); logOrder.Clear();
             stageMs.Clear(); slowFrames.Clear(); frames = 0; frameSum = 0; Section = "Setup"; Step = ""; Started = DateTime.Now;
         }
 
@@ -122,6 +124,7 @@ namespace CMAutoTest
                 + ErrorCount + " error/exception log line(s) during the test.");
             sb.AppendLine("Status meaning: PASS works as planned; FAIL broken or not as planned; WARN works but looks wrong or risky; SKIP not tested here (reason given); INFO numbers only.");
             sb.AppendLine();
+            if (Coverage.Length > 0) { sb.Append(Coverage); sb.AppendLine(); }
             var bad = Results.FindAll(r => r.Status == R.FAIL);
             if (bad.Count > 0)
             {
@@ -165,6 +168,10 @@ namespace CMAutoTest
             if (slowFrames.Count == 0) sb.AppendLine("  none");
             for (int i = 0; i < slowFrames.Count && i < 25; i++) sb.AppendLine("  " + slowFrames[i].Key.ToString("0").PadLeft(6) + " ms  " + slowFrames[i].Value);
             if (Extra.Length > 0) { sb.AppendLine(); sb.Append(Extra); }
+            sb.AppendLine();
+            sb.AppendLine("==== POPUPS THE TEST CLOSED (quests, encounters, other mods) ====");
+            if (Popups.Count == 0) sb.AppendLine("none");
+            foreach (string s2 in Popups) sb.AppendLine("- " + s2);
             sb.AppendLine();
             sb.AppendLine("==== NOT COVERED BY THIS RUN ====");
             foreach (string s in NotCovered) sb.AppendLine("- " + s);

@@ -849,6 +849,28 @@ namespace ConversationMode
             return c.Lower && LitPanel.Visible && !Web.IsChild(c) && SocialDp.Available && !c.Main.EyesUpBusy && !c.Main.BustSequenceActive;   // v0.24.5: not again while a bust is still playing
         }
 
+        // v0.77.8 CM Auto Test (CMTest.Stare): one stare check on the open talk as if the player looked at the Lower portrait,
+        // with the two rolls forced (caught = busted, else noticed and tolerated). The rest is the real path: patience,
+        // notice lines, Retaliate (profiles, fees, fines, hits, silent treatment, dismissal; sandbox blocks what can't be undone).
+        // Children never (code guard). Told "eyes up" earlier today = the "again" bust at once. ran = false: no check possible.
+        internal static int TestForce = -1;
+        internal string TestStare(SocialContext c, bool caught, out bool ran)
+        {
+            ran = false;
+            if (!Active || c == null || c.Npc == null || c.Main == null || Web.IsChild(c) || c.Main.EyesUpBusy || c.Main.BustSequenceActive) return null;
+            ran = true;
+            if (c.Npc.EyesUp)
+            {
+                if (ContextualResponses.LookAllowed(c)) { c.Npc.EyesUp = false; return null; }
+                string again = Bust(c, "Again", 0, "Again");
+                if (again != null) ContextualResponses.Raise(c, ContextualResponses.Kind.Bust, "Again", true);
+                return again;
+            }
+            TestForce = caught ? 1 : 0;
+            try { return Check(c, "test"); }
+            finally { TestForce = -1; }
+        }
+
         // ---- The maths (all 0..100 scales) ----
         internal static float Subtlety(SocialContext c)
         {
@@ -1030,14 +1052,14 @@ namespace ConversationMode
             if (ContextualResponses.LookAllowed(c)) return null;   // v0.40.0: the NPC agreed to the look today
             float p = CatchChance(c) * catchScale;
             float roll = SocialActs.Roll(c, "eyesupcatch");
-            if (roll >= p)
+            if (TestForce < 0 && roll >= p)
             {
                 try { GameManager.Instance.PlayerEntity.TallySkill(DFCareer.Skills.Stealth, 1); } catch { }
                 Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): unnoticed (catch {1:0%}).", when, p));
                 return null;
             }
             float t = Tolerance(c);
-            if (SocialActs.Roll(c, "eyesuptolerate") < t)
+            if (TestForce >= 0 ? TestForce == 0 : SocialActs.Roll(c, "eyesuptolerate") < t)
             {
                 c.Npc.Patience--;
                 c.Tolerated = true;

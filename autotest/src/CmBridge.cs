@@ -110,6 +110,45 @@ namespace CMAutoTest
             throw new MissingMemberException(type + "." + member + " not found or read-only");
         }
 
+        public static void SetOn(object inst, string member, object value)
+        {
+            if (inst == null) throw new ArgumentNullException("instance for " + member);
+            Type t = inst.GetType();
+            var f = t.GetField(member, All);
+            if (f != null) { f.SetValue(inst, value is IConvertible && f.FieldType.IsPrimitive ? Convert.ChangeType(value, f.FieldType) : value); return; }
+            var p = t.GetProperty(member, All);
+            if (p != null && p.CanWrite) { p.SetValue(inst, value, null); return; }
+            throw new MissingMemberException(t.Name + "." + member + " not found or read-only");
+        }
+
+        // Static call with out/ref parameters: args are written back (out values readable afterwards).
+        public static object CallArgs(string type, string method, object[] args)
+        {
+            MethodInfo m = M(type, method, args.Length);
+            if (m == null) throw new MissingMemberException(type + "." + method + "(" + args.Length + " args) not found in CM");
+            try { return m.Invoke(null, args); }
+            catch (TargetInvocationException e) { throw e.InnerException ?? e; }
+        }
+
+        // A static call picking the overload whose parameter types match (by position, null = any reference type).
+        public static object CallTyped(string type, string method, Type[] sig, params object[] args)
+        {
+            Type t = T(type);
+            if (t == null) throw new MissingMemberException(type + " not found");
+            foreach (var m in t.GetMethods(All))
+            {
+                if (m.Name != method) continue;
+                var ps = m.GetParameters();
+                if (ps.Length != sig.Length) continue;
+                bool ok = true;
+                for (int i = 0; i < ps.Length && ok; i++) if (sig[i] != null && ps[i].ParameterType != sig[i]) ok = false;
+                if (!ok) continue;
+                try { return m.Invoke(null, args); }
+                catch (TargetInvocationException e) { throw e.InnerException ?? e; }
+            }
+            throw new MissingMemberException(type + "." + method + " with that signature not found");
+        }
+
         public static T2 TryGet<T2>(string type, string member, T2 fallback)
         {
             try { object o = Get(type, member); return o is T2 ? (T2)o : fallback; } catch { return fallback; }

@@ -14,7 +14,7 @@
                 "CustomLines": "True",
                 "QuestsInConversation": "True",
                 "TesterLog": "False",
-                "OwnLogFile": "False"
+                "OwnLogFile": "True"
             },
             "Camera": {
                 "Zoom": "True",
@@ -149,7 +149,7 @@
                 "CustomLines": "True",
                 "QuestsInConversation": "True",
                 "TesterLog": "False",
-                "OwnLogFile": "False"
+                "OwnLogFile": "True"
             },
             "Camera": {
                 "Zoom": "True",
@@ -284,7 +284,7 @@
                 "CustomLines": "False",
                 "QuestsInConversation": "True",
                 "TesterLog": "False",
-                "OwnLogFile": "False"
+                "OwnLogFile": "True"
             },
             "Camera": {
                 "Zoom": "True",

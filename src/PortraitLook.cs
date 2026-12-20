@@ -36,6 +36,17 @@ namespace ConversationMode
         const float FlickMaxTime = 0.35f;
 
         // v0.77.6 CM Auto Test (CMTest.Zoom): set the look zoom as if the player had wheeled in (personal-space checks read it).
+        // v0.77.8 CM Auto Test (CMTest.Stare): one forced stare check, its line said like a real look's.
+        internal bool TestStare(bool caught)
+        {
+            SocialContext c = Social.Current;
+            if (activeWindow == null || c == null) return false;
+            bool ran = false;
+            string line = LookRule(r => r.TestStare(c, caught, out ran));
+            if (line != null) SayLookLine(line);
+            return ran;
+        }
+
         internal bool TestZoom(float z) { if (activeWindow == null) return false; lookZ = Mathf.Clamp(z, 1f, 8f); return true; }
 
         float lookZ = 1f, lookOffX, lookOffY;

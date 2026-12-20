@@ -93,6 +93,7 @@ namespace CMAutoTest
                 catch (Exception e) { Report.Section = "Safety"; Report.Add(R.FAIL, "snapshot failed: test stopped (it never runs without a way back)", e.Message); Finish(); yield break; }
                 if (AutoTestMain.GodMode) GameManager.Instance.PlayerEntity.GodMode = true;
                 SetSandbox(true);
+                HoldWorld(true);
             }
             yield return Stage("Assets", Assets());
             yield return Stage("Save data", SaveData());
@@ -100,8 +101,7 @@ namespace CMAutoTest
             if (AutoTestMain.SelfTest) yield return Stage("Web self-test", WebSelfTestRun());
             else Report.NotCovered.Add("Web self-test (setting Test > WebSelfTest is off).");
             yield return Stage("Portraits", Portraits());
-            if (AutoTestMain.LiveTalk) yield return Stage("Live talk", LiveTalk());
-            else Report.NotCovered.Add("Live talk windows (setting Test > LiveTalk is off).");
+            yield return Stage("Live talk", LiveTalk());   // 0.5.0: the framework scenarios always run; Test > LiveTalk only adds the NPC walk
             Finish();
         }
 
@@ -110,7 +110,10 @@ namespace CMAutoTest
             if (restored) return;
             restored = true;
             try { CloseTalkWindows(); } catch { }
+            try { PutRaceBack(); } catch { }
+            try { if (HasDays) Days(0); } catch { }
             SetSandbox(false);
+            HoldWorld(false);
             try { Npcs.DespawnAll(); } catch { }
             if (snap == null) return;
             Report.Section = "Safety";
@@ -137,6 +140,7 @@ namespace CMAutoTest
         {
             if (abortWhy != null) { Report.Section = "Safety"; Report.Add(R.WARN, "test stopped early", abortWhy); }
             RestoreEverything();
+            try { BuildCoverage(); } catch (Exception e) { Report.Add(R.FAIL, "coverage table", e.Message); }
             Report.Capturing = false;
             AutoTestMain.ClearToggle();
             wall.Stop();
@@ -159,6 +163,7 @@ namespace CMAutoTest
                     "Report: CM-AutoTest-latest.txt",
                     "(in the same folder as Player.log)",
                     "",
+                    WentOutside ? "You were moved outside the building." : "",
                     "Reload your save now,",
                     "don't save over it." });
             }

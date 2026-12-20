@@ -2,6 +2,11 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.77.8 (2026-12-20)
+- CMTest API 3: `Stare` (one forced eyes-up check) and `IdleNow` (fire the next idle stage) for CM Auto Test 0.5.0, which gains outdoor and scenario runs.
+- An accepted apology now counts as a gentle deed that lifts a child's warning (`[List:ChildWarnLiftKinds]` had no live source).
+- 0.77.7: General > OwnLogFile is ON by default (CM-log.txt next to Player.log).
+
 ## 0.77.6 (2026-12-20)
 - CMTest API 2: `PickedKeys`, `State()`, `RaiseFists()`, `Zoom()`, `Moment()` for the optional CM Auto Test (CMTest.cs is now part of the mod; CM Auto Test 0.4.x walks menus and presses each service).
 - Last of the 0.77 series: Harmony guard (0.77.0: uses Daggerfall.Harmony's copy, lists every 0Harmony copy in Player.log, re-checks that CM's patches are still in place), own log file (General > OwnLogFile, off by default: CM-log.txt next to Player.log), scene cache (0.77.0: lights, statics and billboards scanned in slices after door transitions, then slowly, so no per-frame world scans).

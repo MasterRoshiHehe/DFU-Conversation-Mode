@@ -16,7 +16,7 @@ namespace ConversationMode
 {
     public static class CMTest
     {
-        public const int ApiVersion = 2;   // v0.77.6: + PickedKeys, State, RaiseFists, Zoom, Moment
+        public const int ApiVersion = 3;   // v0.77.6: + PickedKeys, State, RaiseFists, Zoom, Moment; v0.77.8: + Stare, IdleNow
 
         // ---------------- Sandbox ----------------
         public static bool Sandbox;                                   // set by the companion for the length of its run
@@ -253,6 +253,27 @@ namespace ConversationMode
             }
             ContextualResponses.Raise(c, k, "Test", k == ContextualResponses.Kind.Bust);
             return true;
+        }
+
+        // v0.77.8 (ApiVersion 3): one eyes-up stare check on the open talk as if the player looked at the NPC's Lower portrait
+        // (no Lower portrait needed). caught = true forces the bust branch (BustedStaring, Busted++, the retaliation roll:
+        // words, hit, fee, fine, thrown out, spells, silent treatment, dismissal by the NPC's profile; sandbox blocks the
+        // irreversible ones), false the noticed-and-tolerated branch (Patience-1, tolerated / lewd-faction notice line; at
+        // patience 0 it becomes BustedPatience). Already told "eyes up" today = the "again" bust at once. False for
+        // children, Immersive > EyesUpHere off, no talk, or while a bust / pan is still playing (wait and retry).
+        public static bool Stare(bool caught)
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            return m != null && IsOpen && m.TestStare(caught);
+        }
+
+        // v0.77.8: fire the next idle comment stage (1..3) on the next frame the talk is free (no line playing, nothing on
+        // top), instead of waiting Immersive > IdleDelay / IdleStageGap. False when all 3 stages were said, idle comments
+        // are off or no talk is open. Any key/click by the player resets the stages as usual.
+        public static bool IdleNow()
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            return m != null && IsOpen && m.TestIdleNow();
         }
 
         public static bool Close()

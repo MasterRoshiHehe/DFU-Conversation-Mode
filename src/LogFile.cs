@@ -1,8 +1,7 @@
 // Own log file (v0.77.0, user 2026-12-20: "Own log file: it writes to its own file that can be turned on and off
 // live, without touching Player.log."; idea from Sprite Sound Framework - Reverberated's SpriteSoundLog).
 //
-// Setting General > OwnLogFile (OFF by default, like the tester log: testers' Player.log files keep CM's lines
-// unless they turn it on). While on, every Unity log line that starts with "[ConversationMode]" (CM's normal
+// Setting General > OwnLogFile (ON by default since 0.77.7, user 2026-12-20; was OFF in 0.77.0). While on, every Unity log line that starts with "[ConversationMode]" (CM's normal
 // lines, tester log lines, freeze-watch lines) goes to CM-log.txt instead of Player.log. Warnings, errors and
 // exceptions go to BOTH files, so a tester's Player.log still shows anything that went wrong.
 //   - File: next to Player.log (Application.persistentDataPath), the same folder as CM-freeze-watch.txt.

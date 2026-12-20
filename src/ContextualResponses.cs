@@ -391,6 +391,9 @@ namespace ConversationMode
             int back = how == "Apology" ? 1 + e.Severity : how == "Smooth" ? 2 + e.Severity : 0;
             back = Mathf.RoundToInt(Web.Sum("MakeUp", c, 0f, back, null, e, -1, how));   // v0.43.1: Web.txt [Sum:MakeUp], Choice = how
             if (back > 0) NpcDisposition.Adjust(c, back, 1, "made up (" + how + ", " + e.K + ")");
+            // v0.77.8 (CM Auto Test finding: [List:ChildWarnLiftKinds] had no live source): an accepted apology is an act the
+            // event stream keeps (Web [First:EventKind] ApologyAccepted -> Apologised): lifts a child's warning, may be a memory
+            if (how == "Apology") TownTalk.Record(c, "ApologyAccepted");
             if (allowLook) AllowLook(c);
             ConversationLayout.Meta(allowLook ? "They let you look" : "They let it go", ConversationLayout.MetaGood);   // v0.43.0
             DpMood.React("Win", "response " + how);

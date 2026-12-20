@@ -24,9 +24,10 @@ namespace CMAutoTest
             if (!gm.IsPlayerInsideBuilding) { Report.Add(R.SKIP, "live talk", "the player is not inside a building (synthetic NPCs need an interior)"); yield break; }
             var npcs = new List<TestNpc>();
             var skipped = new List<string>();
-            if (AutoTestMain.RoomNpcs) npcs.AddRange(Npcs.RoomNpcs(skipped)); else Report.NotCovered.Add("Room NPCs (Test > RoomNpcs off).");
-            if (AutoTestMain.FactionNpcs) npcs.AddRange(Npcs.FactionSamples()); else Report.NotCovered.Add("Faction sample NPCs (Test > FactionNpcs off).");
-            if (AutoTestMain.ServiceNpcs) npcs.AddRange(Npcs.ServiceNpcs()); else Report.NotCovered.Add("Service NPCs (Test > ServiceNpcs off).");
+            if (!AutoTestMain.LiveTalk) Report.NotCovered.Add("NPC dialogue walk (Test > LiveTalk off): the framework scenarios still ran.");
+            else if (AutoTestMain.RoomNpcs) npcs.AddRange(Npcs.RoomNpcs(skipped)); else Report.NotCovered.Add("Room NPCs (Test > RoomNpcs off).");
+            if (AutoTestMain.LiveTalk && AutoTestMain.FactionNpcs) npcs.AddRange(Npcs.FactionSamples()); else if (AutoTestMain.LiveTalk) Report.NotCovered.Add("Faction sample NPCs (Test > FactionNpcs off).");
+            if (AutoTestMain.LiveTalk && AutoTestMain.ServiceNpcs) npcs.AddRange(Npcs.ServiceNpcs()); else if (AutoTestMain.LiveTalk) Report.NotCovered.Add("Service NPCs (Test > ServiceNpcs off).");
             if (skipped.Count > 0) Report.Add(R.INFO, "room NPCs skipped on purpose", string.Join("; ", skipped.ToArray()));
             int api = Cm.ApiVersion;
             if (npcs.Count == 0) Report.Add(R.WARN, "talk loop", "0 NPCs to talk to: Test > RoomNpcs, FactionNpcs and ServiceNpcs are off (or the room is empty), so only the scenario talks ran");
@@ -35,6 +36,22 @@ namespace CMAutoTest
             if (api > 0 && Cm.M("CMTest", "Services", 0) == null) Report.NotCovered.Add("Service buttons inside the talk (buy, train, repair, spells...): CMTest lists only the dialogue rows, so service NPCs are checked for the services entry but their services are not pressed.");
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
             tree.Length = 0; Blocked.Clear(); infraDone = false; warmed = false;
+            // 0.5.0: one live scenario per CM framework (Scenarios1/2.cs), each in its own report section
+            if (api > 0)
+            {
+                yield return Scenario("Event stream", "event stream (punch, act kinds, caps, children, fading)...", EventScenario);
+                yield return Scenario("Opinion and disposition", "opinion decay over days...", DecayScenario);
+                yield return Scenario("Names and titles", "names, age and trust bands...", NameAgeTrustScenario);
+                yield return Scenario("Variant keys and Khajiit", "line variant keys, Khajiit NPC and player...", VariantScenario);
+                PutRaceBack();
+                yield return Scenario("Second chances", "Second chances...", SecondChanceScenario);
+                yield return Scenario("Services and service comments", "temple donation...", DonationScenario);
+                yield return Scenario("Race prejudice", "race prejudice and tone...", PrejudiceToneScenario);
+                yield return Scenario("Player tags", "player tags and news delivery...", TagScenario);
+                yield return Scenario("Ripple and child warning", "child warnings...", ChildWarnScenario);
+                yield return Scenario("Long-term memory and grudges", "long-term memory, grudges, absence...", MemoryScenario);
+            }
+            else Report.NotCovered.Add("Live framework scenarios: the CM build has no CMTest hooks.");
             if (Cm.T("Witness") != null)
             {
                 IEnumerator ws = WitnessScenario();
@@ -95,6 +112,9 @@ namespace CMAutoTest
                 if (t.Synthetic) { Npcs.Despawn(t); Npcs.RealBuilding(snap); }
                 yield return null;
             }
+            if (abortWhy == null) yield return Scenario("Save round trip", "save round trip and new-game reset...", SaveScenario);
+            if (abortWhy == null && AutoTestMain.Outdoor) { IEnumerator od = OutdoorPhase(); while (od.MoveNext() && abortWhy == null) yield return od.Current; }
+            else if (abortWhy == null) Report.NotCovered.Add("Outdoor parts (Test > Outdoor is off).");
             if (Blocked.Count > 0) { var bl = new List<string>(); foreach (var kv in Blocked) bl.Add(kv.Key + " x" + kv.Value); Report.Add(R.INFO, "consequences the sandbox blocked (would have happened in play)", string.Join(", ", bl.ToArray())); }
             if (tree.Length > 0) { Report.Extra.AppendLine("==== DIALOGUE ROWS WALKED ===="); Report.Extra.Append(tree); }
         }
@@ -161,7 +181,7 @@ namespace CMAutoTest
                     checks.Add("context: faction " + Cm.GetOn(ctx, "NpcFaction") + ", " + Cm.GetOn(ctx, "RaceShown") + ", disposition " + Cm.GetOn(ctx, "Disposition")
                         + (npcRec != null ? ", opinion " + Cm.GetOn(npcRec, "Opinion") + ", met " + Cm.GetOn(npcRec, "TimesMet") + "x" : ", NO NPC RECORD"));
                     if (npcRec == null) fails.Add("no NPC record in the context");
-                    try { object arch = Cm.Call("Archetypes", "For", ctx); checks.Add("archetype " + (arch != null ? Convert.ToString(Cm.GetOn(arch, "Primary")) : "none")); } catch { }
+                    try { object arch = Cm.CallTyped("Archetypes", "For", new[] { Cm.T("SocialContext") }, ctx); checks.Add("archetype " + (arch != null ? Convert.ToString(Cm.GetOn(arch, "Primary")) : "none")); } catch { }
                     try { checks.Add("trust " + Cm.Call("NpcTrust", "Band", ctx)); } catch { }
                 }
             }
@@ -446,6 +466,7 @@ namespace CMAutoTest
         {
             lastPress = "ok";
             walkPresses++;
+            pressing = true;
             string beforeRows = Sig(Rows()), beforeLine = NpcLine();
             int errorsBefore = Report.ErrorCount;
             Report.Step = "Live talk / " + t.Label + " / " + row.Text;
@@ -487,6 +508,7 @@ namespace CMAutoTest
                     if (grace < until) until = grace;
                 }
             }
+            pressing = false;
             if (result == null) { result = "nothing happened"; lastPress = "dead"; }
             int newErrors = Report.ErrorCount - errorsBefore;
             string blocked = TakeNotes();

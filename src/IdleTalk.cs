@@ -138,6 +138,14 @@ namespace ConversationMode
     {
         float idleSince = -1f;
         int idleStage;
+        bool idleForce;   // v0.77.8 CM Auto Test (CMTest.IdleNow): the next idle stage fires on the next free frame
+
+        internal bool TestIdleNow()
+        {
+            if (!IdleTalk.Enabled || activeWindow == null || idleStage >= 3) return false;
+            idleForce = true;
+            return true;
+        }
 
         void ResetIdle()
         {
@@ -147,7 +155,7 @@ namespace ConversationMode
 
         void TickIdle()
         {
-            if (!IdleTalk.Enabled || activeWindow == null) { ResetIdle(); return; }
+            if (!IdleTalk.Enabled || activeWindow == null) { ResetIdle(); idleForce = false; return; }
             float now = Time.realtimeSinceStartup;
             if (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f)
             {
@@ -170,7 +178,8 @@ namespace ConversationMode
             if (idleStage >= 3) return;
             float due = idleStage == 0 ? IdleTalk.Delay : IdleTalk.StageGap;
             try { NpcArch na = Archetypes.For(TalkManager.Instance); if (na != null) due *= na.Patience; } catch { }   // v0.33.0: Jester 0.4x, Sage 1.6x
-            if (now - idleSince < due) return;
+            if (now - idleSince < due && !idleForce) return;
+            idleForce = false;
             idleStage++;
             idleSince = now;
             // v0.32.0 (user): idling on the Lower portrait risks a stare check, at a lower chance than an answer.

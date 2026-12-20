@@ -15,12 +15,12 @@ namespace CMAutoTest
 {
     public class AutoTestMain : MonoBehaviour
     {
-        public const string Version = "0.4.1";
+        public const string Version = "0.5.0";
         public static Mod mod;
         public static AutoTestMain Instance;
 
         // settings
-        public static bool Armed, LiveTalk = true, RoomNpcs = true, FactionNpcs = true, ServiceNpcs = true, SelfTest = true, RequireInside = true, GodMode = true;
+        public static bool Armed, LiveTalk = true, RoomNpcs = true, FactionNpcs = true, ServiceNpcs = true, SelfTest = true, RequireInside = true, GodMode = true, Outdoor = true;
         public static int SliceMs = 6, MaxPressesPerNpc = 25, MaxMinutes = 20;
 
         public bool Running { get { return runner != null && runner.Running; } }
@@ -52,6 +52,7 @@ namespace CMAutoTest
             FactionNpcs = s.GetBool("Test", "FactionNpcs");
             ServiceNpcs = s.GetBool("Test", "ServiceNpcs");
             SelfTest = s.GetBool("Test", "WebSelfTest");
+            try { Outdoor = s.GetBool("Test", "Outdoor"); } catch { Outdoor = true; }
             MaxPressesPerNpc = s.GetInt("Test", "MaxChoicesPerNpc");
             MaxMinutes = s.GetInt("Test", "MaxMinutes");
             RequireInside = s.GetBool("Safety", "RequireInside");
