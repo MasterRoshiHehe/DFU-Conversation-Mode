@@ -32,7 +32,7 @@ namespace CMAutoTest
             int api = Cm.ApiVersion;
             if (npcs.Count == 0) Report.Add(R.WARN, "talk loop", "0 NPCs to talk to: Test > RoomNpcs, FactionNpcs and ServiceNpcs are off (or the room is empty), so only the scenario talks ran");
             Report.Add(R.INFO, "talk plan", npcs.Count + " NPCs; " + (api > 0 ? "rows walked in 3 tones, up to " + AutoTestMain.MaxPressesPerNpc + " choices each" : "open/close checks only (no CMTest driver in this CM build)"));
-            if (api > 0 && Cm.M("CMTest", "Services", 0) != null) Report.NotCovered.Add("Quest services (quest offers) are not pressed: the quest machine is not part of the test snapshot.");
+            if (api > 0 && Cm.M("CMTest", "Services", 0) != null) Report.NotCovered.Add("MANUAL (tested by hand): quest services (quest offers) are not pressed: the quest machine is not part of the test snapshot.");
             if (api > 0 && Cm.M("CMTest", "Services", 0) == null) Report.NotCovered.Add("Service buttons inside the talk (buy, train, repair, spells...): CMTest lists only the dialogue rows, so service NPCs are checked for the services entry but their services are not pressed.");
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
             tree.Length = 0; Blocked.Clear(); infraDone = false; warmed = false;

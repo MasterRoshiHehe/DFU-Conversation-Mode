@@ -18,6 +18,7 @@ namespace CMAutoTest
         public int Gold, Health, Fatigue, Magicka, Items; public bool God, Arrested, Surrender;
         public PlayerEntity.Crimes Crime;
         public short[] Legal;
+        public short[] Skills;   // 0.8.3: the guild-join check raises skills for eligibility; restored here
         public Dictionary<int, int> Reps = new Dictionary<int, int>();
         public bool InBuilding, OpenShop, Tavern; public PlayerGPS.DiscoveredBuilding Building;
         public long Bank = -1; public int BankRegion = -1;
@@ -57,6 +58,8 @@ namespace CMAutoTest
             s.CmJson = CmExportJson(out s.CmType);
             s.Gold = pe.GoldPieces; s.God = pe.GodMode; s.Health = pe.CurrentHealth; s.Fatigue = pe.CurrentFatigue; s.Magicka = pe.CurrentMagicka;
             s.Items = pe.Items.Count; s.Crime = pe.CrimeCommitted; s.Arrested = pe.Arrested; s.Surrender = pe.HaveShownSurrenderToGuardsDialogue;
+            s.Skills = new short[DaggerfallWorkshop.Game.Entity.DaggerfallSkills.Count];
+            for (int i = 0; i < s.Skills.Length; i++) s.Skills[i] = pe.Skills.GetPermanentSkillValue((DaggerfallConnect.DFCareer.Skills)i);
             s.Legal = new short[pe.RegionData.Length];
             for (int i = 0; i < s.Legal.Length; i++) s.Legal[i] = pe.RegionData[i].LegalRep;
             foreach (int id in new List<int>(pe.FactionData.FactionDict.Keys)) s.Reps[id] = pe.FactionData.GetReputation(id);
@@ -105,6 +108,7 @@ namespace CMAutoTest
             try
             {
                 pe.GoldPieces = s.Gold; pe.GodMode = s.God;
+                if (s.Skills != null) for (int i = 0; i < s.Skills.Length; i++) if (pe.Skills.GetPermanentSkillValue((DaggerfallConnect.DFCareer.Skills)i) != s.Skills[i]) pe.Skills.SetPermanentSkillValue((DaggerfallConnect.DFCareer.Skills)i, s.Skills[i]);
                 pe.CurrentHealth = Math.Max(s.Health, 1); pe.CurrentFatigue = s.Fatigue; pe.CurrentMagicka = s.Magicka;
                 if (pe.CrimeCommitted != s.Crime) pe.CrimeCommitted = s.Crime;
                 pe.Arrested = s.Arrested; pe.HaveShownSurrenderToGuardsDialogue = s.Surrender;

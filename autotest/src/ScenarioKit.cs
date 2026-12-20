@@ -55,7 +55,7 @@ namespace CMAutoTest
             new[] { "Personal space", "View mode + zoom 3x held: reactions escalate, PersonalSpace event, dismissal walk-out blocked, zoom 1 stops it" },
             new[] { "Idle comments", "real idle timer gives stage 1; IdleNow stages 2 and 3; no 4th" },
             new[] { "Guild join and leave", "a guild hall service NPC's Join/Leave row reaches the step, the sandbox blocks the real membership change" },
-            new[] { "Quest offers in the talk", "not pressed", "", "accepting a quest would start a real quest; the quest machine is not part of the test snapshot, so the test cannot put it back" },
+            new[] { "Quest offers in the talk", "not pressed", "", "accepting a quest would start a real quest; the quest machine is not part of the test snapshot, so the test cannot put it back", "MANUAL" },
             new[] { "Glance checks (info panel)", "a mage in its own hall is recognised exactly when the daily gate passes, shown as a plain panel value and replaced by the told guild; the Thieves Guild is never named to a non-member (CMTest.PanelLines)" },
             new[] { "Eyes-up and staring", "Stare: tolerated look costs patience, caught = bust + CaughtPeeking + opinion drop + Second chances rows, again-bust, retaliation profiles of 3 factions, never a child" },
             new[] { "Demands (pay, haggle, call out, refuse, ignore)", "a caught stare at a Red Lantern worker ends in a fee (real path); fees raised as a retaliation does: demanded not taken, Fined event, the step offers the rows Web allows, pay takes the exact sum, haggle pays half or greys, call out drops it or greys, refuse closes it with the Web outcome (sandbox-held), ignoring it at the end of the talk counts as ignored" },
@@ -63,7 +63,7 @@ namespace CMAutoTest
             new[] { "Dynamic Portraits moods", "the silent treatment and a dismissal turn the DP portrait angry (DP moodOverride _Ang)" },
             new[] { "Dynamic Portraits Lower switch and focus", "DP SetLower(true/false) on a scene NPC with NPCFR Lower art (else a vanilla face): PortraitState DpLower / LowerShown / Lower / Frame / tags; ShowLower fake leaves DP alone; focus spot + anchor reported", "", "needs CM 0.77.13 (CMTest API 6: PortraitState) and Dynamic Portraits loaded" },
             new[] { "Other mods' NPC menus", "a list menu pushed on an NPC the way another mod does it is absorbed: the talk opens with its items as rows, a picked row runs the mod's own handler with the right item" },
-            new[] { "Advanced Dialogue", "with Advanced Dialogue loaded, its rows sit under the Advanced Dialogue menu category", "", "Advanced Dialogue is not loaded in the game the test ran in" },
+            new[] { "Advanced Dialogue", "with Advanced Dialogue loaded, its rows sit under the Advanced Dialogue menu category", "", "Advanced Dialogue is not loaded in the game the test ran in", "MANUAL" },
             new[] { "Tone feedback", "after a polite and a blunt roll, switching back to that tone shows the Win/Lose readout that matches the roll" },
             new[] { "Voice barks and typed speech", "an answer types out letter by letter in the time the NPC's voice schedule says, pace fixed per NPC; a Khajiit NPC barks with a Khajiit clip and keeps that clip across talks" },
             new[] { "Mouth overlay (lip sync)", "MouthState while a scene NPC with a MouthOverlay record answers: mouth shapes change while typing, closed (X) after", "", "needs CM 0.77.13 (CMTest API 6: MouthState)" },
@@ -71,7 +71,7 @@ namespace CMAutoTest
             new[] { "Lower-portrait (exposed) lines", "faked Lower portrait: unaware NPC -> Upper idle, after a tolerated look -> Idle:Lower, Upper again -> Upper idle, child never", "", "needs CM 0.77.13 (CMTest API 6: ShowLower)" },
             new[] { "Slow frames", "every frame of the run watched: none over 1 s, hitches of 250 ms to 1 s listed with the step they happened in" },
             new[] { "Always-silent systems", "after the whole run: no vampire line was said, Liar/Reliable/Charmer/Coward at 0, no GiftGiven/Helped event" },
-            new[] { "Real save/load isolation", "not driven", "", "the test never writes a save (user rule), and loading a save during the run would end the run and throw away unsaved play; isolation is checked through CM's own export/import and the new-game reset (Per-save memory isolation row)" },
+            new[] { "Real save/load isolation", "not driven", "", "the test never writes a save (user rule), and loading a save during the run would end the run and throw away unsaved play; isolation is checked through CM's own export/import and the new-game reset (Per-save memory isolation row)", "MANUAL" },
         };
 
         // Builder 2's handoff (CODEBASE-HANDOFF-for-autotest.md, "System index"): the 29 CM systems and the report sections
@@ -122,7 +122,16 @@ namespace CMAutoTest
                     if (r.Section == sys[0] || (sys.Length > 2 && sys[2].Length > 0 && Array.IndexOf(sys[2].Split('|'), r.Section) >= 0)) { if (r.Status == R.PASS) p++; else if (r.Status == R.FAIL) f++; else if (r.Status == R.WARN) w++; else if (r.Status == R.SKIP) s++; }
                 string verdict;
                 string why = sys.Length > 3 && sys[3].Length > 0 ? sys[3] : null;
-                if (p + f + w == 0)
+                bool manual = sys.Length > 4 && sys[4] == "MANUAL";
+                if (p + f + w == 0 && manual)
+                {
+                    // 0.8.3 (user 17:35): quest offers, Advanced Dialogue and real save/load are tested by hand; not a fail
+                    string keep = Report.Section; Report.Section = sys[0];
+                    Report.Add(R.INFO, "MANUAL", "tested by hand (user 2026-12-20): " + why);
+                    Report.Section = keep;
+                    verdict = "MANUAL";
+                }
+                else if (p + f + w == 0)
                 {
                     string keep = Report.Section; Report.Section = sys[0];
                     Report.Add(R.FAIL, "NOT COVERED", why != null ? why : "no live check ran for this system in this run" + (s > 0 ? " (" + s + " skipped)" : ""));
@@ -132,10 +141,10 @@ namespace CMAutoTest
                 else verdict = f > 0 ? "FAIL" : w > 0 ? "PASS with warnings" : "PASS";
                 verdicts[sys[0]] = verdict;
                 sb.Append(verdict.PadRight(20)).Append(sys[0]).Append("  [").Append(p).Append(" pass, ").Append(f).Append(" fail, ").Append(w).Append(" warn, ").Append(s).Append(" skip]")
-                  .AppendLine().Append("                    live: ").AppendLine(p + f + w == 0 && why != null ? "NOT COVERED: " + why : sys[1]);
+                  .AppendLine().Append("                    live: ").AppendLine(p + f + w == 0 && why != null ? (verdict == "MANUAL" ? "MANUAL (tested by hand): " : "NOT COVERED: ") + why : sys[1]);
             }
             sb.AppendLine();
-            sb.AppendLine("==== COVERAGE AGAINST THE 29 SYSTEMS OF BUILDER 2'S HANDOFF (any FAIL or NOT COVERED part = FAIL) ====");
+            sb.AppendLine("==== COVERAGE AGAINST THE 29 SYSTEMS OF BUILDER 2'S HANDOFF (any FAIL or NOT COVERED part = FAIL; MANUAL = tested by hand) ====");
             int ok = 0, bad = 0;
             foreach (var h in HandoffMap)
             {
@@ -143,7 +152,7 @@ namespace CMAutoTest
                 foreach (string sec in h[2].Split('|'))
                 {
                     string v; if (!verdicts.TryGetValue(sec, out v)) v = "FAIL (NOT COVERED)";
-                    if (v.StartsWith("FAIL")) fail = true; else if (v != "PASS") warn = true;
+                    if (v.StartsWith("FAIL")) fail = true; else if (v != "PASS" && v != "MANUAL") warn = true;
                     parts.Add(sec + ": " + v);
                 }
                 if (fail) bad++; else ok++;
@@ -236,6 +245,39 @@ namespace CMAutoTest
             }
             catch (Exception e) { return "unreadable: " + e.Message; }
         }
+        // 0.8.3 (run 4: 12 fails read the rows while the NPC was still talking): CM shows a Second chances moment's rows only
+        // once the NPC has finished (ConversationModeMain.TickResponses: layout IsTalking / OfferActive, SpeechQueuePending,
+        // BustSequenceActive, EyesUpBusy). NpcBusy names what still holds it; WaitNpcDone waits until none does and the
+        // pending moment (if any) was promoted, for 3 quiet frames, at most max seconds.
+        static string NpcBusy()
+        {
+            var b = new List<string>();
+            try
+            {
+                object m = Cm.Main, l = m != null ? Cm.CallOn(m, "CurrentLayout") : null;
+                Func<object, string, bool> on = (o, n) => { try { return o != null && Convert.ToBoolean(Cm.GetOn(o, n)); } catch { return false; } };
+                if (on(l, "IsTalking")) b.Add("talking");
+                if (on(l, "OfferActive")) b.Add("offer");
+                if (on(m, "SpeechQueuePending")) b.Add("speech queue");
+                if (on(m, "BustSequenceActive")) b.Add("bust sequence");
+                if (on(m, "EyesUpBusy")) b.Add("eyes-up");
+            }
+            catch { }
+            return string.Join("+", b.ToArray());
+        }
+        static float lastNpcWait;
+        static IEnumerator WaitNpcDone(float max = 30f)
+        {
+            float t0 = Time.realtimeSinceStartup, u = t0 + max; int quiet = 0;
+            while (Time.realtimeSinceStartup < u)
+            {
+                bool pend = false; try { pend = Cm.Get("ContextualResponses", "Pending") != null; } catch { }
+                if (NpcBusy().Length == 0 && !pend) { if (++quiet >= 3) break; } else quiet = 0;
+                yield return null;
+            }
+            lastNpcWait = Time.realtimeSinceStartup - t0;
+        }
+        static string WaitedNote() { string b = NpcBusy(); return "waited " + lastNpcWait.ToString("0.0") + " s for the NPC" + (b.Length > 0 ? ", still busy: " + b : ""); }
         // 0.8.1: the days away CM captured when this talk's first decay moved LastDay (NpcDisposition.awayAtOpen; the greeting
         // reads it before Meet raises TimesMet, so calling AwayDays after the open gives 0). -1 = nothing captured today.
         static int AwayAtOpen(object rec)

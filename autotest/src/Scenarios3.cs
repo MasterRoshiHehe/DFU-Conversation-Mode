@@ -157,7 +157,24 @@ namespace CMAutoTest
         }
 
         // ================= Guild join / leave rows (sandbox blocks the real join) =================
+        // 0.8.3 (run 4: a level-1 character qualified for no guild, so no join offer came): raise every skill to 80 and the
+        // Fighters/Mages Guild standing to at least 10 for this check only, then put both back (Safety's snapshot also holds them).
         IEnumerator GuildJoinScenario()
+        {
+            var pe0 = GameManager.Instance.PlayerEntity;
+            var sk = new short[DaggerfallWorkshop.Game.Entity.DaggerfallSkills.Count];
+            for (int i = 0; i < sk.Length; i++) { sk[i] = pe0.Skills.GetPermanentSkillValue((DaggerfallConnect.DFCareer.Skills)i); if (sk[i] < 80) pe0.Skills.SetPermanentSkillValue((DaggerfallConnect.DFCareer.Skills)i, 80); }
+            var reps = new Dictionary<int, int>();
+            foreach (var c in Npcs.ServiceNpcs()) if ((c.Label.StartsWith("FG_") || c.Label.StartsWith("MG_")) && c.BFaction > 0 && !reps.ContainsKey(c.BFaction)) { reps[c.BFaction] = pe0.FactionData.GetReputation(c.BFaction); if (reps[c.BFaction] < 10) pe0.FactionData.SetReputation(c.BFaction, 10); }
+            try { foreach (var y in Seq(GuildJoinCore())) yield return y; }
+            finally
+            {
+                for (int i = 0; i < sk.Length; i++) pe0.Skills.SetPermanentSkillValue((DaggerfallConnect.DFCareer.Skills)i, sk[i]);
+                foreach (var kv in reps) pe0.FactionData.SetReputation(kv.Key, kv.Value);
+            }
+        }
+
+        IEnumerator GuildJoinCore()
         {
             if (!NeedApi(1, "guild join rows")) yield break;
             const string S = "Guild join and leave";
@@ -423,6 +440,23 @@ namespace CMAutoTest
         List<int> topicPath; string topicText;
         // 0.8.1: the row texts along the path; AskTopic finds each row by its text (moment rows or asked topics shift indexes)
         readonly List<string> pathTxt = new List<string>(); List<string> topicTexts;
+        readonly HashSet<string> deadTopics = new HashSet<string>(); object lastAskedRow;
+        // 0.8.3: the layout's own Row object for a shown text (its TalkManager ListItem says what the NPC knows after the ask)
+        static object LayoutRowByText(string text)
+        {
+            try
+            {
+                object lay = Cm.CallOn(Cm.Main, "CurrentLayout");
+                var rows = lay != null ? Cm.GetOn(lay, "rows") as IList : null;
+                if (rows != null) foreach (object r in rows) if (Convert.ToString(Cm.GetOn(r, "shown") ?? Cm.GetOn(r, "full")) == text) return r;
+            }
+            catch { }
+            return null;
+        }
+        static string KnowledgeOf(object row)
+        {
+            try { object it = row != null ? Cm.GetOn(row, "item") : null; return it != null ? Convert.ToString(Cm.GetOn(it, "npcKnowledgeAboutItem")) : "?"; } catch { return "?"; }
+        }
         IEnumerator FindTopic(int depth, List<int> path)
         {
             var rows = Rows();
@@ -432,6 +466,7 @@ namespace CMAutoTest
                 if (r.Kind != 0 || r.Grey || r.Opens || string.IsNullOrEmpty(r.Text)) continue;
                 string lt = r.Text.ToLowerInvariant();
                 if (lt.Contains("news") || lt.Contains("work") || lt.Contains("rumo")) continue;
+                if (deadTopics.Contains(r.Text)) continue;   // 0.8.3: topics this NPC knew nothing about (CM hides them once asked)
                 topicPath = new List<int>(path); topicPath.Add(i); topicText = r.Text; topicTexts = new List<string>(pathTxt); topicTexts.Add(r.Text); yield break;
             }
             if (depth <= 0) yield break;
@@ -465,6 +500,7 @@ namespace CMAutoTest
             }
             var rows = Rows(); int last = rows.FindIndex(x => x.Text == topicText && x.Kind == 0);
             if (last < 0) { problems.Add("the topic row '" + topicText + "' is gone (rows: " + Report.OneLine(Sig(rows), 160) + ")"); yield break; }
+            lastAskedRow = LayoutRowByText(topicText);
             foreach (var y in Seq(PressForAnswer(last))) yield return y;
             answers.Add(lastAnswer);
         }
@@ -482,16 +518,30 @@ namespace CMAutoTest
             SetOpinion(ctxOpen, 15);
             Cm.Call("CMTest", "SetTone", 1); yield return null;
             string key = KeyOf(ctxOpen);
-            topicPath = null; topicText = null;
-            foreach (var y in Seq(ToTop())) yield return y;
-            pathTxt.Clear(); foreach (var y in Seq(FindTopic(3, new List<int>()))) yield return y;
-            if (topicPath == null) { Report.Add(R.FAIL, "a vanilla topic row (kind 0) to ask again", "none found within 3 menu levels"); yield break; }
+            // 0.8.3 (run 4): a topic the NPC knows nothing about is a dead end CM hides once asked (by design, v0.36.3).
+            // Ask a topic the NPC knows: after the first ask, if its ListItem says DoesNotKnowAboutItem, try the next topic.
+            deadTopics.Clear();
             object ctx = Ctx();
             float patience = WebSum("AskRepeatPatience", ctx, null, 1, null);
             int op0 = IntOf(RecOf(ctx), "Opinion");
             int annoyed = ChangeAmount(ctx, "AskRepeatAnnoyed"), refused = ChangeAmount(ctx, "AskRepeatRefused");
             var answers = new List<string>(); var problems = new List<string>(); var stages = new List<int>(); var deltas = new List<int>();
-            for (int k = 0; k < 6; k++)
+            for (int attempt = 0; attempt < 6; attempt++)
+            {
+                topicPath = null; topicText = null;
+                foreach (var y in Seq(ToTop())) yield return y;
+                pathTxt.Clear(); foreach (var y in Seq(FindTopic(3, new List<int>()))) yield return y;
+                if (topicPath == null) break;
+                answers.Clear(); problems.Clear();
+                int opF = IntOf(CurNpcRec() ?? RecOf(ctx), "Opinion");
+                foreach (var y in Seq(AskTopic(answers, problems))) yield return y;
+                string know = KnowledgeOf(lastAskedRow);
+                if (problems.Count == 0 && know != "DoesNotKnowAboutItem") { deltas.Add(IntOf(CurNpcRec() ?? RecOf(ctx), "Opinion") - opF); break; }
+                Report.Add(R.INFO, "Ask repeat topic", "\"" + topicText + "\": the NPC knows nothing about it (" + know + "), CM hides such a dead end once asked; trying another topic");
+                deadTopics.Add(topicText); topicPath = null;
+            }
+            if (topicPath == null) { Report.Add(R.FAIL, "a vanilla topic row (kind 0) the NPC knows about, to ask again", "none found within 3 menu levels" + (deadTopics.Count > 0 ? " (dead ends: " + string.Join(" | ", new List<string>(deadTopics).ToArray()) + ")" : "")); yield break; }
+            for (int k = 1; k < 6; k++)
             {
                 int opB = IntOf(CurNpcRec() ?? RecOf(ctx), "Opinion");
                 if (k > 0)
@@ -506,7 +556,7 @@ namespace CMAutoTest
             if (problems.Count > 0) { Report.Add(R.FAIL, "asking \"" + topicText + "\" 6 times", string.Join("; ", problems.ToArray())); yield break; }
             var counts = Cm.Get("AskRepeat", "counts") as IDictionary;
             int counted = -1; string ck = null;
-            if (counts != null) foreach (DictionaryEntry kv in counts) if (Convert.ToString(kv.Key).StartsWith(key + "|")) { counted = Convert.ToInt32(kv.Value); ck = Convert.ToString(kv.Key); }
+            if (counts != null) foreach (DictionaryEntry kv in counts) if (Convert.ToString(kv.Key).StartsWith(key + "|") && Convert.ToInt32(kv.Value) > counted) { counted = Convert.ToInt32(kv.Value); ck = Convert.ToString(kv.Key); }   // 0.8.3: dead-end topics asked once are counted too
             Report.Add(counted == 6 ? R.PASS : R.FAIL, "the same topic asked 6 times is counted 6 times today", "counter " + counted + " for '" + ck + "'");
             var bad = new List<string>(); var opBad = new List<string>(); bool refusedOnce = false;
             for (int k = 1; k < answers.Count; k++)
@@ -697,11 +747,13 @@ namespace CMAutoTest
             int stBefore = -1; try { stBefore = Convert.ToInt32(Cm.GetOn(Cm.Main, "idleStage")); } catch { }
             object ctxBefore = Ctx();
             CloseTalkWindows();
-            string clickErr = null; try { Npcs.Click(n2.Npc); } catch (Exception e) { clickErr = e.Message; }
-            yield return null; yield return null; yield return null;
+            // 0.8.3 (run 4): the player's click is refused while the old window is still on the stack this frame; open the
+            // talk the way a service popup's reopen does (TalkManager.TalkToStaticNPC), same frame, then wait for CM to pick it up.
+            string clickErr = null; try { GameManager.Instance.TalkManager.TalkToStaticNPC(n2.Npc, false); } catch (Exception e) { clickErr = e.GetType().Name + " " + e.Message; }
+            bool newTalk = false;
+            for (float u = Time.realtimeSinceStartup + 3f; Time.realtimeSinceStartup < u && !newTalk; ) { yield return null; newTalk = Ctx() != null && !ReferenceEquals(Ctx(), ctxBefore); }
             int stAfter = -1; try { stAfter = Convert.ToInt32(Cm.GetOn(Cm.Main, "idleStage")); } catch { }
-            bool newTalk = Ctx() != null && !ReferenceEquals(Ctx(), ctxBefore);
-            if (clickErr != null || !newTalk) Report.Add(R.FAIL, "a talk opened right after another starts idle from stage 0", "could not open the second talk in the same frame: " + (clickErr ?? "no new talk"));
+            if (clickErr != null || !newTalk) Report.Add(R.FAIL, "a talk opened right after another starts idle from stage 0", "could not open the second talk in the same frame: " + (clickErr ?? "no new talk within 3 s (top window " + (DaggerfallUI.UIManager.TopWindow != null ? DaggerfallUI.UIManager.TopWindow.GetType().Name : "none") + ")"));
             else Report.Add(stBefore == 3 && stAfter == 0 ? R.PASS : R.FAIL, "a talk opened right after another (no frame between) starts idle from stage 0 (CM 0.77.17)", "stage " + stBefore + " at the close -> " + stAfter + " in the new talk");
             openWin = DaggerfallUI.UIManager.TopWindow as DaggerfallTalkWindow;
             foreach (var y in Seq(CloseAll())) yield return y;
@@ -733,7 +785,9 @@ namespace CMAutoTest
             TakeNotes();
             ran = false;
             for (float until = Time.realtimeSinceStartup + 15f; Time.realtimeSinceStartup < until && !ran; ) { if (Ctx() == null) break; ran = Convert.ToBoolean(Cm.Call("CMTest", "Stare", true)); if (!ran) yield return null; }
-            foreach (var y in Seq(Wait(5f))) yield return y;
+            foreach (var y in Seq(Wait(2f))) yield return y;
+            // 0.8.3 (run 4): the Bust's rows come after the bust sequence and the NPC's line; wait, then look in the main menu
+            if (Ctx() != null) { foreach (var y in Seq(WaitNpcDone())) yield return y; foreach (var y in Seq(ToTop())) yield return y; }
             string notes = TakeNotes();
             rec = CurNpcRec() ?? rec;
             int bust2 = IntOf(rec, "Busted"), peek1 = EvCount(key, "CaughtPeeking"), op1 = IntOf(rec, "Opinion");
@@ -741,7 +795,7 @@ namespace CMAutoTest
             Report.Add(ran && bust2 == bust1 + 1 ? R.PASS : R.FAIL, "a caught stare is a bust (Busted +1)", "ran " + ran + ", busted " + bust1 + " -> " + bust2);
             Report.Add(peek1 > peek0 ? R.PASS : R.FAIL, "the bust is stored as a CaughtPeeking event", "events " + peek0 + " -> " + peek1);
             Report.Add(op1 < op0 ? R.PASS : R.FAIL, "the bust lowers the opinion (BustedStaring and the retaliation)", "opinion " + op0 + " -> " + op1);
-            Report.Add(rowsUp || DaggerfallUI.UIManager.TopWindow is DaggerfallHUD || notes != null ? R.PASS : R.FAIL, "the bust raises Second chances rows (or the NPC ends the talk)", "kind-6 rows " + rowsUp + ", talk open " + (Ctx() != null) + ", sandbox notes: " + (notes ?? "none"));
+            Report.Add(rowsUp || DaggerfallUI.UIManager.TopWindow is DaggerfallHUD || notes != null ? R.PASS : R.FAIL, "the bust raises Second chances rows (or the NPC ends the talk)", "kind-6 rows " + rowsUp + ", talk open " + (Ctx() != null) + ", sandbox notes: " + (notes ?? "none") + (rowsUp ? "" : "; " + MomentNow() + " (" + WaitedNote() + ")"));
             Report.Section = "Retaliation, fines, ejection";
             Report.Add(!pe.Arrested && GameManager.Instance.IsPlayerInsideBuilding && GameManager.Instance.PlayerEnterExit.BuildingDiscoveryData.buildingKey == bk ? R.PASS : R.FAIL, "a stare retaliation never arrests, ejects or moves the player during the test (sandbox)", "notes: " + (notes ?? "none") + ", arrested " + pe.Arrested);
             Report.Section = S;
@@ -829,7 +883,7 @@ namespace CMAutoTest
             SetOpinion(ctxOpen, 0);
             Cm.Call("CMTest", "SetTone", 1); yield return null;
             Cm.Call("CMTest", "Moment", "Refused");
-            foreach (var y in Seq(Wait(0.5f))) yield return y;
+            foreach (var y in Seq(WaitNpcDone())) yield return y;   // 0.8.3: rows show once the NPC has finished
             foreach (var y in Seq(ToTop())) yield return y;   // 0.8.1 (Builder 2): with categories on the left the moment's rows show only in the main menu
             object ev = Cm.Get("ContextualResponses", "Active") ?? Cm.Get("ContextualResponses", "Pending");
             var rows = Rows(); var k6 = rows.FindAll(r => r.Kind == 6);
@@ -837,7 +891,7 @@ namespace CMAutoTest
             bool canAp = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanApologize", ev)), canBr = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanBribe", ev)), canIn = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanIntimidate", ev)), canSm = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanSmooth", ev));
             int smooth = 0; if (canSm) try { smooth = ((IList)Cm.Call("ConversationModeMain", "SmoothKinds", ev)).Count; } catch { }
             int expRows = 1 + (canAp ? 1 : 0) + (canBr ? 1 : 0) + (canIn ? 1 : 0) + smooth;   // Why, Apology, Bribe, Intimidate, one per smooth way
-            Report.Add(k6.Count == expRows ? R.PASS : R.FAIL, "a brush-off moment offers exactly the rows Web allows (Why" + (canAp ? ", Apologize" : "") + (canBr ? ", Bribe" : "") + (canIn ? ", Intimidate" : "") + (smooth > 0 ? ", " + smooth + " smooth talk" : "") + ")", k6.Count + " kind-6 rows: " + string.Join(" | ", k6.ConvertAll(r => r.Text).ToArray()) + (k6.Count == expRows ? "" : "; " + MomentNow()));
+            Report.Add(k6.Count == expRows ? R.PASS : R.FAIL, "a brush-off moment offers exactly the rows Web allows (Why" + (canAp ? ", Apologize" : "") + (canBr ? ", Bribe" : "") + (canIn ? ", Intimidate" : "") + (smooth > 0 ? ", " + smooth + " smooth talk" : "") + ")", k6.Count + " kind-6 rows: " + string.Join(" | ", k6.ConvertAll(r => r.Text).ToArray()) + (k6.Count == expRows ? "" : "; " + MomentNow() + " (" + WaitedNote() + ")"));
             Report.Add(!canAp ? R.PASS : R.FAIL, "no apology without a cause the player knows ([Group:PlayerCause])", "CanApologize " + canAp + " for a test moment with no player act");
             // ---- Bribe: lead -> ask -> amounts -> the middle sum ----
             if (!canBr) Report.Add(R.WARN, "bribe", "Web [Group:CanBribe] says no bribe for this NPC/moment: bribe not tested here");
@@ -877,7 +931,7 @@ namespace CMAutoTest
             if (ctxOpen == null) yield break;
             SetOpinion(ctxOpen, 0);
             Cm.Call("CMTest", "Moment", "Refused");
-            foreach (var y in Seq(Wait(0.5f))) yield return y;
+            foreach (var y in Seq(WaitNpcDone())) yield return y;   // 0.8.3: rows show once the NPC has finished
             foreach (var y in Seq(ToTop())) yield return y;   // 0.8.1 (Builder 2): with categories on the left the moment's rows show only in the main menu
             ev = Cm.Get("ContextualResponses", "Active") ?? Cm.Get("ContextualResponses", "Pending");
             bool ap2 = ev != null && Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanApologize", ev)), br2 = ev != null && Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanBribe", ev)), in2 = ev != null && Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanIntimidate", ev));
@@ -911,7 +965,7 @@ namespace CMAutoTest
             if (ctxOpen == null) yield break;
             SetOpinion(ctxOpen, 5);
             Cm.Call("CMTest", "Moment", "Refused");
-            foreach (var y in Seq(Wait(0.5f))) yield return y;
+            foreach (var y in Seq(WaitNpcDone())) yield return y;   // 0.8.3: rows show once the NPC has finished
             foreach (var y in Seq(ToTop())) yield return y;   // 0.8.1 (Builder 2): with categories on the left the moment's rows show only in the main menu
             int opm0 = IntOf(RecOf(Ctx()), "Opinion");
             var rr = Rows(); int other = rr.FindIndex(x => x.Kind == 7 && x.Opens && !x.Grey);
@@ -927,7 +981,7 @@ namespace CMAutoTest
             }
             // ---- a Deflect moment offers the retry row ----
             Cm.Call("CMTest", "Moment", "Deflect");
-            foreach (var y in Seq(Wait(0.5f))) yield return y;
+            foreach (var y in Seq(WaitNpcDone())) yield return y;   // 0.8.3: rows show once the NPC has finished
             foreach (var y in Seq(ToTop())) yield return y;
             var dr = Rows().FindAll(x => x.Kind == 6);
             Report.Add(dr.Count > 0 ? R.PASS : R.FAIL, "a Deflect moment offers response rows", dr.Count + ": " + string.Join(" | ", dr.ConvertAll(x => x.Text).ToArray()));

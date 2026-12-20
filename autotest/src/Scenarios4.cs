@@ -338,7 +338,7 @@ namespace CMAutoTest
                     Cm.Call("ContextualResponses", "Raise", ctx, KindVal("Penalty"), acted, true, false, null);
                 }
                 catch (Exception e) { Report.Add(R.FAIL, mode + ": raise a fee", e.GetType().Name + " " + e.Message); }
-                foreach (var y in Seq(Wait(0.8f))) yield return y;
+                foreach (var y in Seq(WaitNpcDone())) yield return y;   // 0.8.3 (run 4): the demand row shows once the NPC has finished
                 foreach (var y in Seq(ToTop())) yield return y;   // 0.8.1 (Builder 2): with categories on the left the demand row shows only in the main menu
                 object d = OpenDemandFor(key);
                 if (d == null) { Report.Add(R.FAIL, mode + ": the fee is an open demand", "Retaliation.Do returned " + (acted ?? "null") + ", no open demand for this NPC"); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); continue; }
@@ -365,7 +365,7 @@ namespace CMAutoTest
                 }
                 var rows = Rows();
                 int lead = rows.FindIndex(x => x.Kind == 6 && x.Opens && (x.Text ?? "").Contains(amount.ToString()));
-                if (lead < 0) { Report.Add(R.FAIL, mode + ": the \"About that " + amount + " gold...\" row", "no kind-6 row with the amount: " + Report.OneLine(Sig(rows), 200) + "; " + MomentNow()); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); continue; }
+                if (lead < 0) { Report.Add(R.FAIL, mode + ": the \"About that " + amount + " gold...\" row", "no kind-6 row with the amount: " + Report.OneLine(Sig(rows), 200) + "; " + MomentNow() + " (" + WaitedNote() + ")"); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); continue; }
                 if (mode == "Pay") Report.Add(R.PASS, "the demand shows as a Second chances row that names the sum", rows[lead].Text);
                 pressing = true; Cm.Call("CMTest", "Press", lead); pressing = false;
                 foreach (var y in Seq(Wait(0.4f))) yield return y;

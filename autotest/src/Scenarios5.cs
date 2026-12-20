@@ -125,10 +125,19 @@ namespace CMAutoTest
         {
             const string S = "Lower-portrait (exposed) lines";
             if (!NeedApi(6, "Lower-portrait lines (CMTest.ShowLower)")) yield break;
-            var t = Make("Lower-portrait idle NPC", 0, 1, S); if (t == null) yield break;
-            yield return null; yield return null;
-            foreach (var y in Seq(OpenCtx(t, "Lower-portrait idle NPC"))) yield return y;
-            if (ctxOpen == null) { Npcs.Despawn(t); yield break; }
+            // 0.8.3 (run 4): an NPC that refused the greeting idles from its Refusing lines, not the Lower pool; use one that talks
+            TestNpc t = null;
+            for (int tries = 0; tries < 4 && t == null; tries++)
+            {
+                var c = Make("Lower-portrait idle NPC" + (tries > 0 ? " " + (tries + 1) : ""), 0, 1, S); if (c == null) yield break;
+                yield return null; yield return null;
+                foreach (var y in Seq(OpenCtx(c, "Lower-portrait idle NPC"))) yield return y;
+                if (ctxOpen == null) { Npcs.Despawn(c); yield break; }
+                if (!RefusedNow()) { t = c; break; }
+                Report.Add(R.INFO, "Lower-portrait idle NPC", "the NPC refused the greeting (vanilla roll), so its idle lines are Refusing ones; trying another NPC");
+                foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(c);
+            }
+            if (t == null) { Report.Add(R.FAIL, "once the NPC noticed the look, its idle line comes from the Lower-portrait pool (Idle:Lower)", "NOT COVERED: 4 NPCs all refused the greeting"); yield break; }
             SetOpinion(ctxOpen, 10);
             foreach (var y in Seq(Wait(2f))) yield return y;   // greeting settles
             FakeLower(true, FakeTags);

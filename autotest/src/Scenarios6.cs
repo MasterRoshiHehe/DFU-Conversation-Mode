@@ -48,7 +48,8 @@ namespace CMAutoTest
                     bool stared = false;
                     for (float u = Time.realtimeSinceStartup + 10f; Time.realtimeSinceStartup < u && !stared; )
                     { if (Ctx() == null) break; stared = Convert.ToBoolean(Cm.Call("CMTest", "Stare", true)); if (!stared) yield return null; }
-                    foreach (var y in Seq(Wait(2.5f))) yield return y;
+                    foreach (var y in Seq(Wait(2f))) yield return y;
+                    if (Ctx() != null) foreach (var y in Seq(WaitNpcDone())) yield return y;   // 0.8.3 (run 4): the Bust's rows come once the NPC has finished
                     if (!(DaggerfallUI.UIManager.TopWindow is DaggerfallTalkWindow) || Ctx() == null) { Report.Add(R.INFO, label + ": stare inside the brush-off", "the NPC ended the talk (retaliation); trying another NPC"); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); continue; }
                     foreach (var y in Seq(ToTop())) yield return y;
                     object ev = Cm.Get("ContextualResponses", "Active") ?? Cm.Get("ContextualResponses", "Pending");
@@ -58,7 +59,7 @@ namespace CMAutoTest
                     bool canAp = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanApologize", ev)), canBr = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanBribe", ev)), canIn = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanIntimidate", ev)), canSm = Convert.ToBoolean(Cm.Call("ConversationModeMain", "CanSmooth", ev));
                     var k6 = Rows().FindAll(x => x.Kind == 6);
                     int pick = canAp ? 1 : canSm ? 1 + (canBr ? 1 : 0) + (canIn ? 1 : 0) : -1;
-                    if (pick < 0 || pick >= k6.Count) { Report.Add(R.FAIL, label + ": an apology or smooth-talk row on the Bust", "CanApologize " + canAp + ", CanSmooth " + canSm + "; rows: " + string.Join(" | ", k6.ConvertAll(x => x.Text).ToArray()) + "; " + MomentNow()); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); done = true; break; }
+                    if (pick < 0 || pick >= k6.Count) { Report.Add(R.FAIL, label + ": an apology or smooth-talk row on the Bust", "CanApologize " + canAp + ", CanSmooth " + canSm + "; rows: " + string.Join(" | ", k6.ConvertAll(x => x.Text).ToArray()) + "; " + MomentNow() + " (" + WaitedNote() + ")"); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); done = true; break; }
                     Cm.Call("CMTest", "ForceRoll", "ActOdds", win ? 1.01f : 0f);
                     int lifted0 = Report.RefusalLiftLines;
                     var all = Rows(); int ix = all.FindIndex(x => x.Kind == 6 && x.Text == k6[pick].Text);
@@ -74,7 +75,8 @@ namespace CMAutoTest
                         foreach (var y in Seq(PressForAnswer(p2))) yield return y;
                         said = lastAnswer ?? "";
                     }
-                    foreach (var y in Seq(Wait(1.5f))) yield return y;
+                    foreach (var y in Seq(Wait(0.5f))) yield return y;
+                    if (Ctx() != null) foreach (var y in Seq(WaitNpcDone(15f))) yield return y;
                     Cm.Call("CMTest", "ClearForced");
                     bool refused1 = RefusedNow();
                     int liftLines = Report.RefusalLiftLines - lifted0;

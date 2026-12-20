@@ -530,12 +530,14 @@ namespace CMAutoTest
                     IEnumerator pk = PressKey("about|0"); while (pk.MoveNext()) yield return pk.Current;   // walks into the Ask path
                     for (int pass = 0; pass < 2; pass++)
                     {
-                        foreach (var r in Rows())
+                        // 0.8.3 (run 4): CMTest.Rows gives the row's own wording; the "this one" conversion happens when the row is
+                        // drawn (ConversationLayout.Kh at FitRow). Check the text the player sees.
+                        foreach (string shownText in ScreenRowTexts())
                         {
-                            if (r.Kind == 0 || r.Kind == 2 || string.IsNullOrEmpty(r.Text)) continue;
+                            if (string.IsNullOrEmpty(shownText)) continue;
                             checkedRows++;
-                            string t = " " + r.Text.ToLowerInvariant() + " ";
-                            if (t.Contains(" i ") || t.Contains(" i'm ") || t.Contains(" my ") || t.Contains(" me ") || t.Contains(" me?") || t.Contains(" me.")) leftFirst.Add(r.Text);
+                            string t = " " + shownText.ToLowerInvariant() + " ";
+                            if (t.Contains(" i ") || t.Contains(" i'm ") || t.Contains(" my ") || t.Contains(" me ") || t.Contains(" me?") || t.Contains(" me.")) leftFirst.Add(shownText);
                         }
                         try { Cm.Call("CMTest", "Back"); } catch { }
                         yield return null; yield return null;
@@ -546,6 +548,32 @@ namespace CMAutoTest
             }
             PutRaceBack();
             if (!already) Report.Add(GameManager.Instance.PlayerEntity.Race != Races.Khajiit ? R.PASS : R.FAIL, "your character's race is put back after the Khajiit check", GameManager.Instance.PlayerEntity.Race.ToString());
+        }
+
+        // 0.8.3: the rows as drawn: ConversationLayout.Kh(row, shown) for every player row (topics and organisations keep
+        // their own wording, as in CM). Falls back to the raw row text when the layout can't be read.
+        static List<string> ScreenRowTexts()
+        {
+            var l = new List<string>();
+            try
+            {
+                object lay = Cm.CallOn(Cm.Main, "CurrentLayout");
+                var rows = lay != null ? Cm.GetOn(lay, "rows") as IList : null;
+                if (rows != null)
+                {
+                    foreach (object r in rows)
+                    {
+                        int kind = Convert.ToInt32(Cm.GetOn(r, "kind"));
+                        if (kind == 0 || kind == 2) continue;
+                        string sh = Convert.ToString(Cm.GetOn(r, "shown") ?? Cm.GetOn(r, "full"));
+                        l.Add(Convert.ToString(Cm.CallOn(lay, "Kh", r, sh)));
+                    }
+                    return l;
+                }
+            }
+            catch { l.Clear(); }
+            foreach (var r in Rows()) if (r.Kind != 0 && r.Kind != 2) l.Add(r.Text);
+            return l;
         }
 
         // ================= Second chances =================
@@ -562,7 +590,8 @@ namespace CMAutoTest
             SetOpinion(ctxOpen, -80);
             IEnumerator pk = PressKey("about|0"); while (pk.MoveNext()) yield return pk.Current;
             bool refused = Fact(KeyOf(ctxOpen), "Name") == null;
-            string mom = MomentNow();
+            IEnumerator wd = WaitNpcDone(); while (wd.MoveNext()) yield return wd.Current;   // 0.8.3: rows come once the NPC has finished
+            string mom = MomentNow() + " (" + WaitedNote() + ")";
             for (int b = 0; b < 5; b++) { try { Cm.Call("CMTest", "Back"); } catch { } yield return null; }
             yield return null;
             var rows = Rows();
@@ -608,13 +637,18 @@ namespace CMAutoTest
             }
             int gold0 = GameManager.Instance.PlayerEntity.GoldPieces;
             pressing = true; Cm.Call("CMTest", "PressService", di); yield return null; yield return null; pressing = false;
+            // 0.8.3 (run 4): CM answers the donation popup in place (log "DaggerfallGuildServiceDonation with 6 choice(s)") once
+            // the NPC has spoken; wait for an amount row (a row with a number) instead of reading two frames later.
             var rows = Rows();
-            int ai = rows.FindIndex(r => !r.Grey && r.Kind != 3 && !r.Opens);
+            Predicate<RowInfo> amount = r => !r.Grey && r.Kind != 3 && !r.Opens && System.Text.RegularExpressions.Regex.IsMatch(r.Text ?? "", "[0-9]");
+            for (float u = Time.realtimeSinceStartup + 15f; Time.realtimeSinceStartup < u && rows.FindIndex(amount) < 0; ) { yield return null; rows = Rows(); }
+            int ai = rows.FindIndex(amount);
+            if (ai < 0) ai = rows.FindIndex(r => !r.Grey && r.Kind != 3 && !r.Opens);
             if (ai >= 0) { IEnumerator pa = PressForAnswer(ai); while (pa.MoveNext()) yield return pa.Current; }
             IEnumerator w = Wait(1f); while (w.MoveNext()) yield return w.Current;
             int paid = gold0 - GameManager.Instance.PlayerEntity.GoldPieces;
             object ev = LastEvent(key, "Donated");
-            Report.Add(paid > 0 ? R.PASS : R.FAIL, "a donation through the temple's service takes gold", "paid " + paid + " (amount row \"" + (ai >= 0 ? rows[ai].Text : "none") + "\")");
+            Report.Add(paid > 0 ? R.PASS : R.FAIL, "a donation through the temple's service takes gold", "paid " + paid + " (amount row \"" + (ai >= 0 ? rows[ai].Text : "none") + "\"; rows " + Report.OneLine(Sig(rows), 160) + ")");
             Report.Section = "Event stream";
             Report.Add(ev != null ? R.PASS : R.FAIL, "a live temple donation is stored as a Donated event", EvText(ev));
             Report.Section = S;
