@@ -32,7 +32,7 @@ namespace CMAutoTest
             if (npcs.Count == 0) Report.Add(R.WARN, "talk loop", "0 NPCs to talk to: Test > RoomNpcs, FactionNpcs and ServiceNpcs are off (or the room is empty), so only the scenario talks ran");
             Report.Add(R.INFO, "talk plan", npcs.Count + " NPCs; " + (api > 0 ? "rows walked in 3 tones, up to " + AutoTestMain.MaxPressesPerNpc + " choices each" : "open/close checks only (no CMTest driver in this CM build)"));
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
-            tree.Length = 0; Blocked.Clear(); infraDone = false;
+            tree.Length = 0; Blocked.Clear(); infraDone = false; warmed = false;
             if (Cm.T("Witness") != null)
             {
                 IEnumerator ws = WitnessScenario();
@@ -442,11 +442,13 @@ namespace CMAutoTest
         // A struck in the building -> B reacts once on the next talk (opinion change, Wit = the event's Seq), not again on the
         // second talk, A (the target) gets no witness reaction, a child witness gets its seen-mark.
         DaggerfallTalkWindow openWin;
+        bool warmed;   // CM's prewarm (portrait camera, shaders) and DP's portrait preload run ~2.5 s after spawning/transitions
         IEnumerator Open(TestNpc t)
         {
             openWin = null;
             CloseTalkWindows();
             yield return null;
+            if (!warmed) { warmed = true; float w = Time.realtimeSinceStartup + 3f; while (Time.realtimeSinceStartup < w) yield return null; }
             Npcs.Click(t.Npc);
             float until = Time.realtimeSinceStartup + OpenTimeout;
             while (Time.realtimeSinceStartup < until)
