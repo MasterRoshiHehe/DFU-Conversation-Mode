@@ -116,6 +116,12 @@ namespace ConversationMode
         {
             if (c == null) return null;
             string r = !string.IsNullOrEmpty(c.RaceShown) ? c.RaceShown : AboutTalk.RaceDisplay(c.Race);
+            if (CreatureRace.IsCreature(r))   // v0.78.1: a creature keeps its name bank race's voice folder ([First:VoiceRaceKey] may give its own)
+            {
+                r = null;
+                try { if (c.Tm != null && c.Tm.StaticNPC != null) r = AboutTalk.RaceFromNameBank((int)c.Tm.StaticNPC.Data.nameBank); } catch { }
+                if (r == null) r = AboutTalk.RaceDisplay(c.Race);
+            }
             if (string.IsNullOrEmpty(r)) return null;
             switch (r.Replace(" ", "").ToLowerInvariant())
             {

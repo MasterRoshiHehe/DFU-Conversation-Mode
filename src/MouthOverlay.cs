@@ -34,14 +34,23 @@ namespace ConversationMode
         class Entry { public Place Base; public Dictionary<int, Place> Frames; }
         // portrait record -> "Upper|Neutral" -> entry
         static readonly Dictionary<int, Dictionary<string, Entry>> records = new Dictionary<int, Dictionary<string, Entry>>();
+        // v0.78.0: "MouthOverlayCen" = mouth places on the record's censored portrait (Weeberfall Censored look)
+        static readonly Dictionary<int, Dictionary<string, Entry>> recordsCen = new Dictionary<int, Dictionary<string, Entry>>();
 
-        public static void Clear() { records.Clear(); }
+        public static void Clear() { records.Clear(); recordsCen.Clear(); lastTex = null; }
         public static int Count { get { return records.Count; } }
 
         // ---------------- Loading ----------------
         public static void Parse(string text)
         {
-            if (string.IsNullOrEmpty(text) || text.IndexOf("MouthOverlay", StringComparison.Ordinal) < 0)
+            ParseKey(text, "MouthOverlay", records);
+            if (!string.IsNullOrEmpty(text) && text.IndexOf("MouthOverlayCen", StringComparison.Ordinal) >= 0)
+                ParseKey(text, "MouthOverlayCen", recordsCen);
+        }
+
+        static void ParseKey(string text, string key, Dictionary<int, Dictionary<string, Entry>> into)
+        {
+            if (string.IsNullOrEmpty(text) || text.IndexOf(key, StringComparison.Ordinal) < 0)
                 return;
             if (text[0] == '﻿') text = text.Substring(1);
             fsData data;
@@ -52,7 +61,7 @@ namespace ConversationMode
                 if (item == null || !item.IsDictionary) continue;
                 var d = item.AsDictionary;
                 fsData mo, fp;
-                if (!d.TryGetValue("MouthOverlay", out mo) || mo == null || !mo.IsDictionary) continue;
+                if (!d.TryGetValue(key, out mo) || mo == null || !mo.IsDictionary) continue;
                 if (!d.TryGetValue("FlatPortrait", out fp) || fp == null) continue;
                 int portrait = fp.IsInt64 ? (int)fp.AsInt64 : fp.IsDouble ? (int)fp.AsDouble : fp.IsString && int.TryParse(fp.AsString, out portrait) ? portrait : -1;
                 if (portrait < 0) continue;
@@ -83,7 +92,7 @@ namespace ConversationMode
                         parts[part + "|" + mood] = e;
                     }
                 }
-                if (parts.Count > 0) records[portrait] = parts;
+                if (parts.Count > 0) into[portrait] = parts;
             }
         }
 
@@ -127,6 +136,20 @@ namespace ConversationMode
         static Entry lastEntry;
         static int lastFrame;
         static string lastWhy;
+        static int lastGen;
+
+        // v0.77.13 CM Auto Test (CMTest.MouthState): the lip-sync state of the portrait drawn last. Read-only.
+        internal static Dictionary<string, string> TestState()
+        {
+            return new Dictionary<string, string>
+            {
+                { "Shape", shown.ToString() },                         // mouth shape on screen now, X = none
+                { "Frame", lastFrame.ToString() },                     // portrait frame index the overlay was placed for
+                { "HasEntry", lastEntry != null ? "1" : "0" },         // a MouthOverlay record matched that portrait part + mood
+                { "Why", lastWhy ?? "" },                              // e.g. "portrait 182 Upper Neutral" or why none matched
+                { "Records", records.Count.ToString() },
+            };
+        }
 
         internal static string FrameName(Texture tex)
         {
@@ -152,6 +175,8 @@ namespace ConversationMode
         static Entry Resolve(Texture tex, out int frame)
         {
             frame = 0;
+            int g = CensorBridge.Generation;   // v0.78.0: look switched
+            if (g != lastGen) { lastGen = g; lastTex = null; }
             if (tex == lastTex) { frame = lastFrame; return lastEntry; }
             lastTex = tex;
             lastEntry = null;
@@ -164,12 +189,15 @@ namespace ConversationMode
                 int rec = int.Parse(m.Groups["rec"].Value);
                 lastFrame = int.Parse(m.Groups["f"].Value);
                 string suf = m.Groups["suf"].Value.ToLowerInvariant();
+                // v0.78.0: a censored frame ("_Cen" in the loaded name, or DP's name of a censored portrait) uses MouthOverlayCen
+                bool cen = suf.EndsWith("_cen") || CensorBridge.IsCensoredPortrait(rec);
+                if (suf.EndsWith("_cen")) suf = suf.Substring(0, suf.Length - 4);
                 string part = suf.Contains("_low") ? "Lower" : "Upper";
                 suf = suf.Replace("_low", "");
                 string mood = suf == "" ? "Neutral" : suf == "_hap" ? "Happy" : suf == "_ang" ? "Angry" : null;   // reactions/overlays: none
                 Dictionary<string, Entry> parts;
                 if (mood == null) why = "reaction frame";
-                else if (!records.TryGetValue(rec, out parts)) why = "portrait " + rec + " has no MouthOverlay";
+                else if (!(cen ? recordsCen : records).TryGetValue(rec, out parts)) why = "portrait " + rec + " has no " + (cen ? "MouthOverlayCen" : "MouthOverlay");
                 else if (!parts.TryGetValue(part + "|" + mood, out lastEntry)) why = "portrait " + rec + " has no " + part + " " + mood + " mouth";
                 else why = "portrait " + rec + " " + part + " " + mood;
             }

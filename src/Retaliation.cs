@@ -456,7 +456,7 @@ namespace ConversationMode
                 if (pe.BuildingType == DFLocation.BuildingTypes.Temple && r.Deity != null && TempleMode == 1) return true;   // the player's setting
                 float chance = ThrowOutChance(c, r, pe.BuildingType);
                 float roll = SocialActs.Roll(c, "throwout");
-                Debug.Log(string.Format("[ConversationMode] Consequences: throw-out chance {0:0%} in {1} (roll {2:0.00}).", Mathf.Min(1f, chance), pe.BuildingType, roll));
+                if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Consequences: throw-out chance {0:0%} in {1} (roll {2:0.00}).", Mathf.Min(1f, chance), pe.BuildingType, roll));
                 return roll < chance;
             }
             catch { return false; }
@@ -651,7 +651,7 @@ namespace ConversationMode
                 PlayDodge();
                 ConversationLayout.Meta(h.Punch ? "Dodged the punch" : "Dodged the slap", ConversationLayout.MetaGood);   // v0.42.1
                 if (c != null && c.Main != null && DodgePulseEnabled) c.Main.DodgePulse();   // v0.27.0
-                Debug.Log(string.Format("[ConversationMode] Consequences: {0} dodged ({1:0%}).", h.Punch ? "punch" : "slap", h.DodgeChance));
+                if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Consequences: {0} dodged ({1:0%}).", h.Punch ? "punch" : "slap", h.DodgeChance));
                 return;
             }
             NpcDisposition.Change(c, "HitLanded", 1, h.Punch ? "punched the player" : "slapped the player");
@@ -665,7 +665,7 @@ namespace ConversationMode
                 else DaggerfallUI.Instance.PlayOneShot((SoundClips)((int)SoundClips.Hit1 + UnityEngine.Random.Range(0, 5)));
             }
             catch { }
-            Debug.Log(string.Format("[ConversationMode] Consequences: {0} for {1} HP ({2:0.0}% of max), dodge chance was {3:0%}.", h.Punch ? "punch" : "slap", h.Amount, h.Pct * 100f, h.DodgeChance));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Consequences: {0} for {1} HP ({2:0.0}% of max), dodge chance was {3:0%}.", h.Punch ? "punch" : "slap", h.Amount, h.Pct * 100f, h.DodgeChance));
             if (c != null && c.Main != null) c.Main.HitFeedback(h.Punch);
         }
 
@@ -734,7 +734,7 @@ namespace ConversationMode
                 catch { }
             }
             if (amount > 0) { p.GoldPieces -= amount; SocialActs.Coin(); }
-            Debug.Log(string.Format("[ConversationMode] Consequences: {0} of {1} gold{2}.", fine ? "fine" : "fee", amount, fine ? ", legal reputation -" + (r.P.LegalLoss >= 0 ? r.P.LegalLoss : 1) : ""));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Consequences: {0} of {1} gold{2}.", fine ? "fine" : "fee", amount, fine ? ", legal reputation -" + (r.P.LegalLoss >= 0 ? r.P.LegalLoss : 1) : ""));
             if (amount > 0)
             {
                 ConversationLayout.Meta((fine ? "Fined " : "Paid ") + amount + " gold", ConversationLayout.MetaGold);   // v0.42.1 meta feed (HUD when closed)
@@ -839,7 +839,7 @@ namespace ConversationMode
             if (SocialActs.Roll(c, "throatdodge") < dodge)
             {
                 PlayDodge();
-                Debug.Log(string.Format("[ConversationMode] Consequences: throat cut dodged ({0:0%}).", dodge));
+                if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Consequences: throat cut dodged ({0:0%}).", dodge));
                 return "ThroatDodged";
             }
             int amount = Mathf.RoundToInt(p.CurrentHealth * (0.6f + 0.3f * SocialActs.Roll(c, "throatcut")));
@@ -847,7 +847,7 @@ namespace ConversationMode
             Damage(p, Mathf.Max(1, amount), Deadly);
             try { DaggerfallUI.Instance.PlayOneShot(SoundClips.Hit5); } catch { }
             c.Main.HitFeedback(true);
-            Debug.Log(string.Format("[ConversationMode] Consequences: throat cut for {0} HP (dodge chance {1:0%}, deadly {2}).", amount, dodge, Deadly));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Consequences: throat cut for {0} HP (dodge chance {1:0%}, deadly {2}).", amount, dodge, Deadly));
             return "ThroatCut";
         }
     }

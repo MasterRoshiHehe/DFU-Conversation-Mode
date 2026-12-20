@@ -803,7 +803,7 @@ namespace ConversationMode
                         {
                             greeting = RefusalLines.PickEarlier(__instance);
                             ContextualResponses.EarlierSaid = true;
-                            Debug.Log("[ConversationMode] Brush-off is about earlier today (opinion " + NpcDisposition.NetToday(rec.Key) + " today, busted " + rec.Busted + ", dismissed " + rec.Dismissed + ").");
+                            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Brush-off is about earlier today (opinion " + NpcDisposition.NetToday(rec.Key) + " today, busted " + rec.Busted + ", dismissed " + rec.Dismissed + ").");
                         }
                         else Debug.Log("[ConversationMode] Brush-off is random (nothing the player did today): no apology.");
                     }
@@ -1578,6 +1578,7 @@ namespace ConversationMode
                     string line = pool[UnityEngine.Random.Range(0, pool.Count)];
                     if (line != last || attempt == 3)
                     {
+                        if (CMTest.Sandbox) foreach (var kv in active) if (ReferenceEquals(kv.Value, pool)) { CMTest.Picked(kv.Key); break; }   // v0.77.9
                         last = line;
                         if (!refusal)
                             return PlayerTokens(line);

@@ -47,7 +47,7 @@ namespace ConversationMode
             float roll = SocialActs.Roll(c, "spacecatch");
             if (roll >= p)
             {
-                Debug.Log(string.Format(LogTag + "Personal space: unnoticed (zoom {0:0.0}x, close {1:0}s, chance {2:0%}).", lookZ, closeSeconds, p));
+                if (ConversationModeMain.HiddenLog) Debug.Log(string.Format(LogTag + "Personal space: unnoticed (zoom {0:0.0}x, close {1:0}s, chance {2:0%}).", lookZ, closeSeconds, p));
                 return;
             }
             SpaceReact(c, tone, vars, p);
@@ -60,7 +60,7 @@ namespace ConversationMode
             if (child && kind != "Notice" && kind != "StepBack") kind = "StepBack";   // children: benign only
             string mood = Web.FirstWord("SpaceMood", c, "Neutral", null, tone);
             c.SpaceStrikes++;
-            Debug.Log(string.Format(LogTag + "Personal space: noticed (zoom {0:0.0}x, chance {1:0%}) -> {2} ({3}), strike {4}.", lookZ, p, kind, mood, c.SpaceStrikes));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format(LogTag + "Personal space: noticed (zoom {0:0.0}x, chance {1:0%}) -> {2} ({3}), strike {4}.", lookZ, p, kind, mood, c.SpaceStrikes));
             var ov = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Blunt", tone == 2 ? 1f : 0f } };
 
             switch (kind)

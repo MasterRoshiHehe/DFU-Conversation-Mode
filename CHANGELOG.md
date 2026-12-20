@@ -2,6 +2,15 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.78.1 (2026-12-20)
+- Creature races: the NPCFR `Race:<Key>` tag (set in the Weeberfall editor, list in Web.txt `[List:CreatureRaces]`) makes daedra, ghosts, spriggans and the like talk as their own race: they keep their name-bank voice, show at a glance, have no race prejudice by default and get age-neutral lines (`[Ageless]`).
+- 0.78.0: Weeberfall Censored look support: `PortraitFocusCen`, `PortraitTagsCen` and `MouthOverlayCen` keys for a record's censored portrait, and the look switch is followed live.
+
+## 0.77.20 (2026-12-20)
+- 0.77.14-0.77.20, fixes found by CM Auto Test runs 3 and 4: a lasting angry face after a dismissal stays; a new talk starts its idle escalation from the beginning; a one-word name said in an answer is the First form; winning any Second-chances row in a talk that opened with a refusal lifts the refusal (0.77.18); the Ask path always shows the organisation-kind step and lists organisations under `[First:OrgKind]` (0.77.19).
+- 0.77.13 (API 6): fake Lower portrait, `PortraitState` and `MouthState` readers; 0.77.12 (API 5): `Ask` and `ForceRoll`; hidden-value log lines only with the tester log on.
+- CM Auto Test 0.8.3 (already on main).
+
 ## 0.77.8 (2026-12-20)
 - CMTest API 3: `Stare` (one forced eyes-up check) and `IdleNow` (fire the next idle stage) for CM Auto Test 0.5.0, which gains outdoor and scenario runs.
 - An accepted apology now counts as a gentle deed that lifts a child's warning (`[List:ChildWarnLiftKinds]` had no live source).

@@ -257,7 +257,7 @@ namespace ConversationMode
         internal static bool TryView(SocialContext c, out float[] v, out string key)
         {
             int px, py, pr; Here(out px, out py, out pr);
-            key = (c != null && c.Npc != null ? c.Npc.Key : "?") + "|" + Social.Today() + "|" + px + "," + py + "|" + ledgerVersion;
+            key = (NpcKeyOf(c) ?? "?") + "|" + Social.Today() + "|" + px + "," + py + "|" + ledgerVersion;
             return viewCache.TryGetValue(key, out v);
         }
         internal static void Store(string key, float[] v) { if (viewCache.Count > 64) viewCache.Clear(); viewCache[key] = v; }
@@ -267,7 +267,18 @@ namespace ConversationMode
         internal static readonly Dictionary<string, int[]> marks = new Dictionary<string, int[]>();
         const int Severe = 99;
 
-        static string ChildId(SocialContext c) { return c != null && c.Npc != null ? Events.Id(c.Npc.Key) : null; }
+        // v0.77.17 (CM Auto Test run 3): on a first meeting the greeting runs before the NPC has a record, so the id comes from
+        // the talk's record key (the same key the record gets moments later); before, a child met for the first time was never checked.
+        // (Same fallback for the view cache above: record-less first meetings all shared the key "?" there.)
+        static string NpcKeyOf(SocialContext c)
+        {
+            if (c == null) return null;
+            if (c.Npc != null) return c.Npc.Key;
+            string k = null;
+            try { if (c.Tm != null) k = Social.RecordKey(c.Tm); } catch { }
+            return string.IsNullOrEmpty(k) ? null : k;
+        }
+        static string ChildId(SocialContext c) { string k = NpcKeyOf(c); return k == null ? null : Events.Id(k); }
 
         // What has reached this child's location: the strongest scary tag and whether severity 3 news arrived.
         static int Level(SocialContext c, out int why)
@@ -295,7 +306,7 @@ namespace ConversationMode
         // Called when the player meets a child (greeting). Updates the child's mark; true = warned.
         public static bool CheckChild(SocialContext c)
         {
-            if (!PlayerTags.On || c == null || c.Npc == null || !Web.IsChild(c)) return false;
+            if (!PlayerTags.On || c == null || !Web.IsChild(c)) return false;
             try
             {
                 string id = ChildId(c);

@@ -98,7 +98,8 @@ namespace ConversationMode
         // The form actually given once fallbacks are applied (lines are picked for this one).
         public static string Effective(string form, string full, string title)
         {
-            if ((form == "TitleLast" || form == "Title") && string.IsNullOrEmpty(title)) return "Full";
+            // v0.77.17 (CM Auto Test run 3): the one-word check runs AFTER the title fallback (it returned "Full" before it).
+            if ((form == "TitleLast" || form == "Title") && string.IsNullOrEmpty(title)) form = "Full";
             string first, last;
             Split(full, out first, out last);
             if (form == "Full" && last.Length == 0) return "First";
@@ -131,6 +132,8 @@ namespace ConversationMode
             if (Shown("TitleLast", "Reads-the-Wind", "Brother") != "Brother Reads-the-Wind") bad.Add("noLast");
             if (Effective("Full", "Reads-the-Wind", "") != "First") bad.Add("effFullNoLast");
             if (Effective("Title", "Elara Voss", "") != "Full") bad.Add("effTitleNone");
+            if (Effective("Title", "Sheghtsa", "") != "First") bad.Add("effTitleNoneOneWord");
+            if (Effective("TitleLast", "Sheghtsa", "Lady") != "TitleLast") bad.Add("effTitleLastOneWord");   // shown "Lady Sheghtsa"
             if (Rank("Full") <= Rank("First") || Rank("Refuse") != 0) bad.Add("rank");
             return bad.Count == 0 ? "ok" : "FAIL " + string.Join(",", bad.ToArray());
         }

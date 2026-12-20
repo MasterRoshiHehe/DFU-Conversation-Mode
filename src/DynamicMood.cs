@@ -37,12 +37,25 @@ namespace ConversationMode
         }
 
         // mood: "Ang" | "Hap" | "" (neutral); seconds <= 0 = until the window closes.
+        // v0.77.17 (CM Auto Test run 3: a dismissal's lasting angry face went neutral 5 s later): a timed mood that equals the
+        // lasting mood already set in this talk is skipped, so its timer can't end the lasting one. Memory only, per talk.
+        static object lastingTalk;
+        static string lastingMood;
+
         public static void Mood(string mood, float seconds, string why)
         {
             if (!Enabled) return;
             if (mood == null) mood = "";   // v0.60.9 (audit): neutral is "" for DP
             Find();
             if (setMood == null) return;
+            object talk = Social.Current;
+            if (!ReferenceEquals(talk, lastingTalk)) { lastingTalk = talk; lastingMood = null; }
+            if (seconds <= 0f) lastingMood = mood.Length > 0 ? mood : null;
+            else if (lastingMood != null && mood == lastingMood)
+            {
+                Debug.Log("[ConversationMode] Mood " + mood + " " + seconds + "s (" + why + ") kept as the lasting " + mood + ".");
+                return;
+            }
             Debug.Log("[ConversationMode] Mood " + mood + " " + seconds + "s (" + why + ")");
             try { setMood.Invoke(null, new object[] { mood, seconds }); }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] DP SetMood failed: " + e.Message); }

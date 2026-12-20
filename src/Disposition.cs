@@ -316,7 +316,7 @@ namespace ConversationMode
                             if (floor < 0 && old <= floor && r.Opinion > floor) r.Opinion = floor;   // above the floor (won back) it fades on
                         }
                         if (r.Opinion != old)
-                            Debug.Log(string.Format("[ConversationMode] Opinion {0}: {1} -> {2} (decay, {3} days away).", r.Key, old, r.Opinion, today - r.LastDay));
+                            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Opinion {0}: {1} -> {2} (decay, {3} days away).", r.Key, old, r.Opinion, today - r.LastDay));
                     }
                 }
                 // v0.74.0: the time away as it was at this talk's open (the greeting reads it after LastDay moved)
@@ -368,7 +368,7 @@ namespace ConversationMode
                 Parts parts = Compose(tm, baseReaction, r);
                 int total = Total(parts, opinion);
                 f.SetValue(tm, total);
-                Debug.Log("[ConversationMode] Disposition " + (r != null ? r.Key : "?") + ": " + Breakdown2(parts, opinion)
+                if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Disposition " + (r != null ? r.Key : "?") + ": " + Breakdown2(parts, opinion)
                     + "; knows your guilds: " + GuildKnowledge.Describe(tm));
             }
             catch (Exception e)
@@ -440,7 +440,7 @@ namespace ConversationMode
                 int whole = Mathf.FloorToInt(scaled);
                 if (SocialActs.Roll(c, "gainscale") < scaled - whole) whole++;
                 if (whole != delta)
-                    Debug.Log(string.Format("[ConversationMode] Opinion gain {0} -> {1} (already at {2}).", delta, whole, old));
+                    if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Opinion gain {0} -> {1} (already at {2}).", delta, whole, old));
                 delta = whole;
                 if (delta == 0) return;
             }
@@ -473,7 +473,7 @@ namespace ConversationMode
                 moodAfter = MoodBand(after);
             }
             catch { }
-            Debug.Log(string.Format("[ConversationMode] Opinion {0}: {1} -> {2} ({3:+0;-0}, tier {4}, {5}); disposition {6} -> {7}.",
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Opinion {0}: {1} -> {2} ({3:+0;-0}, tier {4}, {5}); disposition {6} -> {7}.",
                 r.Key, old, now, delta, tier, reason, before, after));
             NoteToday(r.Key, now - old);
             if (now < old && ReferenceEquals(c, Social.Current) && ShakeOnLoss)

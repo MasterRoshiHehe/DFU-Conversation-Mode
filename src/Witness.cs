@@ -54,16 +54,16 @@ namespace ConversationMode
         internal static int Steps(int ax, int az, int bx, int bz) { return Mathf.Abs(ax - bx) + Mathf.Abs(az - bz); }
 
         // A static NPC's record key as Social.RecordKey builds it ("S|<nameSeed>|<mapId>|<buildingKey>").
-        static string StaticKey(StaticNPC s, int map, int building) { return "S|" + s.Data.nameSeed + "|" + map + "|" + building; }
+        internal static string StaticKey(StaticNPC s, int map, int building) { return "S|" + s.Data.nameSeed + "|" + map + "|" + building; }
 
         // The facts of a static NPC nobody is talking to (faction chain, race, gender, archetype) for Web rows.
-        static SocialContext ContextFor(StaticNPC s, string key)
+        internal static SocialContext ContextFor(StaticNPC s, string key)
         {
             var c = new SocialContext { Npc = new SocialNpcRecord { Key = key } };
             int id = s.Data.factionID;
             c.NpcFaction = id;
             c.Race = (int)s.Data.race;
-            c.RaceShown = AboutTalk.RaceFromNameBank((int)s.Data.nameBank);
+            c.RaceShown = CreatureRace.RaceOf(s);   // v0.78.1: creature race tag first, then the name bank
             c.Gender = (int)s.Data.gender;
             for (int guard = 0; id != 0 && guard < 32; guard++)
             {

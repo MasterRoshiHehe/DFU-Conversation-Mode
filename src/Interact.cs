@@ -122,7 +122,7 @@ namespace ConversationMode
             v["TownEjected"] = town;
             float pressure = Web.Sum("RepeatAssaultPressure", c, 0f, Web.NoBuiltIn, v);
             v["Repeat"] = SocialActs.Roll(c, "repeatassault") < pressure ? 1f : 0f;
-            if (pressure > 0f) Debug.Log("[ConversationMode] " + string.Format("Interact: repeat offender check at {0}: assaults {1}, ejected {2}, town {3:0.0} -> pressure {4:0.00}, repeat {5}.", c.Npc.Key, v["Assaults"], v["Ejected"], town, pressure, v["Repeat"]));
+            if (pressure > 0f) if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] " + string.Format("Interact: repeat offender check at {0}: assaults {1}, ejected {2}, town {3:0.0} -> pressure {4:0.00}, repeat {5}.", c.Npc.Key, v["Assaults"], v["Ejected"], town, pressure, v["Repeat"]));
         }
 
         public void OnFistsRaised()
@@ -317,7 +317,7 @@ namespace ConversationMode
             string again = null;
             if (hit) try { int am; ConversationModeMain.Disposition(out am); again = LongMemory.AgainLine(c, "StruckNpc", true, am); } catch { }
             NpcDisposition.Change(c, "Punch" + reaction, 2, "punched (" + strength.ToLowerInvariant() + ")", v);
-            Debug.Log("[ConversationMode] " + string.Format("Interact: punch at {0}: chance {1:0.00} -> {2}, power {3:0.00} -> {4}, reaction {5} (guard-like {6}, tough {7}).", c.Npc.Key, hitChance, hit ? "hit" : "miss", power, strength, reaction, Web.Is("GuardLike", c) ? 1 : 0, Web.Is("Tough", c) ? 1 : 0));   // v0.67.15: always logged
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] " + string.Format("Interact: punch at {0}: chance {1:0.00} -> {2}, power {3:0.00} -> {4}, reaction {5} (guard-like {6}, tough {7}).", c.Npc.Key, hitChance, hit ? "hit" : "miss", power, strength, reaction, Web.Is("GuardLike", c) ? 1 : 0, Web.Is("Tough", c) ? 1 : 0));   // v0.67.15: always logged
 
             string mood = SvcMood();
             string line = ContextualResponses.FindKeys(c, new List<string> {

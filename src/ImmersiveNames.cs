@@ -228,10 +228,13 @@ namespace ConversationMode
             string n = CurrentName();
             if (string.IsNullOrEmpty(n) || answer.IndexOf(n, StringComparison.OrdinalIgnoreCase) < 0)
                 return;
+            // v0.77.20 (CM Auto Test runs 3+4): a one-word name said in an answer is the First form, not "Full" (the NPC's own
+            // "Call me Sheghtsa." was turned into Full here right after the name answer stored First).
+            string given = NameReveal.Effective("Full", n, "");
             string form;
             Given(out form);
-            if (form == "Full") return;
-            SetGiven("Full", n);
+            if (form != null && NameReveal.Rank(form) >= NameReveal.Rank(given)) return;
+            SetGiven(given, given == "First" ? n.Trim() : n);
         }
 
         // ---------------- Window ----------------

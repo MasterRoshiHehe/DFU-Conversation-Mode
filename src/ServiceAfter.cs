@@ -25,6 +25,9 @@ namespace ConversationMode
 
         IUserInterfaceWindow afterWindow;
         string afterKind, afterLabel;
+        string afterKey;            // v0.77.17: the NPC the service was used with (a reopened talk with another NPC drops the comment)
+        float afterSeenAt = -1f;    // last frame a talk was open while waiting
+        float afterClosedAt = -1f;  // when the full window was first seen closed while the talk was not on top yet
         int afterGold, afterSpells;
         Dictionary<ulong, long> afterItems;
 
@@ -57,6 +60,10 @@ namespace ConversationMode
                 afterItems = ItemSig(p);
                 afterKind = entry.Kind ?? "Custom";
                 afterLabel = entry.Label;
+                afterKey = null;
+                try { afterKey = Social.RecordKey(TalkManager.Instance); } catch { }
+                afterClosedAt = -1f;
+                afterSeenAt = -1f;
                 afterWindow = full;
             }
             catch (Exception ex) { Debug.LogWarning(LogTag + "Service comment: snapshot failed: " + ex.Message); }
@@ -66,8 +73,33 @@ namespace ConversationMode
         void TickServiceAfter(IUserInterfaceManager ui)
         {
             if (afterWindow == null) return;
-            if (activeWindow == null) { afterWindow = null; return; }
-            if (ui.ContainsWindow(afterWindow) || ui.TopWindow != activeWindow) return;
+            float tNow = Time.realtimeSinceStartup;
+            // no talk open for more than 20 s in between (the player walked off): the moment has passed
+            if (afterSeenAt >= 0f && tNow - afterSeenAt > 20f) { afterWindow = null; afterSeenAt = -1f; return; }
+            afterSeenAt = tNow;
+            if (activeWindow == null || ui.ContainsWindow(afterWindow)) return;
+            // v0.77.17 (CM Auto Test run 3: no comment after the spellbook, trade and bank windows): the full window is closed
+            // but the talk may not be on top yet (its service popup came back first, or the talk was reopened over it). Wait up
+            // to 20 s for the talk with the SAME NPC to be on top; the snapshot is kept through a reopened conversation.
+            float nowT = Time.realtimeSinceStartup;
+            if (afterClosedAt < 0f) afterClosedAt = nowT;
+            if (ui.TopWindow != activeWindow)
+            {
+                if (nowT - afterClosedAt > 20f)
+                {
+                    Debug.Log(LogTag + "Service comment: '" + afterLabel + "' closed, but the talk never came back on top (top: " + (ui.TopWindow != null ? ui.TopWindow.GetType().Name : "none") + "); no comment.");
+                    afterWindow = null;
+                }
+                return;
+            }
+            string keyNow = null;
+            try { keyNow = Social.RecordKey(TalkManager.Instance); } catch { }
+            if (afterKey != null && keyNow != null && keyNow != afterKey)
+            {
+                Debug.Log(LogTag + "Service comment: '" + afterLabel + "' closed and the talk is now with another NPC; no comment.");
+                afterWindow = null;
+                return;
+            }
             afterWindow = null;
             PlayerEntity p = GameManager.Instance.PlayerEntity;
             int items = 0;
@@ -94,7 +126,7 @@ namespace ConversationMode
                 line = SvcReply("Service:Done:" + afterKind + ":" + outcome + ":" + mood, "Service:Done:" + outcome + ":" + mood, null);
             Log("Service comment: '{0}' ({1}) closed: paid {2}, got {3}, {4} item(s) changed, {5} spell(s) -> {6}, mood {7}{8}.",
                 afterLabel, afterKind, Mathf.Max(0, -gold), Mathf.Max(0, gold), items, spells, outcome, mood, string.IsNullOrEmpty(line) ? ", no line written yet" : "");
-            if (string.IsNullOrEmpty(line)) return;
+            if (string.IsNullOrEmpty(line)) { Debug.Log(LogTag + "Service comment: '" + afterLabel + "' (" + afterKind + ", " + outcome + ") closed: no line for it."); return; }
             line = SvcFill(line, tone, Mathf.Abs(gold), null);
             if (CurrentLayout() != null) SayLines(SplitSpeech(line), null);
         }

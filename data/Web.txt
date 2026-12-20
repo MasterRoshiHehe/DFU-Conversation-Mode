@@ -1863,6 +1863,50 @@ Base = 20
 [Sum:BarkPitchSpan]
 Base = 1
 
+# v0.77.19 (user-approved org Ask path, Player Writer 2): which kind the Ask path lists an organisation under ("one of the
+# guilds / temples / knightly orders / other groups"). Own numbers: OrgType = the faction's FACTION.TXT type (2 Group, 9 Temple,
+# 10 KnightlyGuard, 11 MagicUser, 12 Generic, 13 Thieves), OrgGuildGroup = DFU GuildGroups (3 DarkBrotherhood, 9 KnightlyOrder,
+# 10 MagesGuild, 11 FightersGuild, 14 Necromancers, 17 HolyOrder), OrgId = faction id. Values: Guilds | Temples | Knights | Others.
+[First:OrgKind]
+OrgGuildGroup == 3 = Others
+OrgGuildGroup == 14 = Others
+OrgType == 9 = Temples
+OrgGuildGroup == 17 = Temples
+OrgType == 10 = Knights
+OrgGuildGroup == 9 = Knights
+OrgGuildGroup == 10 = Guilds
+OrgGuildGroup == 11 = Guilds
+OrgType == 13 = Guilds
+Default = Others
+
+# ===================== v0.78.1 CREATURE RACES (user 2026-12-20, research/race-tag-spec.md) =====================
+# Our NPCFR JSON "NpcTags" may hold ONE "Race:<Key>" from this FIXED list (the editor's dropdown reads it too; ask the
+# planner to add races). Rows: "True = <Key>|<Display name>". The tag wins over the name bank everywhere CM reads race:
+# panel + Ask answer show the display name; condition NpcRace:<Key> (or the display name). Orcs/Argonians are NOT here
+# (NPC Flat Replacer is adding their name banks).
+[List:CreatureRaces]
+True = FlameAtronach|Flame Atronach
+True = FrostAtronach|Frost Atronach
+True = StormAtronach|Storm Atronach
+True = DaedraSeductress|Daedra Seductress
+True = Dremora|Dremora
+True = Spriggan|Spriggan
+True = Centaur|Centaur
+True = Giant|Giant
+True = Ghost|Ghost
+True = Goblin|Goblin
+True = Harpy|Harpy
+True = Nymph|Nymph
+True = Lamia|Lamia
+
+# Any creature race (no race prejudice by default, see [Sum:PrejudiceBase] / [Sum:PrejudiceChance]).
+[Group:CreatureRace]
+Any = NpcRace:FlameAtronach, NpcRace:FrostAtronach, NpcRace:StormAtronach, NpcRace:DaedraSeductress, NpcRace:Dremora, NpcRace:Spriggan, NpcRace:Centaur, NpcRace:Giant, NpcRace:Ghost, NpcRace:Goblin, NpcRace:Harpy, NpcRace:Nymph, NpcRace:Lamia
+
+# No life stage (daedra, ghosts, spriggans): "how old are you?" gets only the age-neutral answers.
+[Group:Ageless]
+Any = NpcRace:FlameAtronach, NpcRace:FrostAtronach, NpcRace:StormAtronach, NpcRace:DaedraSeductress, NpcRace:Dremora, NpcRace:Spriggan, NpcRace:Ghost
+
 # ===================== v0.54.0 NPC TAGS (user 2026-12-18) =====================
 # Our own NPCFR JSON key "NpcTags": ["Ohmes", ...] on an NPC's record (NPCFR ignores it). Condition NpcTag:<word>.
 # Ohmes-style Khajiit (cat-girl look, Ohmes / Ohmes-raht) versus the cat-folk forms (untagged).
@@ -1878,6 +1922,8 @@ Base = 1
 # Ohmes-style Khajiit use the Ohmes folder; without Ohmes clips for their gender they use the Khajiit ones.
 [First:VoiceRaceKey]
 Is:Ohmes & NpcRace:Khajiit = Ohmes
+# v0.78.1: creature races keep their name bank race's voice (Keep) until the user picks folders, e.g. "NpcRace:Dremora = Dremora"
+Is:CreatureRace = Keep
 Default = Keep
 
 # The race key an NPC's race line variants use ([<kind>:Race:<key>], [<kind>:Arch:<A>:Race:<key>]). Keep = its race.
@@ -2637,6 +2683,13 @@ Choice:Young = set 1.07
 Choice:Mature = set 0.96
 Choice:Elderly = set 0.9
 NpcRace:Orc & Choice:Elderly = x0.97
+# v0.77.16 (user 2026-12-20: young Redguards higher, balanced over the whole Redguard voice): the Redguard clip is recorded
+# Low, so the race sits a little higher at every stage after Child, most when Young. Result Child 1.25, Young 1.14,
+# Adult 1.05, Mature 0.98, Elderly 0.92 (even steps; was 1.25 / 1.07 / 1.00 / 0.96 / 0.90).
+NpcRace:Redguard & Choice:Young = x1.065
+NpcRace:Redguard & Choice:Adult = x1.05
+NpcRace:Redguard & Choice:Mature = x1.02
+NpcRace:Redguard & Choice:Elderly = x1.022
 # v0.68.13 (user): the Ohmes clips sit very high, so their whole age range is a little lower (same system, one row).
 Is:Ohmes = x0.93
 
@@ -2763,6 +2816,8 @@ Choice:Imperial_Redguard = set 0.4
 Choice:Imperial_HighElf = set 0.4
 Choice:Imperial_WoodElf = set 0.3
 SameRace >= 1 = set -1
+# v0.78.1: creature races have no race prejudice by default (user); give them rows here when wanted
+Is:CreatureRace = set 0
 
 # This NPC's own leanings on top of the race pair (var Base). Tone counts where the player spoke (Opinion).
 [Sum:PrejudiceScore]
@@ -2816,6 +2871,7 @@ LevelN == 0 = x0.7
 LevelN == 1 = x0.6
 LevelN >= 3 = x1.5
 NpcSocial:Merchants & Choice:Service = x0.5
+Is:CreatureRace = set 0
 Max = 0.95
 
 # Writer request: how often the Any:Any web-tag variants (Arch, Social, guild, Gender, Rep, RedLantern, Age, Tone) are tried

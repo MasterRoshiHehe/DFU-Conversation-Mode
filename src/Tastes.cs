@@ -83,11 +83,16 @@ namespace ConversationMode
             if (bestKey == null) return null;
 
             List<string> pool;
-            if (!lines.TryGetValue(bestKey + ":Arch:" + a.Primary, out pool) || pool.Count == 0)
+            string took = bestKey + ":Arch:" + a.Primary;
+            if (!lines.TryGetValue(took, out pool) || pool.Count == 0)
+            {
+                took = bestKey;
                 if (!lines.TryGetValue(bestKey, out pool) || pool.Count == 0)
                     return null;
+            }
+            CMTest.Picked(took);   // v0.77.9
             string line = RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]);
-            Debug.Log("[ConversationMode] Taste remark (" + bestKey + ", " + a.Primary + "): " + line);
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Taste remark (" + bestKey + ", " + a.Primary + "): " + line);
             return line;
         }
 

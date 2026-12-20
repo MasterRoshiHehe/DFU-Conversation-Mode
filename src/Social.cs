@@ -78,7 +78,7 @@ namespace ConversationMode
         public int Gender = -1;           // v0.19.3: StaticNPC gender (Genders enum), -1 unknown
         // v0.44.1 (user bug: an NPC with no Lower portrait opened with "eyes up here"): Lower only counts when the shown
         // portrait really is a _Low texture. DP can be in Lower mode (camera pitch / click) for an NPC that has none.
-        public bool Lower { get { return SocialDp.IsLower() && ConversationModeMain.LowerTextureShown(); } }
+        public bool Lower { get { if (CMTest.Sandbox && CMTest.FakeLower >= 0) return CMTest.FakeLower == 1; return SocialDp.IsLower() && ConversationModeMain.LowerTextureShown(); } }   // v0.77.13: CMTest.ShowLower
         public bool InChain(int id) { return FactionChain.Contains(id); }
         public NpcArch TestArch;          // v0.46.0: the Web self-test's synthetic archetype (never set in play)
         // v0.54.0: our NPCFR JSON "NpcTags" for this NPC (read on first use, when the portrait is known). The self-test sets it.
@@ -156,7 +156,7 @@ namespace ConversationMode
                     int id = tm.StaticNPC.Data.factionID;
                     ctx.NpcFaction = id;
                     ctx.Race = (int)tm.StaticNPC.Data.race;
-                    ctx.RaceShown = AboutTalk.RaceFromNameBank((int)tm.StaticNPC.Data.nameBank);
+                    ctx.RaceShown = CreatureRace.RaceOf(tm.StaticNPC);   // v0.78.1: creature race tag first, then the name bank
                     ctx.Gender = (int)tm.StaticNPC.Data.gender;
                     for (int guard = 0; id != 0 && guard < 32; guard++)
                     {
@@ -735,8 +735,8 @@ namespace ConversationMode
             if (Web.Is("Lewd", c) && !Web.IsChild(c))
             {
                 List<string> rl;
-                if ((lines.TryGetValue(baseKey + ":RedLantern", out rl) && rl.Count > 0) || (lines.TryGetValue("Space:" + kind + ":RedLantern", out rl) && rl.Count > 0))
-                    return RefusalLines.PlayerTokens(rl[UnityEngine.Random.Range(0, rl.Count)]);
+                if (lines.TryGetValue(baseKey + ":RedLantern", out rl) && rl.Count > 0) { CMTest.Picked(baseKey + ":RedLantern"); return RefusalLines.PlayerTokens(rl[UnityEngine.Random.Range(0, rl.Count)]); }
+                if (lines.TryGetValue("Space:" + kind + ":RedLantern", out rl) && rl.Count > 0) { CMTest.Picked("Space:" + kind + ":RedLantern"); return RefusalLines.PlayerTokens(rl[UnityEngine.Random.Range(0, rl.Count)]); }
             }
             if (tone >= 0 && tone < 3 && UnityEngine.Random.value < Web.Sum("ToneReplyChance", c, 0f, 0.5f, null, tone, baseKey))
                 line = PickLine(lines, c, baseKey + ":Tone:" + tones[tone]);
@@ -793,9 +793,11 @@ namespace ConversationMode
                 }
             }
             List<string> pool = null;
+            string took = null;
             foreach (string k in keys)
-                if (lines.TryGetValue(k, out pool) && pool.Count > 0) break; else pool = null;
+                if (lines.TryGetValue(k, out pool) && pool.Count > 0) { took = k; break; } else pool = null;
             if (pool == null) return null;
+            CMTest.Picked(took);   // v0.77.9
             string last;
             lastNotice.TryGetValue(c.Npc, out last);
             string pick = pool[UnityEngine.Random.Range(0, pool.Count)];
@@ -822,6 +824,7 @@ namespace ConversationMode
             if (UnityEngine.Random.value < ShyVoiceChance(c, a)) voice = a.Secondary;
             List<string> pool;
             if (!lines.TryGetValue("Notice:Arch:" + voice, out pool) || pool.Count == 0) return null;
+            CMTest.Picked("Notice:Arch:" + voice);   // v0.77.9
             string last;
             lastNotice.TryGetValue(c.Npc, out last);
             string pick = pool[UnityEngine.Random.Range(0, pool.Count)];
@@ -929,7 +932,7 @@ namespace ConversationMode
             {
                 graceCtx = c;
                 graceUntil = Time.unscaledTime + grace;
-                Debug.Log(string.Format("[ConversationMode] Eyes up here: opened on Lower, {0:0.0}s grace before the first check.", grace));
+                if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Eyes up here: opened on Lower, {0:0.0}s grace before the first check.", grace));
                 return;
             }
             OpeningCheck(c);
@@ -1000,7 +1003,7 @@ namespace ConversationMode
             if (d <= 0f) return Bust(c, "Again", 0, null);
             againCtx = c;
             againAt = Time.unscaledTime + d;
-            Debug.Log(string.Format("[ConversationMode] Eyes up here: looked down again after being told today, noticed in {0:0.0}s unless the player looks up.", d));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Eyes up here: looked down again after being told today, noticed in {0:0.0}s unless the player looks up.", d));
             return null;
         }
 
@@ -1055,7 +1058,7 @@ namespace ConversationMode
             if (TestForce < 0 && roll >= p)
             {
                 try { GameManager.Instance.PlayerEntity.TallySkill(DFCareer.Skills.Stealth, 1); } catch { }
-                Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): unnoticed (catch {1:0%}).", when, p));
+                if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): unnoticed (catch {1:0%}).", when, p));
                 return null;
             }
             float t = Tolerance(c);
@@ -1063,7 +1066,7 @@ namespace ConversationMode
             {
                 c.Npc.Patience--;
                 c.Tolerated = true;
-                Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): noticed, tolerated (catch {1:0%}, tolerance {2:0%}), patience left {3}.", when, p, t, c.Npc.Patience));
+                if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): noticed, tolerated (catch {1:0%}, tolerance {2:0%}), patience left {3}.", when, p, t, c.Npc.Patience));
                 if (c.Npc.Patience <= 0)
                 {
                     c.Npc.EyesUp = true;
@@ -1087,7 +1090,7 @@ namespace ConversationMode
             }
             c.Npc.Busted++;
             NpcDisposition.Change(c, "BustedStaring", 1, "busted staring");
-            Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): busted (catch {1:0%}, tolerance {2:0%}), busted {3}x today.", when, p, t, c.Npc.Busted));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): busted (catch {1:0%}, tolerance {2:0%}), busted {3}x today.", when, p, t, c.Npc.Busted));
             return Retaliate(c, "Busted", -1, "Busted");
         }
 
@@ -1104,7 +1107,7 @@ namespace ConversationMode
             }
             int strike = c.Npc.Busted;
             Retaliation.Read r = Retaliation.Assess(c);
-            Debug.Log("[ConversationMode] Consequences: strike " + strike + ", " + r.Why);
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Consequences: strike " + strike + ", " + r.Why);
             bool dismiss = Retaliation.DismissEnabled && strike >= r.Dismiss;
             string acted = null;
             if (strike > r.Tolerance)
@@ -1138,7 +1141,7 @@ namespace ConversationMode
                     }
                 }
                 else
-                    Debug.Log(string.Format("[ConversationMode] Consequences: kept calm (roll {0:0.00} >= {1:0.00}).", roll, chance));
+                    if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Consequences: kept calm (roll {0:0.00} >= {1:0.00}).", roll, chance));
             }
             bool arrested = acted == "Arrest";   // v0.30.0: an arrest always ends the audience (the guards take you)
             if (arrested) dismiss = true;
@@ -1157,7 +1160,7 @@ namespace ConversationMode
                 c.Main.ScheduleWalkOut(2.4f, throwOut);
                 DpMood.Mood("Ang", 0f, "dismissed");
                 if (!arrested) ContextualResponses.Raise(c, ContextualResponses.Kind.Dismiss, acted, true, throwOut);
-                Debug.Log("[ConversationMode] Consequences: strike " + strike + ", the NPC ends the conversation" + (throwOut ? " and throws you out" : "") + " (grudge " + c.Npc.Dismissed + " today).");
+                if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Consequences: strike " + strike + ", the NPC ends the conversation" + (throwOut ? " and throws you out" : "") + " (grudge " + c.Npc.Dismissed + " today).");
                 string end = arrested ? null : Line(c, throwOut ? "ThrowOut" : "Dismiss") ?? Line(c, "Dismiss") ?? Line(c, lineKind);
                 return Join(acted != null ? Line(c, acted) : null, end);
             }

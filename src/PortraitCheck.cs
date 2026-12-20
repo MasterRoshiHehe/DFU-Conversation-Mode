@@ -141,6 +141,7 @@ namespace ConversationMode
         // "TFAC00I0.RCI_6916926_Ang-0" -> does "TFAC00I0.RCI_6916926_Low-0" (or a mood variant of it) exist as a loose
         // file or a mod asset? Same lookup as DP's TryLoadSingleFrame. Cached per record.
         static readonly System.Collections.Generic.Dictionary<string, bool> lowArt = new System.Collections.Generic.Dictionary<string, bool>();
+        static int lowArtGen;
         static bool HasLowArt(string texName)
         {
             if (string.IsNullOrEmpty(texName)) return true;
@@ -150,12 +151,15 @@ namespace ConversationMode
             while (end < texName.Length && char.IsDigit(texName[end])) end++;
             if (end == start) return true;
             string baseName = texName.Substring(0, end);   // TFAC00I0.RCI_6916926
+            int g = CensorBridge.Generation;   // v0.78.0: Weeberfall's look switched: Lower art differs per look
+            if (g != lowArtGen) { lowArtGen = g; lowArt.Clear(); }
             bool has;
             if (lowArt.TryGetValue(baseName, out has)) return has;
             has = false;
             foreach (string suffix in new[] { "_Low", "_Low_Neu", "_Low_Hap", "_Low_Ang" })
             {
-                string n = baseName + suffix + "-0";
+                string n = CensorBridge.Physical(baseName + suffix + "-0");   // censored: only "_Low_Cen" counts
+                if (n == null) continue;
                 try
                 {
                     if (System.IO.File.Exists(System.IO.Path.Combine(Application.streamingAssetsPath, "Textures", "CifRci", n + ".png"))) { has = true; break; }

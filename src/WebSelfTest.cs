@@ -471,6 +471,26 @@ namespace ConversationMode
                     Check("HarmonyGuard", () => HarmonyLoader.Guard.TestRun());   // v0.77.0
                     Check("SceneCache", () => SceneCache.TestRun());   // v0.77.0
                     Check("LogFile", () => LogFile.TestRun());   // v0.77.0
+                    // v0.77.10: the systems that had no self-check (SystemChecks.cs: synthetic NPC + pinned numbers)
+                    Check("Recognition", SystemChecks.Recognition);
+                    Check("Age", SystemChecks.Age);
+                    Check("OpinionDecay", SystemChecks.OpinionDecay);
+                    Check("TownGossip", SystemChecks.TownGossip);
+                    Check("AskRepeat", SystemChecks.AskRepeat);
+                    Check("SecondChances", SystemChecks.SecondChances);
+                    Check("Retaliation", SystemChecks.Retaliation);
+                    Check("InteractPunch", SystemChecks.InteractPunch);
+                    Check("PersonalSpace", SystemChecks.PersonalSpace);
+                    Check("Services", SystemChecks.Services);
+                    Check("OrgKind", SystemChecks.OrgKind);   // v0.77.19
+                    Check("CensorBridge", CensorBridge.TestRun);   // v0.78.0 Weeberfall censored look
+                    Check("CreatureRace", CreatureRace.TestRun);   // v0.78.1 creature race tag
+                    Check("ServiceAfter", SystemChecks.ServiceAfter);
+                    Check("Donations", SystemChecks.Donations);
+                    Check("Prejudice", SystemChecks.Prejudice);
+                    Check("Archetypes", () => Archetypes.TestRun());
+                    Check("IdleLines", () => IdleTalk.TestRun());
+                    Check("GameMemory", () => GameMemory.TestRun());
                 }
                 foreach (string mk in new[] { "StruckNpc", "Ejected", "Donated", "Fined" })
                 {
@@ -665,10 +685,10 @@ namespace ConversationMode
                 var ek = new List<string>(errorKinds.Keys); ek.Sort(StringComparer.OrdinalIgnoreCase);
                 foreach (string k in ek) sb.Append("\n    ").Append(errorKinds[k]).Append(" x ").Append(k);
             }
-            // v0.77.1: Web-only rules whose answer differs from the fallback the code passes (not errors, see Web.ParityRules)
+            // v0.77.10: Web-only rules where NO row matched and the code's fallback answered (a table gap: add a row or a Default)
             if (Web.TestFallback.Count > 0)
             {
-                sb.Append("\n  Differs from the code's fallback (Web.txt-only rules, not errors): ");
+                sb.Append("\n  TABLE GAP (no Web.txt row matched, the code's fallback answered): ");
                 var fk = new List<string>(Web.TestFallback.Keys); fk.Sort(StringComparer.OrdinalIgnoreCase);
                 foreach (string k in fk) sb.Append(k).Append(' ').Append(Web.TestFallback[k]).Append("; ");
             }

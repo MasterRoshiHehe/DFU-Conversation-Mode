@@ -33,6 +33,10 @@ namespace ConversationMode
         }
 
         List<FocusRecord> tagOnlyRecords = new List<FocusRecord>();
+        // v0.78.0: "PortraitFocusCen" / "PortraitTagsCen" = the same keys for the record's censored portrait (Weeberfall
+        // Censored look). Used only while censored and the portrait has a censored set; never mixed with the normal ones.
+        List<FocusRecord> focusRecordsCen = new List<FocusRecord>();
+        List<FocusRecord> tagOnlyRecordsCen = new List<FocusRecord>();
 
         // v0.54.0 (user 2026-12-18): our own extra NPCFR JSON key "NpcTags": ["Ohmes", ...] (NPCFR ignores it). Plain
         // words, read into the web as NpcTag:<word> (Ohmes-style Khajiit get the Nya voice, no full-cat looks lines...).
@@ -344,6 +348,8 @@ namespace ConversationMode
         {
             focusRecords = new List<FocusRecord>();
             tagOnlyRecords.Clear();
+            focusRecordsCen.Clear();
+            tagOnlyRecordsCen.Clear();
             npcTagRecords.Clear();   // v0.60.9 (audit): a reload duplicated them
             MouthOverlay.Clear();
             int files = 0;
@@ -394,6 +400,16 @@ namespace ConversationMode
 
         void ParseFocusJson(string text)
         {
+            ParseFocusJsonKeys(text, "");
+            if (!string.IsNullOrEmpty(text) && text.IndexOf("Cen\"", StringComparison.Ordinal) >= 0)
+                ParseFocusJsonKeys(text, "Cen");   // v0.78.0 censored portrait keys
+        }
+
+        // suffix "" = PortraitFocus / PortraitTags (+ NpcTags), "Cen" = PortraitFocusCen / PortraitTagsCen.
+        void ParseFocusJsonKeys(string text, string suffix)
+        {
+            bool cen = suffix.Length > 0;
+            List<FocusRecord> intoFocus = cen ? focusRecordsCen : focusRecords, intoTags = cen ? tagOnlyRecordsCen : tagOnlyRecords;
             if (string.IsNullOrEmpty(text) || (text.IndexOf("PortraitFocus", StringComparison.Ordinal) < 0 && text.IndexOf("PortraitTags", StringComparison.Ordinal) < 0
                 && text.IndexOf("NpcTags", StringComparison.Ordinal) < 0))
                 return;
@@ -408,7 +424,7 @@ namespace ConversationMode
                     continue;
                 var d = item.AsDictionary;
                 fsData npcTags;
-                if (d.TryGetValue("NpcTags", out npcTags) && npcTags != null && npcTags.IsList)
+                if (!cen && d.TryGetValue("NpcTags", out npcTags) && npcTags != null && npcTags.IsList)
                 {
                     var list = new List<string>();
                     foreach (fsData t in npcTags.AsList)
@@ -422,9 +438,9 @@ namespace ConversationMode
                         });
                 }
                 fsData focus;
-                bool hasFocus = d.TryGetValue("PortraitFocus", out focus) && focus != null && focus.IsDictionary;
+                bool hasFocus = d.TryGetValue("PortraitFocus" + suffix, out focus) && focus != null && focus.IsDictionary;
                 fsData tags;
-                bool hasTags = d.TryGetValue("PortraitTags", out tags) && tags != null && tags.IsDictionary;
+                bool hasTags = d.TryGetValue("PortraitTags" + suffix, out tags) && tags != null && tags.IsDictionary;
                 if (!hasFocus && !hasTags)
                     continue;
                 var rec = new FocusRecord
@@ -439,7 +455,7 @@ namespace ConversationMode
                     ParseTags(rec, tags.AsDictionary);
                 if (!hasFocus)
                 {
-                    if (rec.TagLook != null) tagOnlyRecords.Add(rec);
+                    if (rec.TagLook != null) intoTags.Add(rec);
                     continue;
                 }
                 rec.HasUpper = JsonSpot(focus.AsDictionary, "Upper", out rec.Upper);
@@ -448,9 +464,9 @@ namespace ConversationMode
                 if (focus.AsDictionary.TryGetValue("SlideIn", out slide) && slide != null && slide.IsBool)
                     rec.SlideIn = slide.AsBool;
                 if (rec.HasUpper || rec.HasLower || rec.SlideIn)
-                    focusRecords.Add(rec);
+                    intoFocus.Add(rec);
                 else if (rec.TagLook != null)
-                    tagOnlyRecords.Add(rec);
+                    intoTags.Add(rec);
             }
         }
 
@@ -506,6 +522,7 @@ namespace ConversationMode
         List<string> lastLowerTags;
         public List<string> LowerTagVariants()
         {
+            if (CMTest.Sandbox && CMTest.FakeLowerTags != null) return new List<string>(CMTest.FakeLowerTags);   // v0.77.13 CM Auto Test
             try
             {
                 Texture tex = activeWindow != null ? WindowPortraitTex(activeWindow) : null;
@@ -522,7 +539,7 @@ namespace ConversationMode
                     if (npc != null)
                     {
                         int archive = npc.Data.billboardArchiveIndex, record = npc.Data.billboardRecordIndex, portrait = CurrentPortraitId();
-                        foreach (FocusRecord t in tagOnlyRecords)
+                        foreach (FocusRecord t in (CensorBridge.IsCensoredPortrait(portrait) ? tagOnlyRecordsCen : tagOnlyRecords))
                         {
                             bool texMatch = (t.Archive == archive && t.Record == record) || (t.ReplaceArchive == archive && t.ReplaceRecord == record);
                             if (portrait >= 0 && t.Portrait == portrait) { r = t; break; }
@@ -837,15 +854,18 @@ namespace ConversationMode
         {
             if (focusRecords == null)
                 LoadFocusRecords();
-            if (focusRecords.Count == 0 || npc == null)
+            if (npc == null)
                 return null;
 
             int archive = npc.Data.billboardArchiveIndex;
             int record = npc.Data.billboardRecordIndex;
             int portrait = CurrentPortraitId();
+            List<FocusRecord> list = CensorBridge.IsCensoredPortrait(portrait) ? focusRecordsCen : focusRecords;   // v0.78.0
+            if (list.Count == 0)
+                return null;
 
             FocusRecord byTexture = null, byPortrait = null;
-            foreach (FocusRecord r in focusRecords)
+            foreach (FocusRecord r in list)
             {
                 bool tex = (r.Archive == archive && r.Record == record) || (r.ReplaceArchive == archive && r.ReplaceRecord == record);
                 bool por = portrait >= 0 && r.Portrait == portrait;
@@ -861,6 +881,23 @@ namespace ConversationMode
         public static bool SkewEnabled = true;   // Camera > SkewPortraits
         public static bool UpperLevelOnly = true;   // v0.68.10 (user): Camera > UpperLevelOnly, Upper portraits are always Level
         bool spotIsUpper;
+
+        // v0.77.13 CM Auto Test (CMTest.PortraitState): what the open talk's portrait shows right now. Read-only.
+        internal Dictionary<string, string> TestPortraitState()
+        {
+            var d = new Dictionary<string, string>();
+            Texture tex = activeWindow != null ? WindowPortraitTex(activeWindow) : null;
+            d["Texture"] = tex != null ? tex.name ?? "" : "";
+            d["Frame"] = tex != null ? MouthOverlay.FrameName(tex) ?? "" : "";
+            d["DpLower"] = SocialDp.IsLower() ? "1" : "0";                 // DP is in Lower mode (camera pitch / click)
+            d["LowerShown"] = LowerTextureShown() ? "1" : "0";            // the shown texture really is a _Low one
+            d["Lower"] = Social.Current != null && Social.Current.Lower ? "1" : "0";   // what CM's rules read (fakes included)
+            d["SpotUpper"] = spotIsUpper ? "1" : "0";                      // PortraitFocus used the Upper spot
+            d["Anchor"] = ConversationLayout.PortraitAnchor.ToString();    // 0 none, 1 left, 2 right, 3 top, 4 bottom, 5 dynamic
+            List<string> tags = LowerTagVariants();
+            d["LowerTags"] = tags != null ? string.Join(",", tags.ToArray()) : "";
+            return d;
+        }
         bool forceUpperSpot;   // Eyes up here: frame the Upper spot while DP still shows Lower
 
         bool SetupFocus(Camera cam)

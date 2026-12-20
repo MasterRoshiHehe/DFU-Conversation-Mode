@@ -230,7 +230,7 @@ namespace ConversationMode
             {
                 string r = null;
                 if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null)
-                    r = AboutTalk.RaceFromNameBank((int)tm.StaticNPC.Data.nameBank) ?? tm.StaticNPC.Data.race.ToString();
+                    r = CreatureRace.RaceOf(tm.StaticNPC) ?? tm.StaticNPC.Data.race.ToString();   // v0.78.1 creature tag first
                 else if (tm.CurrentNPCType == TalkManager.NPCType.Mobile && tm.MobileNPC != null)
                     r = tm.MobileNPC.Race.ToString();
                 return r != null ? r.Replace(" ", "") : null;
@@ -252,7 +252,7 @@ namespace ConversationMode
 
         static string StaticRaceKey(StaticNPC sn)
         {
-            try { string r = AboutTalk.RaceFromNameBank((int)sn.Data.nameBank) ?? sn.Data.race.ToString(); return r != null ? r.Replace(" ", "") : null; }
+            try { string r = CreatureRace.RaceOf(sn) ?? sn.Data.race.ToString(); return r != null ? r.Replace(" ", "") : null; }   // v0.78.1
             catch { return null; }
         }
 
@@ -325,6 +325,63 @@ namespace ConversationMode
             double r = Next(ref s);
             float intensity = r < 0.6 ? 0.5f : r < 0.9 ? 1f : 1.5f;
             return new NpcArch { Primary = primary, Secondary = secondary, Intensity = intensity, Why = used.Count > 0 ? string.Join(", ", used.ToArray()) : "no weights" };
+        }
+
+        // ---------------- Self-test (v0.77.10, DEV-RULES item 8) ----------------
+        // The user's archetype rules (2026-12-17): weighted by background but never 100% (every share 2%..40% after any
+        // layer), strength 60% mild / 30% normal / 10% strong, primary != secondary, the same NPC key always gets the
+        // same archetype, unearned ceiling 20..30. Uses the real draw (Bound, Draw, Next) on test keys; nothing is cached.
+        public static string TestRun()
+        {
+            var bad = new List<string>();
+            try
+            {
+                for (int i = 0; i < Count; i++)
+                {
+                    ArchParams p = Get((Arch)i);
+                    if (p == null) { bad.Add("no params for " + (Arch)i); continue; }
+                    if (p.Ceiling < 20f || p.Ceiling > 30f) bad.Add((Arch)i + " ceiling " + p.Ceiling);
+                }
+                var layersToTry = new List<float[]>(weights.Values);
+                float[] extreme = new float[Count];
+                for (int i = 0; i < Count; i++) extreme[i] = i == 0 ? 100f : 0.001f;
+                layersToTry.Add(extreme);
+                foreach (float[] lw in layersToTry)
+                {
+                    float[] w = new float[Count];
+                    for (int i = 0; i < Count; i++) w[i] = Mathf.Clamp(lw[i], 0.25f, 4f);
+                    Bound(w, 0.02f, 0.40f);
+                    float sum = 0f, max = 0f, min = 1f;
+                    foreach (float x in w) { sum += x; max = Mathf.Max(max, x); min = Mathf.Min(min, x); }
+                    if (max > 0.4001f || min < 0.0199f || Mathf.Abs(sum - 1f) > 0.01f) { bad.Add(string.Format("weights not bounded (max {0:0.###}, min {1:0.###}, sum {2:0.##})", max, min, sum)); break; }
+                }
+                float[] flat = new float[Count];
+                for (int i = 0; i < Count; i++) flat[i] = 1f;
+                Bound(flat, 0.02f, 0.40f);
+                int[] picks = new int[Count];
+                int mild = 0, normal = 0, strong = 0, same = 0;
+                const int N = 3000;
+                for (int k = 0; k < N; k++)
+                {
+                    ulong s = Hash("S|selftest|" + k) ^ 0xA5C3E1F7D2B49687UL, s2 = s;
+                    Arch a = Draw(flat, ref s, -1);
+                    if (Draw(flat, ref s2, -1) != a) bad.Add("draw is not repeatable");
+                    float[] w2 = (float[])flat.Clone(); w2[(int)a] = 0f;
+                    if (Draw(w2, ref s, -1) == a) same++;
+                    double r = Next(ref s);
+                    if (r < 0.6) mild++; else if (r < 0.9) normal++; else strong++;
+                    picks[(int)a]++;
+                    if (bad.Count > 5) break;
+                }
+                if (same > 0) bad.Add("secondary equals primary " + same + "x");
+                for (int i = 0; i < Count; i++)
+                    if (picks[i] < N * 0.04f || picks[i] > N * 0.13f) bad.Add((Arch)i + " drawn " + picks[i] + "/" + N + " with flat weights");
+                if (mild < N * 0.55f || mild > N * 0.65f) bad.Add("mild " + mild + "/" + N);
+                if (normal < N * 0.25f || normal > N * 0.35f) bad.Add("normal " + normal + "/" + N);
+                if (strong < N * 0.07f || strong > N * 0.13f) bad.Add("strong " + strong + "/" + N);
+            }
+            catch (Exception e) { bad.Add("error " + e.Message); }
+            return bad.Count == 0 ? "ok" : "FAIL " + string.Join(", ", bad.ToArray());
         }
 
         static void AddOnce(List<string> l, string s) { if (!l.Contains(s)) l.Add(s); }

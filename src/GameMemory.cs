@@ -54,6 +54,95 @@ namespace ConversationMode
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Game memory reset failed: " + e.Message); }
         }
 
+        // ---------------- Self-test (v0.77.10, DEV-RULES item 8): no state leaks between saves ----------------
+        // Every static collection in Conversation Mode must be classified: PerSave = cleared by ResetAll above or replaced
+        // by an Import when a save loads / a new game starts; Shared = line tables, caches that only depend on the NPC's
+        // own seed, engine object caches, test logs. A new static that is neither fails the check: add it to ResetAll (or
+        // an Import) and to PerSave, or to Shared when it really is the same in every save. (Clearing is not exercised
+        // here: that would wipe the live game's memory; CM Auto Test covers the save round trip and new game.)
+        static readonly string[] PerSave =
+        {
+            "AboutTalk.openedUp", "AboutTalk.learned", "AboutTalk.sessionFacts", "AboutTalk.pried", "AreaOpinion.spokeDay",
+            "AskRepeat.counts", "AskRepeat.exhausted", "ContextualResponses.lookAllowed", "ContextualResponses.refusedTried",
+            "ConversationLayout.asked", "ConversationLayout.askedDay", "ConversationLayout.seenTopics",
+            "ConversationModeMain.menuSaid", "ConversationModeMain.donations", "Events.list", "EyesUpHere.lastNotice",
+            "GuildEnvy.remarkDay", "IdleTalk.lastLine", "ImmersiveNames.known", "ImmersiveNames.knownOrder",
+            "NpcDisposition.awayAtOpen", "NpcDisposition.today", "PlayerTags.factionRegions", "PlayerTags.factions",
+            "PlayerTags.regions", "PlayerTags.news", "Prejudice.lastLine", "RaceBarks.lastPick", "Retaliation.LastFee",
+            "Ripple.marks", "Ripple.viewCache", "Social.npcs", "SocialActs.bribeDay", "SocialActs.intimidateDay",
+            "SocialActs.openDay", "SocialActs.scaredDay", "SocialActs.bonus", "SocialActs.rollCount", "Tastes.triedDay",
+            "TownTalk.towns", "Witness.daily",
+        };
+        static readonly string[] Shared =
+        {
+            "AboutTalk.lines", "AboutTalk.styles", "AboutTalk.defaults", "AboutTalk.Distinct", "Archetypes.weights",
+            "Archetypes.uniques", "Archetypes.cache", "CMTest.Notes", "CMTest.Forced", "CMTest.FakeLowerTags", "CMTest.PickedKeys", "ContextualResponses.retriedThisTalk",
+            "ContextualResponses.shownThisTalk", "ContextualResponses.excuses", "ContextualResponses.ctxLines",
+            "ConversationLayout.edgeCache", "ConversationLayout.edgePending", "ConversationLayout.metaLines",
+            "ConversationLayout.greyIcons", "ConversationLayout.CatPhrases", "ConversationLayout.groupSingular",
+            "ConversationLayout.khLogged", "ConversationLayout.menuOrder", "ConversationLayout.lastCategory",
+            "ConversationModeMain.onGuiHide", "ConversationModeMain.onGuiCache", "ConversationModeMain.hidLogged",
+            "ConversationModeMain.CurrentServices", "ConversationModeMain.modShopTypes", "ConversationModeMain.SkipButtons",
+            "ConversationModeMain.customKindsLogged", "ConversationModeMain.npcTagRecords", "ConversationModeMain.typeCache",
+            "ConversationModeMain.opaqueCache", "ConversationModeMain.opaquePending", "ConversationModeMain.lowArt",
+            "ConversationModeMain.ButtonIcons", "ConversationModeMain.ServiceNameIcons", "ConversationModeMain.iconCache",
+            "ConversationModeMain.joinLines", "ConversationModeMain.NoTexts", "ConversationModeMain.NoActions",
+            "ConversationModeMain.ThreatMeansWords", "ConversationModeMain.SmoothWords", "ConversationModeMain.SmoothWayWords",
+            "ConversationModeMain.SmoothApproach", "ConversationModeMain.WhyBuiltIn", "ConversationModeMain.SvcRows",
+            "ConversationModeMain.SvcReplyBuiltIn", "ConversationModeMain.SvcRefuseBuiltIn", "ConversationModeMain.SvcRefuseWhy",
+            "ConversationModeMain.RoomQuoteFb", "ConversationModeMain.RoomDeclinedFb", "ConversationModeMain.AnswerWords",
+            "ConversationModeMain.donationFrags", "ConversationModeMain.spaceFallback", "ConversationModeMain.fistFrames",
+            "Ejector.tagged", "Ejector.ours", "EyesUpHere.lines", "FactionFeelings.rows", "FactionFeelings.fears",
+            "FactionFeelings.cacheGroups", "GlanceChecks.lines", "GuildEnvy.lines", "HarmonyLoader.qaPatched",
+            "HarmonyLoader.guiGated", "HarmonyLoader.guiFailed", "HitFeedbackScan.triggers", "IdleTalk.lines",
+            "ImmersiveNames.labelFields", "InWorldPortrait.pinnedKeys", "InWorldPortrait.slots", "InWorldPortrait.loadedOk",
+            "InWorldPortrait.stateMr", "InWorldPortrait.stateOn", "InWorldPortrait.sigNow", "InWorldPortrait.sigLast",
+            "InWorldPortrait.mouthNow", "InWorldPortrait.mouthLast", "InWorldPortrait.shadowOff",
+            "InWorldPortrait.shadowOffModes", "InWorldPortrait.shadowRank", "InWorldPortrait.forcedLights",
+            "InWorldPortrait.forcedModes", "InWorldPortrait.worldRenderers", "InWorldPortrait.worldModes",
+            "InWorldPortrait.worldForced", "InWorldPortrait.worldTerrains", "InWorldPortrait.terrainHeightmap",
+            "InWorldPortrait.terrainTrees", "InWorldPortrait.casterLights", "InWorldPortrait.staleKeys", "KhajiitSpeech.AfterI",
+            "KhajiitSpeech.Contractions", "KhajiitSpeech.Inverting", "KhajiitSpeech.Inverted", "KhajiitSpeech.Adverbs",
+            "KhajiitSpeech.NotVerbs", "KhajiitSpeech.Past", "KhajiitSpeech.Participles", "KhajiitSpeech.MidAdverbs",
+            "KhajiitSpeech.NotPastEd", "KhajiitSpeech.Irregular", "LongMemory.kindIds", "LongMemory.idWords",
+            "LongMemory.valence", "LongMemory.DecideFallback", "LongMemory.AwayFallback", "MouthOverlay.records", "MouthOverlay.recordsCen", "CreatureRace.display", "CreatureRace.keyOfDisplay",
+            "MouthOverlay.shapes", "NpcAge.pitchCache", "Prejudice.lines", "Prejudice.Nouns", "RaceBarks.all",
+            "RaceBarks.fitPick", "RaceBarks.allowed", "Recognition.lines", "Recognition.Fallback", "Reflect.cache",
+            "Reflect.enumNames", "Reflect.methods", "RefusalLines.pools", "RefusalLines.poolsIn", "RefusalLines.poolsOut",
+            "RefusalLines.active", "RefusalLines.presses", "RefusalLines.ModFactions", "RefusalLines.NoLower",
+            "Retaliation.table", "Retaliation.ActionRuthless", "Ripple.genNeighbours", "Ripple.bbox", "Ripple.travelCache",
+            "Social.Rules", "SocialActs.lines", "Tastes.lines", "ToneFeedback.lines", "ToneFeedback.defaults", "Web.tables",
+            "Web.groups", "Web.parsed", "Web.NpcHeads", "Web.KnownHeads", "Web.KnownNumbers", "Web.npcCache", "Web.reported",
+            "Web.TestSeen", "Web.TestBad", "Web.TestExamples", "Web.ParityRules", "Web.TestFallback", "Expr.Unknown",
+            "WebSelfTest.errorKinds", "WebSelfTest.errorExamples", "WebSelfTest.wire",
+        };
+
+        public static string TestRun()
+        {
+            var bad = new List<string>();
+            try
+            {
+                var known = new HashSet<string>(PerSave);
+                foreach (string s in Shared) known.Add(s);
+                var seen = new HashSet<string>();
+                foreach (Type t in typeof(GameMemory).Assembly.GetTypes())
+                    foreach (System.Reflection.FieldInfo f in t.GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public
+                        | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly))
+                    {
+                        Type ft = f.FieldType;
+                        if (!ft.IsGenericType || f.Name.StartsWith("<", StringComparison.Ordinal)) continue;
+                        Type g = ft.GetGenericTypeDefinition();
+                        if (g != typeof(Dictionary<,>) && g != typeof(HashSet<>) && g != typeof(List<>)) continue;
+                        string n = t.Name + "." + f.Name;
+                        seen.Add(n);
+                        if (!known.Contains(n)) bad.Add("unclassified static " + n);
+                    }
+                foreach (string p in PerSave) if (!seen.Contains(p)) bad.Add("PerSave lists " + p + ", which no longer exists");
+            }
+            catch (Exception e) { bad.Add("error " + e.Message); }
+            return bad.Count == 0 ? "ok" : "FAIL " + string.Join(", ", bad.ToArray());
+        }
+
         static void Day(List<DayMark> o, string kind, Dictionary<string, int> d, int today)
         {
             foreach (var kv in d) if (kv.Value == today && kv.Key != null) o.Add(new DayMark { K = kind, N = kv.Key, D = today });

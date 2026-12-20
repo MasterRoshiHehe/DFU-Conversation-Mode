@@ -56,7 +56,7 @@ namespace ConversationMode
             string line = ContextualResponses.FindKeys(c, new List<string> { "Ask:Repeat:" + stage + ":" + m, "Ask:Repeat:" + stage },
                 b[UnityEngine.Random.Range(0, b.Length)]);
             line = RefusalLines.PlayerTokens(line);
-            Debug.Log(string.Format("[ConversationMode] Ask repeat: '{0}' asked {1} time(s) before today, patience {2:0.0}, stage {3}.", li.caption, before, patience, stage));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Ask repeat: '{0}' asked {1} time(s) before today, patience {2:0.0}, stage {3}.", li.caption, before, patience, stage));
             if (stage == 2) NpcDisposition.Change(c, "AskRepeatAnnoyed", 0, "asked the same thing again");
             if (stage == 3)
             {

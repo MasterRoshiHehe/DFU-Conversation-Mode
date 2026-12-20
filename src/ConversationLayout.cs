@@ -1541,7 +1541,7 @@ namespace ConversationMode
             { "Quest",  new[] { "any duties you need done?", "any tasks you need done?", "a job you'll pay for?" } },
             { "News",   new[] { "any news of late?", "what's been happening?", "the latest news?" } },
             { "Where",  new[] { "this place?", "this place?", "this place?" } },
-            { "Orgs",   new[] { "a certain organisation...", "an organisation...", "some outfit..." } },
+            { "Orgs",   new[] { "one of the...", "one of the...", "one of the..." } },   // v0.77.19 (user-approved org path): kind rows continue it
         };
 
         bool ToneLocked { get { return (CategoriesLeft && askPath && !offerActive && !history) || (offerActive && OfferToneLock && !history) || (ResponseToneLock && responseRows != null && !offerActive && !history); } }
@@ -1630,22 +1630,13 @@ namespace ConversationMode
 
         bool OrgPath { get { return CategoriesLeft && askPath && leftTopics && pathCat == "Orgs"; } }
 
-        static readonly string[] OrgNouns = { "guild", "temple", "knightly order", "group" };
-
-        static string NounPhrase(string noun, int tone)
-        {
-            switch (tone)
-            {
-                case 0: return Article(noun) + noun + " by the name of...";
-                case 2: return "the " + noun + " called...";
-                default: return Article(noun) + noun + " named...";
-            }
-        }
-
+        // v0.77.19 (user-approved org path fix, Player Writer 2): the kind row continues "one of the..." with the plural kind
+        // and hands over to the name row: "one of the guilds, namely..." (Polite) / "one of the guilds, the one called..." (Normal, Blunt).
+        static readonly string[] OrgPlurals = { "guilds", "temples", "knightly orders", "other groups" };
         static string OrgGroupPhrase(string group, int tone)
         {
             int i = Array.IndexOf(OrgGroups, group);
-            return NounPhrase(OrgNouns[i < 0 ? 3 : i], tone);
+            return OrgPlurals[i < 0 ? 3 : i] + (tone == 0 ? ", namely..." : ", the one called...");
         }
 
         // v0.39.5 (user): "Any news?" / "Where am I?" asked straight from the Ask path, worded like the sentence.
@@ -1705,7 +1696,7 @@ namespace ConversationMode
                 if (b != null) b();
                 return;
             }
-            if (OrgPath && orgGroup != null && orgGroupCount > 1)
+            if (OrgPath && orgGroup != null)   // v0.77.19: the kind step always shows in the path, so Back always returns to it
             {
                 orgGroup = null;   // v0.39.5: back to the kinds of organisation
                 askedSinceNav = false;
@@ -1744,7 +1735,7 @@ namespace ConversationMode
             int t = ToneIndex();
             var parts = new List<string> { AskLead(t) };
             string[] cp;
-            if (leftTopics && pathCat != null && CatPhrases.TryGetValue(pathCat, out cp) && !(pathCat == "Orgs" && pathGroup != null)) parts.Add(CatPhrase(pathCat, t));
+            if (leftTopics && pathCat != null && CatPhrases.TryGetValue(pathCat, out cp)) parts.Add(CatPhrase(pathCat, t));   // v0.77.19: Orgs keeps "one of the..." too
             if (leftTopics && pathGroup != null) parts.Add(pathGroup);
             for (int i = 0; i < parts.Count - 1; i++) parts[i] = parts[i].TrimEnd('.');
             return string.Join(" ", parts.ToArray());
@@ -2931,21 +2922,32 @@ namespace ConversationMode
         int orgGroupCount;
         static readonly string[] OrgGroups = { "Guilds", "Temples", "Knightly orders", "Others" };
 
+        // v0.77.19 (user-approved org path fix): which kind an organisation is listed under comes from Web.txt [First:OrgKind]
+        // (own numbers OrgType = FactionFile type, OrgGuildGroup = DFU GuildGroups, OrgId = faction id). Before, every Group/
+        // MagicUser/Thieves/Generic faction was a guild, so the Dark Brotherhood and the Necromancers showed as guilds.
         static string OrgGroupOf(Row r)
         {
             try
             {
                 DaggerfallConnect.Arena2.FactionFile.FactionData fd;
                 if (r.item != null && GameManager.Instance.PlayerEntity.FactionData.GetFactionData(r.item.factionID, out fd))
-                {
-                    if (fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Temple || Social.GGroup(fd) == (int)DaggerfallConnect.Arena2.FactionFile.GuildGroups.HolyOrder) return OrgGroups[1];
-                    if (fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.KnightlyGuard || Social.GGroup(fd) == (int)DaggerfallConnect.Arena2.FactionFile.GuildGroups.KnightlyOrder) return OrgGroups[2];
-                    if (fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Group || fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.MagicUser
-                        || fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Thieves || fd.type == (int)DaggerfallConnect.Arena2.FactionFile.FactionTypes.Generic) return OrgGroups[0];
-                }
+                    return OrgKindOf(fd.type, Social.GGroup(fd), fd.id);
             }
             catch { }
             return OrgGroups[3];
+        }
+
+        internal static string OrgKindOf(int type, int guildGroup, int id)
+        {
+            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "OrgType", type }, { "OrgGuildGroup", guildGroup }, { "OrgId", id } };
+            string k = Web.First("OrgKind", null, null, -1, null, v);
+            switch (k)
+            {
+                case "Guilds": return OrgGroups[0];
+                case "Temples": return OrgGroups[1];
+                case "Knights": return OrgGroups[2];
+                default: return OrgGroups[3];
+            }
         }
         static bool smartFailedLogged;
         internal static readonly Dictionary<string, HashSet<string>> seenTopics = new Dictionary<string, HashSet<string>>();
@@ -3044,7 +3046,11 @@ namespace ConversationMode
                     label = GroupPhrase(item.caption, wordTone);   // v0.39.0: e.g. a pawn shop named...
                 else if (CategoriesLeft && worded && raw != null && item != null && item.type == TalkManager.ListItemType.Item
                     && !string.IsNullOrEmpty(item.caption))
+                {
                     label = item.caption.Trim() + RowEnd[Mathf.Clamp(wordTone, 0, 2)];   // v0.48.6: the row finishes the header's sentence
+                    // v0.77.19 (user-approved org path): "...namely the Thieves Guild?", not "namely The Thieves Guild?"
+                    if (item.questionType == TalkManager.QuestionType.OrganizationInfo && label.StartsWith("The ")) label = "the " + label.Substring(4);
+                }
                 rows.Add(new Row
                 {
                     raw = raw, full = shown, shown = label, key = TopicKey(item), src = i, item = item,
@@ -3178,8 +3184,8 @@ namespace ConversationMode
                 }
                 groups.Sort((x, y) => Array.IndexOf(OrgGroups, x).CompareTo(Array.IndexOf(OrgGroups, y)));
                 orgGroupCount = groups.Count;
-                if (groups.Count <= 1) orgGroup = null;
-                if (groups.Count > 1 && orgGroup == null)
+                if (groups.Count <= 1 && !OrgPath) orgGroup = null;
+                if ((groups.Count > 1 || OrgPath) && orgGroup == null)   // v0.77.19 (user-approved): the Ask path always shows the kind step
                 {
                     rows.Clear();
                     foreach (string g in groups)
@@ -3879,6 +3885,23 @@ namespace ConversationMode
             if (i < 0 || i >= rows.Count || rows[i].grey) return false;
             RowClicked(rows[i]);
             return true;
+        }
+
+        // v0.77.12 CM Auto Test (CMTest.Ask): ask one of our About questions by number, through the same path as a click
+        // (AskAbout: answer, asked mark, Second chances retry). Uses the visible row when there is one, else the question
+        // in the current tone as the main list would show it.
+        internal bool TestAsk(int q)
+        {
+            if (q < 0 || q >= AboutTalk.QuestionCount) return false;
+            Row row = rows.Find(r => r.about == q);
+            if (row == null)
+            {
+                string full = AboutTalk.QuestionLine((AboutTalk.Q)q, Reflect.Value(window, "selectedTalkTone"));
+                if (string.IsNullOrEmpty(full)) return false;
+                row = new Row { raw = null, full = full, shown = full, about = q, key = "about|" + q, kind = 1 };
+            }
+            selectedRow = RowId(row);
+            return AskAbout(row);
         }
 
         internal bool TestBack()

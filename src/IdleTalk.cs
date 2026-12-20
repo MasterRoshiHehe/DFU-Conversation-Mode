@@ -62,6 +62,32 @@ namespace ConversationMode
             return lines.TryGetValue(key, out pool) && pool.Count > 0;
         }
 
+        // ---------------- Self-test (v0.77.10, DEV-RULES item 8) ----------------
+        // Every mood has a base line at every idle stage (the chain ends on Idle:Neutral:<s> / Idle:<s>), the refused
+        // talk has its own line per stage, and no section mixes the Children variant with Lower/Lewd content.
+        public static string TestRun()
+        {
+            var bad = new List<string>();
+            try
+            {
+                if (lines == null || lines.Count == 0) return "FAIL no idle lines loaded";
+                List<string> p;
+                for (int st = 1; st <= 3; st++)
+                {
+                    string s = st.ToString();
+                    foreach (string m in new[] { "Angry", "Happy", "Neutral" })
+                        if (!Has("Idle:" + m + ":" + s, out p) && !Has("Idle:" + s, out p) && !Has("Idle:Neutral:" + s, out p)) bad.Add("no base line for " + m + " stage " + s);
+                    if (!Has("Idle:Refusing:" + s, out p)) bad.Add("no refusing line, stage " + s);
+                }
+                foreach (string k in lines.Keys)
+                    if (k.IndexOf("Children", StringComparison.OrdinalIgnoreCase) >= 0
+                        && (k.IndexOf(":Lower", StringComparison.OrdinalIgnoreCase) >= 0 || k.IndexOf("Lewd", StringComparison.OrdinalIgnoreCase) >= 0 || k.IndexOf("Cloth:", StringComparison.OrdinalIgnoreCase) >= 0))
+                        bad.Add("child section with lewd/look content: " + k);
+            }
+            catch (Exception e) { bad.Add("error " + e.Message); }
+            return bad.Count == 0 ? "ok" : "FAIL " + string.Join(", ", bad.ToArray());
+        }
+
         // The idle line for this stage, or null.
         public static string Pick(SocialContext c, int stage, bool refused)
         {
@@ -108,21 +134,23 @@ namespace ConversationMode
             {
                 bool lowerKind = kind[0].StartsWith("Idle:Lower:", StringComparison.Ordinal);
                 List<string> pool = null, p;
+                string took = null;   // v0.77.9 CM Auto Test
                 for (int i = 0; i < baseVariants.Count && pool == null; i++)
                 {
                     string v = baseVariants[i];
                     // what the Lower portrait shows only flavours the Lower lines
                     if (!lowerKind && (v.StartsWith("Cloth:", StringComparison.OrdinalIgnoreCase) || v.StartsWith("Look:", StringComparison.OrdinalIgnoreCase)))
                         continue;
-                    List<string> found = null;
-                    if (Has(kind[0] + ":" + v, out p)) found = p;
-                    else if (kind[1] != null && Has(kind[1] + ":" + v, out p)) found = p;
+                    List<string> found = null; string fk = null;
+                    if (Has(kind[0] + ":" + v, out p)) { found = p; fk = kind[0] + ":" + v; }
+                    else if (kind[1] != null && Has(kind[1] + ":" + v, out p)) { found = p; fk = kind[1] + ":" + v; }
                     if (found == null) continue;
-                    if (i < always || UnityEngine.Random.value < Web.VariantChance()) pool = found;
+                    if (i < always || UnityEngine.Random.value < Web.VariantChance()) { pool = found; took = fk; }
                 }
-                if (pool == null && Has(kind[0], out p)) pool = p;
-                if (pool == null && kind[1] != null && Has(kind[1], out p)) pool = p;
+                if (pool == null && Has(kind[0], out p)) { pool = p; took = kind[0]; }
+                if (pool == null && kind[1] != null && Has(kind[1], out p)) { pool = p; took = kind[1]; }
                 if (pool == null) continue;
+                CMTest.Picked(took);
                 string line = pool[UnityEngine.Random.Range(0, pool.Count)];
                 // no immediate repeat for this NPC
                 for (int t = 0; t < 4 && pool.Count > 1 && line == last; t++)
@@ -138,6 +166,7 @@ namespace ConversationMode
     {
         float idleSince = -1f;
         int idleStage;
+        SocialContext idleCtx;   // v0.77.17: the talk the idle stage belongs to
         bool idleForce;   // v0.77.8 CM Auto Test (CMTest.IdleNow): the next idle stage fires on the next free frame
 
         internal bool TestIdleNow()
@@ -156,6 +185,9 @@ namespace ConversationMode
         void TickIdle()
         {
             if (!IdleTalk.Enabled || activeWindow == null) { ResetIdle(); idleForce = false; return; }
+            // v0.77.17 (CM Auto Test run 3): a new talk starts its idle escalation from the beginning, even when it opened
+            // right after the last one with no frame in between (service popups reopening the talk); before, stage 3 carried over.
+            if (!ReferenceEquals(Social.Current, idleCtx)) { idleCtx = Social.Current; ResetIdle(); }
             float now = Time.realtimeSinceStartup;
             if (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f)
             {

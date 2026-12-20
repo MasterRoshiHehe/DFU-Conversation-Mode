@@ -208,6 +208,7 @@ namespace ConversationMode
                 if (pool != null) break;
             }
             if (pool == null) return null;
+            CMTest.Picked(usedKey);   // v0.77.9 CM Auto Test
             string key = c.Npc != null ? c.Npc.Key ?? "" : "";
             string last;
             lastLine.TryGetValue(key, out last);
@@ -215,7 +216,7 @@ namespace ConversationMode
             for (int t = 0; t < 4 && pool.Count > 1 && line == last; t++)
                 line = pool[UnityEngine.Random.Range(0, pool.Count)];
             lastLine[key] = line;
-            Debug.Log("[ConversationMode] Prejudice: " + kind + " " + npc + " > " + target + " " + lv + " from [" + usedKey + "].");
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Prejudice: " + kind + " " + npc + " > " + target + " " + lv + " from [" + usedKey + "].");
             return RefusalLines.PlayerTokens(Tokens(line));
         }
 
@@ -254,7 +255,7 @@ namespace ConversationMode
                 if (chance <= 0f) return false;
                 string key = c.Npc != null && c.Npc.Key != null ? c.Npc.Key : tm.NameNPC ?? "";
                 bool no = SocialActs.Seeded(key, Social.Today(), 4412) < chance;
-                if (no) Debug.Log(string.Format("[ConversationMode] Prejudice: {0} ({1} > {2}, {3}) refuses to talk (chance {4:0.00}).", key, NpcRace(c), PlayerRace(), Levels[level], chance));
+                if (no) if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Prejudice: {0} ({1} > {2}, {3}) refuses to talk (chance {4:0.00}).", key, NpcRace(c), PlayerRace(), Levels[level], chance));
                 return no;
             }
             catch { return false; }

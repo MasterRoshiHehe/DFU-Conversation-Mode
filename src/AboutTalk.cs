@@ -205,7 +205,7 @@ namespace ConversationMode
                 List<string> special;
                 if (!lines.TryGetValue(kind + ":" + v[i], out special) || special.Count == 0) continue;
                 bool isAlways = i < alwaysCount || (i >= (extras != null ? extras.Count : 0) && i - (extras != null ? extras.Count : 0) < always);
-                if (isAlways || rng.NextDouble() < 0.7) return special[rng.Next(special.Count)];
+                if (isAlways || rng.NextDouble() < 0.7) { CMTest.Picked(kind + ":" + v[i]); return special[rng.Next(special.Count)]; }
             }
             return null;
         }
@@ -319,6 +319,8 @@ namespace ConversationMode
             if (string.IsNullOrEmpty(v)) return null;
             foreach (string r in new[] { "Breton", "Redguard", "Nord", "Dark Elf", "High Elf", "Wood Elf", "Khajiit", "Argonian", "Orc", "Imperial" })
                 if (v.IndexOf(r, StringComparison.OrdinalIgnoreCase) >= 0) return r;
+            foreach (var kv in CreatureRace.All)   // v0.78.1
+                if (v.IndexOf(kv.Value, StringComparison.OrdinalIgnoreCase) >= 0) return kv.Value;
             return null;
         }
 
@@ -342,7 +344,7 @@ namespace ConversationMode
             // v0.23.1: kin recognise their own even among the human-looking races (Breton, Nord, Imperial).
             bool sameRace = string.Equals(GlanceChecks.PlayerRace(), race, StringComparison.OrdinalIgnoreCase) && GlanceChecks.RaceAffinity
                             ;
-            if (!Distinct.Contains(race) && !sameRace) return;
+            if (!Distinct.Contains(race) && !CreatureRace.IsCreature(race) && !sameRace) return;   // v0.78.1: creatures show at a glance
             Dictionary<string, string> f = CurrentFacts(true);
             if (f == null || f.ContainsKey("Race") || f.ContainsKey("RaceSeen")) return;
             PlayerEntity p = GameManager.Instance.PlayerEntity;
@@ -808,6 +810,7 @@ namespace ConversationMode
                     // on the mood-less key); without them the built-in, age-neutral "Guess." lines. Refuse lines say nothing of
                     // age, so they stay shared.
                     if (reveal == "Refuse") ln = Pick(c, key + ":" + m, ex, ex.Count, rng, key);
+                    else if (Web.Is("Ageless", c)) ln = null;   // v0.78.1: daedra/ghosts/spriggans have no life stage: age-neutral lines only
                     else
                     {
                         string sk = key + ":" + NpcAge.Stage(c);
@@ -870,6 +873,7 @@ namespace ConversationMode
                     default: pool = new[] { "%first.", "I'm %first." }; break;
                 }
                 ln = pool[rng.Next(pool.Length)];
+                CMTest.Picked("About:Who:" + form + " (built-in)");
             }
             return Fill(c, ln);
         }
@@ -884,6 +888,7 @@ namespace ConversationMode
                 case "Vague": pool = new[] { "Guess.", "How old do I look?" }; break;
                 default: pool = new[] { "Guess.", "How old do I look?" }; break;   // v0.69.2: never a number
             }
+            CMTest.Picked("About:Age:" + reveal + " (built-in)");
             return pool[rng.Next(pool.Length)];
         }
 

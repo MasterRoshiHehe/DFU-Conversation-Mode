@@ -40,6 +40,14 @@ Blunt = I'm half dead on my feet.
 Blunt = I zoned out, that's all.
 Blunt = my brain's gone to bed without me.
 Blunt = I need sleep, not a lecture.
+Blunt:Khajiit = this one is half dead on its feet.
+Blunt:Khajiit = this one zoned out, that's all.
+Blunt:Khajiit = this one's brain has gone to bed early.
+Blunt:Khajiit = this one needs sleep, not a lecture.
+Polite:Khajiit = this one is so tired it must have stared without seeing.
+Polite:Khajiit = this one has barely slept, and its eyes went where they pleased.
+Polite:Khajiit = it was exhaustion, not rudeness, this one promises.
+Polite:Khajiit = this one's mind wandered off on its own.
 
 [Excuse:Hurt]
 On = Peek|Space|Refused|Deflect|Dismiss|Silent|Bust|Hit|Penalty
@@ -58,6 +66,10 @@ Blunt = my head's ringing.
 Blunt = I'm barely standing.
 Blunt = I took a hit earlier.
 Blunt = I'm bleeding and dizzy, so give me a moment.
+Blunt:Khajiit = this one's head is ringing.
+Blunt:Khajiit = this one is barely standing.
+Blunt:Khajiit = this one took a hit earlier.
+Blunt:Khajiit = this one is bleeding and dizzy, so patience.
 
 [Excuse:Admiring]
 On = Peek
@@ -95,6 +107,18 @@ Blunt = I get it, I'll stop.
 Blunt = I've taken the point.
 Blunt = I'll look elsewhere.
 Blunt = that was out of line.
+Polite:Khajiit = this one can see the discomfort that was caused, and regrets it.
+Polite:Khajiit = you should not have to cover yourself because of this one.
+Polite:Khajiit = this one will keep its eyes where they belong from now on.
+Polite:Khajiit = that was thoughtless of this one.
+Normal:Khajiit = this one did not mean to make you cover up.
+Normal:Khajiit = that was out of line.
+Normal:Khajiit = this one will keep its eyes up.
+Normal:Khajiit = this one made you uncomfortable, and knows it.
+Blunt:Khajiit = point taken, this one will stop.
+Blunt:Khajiit = this one has taken the point.
+Blunt:Khajiit = this one will look elsewhere.
+Blunt:Khajiit = that was out of line.
 
 [Excuse:Exposed]
 On = Peek
@@ -188,6 +212,10 @@ Blunt = that was beneath me.
 Blunt = I let my oath slip.
 Blunt = that wasn't very knightly of me.
 Blunt = I forgot my vows.
+Normal:Khajiit = a knight shouldn't behave like that.
+Normal:Khajiit = this one forgot its vows.
+Normal:Khajiit = that was beneath this one's order.
+Normal:Khajiit = this one's oath deserves better.
 
 [Excuse:Thief]
 On = Peek
@@ -244,6 +272,14 @@ Blunt = I'll do penance.
 Blunt = that wasn't very holy of me.
 Blunt = the gods saw that.
 Blunt = I'll answer for it.
+Normal:Khajiit = that wasn't very devout of this one.
+Normal:Khajiit = this one will take it up with the gods.
+Normal:Khajiit = this one will do penance.
+Normal:Khajiit = this one's faith deserves better.
+Polite:Khajiit = the gods saw that, and this one is ashamed.
+Polite:Khajiit = this one's devotion failed.
+Polite:Khajiit = this one will do penance for it.
+Polite:Khajiit = that was not worthy of this one's faith.
 
 [Excuse:Night]
 On = Peek
@@ -300,6 +336,14 @@ Blunt = I'm used to being answered.
 Blunt = my reputation went to my head.
 Blunt = I presumed too much.
 Blunt = I forgot myself.
+Normal:Khajiit = this one's reputation went to its head.
+Normal:Khajiit = this one is too used to folk answering.
+Normal:Khajiit = this one presumed too much.
+Normal:Khajiit = this one forgot that nothing is owed.
+Polite:Khajiit = fame has made this one forget its manners.
+Polite:Khajiit = this one presumed too much.
+Polite:Khajiit = this one is too used to being answered.
+Polite:Khajiit = fame has made this one careless.
 
 [Excuse:Stranger]
 On = Deflect|Refused
@@ -352,6 +396,10 @@ Blunt = that came out wrong.
 Blunt = I was short with you.
 Blunt = I was rude to you.
 Blunt = I spoke without thinking.
+Polite:Khajiit = this one came across badly, and you didn't deserve it.
+Polite:Khajiit = this one was short with you, and that was wrong.
+Polite:Khajiit = this one's manners failed.
+Polite:Khajiit = this one spoke without thinking.
 
 [Excuse:Khajiit]
 On = Peek
@@ -832,6 +880,14 @@ Blunt = Lantern habit.
 Blunt = close is the job where I work.
 Blunt = occupational hazard.
 Blunt = I forgot I wasn't working.
+Normal:Khajiit = where this one works, people like closeness.
+Normal:Khajiit = Lantern habits are hard to switch off.
+Normal:Khajiit = this one forgot it wasn't at work.
+Normal:Khajiit = this one is used to being wanted near.
+Polite:Khajiit = where this one works, closeness is a courtesy, and it forgot itself.
+Polite:Khajiit = the Lantern's ways have made this one careless with distance.
+Polite:Khajiit = this one spends its days among people who like closeness.
+Polite:Khajiit = old habits from the Lantern follow this one everywhere.
 
 [Excuse:SpaceNight]
 On = Space
@@ -869,6 +925,14 @@ Blunt = I lost my temper.
 Blunt = I snapped.
 Blunt = temper, that's all.
 Blunt = I saw red.
+Normal:Khajiit = this one lost its temper.
+Normal:Khajiit = this one just snapped.
+Normal:Khajiit = this one's temper got away.
+Normal:Khajiit = this one saw red for a moment.
+Polite:Khajiit = this one's temper won, and that is no excuse.
+Polite:Khajiit = this one lost its temper, and is ashamed.
+Polite:Khajiit = anger took hold of this one for a moment.
+Polite:Khajiit = this one let hot blood rule its head.
 
 [Excuse:PunchReflex]
 On = Punch
@@ -886,6 +950,14 @@ Blunt = reflex.
 Blunt = thought you'd swing first.
 Blunt = my hand just went.
 Blunt = I flinched.
+Normal:Khajiit = it was a reflex.
+Normal:Khajiit = this one thought you were going to swing first.
+Normal:Khajiit = this one's hand moved before its head did.
+Normal:Khajiit = this one flinched, honest.
+Polite:Khajiit = it was a reflex, this one swears, the hand moved before it could be stopped.
+Polite:Khajiit = this one thought you were about to strike.
+Polite:Khajiit = old instincts, and this one reacted before thinking.
+Polite:Khajiit = this one flinched, and its fist went with it.
 
 [Excuse:PunchMistaken]
 On = Punch
@@ -903,6 +975,10 @@ Blunt = thought you were someone else.
 Blunt = wrong face.
 Blunt = you look like a man I owe a beating.
 Blunt = mistaken identity.
+Polite:Khajiit = this one took you for an old enemy.
+Polite:Khajiit = in that moment this one mistook you for a foe.
+Polite:Khajiit = you have the look of someone this one owed a blow.
+Polite:Khajiit = this one thought you were another, in that moment.
 
 [Excuse:PunchTired]
 On = Punch
@@ -939,6 +1015,10 @@ Blunt = I'm hurt.
 Blunt = pain, that's all.
 Blunt = already been in one fight today.
 Blunt = blood's still up.
+Polite:Khajiit = this one is wounded, and lashed out in pain.
+Polite:Khajiit = this one is hurt, and struck before knowing it.
+Polite:Khajiit = pain makes a beast of this one, sadly.
+Polite:Khajiit = this one has been in a fight already today, and its blood is still up.
 
 [Excuse:PunchFighter]
 On = Punch
@@ -1065,6 +1145,10 @@ Blunt = you made me jump.
 Blunt = I'm jumpy.
 Blunt = nerves, that's all.
 Blunt = thought I was in trouble.
+Polite:Khajiit = you startled this one, and its guard went up by instinct.
+Polite:Khajiit = this one was on edge, and reacted before thinking.
+Polite:Khajiit = something made this one jump, and the hands answered on their own.
+Polite:Khajiit = for a moment this one thought there was danger.
 
 [Excuse:FistsJoke]
 On = Fists
@@ -1153,6 +1237,10 @@ Blunt = it's dark, thought you were trouble.
 Blunt = late hour, jumpy.
 Blunt = couldn't see you.
 Blunt = night nerves.
+Polite:Khajiit = at this hour this one took you for a cutpurse in the dark.
+Polite:Khajiit = the night makes this one wary of everyone.
+Polite:Khajiit = this one did not see you clearly in this poor light.
+Polite:Khajiit = the dark hours put this one's guard up, sadly.
 
 [Excuse:FistsDim]
 On = Fists
@@ -1171,6 +1259,10 @@ Blunt = didn't think.
 Blunt = hands before head.
 Blunt = I'm not clever.
 Blunt = brain was slow.
+Polite:Khajiit = this one is not always quick to think before acting.
+Polite:Khajiit = this one's head does not always keep up with its hands.
+Polite:Khajiit = this one did not think it through, as so often happens.
+Polite:Khajiit = this one acts first and thinks later, sadly.
 
 [Excuse:FistsOrc]
 On = Fists

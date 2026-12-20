@@ -127,7 +127,7 @@ namespace ConversationMode
                         {
                             int day = Social.Today();
                             if (rec.ToneDay != day) { rec.ToneDay = day; rec.ToneMask = 0; }
-                            if ((rec.ToneMask & (1 << i)) != 0) { gain = false; Debug.Log("[ConversationMode] Tone " + (i == 0 ? "polite" : "blunt") + " passed again today: no opinion gain."); }
+                            if ((rec.ToneMask & (1 << i)) != 0) { gain = false; if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Tone " + (i == 0 ? "polite" : "blunt") + " passed again today: no opinion gain."); }
                             else rec.ToneMask |= 1 << i;
                         }
                         if (gain)
@@ -176,7 +176,7 @@ namespace ConversationMode
                 int diff = stored - baseVal;
                 if (diff == 5) return 1;
                 if (diff == -10) return 0;
-                Debug.Log("[ConversationMode] Skill feedback: could not tell the roll (stored " + stored + ", base " + baseVal + ").");
+                if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Skill feedback: could not tell the roll (stored " + stored + ", base " + baseVal + ").");
             }
             catch (Exception ex)
             {
@@ -189,6 +189,7 @@ namespace ConversationMode
         {
             System.Random rng = new System.Random();
             List<string> pool = null, p;
+            string took = null;   // v0.77.9 CM Auto Test
             SocialContext c = Social.Current;
             if (c != null)
             {
@@ -198,18 +199,20 @@ namespace ConversationMode
                     List<string> v = EyesUpHere.Variants(c, out always);
                     for (int i = 0; i < v.Count && pool == null; i++)
                         if (lines.TryGetValue(kind + ":" + v[i], out p) && p.Count > 0 && (i < always || rng.NextDouble() < 0.7))
-                            pool = p;
+                        { pool = p; took = kind + ":" + v[i]; }
                 }
                 catch { }
             }
             if (pool == null && lines.TryGetValue(kind, out p) && p.Count > 0)
-                pool = p;
+            { pool = p; took = kind; }
             if (pool == null)
             {
                 string[] d;
                 if (!defaults.TryGetValue(kind, out d)) return null;
                 pool = new List<string>(d);
+                took = kind + " (built-in)";
             }
+            CMTest.Picked(took);
             return pool[rng.Next(pool.Count)];
         }
     }

@@ -344,7 +344,7 @@ namespace ConversationMode
         public static void Deflected(SocialContext c)
         {
             if (!Enabled || c == null) return;
-            if (Dull()) { Debug.Log("[ConversationMode] Lie check: a stat below " + DullBelow + " -> not noticed."); return; }
+            if (Dull()) { if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Lie check: a stat below " + DullBelow + " -> not noticed."); return; }
             int score = SocialMind() + Skill(DFCareer.Skills.Streetwise) / 4 + P.Stats.LiveLuck / 10 + ClassRespect(c);
             float dq = Seeded(c, "deception", false);
             int deception = 40 + Mathf.RoundToInt(dq * 30f);
@@ -352,7 +352,7 @@ namespace ConversationMode
             score = Mathf.RoundToInt(Web.Sum("LieSpotScore", c, 0f, score, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Social", SocialMind() } }));
             deception = Mathf.RoundToInt(Web.Sum("LieDeception", c, 0f, deception, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Quirk", dq } }));
             bool caught = score >= deception;
-            Debug.Log(string.Format("[ConversationMode] Lie check: {0} vs deception {1} -> {2}.", score, deception, caught ? "lying" : "not noticed"));
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Lie check: {0} vs deception {1} -> {2}.", score, deception, caught ? "lying" : "not noticed"));
             // v0.23.3: log only, nothing in the panel (user: no "Seems:" lines). Kept for future social features.
         }
     }

@@ -119,7 +119,7 @@ namespace ConversationMode
             if (demandHere) e.Demand = dm;
             e.Severity = Severity(k, c);
             Pending = e;
-            Debug.Log("[ConversationMode] Second chances: event " + k + (action != null ? " (" + action + ")" : "") + (peek ? ", staring" : "") + (cause != null ? ", cause " + cause : "") + ", severity " + e.Severity + ".");
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Second chances: event " + k + (action != null ? " (" + action + ")" : "") + (peek ? ", staring" : "") + (cause != null ? ", cause " + cause : "") + ", severity " + e.Severity + ".");
         }
 
         // v0.50.1: a demand left open because the NPC itself ended the talk (an escalation, a dismissal) lapses into a
@@ -386,6 +386,14 @@ namespace ConversationMode
                     c.Npc.Dismissed = Mathf.Max(0, c.Npc.Dismissed - 1);
                     break;
             }
+            // v0.77.18 (user go 2026-12-20 16:03, Eldyeisse report): in a talk that opened with a refusal, winning ANY Second
+            // chance also lifts the refusal. A stare caught during the brush-off replaced the refusal's own moment, so the
+            // player paid and apologised and the NPC still would not talk about herself.
+            if (e.K != Kind.Refused && ConversationModeMain.Refused)
+            {
+                SocialActs.Open(c);
+                Debug.Log("[ConversationMode] Second chances: " + how + " won on " + e.K + " also lifts the greeting refusal.");
+            }
             if (e.Peek || e.K == Kind.Hit || e.K == Kind.Penalty || e.K == Kind.Bust)
                 c.Npc.Busted = Mathf.Max(0, c.Npc.Busted - 1);
             int back = how == "Apology" ? 1 + e.Severity : how == "Smooth" ? 2 + e.Severity : 0;
@@ -419,7 +427,7 @@ namespace ConversationMode
             cost = Mathf.Clamp(cost, 1, 8);
             NpcDisposition.Adjust(c, -cost, 1, "response failed (" + how + ", " + e.K + ")");
             DpMood.React("Los", "response " + how);
-            Debug.Log("[ConversationMode] Second chances: " + how + " failed on " + e.K + ", opinion -" + cost + ".");
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Second chances: " + how + " failed on " + e.K + ", opinion -" + cost + ".");
         }
 
         // An angry escalation after a failed threat or a pathetic apology: hit / spell / curse within the NPC's
@@ -1091,7 +1099,7 @@ namespace ConversationMode
             }
             else kinds.Add("Retry");
             SocialContext dc = e.C;
-            Debug.Log("[ConversationMode] Second chances: " + list.Count + " rows for " + e.K + " [" + string.Join(", ", kinds.ToArray()) + "]; player cause " + (ContextualResponses.NoCause(e) ? "NO" : "yes")
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Second chances: " + list.Count + " rows for " + e.K + " [" + string.Join(", ", kinds.ToArray()) + "]; player cause " + (ContextualResponses.NoCause(e) ? "NO" : "yes")
                 + " (busted " + (dc != null && dc.Npc != null ? dc.Npc.Busted + " from " + dc.BustedAtOpen : "?") + ", dismissed " + (dc != null && dc.Npc != null ? dc.Npc.Dismissed + " from " + dc.DismissedAtOpen : "?")
                 + ", opinion today " + (dc != null && dc.Npc != null ? NpcDisposition.NetToday(dc.Npc.Key) + " from " + dc.NetAtOpen : "?") + ", earlier said " + ContextualResponses.EarlierSaid
                 + ", met " + (dc != null && dc.Npc != null ? dc.Npc.TimesMet.ToString() : "?") + ", npc " + (dc != null && dc.Npc != null ? dc.Npc.Key : "?") + ").");
@@ -1158,7 +1166,7 @@ namespace ConversationMode
             if (explain && cause != k) { keys.Add("Why:Explain:" + k + ":" + m); keys.Add("Why:Explain:" + k); }
             string reply = ContextualResponses.FindKeys(e.C, keys, fb);
             reply = ContextualResponses.Fill(e, reply, tone);
-            Debug.Log("[ConversationMode] Second chances: 'what did I do?' on " + e.K + " (cause " + cause + "), explain chance " + chance.ToString("0.00") + " -> " + (explain ? "explains" : "deflects") + ".");
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Second chances: 'what did I do?' on " + e.K + " (cause " + cause + "), explain chance " + chance.ToString("0.00") + " -> " + (explain ? "explains" : "deflects") + ".");
             Speak(said, reply, () => ShowResponses(e));
         }
         static readonly Dictionary<string, string> WhyBuiltIn = new Dictionary<string, string>
@@ -1390,7 +1398,7 @@ namespace ConversationMode
             SocialContext c = d.C ?? (e != null ? e.C : null);
             if (c == null || c.Npc == null) return "Grudge";
             var v = DemandVars(d);
-            string outcome = Web.FirstWord("DemandRefuse", c, "Grudge", e, -1, choice, v) ?? "Grudge";
+            string outcome = Web.FirstWord("DemandRefuse", c, "Grudge", e, CurTone(), choice, v) ?? "Grudge";
             NpcDisposition.Change(c, choice == "Ignored" ? "DemandIgnored" : "DemandRefused", 2, (d.Fine ? "fine " : "demand ") + choice.ToLowerInvariant(), v);
             if (d.Fine)
             {
@@ -1436,7 +1444,7 @@ namespace ConversationMode
                     if (open && Retaliation.Do(c, r, r.Deity != null ? "Curse" : "Spell") != null) done = outcome;
                     break;
             }
-            Debug.Log("[ConversationMode] Demand: " + choice + " -> " + outcome + (done != outcome ? " (not possible now: grudge)" : "") + ".");
+            if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Demand: " + choice + " -> " + outcome + (done != outcome ? " (not possible now: grudge)" : "") + ".");
             return done;
         }
 

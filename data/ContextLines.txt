@@ -102,6 +102,10 @@ I mean it, sorry,...
 Please, one more word, I truly am sorry,...
 Forgive me, let me put it better,...
 
+[Row:ApologizeAgain:Dismiss:Polite:Khajiit]
+Please, one more word, this one truly is sorry,...
+Forgive the clumsy words, let this one put it better,...
+
 [Row:ApologizeAgain:Dismiss:Normal]
 Wait, let me try again, I'm sorry,...
 Hang on, I do mean it,...
@@ -762,6 +766,14 @@ I hope we can begin again.
 I approached you poorly.
 I'd like a second chance to do this properly.
 
+[Apology:Plain:Refused:Polite:Khajiit]
+this one started off badly with you.
+this one came at you the wrong way.
+you have every reason to turn this one away.
+this one hopes we can begin again.
+this one approached you poorly.
+this one would like a second chance to do this properly.
+
 [Apology:Plain:Refused:Normal]
 I came at you the wrong way.
 let's start over.
@@ -785,6 +797,14 @@ I'll mind myself from now on.
 I've overstayed my welcome, I know.
 I've been poor company.
 I'll do better, if you'll let me stay.
+
+[Apology:Plain:Dismiss:Polite:Khajiit]
+this one has tried your patience, and regrets it.
+this one would hate for us to part like this.
+this one will mind itself from now on.
+this one has overstayed its welcome, it knows.
+this one has been poor company.
+this one will do better, if you allow a little longer.
 
 [Apology:Plain:Dismiss:Normal]
 I've tried your patience.
@@ -4655,6 +4675,14 @@ it won't happen again.
 I don't know what came over me.
 I went too far.
 
+[Apology:Plain:Punch:Normal:Khajiit]
+this one lost its temper.
+this one had no right to do that.
+you didn't deserve it.
+it won't happen again.
+something came over this one.
+this one went too far.
+
 [Apology:Plain:Punch:Blunt]
 I lost my head.
 it was too much.
@@ -4695,6 +4723,14 @@ I know words are cheap now.
 I only ask that you hear it.
 I'll wait as long as it takes.
 
+[Apology:Plain:Silent:Polite:Khajiit]
+this one has given you every reason to say nothing.
+this one hopes you will speak again one day.
+this one would undo all of it if that were possible.
+this one knows words are cheap now.
+this one only asks to be heard.
+this one will wait as long as it takes.
+
 [Apology:Plain:Silent:Normal]
 I know I've earned the silence.
 I just wanted you to hear it.
@@ -4703,6 +4739,14 @@ I'll keep saying it until you believe me.
 I know it doesn't fix anything.
 I hope you'll talk to me again.
 
+[Apology:Plain:Silent:Normal:Khajiit]
+this one knows the silence is earned.
+this one just wanted you to hear that.
+this one would take all of it back if that were possible.
+this one knows that doesn't fix anything.
+this one hopes to hear you talk again.
+this one will keep saying it until you believe the words.
+
 [Apology:Plain:Silent:Blunt]
 I know I earned it.
 just so you know.
@@ -4710,6 +4754,14 @@ I'd take it back.
 that's all.
 I mean it.
 I'll leave it there.
+
+[Apology:Plain:Silent:Blunt:Khajiit]
+this one knows the silence was earned.
+just so you know.
+this one would take it back.
+that's all.
+this one means it.
+this one will leave it there.
 
 [Apology:Plain:Bust:Polite]
 that was shameful of me.
@@ -4766,6 +4818,14 @@ I'll make it right, whatever it takes.
 it was wrong of me, and I know it.
 I'd sooner pay in kindness than coin, if you'll let me.
 I hope coin isn't the only way to mend this.
+
+[Apology:Plain:Penalty:Polite:Khajiit]
+this one never meant to cause you any loss.
+you were right to ask for amends.
+this one will make it right, whatever it takes.
+this one was wrong, and knows it.
+this one would sooner pay in kindness than coin, if you allow.
+this one hopes coin isn't the only way to mend this.
 
 [Apology:Plain:Penalty:Normal]
 I didn't mean to cost you anything.

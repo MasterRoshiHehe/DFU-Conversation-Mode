@@ -644,6 +644,8 @@ namespace ConversationMode
         {
             Table t;
             if (!tables.TryGetValue("Sum:" + name, out t)) return float.IsNaN(builtIn) ? start : builtIn;
+            float forced;   // v0.77.12 CM Auto Test: CMTest.ForceRoll pins a table's answer (sandbox runs only)
+            if (CMTest.Sandbox && CMTest.Forced.Count > 0 && CMTest.Forced.TryGetValue(name, out forced)) return forced;
             Ctx x = new Ctx { C = c, E = e, Tone = tone, Choice = choice, Vars = vars };
             float v = t.HasBase ? t.Base : start;
             foreach (Row r in t.Rows)
@@ -893,7 +895,7 @@ namespace ConversationMode
         // v0.77.1 (CM Auto Test run 1: 692,687 "mismatches" in 24 rules): since v0.48.0 every compared rule is Web.txt
         // only. Rules added after that pass a FALLBACK (used when the table is missing), not an old built-in answer, so a
         // difference there is not an error. Only these legacy rules (old C# value kept as parity) and every [Group:]
-        // check (child guards) still count as mismatches; the rest is counted apart as TestFallback.
+        // check (child guards) still count as mismatches; for the rest only "no row matched" is counted (TestFallback, v0.77.10).
         static readonly HashSet<string> ParityRules = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "Sum:CourtRep", "Sum:EscalateChance", "Sum:FailCost", "Sum:GlanceScore", "Sum:MakeUp", "Sum:NoticeAgain",
@@ -906,7 +908,11 @@ namespace ConversationMode
         {
             if (!IsParity(what))
             {
-                if (Testing) { int f; TestFallback.TryGetValue(what, out f); TestFallback[what] = f + 1; }
+                // v0.77.10: a Web-only rule answering differently from the fallback is the table doing its job (it was
+                // counted here before: the 47,803 "mismatches" of Recognition, RecognitionWhen, DemandRefuse, ServiceMood,
+                // SpaceMood, SpaceReaction and RetryPlea were all that; each table ends in a Default row). Only count the
+                // real gap: NO row matched, so the code's fallback took over.
+                if (Testing && web == "(none)") { int f; TestFallback.TryGetValue(what, out f); TestFallback[what] = f + 1; }
                 return;
             }
             if (Testing)

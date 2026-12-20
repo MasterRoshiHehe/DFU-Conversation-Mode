@@ -172,6 +172,7 @@ namespace ConversationMode
             string key = Social.RecordKey(tm);
             List<string> pool;
             if (!UsedToday(scaredDay, key) || !lines.TryGetValue("Intimidate:Scared", out pool) || pool.Count == 0) return null;
+            CMTest.Picked("Intimidate:Scared");   // v0.77.9
             return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]);
         }
 
@@ -193,7 +194,7 @@ namespace ConversationMode
             odds = Odds(c, act, chance, e);
             bool ok = roll < odds;
             try { LongMemory.NoteDecision(c, ok); } catch { }   // v0.74.0 system 7 (moment C): the reply may recall a key memory
-            Debug.Log(string.Format("[ConversationMode] Act {0}{1}: chance {2:0.00} roll {3:0.00} -> {4}.", act,
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Act {0}{1}: chance {2:0.00} roll {3:0.00} -> {4}.", act,
                 string.IsNullOrEmpty(detail) ? "" : " (" + detail + ")", odds, roll, ok ? "worked" : "failed"));
             return ok;
         }
@@ -388,7 +389,7 @@ namespace ConversationMode
                     new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Ratio", ratio }, { "Greed", greed } });
                 DpMood.React("Los", "bribe refused");
             }
-            Debug.Log(string.Format("[ConversationMode] Bribe {0} gold: price {1}, greed {2:0.00}, accept {3:0.00}, roll {4:0.00} -> {5}.",
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Bribe {0} gold: price {1}, greed {2:0.00}, accept {3:0.00}, roll {4:0.00} -> {5}.",
                 amount, Price(c), greed, accept, roll, kind));
             return kind;
         }
@@ -466,7 +467,7 @@ namespace ConversationMode
                 NpcDisposition.Change(c, "IntimidateFailed", 1, "intimidation failed");
                 DpMood.React("Los", "intimidation failed");
             }
-            Debug.Log(string.Format("[ConversationMode] Intimidate: power {0:0.00}, courage {1:0.00}, chance {2:0.00}, roll {3:0.00} -> {4}.",
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Intimidate: power {0:0.00}, courage {1:0.00}, chance {2:0.00}, roll {3:0.00} -> {4}.",
                 power, courage, chance, roll, kind));
             return kind;
         }
