@@ -15,7 +15,7 @@ namespace CMAutoTest
 {
     public class AutoTestMain : MonoBehaviour
     {
-        public const string Version = "0.4.0";
+        public const string Version = "0.4.1";
         public static Mod mod;
         public static AutoTestMain Instance;
 

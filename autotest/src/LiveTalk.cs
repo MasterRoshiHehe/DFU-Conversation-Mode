@@ -355,6 +355,23 @@ namespace CMAutoTest
                             IEnumerator p2 = PressAndWatch(t, s, step[s], 2, windowsOpened);
                             while (p2.MoveNext()) yield return p2.Current;
                             if (lastPress == "closed") { if (!Reopen(t)) yield break; yield return null; break; }
+                            // 0.4.1: a second level ("about yourself..." -> name, age, work...): press each of its rows once
+                            if (step[s].Opens && lastPress == "silent")
+                            {
+                                var sub = Rows();
+                                for (int u = 0; u < sub.Count && u < 6 && walkPresses < AutoTestMain.MaxPressesPerNpc && abortWhy == null; u++)
+                                {
+                                    if (sub[u].Grey || sub[u].Opens) continue;
+                                    IEnumerator p3 = PressAndWatch(t, u, sub[u], 3, windowsOpened);
+                                    while (p3.MoveNext()) yield return p3.Current;
+                                    if (lastPress == "closed") { if (!Reopen(t)) yield break; yield return null; break; }
+                                    try { Cm.Call("CMTest", "Back"); } catch { }
+                                    yield return null;
+                                    sub = Rows();
+                                }
+                                try { Cm.Call("CMTest", "Back"); } catch { }
+                                yield return null;
+                            }
                             try { Cm.Call("CMTest", "Back"); } catch { }
                             yield return null;
                             step = Rows();
