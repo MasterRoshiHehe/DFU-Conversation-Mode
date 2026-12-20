@@ -72,7 +72,7 @@ namespace CMAutoTest
         {
             int api = Cm.ApiVersion;
             if (api >= v) return true;
-            Report.Add(R.SKIP, what, "needs CMTest ApiVersion " + v + " (CM " + (v <= 1 ? "0.75.1" : v == 2 ? "0.77.6" : v == 3 ? "0.77.8" : v == 4 ? "0.77.10" : "0.77.12") + " or newer); this CM build has ApiVersion " + api);
+            Report.Add(R.SKIP, what, "needs CMTest ApiVersion " + v + " (CM " + (v <= 1 ? "0.75.1" : v == 2 ? "0.77.6" : v == 3 ? "0.77.8" : v == 4 ? "0.77.10" : v == 5 ? "0.77.12" : "0.77.13") + " or newer); this CM build has ApiVersion " + api);
             return false;
         }
 

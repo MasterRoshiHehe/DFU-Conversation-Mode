@@ -61,14 +61,14 @@ namespace CMAutoTest
             new[] { "Demands (pay, haggle, call out, refuse, ignore)", "a caught stare at a Red Lantern worker ends in a fee (real path); fees raised as a retaliation does: demanded not taken, Fined event, the step offers the rows Web allows, pay takes the exact sum, haggle pays half or greys, call out drops it or greys, refuse closes it with the Web outcome (sandbox-held), ignoring it at the end of the talk counts as ignored" },
             new[] { "Silent treatment and walk-out", "caught stares until an NPC goes silent (\"...\" to every question, that talk only, a Second chances moment) and one dismisses the player: the walk-out waits while the dismissal can be answered, then the NPC walks out once its line is done" },
             new[] { "Dynamic Portraits moods", "the silent treatment and a dismissal turn the DP portrait angry (DP moodOverride _Ang)" },
-            new[] { "Dynamic Portraits Lower switch and focus", "not driven", "", "needs an NPC with an NPCFR Lower portrait and DP frames; the synthetic test NPCs use vanilla flats, and DP's Lower switch / focus state has no reader the test can call" },
+            new[] { "Dynamic Portraits Lower switch and focus", "DP SetLower(true/false) on a scene NPC with NPCFR Lower art (else a vanilla face): PortraitState DpLower / LowerShown / Lower / Frame / tags; ShowLower fake leaves DP alone; focus spot + anchor reported", "", "needs CM 0.77.13 (CMTest API 6: PortraitState) and Dynamic Portraits loaded" },
             new[] { "Other mods' NPC menus", "a list menu pushed on an NPC the way another mod does it is absorbed: the talk opens with its items as rows, a picked row runs the mod's own handler with the right item" },
             new[] { "Advanced Dialogue", "with Advanced Dialogue loaded, its rows sit under the Advanced Dialogue menu category", "", "Advanced Dialogue is not loaded in the game the test ran in" },
             new[] { "Tone feedback", "after a polite and a blunt roll, switching back to that tone shows the Win/Lose readout that matches the roll" },
             new[] { "Voice barks and typed speech", "an answer types out letter by letter in the time the NPC's voice schedule says, pace fixed per NPC; a Khajiit NPC barks with a Khajiit clip and keeps that clip across talks" },
-            new[] { "Mouth overlay (lip sync)", "not driven", "", "lip-sync frames need a portrait with MouthOverlay records (NPCFR JSON); the synthetic NPCs use vanilla flats and the drawn mouth frame has no reader" },
-            new[] { "Lewd-faction notices", "first noticed look at a Red Lantern worker says a Notice:RedLantern:<cloth> line", "", "EyesUpHere.NoticeLine needs the cloth tags of a Lower portrait; the synthetic NPC has none (CMTest hook to set Lower tags requested from Builder 2)" },
-            new[] { "Lower-portrait (exposed) lines", "not driven", "", "Idle:Lower and the other Lower-portrait lines only run while a Lower portrait shows and the NPC knows about the look; the synthetic NPCs have no Lower portrait (hook requested from Builder 2)" },
+            new[] { "Mouth overlay (lip sync)", "MouthState while a scene NPC with a MouthOverlay record answers: mouth shapes change while typing, closed (X) after", "", "needs CM 0.77.13 (CMTest API 6: MouthState)" },
+            new[] { "Lewd-faction notices", "faked Lower tags: a Red Lantern worker says Notice:RedLantern:<shown cloth> on the first tolerated look; an ordinary NPC never does", "", "needs CM 0.77.13 (CMTest API 6: SetLowerTags / ShowLower)" },
+            new[] { "Lower-portrait (exposed) lines", "faked Lower portrait: unaware NPC -> Upper idle, after a tolerated look -> Idle:Lower, Upper again -> Upper idle, child never", "", "needs CM 0.77.13 (CMTest API 6: ShowLower)" },
             new[] { "Slow frames", "every frame of the run watched: none over 1 s, hitches of 250 ms to 1 s listed with the step they happened in" },
             new[] { "Always-silent systems", "after the whole run: no vampire line was said, Liar/Reliable/Charmer/Coward at 0, no GiftGiven/Helped event" },
             new[] { "Real save/load isolation", "not driven", "", "the test never writes a save (user rule), and loading a save during the run would end the run and throw away unsaved play; isolation is checked through CM's own export/import and the new-game reset (Per-save memory isolation row)" },
@@ -477,6 +477,8 @@ namespace CMAutoTest
             pressing = false;
             if (absorbRestore) { try { Cm.SetOn(Cm.Main, "absorbNpcMenus", false); } catch { } absorbRestore = false; }
             if (HasHook("ClearForced")) { try { Cm.Call("CMTest", "ClearForced"); } catch { } }
+            ClearLowerFake();
+            if (dpLowerTouched) { try { Cm.Call("SocialDp", "SetLower", false); } catch { } dpLowerTouched = false; }
             CloseTalkWindows(); Npcs.DespawnAll(); Npcs.RealBuilding(snap);
             try { if (HasDays) Days(0); } catch { }
             try { Cm.Call("CMTest", "SetTone", 1); } catch { }

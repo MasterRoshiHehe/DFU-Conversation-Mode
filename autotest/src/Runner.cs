@@ -191,7 +191,7 @@ namespace CMAutoTest
             if (!Cm.Present) { Report.Add(R.FAIL, "Conversation Mode assembly", "CM is listed but its code is not loaded (ConversationModeMain type missing)"); EnvLine = sb.ToString(); yield break; }
             Report.Add(R.PASS, "Conversation Mode found", cmMod.ModInfo.ModVersion + (Cm.Main != null ? ", running" : ", but ConversationModeMain.Instance is null"));
             if (Cm.Main == null) Report.Add(R.FAIL, "ConversationModeMain.Instance", "null: CM did not start");
-            Report.Add(Cm.ApiVersion >= 5 ? R.PASS : R.WARN, "CMTest hooks (this Auto Test targets CM 0.77.12, API 5)", Cm.ApiVersion >= 5 ? "API " + Cm.ApiVersion : Cm.ApiVersion > 0 ? "API " + Cm.ApiVersion + " is older than the target: checks that need API 5 (Ask, Npcs, Record, ForceRoll) fall back or SKIP" : "not in this CM build: the talk-window walk and on-demand Web self-test are skipped");
+            Report.Add(Cm.ApiVersion >= 6 ? R.PASS : R.WARN, "CMTest hooks (this Auto Test targets CM 0.77.13, API 6)", Cm.ApiVersion >= 6 ? "API " + Cm.ApiVersion : Cm.ApiVersion > 0 ? "API " + Cm.ApiVersion + " is older than the target: checks that need API 5-6 (Ask, Npcs, Record, ForceRoll, ShowLower, SetLowerTags, PortraitState, MouthState) fall back or SKIP" : "not in this CM build: the talk-window walk and on-demand Web self-test are skipped");
             // where the test runs
             string where = gm.IsPlayerInsideBuilding ? "building " + gm.PlayerEnterExit.BuildingDiscoveryData.buildingType + " (quality " + gm.PlayerEnterExit.BuildingDiscoveryData.quality + ", faction " + gm.PlayerEnterExit.BuildingDiscoveryData.factionID + ")"
                 : gm.IsPlayerInsideDungeon ? "dungeon" : "outside";

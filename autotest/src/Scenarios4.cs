@@ -858,7 +858,7 @@ namespace CMAutoTest
             if (cloth.Count == 0)
             {
                 Report.Add(R.INFO, "first tolerated look at a Red Lantern worker", "picked: " + (notice.Count > 0 ? string.Join(",", notice.ToArray()) : "none") + "; Lower tags: " + (tags != null ? string.Join(",", tags.ToArray()) : "none"));
-                Report.NotCovered.Add("Lewd-faction notice lines (Notice:RedLantern:<cloth>): EyesUpHere.NoticeLine needs the cloth tags of the NPC's Lower portrait (PortraitFocus.LowerTagVariants); " + (real ? "the scene's lewd-faction NPC " + t.Label + " has none" : "no lewd-faction NPC in this scene and the synthetic one uses a vanilla flat") + ". Needs a CMTest hook to set Lower tags (requested from Builder 2, 2026-12-20).");
+                if (Cm.ApiVersion < 6) Report.NotCovered.Add("Lewd-faction notice lines (Notice:RedLantern:<cloth>): EyesUpHere.NoticeLine needs the cloth tags of the NPC's Lower portrait (PortraitFocus.LowerTagVariants); " + (real ? "the scene's lewd-faction NPC " + t.Label + " has none" : "no lewd-faction NPC in this scene and the synthetic one uses a vanilla flat") + ". Needs a CMTest hook to set Lower tags (requested from Builder 2, 2026-12-20).");
             }
             else Report.Add(ran && lewd.Count > 0 ? R.PASS : R.FAIL, "a Red Lantern worker speaks up on the first noticed look (Notice:RedLantern:<cloth>)", (real ? "real NPC; " : "") + "cloth tags " + string.Join(",", cloth.ToArray()) + "; picked: " + (notice.Count > 0 ? string.Join(",", notice.ToArray()) : "none"));
             foreach (var y in Seq(CloseAll())) yield return y;

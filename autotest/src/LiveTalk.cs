@@ -72,7 +72,11 @@ namespace CMAutoTest
                 yield return Scenario("Tone feedback", "tone feedback readouts...", ToneFeedbackScenario);
                 yield return Scenario("Glance checks (info panel)", "glance checks and the info panel...", GlanceScenario);
                 yield return Scenario("Voice barks and typed speech", "typed speech and voice barks...", VoiceTypingScenario);
-                yield return Scenario("Lewd-faction notices", "lewd-faction notices...", LewdNoticeScenario);
+                if (Cm.ApiVersion >= 6) yield return Scenario("Lewd-faction notices", "lewd-faction notices (faked Lower tags)...", LewdNoticeFakeScenario);
+                yield return Scenario("Lewd-faction notices", "lewd-faction notices (real Lower tags)...", LewdNoticeScenario);
+                yield return Scenario("Lower-portrait (exposed) lines", "Lower-portrait idle lines...", LowerLinesScenario);
+                yield return Scenario("Dynamic Portraits Lower switch and focus", "Dynamic Portraits Lower switch...", DpLowerScenario);
+                yield return Scenario("Mouth overlay (lip sync)", "lip-sync mouth overlay...", MouthScenario);
             }
             else Report.NotCovered.Add("Live framework scenarios: the CM build has no CMTest hooks.");
             if (Cm.T("Witness") != null)
