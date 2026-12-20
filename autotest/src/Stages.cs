@@ -128,7 +128,8 @@ namespace CMAutoTest
             if (!headers) return null;   // not a keyed file
             if (bad > 0) w.Add(bad + " line(s) with broken characters (encoding)");
             if (before > 0) w.Add(before + " line(s) before the first [key]");
-            if (empty > 0) w.Add(empty + " key(s) with no lines: " + string.Join(" ", emptyKeys.ToArray()));
+            bool rules = name.ToLowerInvariant() == "web.txt";   // Web.txt tables may be empty on purpose (e.g. the [List:RegionNeighbours] override)
+            if (empty > 0 && !rules) w.Add(empty + " key(s) with no lines (CM gives each [key] its own lines; stacked keys do not share the lines below): " + string.Join(" ", emptyKeys.ToArray()));
             if (dup.Count > 0) w.Add("duplicate keys (later one may win or merge): " + string.Join(" ", dup.ToArray()));
             return w.Count == 0 ? null : string.Join("; ", w.ToArray());
         }
@@ -272,6 +273,30 @@ namespace CMAutoTest
             bool clean = result.Contains("RESULT: CLEAN");
             bool threw = Regex.IsMatch(result, @"\d+ call\(s\) threw");
             Report.Add(clean && !threw ? R.PASS : R.FAIL, "Web self-test rules", m.Success ? m.Value : Report.OneLine(result, 400));
+            // one line per rule that differs from its old-code copy, with the first example for it
+            var checkedLine = Regex.Match(result, @"Checked \(comparisons per rule\):([^\n]*)");
+            if (checkedLine.Success)
+                foreach (Match r in Regex.Matches(checkedLine.Groups[1].Value, @"((?:First|Sum|Best|Group|List):\w+) (\d+) \((\d+) BAD\)"))
+                {
+                    string rule = r.Groups[1].Value;
+                    var ex = Regex.Match(result, @"^\s*" + Regex.Escape(rule) + @" = ([^\[\n]*)", RegexOptions.Multiline);
+                    Report.Add(R.FAIL, "Web rule " + rule, r.Groups[3].Value + " of " + r.Groups[2].Value + " calls differ from the old code" + (ex.Success ? " (e.g. " + ex.Groups[1].Value.Trim() + ")" : ""));
+                }
+            // store/feature self-checks the Web self-test ran (Events, LongMemoryMentions, Witness...): each failing part as its own line
+            int ei = result.IndexOf("\n  Errors:");
+            if (ei >= 0)
+            {
+                foreach (string raw in result.Substring(ei + 10).TrimStart('\r', '\n').Split('\n'))
+                {
+                    if (!raw.StartsWith("    ")) break;
+                    string l = raw.Trim(); int b = l.LastIndexOf(" ["); if (b > 0) l = l.Substring(0, b);
+                    string u = l.ToUpperInvariant();
+                    int colon = l.IndexOf(": ");
+                    string what = colon > 0 ? l.Substring(0, colon) : l;
+                    if (u.Contains(" BAD") || u.Contains(" FAIL") || u.Contains("ERROR") || u.Contains("EXCEPTION")) Report.Add(R.FAIL, "Web self-test check " + what, colon > 0 ? l.Substring(colon + 2) : l);
+                    else Report.Add(R.INFO, "Web self-test check " + what, "all parts ok, listed under Errors only because it doesn't return a bare \"ok\"");
+                }
+            }
             var tw = Regex.Match(result, @"Tone wiring RESULT:[^\n]*");
             if (tw.Success) Report.Add(tw.Value.Contains("NO TONE EFFECT") ? R.WARN : R.PASS, "Web self-test tone wiring", tw.Value);
             Report.Extra.AppendLine("==== WEB SELF-TEST REPORT (from CM) ====");
@@ -290,20 +315,7 @@ namespace CMAutoTest
                 string mm = m;
                 Report.Check("DP API " + m, () => dp.GetMethod(mm, BindingFlags.Static | BindingFlags.Public) != null ? "present" : "FAIL DynamicPortraitsMain." + mm + " missing (CM calls it)");
             }
-            // CM's Harmony patch on DP's mood (angry portraits for refusing NPCs)
-            Report.Check("CM patch on DP GetReputationMoodTag", () =>
-            {
-                var target = dp.GetMethod("GetReputationMoodTag", BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                if (target == null) return "WARN DP has no GetReputationMoodTag (CM's patch target)";
-                Assembly h = null;
-                foreach (var asm in AppDomain.CurrentDomain.GetAssemblies()) try { if (asm.GetType("HarmonyLib.Harmony", false) != null) { h = asm; break; } } catch { }
-                if (h == null) return "SKIP Harmony not loaded";
-                var info = h.GetType("HarmonyLib.Harmony").GetMethod("GetPatchInfo", BindingFlags.Static | BindingFlags.Public).Invoke(null, new object[] { target });
-                if (info == null) return "FAIL not patched";
-                var owners = h.GetType("HarmonyLib.Patches").GetProperty("Owners").GetValue(info, null) as IEnumerable;
-                var l = new List<string>(); if (owners != null) foreach (var o in owners) l.Add(o.ToString());
-                return "patched by: " + string.Join(", ", l.ToArray());
-            });
+            // CM's Harmony patch on DP's mood is applied on the first talk: checked under "Infrastructure (talk open)".
             yield return null;
         }
     }

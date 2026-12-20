@@ -29,6 +29,7 @@ namespace CMAutoTest
             if (AutoTestMain.ServiceNpcs) npcs.AddRange(Npcs.ServiceNpcs()); else Report.NotCovered.Add("Service NPCs (Test > ServiceNpcs off).");
             if (skipped.Count > 0) Report.Add(R.INFO, "room NPCs skipped on purpose", string.Join("; ", skipped.ToArray()));
             int api = Cm.ApiVersion;
+            if (npcs.Count == 0) Report.Add(R.WARN, "talk loop", "0 NPCs to talk to: Test > RoomNpcs, FactionNpcs and ServiceNpcs are off (or the room is empty), so only the scenario talks ran");
             Report.Add(R.INFO, "talk plan", npcs.Count + " NPCs; " + (api > 0 ? "rows walked in 3 tones, up to " + AutoTestMain.MaxPressesPerNpc + " choices each" : "open/close checks only (no CMTest driver in this CM build)"));
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
             tree.Length = 0; Blocked.Clear(); infraDone = false;
@@ -234,6 +235,22 @@ namespace CMAutoTest
                     return count + " patches, 0 missing; TestRun: " + tr;
                 });
             }
+            Report.Check("CM patch on DP GetReputationMoodTag (angry portraits)", () =>
+            {
+                Type dp = null;
+                foreach (var asm in AppDomain.CurrentDomain.GetAssemblies()) { try { dp = asm.GetType("DynamicPortraits.DynamicPortraitsMain", false); } catch { } if (dp != null) break; }
+                if (dp == null) return "SKIP Dynamic Portraits not loaded";
+                var target = dp.GetMethod("GetReputationMoodTag", BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                if (target == null) return "WARN DP has no GetReputationMoodTag (CM's patch target)";
+                Assembly h = null;
+                foreach (var asm in AppDomain.CurrentDomain.GetAssemblies()) try { if (asm.GetType("HarmonyLib.Harmony", false) != null) { h = asm; break; } } catch { }
+                if (h == null) return "SKIP Harmony not loaded";
+                var info = h.GetType("HarmonyLib.Harmony").GetMethod("GetPatchInfo", BindingFlags.Static | BindingFlags.Public).Invoke(null, new object[] { target });
+                if (info == null) return "FAIL not patched although a talk is open (CM patches it on the first talk)";
+                var owners = h.GetType("HarmonyLib.Patches").GetProperty("Owners").GetValue(info, null) as System.Collections.IEnumerable;
+                var l = new List<string>(); if (owners != null) foreach (var o in owners) l.Add(o.ToString());
+                return "patched by: " + string.Join(", ", l.ToArray());
+            });
             Report.Check("SceneCache.Statics not empty", () =>
             {
                 if (Cm.T("SceneCache") == null) return "SKIP no SceneCache in this CM build";
@@ -439,6 +456,7 @@ namespace CMAutoTest
                 if (openWin != null) break;
             }
             yield return null; yield return null;
+            if (openWin != null && !infraDone) { infraDone = true; InfraChecks(); }
         }
 
         static object CurNpcRec() { object c = Cm.Get("Social", "Current"); return c != null ? Cm.GetOn(c, "Npc") : null; }
@@ -485,8 +503,8 @@ namespace CMAutoTest
             if (openWin == null) { Report.Add(R.FAIL, "open talk with B", "no talk window"); yield break; }
             object rb = CurNpcRec();
             int bOp1 = RecInt(rb, "Opinion"), bWit1 = RecInt(rb, "Wit");
-            string line = null; try { line = Convert.ToString(Cm.Get("Witness", "curKey")); } catch { }
-            Report.Add(bWit1 == seq ? R.PASS : R.FAIL, "B reacts on the first talk", "Wit " + bWit1 + " (event seq " + seq + "), opinion " + bOp1 + " (new NPC, was 0)" + (string.IsNullOrEmpty(line) ? ", no witness line key" : ", line key " + line));
+            string line = null; try { object k = Cm.Get("Witness", "curKind"), at = Cm.Get("Witness", "curAtt"); if (k != null) line = k + "/" + at; } catch { }
+            Report.Add(bWit1 == seq ? R.PASS : R.FAIL, "B reacts on the first talk", "Wit " + bWit1 + " (event seq " + seq + "), opinion " + bOp1 + " (new NPC, was 0)" + (string.IsNullOrEmpty(line) ? ", no witness reaction picked for a line" : ", reaction " + line));
             if (bWit1 == seq && bOp1 == 0) Report.Add(R.WARN, "B's opinion did not move", "Wit was set but the opinion change was 0 (WitnessDailyCap or personality rows?)");
             CloseTalkWindows(); yield return null; yield return null;
 
