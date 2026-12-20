@@ -222,6 +222,34 @@ namespace CMAutoTest
         static object RecOf(object ctx) { return ctx != null ? Cm.GetOn(ctx, "Npc") : null; }
         static string KeyOf(object ctx) { object r = RecOf(ctx); return r != null ? Convert.ToString(Cm.GetOn(r, "Key")) : null; }
         static int IntOf(object o, string f) { return Convert.ToInt32(Cm.GetOn(o, f)); }
+        // 0.8.1: the Second chances moment that is open now (ContextualResponses.Active/Pending) and the layout's response rows,
+        // for reports where rows are missing.
+        static string MomentNow()
+        {
+            try
+            {
+                object a = Cm.Get("ContextualResponses", "Active"), p = Cm.Get("ContextualResponses", "Pending");
+                Func<object, string> d = e => e == null ? "none" : Cm.GetOn(e, "K") + "/" + Cm.GetOn(e, "Action") + (Convert.ToBoolean(Cm.GetOn(e, "Closed")) ? " (closed)" : "");
+                int rr = -1;
+                try { object l = Cm.CallOn(Cm.Main, "CurrentLayout"); var f = l != null ? Cm.GetOn(l, "responseRows") as IList : null; rr = f != null ? f.Count : 0; } catch { }
+                return "active " + d(a) + ", pending " + d(p) + ", layout response rows " + rr;
+            }
+            catch (Exception e) { return "unreadable: " + e.Message; }
+        }
+        // 0.8.1: the days away CM captured when this talk's first decay moved LastDay (NpcDisposition.awayAtOpen; the greeting
+        // reads it before Meet raises TimesMet, so calling AwayDays after the open gives 0). -1 = nothing captured today.
+        static int AwayAtOpen(object rec)
+        {
+            try
+            {
+                string key = Convert.ToString(Cm.GetOn(rec, "Key"));
+                var d = Cm.Get("NpcDisposition", "awayAtOpen") as System.Collections.IDictionary;
+                if (d == null || key == null || !d.Contains(key)) return -1;
+                int[] a = d[key] as int[];
+                return a != null && a[0] == Today() ? a[1] : -1;
+            }
+            catch { return -1; }
+        }
         static string EvId(string key) { return Convert.ToString(Cm.Call("Events", "Id", key)); }
 
         static Dictionary<string, float> V(params object[] kv)
@@ -262,8 +290,25 @@ namespace CMAutoTest
         {
             object rec = RecOf(ctx);
             Cm.SetOn(rec, "Opinion", 0);
+            ResyncReaction(ctx, 0);   // 0.8.1: setting Opinion directly left the old opinion baked into reactionToPlayer
             if (target != 0) Cm.Call("NpcDisposition", "Adjust", ctx, target, 0, "CM Auto Test setup");
             return RefreshDisp(ctx);
+        }
+
+        // Mirrors NpcDisposition.Adjust: once the talk's opinion is applied, TalkManager.reactionToPlayer holds
+        // Combine(baseReaction, opinion), so a direct Opinion write must rewrite it the same way.
+        static void ResyncReaction(object ctx, int opinion)
+        {
+            try
+            {
+                if (!Convert.ToBoolean(Cm.Get("NpcDisposition", "applied"))) return;
+                if (!ReferenceEquals(ctx, Cm.Get("Social", "Current"))) return;
+                int baseR = Convert.ToInt32(Cm.Get("NpcDisposition", "baseReaction"));
+                int v = Convert.ToInt32(Cm.Call("NpcDisposition", "Combine", baseR, opinion));
+                var f = typeof(DaggerfallWorkshop.Game.TalkManager).GetField("reactionToPlayer", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+                if (f != null && DaggerfallWorkshop.Game.TalkManager.Instance != null) f.SetValue(DaggerfallWorkshop.Game.TalkManager.Instance, v);
+            }
+            catch { }
         }
 
         static string Band(object ctx, int tone) { return Convert.ToString(Cm.Call("NpcTrust", "Band", ctx, tone)); }

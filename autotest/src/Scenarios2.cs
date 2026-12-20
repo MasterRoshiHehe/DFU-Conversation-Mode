@@ -145,8 +145,12 @@ namespace CMAutoTest
                 else Report.Add(R.WARN, "neighbour reach", "no neighbouring regions known for region " + region);
                 int arr = Convert.ToInt32(Cm.Call("Ripple", "Arrival", rItem)), due = IntOf(rItem, "Due");
                 Report.Add(arr >= due ? R.PASS : R.FAIL, "news arrives here at its due day (no travel from the same spot)", "due " + due + ", arrival " + arr);
-                float far = Convert.ToSingle(Cm.Call("Ripple", "TravelDays", IntOf(rItem, "X") + 200, IntOf(rItem, "Y") + 200));
-                Report.Add(far > 0f ? R.PASS : R.FAIL, "news needs travel days to reach far places", far.ToString("0.0") + " days for 200 map pixels");
+                // 0.8.1 (Builder 2): y+200 from the south was off the map (Y max 500), so DFU's travel calculator threw and CM
+                // returned 0. Go 200 pixels toward the middle of the map instead.
+                int fx = IntOf(rItem, "X"), fy = IntOf(rItem, "Y");
+                int tx = fx <= 500 ? fx + 200 : fx - 200, ty = fy <= 250 ? fy + 150 : fy - 150;
+                float far = Convert.ToSingle(Cm.Call("Ripple", "TravelDays", tx, ty));
+                Report.Add(far > 0f ? R.PASS : R.FAIL, "news needs travel days to reach far places", far.ToString("0.0") + " days from map pixel " + fx + "," + fy + " to " + tx + "," + ty);
                 // fold: once every place it can reach has it, the item leaves the ledger and lives in the settled copies
                 int fold = Math.Max(Convert.ToInt32(Cm.Call("Ripple", "FoldDay", fItem)), Convert.ToInt32(Cm.Call("Ripple", "FoldDay", rItem)));
                 int jump = fold - today + 1;
@@ -191,6 +195,7 @@ namespace CMAutoTest
             Days(20);
             int warnedDay = -1; TestNpc warnedKid = null; int tried = 0;
             var tags = new[] { "Brawler", "Bully", "Menace", "Creep", "Peeper" };
+            var viewKeysOwn = new List<string>(); bool sharedKey = false; int firstMeet = 0;
             for (int k = 0; k < 6 && warnedKid == null && abortWhy == null; k++)
             {
                 var kid = Make("child " + (k + 1), 514, k % 2, S); if (kid == null) break;
@@ -199,6 +204,17 @@ namespace CMAutoTest
                 if (ctxOpen == null) continue;
                 tried++;
                 object c = ctxOpen;
+                // 0.8.1 (CM 0.77.17): the heard-news view cache is keyed by the NPC; record-less first meetings used to share "?"
+                {
+                    var vc = Cm.Get("Ripple", "viewCache") as IDictionary; string own = KeyOf(c);
+                    if (vc != null)
+                    {
+                        bool mine = false;
+                        foreach (var vk in vc.Keys) { string ks = Convert.ToString(vk); if (ks.StartsWith("?|")) sharedKey = true; if (own != null && ks.StartsWith(own + "|")) mine = true; }
+                        if (mine) viewKeysOwn.Add(own);
+                    }
+                    if (IntOf(RecOf(c), "TimesMet") <= 1) firstMeet++;
+                }
                 float scary = 0f; foreach (string t in tags) { int ix = TagIx(t); if (ix >= 0) scary = Math.Max(scary, Heard(c, ix)); }
                 float good = Math.Max(0f, Math.Max(Heard(c, TagIx("Generous")), Heard(c, TagIx("Reliable"))));
                 bool severe = Convert.ToBoolean(Cm.Call("PlayerTags", "SevereArrived", c));
@@ -219,6 +235,8 @@ namespace CMAutoTest
                 }
                 CloseTalkWindows(); yield return null;
             }
+            Report.Add(tried > 0 && !sharedKey && viewKeysOwn.Count == tried ? R.PASS : R.FAIL, "each child's heard-news view is cached under its own key, never a shared '?' (CM 0.77.17)",
+                tried + " children (" + firstMeet + " first meetings), own cache entries " + viewKeysOwn.Count + ", shared '?' key " + sharedKey);
             if (warnedKid == null) { Report.Add(tried > 0 ? R.WARN : R.FAIL, "warned child path", tried + " children met, none warned by their roll: wary-greeting and fade checks did not run"); Days(0); yield break; }
             // fade: news far in the past (drifted away) -> below the level -> lifts 14 days later
             int fadeDays = Mathf.RoundToInt(WebSum("ChildWarnFadeDays", null, null, -1, null));
@@ -305,11 +323,13 @@ namespace CMAutoTest
             // 4. absence greeting after a month
             int lastDay = IntOf(rec, "LastDay"), back = DayOffsetNow + 35;
             Days(back);
+            ClearPicked();
             o = OpenCtx(b, "B 35 days later"); while (o.MoveNext()) yield return o.Current;
             if (ctxOpen != null)
             {
                 ctx = ctxOpen; rec = RecOf(ctx);
-                int away = Convert.ToInt32(Cm.Call("NpcDisposition", "AwayDays", rec, Today()));
+                // 0.8.1: the away days CM captured at the open (AwayDays after the open sees the raised TimesMet and gives 0)
+                int away = AwayAtOpen(rec);
                 string tier = Convert.ToString(Cm.Call("LongMemory", "AbsenceTier", ctx, away));
                 Report.Add(away == 35 && tier == "Month" ? R.PASS : R.FAIL, "35 days away = Month absence", "away " + away + ", tier " + tier);
                 float chance = WebSum("AbsenceGreetChance", ctx, V("AwayDays", away), -1, tier);
@@ -317,8 +337,9 @@ namespace CMAutoTest
                 string greet = Convert.ToString(Cm.Get("RefusalLines", "LastGreeting"));
                 if (roll < chance)
                 {
-                    bool isAway = greet != null && (greet.Contains("Long time no see") || AwayLineMatch(greet));
-                    Report.Add(isAway ? R.PASS : R.FAIL, "the NPC greets the returning player as missed (roll < chance)", "roll " + roll.ToString("0.00") + " < " + chance.ToString("0.00") + "; greeting: " + Report.OneLine(greet, 160));
+                    // 0.8.1: the absence line comes from MemoryLines (ContextualResponses.FindKeys reports the section to PickedKeys)
+                    bool isAway = PickedWith("Recognize:Away:" + tier).Count > 0 || (greet != null && (greet.Contains("Long time no see") || AwayLineMatch(greet)));
+                    Report.Add(isAway ? R.PASS : R.FAIL, "the NPC greets the returning player as missed (roll < chance)", "roll " + roll.ToString("0.00") + " < " + chance.ToString("0.00") + "; picked " + string.Join(",", PickedWith("Recognize:").ToArray()) + "; greeting: " + Report.OneLine(greet, 160));
                 }
                 else Report.Add(R.INFO, "absence greeting not voiced (roll >= chance)", "roll " + roll.ToString("0.00") + ", chance " + chance.ToString("0.00"));
                 // 5. mention cooldown (3 days, per memory) and one mention per talk
@@ -366,7 +387,7 @@ namespace CMAutoTest
         }
 
         // ================= Variant keys + Khajiit =================
-        static List<string> Variants(object ctx) { object[] a = { ctx, 0 }; return Cm.CallArgs("Social", "Variants", a) as List<string>; }
+        static List<string> Variants(object ctx) { object[] a = { ctx, 0 }; return Cm.CallArgs("EyesUpHere", "Variants", a) as List<string>; }   // 0.8.1: CM has it on EyesUpHere (Social.cs), not Social
 
         IEnumerator VariantScenario()
         {
@@ -432,6 +453,15 @@ namespace CMAutoTest
                 }
                 catch (Exception e) { Report.Add(R.FAIL, "make a Khajiit NPC", e.Message); }
                 yield return null; yield return null;
+                try   // 0.8.1: again after the spawn frames (a flat replacer may set the bank of a new billboard NPC)
+                {
+                    var f2 = typeof(StaticNPC).GetField("npcData", BindingFlags.Instance | BindingFlags.NonPublic);
+                    object d2 = f2.GetValue(kh.Npc);
+                    d2.GetType().GetField("race").SetValue(d2, Races.Khajiit);
+                    d2.GetType().GetField("nameBank").SetValue(d2, NameHelper.BankTypes.Khajiit);
+                    f2.SetValue(kh.Npc, d2);
+                }
+                catch { }
                 o = OpenCtx(kh, "Khajiit NPC"); while (o.MoveNext()) yield return o.Current;
                 if (ctxOpen != null)
                 {
@@ -532,10 +562,12 @@ namespace CMAutoTest
             SetOpinion(ctxOpen, -80);
             IEnumerator pk = PressKey("about|0"); while (pk.MoveNext()) yield return pk.Current;
             bool refused = Fact(KeyOf(ctxOpen), "Name") == null;
+            string mom = MomentNow();
             for (int b = 0; b < 5; b++) { try { Cm.Call("CMTest", "Back"); } catch { } yield return null; }
+            yield return null;
             var rows = Rows();
             int ci = rows.FindIndex(r => r.Kind == 6 && !r.Grey);
-            Report.Add(!refused || ci >= 0 ? R.PASS : R.FAIL, "a refused question raises a Second-chance row", "name refused " + refused + "; contextual rows: " + string.Join(" | ", rows.FindAll(r => r.Kind == 6).ConvertAll(r => r.Text).ToArray()));
+            Report.Add(!refused || ci >= 0 ? R.PASS : R.FAIL, "a refused question raises a Second-chance row (shown in the main menu)", "name refused " + refused + "; moment after the answer: " + mom + ", after Back: " + MomentNow() + "; contextual rows: " + string.Join(" | ", rows.FindAll(r => r.Kind == 6).ConvertAll(r => r.Text).ToArray()));
             if (ci >= 0)
             {
                 string sig = Sig(rows);
@@ -554,7 +586,8 @@ namespace CMAutoTest
         {
             const string S = "Services and service comments";
             TestNpc temple = null;
-            foreach (var t in Npcs.ServiceNpcs()) if (t.BType == (int)DFLocation.BuildingTypes.Temple) { temple = t; break; }
+            // 0.8.1: the donation service belongs to the temple's T_MakeDonation NPC (810), not the first temple NPC type
+            foreach (var t in Npcs.ServiceNpcs()) if (t.BType == (int)DFLocation.BuildingTypes.Temple && t.Faction == (int)DaggerfallWorkshop.Game.Guilds.GuildNpcServices.T_MakeDonation) { temple = t; break; }
             if (temple == null) { Report.Add(R.FAIL, "temple donation", "no temple service NPC type found"); yield break; }
             temple.Label = "temple NPC (" + temple.Label + ")";
             Npcs.FakeBuilding(temple, snap);
@@ -568,7 +601,11 @@ namespace CMAutoTest
             var list = Cm.Call("CMTest", "Services") as IList;
             int di = -1; string label = null;
             if (list != null) for (int i = 0; i < list.Count; i++) { string l = Convert.ToString(Cm.GetOn(list[i], "Label")), k = Convert.ToString(Cm.GetOn(list[i], "Kind")); if ((l + " " + k).ToLowerInvariant().Contains("donat")) { di = i; label = l; break; } }
-            if (di < 0) { Report.Add(R.FAIL, "temple lists a donation service", "services: " + (list != null ? list.Count.ToString() : "none")); Npcs.RealBuilding(snap); yield break; }
+            if (di < 0)
+            {
+                var names = new List<string>(); if (list != null) foreach (var x in list) names.Add(Convert.ToString(Cm.GetOn(x, "Label")) + "/" + Convert.ToString(Cm.GetOn(x, "Kind")));
+                Report.Add(R.FAIL, "temple lists a donation service", temple.Label + ": services " + (list != null ? list.Count + " (" + string.Join(", ", names.ToArray()) + ")" : "none")); Npcs.RealBuilding(snap); yield break;
+            }
             int gold0 = GameManager.Instance.PlayerEntity.GoldPieces;
             pressing = true; Cm.Call("CMTest", "PressService", di); yield return null; yield return null; pressing = false;
             var rows = Rows();
@@ -607,9 +644,11 @@ namespace CMAutoTest
             // tone changes outcomes through Web rows
             Report.Section = "Web rules and tone";
             var diffs = new List<string>();
-            foreach (string act in new[] { "Apologize", "Bribe", "Intimidate", "Persuade", "Plead" })
+            // 0.8.1 (Builder 2): [Sum:ActOdds] ends with "Chance <= 0 = set 0", so it needs the act's base Chance; the choices
+            // are Apology / Smooth / Bribe / Intimidate (as in CM's SystemChecks)
+            foreach (string act in new[] { "Apology", "Smooth", "Bribe", "Intimidate" })
             {
-                float p0 = WebSum("ActOdds", ctx, null, 0, act), p2 = WebSum("ActOdds", ctx, null, 2, act);
+                float p0 = WebSum("ActOdds", ctx, V("Chance", 0.5f), 0, act), p2 = WebSum("ActOdds", ctx, V("Chance", 0.5f), 2, act);
                 if (!Near(p0, p2, 0.001f)) diffs.Add(act + " " + p0.ToString("0.00") + "/" + p2.ToString("0.00"));
             }
             Report.Add(diffs.Count > 0 ? R.PASS : R.FAIL, "polite vs blunt changes act odds on a live NPC ([Sum:ActOdds])", diffs.Count > 0 ? string.Join(", ", diffs.ToArray()) : "no act's odds differ by tone");
@@ -638,7 +677,9 @@ namespace CMAutoTest
             int recs2 = 0, mems2 = 0, bonded2 = 0;
             foreach (var r in (IEnumerable)Cm.Call("Social", "AllRecords")) { recs2++; var m = Cm.GetOn(r, "Mem") as IList; if (m != null) mems2 += m.Count; if (IntOf(r, "Bond") > 0) bonded2++; }
             marks = Cm.Get("Ripple", "marks") as IDictionary;
-            Report.Add(a == b ? R.PASS : R.FAIL, "CM data survives export -> load -> export unchanged (with this run's events, tags, memories, marks)", a == b ? a.Length + " chars identical" : "differs: " + Safety.FirstDiff(b, a));
+            // 0.8.1: compared as sets (record order after a load is not promised); the raw text may differ only in order
+            string ca = Safety.Canon(a), cb = Safety.Canon(b);
+            Report.Add(ca == cb ? R.PASS : R.FAIL, "CM data survives export -> load -> export unchanged (with this run's events, tags, memories, marks; compared as sets)", ca == cb ? a.Length + " chars, same content" + (a == b ? ", same order" : ", order differs") : "differs: " + Safety.FirstDiff(cb, ca));
             Report.Add(ev == ev2 && recs == recs2 && mems == mems2 && bonded == bonded2 && Near(br, TagTrue(TagIx("Brawler"))) && news == NewsList().Count && (marks != null ? marks.Count : -1) == mk ? R.PASS : R.FAIL,
                 "every system's live state is the same after the load", "events " + ev + "/" + ev2 + ", NPC records " + recs + "/" + recs2 + ", memories " + mems + "/" + mems2 + ", bonded " + bonded + "/" + bonded2 + ", Brawler " + br.ToString("0.#") + ", news " + news + "/" + NewsList().Count + ", warn marks " + mk + "/" + (marks != null ? marks.Count : -1));
             // per-save isolation: a new game clears every system, the load brings it all back
@@ -652,7 +693,8 @@ namespace CMAutoTest
             Safety.CmImportJson(a, t);
             yield return null;
             string c = Safety.CmExportJson(out t);
-            Report.Add(c == a ? R.PASS : R.FAIL, "loading the save after a new game brings everything back", c == a ? "identical" : "differs: " + Safety.FirstDiff(c, a));
+            string cc = Safety.Canon(c);
+            Report.Add(cc == ca ? R.PASS : R.FAIL, "loading the save after a new game brings everything back (compared as sets)", cc == ca ? "same content" + (c == a ? ", same order" : ", order differs") : "differs: " + Safety.FirstDiff(cc, ca));
         }
     }
 }

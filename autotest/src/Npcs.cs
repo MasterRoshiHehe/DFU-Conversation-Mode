@@ -33,6 +33,7 @@ namespace CMAutoTest
         static readonly List<GameObject> spawned = new List<GameObject>();
         static readonly System.Random rng = new System.Random(4711);
         public static int ArchiveA = 182, RecordA = 0;   // billboard used for synthetic NPCs (taken from a room NPC when there is one)
+        public static float RefHeight = 0f;               // 0.8.1: drawn height of that room NPC (spawned NPCs are kept to it)
 
         static PersistentFactionData FD { get { return GameManager.Instance.PlayerEntity.FactionData; } }
         static string FName(int id) { FactionFile.FactionData f; return FD.GetFactionData(id, out f) ? f.name : "faction " + id; }
@@ -51,7 +52,12 @@ namespace CMAutoTest
                 else if (tm != null && (tm.IsNpcOfferingQuest(sn.Data.nameSeed) || tm.IsCastleNpcOfferingQuest(sn.Data.nameSeed))) why = "offers a quest";
                 if (why != null) { skipped.Add(sn.DisplayName + " (" + why + ")"); continue; }
                 var bb = sn.GetComponent<Billboard>();
-                if (bb != null && !sn.IsChildNPC) { ArchiveA = bb.Summary.Archive; RecordA = bb.Summary.Record; }
+                if (bb != null && !sn.IsChildNPC)
+                {
+                    ArchiveA = bb.Summary.Archive; RecordA = bb.Summary.Record;
+                    var mr = sn.GetComponent<MeshRenderer>();
+                    if (mr != null && mr.bounds.size.y > 0.5f && mr.bounds.size.y < 3.5f) RefHeight = mr.bounds.size.y;
+                }
                 l.Add(new TestNpc { Label = sn.DisplayName + " [room NPC, " + FName(sn.Data.factionID) + (sn.IsChildNPC ? ", child" : "") + "]", Group = "Room", Npc = sn, Faction = sn.Data.factionID });
             }
             return l;
@@ -185,6 +191,10 @@ namespace CMAutoTest
             bb.SetRMBPeopleData(rec);
             var npc = go.AddComponent<StaticNPC>();
             npc.SetLayoutData(rec, gm.PlayerEnterExit.BuildingDiscoveryData.buildingKey);
+            // 0.8.1 (user: a spawned pole dancer was gigantic): a flat replacer can give the new billboard its own art at the
+            // texture's raw size, without the scaling it gives real scene NPCs. Keep the NPC at a normal person's height.
+            var keep = go.AddComponent<SizeKeeper>();
+            keep.Ground = at.y; keep.Target = t.Faction == 514 ? 0f : RefHeight;
             spawned.Add(go);
             t.Npc = npc;
             return null;
@@ -239,6 +249,28 @@ namespace CMAutoTest
             try { m.Invoke(pa, new object[] { npc }); }
             catch (TargetInvocationException e) { throw e.InnerException ?? e; }
             return null;
+        }
+    }
+
+    // 0.8.1: shrinks a spawned test NPC whose drawn height is far beyond a person's (replacer art at raw size), feet kept
+    // on the floor. Watches the first 3 s only (replacers may swap the art a few frames after the spawn).
+    public class SizeKeeper : MonoBehaviour
+    {
+        public float Ground, Target;
+        float until = -1f;
+        void LateUpdate()
+        {
+            if (until < 0f) until = Time.realtimeSinceStartup + 3f;
+            if (Time.realtimeSinceStartup > until) { enabled = false; return; }
+            var mr = GetComponent<MeshRenderer>();
+            if (mr == null) return;
+            float h = mr.bounds.size.y;
+            float want = Target > 0.5f ? Target : 1.9f, max = Mathf.Max(want * 1.3f, 2.4f);
+            if (h <= max || h <= 0.01f) return;
+            float k = want / h;
+            transform.localScale = new Vector3(transform.localScale.x * k, transform.localScale.y * k, transform.localScale.z * k);
+            transform.position = new Vector3(transform.position.x, Ground + want / 2f, transform.position.z);
+            Debug.Log("[CMAutoTest] " + name + ": drawn " + h.ToString("0.00") + " m tall, scaled to " + want.ToString("0.00") + " m.");
         }
     }
 }

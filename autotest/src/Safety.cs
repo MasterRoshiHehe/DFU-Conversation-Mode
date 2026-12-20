@@ -130,7 +130,47 @@ namespace CMAutoTest
             if (s == null) return "no snapshot";
             Type t;
             string now = CmExportJson(out t);
-            return now == s.CmJson ? "" : "CM data differs from the snapshot after restore (" + now.Length + " vs " + s.CmJson.Length + " chars, first difference at " + FirstDiff(now, s.CmJson) + ")";
+            return now == s.CmJson || Canon(now) == Canon(s.CmJson) ? "" : "CM data differs from the snapshot after restore (" + now.Length + " vs " + s.CmJson.Length + " chars, first difference at " + FirstDiff(now, s.CmJson) + ")";
+        }
+
+        // 0.8.1 (Builder 2: record order after a load is not promised, many lists come from dictionaries/sets): the CM data
+        // in a form where object keys and list items are sorted, so two exports compare as sets. Raw text when it can't parse.
+        public static string Canon(string json)
+        {
+            if (string.IsNullOrEmpty(json)) return json;
+            try
+            {
+                FullSerializer.fsData d;
+                var r = FullSerializer.fsJsonParser.Parse(json, out d);
+                if (r.Failed || d == null) return json;
+                var sb = new System.Text.StringBuilder(json.Length);
+                CanonWrite(d, sb);
+                return sb.ToString();
+            }
+            catch { return json; }
+        }
+        static void CanonWrite(FullSerializer.fsData d, System.Text.StringBuilder sb)
+        {
+            if (d == null || d.IsNull) { sb.Append("null"); return; }
+            if (d.IsDictionary)
+            {
+                var keys = new List<string>(d.AsDictionary.Keys); keys.Sort(StringComparer.Ordinal);
+                sb.Append('{');
+                for (int i = 0; i < keys.Count; i++) { if (i > 0) sb.Append(','); sb.Append('"').Append(keys[i]).Append("\":"); CanonWrite(d.AsDictionary[keys[i]], sb); }
+                sb.Append('}'); return;
+            }
+            if (d.IsList)
+            {
+                var items = new List<string>();
+                foreach (var x in d.AsList) { var t = new System.Text.StringBuilder(); CanonWrite(x, t); items.Add(t.ToString()); }
+                items.Sort(StringComparer.Ordinal);
+                sb.Append('[').Append(string.Join(",", items.ToArray())).Append(']'); return;
+            }
+            if (d.IsString) { sb.Append('"').Append(d.AsString.Replace("\\", "\\\\").Replace("\"", "\\\"")).Append('"'); return; }
+            if (d.IsBool) { sb.Append(d.AsBool ? "true" : "false"); return; }
+            if (d.IsInt64) { sb.Append(d.AsInt64.ToString(System.Globalization.CultureInfo.InvariantCulture)); return; }
+            if (d.IsDouble) { sb.Append(d.AsDouble.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); return; }
+            sb.Append(d.ToString());
         }
 
         public static string FirstDiff(string a, string b)

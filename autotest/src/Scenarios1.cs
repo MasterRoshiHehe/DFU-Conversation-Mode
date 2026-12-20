@@ -208,8 +208,8 @@ namespace CMAutoTest
             object rec = RecOf(ctxOpen);
             Report.Add(IntOf(rec, "TimesMet") == 2 && IntOf(rec, "LastDay") == Today() && IntOf(rec, "PrevDay") == Today() - 8 ? R.PASS : R.FAIL, "meeting bookkeeping (TimesMet, LastDay, PrevDay)",
                 "TimesMet " + IntOf(rec, "TimesMet") + " (2), LastDay " + IntOf(rec, "LastDay") + " (" + Today() + "), PrevDay " + IntOf(rec, "PrevDay") + " (" + (Today() - 8) + ")");
-            int away = Convert.ToInt32(Cm.Call("NpcDisposition", "AwayDays", rec, Today()));
-            Report.Add(away == 8 ? R.PASS : R.FAIL, "days away seen by the greeting", away + " (8)");
+            int away = AwayAtOpen(rec);
+            Report.Add(away == 8 ? R.PASS : R.FAIL, "days away seen by the greeting", away + " (8; NpcDisposition.awayAtOpen, captured at the open)");
             string band = Convert.ToString(Cm.Call("Web", "FirstWord", "Recognition", ctxOpen, "Stranger", null, -1, null, V("MetBefore", IntOf(rec, "TimesMet"), "DaysAway", 8, "AwayDays", 8)));
             Report.Add(R.INFO, "recognition band after 2 meetings, 8 days", band + "; greeting: " + Report.OneLine(Convert.ToString(Cm.Get("RefusalLines", "LastGreeting")), 160));
             Days(0);
@@ -246,9 +246,12 @@ namespace CMAutoTest
                 Cm.Call("CMTest", "SetTone", nc.Tone); yield return null;
                 SetOpinion(ctx, nc.Opinion);
                 string band = Band(ctx, nc.Tone);
+                // 0.8.1: [First:TrustBand] makes anyone met fewer than 2 times a Stranger, and a first meeting can't reach
+                // Trust 30 on opinion alone (0.5*disposition + 2*TimesMet ...): the Trusting case is a NPC met 3 times before.
+                if (nc.Want == "Trusting") { Cm.SetOn(RecOf(ctx), "TimesMet", 3); band = Band(ctx, nc.Tone); }
                 if (nc.Search && band != nc.Want)
                 {
-                    for (int op = nc.Want == "Wary" ? -29 : 15; (nc.Want == "Wary" ? op <= 10 : op <= 39) && band != nc.Want; op += 2)
+                    for (int op = nc.Want == "Wary" ? -29 : 15; (nc.Want == "Wary" ? op <= 10 : op <= 69) && band != nc.Want; op += 2)
                         for (int tn = 0; tn < 3 && band != nc.Want; tn++)
                         {
                             Cm.Call("CMTest", "SetTone", tn); SetOpinion(ctx, op);
@@ -264,7 +267,7 @@ namespace CMAutoTest
                 Report.Section = "Trust bands";
                 if (nc.Want == "Refuse" && disp > -30) Report.Add(R.FAIL, nc.Label + ": bring disposition to -30 or lower", "opinion -80 gives disposition " + disp + " only: the refusal rule could not be tested");
                 if (nc.Want != "Refuse" && nc.Want != "Child")
-                    Report.Add(band == nc.Want ? R.PASS : R.FAIL, nc.Label + ": reach trust band " + nc.Want, "band " + band + " at opinion " + nc.Opinion + ", disposition " + disp + ", tone " + tone + ", trust " + TrustScore(ctx, tone).ToString("0.0"));
+                    Report.Add(band == nc.Want ? R.PASS : R.FAIL, nc.Label + ": reach trust band " + nc.Want, "band " + band + " at opinion " + nc.Opinion + ", disposition " + disp + ", tone " + tone + ", met " + IntOf(RecOf(ctx), "TimesMet") + ", trust " + TrustScore(ctx, tone).ToString("0.0"));
                 // ---- name ----
                 Report.Section = "Names and titles";
                 string full = GameManager.Instance.TalkManager.NameNPC ?? "";
@@ -302,6 +305,8 @@ namespace CMAutoTest
                 string rule = null; bool ruleOk = true;
                 if (nc.Want == "Child") { rule = "a child gives its first name"; ruleOk = eff == "First" || hasTitle; }
                 else if (disp <= -30) { rule = "disposition <= -30 refuses the name"; ruleOk = eff == "Refuse"; }
+                // 0.8.1: a one-word name (no last name, no title) can only be given as that one word
+                else if (band == "Wary" && last.Length == 0 && tw.Length == 0) { rule = "a Wary NPC with a one-word name gives that word (no first-name-only choice exists)"; ruleOk = eff == "First" || eff == "Full"; }
                 else if (band == "Wary") { rule = "a Wary NPC never gives its first name alone"; ruleOk = eff != "First"; }
                 else if (band == "Trusting" && nc.Opinion < 40 && IntOf(RecOf(ctx), "TimesMet") < 4) { rule = "a Trusting NPC gives its first name"; ruleOk = eff == "First" || hasTitle; }
                 if (rule != null) Report.Add(ruleOk ? R.PASS : R.FAIL, nc.Label + ": design rule: " + rule, "form " + eff + (hasTitle ? " (name carries a title: Full)" : ""));

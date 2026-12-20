@@ -339,6 +339,7 @@ namespace CMAutoTest
                 }
                 catch (Exception e) { Report.Add(R.FAIL, mode + ": raise a fee", e.GetType().Name + " " + e.Message); }
                 foreach (var y in Seq(Wait(0.8f))) yield return y;
+                foreach (var y in Seq(ToTop())) yield return y;   // 0.8.1 (Builder 2): with categories on the left the demand row shows only in the main menu
                 object d = OpenDemandFor(key);
                 if (d == null) { Report.Add(R.FAIL, mode + ": the fee is an open demand", "Retaliation.Do returned " + (acted ?? "null") + ", no open demand for this NPC"); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); continue; }
                 int amount = IntOf(d, "Amount"); bool fine = Convert.ToBoolean(Cm.GetOn(d, "Fine"));
@@ -364,7 +365,7 @@ namespace CMAutoTest
                 }
                 var rows = Rows();
                 int lead = rows.FindIndex(x => x.Kind == 6 && x.Opens && (x.Text ?? "").Contains(amount.ToString()));
-                if (lead < 0) { Report.Add(R.FAIL, mode + ": the \"About that " + amount + " gold...\" row", "no kind-6 row with the amount: " + Report.OneLine(Sig(rows), 200)); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); continue; }
+                if (lead < 0) { Report.Add(R.FAIL, mode + ": the \"About that " + amount + " gold...\" row", "no kind-6 row with the amount: " + Report.OneLine(Sig(rows), 200) + "; " + MomentNow()); foreach (var y in Seq(CloseAll())) yield return y; Npcs.Despawn(t); continue; }
                 if (mode == "Pay") Report.Add(R.PASS, "the demand shows as a Second chances row that names the sum", rows[lead].Text);
                 pressing = true; Cm.Call("CMTest", "Press", lead); pressing = false;
                 foreach (var y in Seq(Wait(0.4f))) yield return y;
@@ -736,8 +737,20 @@ namespace CMAutoTest
             var t = Make("voice NPC (Khajiit)", 0, 1, S); if (t == null) yield break;
             SetBank(t, 6);
             yield return null; yield return null;
+            SetBank(t, 6);   // 0.8.1: again after the spawn frames (a flat replacer may set the bank of a new billboard NPC)
             foreach (var y in Seq(OpenCtx(t, "voice NPC"))) yield return y;
             if (ctxOpen == null) yield break;
+            {
+                string rs = Convert.ToString(Cm.GetOn(ctxOpen, "RaceShown"));
+                if (rs != "Khajiit")
+                {
+                    // the copied flat's replacer race won over the test's name bank: the bark check is about CM's race -> clip
+                    // mapping, so give the live context the Khajiit race and forget the cached clip pick
+                    Report.Add(R.INFO, "voice NPC race (test setup)", "the spawned flat came up as '" + rs + "' (flat replacer); set RaceShown Khajiit on the live context");
+                    Cm.SetOn(ctxOpen, "RaceShown", "Khajiit");
+                    try { Cm.Call("RaceBarks", "ResetPicks"); } catch { }
+                }
+            }
             SetOpinion(ctxOpen, 30);
             string key = KeyOf(ctxOpen);
             if (!typingOn) Report.Add(R.SKIP, "typed speech pacing", "Text > TypedSpeech is off");

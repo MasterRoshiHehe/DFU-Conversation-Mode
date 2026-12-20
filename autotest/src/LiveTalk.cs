@@ -444,24 +444,30 @@ namespace CMAutoTest
             if (emptyAnswers > 0) checks.Add(emptyAnswers + " row(s) changed rows without an NPC line");
         }
 
-        string lastPress, lastOpened; List<string> linesAtClose;
+        string lastPress, lastOpened; List<string> linesAtClose; bool lastReopened;
+        readonly List<string> svcReopenOk = new List<string>(), svcReopenBad = new List<string>();
         readonly List<string> svcDoneOk = new List<string>(), svcDoneBad = new List<string>(), svcFactBad = new List<string>(); int svcFactOk;
 
         // ServiceAfter (CM 0.62): a full window opened over the talk and closed again -> the NPC comments, unless
         // Web [First:ServiceOutcome] says None for "nothing done" with this kind.
-        void CheckServiceComment(TestNpc t, string label, string kind, string window)
+        void CheckServiceComment(TestNpc t, string label, string kind, string window, float waited = 0f, bool reopened = false)
         {
             try
             {
                 if (!Convert.ToBoolean(Cm.Get("ConversationModeMain", "ServiceComments"))) return;
                 var now = Lines(60);
-                bool newLine = linesAtClose == null || now.Count != linesAtClose.Count || (now.Count > 0 && linesAtClose.Count > 0 && now[now.Count - 1] != linesAtClose[linesAtClose.Count - 1]);
+                // 0.8.1: the comment's own line section (PickedKeys "Service:Done:...") counts; a changed line list only when the
+                // talk was not reopened (a reopened talk has a new greeting of its own)
+                var donePicks = PickedWith("Service:Done");
+                bool newLine = donePicks.Count > 0 || (!reopened && (linesAtClose == null || now.Count != linesAtClose.Count || (now.Count > 0 && linesAtClose.Count > 0 && now[now.Count - 1] != linesAtClose[linesAtClose.Count - 1])));
                 object ctx = Ctx();
                 string outcome = ctx != null ? WebFirst("ServiceOutcome", ctx, "Done", ToneNow(), kind, V("GoldPaid", 0, "GoldGot", 0, "Items", 0, "Spells", 0, "Gold", GameManager.Instance.PlayerEntity.GoldPieces)) : "?";
                 string what = t.Label + " / " + label + " (" + kind + ", " + window + ", outcome " + outcome + ")";
                 if (outcome == "None") return;
+                what += reopened ? " [talk reopened over the service popup, " + waited.ToString("0.0") + " s]" : "";
                 if (newLine) svcDoneOk.Add(what + ": " + Report.OneLine(now.Count > 0 ? now[now.Count - 1] : "", 70));
-                else svcDoneBad.Add(what + ": no comment line after the window closed");
+                else svcDoneBad.Add(what + ": no comment line within " + waited.ToString("0") + " s after the window closed");
+                if (reopened) (newLine ? svcReopenOk : svcReopenBad).Add(t.Label + " / " + label + " (" + window + ")");
             }
             catch (Exception e) { svcDoneBad.Add(t.Label + " / " + label + ": check failed " + e.Message); }
         }
@@ -494,6 +500,8 @@ namespace CMAutoTest
             Report.Section = "Services and service comments";
             if (svcDoneOk.Count + svcDoneBad.Count == 0) Report.Add(R.INFO, "service comments after full windows", "no full service window was opened in this run (talk loop off or no such services)");
             else Report.Add(svcDoneBad.Count == 0 ? R.PASS : R.FAIL, "the NPC comments after a full service window closes ([Service:Done:...])", svcDoneOk.Count + " commented" + (svcDoneBad.Count > 0 ? "; MISSING: " + string.Join(" | ", svcDoneBad.ToArray()) : "") + (svcDoneOk.Count > 0 ? " || e.g. " + string.Join(" | ", svcDoneOk.GetRange(0, Math.Min(4, svcDoneOk.Count)).ToArray()) : ""));
+            if (svcReopenOk.Count + svcReopenBad.Count == 0) Report.Add(R.WARN, "the service comment survives the talk reopening over the service popup (CM 0.77.17, waits up to 20 s)", "no full window in this run came back through its service popup: not seen");
+            else Report.Add(svcReopenBad.Count == 0 ? R.PASS : R.FAIL, "the service comment survives the talk reopening over the service popup (CM 0.77.17, waits up to 20 s)", svcReopenOk.Count + " commented after the reopen" + (svcReopenBad.Count > 0 ? "; MISSING: " + string.Join(" | ", svcReopenBad.ToArray()) : "") + (svcReopenOk.Count > 0 ? " || " + string.Join(" | ", svcReopenOk.GetRange(0, Math.Min(4, svcReopenOk.Count)).ToArray()) : ""));
             if (svcFactOk + svcFactBad.Count > 0) Report.Add(svcFactBad.Count == 0 ? R.PASS : R.FAIL, "every service used is saved once in the NPC's learned facts (Services)", svcFactOk + " NPC(s) right" + (svcFactBad.Count > 0 ? "; WRONG: " + string.Join(" | ", svcFactBad.ToArray()) : ""));
         }
 
@@ -507,7 +515,7 @@ namespace CMAutoTest
             if (list == null || list.Count == 0) { if (t.Group != null && t.Group.StartsWith("Service")) warns.Add("service NPC lists no services (CMTest.Services empty)"); yield break; }
             try { Cm.Call("CMTest", "SetTone", 1); } catch { }
             yield return null;
-            var labels = new List<string>(); var skipped = new List<string>();
+            var labels = new List<string>(); var skipped = new List<string>(); var notUsed = new List<string>();
             for (int i = 0; i < list.Count && abortWhy == null; i++)
             {
                 IList now = null;
@@ -518,10 +526,18 @@ namespace CMAutoTest
                 bool quest = false; try { quest = Convert.ToBoolean(Cm.GetOn(v, "Quest")); } catch { }
                 if (quest) { skipped.Add(label); tree.AppendLine("    - [service] " + label + "  (quest service, skipped)"); continue; }
                 int idx = i;
+                // 0.8.1 (Builder 2): only a service that runs is "used" (AboutTalk.NoteService in RunService). The NPC can
+                // refuse it in the conversation first (ServiceRefusal: members only, no ingredients...), and the sandbox
+                // records time-passing services (training, rooms, travel, teleport) instead of running them.
+                string refusal = ServiceRefusalFor(idx);
+                bool timePass = kind == "Training" || kind == "Room" || kind == "Travel" || kind == "Teleport";
                 var row = new RowInfo { Text = "[service] " + label + (string.IsNullOrEmpty(kind) ? "" : " (" + kind + ")") };
+                ClearPicked();
                 IEnumerator p = PressAndWatch(t, idx, row, 1, windowsOpened, () => Cm.Call("CMTest", "PressService", idx));
                 while (p.MoveNext()) yield return p.Current;
-                labels.Add(label);
+                if (refusal != null) notUsed.Add(label + " (refused: " + Report.OneLine(refusal, 50) + ")");
+                else if (timePass) notUsed.Add(label + " (sandbox: " + kind + " not run)");
+                else labels.Add(label);
                 if (lastPress == "closed") { if (!Reopen(t)) { warns.Add("talk ended after service \"" + label + "\" and could not be reopened"); yield break; } yield return null; yield return null; continue; }
                 if (lastPress == "silent")
                 {
@@ -541,12 +557,39 @@ namespace CMAutoTest
                 if (lastPress == "dead") warns.Add("service \"" + label + "\" did nothing when pressed");
                 string opened = lastOpened;
                 for (int b = 0; b < 4; b++) { try { Cm.Call("CMTest", "Back"); } catch { } yield return null; }
-                // let the NPC's after-service comment (ServiceAfter) arrive before the next press
-                float w = Time.realtimeSinceStartup + 1.2f; while (Time.realtimeSinceStartup < w) yield return null;
-                if (opened != null && lastPress != "closed") CheckServiceComment(t, label, kind, opened);
+                // let the NPC's after-service comment (ServiceAfter) arrive before the next press. 0.8.1 (CM 0.77.17): CM waits
+                // up to 20 s for the talk with the same NPC to be back on top, so wait up to 22 s for the line.
+                float w0 = Time.realtimeSinceStartup, w = w0 + (opened != null ? 22f : 1.2f);
+                while (Time.realtimeSinceStartup < w)
+                {
+                    yield return null;
+                    if (PickedWith("Service:Done").Count > 0) { yield return null; break; }
+                    if (opened != null && linesAtClose != null && !lastReopened && Time.realtimeSinceStartup - w0 > 0.5f)
+                    { var ln = Lines(60); if (ln.Count != linesAtClose.Count || (ln.Count > 0 && linesAtClose.Count > 0 && ln[ln.Count - 1] != linesAtClose[linesAtClose.Count - 1])) break; }
+                }
+                if (opened != null && lastPress != "closed") CheckServiceComment(t, label, kind, opened, Time.realtimeSinceStartup - w0, lastReopened);
             }
             CheckServicesFact(t, labels, list);
-            checks.Add("services pressed " + labels.Count + "/" + list.Count + (labels.Count > 0 ? ": " + string.Join(", ", labels.ToArray()) : "") + (skipped.Count > 0 ? " (quest services skipped: " + string.Join(", ", skipped.ToArray()) + ")" : ""));
+            checks.Add("services used " + labels.Count + "/" + list.Count + (labels.Count > 0 ? ": " + string.Join(", ", labels.ToArray()) : "") + (notUsed.Count > 0 ? "; pressed but not used: " + string.Join(", ", notUsed.ToArray()) : "") + (skipped.Count > 0 ? " (quest services skipped: " + string.Join(", ", skipped.ToArray()) + ")" : ""));
+        }
+
+        // CM's own in-conversation refusal for service i of the open talk (null = it would run).
+        static string ServiceRefusalFor(int i)
+        {
+            try
+            {
+                var all = Cm.Get("ConversationModeMain", "CurrentServices") as IList; if (all == null) return null;
+                int n = -1;
+                foreach (var e in all)
+                {
+                    if (e == null || Convert.ToBoolean(Cm.GetOn(e, "FollowUp"))) continue;
+                    if (++n != i) continue;
+                    object popup = Cm.GetOn(Cm.Main, "servicePopup");
+                    return popup == null ? null : Cm.Call("ConversationModeMain", "ServiceRefusal", popup, e) as string;
+                }
+            }
+            catch { }
+            return null;
         }
 
         const float RowsChangedGrace = 0.6f;
@@ -577,12 +620,24 @@ namespace CMAutoTest
                     if (!windowsOpened.Contains(top.GetType().Name)) windowsOpened.Add(top.GetType().Name);
                     yield return null;
                     // close only the window the row opened, back to the talk window
+                    lastReopened = false;
+                    var talkBefore = openWin;
                     for (int g = 0; g < 4 && !(DaggerfallUI.UIManager.TopWindow is DaggerfallTalkWindow) && !(DaggerfallUI.UIManager.TopWindow is DaggerfallHUD); g++)
                     {
+                        if (g > 0)
+                        {
+                            // 0.8.1: a full service window returns to its service popup, which CM turns into a conversation again
+                            // a moment later (CM-log: ~1.4 s). Give it 4 s before closing the popup.
+                            var waitFor = DaggerfallUI.UIManager.TopWindow;
+                            for (float u = Time.realtimeSinceStartup + 4f; Time.realtimeSinceStartup < u && DaggerfallUI.UIManager.TopWindow == waitFor; ) yield return null;
+                            if (DaggerfallUI.UIManager.TopWindow is DaggerfallTalkWindow) { lastReopened = true; break; }
+                            if (DaggerfallUI.UIManager.TopWindow is DaggerfallHUD) break;
+                        }
                         var w = DaggerfallUI.UIManager.TopWindow as DaggerfallPopupWindow;
                         if (w != null) w.CloseWindow(); else DaggerfallUI.UIManager.PopWindow();
                         yield return null;
                     }
+                    if (DaggerfallUI.UIManager.TopWindow is DaggerfallTalkWindow && !ReferenceEquals(DaggerfallUI.UIManager.TopWindow, talkBefore)) { lastReopened = true; openWin = DaggerfallUI.UIManager.TopWindow as DaggerfallTalkWindow; }
                     if (DaggerfallUI.UIManager.TopWindow is DaggerfallHUD) lastPress = "closed";
                     lastOpened = top.GetType().Name; linesAtClose = Lines(60); 
                     break;
@@ -672,18 +727,20 @@ namespace CMAutoTest
             // 1. the act: open A, record a landed punch against A (sandbox blocks the damage, the event is stored)
             IEnumerator o = Open(a); while (o.MoveNext()) yield return o.Current;
             if (openWin == null) { Report.Add(R.FAIL, "open talk with A", "no talk window"); yield break; }
-            int before = Cm.TryGet<int>("Events", "Count", -1);
+            yield return null; yield return null;   // 0.8.1: let the talk start make A's record
             object ctxA = Cm.Get("Social", "Current");
+            // 0.8.1: the store keeps a fixed number of events (Trim), so the count can stay the same: compare event order (Seq)
+            int before = -1;
+            { var l0 = Cm.Get("Events", "Live") as IList; if (l0 != null) foreach (var x in l0) before = Math.Max(before, Convert.ToInt32(Cm.Call("Events", "Seq", x))); }
             int seq = -1; string evInfo = "";
             Report.Check("record a punch on A (Events.Record PunchLaugh, Hit 1)", () =>
             {
                 var vars = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Hit", 1f } };
                 Cm.Call("Events", "Record", ctxA, "PunchLaugh", vars);
                 var live = Cm.Get("Events", "Live") as IList;
-                int after = Cm.TryGet<int>("Events", "Count", -1);
-                if (live == null || live.Count == 0 || after <= before) return "FAIL no event stored (kind map [First:EventKind] PunchLaugh & Hit >= 1 = StruckNpc)";
-                object ev = live[live.Count - 1];
-                seq = Convert.ToInt32(Cm.Call("Events", "Seq", ev));
+                object ev = null;
+                if (live != null) foreach (var x in live) { int sq = Convert.ToInt32(Cm.Call("Events", "Seq", x)); if (sq > before && (ev == null || sq > seq)) { ev = x; seq = sq; } }
+                if (ev == null) return "FAIL no event stored (kind map [First:EventKind] PunchLaugh & Hit >= 1 = StruckNpc; A's record " + (Cm.GetOn(ctxA, "Npc") == null ? "missing" : "present") + ", " + (live != null ? live.Count : 0) + " events kept)";
                 evInfo = "kind " + Cm.GetOn(ev, "K") + ", sev " + Cm.GetOn(ev, "S") + ", building " + Cm.GetOn(ev, "B") + ", seq " + seq;
                 return Convert.ToString(Cm.GetOn(ev, "K")) == "StruckNpc" ? evInfo : "FAIL stored as " + evInfo;
             });
