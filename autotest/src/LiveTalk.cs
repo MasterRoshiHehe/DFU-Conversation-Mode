@@ -31,6 +31,7 @@ namespace CMAutoTest
             int api = Cm.ApiVersion;
             if (npcs.Count == 0) Report.Add(R.WARN, "talk loop", "0 NPCs to talk to: Test > RoomNpcs, FactionNpcs and ServiceNpcs are off (or the room is empty), so only the scenario talks ran");
             Report.Add(R.INFO, "talk plan", npcs.Count + " NPCs; " + (api > 0 ? "rows walked in 3 tones, up to " + AutoTestMain.MaxPressesPerNpc + " choices each" : "open/close checks only (no CMTest driver in this CM build)"));
+            if (api > 0 && Cm.M("CMTest", "Services", 0) == null) Report.NotCovered.Add("Service buttons inside the talk (buy, train, repair, spells...): CMTest lists only the dialogue rows, so service NPCs are checked for the services entry but their services are not pressed.");
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
             tree.Length = 0; Blocked.Clear(); infraDone = false; warmed = false;
             if (Cm.T("Witness") != null)
@@ -368,6 +369,7 @@ namespace CMAutoTest
 
         string lastPress;
 
+        const float RowsChangedGrace = 0.6f;
         IEnumerator PressAndWatch(TestNpc t, int index, RowInfo row, int depth, List<string> windowsOpened)
         {
             lastPress = "ok";
@@ -405,7 +407,13 @@ namespace CMAutoTest
                 }
                 string line = NpcLine(), rows = Sig(Rows());
                 if (line != beforeLine && !string.IsNullOrEmpty(line)) { result = "NPC: " + Report.OneLine(line, 160); break; }
-                if (rows != beforeRows) { result = "rows changed"; lastPress = "silent"; }
+                if (rows != beforeRows && result == null)
+                {
+                    // a "..." step: the rows change and usually no NPC line follows; wait only a short grace for one (0.3.5: was the full timeout)
+                    result = "rows changed"; lastPress = "silent";
+                    float grace = Time.realtimeSinceStartup + RowsChangedGrace;
+                    if (grace < until) until = grace;
+                }
             }
             if (result == null) { result = "nothing happened"; lastPress = "dead"; }
             int newErrors = Report.ErrorCount - errorsBefore;
