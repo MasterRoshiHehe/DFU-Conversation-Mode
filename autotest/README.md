@@ -17,7 +17,7 @@ save after a test and don't save over it**. Press End to stop a test early.
 
 ## Requirements
 
-- Conversation Mode with the `CMTest` hooks (CMTest API 1, CM 0.75.1 or later) for the full test.
+- Conversation Mode with the `CMTest` hooks (CMTest API 1, CM 0.75.1 or later; service buttons need CM 0.77.3 or later) for the full test.
   On older builds the parts that need the hooks are reported as SKIP.
 - Optional: Daggerfall.Harmony (the save guard needs it).
 

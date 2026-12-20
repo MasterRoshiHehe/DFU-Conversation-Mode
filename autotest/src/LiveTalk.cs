@@ -31,6 +31,7 @@ namespace CMAutoTest
             int api = Cm.ApiVersion;
             if (npcs.Count == 0) Report.Add(R.WARN, "talk loop", "0 NPCs to talk to: Test > RoomNpcs, FactionNpcs and ServiceNpcs are off (or the room is empty), so only the scenario talks ran");
             Report.Add(R.INFO, "talk plan", npcs.Count + " NPCs; " + (api > 0 ? "rows walked in 3 tones, up to " + AutoTestMain.MaxPressesPerNpc + " choices each" : "open/close checks only (no CMTest driver in this CM build)"));
+            if (api > 0 && Cm.M("CMTest", "Services", 0) != null) Report.NotCovered.Add("Quest services (quest offers) are not pressed: the quest machine is not part of the test snapshot.");
             if (api > 0 && Cm.M("CMTest", "Services", 0) == null) Report.NotCovered.Add("Service buttons inside the talk (buy, train, repair, spells...): CMTest lists only the dialogue rows, so service NPCs are checked for the services entry but their services are not pressed.");
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
             tree.Length = 0; Blocked.Clear(); infraDone = false; warmed = false;
@@ -361,6 +362,11 @@ namespace CMAutoTest
                     }
                 }
             }
+            if (abortWhy == null && Cm.M("CMTest", "PressService", 1) != null)
+            {
+                var sv = ServicesPress(t, windowsOpened, checks, warns);
+                while (sv.MoveNext()) { yield return sv.Current; if (abortWhy != null) yield break; }
+            }
             checks.Add(walkPresses + " choices pressed");
             if (windowsOpened.Count > 0) checks.Add("windows opened by rows: " + string.Join(", ", windowsOpened.ToArray()));
             if (deadRows > 0) warns.Add(deadRows + " row(s) did nothing when pressed (no line, no rows change, no window)");
@@ -369,8 +375,57 @@ namespace CMAutoTest
 
         string lastPress;
 
+        // CM 0.77.3+: the open NPC's services (CMTest.Services / PressService), pressed once each in the Normal tone.
+        // Full windows (shop, spell maker...) are closed by PressAndWatch; follow-up steps are pressed one level deep.
+        // Quest services are skipped (the quest machine is not part of the test's snapshot).
+        IEnumerator ServicesPress(TestNpc t, List<string> windowsOpened, List<string> checks, List<string> warns)
+        {
+            IList list = null;
+            try { list = Cm.Call("CMTest", "Services") as IList; } catch (Exception e) { warns.Add("CMTest.Services: " + e.Message); yield break; }
+            if (list == null || list.Count == 0) { if (t.Group != null && t.Group.StartsWith("Service")) warns.Add("service NPC lists no services (CMTest.Services empty)"); yield break; }
+            try { Cm.Call("CMTest", "SetTone", 1); } catch { }
+            yield return null;
+            var labels = new List<string>(); var skipped = new List<string>();
+            for (int i = 0; i < list.Count && abortWhy == null; i++)
+            {
+                IList now = null;
+                try { now = Cm.Call("CMTest", "Services") as IList; } catch { }
+                if (now == null || i >= now.Count) break;
+                object v = now[i];
+                string label = Convert.ToString(Cm.GetOn(v, "Label")), kind = Convert.ToString(Cm.GetOn(v, "Kind"));
+                bool quest = false; try { quest = Convert.ToBoolean(Cm.GetOn(v, "Quest")); } catch { }
+                if (quest) { skipped.Add(label); tree.AppendLine("    - [service] " + label + "  (quest service, skipped)"); continue; }
+                int idx = i;
+                var row = new RowInfo { Text = "[service] " + label + (string.IsNullOrEmpty(kind) ? "" : " (" + kind + ")") };
+                IEnumerator p = PressAndWatch(t, idx, row, 1, windowsOpened, () => Cm.Call("CMTest", "PressService", idx));
+                while (p.MoveNext()) yield return p.Current;
+                labels.Add(label);
+                if (lastPress == "closed") { if (!Reopen(t)) { warns.Add("talk ended after service \"" + label + "\" and could not be reopened"); yield break; } yield return null; yield return null; continue; }
+                if (lastPress == "silent")
+                {
+                    // a follow-up step (rooms, training, food...): press its rows once, then back out
+                    var step = Rows();
+                    for (int s2 = 0; s2 < step.Count && s2 < 4 && abortWhy == null; s2++)
+                    {
+                        if (step[s2].Grey) continue;
+                        IEnumerator p2 = PressAndWatch(t, s2, step[s2], 2, windowsOpened);
+                        while (p2.MoveNext()) yield return p2.Current;
+                        if (lastPress == "closed") { if (!Reopen(t)) yield break; yield return null; break; }
+                        try { Cm.Call("CMTest", "Back"); } catch { }
+                        yield return null;
+                        step = Rows();
+                    }
+                }
+                if (lastPress == "dead") warns.Add("service \"" + label + "\" did nothing when pressed");
+                for (int b = 0; b < 4; b++) { try { Cm.Call("CMTest", "Back"); } catch { } yield return null; }
+                // let the NPC's after-service comment (ServiceAfter) arrive before the next press
+                float w = Time.realtimeSinceStartup + 0.8f; while (Time.realtimeSinceStartup < w) yield return null;
+            }
+            checks.Add("services pressed " + labels.Count + "/" + list.Count + (labels.Count > 0 ? ": " + string.Join(", ", labels.ToArray()) : "") + (skipped.Count > 0 ? " (quest services skipped: " + string.Join(", ", skipped.ToArray()) + ")" : ""));
+        }
+
         const float RowsChangedGrace = 0.6f;
-        IEnumerator PressAndWatch(TestNpc t, int index, RowInfo row, int depth, List<string> windowsOpened)
+        IEnumerator PressAndWatch(TestNpc t, int index, RowInfo row, int depth, List<string> windowsOpened, Func<object> pressAction = null)
         {
             lastPress = "ok";
             walkPresses++;
@@ -381,7 +436,7 @@ namespace CMAutoTest
             var sw = System.Diagnostics.Stopwatch.StartNew();
             object ok = null;
             string pressErr = null;
-            try { ok = Cm.Call("CMTest", "Press", index); }
+            try { ok = pressAction != null ? pressAction() : Cm.Call("CMTest", "Press", index); }
             catch (Exception e) { pressErr = e.GetType().Name + ": " + e.Message; }
             string result = null;
             float until = Time.realtimeSinceStartup + StepTimeout;
