@@ -42,7 +42,7 @@ namespace CMAutoTest
             new[] { "Retaliation, fines, ejection", "punch reactions that eject/arrest/hurt are blocked by the sandbox and recorded; ejected flag on the event" },
             new[] { "Services and service comments", "every service pressed in the talk loop; donation at a temple is recorded as a Donated event and saved as a used service" },
             new[] { "Web rules and tone", "Web self-test; tone changes outcomes (trust, act odds) on live contexts", "Web self-test" },
-            new[] { "Race prejudice", "Ask > opinion of your race answered with a prejudice level value" },
+            new[] { "Race prejudice", "Ask > opinion stores a level value; the opinion answer, idle remarks and greetings over 6 days say a prejudice line exactly when CM's seeded roll passes (the test recomputes each roll); race read from the name bank; a same-race NPC never uses outsider lines; children never" },
             new[] { "Save round trip", "CM data exported through its save interface, re-imported and exported again: identical; every system's state (events, tags, memories, warn marks, facts) survives" },
             new[] { "Per-save memory isolation", "new-game reset clears every system, then the snapshot restore brings it all back" },
             new[] { "Infrastructure (talk open)", "Harmony guards (CM, DP), DP mood patch, scene cache, no freeze-watch report during the run" },
@@ -55,33 +55,102 @@ namespace CMAutoTest
             new[] { "Personal space", "View mode + zoom 3x held: reactions escalate, PersonalSpace event, dismissal walk-out blocked, zoom 1 stops it" },
             new[] { "Idle comments", "real idle timer gives stage 1; IdleNow stages 2 and 3; no 4th" },
             new[] { "Guild join and leave", "a guild hall service NPC's Join/Leave row reaches the step, the sandbox blocks the real membership change" },
-            new[] { "Quest offers in the talk", "NOT TESTED on purpose: accepting a quest would start a real quest (the quest machine is not part of the test snapshot)" },
-            new[] { "Glance checks (info panel)", "NOT TESTED yet: glance results go only to the info panel; no CMTest reader for the panel lines exists" },
+            new[] { "Quest offers in the talk", "not pressed", "", "accepting a quest would start a real quest; the quest machine is not part of the test snapshot, so the test cannot put it back" },
+            new[] { "Glance checks (info panel)", "a mage in its own hall is recognised exactly when the daily gate passes, shown as a plain panel value and replaced by the told guild; the Thieves Guild is never named to a non-member (CMTest.PanelLines)" },
             new[] { "Eyes-up and staring", "Stare: tolerated look costs patience, caught = bust + CaughtPeeking + opinion drop + Second chances rows, again-bust, retaliation profiles of 3 factions, never a child" },
+            new[] { "Demands (pay, haggle, call out, refuse, ignore)", "a caught stare at a Red Lantern worker ends in a fee (real path); fees raised as a retaliation does: demanded not taken, Fined event, the step offers the rows Web allows, pay takes the exact sum, haggle pays half or greys, call out drops it or greys, refuse closes it with the Web outcome (sandbox-held), ignoring it at the end of the talk counts as ignored" },
+            new[] { "Silent treatment and walk-out", "caught stares until an NPC goes silent (\"...\" to every question, that talk only, a Second chances moment) and one dismisses the player: the walk-out waits while the dismissal can be answered, then the NPC walks out once its line is done" },
+            new[] { "Dynamic Portraits moods", "the silent treatment and a dismissal turn the DP portrait angry (DP moodOverride _Ang)" },
+            new[] { "Dynamic Portraits Lower switch and focus", "not driven", "", "needs an NPC with an NPCFR Lower portrait and DP frames; the synthetic test NPCs use vanilla flats, and DP's Lower switch / focus state has no reader the test can call" },
+            new[] { "Other mods' NPC menus", "a list menu pushed on an NPC the way another mod does it is absorbed: the talk opens with its items as rows, a picked row runs the mod's own handler with the right item" },
+            new[] { "Advanced Dialogue", "with Advanced Dialogue loaded, its rows sit under the Advanced Dialogue menu category", "", "Advanced Dialogue is not loaded in the game the test ran in" },
+            new[] { "Tone feedback", "after a polite and a blunt roll, switching back to that tone shows the Win/Lose readout that matches the roll" },
+            new[] { "Voice barks and typed speech", "an answer types out letter by letter in the time the NPC's voice schedule says, pace fixed per NPC; a Khajiit NPC barks with a Khajiit clip and keeps that clip across talks" },
+            new[] { "Mouth overlay (lip sync)", "not driven", "", "lip-sync frames need a portrait with MouthOverlay records (NPCFR JSON); the synthetic NPCs use vanilla flats and the drawn mouth frame has no reader" },
+            new[] { "Lewd-faction notices", "first noticed look at a Red Lantern worker says a Notice:RedLantern:<cloth> line", "", "EyesUpHere.NoticeLine needs the cloth tags of a Lower portrait; the synthetic NPC has none (CMTest hook to set Lower tags requested from Builder 2)" },
+            new[] { "Lower-portrait (exposed) lines", "not driven", "", "Idle:Lower and the other Lower-portrait lines only run while a Lower portrait shows and the NPC knows about the look; the synthetic NPCs have no Lower portrait (hook requested from Builder 2)" },
+            new[] { "Slow frames", "every frame of the run watched: none over 1 s, hitches of 250 ms to 1 s listed with the step they happened in" },
+            new[] { "Always-silent systems", "after the whole run: no vampire line was said, Liar/Reliable/Charmer/Coward at 0, no GiftGiven/Helped event" },
+            new[] { "Real save/load isolation", "not driven", "", "the test never writes a save (user rule), and loading a save during the run would end the run and throw away unsaved play; isolation is checked through CM's own export/import and the new-game reset (Per-save memory isolation row)" },
+        };
+
+        // Builder 2's handoff (CODEBASE-HANDOFF-for-autotest.md, "System index"): the 29 CM systems and the report sections
+        // that test each one. A handoff row is FAIL when any of its sections failed or was not covered.
+        public static readonly string[][] HandoffMap = {
+            new[] { "1", "Web engine + tone", "Web rules and tone|Tone feedback|Menus and sentence path" },
+            new[] { "2", "Archetypes", "Archetypes" },
+            new[] { "3", "Disposition / opinion", "Opinion and disposition" },
+            new[] { "4", "Faction feelings, guild knowledge, guild envy, tastes", "Faction feelings, envy, tastes|Guild join and leave" },
+            new[] { "5", "Menus + sentence path", "Menus and sentence path" },
+            new[] { "6", "Ask about the NPC", "Ask about the NPC|Glance checks (info panel)" },
+            new[] { "7", "Names / titles", "Names and titles" },
+            new[] { "8", "Age", "Age answers" },
+            new[] { "9", "Ask repeat", "Ask repeat" },
+            new[] { "10", "Second chances (apology, bribe, intimidate, smooth, demands)", "Second chances|Demands (pay, haggle, call out, refuse, ignore)" },
+            new[] { "11", "Eyes-up, retaliation, fines, ejects", "Eyes-up and staring|Retaliation, fines, ejection|Silent treatment and walk-out|Lewd-faction notices|Lower-portrait (exposed) lines" },
+            new[] { "12", "Recognition", "Recognition greetings" },
+            new[] { "13", "Town gossip", "Area opinion (town gossip)" },
+            new[] { "14", "Services, follow-ups, ServiceAfter, inn, other mods' menus", "Services and service comments|Other mods' NPC menus|Advanced Dialogue|Quest offers in the talk" },
+            new[] { "15", "Donations", "Services and service comments" },
+            new[] { "16", "Race prejudice", "Race prejudice" },
+            new[] { "17", "Interact: fists, punch", "Interact (punch)|Interact (raised fists)" },
+            new[] { "18", "Personal space", "Personal space" },
+            new[] { "19", "Event stream", "Event stream|Always-silent systems" },
+            new[] { "20", "Trust", "Trust bands" },
+            new[] { "21", "Player tags", "Player tags|Always-silent systems" },
+            new[] { "22", "Variants / Khajiit speech", "Variant keys and Khajiit|Always-silent systems" },
+            new[] { "23", "Long-term memory / grudge / absence", "Long-term memory and grudges" },
+            new[] { "24", "Ripple + child warn", "Ripple and child warning" },
+            new[] { "25", "Witness reactions", "Witness reactions|Witness reactions (outdoor)" },
+            new[] { "26", "Area opinion", "Area opinion (town gossip)|Area opinion on street NPCs (outdoor)" },
+            new[] { "27", "Idle comments", "Idle comments" },
+            new[] { "28", "GameMemory (per-save isolation)", "Per-save memory isolation|Save round trip|Real save/load isolation" },
+            new[] { "29", "HarmonyGuard / SceneCache / LogFile / FreezeWatch / Prewarm + presentation (section 6)", "Infrastructure (talk open)|Slow frames|Voice barks and typed speech|Mouth overlay (lip sync)|Dynamic Portraits moods|Dynamic Portraits Lower switch and focus" },
         };
 
         void BuildCoverage()
         {
+            trackFrames = false;
             var sb = Report.Coverage;
             sb.Length = 0;
+            var verdicts = new Dictionary<string, string>();
             sb.AppendLine("==== COVERAGE: EVERY CM FRAMEWORK, ITS LIVE SCENARIO, RESULT ====");
             foreach (var sys in SystemList)
             {
                 int p = 0, f = 0, w = 0, s = 0;
                 foreach (var r in Report.Results)
-                    if (r.Section == sys[0] || (sys.Length > 2 && Array.IndexOf(sys[2].Split('|'), r.Section) >= 0)) { if (r.Status == R.PASS) p++; else if (r.Status == R.FAIL) f++; else if (r.Status == R.WARN) w++; else if (r.Status == R.SKIP) s++; }
+                    if (r.Section == sys[0] || (sys.Length > 2 && sys[2].Length > 0 && Array.IndexOf(sys[2].Split('|'), r.Section) >= 0)) { if (r.Status == R.PASS) p++; else if (r.Status == R.FAIL) f++; else if (r.Status == R.WARN) w++; else if (r.Status == R.SKIP) s++; }
                 string verdict;
+                string why = sys.Length > 3 && sys[3].Length > 0 ? sys[3] : null;
                 if (p + f + w == 0)
                 {
                     string keep = Report.Section; Report.Section = sys[0];
-                    Report.Add(R.FAIL, "NOT COVERED", "no live check ran for this system in this run" + (s > 0 ? " (" + s + " skipped)" : ""));
+                    Report.Add(R.FAIL, "NOT COVERED", why != null ? why : "no live check ran for this system in this run" + (s > 0 ? " (" + s + " skipped)" : ""));
                     Report.Section = keep;
                     f = 1; verdict = "FAIL (NOT COVERED)";
                 }
                 else verdict = f > 0 ? "FAIL" : w > 0 ? "PASS with warnings" : "PASS";
+                verdicts[sys[0]] = verdict;
                 sb.Append(verdict.PadRight(20)).Append(sys[0]).Append("  [").Append(p).Append(" pass, ").Append(f).Append(" fail, ").Append(w).Append(" warn, ").Append(s).Append(" skip]")
-                  .AppendLine().Append("                    live: ").AppendLine(sys[1]);
+                  .AppendLine().Append("                    live: ").AppendLine(p + f + w == 0 && why != null ? "NOT COVERED: " + why : sys[1]);
             }
+            sb.AppendLine();
+            sb.AppendLine("==== COVERAGE AGAINST THE 29 SYSTEMS OF BUILDER 2'S HANDOFF (any FAIL or NOT COVERED part = FAIL) ====");
+            int ok = 0, bad = 0;
+            foreach (var h in HandoffMap)
+            {
+                var parts = new List<string>(); bool fail = false, warn = false;
+                foreach (string sec in h[2].Split('|'))
+                {
+                    string v; if (!verdicts.TryGetValue(sec, out v)) v = "FAIL (NOT COVERED)";
+                    if (v.StartsWith("FAIL")) fail = true; else if (v != "PASS") warn = true;
+                    parts.Add(sec + ": " + v);
+                }
+                if (fail) bad++; else ok++;
+                sb.Append((fail ? "FAIL" : warn ? "PASS with warnings" : "PASS").PadRight(20)).Append(h[0].PadLeft(2)).Append(". ").AppendLine(h[1])
+                  .Append("                    ").AppendLine(string.Join(" | ", parts.ToArray()));
+            }
+            sb.AppendLine(ok + " of 29 handoff systems fully pass, " + bad + " have a FAIL or NOT COVERED part.");
         }
 
         // ---------------- Quiet world: no random encounters, no quest ticks, stray popups closed ----------------
@@ -113,6 +182,7 @@ namespace CMAutoTest
 
         void LateUpdate()
         {
+            if (Running && !restored) TrackFrame();
             if (!Running || restored || pressing) return;
             try
             {
@@ -262,8 +332,17 @@ namespace CMAutoTest
         public string lastAnswer, lastRowsSeen; public bool keyFound;
         IEnumerator PressKey(string key, int maxDepth = 3)
         {
-            keyFound = false; lastAnswer = null;
+            keyFound = false; lastAnswer = null; lastViaAsk = false;
             for (int b = 0; b < 5; b++) { try { Cm.Call("CMTest", "Back"); } catch { } yield return null; }
+            int q;
+            if (key.StartsWith("about|", StringComparison.Ordinal) && int.TryParse(key.Substring(6), out q) && HasHook("Ask"))
+            {
+                // CM 0.77.12 CMTest.Ask(q) = ConversationLayout.TestAsk: the row's own click path (answer, grey mark, retry)
+                lastRowsSeen = "(CMTest.Ask " + q + ")";
+                IEnumerator a = AnswerAfter(() => Convert.ToBoolean(Cm.Call("CMTest", "Ask", q)));
+                while (a.MoveNext()) yield return a.Current;
+                if (askAccepted) { keyFound = true; lastViaAsk = true; yield break; }
+            }
             var top = Rows(); var tl = new List<string>(); foreach (var r in top) tl.Add(r.Text + " [" + r.Key + "]");
             lastRowsSeen = string.Join(" | ", tl.ToArray());
             IEnumerator f = FindAndPress(key, maxDepth);
@@ -301,12 +380,15 @@ namespace CMAutoTest
         }
 
         // Presses row i and waits for the NPC's answer (new lines in the conversation list; settles 0.6 s).
-        IEnumerator PressForAnswer(int i)
+        IEnumerator PressForAnswer(int i) { return AnswerAfter(() => Convert.ToBoolean(Cm.Call("CMTest", "Press", i))); }
+        public bool lastViaAsk; bool askAccepted;
+        IEnumerator AnswerAfter(Func<bool> act)
         {
             var before = Lines(8);
             string b = string.Join("\n", before.ToArray());
-            pressing = true;
-            try { Cm.Call("CMTest", "Press", i); } catch (Exception e) { lastAnswer = "PRESS FAILED " + e.Message; pressing = false; yield break; }
+            pressing = true; askAccepted = false;
+            try { askAccepted = act(); } catch (Exception e) { lastAnswer = "PRESS FAILED " + e.Message; pressing = false; yield break; }
+            if (!askAccepted) { pressing = false; yield break; }
             float until = Time.realtimeSinceStartup + 4f, settle = -1f;
             string last = b;
             while (Time.realtimeSinceStartup < until)
@@ -393,6 +475,8 @@ namespace CMAutoTest
                 yield return e.Current;
             }
             pressing = false;
+            if (absorbRestore) { try { Cm.SetOn(Cm.Main, "absorbNpcMenus", false); } catch { } absorbRestore = false; }
+            if (HasHook("ClearForced")) { try { Cm.Call("CMTest", "ClearForced"); } catch { } }
             CloseTalkWindows(); Npcs.DespawnAll(); Npcs.RealBuilding(snap);
             try { if (HasDays) Days(0); } catch { }
             try { Cm.Call("CMTest", "SetTone", 1); } catch { }

@@ -36,7 +36,7 @@ namespace CMAutoTest
             if (api > 0 && Cm.M("CMTest", "Services", 0) == null) Report.NotCovered.Add("Service buttons inside the talk (buy, train, repair, spells...): CMTest lists only the dialogue rows, so service NPCs are checked for the services entry but their services are not pressed.");
             if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
             tree.Length = 0; Blocked.Clear(); infraDone = false; warmed = false;
-            runStartUtc = DateTime.UtcNow;
+            runStartUtc = DateTime.UtcNow; slow.Clear(); framesSeen = 0; trackFrames = true; allPicks.Clear(); vampirePicks.Clear(); dpMoodChecks = 0;
             // 0.5.0: one live scenario per CM framework (Scenarios1/2.cs), each in its own report section
             if (api > 0)
             {
@@ -64,6 +64,15 @@ namespace CMAutoTest
                 yield return Scenario("Idle comments", "idle comments (waits for the idle timer)...", IdleScenario);
                 yield return Scenario("Guild join and leave", "guild join / leave rows...", GuildJoinScenario);
                 yield return Scenario("Opinion and disposition", "tone roll once per day...", ToneRollScenario);
+                // 0.7.0: the gaps of the 0.6.0 audit
+                yield return Scenario("Race prejudice", "race prejudice lines against the seeded rolls...", PrejudiceOracleScenario);
+                yield return Scenario("Demands (pay, haggle, call out, refuse, ignore)", "demands (pay, haggle, call out, refuse, ignore)...", DemandsScenario);
+                yield return Scenario("Silent treatment and walk-out", "silent treatment and walk-out (caught stares, a few minutes)...", SilentWalkOutScenario);
+                yield return Scenario("Other mods' NPC menus", "other mods' NPC menus...", OtherModMenuScenario);
+                yield return Scenario("Tone feedback", "tone feedback readouts...", ToneFeedbackScenario);
+                yield return Scenario("Glance checks (info panel)", "glance checks and the info panel...", GlanceScenario);
+                yield return Scenario("Voice barks and typed speech", "typed speech and voice barks...", VoiceTypingScenario);
+                yield return Scenario("Lewd-faction notices", "lewd-faction notices...", LewdNoticeScenario);
             }
             else Report.NotCovered.Add("Live framework scenarios: the CM build has no CMTest hooks.");
             if (Cm.T("Witness") != null)
@@ -131,6 +140,8 @@ namespace CMAutoTest
             if (abortWhy == null) yield return Scenario("Save round trip", "save round trip and new-game reset...", SaveScenario);
             if (abortWhy == null && AutoTestMain.Outdoor) { IEnumerator od = OutdoorPhase(); while (od.MoveNext() && abortWhy == null) yield return od.Current; }
             else if (abortWhy == null) Report.NotCovered.Add("Outdoor parts (Test > Outdoor is off).");
+            if (api > 0) AlwaysSilentReport();
+            SlowFrameReport();
             if (Blocked.Count > 0) { var bl = new List<string>(); foreach (var kv in Blocked) bl.Add(kv.Key + " x" + kv.Value); Report.Add(R.INFO, "consequences the sandbox blocked (would have happened in play)", string.Join(", ", bl.ToArray())); }
             if (tree.Length > 0) { Report.Extra.AppendLine("==== DIALOGUE ROWS WALKED ===="); Report.Extra.Append(tree); }
         }

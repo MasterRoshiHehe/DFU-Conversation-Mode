@@ -39,7 +39,7 @@ namespace CMAutoTest
             if (o != null) foreach (var x in o) l.Add(Convert.ToString(x));
             return l;
         }
-        static void ClearPicked() { var o = Cm.Get("CMTest", "PickedKeys") as IList; if (o != null) o.Clear(); }
+        static void ClearPicked() { StashPicks(); var o = Cm.Get("CMTest", "PickedKeys") as IList; if (o != null) o.Clear(); }
         static List<string> PickedWith(string prefix) { var l = new List<string>(); foreach (var p in Picked()) if (p.StartsWith(prefix, StringComparison.Ordinal)) l.Add(p); return l; }
 
         static bool HasHook(string m) { return Cm.M("CMTest", m) != null; }
@@ -72,7 +72,7 @@ namespace CMAutoTest
         {
             int api = Cm.ApiVersion;
             if (api >= v) return true;
-            Report.Add(R.SKIP, what, "needs CMTest ApiVersion " + v + " (CM " + (v == 2 ? "0.77.6" : "0.77.8") + " or newer); this CM build has ApiVersion " + api);
+            Report.Add(R.SKIP, what, "needs CMTest ApiVersion " + v + " (CM " + (v <= 1 ? "0.75.1" : v == 2 ? "0.77.6" : v == 3 ? "0.77.8" : v == 4 ? "0.77.10" : "0.77.12") + " or newer); this CM build has ApiVersion " + api);
             return false;
         }
 

@@ -196,6 +196,7 @@ namespace CMAutoTest
         {
             if (t == null || t.Npc == null) return;
             var go = t.Npc.gameObject;
+            if (!spawned.Contains(go)) { t.Npc = null; return; }   // never destroy a real scene NPC
             spawned.Remove(go);
             if (go) UnityEngine.Object.Destroy(go);
             t.Npc = null;
