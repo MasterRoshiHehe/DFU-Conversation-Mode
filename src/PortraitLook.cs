@@ -35,6 +35,9 @@ namespace ConversationMode
         public static float FlickDistance = 0.12f;  // share of the screen height
         const float FlickMaxTime = 0.35f;
 
+        // v0.77.6 CM Auto Test (CMTest.Zoom): set the look zoom as if the player had wheeled in (personal-space checks read it).
+        internal bool TestZoom(float z) { if (activeWindow == null) return false; lookZ = Mathf.Clamp(z, 1f, 8f); return true; }
+
         float lookZ = 1f, lookOffX, lookOffY;
         bool lookDrag;
         Vector2 dragStartPx, dragLastPx;
@@ -176,7 +179,9 @@ namespace ConversationMode
                     dragWantY += 2f * d.y / Mathf.Max(1f, view.height);
                     ClampLook();
                     lookActiveUntil = now + 1f;
-                    if (!lower && TryZoomSwitch(true)) { lookDrag = false; return; }   // v0.58.0: moved onto the Lower spot
+                    // v0.58.0: moved onto the Lower spot. v0.68.9: only after a real drag, never for a click's jitter
+                    float slop = Mathf.Max(0f, Web.Sum("LookClickSlop", Social.Current, 0f, 0.02f)) * Mathf.Max(1f, view.height);
+                    if (!lower && (px - dragStartPx).magnitude >= slop && TryZoomSwitch(true)) { lookDrag = false; return; }
                 }
                 if (!Input.GetMouseButton(0))
                 {
@@ -209,10 +214,10 @@ namespace ConversationMode
             bool looking = lower && c != null && (lookZ > 1.05f || now < lookActiveUntil);
             if (!looking) { nextLookCheck = -1f; return; }
             lookSeconds += Time.unscaledDeltaTime;
-            float every = Mathf.Max(1f, Web.Sum("LookCheckEvery", c, 0f, 6f));
-            if (nextLookCheck < 0f) nextLookCheck = now + every;
+            // v0.60.9 (audit): the interval is read from Web.txt only when a check is scheduled, not every frame
+            if (nextLookCheck < 0f) { nextLookCheck = now + Mathf.Max(1f, Web.Sum("LookCheckEvery", c, 0f, 6f)); return; }
             if (now < nextLookCheck) return;
-            nextLookCheck = now + every;
+            nextLookCheck = now + Mathf.Max(1f, Web.Sum("LookCheckEvery", c, 0f, 6f));
             float scale = Web.Sum("LookCatchScale", c, 0f, 0.25f, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Zoom", lookZ }, { "LookSeconds", lookSeconds } }, null, CurTone());
             string line = LookRule(r => r.LookCheck(c, scale, "look"));
             if (line != null) SayLookLine(line);
@@ -294,8 +299,17 @@ namespace ConversationMode
         float lookSwitchLogAt;
         static string BoxStr(Rect b) { return string.Format("x{0:0.000}-{1:0.000} y{2:0.000}-{3:0.000}", b.xMin, b.xMax, b.yMin, b.yMax); }
 
+        // v0.68.9 (user: in Lower mode, after zooming out, a click or double click threw the view back into Lower): after a
+        // switch the new picture keeps the same view of the NPC, so the Lower spot is still centred on screen; the drag path
+        // then switched back to Lower on the first pixel of mouse jitter during a plain click. Now a switch to Lower from a
+        // drag needs a real drag ([Sum:LookClickSlop] of the screen height) and no switch happened in the last
+        // [Sum:LookSwitchLock] seconds (a double click is two presses).
+        float lookSwitchLockUntil = -1f;
+        bool SwitchLocked() { return Time.unscaledTime < lookSwitchLockUntil; }
+
         bool TryZoomSwitch(bool toLower)
         {
+            if (toLower && SwitchLocked()) return false;
             if (!LookZoomSwitch || lookRec == null || !lookRec.HasUpper || !lookRec.HasLower) return false;
             SocialContext c = Social.Current;
             if (toLower)
@@ -337,11 +351,16 @@ namespace ConversationMode
             {
                 float need = c != null ? Web.Sum("LookSwitchCover", c, 0f, 0.5f) : 0.5f;
                 cover = CoverOf(box, target);
-                Debug.Log(string.Format(LogTag + "Portrait look: Upper switch check view box {0} Upper spot {1} inside {2:0.00}/{3:0.00} -> {4}",
+                if (cover >= need || Time.unscaledTime >= lookSwitchLogAt)   // v0.60.9: throttled like the Lower check
+                {
+                    lookSwitchLogAt = Time.unscaledTime + 1f;
+                    Debug.Log(string.Format(LogTag + "Portrait look: Upper switch check view box {0} Upper spot {1} inside {2:0.00}/{3:0.00} -> {4}",
                     BoxStr(box), BoxStr(target), cover, need, cover >= need ? "switch" : "no"));
+                }
                 if (cover < need) return false;
             }
 
+            lookSwitchLockUntil = Time.unscaledTime + Mathf.Max(0f, Web.Sum("LookSwitchLock", c, 0f, 1.5f));
             Debug.Log(string.Format(LogTag + "Portrait look: zoom switch to the {0} portrait (fit {1:0.00}), smooth transition.", toLower ? "Lower" : "Upper", cover));
             QueueLookDiag();
             InWorldPortrait.SnapshotFade(c != null ? Web.Sum("LookSwitchFade", c, 0f, 0.3f) : 0.3f);   // v0.59.3 (user): one quick fade of the whole picture
@@ -425,7 +444,7 @@ namespace ConversationMode
         bool LowerArtForThisNpc()
         {
             Texture t = activeWindow != null ? WindowPortrait(activeWindow) : null;
-            string n = t != null ? t.name : null;
+            string n = PortraitName(t);
             if (string.IsNullOrEmpty(n) || n.IndexOf(".RCI_", StringComparison.OrdinalIgnoreCase) < 0) return false;   // vanilla faces have no Lower
             return n.IndexOf("_Low", StringComparison.OrdinalIgnoreCase) >= 0 || HasLowArt(n);
         }

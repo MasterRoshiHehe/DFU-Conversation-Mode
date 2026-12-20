@@ -96,13 +96,16 @@ namespace ConversationMode
                     if (ib.TextBox == null || !ib.TextBox.Numeric) return null;   // free text (names...) stays vanilla
                     prompt = InputPrompt(ib);
                     bool gold = (prompt ?? "").IndexOf("gold", StringComparison.OrdinalIgnoreCase) >= 0 || p.GetType().Name.IndexOf("Donat", StringComparison.OrdinalIgnoreCase) >= 0;
-                    int[] sums = gold ? new[] { 10, 50, 100, 500, 1000 } : new[] { 1, 2, 3, 5, 10 };
+                    bool donation = p.GetType().Name.IndexOf("Donat", StringComparison.OrdinalIgnoreCase) >= 0;
+                    int[] sums = donation ? DonationSums() : gold ? new[] { 10, 50, 100, 500, 1000 } : new[] { 1, 2, 3, 5, 10 };
                     var r = new List<ServiceEntry>();
                     foreach (int n0 in sums)
                     {
                         int n = n0;
-                        r.Add(new ServiceEntry { Label = gold ? n + " gold" : n.ToString(), Kind = "Amount", Run = () => { ib.TextBox.Text = n.ToString(); ib.textBox_OnAcceptUserInputHandler(ib.TextBox, n.ToString()); } });
+                        if (donation) r.Add(new ServiceEntry { Label = n + " gold", Kind = "Amount", Donation = true, Run = () => DonateRun(ib, n) });
+                        else r.Add(new ServiceEntry { Label = gold ? n + " gold" : n.ToString(), Kind = "Amount", Run = () => { ib.TextBox.Text = n.ToString(); ib.textBox_OnAcceptUserInputHandler(ib.TextBox, n.ToString()); } });
                     }
+                    if (donation) Log("Donate: amount page read, {0} affordable sum(s) of {1}, gold {2}.", sums.Length, DonationSumsAll().Count, PlayerGold());
                     r.Add(new ServiceEntry { Label = "an amount of my own", Kind = "OwnAmount", Run = null, Button = null });
                     return r;
                 }
@@ -111,6 +114,8 @@ namespace ConversationMode
                 if (box != null)
                 {
                     if (prompt == null) { List<string> paras = GetBoxParagraphs(box); if (paras.Count > 0) prompt = string.Join(" ", paras.ToArray()); }
+                    if (donateLine != null && e.Count == 0) { prompt = donateLine; Log("Donate: the vanilla thanks box is answered with our own line."); }   // v0.68.11
+                    donateLine = null;
                     foreach (ServiceEntry x in e) x.Kind = "Answer";
                     if (e.Count == 0 && string.IsNullOrEmpty(prompt)) return null;
                     return e;
@@ -175,6 +180,7 @@ namespace ConversationMode
         void OpenFollowUp(ConversationLayout lay)
         {
             int tone = lay.ToneIndex();
+            if (donationFrags != null && CurrentServices.Exists(x => x.Donation)) { OpenDonationAmounts(lay, tone); return; }   // v0.68.14
             var rows = new List<ConversationLayout.ResponseRow>();
             bool answers = true;
             foreach (ServiceEntry e in CurrentServices) if (e.Kind != "Answer") answers = false;
@@ -222,6 +228,7 @@ namespace ConversationMode
             }
             lay.SetResponseRows(rows, true, ConversationLayout.CategoriesLeft ? new[] { head, head, head } : null, () => lay.ClearResponseRows());
             lay.ServiceRows = true;
+            ConversationLayout.GoldHud = CurrentServices.Exists(x => x.Donation);   // v0.68.11 (user): the held gold shows top centre on the amount page
         }
 
         static string JoinFollow(string lead, string item, int tone)
@@ -272,7 +279,7 @@ namespace ConversationMode
             entry.SaidAs = said;
             Debug.Log(LogTag + "Service follow-up: picked '" + entry.Label + "'.");
             string mood = SvcMood();
-            string reply = entry.Kind == "Answer" ? null : SvcReply(null, "Service:Reply:" + mood, null);
+            string reply = entry.Kind == "Answer" || entry.Donation ? null : SvcReply(null, "Service:Reply:" + mood, null);
             if (string.IsNullOrEmpty(reply)) RunService(entry);
             else SayLines(SplitSpeech(reply), () => RunService(entry));
         }
@@ -405,7 +412,10 @@ namespace ConversationMode
             if (full) final.Add(next);   // a full window (trade...) opens over the conversation
             SetStack(final);
             if (full)
+            {
                 Debug.Log(LogTag + "Service '" + entry.Label + "' opened " + next.GetType().Name + " over the conversation.");
+                BeginServiceAfter(next, entry);   // v0.62.0: the NPC comments on what was done once it closes
+            }
 
             ConversationLayout lay = CurrentLayout();
             if (entries != null)
@@ -478,8 +488,210 @@ namespace ConversationMode
             DaggerfallPopupWindow box = servicePopup;
             DaggerfallTalkWindow talk = activeWindow;
             ClearService(true);
+            donationFrags = null;
             if (talk != null && DaggerfallUI.UIManager.TopWindow == talk) talk.CloseWindow();
             Log("Service follow-up: the player names an amount in the game's box.");
+        }
+
+
+        // ---- v0.68.14 donation player path (writer: dialogue/donation-player-lines-2026-12-20.md) ----
+        // [Service:Lead:<Tone>] + [Service:Donate:<Tone>] (mid, ends "...") + [Service:Donate:Amount:<Tone>] (%gold %deity) or
+        // [Service:Donate:Own:<Tone>]. The sentence is only said when an amount row is picked.
+        static List<string> donationFrags;
+        static readonly string[] DonateMidFallback = { "accept a donation of...", "take a donation of...", "take..." };
+        // v0.77.1 (user-approved v4 wording, research/temple-donation-sentences.md): rows name no temple or god; the own
+        // row is the player considering the amount ("...let me think...") and opens the number box.
+        static readonly string[] DonateAmountFallback = { "%gold?", "%gold?", "%gold." };
+        static readonly string[] DonateOwnFallback = { "...let me think...", "...let's see...", "...hmm..." };
+
+        void OpenDonation(ServiceEntry entry, List<string> lead, string mid)
+        {
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null || entry == null) return;
+            int tone = lay.ToneIndex();
+            string refusal = null;
+            try { refusal = ServiceRefusal(servicePopup, entry); } catch { }
+            if (SvcGrudge() || refusal != null)
+            {
+                donationFrags = null;
+                Log("Donate: refused before the amount page (grudge or refusal); the plain one-step wording is used.");
+                SpeakService(entry, With(lead, SvcRows["Donate"][Mathf.Clamp(tone, 0, 2)]), -1, 0);
+                return;
+            }
+            donationFrags = With(lead, mid);
+            lay.ClearResponseRows();
+            Log("Donate: mid row '{0}' chosen; the amount page opens.", mid);
+            RunService(entry);
+        }
+
+        string DonateRow(string key, int tone, string[] fb, int gold)
+        {
+            string s = SvcSay(key, tone, fb, false);
+            if (string.IsNullOrEmpty(s)) s = fb[Mathf.Clamp(tone, 0, 2)];
+            return s;
+        }
+
+        void OpenDonationAmounts(ConversationLayout lay, int tone)
+        {
+            var rows = new List<ConversationLayout.ResponseRow>();
+            List<string> frags = donationFrags;
+            foreach (ServiceEntry e in CurrentServices)
+            {
+                ServiceEntry entry = e;
+                if (entry.Kind == "OwnAmount")
+                {
+                    string own = DonateRow("Service:Donate:Own", tone, DonateOwnFallback, -1);
+                    // v0.77.1: a considering row keeps its dots on both ends, as approved ("...let me think..."); the
+                    // history sentence reads "...a donation of ...let me think..." (lead without its dots + the row)
+                    string label = SvcFill(ContextualResponses.HeaderText(own.Trim()), tone, -1, null);
+                    string sofar = ContextualResponses.JoinSentence(frags, false).TrimEnd();
+                    if (sofar.EndsWith("...")) sofar = sofar.Substring(0, sofar.Length - 3).TrimEnd();
+                    string said0 = SvcFill(sofar + " " + own.Trim(), tone, -1, null);
+                    rows.Add(new ConversationLayout.ResponseRow { Labels = new[] { label, label, label }, Act = () => { ConversationLayout l = CurrentLayout(); if (l != null) { l.ClearResponseRows(); l.AddPlayerLine(said0); } FollowOwnAmount(); } });
+                    continue;
+                }
+                int amount = 0;
+                var m = System.Text.RegularExpressions.Regex.Match(entry.Label ?? "", @"\d+");
+                if (m.Success) int.TryParse(m.Value, out amount);
+                string row = DonateRow("Service:Donate:Amount", tone, DonateAmountFallback, amount);
+                string lab = SvcFill(ContextualResponses.RowText(row), tone, amount, null);
+                string said = SvcFill(ContextualResponses.JoinSentence(new List<string>(frags) { row }, false), tone, amount, null);
+                rows.Add(new ConversationLayout.ResponseRow { Labels = new[] { lab, lab, lab }, Act = () => FollowPick(entry, said) });
+            }
+            string head = ConversationLayout.Lead(ContextualResponses.HeaderText(SvcFill(ContextualResponses.JoinSentence(frags, false), tone, -1, null)));
+            Action back = () => { donationFrags = null; lay.ClearResponseRows(); };
+            if (!ConversationLayout.CategoriesLeft)
+            {
+                string nm = SvcSay("Row:Back", tone, new[] { "...never mind.", "...never mind.", "...never mind." }, false);
+                rows.Add(new ConversationLayout.ResponseRow { Labels = new[] { nm, nm, nm }, Act = back });
+            }
+            lay.SetResponseRows(rows, true, ConversationLayout.CategoriesLeft ? new[] { head, head, head } : null, back);
+            lay.ServiceRows = true;
+            ConversationLayout.GoldHud = true;
+            Log("Donate: amount page, {0} row(s), header '{1}'.", rows.Count, head);
+        }
+
+        // ---- v0.68.11 temple donation (user 2026-12-20, research/temple-donation-plan.md) ----
+        // The game's own handler keeps the gold and the reputation roll. CM adds: affordable fixed sums from Web.txt
+        // [List:DonationSums], a tier ([First:DonationTier], sum relative to [Sum:DonationScale]), the NPC's thanks (or scorn,
+        // [Sum:DonationAccept]), an opinion change ([Sum:OpinionChange] Choice = Donation) and the gold/rep read before and after.
+        string donateLine;   // our thanks, said instead of the vanilla thanks box
+        static readonly Dictionary<string, KeyValuePair<int, int>> donations = new Dictionary<string, KeyValuePair<int, int>>();   // npc -> (day, count), memory only
+        internal static void ResetDonations() { donations.Clear(); }
+
+        static int PlayerGold() { try { return (int)GameManager.Instance.PlayerEntity.GetGoldAmount(); } catch { return 0; } }
+
+        static List<int> DonationSumsAll()
+        {
+            var r = new List<int>();
+            List<string> l = null;
+            try { l = Web.ListOnly("DonationSums", Social.Current); } catch { }
+            if (l != null) foreach (string w in l) { int n; if (int.TryParse(w, out n) && n > 0) r.Add(n); }
+            if (r.Count == 0) r.AddRange(new[] { 10, 50, 100, 500, 1000 });
+            return r;
+        }
+
+        // Only the fixed sums the player can afford (user 2026-12-20); "an amount of my own" stays.
+        static int[] DonationSums()
+        {
+            int gold = PlayerGold();
+            var r = new List<int>();
+            foreach (int n in DonationSumsAll()) if (n <= gold) r.Add(n);
+            return r.ToArray();
+        }
+
+        static int BuildingFactionId() { try { return (int)GameManager.Instance.PlayerEnterExit.FactionID; } catch { return 0; } }
+        static int TempleRank(int factionId)
+        {
+            try { var g = GameManager.Instance.GuildManager.GetGuild(factionId); return g != null ? g.Rank : 0; } catch { return 0; }
+        }
+        static int DeityRep(int factionId)
+        {
+            try { return GameManager.Instance.PlayerEntity.FactionData.GetReputation((int)DaggerfallWorkshop.Game.Guilds.Temple.GetDivine(factionId)); } catch { return 0; }
+        }
+        static readonly string[] DonationTiers = { "Token", "Fair", "Generous", "Great" };
+
+        internal static Dictionary<string, float> DonationVars(SocialContext c, int amount, int rank, out string tier)
+        {
+            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Amount", amount }, { "Rank", rank } };
+            float scale = Mathf.Max(1f, Web.Sum("DonationScale", c, 0f, Web.NoBuiltIn, v, null, ConversationModeMain.CurTone()));
+            v["Scale"] = scale; v["Ratio"] = amount / scale;
+            int today = 0;
+            try { today = Social.Today(); } catch { }
+            KeyValuePair<int, int> kv;
+            string key = c != null && c.Npc != null ? c.Npc.Key : "?";
+            v["Donations"] = donations.TryGetValue(key, out kv) && kv.Key == today ? kv.Value : 0;
+            tier = Web.FirstWord("DonationTier", c, "Fair", null, ConversationModeMain.CurTone(), null, v) ?? "Fair";
+            int tn = Array.IndexOf(DonationTiers, tier); v["TierN"] = tn < 0 ? 1 : tn;
+            return v;
+        }
+
+        void DonateRun(DaggerfallInputMessageBox ib, int amount)
+        {
+            SocialContext c = Social.Current;
+            int tone = ConversationModeMain.CurTone();
+            int fid = BuildingFactionId(), rank = TempleRank(fid);
+            int goldBefore = PlayerGold(), repBefore = DeityRep(fid);
+            string tier;
+            Dictionary<string, float> v = DonationVars(c, amount, rank, out tier);
+            string mood = SvcMood();
+            Log("Donate: {0} gold offered, gold {1}, deity rep {2}, temple {3} rank {4}, scale {5:0}, tier {6}, mood {7}, tone {8}.", amount, goldBefore, repBefore, fid, rank, v["Scale"], tier, mood, tone);
+            // scorn: the NPC may refuse the coin (gold not taken, the amount page stays), only when a scorn line exists
+            float accept = c != null ? Web.Sum("DonationAccept", c, 0f, Web.NoBuiltIn, v, null, tone, tier) : 1f;
+            float roll = c != null ? SocialActs.Roll(c, "donate" + amount) : 0f;
+            if (accept < 1f && roll >= accept)
+            {
+                string scorn = DonationLine(c, "Scorn", null, mood, amount);
+                if (!string.IsNullOrEmpty(scorn))
+                {
+                    Log("Donate: scorned (accept {0:0.00}, roll {1:0.00}); gold not taken.", accept, roll);
+                    ConversationLayout lay0 = CurrentLayout();
+                    if (lay0 != null) { lay0.ClearResponseRows(); }
+                    SayLines(SplitSpeech(scorn), () => { ConversationLayout l2 = CurrentLayout(); if (l2 != null) OpenFollowUp(l2); });
+                    return;
+                }
+            }
+            // the game's own handler: gold, the reputation roll, the thanks box
+            string thanks = DonationLine(c, "Thanks", tier, mood, amount);
+            // v0.74.0 system 7 (moment B): another donation may recall the earlier ones (read before this one is recorded)
+            try { int am; ConversationModeMain.Disposition(out am); string again = LongMemory.AgainLine(c, "Donated", false, am); if (!string.IsNullOrEmpty(again) && !string.IsNullOrEmpty(thanks)) thanks = thanks + " " + again; } catch { }
+            donateLine = thanks;
+            try { ib.TextBox.Text = amount.ToString(); ib.textBox_OnAcceptUserInputHandler(ib.TextBox, amount.ToString()); }
+            catch (Exception ex) { Debug.LogWarning(LogTag + "Donate: the game's handler failed: " + ex.Message); donateLine = null; return; }
+            int paid = goldBefore - PlayerGold(), repAfter = DeityRep(fid);
+            Log("Donate: handler done, gold paid {0}, deity rep {1} -> {2}.", paid, repBefore, repAfter);
+            if (paid <= 0) { donateLine = null; return; }   // too generous or nothing taken: the game's own box speaks
+            if (repAfter > repBefore && !string.IsNullOrEmpty(donateLine))
+            {
+                string up = DonationLine(c, "RepUp", null, mood, amount);
+                if (!string.IsNullOrEmpty(up)) donateLine = donateLine + " " + up;
+            }
+            else if (repAfter > repBefore && string.IsNullOrEmpty(donateLine)) { }
+            ConversationLayout.Meta("Donated " + paid + " gold", ConversationLayout.MetaGold);
+            donationFrags = null;
+            try
+            {
+                string key = c != null && c.Npc != null ? c.Npc.Key : "?";
+                int today = Social.Today(); KeyValuePair<int, int> kv;
+                int n = donations.TryGetValue(key, out kv) && kv.Key == today ? kv.Value : 0;
+                donations[key] = new KeyValuePair<int, int>(today, n + 1);
+                if (c != null) NpcDisposition.Change(c, "Donation", (int)v["TierN"], "donated " + paid + " gold", v);
+            }
+            catch (Exception ex) { Debug.LogWarning(LogTag + "Donate: opinion/memory failed: " + ex.Message); }
+        }
+
+        // NPC line for a donation: [Service:Donate:<Part>(:<Tier>):<Mood>] and the mood-less variant sections (Arch, Deity, ...).
+        static string DonationLine(SocialContext c, string part, string tier, string mood, int gold)
+        {
+            if (c == null) return null;
+            string baseKey = "Service:Donate:" + part + (tier != null ? ":" + tier : "");
+            var keys = new List<string> { baseKey + ":" + mood, baseKey };
+            ContextualResponses.Ev e = SvcEv();
+            string s;
+            // v0.68.11: every giver is a priest, so the deity step would always win; it is used on [Sum:DonationDeityChance] only.
+            EyesUpHere.SkipDeity = UnityEngine.Random.value >= Web.Sum("DonationDeityChance", c, 0f, 0.3f);
+            try { s = ContextualResponses.FindKeys(c, keys, null); } finally { EyesUpHere.SkipDeity = false; }
+            return string.IsNullOrEmpty(s) || e == null ? null : ContextualResponses.Fill(e, s, ConversationModeMain.CurTone(), gold);
         }
     }
 }

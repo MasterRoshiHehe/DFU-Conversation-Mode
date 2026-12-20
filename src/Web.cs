@@ -84,8 +84,10 @@ namespace ConversationMode
         public static bool Has(string kind, string name) { return tables.ContainsKey(kind + ":" + name); }
 
         // ---------------- Loading ----------------
+        public static int LoadCount;   // v0.74.0: bumps on every Web.txt load (caches keyed to it)
         public static void Load(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
+            LoadCount++;
             tables.Clear(); variantChance = -1f;
             groups.Clear();
             Expr.Unknown.Clear();
@@ -98,7 +100,7 @@ namespace ConversationMode
             {
                 uint h = 2166136261;
                 foreach (char ch in text) { h ^= ch; h *= 16777619; }
-                Stamp = typeof(Web).Assembly.GetName().Version + "|" + mod.ModInfo.ModVersion + "|" + h.ToString("x8");
+                Stamp = typeof(Web).Assembly.GetName().Version + "|" + (mod != null && mod.ModInfo != null ? mod.ModInfo.ModVersion : "loose") + "|" + h.ToString("x8");
             }
             WebSelfTest.Hook();
             Table t = null;
@@ -213,11 +215,13 @@ namespace ConversationMode
             "used", "tried", "pathetic", "offended", "throwout", "silent",   // v0.46.1
             "townsize",   // v0.53.0
             "npctag",     // v0.54.0
+            "age",        // v0.65.0
+            "trustband", "tagband",   // v0.71.0 / v0.72.0
         };
         static readonly HashSet<string> KnownNumbers = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "STR", "INT", "WIL", "AGI", "END", "PER", "SPD", "LUC", "LEVEL", "GOLD", "FATIGUE", "HEALTH", "DISPOSITION", "OPINION",
-            "SEVERITY", "BUSTED", "DISMISSED", "ARMOR", "TIMESMET", "FEAR", "CLASSRESPECT", "RANK", "TRIES",
+            "SEVERITY", "BUSTED", "DISMISSED", "ARMOR", "TIMESMET", "BUILDINGQUALITY", "SERVICES", "TRUST", "FACTIONREP", "TAGNUDGE", "VAMPIRECLUE", "BONDED", "MEMGOOD", "MEMGRUDGE", "GRUDGEFORGIVE", "WITNESSBAD", "WITNESSGOOD", "AREAGOSSIP", "AREAREP", "FEAR", "CLASSRESPECT", "RANK", "TRIES",
             // v0.42.0
             "BESTWEAPON", "BESTFIGHT", "BESTMAGIC", "BESTRANK", "ETIQUETTEMOD", "STREETWISEMOD", "APOLOGYTRIES", "SMOOTHTRIES",
             // v0.46.0
@@ -233,7 +237,7 @@ namespace ConversationMode
         };
         public static bool KnownNumber(string s)
         {
-            return KnownNumbers.Contains(s) || s.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("Sum:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("In:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TownAct:", StringComparison.OrdinalIgnoreCase) || IsSkill(s);
+            return KnownNumbers.Contains(s) || s.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("Sum:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("In:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TownAct:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("Tag:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TagTrue:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("NpcEvents:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TownEvents:", StringComparison.OrdinalIgnoreCase) || IsSkill(s);
         }
 
         public static Cnd Parse(string s)
@@ -352,6 +356,14 @@ namespace ConversationMode
                 case "children": return c != null && c.InChain(514);
                 case "townsize": return Same(TownTalk.Size(c), arg);   // v0.53.0 town talk groundwork
                 case "npctag": return c != null && c.HasTag(arg);   // v0.54.0 our NPCFR JSON "NpcTags"
+                case "trustband": return c != null && Same(NpcTrust.Band(c, x.Tone), arg);   // v0.71.0 system 3
+                case "tagband":   // v0.72.0 system 4: TagBand:<Tag>:<Band>, the band of the score this NPC heard
+                {
+                    int cut = arg != null ? arg.IndexOf(':') : -1;
+                    if (c == null || cut <= 0) return false;
+                    return Same(PlayerTags.Band(c, PlayerTags.HeardBy(c, PlayerTags.Index(arg.Substring(0, cut)))), arg.Substring(cut + 1));
+                }
+                case "age": return c != null && Same(NpcAge.Stage(c), arg);   // v0.65.0 life stage (Child/Young/Adult/Mature/Elderly)
                 case "npcarch":
                 {
                     NpcArch a = Archetypes.For(c);
@@ -457,7 +469,29 @@ namespace ConversationMode
                 // that it is about something earlier today ([Refused:Earlier] brush-off)
                 case "TALKCAUSE": return c != null && c.Npc != null && (c.Npc.Busted > c.BustedAtOpen || c.Npc.Dismissed > c.DismissedAtOpen || NpcDisposition.NetToday(c.Npc.Key) < c.NetAtOpen) ? 1f : 0f;
                 case "EARLIERSAID": return ContextualResponses.EarlierSaid ? 1f : 0f;
+                case "AGEYEARS": return c != null ? NpcAge.Years(c) : 0f;   // v0.65.0 race-scaled years (seeded)
                 case "TIMESMET": return c != null && c.Npc != null ? c.Npc.TimesMet : 0;
+                case "BUILDINGQUALITY":   // v0.70.0: the building's quality (1..20, 0 outside), as the game shows it on shop signs
+                    try { var pee = GameManager.Instance.PlayerEnterExit; return pee != null && pee.IsPlayerInsideBuilding ? pee.BuildingDiscoveryData.quality : 0; } catch { return 0; }
+                case "SERVICES": return ConversationModeMain.CurrentServices.Count;
+                case "BONDED": return c != null && LongMemory.Bonded(c.Npc) ? 1 : 0;    // v0.74.0 system 7
+                case "AREAGOSSIP": return AreaOpinion.Number(c, true);   // v0.76.1 system 9 (hidden)
+                case "AREAREP": return AreaOpinion.Number(c, false);
+                case "WITNESSBAD": return Witness.Sum(c, -1);    // v0.76.0 system 8: severity of bad acts it saw (window)
+                case "WITNESSGOOD": return Witness.Sum(c, 1);
+                case "MEMGOOD": return c != null ? LongMemory.Sum(c.Npc, 1) : 0;         // strength of good key memories
+                case "MEMGRUDGE": return c != null ? LongMemory.Sum(c.Npc, -1) : 0;      // strength of grudge key memories
+                case "GRUDGEFORGIVE": return c != null && c.Npc != null ? LongMemory.Forgive(c.Npc) : 0;   // >= 1 = forgiven
+                case "TRUST": return NpcTrust.Score(c, x.Tone);         // v0.71.0 system 3 ([Sum:Trust])
+                case "FACTIONREP": return NpcTrust.FactionRep(c);       // v0.71.0 rep with the NPC's own faction
+                case "VAMPIRECLUE":   // v0.73.0: revealed-record clue level about this NPC being a vampire (fact "VampireClue"; nothing sets it yet)
+                {
+                    if (c == null || c.Npc == null) return 0f;
+                    var vf = AboutTalk.FactsByKey(c.Npc.Key, false);
+                    string vs; float vc;
+                    return vf != null && vf.TryGetValue("VampireClue", out vs) && float.TryParse(vs, NumberStyles.Float, CultureInfo.InvariantCulture, out vc) ? vc : 0f;
+                }
+                case "TAGNUDGE": return PlayerTags.Nudge(c);            // v0.72.0 system 4 (capped disposition nudge from heard tags)   // v0.70.0: service rows this NPC offers right now
                 case "SEVERITY": return x.E != null ? x.E.Severity : 0;
                 case "TRIES": return x.E != null ? x.E.ApologyTries + x.E.SmoothTries : 0;
                 case "FEAR": return c != null ? FactionFeelings.Fear(c.Tm) : 0f;
@@ -506,6 +540,14 @@ namespace ConversationMode
                 }
                 finally { depth--; }
             }
+            if (lhs.StartsWith("NpcEvents:", StringComparison.OrdinalIgnoreCase))   // v0.69.0: stored events of one kind for this NPC
+                return c != null && c.Npc != null ? Events.CountNpc(c.Npc.Key, lhs.Substring(10).Trim(), 0) : 0f;
+            if (lhs.StartsWith("TownEvents:", StringComparison.OrdinalIgnoreCase))   // v0.69.0: stored events of one kind in this town
+                return Events.CountTown(TownTalk.TownKey(), lhs.Substring(11).Trim());
+            if (lhs.StartsWith("TagTrue:", StringComparison.OrdinalIgnoreCase))   // v0.72.0: the player's true tag score (global)
+                return PlayerTags.True(PlayerTags.Index(lhs.Substring(8).Trim()));
+            if (lhs.StartsWith("Tag:", StringComparison.OrdinalIgnoreCase))   // v0.72.0: the tag score this NPC has heard
+                return PlayerTags.HeardBy(c, PlayerTags.Index(lhs.Substring(4).Trim()));
             if (lhs.StartsWith("TownAct:", StringComparison.OrdinalIgnoreCase))   // v0.53.0: weight of one act in town gossip
                 return TownTalk.Act(c, lhs.Substring(8).Trim());
             if (lhs.StartsWith("In:", StringComparison.OrdinalIgnoreCase))   // v0.42.4: Disposition.PlayerIn keys
@@ -568,6 +610,12 @@ namespace ConversationMode
         public static bool Is(string name, SocialContext c, ContextualResponses.Ev e, string choice = null)
         {
             return e == null && choice == null ? Is(name, c) : Is(name, c, new Ctx { C = c, E = e, Tone = -1, Choice = choice });
+        }
+
+        // v0.67.23 (tone audit): a group evaluated with the live tone, so Tone: rows (also inside the [Sum:] tables it reads) can fire.
+        public static bool IsTone(string name, SocialContext c, int tone)
+        {
+            return Is(name, c, new Ctx { C = c, E = null, Tone = tone, Choice = null });
         }
 
         public static bool Is(string name, SocialContext c, bool builtIn, ContextualResponses.Ev e = null, string choice = null)
@@ -842,8 +890,25 @@ namespace ConversationMode
             int n; TestSeen.TryGetValue(what, out n); TestSeen[what] = n + 1;
         }
 
+        // v0.77.1 (CM Auto Test run 1: 692,687 "mismatches" in 24 rules): since v0.48.0 every compared rule is Web.txt
+        // only. Rules added after that pass a FALLBACK (used when the table is missing), not an old built-in answer, so a
+        // difference there is not an error. Only these legacy rules (old C# value kept as parity) and every [Group:]
+        // check (child guards) still count as mismatches; the rest is counted apart as TestFallback.
+        static readonly HashSet<string> ParityRules = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Sum:CourtRep", "Sum:EscalateChance", "Sum:FailCost", "Sum:GlanceScore", "Sum:MakeUp", "Sum:NoticeAgain",
+            "Sum:PatheticAnger", "Sum:PatheticAt", "Sum:PatheticEnd", "Sum:SocialMind", "Sum:TasteRemarkChance", "Sum:TasteThreshold", "Sum:LieSpot",
+        };
+        public static readonly Dictionary<string, int> TestFallback = new Dictionary<string, int>();
+        static bool IsParity(string what) { return what.StartsWith("Group:", StringComparison.Ordinal) || ParityRules.Contains(what); }
+
         static void Mismatch(string what, SocialContext c, string web, string builtIn)
         {
+            if (!IsParity(what))
+            {
+                if (Testing) { int f; TestFallback.TryGetValue(what, out f); TestFallback[what] = f + 1; }
+                return;
+            }
             if (Testing)
             {
                 int n; TestBad.TryGetValue(what, out n); TestBad[what] = n + 1;
@@ -940,6 +1005,7 @@ namespace ConversationMode
                     List<string> tags = c.Main != null ? c.Main.LowerTagVariants() : null;
                     if (tags == null) tags = new List<string>();
                     sb.Append("NPC disposition ").Append(c.Disposition).Append("; ");
+                    try { sb.Append(PlayerTags.Describe(c)).Append("; trust ").Append(NpcTrust.Score(c, -1).ToString("0")).Append(" ").Append(NpcTrust.Band(c, -1)).Append("; "); } catch { }   // v0.72.0 hidden values, tester log only
                     if (c.Npc != null) sb.AppendFormat("opinion {0}, met {1}, busted {2}, dismissed {3}; ", c.Npc.Opinion, c.Npc.TimesMet, c.Npc.Busted, c.Npc.Dismissed);
                     if (tags.Count > 0) sb.Append("tags ").Append(string.Join(", ", tags.ToArray()));
                 }

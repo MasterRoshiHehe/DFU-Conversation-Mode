@@ -24,12 +24,23 @@ namespace ConversationMode
 
         internal static Texture WindowPortraitTex(DaggerfallTalkWindow w) { return WindowPortrait(w); }
 
+        // v0.69.5 (tester Atlas, 12/12 Lower clicks fell back to Upper): Dynamic Portraits renames loose-PNG frames to
+        // "DynamicPortrait_Cached", so tex.name never holds "_Low". The real frame name comes from DP's FrameName(Texture)
+        // (bundle frames keep their names; fallback tex.name). Every portrait name check goes through here.
+        public static string PortraitName(Texture tex)
+        {
+            if (tex == null) return null;
+            string n = null;
+            try { n = MouthOverlay.FrameName(tex); } catch { }
+            return string.IsNullOrEmpty(n) ? tex.name : n;
+        }
+
         // v0.44.1: true when the talk window shows a _Low portrait texture (the NPC really has a Lower portrait).
         public static bool LowerTextureShown()
         {
             if (Instance == null || Instance.activeWindow == null) return false;
-            Texture t = WindowPortrait(Instance.activeWindow);
-            return t != null && !string.IsNullOrEmpty(t.name) && t.name.IndexOf("_Low", StringComparison.OrdinalIgnoreCase) >= 0;
+            string n = PortraitName(WindowPortrait(Instance.activeWindow));
+            return !string.IsNullOrEmpty(n) && n.IndexOf("_Low", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         static Texture WindowPortrait(DaggerfallTalkWindow w)
@@ -50,6 +61,16 @@ namespace ConversationMode
         static readonly System.Collections.Generic.Dictionary<int, float> opaqueCache = new System.Collections.Generic.Dictionary<int, float>();
         static readonly System.Collections.Generic.Dictionary<int, KeyValuePairRt> opaquePending = new System.Collections.Generic.Dictionary<int, KeyValuePairRt>();
         struct KeyValuePairRt { public RenderTexture rt; public UnityEngine.Rendering.AsyncGPUReadbackRequest req; }
+
+        // v0.60.9 (audit): pending readbacks of textures that were never asked about again kept their temporary
+        // RenderTexture forever. Finished ones are released at every conversation start.
+        internal static void SweepOpaqueReadbacks()
+        {
+            if (opaquePending.Count == 0) return;
+            var done = new System.Collections.Generic.List<int>();
+            foreach (var kv in opaquePending) if (kv.Value.req.done) done.Add(kv.Key);
+            foreach (int id in done) { KeyValuePairRt p = opaquePending[id]; opaquePending.Remove(id); if (p.rt != null) RenderTexture.ReleaseTemporary(p.rt); }
+        }
 
         static float OpaqueShare(Texture tex)
         {
@@ -98,7 +119,7 @@ namespace ConversationMode
         // 0 ok, 1 no visible portrait, 2 vanilla face on a replaced NPC, 3 Lower asked but no _Low texture
         int PortraitProblem(Texture tex, out string name, out float opaque, out bool hasSpot, out bool lower)
         {
-            name = tex != null ? tex.name ?? "" : "";
+            name = tex != null ? PortraitName(tex) ?? "" : "";
             hasSpot = false;
             try
             {

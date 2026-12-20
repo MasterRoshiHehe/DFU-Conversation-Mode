@@ -1,0 +1,3547 @@
+# ServiceDoneLines.txt - CM 0.62.x, writer batch 2026-12-19. The service NPC remarks after a service window (opened from the conversation) closes.
+# Keys: [Service:Done:<Kind>:<Outcome>:<Mood>] and [Service:Done:<Outcome>:<Mood>] (+ :Tone:<T> on a ToneReplyChance roll), each with the usual variants.
+# Outcomes: Nothing, Little, Spend, BigSpend (player paid), Sale, BigSale (player got gold), Swap, Banked. Tokens: %gold ("N gold"), %address.
+# NPC lines only: no props, no places, no item names, no player names. Children are benign.
+
+# ===== Generic, by outcome and mood =====
+[Service:Done:Nothing:Angry]
+You wasted my time for nothing.
+All that, and you did nothing. Typical.
+Nothing? Then why bother me?
+You looked and left me nothing. Wonderful.
+My time isn't free, you know.
+
+[Service:Done:Nothing:Neutral]
+Nothing, then? Fair enough.
+Changed your mind? That's all right.
+Nothing caught your eye, I take it.
+Another time, perhaps.
+No harm in looking.
+
+[Service:Done:Nothing:Happy]
+Nothing today? No matter. Come back any time.
+Just looking? That's fine by me.
+Not today, then. The offer stands.
+No worries. Another day, perhaps.
+Nothing at all? Ha, maybe next time.
+
+[Service:Done:Little:Angry]
+%gold. Hardly worth the trouble.
+That's it? %gold?
+A pittance, but fine.
+%gold. I've had bigger days.
+Small business. Barely business.
+
+[Service:Done:Little:Neutral]
+%gold. Thank you.
+A small job, but a job.
+%gold, all settled.
+That's done, then. %gold.
+Small, but every coin counts.
+
+[Service:Done:Little:Happy]
+%gold. Thank you kindly.
+A little business is still business. Thank you!
+%gold, and a pleasure.
+Small jobs keep me going. Thanks.
+Thank you, %address. Every coin helps.
+
+[Service:Done:Spend:Angry]
+%gold. Fine. We're square.
+There. %gold, and we're done.
+%gold. Don't expect a smile.
+Paid in full. %gold.
+%gold. I'll take it.
+
+[Service:Done:Spend:Neutral]
+%gold. A fair bit of business.
+That came to %gold. Thank you.
+A good amount of work. %gold.
+%gold, settled. Thank you.
+Good business today. %gold.
+
+[Service:Done:Spend:Happy]
+%gold! That's a good day's business.
+Thank you! %gold is nothing to sneer at.
+A fine bit of business, %address.
+%gold. You're welcome back any time.
+That helps a great deal. Thank you!
+
+[Service:Done:BigSpend:Angry]
+%gold. Even you can't sour that.
+%gold. I'll forgive a great deal for that.
+Hmph. %gold. That's real coin.
+Fine. %gold makes up for a lot.
+%gold. I'll stop complaining. For now.
+
+[Service:Done:BigSpend:Neutral]
+%gold. That's a great deal of business.
+%gold. You've made my week.
+That's a large sum. Thank you.
+%gold. I don't see that every day.
+A big order. %gold. Much appreciated.
+
+[Service:Done:BigSpend:Happy]
+%gold! You've made my month!
+By the gods, %gold! Thank you!
+%gold! Come back whenever you like.
+That's a fortune's worth of business. Thank you!
+%gold! I'll remember you, %address.
+
+[Service:Done:Sale:Angry]
+There's your %gold. Don't haggle next time.
+%gold. Fine. Now we're done.
+Take your %gold.
+%gold. I hope it was worth my trouble.
+Here. %gold.
+
+[Service:Done:Sale:Neutral]
+%gold for your goods. A fair trade.
+There's your %gold.
+%gold. Pleasure doing business.
+Done. %gold for you.
+A fair price. %gold.
+
+[Service:Done:Sale:Happy]
+%gold for you! Good goods, too.
+There you are, %gold. Bring more like that.
+%gold, and I'm happy with the deal.
+Good trading! %gold.
+A fine haul. Here's your %gold.
+
+[Service:Done:BigSale:Angry]
+%gold. You've nearly emptied my purse.
+%gold! Don't come back too soon.
+That's %gold out of my pocket.
+Hmph. %gold. You drive a hard bargain.
+%gold. That's a lot of coin to hand you.
+
+[Service:Done:BigSale:Neutral]
+%gold. That's a big sale.
+%gold for all that. Quite a haul.
+That's a lot of goods. %gold.
+%gold. You've done well.
+A large trade. %gold.
+
+[Service:Done:BigSale:Happy]
+%gold! Quite the haul you brought!
+%gold. You've done very well today!
+Ha! %gold. Bring more like that.
+A big trade, and a good one. %gold.
+%gold! You'll be rich at this rate.
+
+[Service:Done:Swap:Angry]
+A swap. Fine.
+Even trade. We're done.
+No coin, just goods. All right.
+Fine. Even.
+There. Square.
+
+[Service:Done:Swap:Neutral]
+An even trade.
+A fair swap.
+Goods for goods. All settled.
+Even, then.
+Traded and done.
+
+[Service:Done:Swap:Happy]
+A good swap!
+Even trade, and a fair one.
+Nice trading with you.
+Goods for goods. Lovely.
+A fair swap. Thank you!
+
+[Service:Done:Banked:Angry]
+Your account's handled. Done.
+There. Your money's seen to.
+Done. Don't make a habit of it.
+Settled. Your coin's in order.
+Fine. That's handled.
+
+[Service:Done:Banked:Neutral]
+Your account is in order.
+All handled. Your coin is safe.
+Done. Your business is settled.
+Your account's been seen to.
+All in order.
+
+[Service:Done:Banked:Happy]
+Your coin's safe with us!
+All settled. A pleasure.
+Your account's in good hands.
+Done! Come back any time.
+Everything's in order, %address.
+
+# ===== Tone of the conversation =====
+[Service:Done:Nothing:Angry:Tone:Polite]
+You wasted my time for nothing. Polite, at least.
+All that, and you did nothing. Typical. Your manners, at least, were fine.
+Nothing? Then why bother me? I'll grant you were courteous.
+
+[Service:Done:Nothing:Angry:Tone:Normal]
+You wasted my time for nothing. That's that.
+All that, and you did nothing. Typical. We're square.
+Nothing? Then why bother me? Done.
+
+[Service:Done:Nothing:Angry:Tone:Blunt]
+You wasted my time for nothing. And mind your tongue next time.
+All that, and you did nothing. Typical. You could try being civil.
+Nothing? Then why bother me? Next time, try some manners.
+
+[Service:Done:Nothing:Neutral:Tone:Polite]
+Nothing, then? Fair enough. Thank you for your courtesy.
+Changed your mind? That's all right. And thank you for being so polite.
+Nothing caught your eye, I take it. Kindly done, too.
+
+[Service:Done:Nothing:Neutral:Tone:Normal]
+Nothing, then? Fair enough. All right.
+Changed your mind? That's all right. Good.
+Nothing caught your eye, I take it. That's that.
+
+[Service:Done:Nothing:Neutral:Tone:Blunt]
+Nothing, then? Fair enough. You could be a bit friendlier.
+Changed your mind? That's all right. Short and sharp, as usual.
+Nothing caught your eye, I take it. No pleasantries, I see.
+
+[Service:Done:Nothing:Happy:Tone:Polite]
+Nothing today? No matter. Come back any time. And such lovely manners!
+Just looking? That's fine by me. It's a joy serving someone so courteous.
+Not today, then. The offer stands. Thank you for being so kind about it.
+
+[Service:Done:Nothing:Happy:Tone:Normal]
+Nothing today? No matter. Come back any time. Take care.
+Just looking? That's fine by me. See you around.
+Not today, then. The offer stands. All the best.
+
+[Service:Done:Nothing:Happy:Tone:Blunt]
+Nothing today? No matter. Come back any time. Blunt, but I like you.
+Just looking? That's fine by me. No fuss. I like that.
+Not today, then. The offer stands. Straight to it. Fair enough.
+
+[Service:Done:Little:Angry:Tone:Polite]
+%gold. Hardly worth the trouble. Polite, at least.
+That's it? %gold? Your manners, at least, were fine.
+A pittance, but fine. I'll grant you were courteous.
+
+[Service:Done:Little:Angry:Tone:Normal]
+%gold. Hardly worth the trouble. That's that.
+That's it? %gold? We're square.
+A pittance, but fine. Done.
+
+[Service:Done:Little:Angry:Tone:Blunt]
+%gold. Hardly worth the trouble. And mind your tongue next time.
+That's it? %gold? You could try being civil.
+A pittance, but fine. Next time, try some manners.
+
+[Service:Done:Little:Neutral:Tone:Polite]
+%gold. Thank you. Thank you for your courtesy.
+A small job, but a job. And thank you for being so polite.
+%gold, all settled. Kindly done, too.
+
+[Service:Done:Little:Neutral:Tone:Normal]
+%gold. Thank you. All right.
+A small job, but a job. Good.
+%gold, all settled. That's that.
+
+[Service:Done:Little:Neutral:Tone:Blunt]
+%gold. Thank you. You could be a bit friendlier.
+A small job, but a job. Short and sharp, as usual.
+%gold, all settled. No pleasantries, I see.
+
+[Service:Done:Little:Happy:Tone:Polite]
+%gold. Thank you kindly. And such lovely manners!
+A little business is still business. Thank you! It's a joy serving someone so courteous.
+%gold, and a pleasure. Thank you for being so kind about it.
+
+[Service:Done:Little:Happy:Tone:Normal]
+%gold. Thank you kindly. Take care.
+A little business is still business. Thank you! See you around.
+%gold, and a pleasure. All the best.
+
+[Service:Done:Little:Happy:Tone:Blunt]
+%gold. Thank you kindly. Blunt, but I like you.
+A little business is still business. Thank you! No fuss. I like that.
+%gold, and a pleasure. Straight to it. Fair enough.
+
+[Service:Done:Spend:Angry:Tone:Polite]
+%gold. Fine. We're square. Polite, at least.
+There. %gold, and we're done. Your manners, at least, were fine.
+%gold. Don't expect a smile. I'll grant you were courteous.
+
+[Service:Done:Spend:Angry:Tone:Normal]
+%gold. Fine. We're square. That's that.
+There. %gold, and we're done. We're square.
+%gold. Don't expect a smile. Done.
+
+[Service:Done:Spend:Angry:Tone:Blunt]
+%gold. Fine. We're square. And mind your tongue next time.
+There. %gold, and we're done. You could try being civil.
+%gold. Don't expect a smile. Next time, try some manners.
+
+[Service:Done:Spend:Neutral:Tone:Polite]
+%gold. A fair bit of business. Thank you for your courtesy.
+That came to %gold. Thank you. And thank you for being so polite.
+A good amount of work. %gold. Kindly done, too.
+
+[Service:Done:Spend:Neutral:Tone:Normal]
+%gold. A fair bit of business. All right.
+That came to %gold. Thank you. Good.
+A good amount of work. %gold. That's that.
+
+[Service:Done:Spend:Neutral:Tone:Blunt]
+%gold. A fair bit of business. You could be a bit friendlier.
+That came to %gold. Thank you. Short and sharp, as usual.
+A good amount of work. %gold. No pleasantries, I see.
+
+[Service:Done:Spend:Happy:Tone:Polite]
+%gold! That's a good day's business. And such lovely manners!
+Thank you! %gold is nothing to sneer at. It's a joy serving someone so courteous.
+A fine bit of business, %address. Thank you for being so kind about it.
+
+[Service:Done:Spend:Happy:Tone:Normal]
+%gold! That's a good day's business. Take care.
+Thank you! %gold is nothing to sneer at. See you around.
+A fine bit of business, %address. All the best.
+
+[Service:Done:Spend:Happy:Tone:Blunt]
+%gold! That's a good day's business. Blunt, but I like you.
+Thank you! %gold is nothing to sneer at. No fuss. I like that.
+A fine bit of business, %address. Straight to it. Fair enough.
+
+[Service:Done:BigSpend:Angry:Tone:Polite]
+%gold. Even you can't sour that. Polite, at least.
+%gold. I'll forgive a great deal for that. Your manners, at least, were fine.
+Hmph. %gold. That's real coin. I'll grant you were courteous.
+
+[Service:Done:BigSpend:Angry:Tone:Normal]
+%gold. Even you can't sour that. That's that.
+%gold. I'll forgive a great deal for that. We're square.
+Hmph. %gold. That's real coin. Done.
+
+[Service:Done:BigSpend:Angry:Tone:Blunt]
+%gold. Even you can't sour that. And mind your tongue next time.
+%gold. I'll forgive a great deal for that. You could try being civil.
+Hmph. %gold. That's real coin. Next time, try some manners.
+
+[Service:Done:BigSpend:Neutral:Tone:Polite]
+%gold. That's a great deal of business. Thank you for your courtesy.
+%gold. You've made my week. And thank you for being so polite.
+That's a large sum. Thank you. Kindly done, too.
+
+[Service:Done:BigSpend:Neutral:Tone:Normal]
+%gold. That's a great deal of business. All right.
+%gold. You've made my week. Good.
+That's a large sum. Thank you. That's that.
+
+[Service:Done:BigSpend:Neutral:Tone:Blunt]
+%gold. That's a great deal of business. You could be a bit friendlier.
+%gold. You've made my week. Short and sharp, as usual.
+That's a large sum. Thank you. No pleasantries, I see.
+
+[Service:Done:BigSpend:Happy:Tone:Polite]
+%gold! You've made my month! And such lovely manners!
+By the gods, %gold! Thank you! It's a joy serving someone so courteous.
+%gold! Come back whenever you like. Thank you for being so kind about it.
+
+[Service:Done:BigSpend:Happy:Tone:Normal]
+%gold! You've made my month! Take care.
+By the gods, %gold! Thank you! See you around.
+%gold! Come back whenever you like. All the best.
+
+[Service:Done:BigSpend:Happy:Tone:Blunt]
+%gold! You've made my month! Blunt, but I like you.
+By the gods, %gold! Thank you! No fuss. I like that.
+%gold! Come back whenever you like. Straight to it. Fair enough.
+
+[Service:Done:Sale:Angry:Tone:Polite]
+There's your %gold. Don't haggle next time. Polite, at least.
+%gold. Fine. Now we're done. Your manners, at least, were fine.
+Take your %gold. I'll grant you were courteous.
+
+[Service:Done:Sale:Angry:Tone:Normal]
+There's your %gold. Don't haggle next time. That's that.
+%gold. Fine. Now we're done. We're square.
+Take your %gold. Done.
+
+[Service:Done:Sale:Angry:Tone:Blunt]
+There's your %gold. Don't haggle next time. And mind your tongue next time.
+%gold. Fine. Now we're done. You could try being civil.
+Take your %gold. Next time, try some manners.
+
+[Service:Done:Sale:Neutral:Tone:Polite]
+%gold for your goods. A fair trade. Thank you for your courtesy.
+There's your %gold. And thank you for being so polite.
+%gold. Pleasure doing business. Kindly done, too.
+
+[Service:Done:Sale:Neutral:Tone:Normal]
+%gold for your goods. A fair trade. All right.
+There's your %gold. Good.
+%gold. Pleasure doing business. That's that.
+
+[Service:Done:Sale:Neutral:Tone:Blunt]
+%gold for your goods. A fair trade. You could be a bit friendlier.
+There's your %gold. Short and sharp, as usual.
+%gold. Pleasure doing business. No pleasantries, I see.
+
+[Service:Done:Sale:Happy:Tone:Polite]
+%gold for you! Good goods, too. And such lovely manners!
+There you are, %gold. Bring more like that. It's a joy serving someone so courteous.
+%gold, and I'm happy with the deal. Thank you for being so kind about it.
+
+[Service:Done:Sale:Happy:Tone:Normal]
+%gold for you! Good goods, too. Take care.
+There you are, %gold. Bring more like that. See you around.
+%gold, and I'm happy with the deal. All the best.
+
+[Service:Done:Sale:Happy:Tone:Blunt]
+%gold for you! Good goods, too. Blunt, but I like you.
+There you are, %gold. Bring more like that. No fuss. I like that.
+%gold, and I'm happy with the deal. Straight to it. Fair enough.
+
+[Service:Done:BigSale:Angry:Tone:Polite]
+%gold. You've nearly emptied my purse. Polite, at least.
+%gold! Don't come back too soon. Your manners, at least, were fine.
+That's %gold out of my pocket. I'll grant you were courteous.
+
+[Service:Done:BigSale:Angry:Tone:Normal]
+%gold. You've nearly emptied my purse. That's that.
+%gold! Don't come back too soon. We're square.
+That's %gold out of my pocket. Done.
+
+[Service:Done:BigSale:Angry:Tone:Blunt]
+%gold. You've nearly emptied my purse. And mind your tongue next time.
+%gold! Don't come back too soon. You could try being civil.
+That's %gold out of my pocket. Next time, try some manners.
+
+[Service:Done:BigSale:Neutral:Tone:Polite]
+%gold. That's a big sale. Thank you for your courtesy.
+%gold for all that. Quite a haul. And thank you for being so polite.
+That's a lot of goods. %gold. Kindly done, too.
+
+[Service:Done:BigSale:Neutral:Tone:Normal]
+%gold. That's a big sale. All right.
+%gold for all that. Quite a haul. Good.
+That's a lot of goods. %gold. That's that.
+
+[Service:Done:BigSale:Neutral:Tone:Blunt]
+%gold. That's a big sale. You could be a bit friendlier.
+%gold for all that. Quite a haul. Short and sharp, as usual.
+That's a lot of goods. %gold. No pleasantries, I see.
+
+[Service:Done:BigSale:Happy:Tone:Polite]
+%gold! Quite the haul you brought! And such lovely manners!
+%gold. You've done very well today! It's a joy serving someone so courteous.
+Ha! %gold. Bring more like that. Thank you for being so kind about it.
+
+[Service:Done:BigSale:Happy:Tone:Normal]
+%gold! Quite the haul you brought! Take care.
+%gold. You've done very well today! See you around.
+Ha! %gold. Bring more like that. All the best.
+
+[Service:Done:BigSale:Happy:Tone:Blunt]
+%gold! Quite the haul you brought! Blunt, but I like you.
+%gold. You've done very well today! No fuss. I like that.
+Ha! %gold. Bring more like that. Straight to it. Fair enough.
+
+[Service:Done:Swap:Angry:Tone:Polite]
+A swap. Fine. Polite, at least.
+Even trade. We're done. Your manners, at least, were fine.
+No coin, just goods. All right. I'll grant you were courteous.
+
+[Service:Done:Swap:Angry:Tone:Normal]
+A swap. Fine. That's that.
+Even trade. We're done. We're square.
+No coin, just goods. All right. Done.
+
+[Service:Done:Swap:Angry:Tone:Blunt]
+A swap. Fine. And mind your tongue next time.
+Even trade. We're done. You could try being civil.
+No coin, just goods. All right. Next time, try some manners.
+
+[Service:Done:Swap:Neutral:Tone:Polite]
+An even trade. Thank you for your courtesy.
+A fair swap. And thank you for being so polite.
+Goods for goods. All settled. Kindly done, too.
+
+[Service:Done:Swap:Neutral:Tone:Normal]
+An even trade. All right.
+A fair swap. Good.
+Goods for goods. All settled. That's that.
+
+[Service:Done:Swap:Neutral:Tone:Blunt]
+An even trade. You could be a bit friendlier.
+A fair swap. Short and sharp, as usual.
+Goods for goods. All settled. No pleasantries, I see.
+
+[Service:Done:Swap:Happy:Tone:Polite]
+A good swap! And such lovely manners!
+Even trade, and a fair one. It's a joy serving someone so courteous.
+Nice trading with you. Thank you for being so kind about it.
+
+[Service:Done:Swap:Happy:Tone:Normal]
+A good swap! Take care.
+Even trade, and a fair one. See you around.
+Nice trading with you. All the best.
+
+[Service:Done:Swap:Happy:Tone:Blunt]
+A good swap! Blunt, but I like you.
+Even trade, and a fair one. No fuss. I like that.
+Nice trading with you. Straight to it. Fair enough.
+
+[Service:Done:Banked:Angry:Tone:Polite]
+Your account's handled. Done. Polite, at least.
+There. Your money's seen to. Your manners, at least, were fine.
+Done. Don't make a habit of it. I'll grant you were courteous.
+
+[Service:Done:Banked:Angry:Tone:Normal]
+Your account's handled. Done. That's that.
+There. Your money's seen to. We're square.
+Done. Don't make a habit of it. Done.
+
+[Service:Done:Banked:Angry:Tone:Blunt]
+Your account's handled. Done. And mind your tongue next time.
+There. Your money's seen to. You could try being civil.
+Done. Don't make a habit of it. Next time, try some manners.
+
+[Service:Done:Banked:Neutral:Tone:Polite]
+Your account is in order. Thank you for your courtesy.
+All handled. Your coin is safe. And thank you for being so polite.
+Done. Your business is settled. Kindly done, too.
+
+[Service:Done:Banked:Neutral:Tone:Normal]
+Your account is in order. All right.
+All handled. Your coin is safe. Good.
+Done. Your business is settled. That's that.
+
+[Service:Done:Banked:Neutral:Tone:Blunt]
+Your account is in order. You could be a bit friendlier.
+All handled. Your coin is safe. Short and sharp, as usual.
+Done. Your business is settled. No pleasantries, I see.
+
+[Service:Done:Banked:Happy:Tone:Polite]
+Your coin's safe with us! And such lovely manners!
+All settled. A pleasure. It's a joy serving someone so courteous.
+Your account's in good hands. Thank you for being so kind about it.
+
+[Service:Done:Banked:Happy:Tone:Normal]
+Your coin's safe with us! Take care.
+All settled. A pleasure. See you around.
+Your account's in good hands. All the best.
+
+[Service:Done:Banked:Happy:Tone:Blunt]
+Your coin's safe with us! Blunt, but I like you.
+All settled. A pleasure. No fuss. I like that.
+Your account's in good hands. Straight to it. Fair enough.
+
+# ===== Per service kind (plain; personality variants on the generic keys still win) =====
+[Service:Done:Sell:Nothing:Angry]
+Nothing to sell after all? Fine.
+You brought nothing I'd buy, then.
+Wasting my time.
+
+[Service:Done:Sell:Nothing:Neutral]
+Nothing to sell today?
+Keeping your goods, then.
+Another time, perhaps.
+
+[Service:Done:Sell:Nothing:Happy]
+Keeping it all? Fair enough.
+Nothing today? I'll be here.
+Bring it by any time.
+
+[Service:Done:Sell:Sale:Angry]
+%gold for your goods. Done.
+There's your %gold.
+Fine. %gold.
+
+[Service:Done:Sell:Sale:Neutral]
+%gold for your goods.
+A fair price, %gold.
+Done. %gold for you.
+
+[Service:Done:Sell:Sale:Happy]
+%gold for good goods!
+A pleasure buying from you. %gold.
+Bring me more like that. %gold.
+
+[Service:Done:Sell:BigSale:Angry]
+%gold. You've cleaned me out.
+That's a lot of goods. %gold.
+%gold. Don't make a habit of it.
+
+[Service:Done:Sell:BigSale:Neutral]
+%gold for all that. Quite the load.
+A big sale. %gold.
+%gold. You brought a lot.
+
+[Service:Done:Sell:BigSale:Happy]
+%gold! What a haul!
+That's a fine lot. %gold.
+%gold! Where do you find it all?
+
+[Service:Done:Buy:Nothing:Angry]
+Bought nothing? Fine.
+All that looking for nothing.
+Nothing. Of course.
+
+[Service:Done:Buy:Nothing:Neutral]
+Nothing for you today?
+Just looking, then.
+Maybe next time.
+
+[Service:Done:Buy:Nothing:Happy]
+Nothing caught your eye? Next time!
+Just browsing is fine.
+Come back any time.
+
+[Service:Done:Buy:Little:Angry]
+%gold. Small purchase.
+That's all? %gold.
+%gold. Fine.
+
+[Service:Done:Buy:Little:Neutral]
+%gold. Thank you.
+A small purchase. %gold.
+%gold, settled.
+
+[Service:Done:Buy:Little:Happy]
+%gold. Enjoy it!
+Thank you! %gold.
+A good choice. %gold.
+
+[Service:Done:Buy:Spend:Angry]
+%gold. Done.
+%gold. Fine.
+Paid. %gold.
+
+[Service:Done:Buy:Spend:Neutral]
+%gold. A good purchase.
+%gold. Thank you.
+That came to %gold.
+
+[Service:Done:Buy:Spend:Happy]
+%gold! Enjoy it all!
+Thank you! %gold well spent.
+A fine purchase. %gold.
+
+[Service:Done:Buy:BigSpend:Angry]
+%gold. Well. That helps.
+%gold. I'll stop grumbling.
+%gold. Fine. Very fine.
+
+[Service:Done:Buy:BigSpend:Neutral]
+%gold. A large purchase.
+%gold. Thank you very much.
+That's a lot of buying. %gold.
+
+[Service:Done:Buy:BigSpend:Happy]
+%gold! You've made my day!
+%gold! Come back soon!
+What a purchase! %gold.
+
+[Service:Done:Repair:Nothing:Angry]
+Nothing to mend after all?
+Wasted my time. Nothing fixed.
+Nothing. Fine.
+
+[Service:Done:Repair:Nothing:Neutral]
+Nothing to repair today?
+All in good order, then.
+Another time.
+
+[Service:Done:Repair:Nothing:Happy]
+Nothing needs mending? Good news!
+Your gear's holding up, then.
+Come back when it needs a hand.
+
+[Service:Done:Repair:Little:Angry]
+%gold. Small fix.
+A patch job. %gold.
+%gold. Done.
+
+[Service:Done:Repair:Little:Neutral]
+A small repair. %gold.
+Good as new, almost. %gold.
+%gold. Mended.
+
+[Service:Done:Repair:Little:Happy]
+All mended! %gold.
+A quick fix. %gold, thank you.
+Better already. %gold.
+
+[Service:Done:Repair:Spend:Angry]
+%gold. You're hard on your gear.
+Mended. %gold.
+%gold. Take better care of it.
+
+[Service:Done:Repair:Spend:Neutral]
+%gold. A fair bit of mending.
+All repaired. %gold.
+That was some work. %gold.
+
+[Service:Done:Repair:Spend:Happy]
+All mended! %gold well spent.
+Good as new. %gold.
+That'll hold for a while. %gold.
+
+[Service:Done:Repair:BigSpend:Angry]
+%gold. What do you do to your things?
+%gold. That was a lot of damage.
+Mended. %gold. Be gentler.
+
+[Service:Done:Repair:BigSpend:Neutral]
+%gold. That was a great deal of work.
+Everything mended. %gold.
+%gold. A big job.
+
+[Service:Done:Repair:BigSpend:Happy]
+%gold! A big job, and a good one.
+All mended, every bit. %gold.
+%gold. Your gear's in fine shape now.
+
+[Service:Done:BuySpells:Nothing:Angry]
+No spells? Then why ask?
+Nothing learned. Fine.
+Wasted my time.
+
+[Service:Done:BuySpells:Nothing:Neutral]
+No spells today?
+Nothing caught your interest.
+Another time.
+
+[Service:Done:BuySpells:Nothing:Happy]
+No spells today? Come back when you're ready.
+Nothing yet? No matter.
+The spells will wait.
+
+[Service:Done:BuySpells:Little:Angry]
+%gold. A small spell.
+%gold. Fine.
+There. %gold.
+
+[Service:Done:BuySpells:Little:Neutral]
+%gold. Use it well.
+A small spell. %gold.
+%gold. Practise it.
+
+[Service:Done:BuySpells:Little:Happy]
+%gold. Use it wisely!
+A good start. %gold.
+%gold. Enjoy the new spell.
+
+[Service:Done:BuySpells:Spend:Angry]
+%gold. Don't blow yourself up.
+%gold. Done.
+Learned. %gold.
+
+[Service:Done:BuySpells:Spend:Neutral]
+%gold. Use them well.
+%gold. A good selection.
+Several spells. %gold.
+
+[Service:Done:BuySpells:Spend:Happy]
+%gold! You'll be a fine caster.
+Good choices. %gold.
+%gold. Practise well.
+
+[Service:Done:BuySpells:BigSpend:Angry]
+%gold. Try not to hurt anyone.
+%gold. Quite the appetite for magic.
+%gold. Fine.
+
+[Service:Done:BuySpells:BigSpend:Neutral]
+%gold. That's a great deal of magic.
+%gold. A serious study.
+Many spells. %gold.
+
+[Service:Done:BuySpells:BigSpend:Happy]
+%gold! You're hungry for magic!
+%gold. Quite a library of spells now.
+%gold! Practise them all.
+
+[Service:Done:MakeMagicItems:Nothing:Angry]
+Nothing enchanted. Fine.
+Wasted my time.
+Nothing. Typical.
+
+[Service:Done:MakeMagicItems:Nothing:Neutral]
+Nothing to enchant today?
+Another time, then.
+No enchanting today.
+
+[Service:Done:MakeMagicItems:Nothing:Happy]
+Not today? Come back with an idea.
+Nothing yet? No matter.
+The enchanting will wait.
+
+[Service:Done:MakeMagicItems:Spend:Angry]
+%gold. Enchanted.
+%gold. Done.
+There. %gold.
+
+[Service:Done:MakeMagicItems:Spend:Neutral]
+%gold. Use it well.
+Enchanted. %gold.
+%gold. Good work.
+
+[Service:Done:MakeMagicItems:Spend:Happy]
+%gold! A fine enchantment.
+%gold. It'll serve you well.
+Lovely work. %gold.
+
+[Service:Done:MakeMagicItems:BigSpend:Angry]
+%gold. Powerful work. Don't misuse it.
+%gold. Fine.
+%gold. That's serious magic.
+
+[Service:Done:MakeMagicItems:BigSpend:Neutral]
+%gold. A powerful enchantment.
+%gold. Quite a piece now.
+%gold. Strong work.
+
+[Service:Done:MakeMagicItems:BigSpend:Happy]
+%gold! A masterpiece of enchanting!
+%gold! That's real power.
+%gold. Wield it well!
+
+[Service:Done:BuyPotions:Nothing:Angry]
+No potions? Fine.
+Nothing. Wasted my time.
+Nothing bought.
+
+[Service:Done:BuyPotions:Nothing:Neutral]
+No potions today?
+Another time.
+Nothing for you, then.
+
+[Service:Done:BuyPotions:Nothing:Happy]
+Nothing today? Stay healthy!
+No potions? Good, you must be well.
+Come back when you need one.
+
+[Service:Done:BuyPotions:Little:Angry]
+%gold. Fine.
+%gold. Done.
+There. %gold.
+
+[Service:Done:BuyPotions:Little:Neutral]
+%gold. Stay well.
+%gold. Use it wisely.
+A small purchase. %gold.
+
+[Service:Done:BuyPotions:Little:Happy]
+%gold. Stay healthy!
+%gold. Use it well!
+Thank you! %gold.
+
+[Service:Done:BuyPotions:Spend:Angry]
+%gold. Planning a war?
+%gold. Done.
+%gold. Fine.
+
+[Service:Done:BuyPotions:Spend:Neutral]
+%gold. Well stocked now.
+%gold. Stay safe.
+%gold. A good supply.
+
+[Service:Done:BuyPotions:Spend:Happy]
+%gold! Well prepared!
+%gold. Stay safe out there!
+%gold. That should keep you well.
+
+[Service:Done:BuyPotions:BigSpend:Angry]
+%gold. What are you fighting?
+%gold. Fine, fine.
+%gold. That's a lot of potions.
+
+[Service:Done:BuyPotions:BigSpend:Neutral]
+%gold. That's quite a supply.
+%gold. You won't run short.
+%gold. Stocked for a long road.
+
+[Service:Done:BuyPotions:BigSpend:Happy]
+%gold! You're ready for anything!
+%gold. Come back alive!
+%gold! Stay safe.
+
+[Service:Done:Identify:Nothing:Angry]
+Nothing to identify? Fine.
+Wasted my time.
+Nothing.
+
+[Service:Done:Identify:Nothing:Neutral]
+Nothing to identify today?
+Another time.
+Nothing, then.
+
+[Service:Done:Identify:Nothing:Happy]
+Nothing mysterious today?
+Come back with a puzzle.
+No matter.
+
+[Service:Done:Identify:Little:Angry]
+%gold. Now you know.
+%gold. Done.
+There. %gold.
+
+[Service:Done:Identify:Little:Neutral]
+%gold. Now you know what it is.
+%gold. Identified.
+%gold. Mystery solved.
+
+[Service:Done:Identify:Little:Happy]
+%gold. Mystery solved!
+%gold. Interesting piece.
+%gold. Enjoy knowing.
+
+[Service:Done:Identify:Spend:Angry]
+%gold. That's many mysteries.
+%gold. Done.
+%gold. Fine.
+
+[Service:Done:Identify:Spend:Neutral]
+%gold. All identified.
+%gold. Quite a collection.
+%gold. Everything's known now.
+
+[Service:Done:Identify:Spend:Happy]
+%gold! What a collection!
+%gold. Fascinating finds.
+%gold. All solved!
+
+[Service:Done:Recharge:Nothing:Angry]
+Nothing to recharge? Fine.
+Wasted my time.
+Nothing.
+
+[Service:Done:Recharge:Nothing:Neutral]
+Nothing to recharge?
+Another time.
+Nothing today.
+
+[Service:Done:Recharge:Nothing:Happy]
+All charged already? Good.
+Come back when it runs dry.
+No matter.
+
+[Service:Done:Recharge:Little:Angry]
+%gold. Charged.
+%gold. Done.
+There. %gold.
+
+[Service:Done:Recharge:Little:Neutral]
+%gold. Charged again.
+%gold. Ready to use.
+%gold. Restored.
+
+[Service:Done:Recharge:Little:Happy]
+%gold. Fully charged!
+%gold. Good as new.
+%gold. Use it well.
+
+[Service:Done:Recharge:Spend:Angry]
+%gold. You use a lot of magic.
+%gold. Done.
+%gold. Fine.
+
+[Service:Done:Recharge:Spend:Neutral]
+%gold. All recharged.
+%gold. Ready again.
+%gold. Restored.
+
+[Service:Done:Recharge:Spend:Happy]
+%gold. All charged up!
+%gold. Ready for anything.
+%gold. Use them well!
+
+[Service:Done:Banking:Nothing:Angry]
+Nothing done? Then why ask?
+Wasted my time.
+Nothing. Fine.
+
+[Service:Done:Banking:Nothing:Neutral]
+Nothing today?
+Your account stays as it is.
+Another time.
+
+[Service:Done:Banking:Nothing:Happy]
+Nothing today? Your coin's safe.
+No changes? That's fine.
+Come back any time.
+
+[Service:Done:Banking:Banked:Angry]
+Done. Your account's settled.
+There. Handled.
+Fine. That's done.
+
+[Service:Done:Banking:Banked:Neutral]
+Your account is settled.
+All in order.
+Done. Your coin is safe.
+
+[Service:Done:Banking:Banked:Happy]
+All settled! Your coin's safe.
+Done! A pleasure.
+Your account's in fine order.
+
+# ===== Archetypes =====
+[Service:Done:Nothing:Angry:Arch:Innocent]
+Oh. Nothing at all? That's a little sad.
+You didn't want anything? Oh.
+
+[Service:Done:Nothing:Neutral:Arch:Innocent]
+Nothing? That's all right, I suppose.
+Maybe next time you'll find something!
+
+[Service:Done:Nothing:Happy:Arch:Innocent]
+Nothing? That's fine! Come back soon!
+Oh, just looking? That's lovely too.
+
+[Service:Done:Little:Angry:Arch:Innocent]
+%gold. Well, it's something.
+Only %gold? Oh well.
+
+[Service:Done:Little:Neutral:Arch:Innocent]
+%gold! Thank you.
+A little bit of business. Thank you!
+
+[Service:Done:Little:Happy:Arch:Innocent]
+%gold! Thank you so much!
+Oh, thank you! Every coin is precious.
+
+[Service:Done:Spend:Angry:Arch:Innocent]
+%gold. Thank you, I suppose.
+%gold. All right.
+
+[Service:Done:Spend:Neutral:Arch:Innocent]
+%gold! That's quite a lot.
+Oh, %gold! Thank you.
+
+[Service:Done:Spend:Happy:Arch:Innocent]
+%gold! Oh, that's wonderful!
+Thank you! That's so kind of you.
+
+[Service:Done:BigSpend:Angry:Arch:Innocent]
+%gold? Oh. Well, thank you.
+Goodness, %gold. Even if you were mean, thank you.
+
+[Service:Done:BigSpend:Neutral:Arch:Innocent]
+%gold! I've never had so much at once!
+Oh my! %gold!
+
+[Service:Done:BigSpend:Happy:Arch:Innocent]
+%gold! You're the kindest customer ever!
+Oh, goodness! %gold! Thank you, thank you!
+
+[Service:Done:Sale:Angry:Arch:Innocent]
+There's your %gold.
+%gold for you. There.
+
+[Service:Done:Sale:Neutral:Arch:Innocent]
+%gold! That's fair, isn't it?
+Here you are, %gold.
+
+[Service:Done:Sale:Happy:Arch:Innocent]
+%gold for you! Lovely things you brought.
+Here's %gold! What nice things!
+
+[Service:Done:BigSale:Angry:Arch:Innocent]
+%gold! That's nearly everything I have.
+Oh. %gold. That's so much.
+
+[Service:Done:BigSale:Neutral:Arch:Innocent]
+%gold! What a lot of things!
+Goodness, %gold. That's a big trade.
+
+[Service:Done:BigSale:Happy:Arch:Innocent]
+%gold! You brought so much!
+Oh my! %gold! You're so clever at finding things!
+
+[Service:Done:Swap:Angry:Arch:Innocent]
+A swap. All right.
+Even. Fine.
+
+[Service:Done:Swap:Neutral:Arch:Innocent]
+A swap! That's fair.
+Things for things. Nice.
+
+[Service:Done:Swap:Happy:Arch:Innocent]
+A swap! What fun!
+Oh, a fair trade! Lovely.
+
+[Service:Done:Banked:Angry:Arch:Innocent]
+Your money's done.
+All right. It's handled.
+
+[Service:Done:Banked:Neutral:Arch:Innocent]
+Your money's all safe now.
+All done! Your account's fine.
+
+[Service:Done:Banked:Happy:Arch:Innocent]
+Your coin's safe and sound!
+All done! Wasn't that easy?
+
+[Service:Done:Nothing:Angry:Arch:Everyman]
+Nothing? Then why bother?
+All that for nothing. Right.
+
+[Service:Done:Nothing:Neutral:Arch:Everyman]
+Nothing, eh? Fair enough.
+Just looking? No harm.
+
+[Service:Done:Nothing:Happy:Arch:Everyman]
+Nothing today? Fine by me.
+Come back when you need something.
+
+[Service:Done:Little:Angry:Arch:Everyman]
+%gold. Not much, is it?
+%gold. Better than nothing.
+
+[Service:Done:Little:Neutral:Arch:Everyman]
+%gold. Thanks.
+Small job. %gold.
+
+[Service:Done:Little:Happy:Arch:Everyman]
+%gold. Cheers!
+Every bit helps. Thanks!
+
+[Service:Done:Spend:Angry:Arch:Everyman]
+%gold. Fine.
+%gold. We're square.
+
+[Service:Done:Spend:Neutral:Arch:Everyman]
+%gold. Decent bit of trade.
+%gold. Thanks for that.
+
+[Service:Done:Spend:Happy:Arch:Everyman]
+%gold! Good day's work.
+%gold. That's my supper sorted. Thanks!
+
+[Service:Done:BigSpend:Angry:Arch:Everyman]
+%gold. Can't complain about that.
+%gold. Fine, I'll smile.
+
+[Service:Done:BigSpend:Neutral:Arch:Everyman]
+%gold. That's a big one.
+%gold. You've made my week.
+
+[Service:Done:BigSpend:Happy:Arch:Everyman]
+%gold! Drinks on me later!
+%gold! You're my best customer!
+
+[Service:Done:Sale:Angry:Arch:Everyman]
+Here's your %gold.
+%gold. Done.
+
+[Service:Done:Sale:Neutral:Arch:Everyman]
+%gold. Fair deal.
+There's your %gold.
+
+[Service:Done:Sale:Happy:Arch:Everyman]
+%gold! Good stuff you brought.
+%gold. Bring more like that!
+
+[Service:Done:BigSale:Angry:Arch:Everyman]
+%gold? You've cleaned me out.
+%gold. Ouch.
+
+[Service:Done:BigSale:Neutral:Arch:Everyman]
+%gold. That's a load.
+Big haul. %gold.
+
+[Service:Done:BigSale:Happy:Arch:Everyman]
+%gold! Where'd you get all that?
+%gold! You're doing well for yourself.
+
+[Service:Done:Swap:Angry:Arch:Everyman]
+Swap. Done.
+Even. Fine.
+
+[Service:Done:Swap:Neutral:Arch:Everyman]
+Fair swap.
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Everyman]
+Good swap!
+Fair and square!
+
+[Service:Done:Banked:Angry:Arch:Everyman]
+Done. Your money's sorted.
+There. Handled.
+
+[Service:Done:Banked:Neutral:Arch:Everyman]
+All sorted.
+Your coin's fine.
+
+[Service:Done:Banked:Happy:Arch:Everyman]
+All sorted! Easy.
+Done and dusted!
+
+[Service:Done:Nothing:Angry:Arch:Hero]
+Nothing? You've wasted my time.
+Indecision wastes the day.
+
+[Service:Done:Nothing:Neutral:Arch:Hero]
+Nothing, then. No matter.
+Come back when you're ready.
+
+[Service:Done:Nothing:Happy:Arch:Hero]
+Nothing? Rest, then. Return when you need me.
+No shame in looking, friend.
+
+[Service:Done:Little:Angry:Arch:Hero]
+%gold. Small, but honest.
+%gold. Fine.
+
+[Service:Done:Little:Neutral:Arch:Hero]
+%gold. Honest work.
+%gold. A fair job done.
+
+[Service:Done:Little:Happy:Arch:Hero]
+%gold. Every task matters.
+%gold. Thank you, friend.
+
+[Service:Done:Spend:Angry:Arch:Hero]
+%gold. Done.
+%gold. We're settled.
+
+[Service:Done:Spend:Neutral:Arch:Hero]
+%gold. A good day's work.
+%gold. Fairly earned.
+
+[Service:Done:Spend:Happy:Arch:Hero]
+%gold! Good work, both of us.
+%gold. That'll serve you well.
+
+[Service:Done:BigSpend:Angry:Arch:Hero]
+%gold. That's a worthy sum.
+%gold. I'll hold my tongue.
+
+[Service:Done:BigSpend:Neutral:Arch:Hero]
+%gold. A large undertaking.
+%gold. Well done.
+
+[Service:Done:BigSpend:Happy:Arch:Hero]
+%gold! A worthy deal!
+%gold! Go out and do great things.
+
+[Service:Done:Sale:Angry:Arch:Hero]
+%gold. Take it.
+%gold. Fair.
+
+[Service:Done:Sale:Neutral:Arch:Hero]
+%gold for your goods.
+%gold. A fair trade.
+
+[Service:Done:Sale:Happy:Arch:Hero]
+%gold! Spoils well earned.
+%gold. You've been adventuring, I see.
+
+[Service:Done:BigSale:Angry:Arch:Hero]
+%gold. That's a lot.
+%gold. Don't make a habit of it.
+
+[Service:Done:BigSale:Neutral:Arch:Hero]
+%gold. A great haul.
+%gold. Hard-won, I'd wager.
+
+[Service:Done:BigSale:Happy:Arch:Hero]
+%gold! A hero's haul!
+%gold! You've earned every coin.
+
+[Service:Done:Swap:Angry:Arch:Hero]
+Even. Done.
+A swap. Fine.
+
+[Service:Done:Swap:Neutral:Arch:Hero]
+A fair exchange.
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Hero]
+A fair exchange, friend!
+Good trade!
+
+[Service:Done:Banked:Angry:Arch:Hero]
+Settled.
+Done.
+
+[Service:Done:Banked:Neutral:Arch:Hero]
+Your coin is safe.
+All in order.
+
+[Service:Done:Banked:Happy:Arch:Hero]
+Safe and secure!
+Your coin is well guarded.
+
+[Service:Done:Nothing:Angry:Arch:Outlaw]
+Nothing? Don't waste my time again.
+Window shopping. Cute.
+
+[Service:Done:Nothing:Neutral:Arch:Outlaw]
+Nothing. Your loss.
+Just looking? Sure.
+
+[Service:Done:Nothing:Happy:Arch:Outlaw]
+Nothing? Come back with coin.
+Keep your purse closed, then. Smart.
+
+[Service:Done:Little:Angry:Arch:Outlaw]
+%gold. Pocket change.
+%gold. Barely worth it.
+
+[Service:Done:Little:Neutral:Arch:Outlaw]
+%gold. Fine.
+%gold. Small fry.
+
+[Service:Done:Little:Happy:Arch:Outlaw]
+%gold. Every coin's a coin.
+%gold. Cheers, partner.
+
+[Service:Done:Spend:Angry:Arch:Outlaw]
+%gold. Done.
+%gold. Fine.
+
+[Service:Done:Spend:Neutral:Arch:Outlaw]
+%gold. Decent haul.
+%gold. Good business.
+
+[Service:Done:Spend:Happy:Arch:Outlaw]
+%gold! Good doing business.
+%gold. You know how to spend.
+
+[Service:Done:BigSpend:Angry:Arch:Outlaw]
+%gold. All right. You've got my attention.
+%gold. Now we're talking.
+
+[Service:Done:BigSpend:Neutral:Arch:Outlaw]
+%gold. Big spender.
+%gold. Nice.
+
+[Service:Done:BigSpend:Happy:Arch:Outlaw]
+%gold! Now that's a deal!
+%gold! I like you.
+
+[Service:Done:Sale:Angry:Arch:Outlaw]
+%gold. Don't ask where it comes from.
+%gold. Done.
+
+[Service:Done:Sale:Neutral:Arch:Outlaw]
+%gold. Fair.
+%gold. Nice goods.
+
+[Service:Done:Sale:Happy:Arch:Outlaw]
+%gold! Good stuff.
+%gold. Don't tell me where you got it.
+
+[Service:Done:BigSale:Angry:Arch:Outlaw]
+%gold. You're bleeding me dry.
+%gold. Ouch.
+
+[Service:Done:BigSale:Neutral:Arch:Outlaw]
+%gold. Big haul.
+%gold. Nice work.
+
+[Service:Done:BigSale:Happy:Arch:Outlaw]
+%gold! You've been busy.
+%gold! Remind me never to cross you.
+
+[Service:Done:Swap:Angry:Arch:Outlaw]
+Swap. Done.
+Even. Fine.
+
+[Service:Done:Swap:Neutral:Arch:Outlaw]
+Fair swap.
+Even.
+
+[Service:Done:Swap:Happy:Arch:Outlaw]
+Nice swap.
+Fair trade, partner.
+
+[Service:Done:Banked:Angry:Arch:Outlaw]
+Done.
+Handled.
+
+[Service:Done:Banked:Neutral:Arch:Outlaw]
+Sorted.
+Your coin's tucked away.
+
+[Service:Done:Banked:Happy:Arch:Outlaw]
+Safe and sound.
+Sorted, partner.
+
+[Service:Done:Nothing:Angry:Arch:Explorer]
+Nothing? I could've been on the road.
+Wasted my time.
+
+[Service:Done:Nothing:Neutral:Arch:Explorer]
+Nothing, then.
+Just looking? Fair enough.
+
+[Service:Done:Nothing:Happy:Arch:Explorer]
+Nothing today? The road calls anyway!
+No matter. Off you go, adventurer.
+
+[Service:Done:Little:Angry:Arch:Explorer]
+%gold. Small.
+%gold. Fine.
+
+[Service:Done:Little:Neutral:Arch:Explorer]
+%gold. Thanks.
+%gold. Every coin's a mile.
+
+[Service:Done:Little:Happy:Arch:Explorer]
+%gold! Thanks.
+%gold. That buys some road.
+
+[Service:Done:Spend:Angry:Arch:Explorer]
+%gold. Done.
+%gold. Fine.
+
+[Service:Done:Spend:Neutral:Arch:Explorer]
+%gold. Good.
+%gold. Decent.
+
+[Service:Done:Spend:Happy:Arch:Explorer]
+%gold! Good for a journey.
+%gold. Safe travels!
+
+[Service:Done:BigSpend:Angry:Arch:Explorer]
+%gold. All right.
+%gold. Fine. Very fine.
+
+[Service:Done:BigSpend:Neutral:Arch:Explorer]
+%gold. Big business.
+%gold. Generous.
+
+[Service:Done:BigSpend:Happy:Arch:Explorer]
+%gold! That's a voyage's worth!
+%gold! Safe roads, friend!
+
+[Service:Done:Sale:Angry:Arch:Explorer]
+%gold. Done.
+%gold. There.
+
+[Service:Done:Sale:Neutral:Arch:Explorer]
+%gold. Fair.
+%gold for your finds.
+
+[Service:Done:Sale:Happy:Arch:Explorer]
+%gold! What finds!
+%gold. Where did you dig these up?
+
+[Service:Done:BigSale:Angry:Arch:Explorer]
+%gold. That's a lot.
+%gold. Fine.
+
+[Service:Done:BigSale:Neutral:Arch:Explorer]
+%gold. A big haul.
+%gold. You've travelled far.
+
+[Service:Done:BigSale:Happy:Arch:Explorer]
+%gold! What an expedition!
+%gold! Tell me where you found it all!
+
+[Service:Done:Swap:Angry:Arch:Explorer]
+Swap. Done.
+Even.
+
+[Service:Done:Swap:Neutral:Arch:Explorer]
+Fair swap.
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Explorer]
+Good swap!
+A fair exchange!
+
+[Service:Done:Banked:Angry:Arch:Explorer]
+Done.
+Handled.
+
+[Service:Done:Banked:Neutral:Arch:Explorer]
+Sorted.
+Your coin's safe.
+
+[Service:Done:Banked:Happy:Arch:Explorer]
+Safe while you roam!
+Your coin waits for your return.
+
+[Service:Done:Nothing:Angry:Arch:Creator]
+Nothing? I had better things to do.
+Wasted my time.
+
+[Service:Done:Nothing:Neutral:Arch:Creator]
+Nothing, then.
+Another time.
+
+[Service:Done:Nothing:Happy:Arch:Creator]
+Nothing? Come back with an idea!
+No matter. Inspiration takes time.
+
+[Service:Done:Little:Angry:Arch:Creator]
+%gold. Small work.
+%gold. Fine.
+
+[Service:Done:Little:Neutral:Arch:Creator]
+%gold. Small but neat.
+%gold. Done.
+
+[Service:Done:Little:Happy:Arch:Creator]
+%gold! A tidy little job.
+%gold. Small things matter.
+
+[Service:Done:Spend:Angry:Arch:Creator]
+%gold. Done.
+%gold. Fine.
+
+[Service:Done:Spend:Neutral:Arch:Creator]
+%gold. Good work.
+%gold. Satisfying.
+
+[Service:Done:Spend:Happy:Arch:Creator]
+%gold! Good, honest work.
+%gold. I enjoyed that.
+
+[Service:Done:BigSpend:Angry:Arch:Creator]
+%gold. All right.
+%gold. Worth it.
+
+[Service:Done:BigSpend:Neutral:Arch:Creator]
+%gold. A big piece of work.
+%gold. Quite the job.
+
+[Service:Done:BigSpend:Happy:Arch:Creator]
+%gold! A masterwork of business!
+%gold! I'll remember this one.
+
+[Service:Done:Sale:Angry:Arch:Creator]
+%gold. Done.
+%gold. There.
+
+[Service:Done:Sale:Neutral:Arch:Creator]
+%gold. Nice pieces.
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Arch:Creator]
+%gold! Fine craftsmanship!
+%gold. Beautiful things.
+
+[Service:Done:BigSale:Angry:Arch:Creator]
+%gold. That's a lot.
+%gold. Fine.
+
+[Service:Done:BigSale:Neutral:Arch:Creator]
+%gold. A big lot.
+%gold. Quite a collection.
+
+[Service:Done:BigSale:Happy:Arch:Creator]
+%gold! What a collection!
+%gold! Such fine work.
+
+[Service:Done:Swap:Angry:Arch:Creator]
+Swap. Done.
+Even.
+
+[Service:Done:Swap:Neutral:Arch:Creator]
+Fair swap.
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Creator]
+Nice swap!
+A good exchange!
+
+[Service:Done:Banked:Angry:Arch:Creator]
+Done.
+Handled.
+
+[Service:Done:Banked:Neutral:Arch:Creator]
+Sorted.
+In order.
+
+[Service:Done:Banked:Happy:Arch:Creator]
+All tidy!
+Neat and orderly.
+
+[Service:Done:Nothing:Angry:Arch:Ruler]
+Nothing? You wasted my time.
+You summoned me for nothing.
+
+[Service:Done:Nothing:Neutral:Arch:Ruler]
+Nothing. Very well.
+Another time, then.
+
+[Service:Done:Nothing:Happy:Arch:Ruler]
+Nothing? The offer stands.
+No matter. You may return.
+
+[Service:Done:Little:Angry:Arch:Ruler]
+%gold. Trifling.
+%gold. Hardly worth my attention.
+
+[Service:Done:Little:Neutral:Arch:Ruler]
+%gold. Accepted.
+%gold. Noted.
+
+[Service:Done:Little:Happy:Arch:Ruler]
+%gold. Thank you.
+%gold. Every coin serves.
+
+[Service:Done:Spend:Angry:Arch:Ruler]
+%gold. Acceptable.
+%gold. Settled.
+
+[Service:Done:Spend:Neutral:Arch:Ruler]
+%gold. Satisfactory.
+%gold. Good.
+
+[Service:Done:Spend:Happy:Arch:Ruler]
+%gold. Most satisfactory.
+%gold. Well done.
+
+[Service:Done:BigSpend:Angry:Arch:Ruler]
+%gold. That is a respectable sum.
+%gold. I am mollified.
+
+[Service:Done:BigSpend:Neutral:Arch:Ruler]
+%gold. Impressive.
+%gold. A worthy sum.
+
+[Service:Done:BigSpend:Happy:Arch:Ruler]
+%gold! You honour me.
+%gold! You shall be remembered.
+
+[Service:Done:Sale:Angry:Arch:Ruler]
+%gold. Take it.
+%gold. Settled.
+
+[Service:Done:Sale:Neutral:Arch:Ruler]
+%gold. Fair.
+%gold. Acceptable goods.
+
+[Service:Done:Sale:Happy:Arch:Ruler]
+%gold. Fine goods.
+%gold. Quality, I see.
+
+[Service:Done:BigSale:Angry:Arch:Ruler]
+%gold. A considerable sum.
+%gold. Do not expect this often.
+
+[Service:Done:BigSale:Neutral:Arch:Ruler]
+%gold. Substantial.
+%gold. Impressive.
+
+[Service:Done:BigSale:Happy:Arch:Ruler]
+%gold! A fine haul.
+%gold. You have done well.
+
+[Service:Done:Swap:Angry:Arch:Ruler]
+Even.
+Settled.
+
+[Service:Done:Swap:Neutral:Arch:Ruler]
+An exchange.
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Ruler]
+A fair exchange.
+Satisfactory.
+
+[Service:Done:Banked:Angry:Arch:Ruler]
+Done.
+Settled.
+
+[Service:Done:Banked:Neutral:Arch:Ruler]
+In order.
+Your affairs are settled.
+
+[Service:Done:Banked:Happy:Arch:Ruler]
+All in order.
+Your affairs are in good hands.
+
+[Service:Done:Nothing:Angry:Arch:Magician]
+Nothing? You squandered my time.
+Nothing. How tedious.
+
+[Service:Done:Nothing:Neutral:Arch:Magician]
+Nothing, then.
+Another time, perhaps.
+
+[Service:Done:Nothing:Happy:Arch:Magician]
+Nothing? The moment will come.
+No matter. All in good time.
+
+[Service:Done:Little:Angry:Arch:Magician]
+%gold. A small matter.
+%gold. Fine.
+
+[Service:Done:Little:Neutral:Arch:Magician]
+%gold. Accepted.
+%gold. Done.
+
+[Service:Done:Little:Happy:Arch:Magician]
+%gold. Small, but enough.
+%gold. Thank you.
+
+[Service:Done:Spend:Angry:Arch:Magician]
+%gold. Done.
+%gold. Settled.
+
+[Service:Done:Spend:Neutral:Arch:Magician]
+%gold. Good.
+%gold. A fair exchange.
+
+[Service:Done:Spend:Happy:Arch:Magician]
+%gold. Well spent.
+%gold. Use it wisely.
+
+[Service:Done:BigSpend:Angry:Arch:Magician]
+%gold. Hm. Generous.
+%gold. Acceptable.
+
+[Service:Done:BigSpend:Neutral:Arch:Magician]
+%gold. Significant.
+%gold. Notable.
+
+[Service:Done:BigSpend:Happy:Arch:Magician]
+%gold! Remarkable.
+%gold! The stars favour us both.
+
+[Service:Done:Sale:Angry:Arch:Magician]
+%gold. Take it.
+%gold. There.
+
+[Service:Done:Sale:Neutral:Arch:Magician]
+%gold. Fair.
+%gold. Curious goods.
+
+[Service:Done:Sale:Happy:Arch:Magician]
+%gold. Fascinating things.
+%gold. Where did you find these?
+
+[Service:Done:BigSale:Angry:Arch:Magician]
+%gold. A great deal.
+%gold. Hm.
+
+[Service:Done:BigSale:Neutral:Arch:Magician]
+%gold. A large sum.
+%gold. Curious haul.
+
+[Service:Done:BigSale:Happy:Arch:Magician]
+%gold! A fascinating haul.
+%gold. Remarkable finds.
+
+[Service:Done:Swap:Angry:Arch:Magician]
+Even.
+Done.
+
+[Service:Done:Swap:Neutral:Arch:Magician]
+An exchange.
+Balanced.
+
+[Service:Done:Swap:Happy:Arch:Magician]
+A balanced exchange.
+Equilibrium. Lovely.
+
+[Service:Done:Banked:Angry:Arch:Magician]
+Done.
+Settled.
+
+[Service:Done:Banked:Neutral:Arch:Magician]
+In order.
+Your coin is secure.
+
+[Service:Done:Banked:Happy:Arch:Magician]
+Safe as a sealed tome.
+All in order.
+
+[Service:Done:Nothing:Angry:Arch:Lover]
+Nothing? You tease.
+All that and nothing. How dull.
+
+[Service:Done:Nothing:Neutral:Arch:Lover]
+Nothing, darling?
+Just looking? I understand.
+
+[Service:Done:Nothing:Happy:Arch:Lover]
+Nothing? Come back and look again, darling.
+Just looking? Look all you like.
+
+[Service:Done:Little:Angry:Arch:Lover]
+%gold. A little stingy.
+%gold. Hm.
+
+[Service:Done:Little:Neutral:Arch:Lover]
+%gold. Thank you, darling.
+%gold. Sweet.
+
+[Service:Done:Little:Happy:Arch:Lover]
+%gold. Sweet of you.
+%gold. Every little gift counts.
+
+[Service:Done:Spend:Angry:Arch:Lover]
+%gold. Fine.
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Arch:Lover]
+%gold. Lovely.
+%gold. Thank you, darling.
+
+[Service:Done:Spend:Happy:Arch:Lover]
+%gold! You spoil me.
+%gold. Generous and charming.
+
+[Service:Done:BigSpend:Angry:Arch:Lover]
+%gold. All right, you're forgiven.
+%gold. I'll smile for that.
+
+[Service:Done:BigSpend:Neutral:Arch:Lover]
+%gold. Generous.
+%gold. My, my.
+
+[Service:Done:BigSpend:Happy:Arch:Lover]
+%gold! You do know how to treat someone!
+%gold! Darling, you're wonderful.
+
+[Service:Done:Sale:Angry:Arch:Lover]
+%gold. Take it.
+%gold. There.
+
+[Service:Done:Sale:Neutral:Arch:Lover]
+%gold, darling.
+%gold. Lovely things.
+
+[Service:Done:Sale:Happy:Arch:Lover]
+%gold! Pretty things you bring.
+%gold. Bring me more, darling.
+
+[Service:Done:BigSale:Angry:Arch:Lover]
+%gold. You're bleeding me dry.
+%gold. Hm.
+
+[Service:Done:BigSale:Neutral:Arch:Lover]
+%gold. That's a lot, darling.
+%gold. Quite the haul.
+
+[Service:Done:BigSale:Happy:Arch:Lover]
+%gold! You spoil me with goods.
+%gold! Darling, what a haul.
+
+[Service:Done:Swap:Angry:Arch:Lover]
+Swap. Fine.
+Even.
+
+[Service:Done:Swap:Neutral:Arch:Lover]
+A swap, darling.
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Lover]
+A sweet trade!
+Give and take. Lovely.
+
+[Service:Done:Banked:Angry:Arch:Lover]
+Done.
+Handled.
+
+[Service:Done:Banked:Neutral:Arch:Lover]
+All settled, darling.
+Your coin's safe.
+
+[Service:Done:Banked:Happy:Arch:Lover]
+Safe with me, darling.
+All settled, sweet.
+
+[Service:Done:Nothing:Angry:Arch:Caregiver]
+Nothing? Well. All right.
+Nothing, dear? Fine.
+
+[Service:Done:Nothing:Neutral:Arch:Caregiver]
+Nothing today, dear?
+That's all right.
+
+[Service:Done:Nothing:Happy:Arch:Caregiver]
+Nothing? That's fine, dear. Come back anytime.
+Just looking is fine, dear.
+
+[Service:Done:Little:Angry:Arch:Caregiver]
+%gold. Thank you.
+%gold. All right.
+
+[Service:Done:Little:Neutral:Arch:Caregiver]
+%gold. Thank you, dear.
+%gold. Every bit helps.
+
+[Service:Done:Little:Happy:Arch:Caregiver]
+%gold. Thank you, dear!
+%gold. Bless you.
+
+[Service:Done:Spend:Angry:Arch:Caregiver]
+%gold. Thank you.
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Arch:Caregiver]
+%gold. Thank you, dear.
+%gold. That helps a lot.
+
+[Service:Done:Spend:Happy:Arch:Caregiver]
+%gold! Thank you so much, dear.
+%gold. Take care of yourself.
+
+[Service:Done:BigSpend:Angry:Arch:Caregiver]
+%gold. That's very generous, even so.
+%gold. Thank you.
+
+[Service:Done:BigSpend:Neutral:Arch:Caregiver]
+%gold. That's so generous.
+%gold. Thank you, dear.
+
+[Service:Done:BigSpend:Happy:Arch:Caregiver]
+%gold! Oh, bless you, dear!
+%gold! That will help so much.
+
+[Service:Done:Sale:Angry:Arch:Caregiver]
+%gold. Here, dear.
+%gold. There.
+
+[Service:Done:Sale:Neutral:Arch:Caregiver]
+%gold, dear.
+%gold. Lovely things.
+
+[Service:Done:Sale:Happy:Arch:Caregiver]
+%gold! Take care of it, dear.
+%gold. Buy yourself something warm.
+
+[Service:Done:BigSale:Angry:Arch:Caregiver]
+%gold. That's a lot, dear.
+%gold. There.
+
+[Service:Done:BigSale:Neutral:Arch:Caregiver]
+%gold. Quite a lot, dear.
+%gold. Look at you.
+
+[Service:Done:BigSale:Happy:Arch:Caregiver]
+%gold! You've done so well, dear.
+%gold! Don't spend it all at once.
+
+[Service:Done:Swap:Angry:Arch:Caregiver]
+A swap. Fine.
+Even, dear.
+
+[Service:Done:Swap:Neutral:Arch:Caregiver]
+A fair swap, dear.
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Caregiver]
+A lovely swap!
+Fair and kind.
+
+[Service:Done:Banked:Angry:Arch:Caregiver]
+Done, dear.
+Handled.
+
+[Service:Done:Banked:Neutral:Arch:Caregiver]
+All settled, dear.
+Your coin's safe.
+
+[Service:Done:Banked:Happy:Arch:Caregiver]
+Safe and sound, dear.
+All looked after.
+
+[Service:Done:Nothing:Angry:Arch:Jester]
+Nothing? I put on a show for nothing.
+All that and no applause.
+
+[Service:Done:Nothing:Neutral:Arch:Jester]
+Nothing? Ha.
+Just browsing the act?
+
+[Service:Done:Nothing:Happy:Arch:Jester]
+Nothing? Come back for the matinee!
+No sale? Ha, the best audiences never buy.
+
+[Service:Done:Little:Angry:Arch:Jester]
+%gold. A modest tip.
+%gold. Ha.
+
+[Service:Done:Little:Neutral:Arch:Jester]
+%gold. Thanks!
+%gold. Small change, big heart.
+
+[Service:Done:Little:Happy:Arch:Jester]
+%gold! A tip! Thank you!
+%gold. I'll buy a bell for my hat.
+
+[Service:Done:Spend:Angry:Arch:Jester]
+%gold. Fine.
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Arch:Jester]
+%gold. Not bad.
+%gold. Good show.
+
+[Service:Done:Spend:Happy:Arch:Jester]
+%gold! Bravo!
+%gold! Encore!
+
+[Service:Done:BigSpend:Angry:Arch:Jester]
+%gold. All right, I'll laugh.
+%gold. I forgive you.
+
+[Service:Done:BigSpend:Neutral:Arch:Jester]
+%gold. Big spender.
+%gold. Ha!
+
+[Service:Done:BigSpend:Happy:Arch:Jester]
+%gold! Standing ovation!
+%gold! You're the best audience ever!
+
+[Service:Done:Sale:Angry:Arch:Jester]
+%gold. Take it.
+%gold. Ha.
+
+[Service:Done:Sale:Neutral:Arch:Jester]
+%gold. Fair.
+%gold. Nice junk. I mean goods.
+
+[Service:Done:Sale:Happy:Arch:Jester]
+%gold! Great stuff!
+%gold! A bargain for both of us.
+
+[Service:Done:BigSale:Angry:Arch:Jester]
+%gold. You've robbed me. Legally.
+%gold. Ouch.
+
+[Service:Done:BigSale:Neutral:Arch:Jester]
+%gold. Big haul.
+%gold. Ha, you're rich.
+
+[Service:Done:BigSale:Happy:Arch:Jester]
+%gold! You're richer than a duke's dog!
+%gold! Ha!
+
+[Service:Done:Swap:Angry:Arch:Jester]
+Swap. Ha.
+Even.
+
+[Service:Done:Swap:Neutral:Arch:Jester]
+Swap!
+Even trade.
+
+[Service:Done:Swap:Happy:Arch:Jester]
+Swapsies!
+A fair swap. Ha!
+
+[Service:Done:Banked:Angry:Arch:Jester]
+Done.
+Handled.
+
+[Service:Done:Banked:Neutral:Arch:Jester]
+Sorted.
+Your coin's tucked in.
+
+[Service:Done:Banked:Happy:Arch:Jester]
+Your coin's safe. Bedtime story included.
+All sorted. Ha!
+
+[Service:Done:Nothing:Angry:Arch:Sage]
+Nothing? Time is precious.
+Nothing. A waste.
+
+[Service:Done:Nothing:Neutral:Arch:Sage]
+Nothing. Wisdom in restraint, perhaps.
+Another time.
+
+[Service:Done:Nothing:Happy:Arch:Sage]
+Nothing today? Prudence.
+No matter. Return when you need.
+
+[Service:Done:Little:Angry:Arch:Sage]
+%gold. Modest.
+%gold. Fine.
+
+[Service:Done:Little:Neutral:Arch:Sage]
+%gold. Prudent.
+%gold. Wise economy.
+
+[Service:Done:Little:Happy:Arch:Sage]
+%gold. Thank you.
+%gold. Small sums add up.
+
+[Service:Done:Spend:Angry:Arch:Sage]
+%gold. Done.
+%gold. Settled.
+
+[Service:Done:Spend:Neutral:Arch:Sage]
+%gold. A fair sum.
+%gold. Well spent, I think.
+
+[Service:Done:Spend:Happy:Arch:Sage]
+%gold. Wisely spent.
+%gold. Thank you.
+
+[Service:Done:BigSpend:Angry:Arch:Sage]
+%gold. Hm. Generous.
+%gold. Acceptable.
+
+[Service:Done:BigSpend:Neutral:Arch:Sage]
+%gold. Considerable.
+%gold. Significant.
+
+[Service:Done:BigSpend:Happy:Arch:Sage]
+%gold! Most generous.
+%gold. I am grateful.
+
+[Service:Done:Sale:Angry:Arch:Sage]
+%gold. Take it.
+%gold. There.
+
+[Service:Done:Sale:Neutral:Arch:Sage]
+%gold. Fair.
+%gold. Interesting goods.
+
+[Service:Done:Sale:Happy:Arch:Sage]
+%gold. Instructive things.
+%gold. Thank you.
+
+[Service:Done:BigSale:Angry:Arch:Sage]
+%gold. A great deal.
+%gold. Hm.
+
+[Service:Done:BigSale:Neutral:Arch:Sage]
+%gold. Considerable.
+%gold. A large haul.
+
+[Service:Done:BigSale:Happy:Arch:Sage]
+%gold! Impressive.
+%gold. Fortune favours the diligent.
+
+[Service:Done:Swap:Angry:Arch:Sage]
+Even.
+Done.
+
+[Service:Done:Swap:Neutral:Arch:Sage]
+An exchange.
+Balanced.
+
+[Service:Done:Swap:Happy:Arch:Sage]
+A fair exchange.
+Balance. Good.
+
+[Service:Done:Banked:Angry:Arch:Sage]
+Done.
+Settled.
+
+[Service:Done:Banked:Neutral:Arch:Sage]
+In order.
+Your coin is secure.
+
+[Service:Done:Banked:Happy:Arch:Sage]
+All in order.
+Prudent.
+
+# ===== Race, social group =====
+[Service:Done:Nothing:Angry:Race:Khajiit]
+Nothing? Khajiit wasted good time on you.
+
+[Service:Done:Nothing:Neutral:Race:Khajiit]
+Nothing for this one today? Another time.
+
+[Service:Done:Nothing:Happy:Race:Khajiit]
+Nothing? Khajiit will be here, friend.
+
+[Service:Done:Little:Angry:Race:Khajiit]
+%gold. Small coin for this one.
+
+[Service:Done:Little:Neutral:Race:Khajiit]
+%gold. This one thanks you.
+
+[Service:Done:Little:Happy:Race:Khajiit]
+%gold! Khajiit is grateful.
+
+[Service:Done:Spend:Angry:Race:Khajiit]
+%gold. Fine. We are done.
+
+[Service:Done:Spend:Neutral:Race:Khajiit]
+%gold. Good trade for this one.
+
+[Service:Done:Spend:Happy:Race:Khajiit]
+%gold! Khajiit's purse is happy.
+
+[Service:Done:BigSpend:Angry:Race:Khajiit]
+%gold. Even this one cannot frown at that.
+
+[Service:Done:BigSpend:Neutral:Race:Khajiit]
+%gold. A fine day for Khajiit.
+
+[Service:Done:BigSpend:Happy:Race:Khajiit]
+%gold! You are a true friend to this one!
+
+[Service:Done:Sale:Angry:Race:Khajiit]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:Khajiit]
+%gold for your goods, walker.
+
+[Service:Done:Sale:Happy:Race:Khajiit]
+%gold! Good things you bring this one.
+
+[Service:Done:BigSale:Angry:Race:Khajiit]
+%gold. You empty this one's purse.
+
+[Service:Done:BigSale:Neutral:Race:Khajiit]
+%gold. A big haul, yes?
+
+[Service:Done:BigSale:Happy:Race:Khajiit]
+%gold! Where do you find such things?
+
+[Service:Done:Swap:Angry:Race:Khajiit]
+A swap. Done.
+
+[Service:Done:Swap:Neutral:Race:Khajiit]
+Even trade, friend.
+
+[Service:Done:Swap:Happy:Race:Khajiit]
+A good swap for this one!
+
+[Service:Done:Banked:Angry:Race:Khajiit]
+Done. Your coin is safe.
+
+[Service:Done:Banked:Neutral:Race:Khajiit]
+Your coin is in order.
+
+[Service:Done:Banked:Happy:Race:Khajiit]
+Safe and sound, friend.
+
+[Service:Done:Nothing:Angry:Race:Argonian]
+Nothing? I have better uses for my time.
+
+[Service:Done:Nothing:Neutral:Race:Argonian]
+Nothing today? The tide turns.
+
+[Service:Done:Nothing:Happy:Race:Argonian]
+Nothing? I'll be here.
+
+[Service:Done:Little:Angry:Race:Argonian]
+%gold. Small.
+
+[Service:Done:Little:Neutral:Race:Argonian]
+%gold. Thank you.
+
+[Service:Done:Little:Happy:Race:Argonian]
+%gold! Every coin helps.
+
+[Service:Done:Spend:Angry:Race:Argonian]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Race:Argonian]
+%gold. A fair trade.
+
+[Service:Done:Spend:Happy:Race:Argonian]
+%gold! Good business.
+
+[Service:Done:BigSpend:Angry:Race:Argonian]
+%gold. Fine. That's real coin.
+
+[Service:Done:BigSpend:Neutral:Race:Argonian]
+%gold. A good current of business.
+
+[Service:Done:BigSpend:Happy:Race:Argonian]
+%gold! A flood of coin!
+
+[Service:Done:Sale:Angry:Race:Argonian]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:Argonian]
+%gold for your goods.
+
+[Service:Done:Sale:Happy:Race:Argonian]
+%gold! Good finds.
+
+[Service:Done:BigSale:Angry:Race:Argonian]
+%gold. You empty my purse.
+
+[Service:Done:BigSale:Neutral:Race:Argonian]
+%gold. A big haul.
+
+[Service:Done:BigSale:Happy:Race:Argonian]
+%gold! What a catch!
+
+[Service:Done:Swap:Angry:Race:Argonian]
+A swap. Done.
+
+[Service:Done:Swap:Neutral:Race:Argonian]
+Even trade.
+
+[Service:Done:Swap:Happy:Race:Argonian]
+A good swap!
+
+[Service:Done:Banked:Angry:Race:Argonian]
+Done.
+
+[Service:Done:Banked:Neutral:Race:Argonian]
+Your coin is safe.
+
+[Service:Done:Banked:Happy:Race:Argonian]
+Safe as eggs in the mud.
+
+[Service:Done:Nothing:Angry:Race:Orc]
+Nothing? You wasted my time.
+
+[Service:Done:Nothing:Neutral:Race:Orc]
+Nothing. Fine.
+
+[Service:Done:Nothing:Happy:Race:Orc]
+Nothing? Come back when you need something.
+
+[Service:Done:Little:Angry:Race:Orc]
+%gold. Small.
+
+[Service:Done:Little:Neutral:Race:Orc]
+%gold. Good enough.
+
+[Service:Done:Little:Happy:Race:Orc]
+%gold. Good.
+
+[Service:Done:Spend:Angry:Race:Orc]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Race:Orc]
+%gold. Fair.
+
+[Service:Done:Spend:Happy:Race:Orc]
+%gold. Good trade.
+
+[Service:Done:BigSpend:Angry:Race:Orc]
+%gold. Hmph. Good coin.
+
+[Service:Done:BigSpend:Neutral:Race:Orc]
+%gold. Strong business.
+
+[Service:Done:BigSpend:Happy:Race:Orc]
+%gold! Good coin, strong deal!
+
+[Service:Done:Sale:Angry:Race:Orc]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:Orc]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Race:Orc]
+%gold. Good goods.
+
+[Service:Done:BigSale:Angry:Race:Orc]
+%gold. Big haul.
+
+[Service:Done:BigSale:Neutral:Race:Orc]
+%gold. You hunt well.
+
+[Service:Done:BigSale:Happy:Race:Orc]
+%gold! A worthy haul!
+
+[Service:Done:Swap:Angry:Race:Orc]
+Swap. Done.
+
+[Service:Done:Swap:Neutral:Race:Orc]
+Even.
+
+[Service:Done:Swap:Happy:Race:Orc]
+Good swap.
+
+[Service:Done:Banked:Angry:Race:Orc]
+Done.
+
+[Service:Done:Banked:Neutral:Race:Orc]
+Handled.
+
+[Service:Done:Banked:Happy:Race:Orc]
+Safe.
+
+[Service:Done:Nothing:Angry:Race:Nord]
+Nothing? A waste of good daylight.
+
+[Service:Done:Nothing:Neutral:Race:Nord]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Race:Nord]
+Nothing? No matter, friend.
+
+[Service:Done:Little:Angry:Race:Nord]
+%gold. Small.
+
+[Service:Done:Little:Neutral:Race:Nord]
+%gold. Thanks.
+
+[Service:Done:Little:Happy:Race:Nord]
+%gold. Thanks, friend.
+
+[Service:Done:Spend:Angry:Race:Nord]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Race:Nord]
+%gold. Good trade.
+
+[Service:Done:Spend:Happy:Race:Nord]
+%gold! A fine trade.
+
+[Service:Done:BigSpend:Angry:Race:Nord]
+%gold. Fine. Very fine.
+
+[Service:Done:BigSpend:Neutral:Race:Nord]
+%gold. A strong deal.
+
+[Service:Done:BigSpend:Happy:Race:Nord]
+%gold! That calls for mead!
+
+[Service:Done:Sale:Angry:Race:Nord]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:Nord]
+%gold for your goods.
+
+[Service:Done:Sale:Happy:Race:Nord]
+%gold! Good spoils.
+
+[Service:Done:BigSale:Angry:Race:Nord]
+%gold. A heavy purse for you.
+
+[Service:Done:BigSale:Neutral:Race:Nord]
+%gold. A big haul.
+
+[Service:Done:BigSale:Happy:Race:Nord]
+%gold! Spoils worth singing about!
+
+[Service:Done:Swap:Angry:Race:Nord]
+Swap. Done.
+
+[Service:Done:Swap:Neutral:Race:Nord]
+Even trade.
+
+[Service:Done:Swap:Happy:Race:Nord]
+A good swap!
+
+[Service:Done:Banked:Angry:Race:Nord]
+Done.
+
+[Service:Done:Banked:Neutral:Race:Nord]
+Your coin's safe.
+
+[Service:Done:Banked:Happy:Race:Nord]
+Safe as a hold's vault.
+
+[Service:Done:Nothing:Angry:Race:Redguard]
+Nothing? You waste my time.
+
+[Service:Done:Nothing:Neutral:Race:Redguard]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Race:Redguard]
+Nothing? Another day.
+
+[Service:Done:Little:Angry:Race:Redguard]
+%gold. Small.
+
+[Service:Done:Little:Neutral:Race:Redguard]
+%gold. Thank you.
+
+[Service:Done:Little:Happy:Race:Redguard]
+%gold. Thank you, friend.
+
+[Service:Done:Spend:Angry:Race:Redguard]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Race:Redguard]
+%gold. A fair trade.
+
+[Service:Done:Spend:Happy:Race:Redguard]
+%gold! Good dealing.
+
+[Service:Done:BigSpend:Angry:Race:Redguard]
+%gold. Honourable coin.
+
+[Service:Done:BigSpend:Neutral:Race:Redguard]
+%gold. A strong trade.
+
+[Service:Done:BigSpend:Happy:Race:Redguard]
+%gold! A generous deal!
+
+[Service:Done:Sale:Angry:Race:Redguard]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:Redguard]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Race:Redguard]
+%gold! Fine goods.
+
+[Service:Done:BigSale:Angry:Race:Redguard]
+%gold. A big haul.
+
+[Service:Done:BigSale:Neutral:Race:Redguard]
+%gold. You've done well.
+
+[Service:Done:BigSale:Happy:Race:Redguard]
+%gold! A warrior's haul!
+
+[Service:Done:Swap:Angry:Race:Redguard]
+Even. Done.
+
+[Service:Done:Swap:Neutral:Race:Redguard]
+A fair exchange.
+
+[Service:Done:Swap:Happy:Race:Redguard]
+Good trade!
+
+[Service:Done:Banked:Angry:Race:Redguard]
+Done.
+
+[Service:Done:Banked:Neutral:Race:Redguard]
+Settled.
+
+[Service:Done:Banked:Happy:Race:Redguard]
+All in order.
+
+[Service:Done:Nothing:Angry:Race:Breton]
+Nothing? How tiresome.
+
+[Service:Done:Nothing:Neutral:Race:Breton]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Race:Breton]
+Nothing? Another time, perhaps.
+
+[Service:Done:Little:Angry:Race:Breton]
+%gold. Modest.
+
+[Service:Done:Little:Neutral:Race:Breton]
+%gold. Thank you.
+
+[Service:Done:Little:Happy:Race:Breton]
+%gold. How kind.
+
+[Service:Done:Spend:Angry:Race:Breton]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Race:Breton]
+%gold. A tidy sum.
+
+[Service:Done:Spend:Happy:Race:Breton]
+%gold! Lovely.
+
+[Service:Done:BigSpend:Angry:Race:Breton]
+%gold. Well, that's something.
+
+[Service:Done:BigSpend:Neutral:Race:Breton]
+%gold. A handsome sum.
+
+[Service:Done:BigSpend:Happy:Race:Breton]
+%gold! How splendid!
+
+[Service:Done:Sale:Angry:Race:Breton]
+%gold. There.
+
+[Service:Done:Sale:Neutral:Race:Breton]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Race:Breton]
+%gold! Charming goods.
+
+[Service:Done:BigSale:Angry:Race:Breton]
+%gold. Rather a lot.
+
+[Service:Done:BigSale:Neutral:Race:Breton]
+%gold. A large sum.
+
+[Service:Done:BigSale:Happy:Race:Breton]
+%gold! Splendid haul!
+
+[Service:Done:Swap:Angry:Race:Breton]
+Even. Done.
+
+[Service:Done:Swap:Neutral:Race:Breton]
+A fair swap.
+
+[Service:Done:Swap:Happy:Race:Breton]
+A delightful swap!
+
+[Service:Done:Banked:Angry:Race:Breton]
+Done.
+
+[Service:Done:Banked:Neutral:Race:Breton]
+Settled.
+
+[Service:Done:Banked:Happy:Race:Breton]
+All in order.
+
+[Service:Done:Nothing:Angry:Race:DarkElf]
+Nothing? Typical outlander.
+
+[Service:Done:Nothing:Neutral:Race:DarkElf]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Race:DarkElf]
+Nothing? Another time.
+
+[Service:Done:Little:Angry:Race:DarkElf]
+%gold. Meagre.
+
+[Service:Done:Little:Neutral:Race:DarkElf]
+%gold. Accepted.
+
+[Service:Done:Little:Happy:Race:DarkElf]
+%gold. Thank you.
+
+[Service:Done:Spend:Angry:Race:DarkElf]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Race:DarkElf]
+%gold. Fair.
+
+[Service:Done:Spend:Happy:Race:DarkElf]
+%gold. Good business.
+
+[Service:Done:BigSpend:Angry:Race:DarkElf]
+%gold. I'll tolerate you for that.
+
+[Service:Done:BigSpend:Neutral:Race:DarkElf]
+%gold. Significant.
+
+[Service:Done:BigSpend:Happy:Race:DarkElf]
+%gold! Generous, for an outlander.
+
+[Service:Done:Sale:Angry:Race:DarkElf]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:DarkElf]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Race:DarkElf]
+%gold. Decent goods.
+
+[Service:Done:BigSale:Angry:Race:DarkElf]
+%gold. Excessive.
+
+[Service:Done:BigSale:Neutral:Race:DarkElf]
+%gold. A large haul.
+
+[Service:Done:BigSale:Happy:Race:DarkElf]
+%gold. Impressive.
+
+[Service:Done:Swap:Angry:Race:DarkElf]
+Even.
+
+[Service:Done:Swap:Neutral:Race:DarkElf]
+An exchange.
+
+[Service:Done:Swap:Happy:Race:DarkElf]
+A fair exchange.
+
+[Service:Done:Banked:Angry:Race:DarkElf]
+Done.
+
+[Service:Done:Banked:Neutral:Race:DarkElf]
+Settled.
+
+[Service:Done:Banked:Happy:Race:DarkElf]
+In order.
+
+[Service:Done:Nothing:Angry:Race:HighElf]
+Nothing? How very like you.
+
+[Service:Done:Nothing:Neutral:Race:HighElf]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Race:HighElf]
+Nothing? Perhaps another time.
+
+[Service:Done:Little:Angry:Race:HighElf]
+%gold. Trifling.
+
+[Service:Done:Little:Neutral:Race:HighElf]
+%gold. Acceptable.
+
+[Service:Done:Little:Happy:Race:HighElf]
+%gold. Thank you.
+
+[Service:Done:Spend:Angry:Race:HighElf]
+%gold. Adequate.
+
+[Service:Done:Spend:Neutral:Race:HighElf]
+%gold. Satisfactory.
+
+[Service:Done:Spend:Happy:Race:HighElf]
+%gold. Most satisfactory.
+
+[Service:Done:BigSpend:Angry:Race:HighElf]
+%gold. Finally, a worthy sum.
+
+[Service:Done:BigSpend:Neutral:Race:HighElf]
+%gold. Commendable.
+
+[Service:Done:BigSpend:Happy:Race:HighElf]
+%gold! Exemplary.
+
+[Service:Done:Sale:Angry:Race:HighElf]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:HighElf]
+%gold. Acceptable goods.
+
+[Service:Done:Sale:Happy:Race:HighElf]
+%gold. Fine work.
+
+[Service:Done:BigSale:Angry:Race:HighElf]
+%gold. Excessive.
+
+[Service:Done:BigSale:Neutral:Race:HighElf]
+%gold. Considerable.
+
+[Service:Done:BigSale:Happy:Race:HighElf]
+%gold. Impressive.
+
+[Service:Done:Swap:Angry:Race:HighElf]
+Even.
+
+[Service:Done:Swap:Neutral:Race:HighElf]
+An exchange.
+
+[Service:Done:Swap:Happy:Race:HighElf]
+A fitting exchange.
+
+[Service:Done:Banked:Angry:Race:HighElf]
+Done.
+
+[Service:Done:Banked:Neutral:Race:HighElf]
+Settled.
+
+[Service:Done:Banked:Happy:Race:HighElf]
+In perfect order.
+
+[Service:Done:Nothing:Angry:Race:WoodElf]
+Nothing? Wasted my time.
+
+[Service:Done:Nothing:Neutral:Race:WoodElf]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Race:WoodElf]
+Nothing? No matter!
+
+[Service:Done:Little:Angry:Race:WoodElf]
+%gold. Small.
+
+[Service:Done:Little:Neutral:Race:WoodElf]
+%gold. Thanks.
+
+[Service:Done:Little:Happy:Race:WoodElf]
+%gold! Thanks!
+
+[Service:Done:Spend:Angry:Race:WoodElf]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Race:WoodElf]
+%gold. Good.
+
+[Service:Done:Spend:Happy:Race:WoodElf]
+%gold! Good trade!
+
+[Service:Done:BigSpend:Angry:Race:WoodElf]
+%gold. All right, all right.
+
+[Service:Done:BigSpend:Neutral:Race:WoodElf]
+%gold. A big deal.
+
+[Service:Done:BigSpend:Happy:Race:WoodElf]
+%gold! What a day!
+
+[Service:Done:Sale:Angry:Race:WoodElf]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Race:WoodElf]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Race:WoodElf]
+%gold! Nice finds!
+
+[Service:Done:BigSale:Angry:Race:WoodElf]
+%gold. That's a lot.
+
+[Service:Done:BigSale:Neutral:Race:WoodElf]
+%gold. A big haul.
+
+[Service:Done:BigSale:Happy:Race:WoodElf]
+%gold! Quite the hunt!
+
+[Service:Done:Swap:Angry:Race:WoodElf]
+Swap. Done.
+
+[Service:Done:Swap:Neutral:Race:WoodElf]
+Even.
+
+[Service:Done:Swap:Happy:Race:WoodElf]
+Good swap!
+
+[Service:Done:Banked:Angry:Race:WoodElf]
+Done.
+
+[Service:Done:Banked:Neutral:Race:WoodElf]
+Safe.
+
+[Service:Done:Banked:Happy:Race:WoodElf]
+All safe!
+
+[Service:Done:Nothing:Angry:Social:Nobility]
+Nothing? You squander my attention.
+
+[Service:Done:Nothing:Neutral:Social:Nobility]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Social:Nobility]
+Nothing? Another time.
+
+[Service:Done:Little:Angry:Social:Nobility]
+%gold. A trifle.
+
+[Service:Done:Little:Neutral:Social:Nobility]
+%gold. Noted.
+
+[Service:Done:Little:Happy:Social:Nobility]
+%gold. Thank you.
+
+[Service:Done:Spend:Angry:Social:Nobility]
+%gold. Adequate.
+
+[Service:Done:Spend:Neutral:Social:Nobility]
+%gold. Satisfactory.
+
+[Service:Done:Spend:Happy:Social:Nobility]
+%gold. Very good.
+
+[Service:Done:BigSpend:Angry:Social:Nobility]
+%gold. That is a respectable sum.
+
+[Service:Done:BigSpend:Neutral:Social:Nobility]
+%gold. Considerable.
+
+[Service:Done:BigSpend:Happy:Social:Nobility]
+%gold! Most generous.
+
+[Service:Done:Sale:Angry:Social:Nobility]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Social:Nobility]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Social:Nobility]
+%gold. Fine goods.
+
+[Service:Done:BigSale:Angry:Social:Nobility]
+%gold. A large sum.
+
+[Service:Done:BigSale:Neutral:Social:Nobility]
+%gold. Considerable.
+
+[Service:Done:BigSale:Happy:Social:Nobility]
+%gold. Impressive.
+
+[Service:Done:Swap:Angry:Social:Nobility]
+Even.
+
+[Service:Done:Swap:Neutral:Social:Nobility]
+An exchange.
+
+[Service:Done:Swap:Happy:Social:Nobility]
+A fine exchange.
+
+[Service:Done:Banked:Angry:Social:Nobility]
+Settled.
+
+[Service:Done:Banked:Neutral:Social:Nobility]
+In order.
+
+[Service:Done:Banked:Happy:Social:Nobility]
+All in order.
+
+[Service:Done:Nothing:Angry:Social:Merchants]
+Nothing? Bad for business.
+
+[Service:Done:Nothing:Neutral:Social:Merchants]
+Nothing today? Another time.
+
+[Service:Done:Nothing:Happy:Social:Merchants]
+Nothing? The door's always open.
+
+[Service:Done:Little:Angry:Social:Merchants]
+%gold. Thin margins.
+
+[Service:Done:Little:Neutral:Social:Merchants]
+%gold. Every sale counts.
+
+[Service:Done:Little:Happy:Social:Merchants]
+%gold. Thank you for your custom!
+
+[Service:Done:Spend:Angry:Social:Merchants]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Social:Merchants]
+%gold. Good business.
+
+[Service:Done:Spend:Happy:Social:Merchants]
+%gold! Good business!
+
+[Service:Done:BigSpend:Angry:Social:Merchants]
+%gold. All right, that's a good day.
+
+[Service:Done:BigSpend:Neutral:Social:Merchants]
+%gold. My ledger thanks you.
+
+[Service:Done:BigSpend:Happy:Social:Merchants]
+%gold! My best sale this season!
+
+[Service:Done:Sale:Angry:Social:Merchants]
+%gold. That's my profit gone.
+
+[Service:Done:Sale:Neutral:Social:Merchants]
+%gold. A fair price.
+
+[Service:Done:Sale:Happy:Social:Merchants]
+%gold! I'll turn a profit on these.
+
+[Service:Done:BigSale:Angry:Social:Merchants]
+%gold. You've drained my coffers.
+
+[Service:Done:BigSale:Neutral:Social:Merchants]
+%gold. A big purchase for me.
+
+[Service:Done:BigSale:Happy:Social:Merchants]
+%gold! I can sell these on nicely.
+
+[Service:Done:Swap:Angry:Social:Merchants]
+A swap. Fine.
+
+[Service:Done:Swap:Neutral:Social:Merchants]
+Even trade.
+
+[Service:Done:Swap:Happy:Social:Merchants]
+A good trade!
+
+[Service:Done:Banked:Angry:Social:Merchants]
+Done.
+
+[Service:Done:Banked:Neutral:Social:Merchants]
+Settled.
+
+[Service:Done:Banked:Happy:Social:Merchants]
+All in order.
+
+[Service:Done:Nothing:Angry:Social:Commoners]
+Nothing? Waste of time.
+
+[Service:Done:Nothing:Neutral:Social:Commoners]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Social:Commoners]
+Nothing? No matter.
+
+[Service:Done:Little:Angry:Social:Commoners]
+%gold. Not much.
+
+[Service:Done:Little:Neutral:Social:Commoners]
+%gold. Thanks.
+
+[Service:Done:Little:Happy:Social:Commoners]
+%gold! Thanks!
+
+[Service:Done:Spend:Angry:Social:Commoners]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Social:Commoners]
+%gold. Good.
+
+[Service:Done:Spend:Happy:Social:Commoners]
+%gold! That's a good day.
+
+[Service:Done:BigSpend:Angry:Social:Commoners]
+%gold. Can't argue with that.
+
+[Service:Done:BigSpend:Neutral:Social:Commoners]
+%gold. That's a lot.
+
+[Service:Done:BigSpend:Happy:Social:Commoners]
+%gold! I'll eat well tonight!
+
+[Service:Done:Sale:Angry:Social:Commoners]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Social:Commoners]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Social:Commoners]
+%gold! Nice stuff.
+
+[Service:Done:BigSale:Angry:Social:Commoners]
+%gold. That's nearly all I've got.
+
+[Service:Done:BigSale:Neutral:Social:Commoners]
+%gold. Big haul.
+
+[Service:Done:BigSale:Happy:Social:Commoners]
+%gold! You're doing well.
+
+[Service:Done:Swap:Angry:Social:Commoners]
+Swap. Done.
+
+[Service:Done:Swap:Neutral:Social:Commoners]
+Even.
+
+[Service:Done:Swap:Happy:Social:Commoners]
+Good swap!
+
+[Service:Done:Banked:Angry:Social:Commoners]
+Done.
+
+[Service:Done:Banked:Neutral:Social:Commoners]
+Sorted.
+
+[Service:Done:Banked:Happy:Social:Commoners]
+All sorted!
+
+[Service:Done:Nothing:Angry:Social:Scholars]
+Nothing? A waste of study time.
+
+[Service:Done:Nothing:Neutral:Social:Scholars]
+Nothing, then.
+
+[Service:Done:Nothing:Happy:Social:Scholars]
+Nothing? Another time.
+
+[Service:Done:Little:Angry:Social:Scholars]
+%gold. Modest.
+
+[Service:Done:Little:Neutral:Social:Scholars]
+%gold. Noted.
+
+[Service:Done:Little:Happy:Social:Scholars]
+%gold. Thank you.
+
+[Service:Done:Spend:Angry:Social:Scholars]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Social:Scholars]
+%gold. Reasonable.
+
+[Service:Done:Spend:Happy:Social:Scholars]
+%gold. Good.
+
+[Service:Done:BigSpend:Angry:Social:Scholars]
+%gold. That funds a great deal of research.
+
+[Service:Done:BigSpend:Neutral:Social:Scholars]
+%gold. Considerable.
+
+[Service:Done:BigSpend:Happy:Social:Scholars]
+%gold! That funds a whole season of study.
+
+[Service:Done:Sale:Angry:Social:Scholars]
+%gold. Take it.
+
+[Service:Done:Sale:Neutral:Social:Scholars]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Social:Scholars]
+%gold. Interesting items.
+
+[Service:Done:BigSale:Angry:Social:Scholars]
+%gold. Costly.
+
+[Service:Done:BigSale:Neutral:Social:Scholars]
+%gold. A large collection.
+
+[Service:Done:BigSale:Happy:Social:Scholars]
+%gold. Fascinating collection.
+
+[Service:Done:Swap:Angry:Social:Scholars]
+Even.
+
+[Service:Done:Swap:Neutral:Social:Scholars]
+An exchange.
+
+[Service:Done:Swap:Happy:Social:Scholars]
+A fair exchange.
+
+[Service:Done:Banked:Angry:Social:Scholars]
+Done.
+
+[Service:Done:Banked:Neutral:Social:Scholars]
+Recorded.
+
+[Service:Done:Banked:Happy:Social:Scholars]
+All recorded.
+
+[Service:Done:Nothing:Angry:Social:Underworld]
+Nothing? Don't waste my time.
+
+[Service:Done:Nothing:Neutral:Social:Underworld]
+Nothing. Fine.
+
+[Service:Done:Nothing:Happy:Social:Underworld]
+Nothing? Come back with coin.
+
+[Service:Done:Little:Angry:Social:Underworld]
+%gold. Pocket change.
+
+[Service:Done:Little:Neutral:Social:Underworld]
+%gold. Fine.
+
+[Service:Done:Little:Happy:Social:Underworld]
+%gold. Cheers.
+
+[Service:Done:Spend:Angry:Social:Underworld]
+%gold. Done.
+
+[Service:Done:Spend:Neutral:Social:Underworld]
+%gold. Good.
+
+[Service:Done:Spend:Happy:Social:Underworld]
+%gold. Nice doing business.
+
+[Service:Done:BigSpend:Angry:Social:Underworld]
+%gold. Now we're talking.
+
+[Service:Done:BigSpend:Neutral:Social:Underworld]
+%gold. Big business.
+
+[Service:Done:BigSpend:Happy:Social:Underworld]
+%gold! A friend for life.
+
+[Service:Done:Sale:Angry:Social:Underworld]
+%gold. No questions.
+
+[Service:Done:Sale:Neutral:Social:Underworld]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:Social:Underworld]
+%gold. Don't tell me where it's from.
+
+[Service:Done:BigSale:Angry:Social:Underworld]
+%gold. You're cleaning me out.
+
+[Service:Done:BigSale:Neutral:Social:Underworld]
+%gold. Big haul.
+
+[Service:Done:BigSale:Happy:Social:Underworld]
+%gold! Busy hands, eh?
+
+[Service:Done:Swap:Angry:Social:Underworld]
+Swap. Done.
+
+[Service:Done:Swap:Neutral:Social:Underworld]
+Even.
+
+[Service:Done:Swap:Happy:Social:Underworld]
+Nice swap.
+
+[Service:Done:Banked:Angry:Social:Underworld]
+Done.
+
+[Service:Done:Banked:Neutral:Social:Underworld]
+Tucked away.
+
+[Service:Done:Banked:Happy:Social:Underworld]
+Safe.
+
+# ===== Guild groups (paying outcomes and empty visits only) =====
+[Service:Done:Nothing:Angry:FightersGuild]
+Nothing? Then stop wasting a fighter's time.
+
+[Service:Done:Little:Neutral:FightersGuild]
+%gold. Earned like a contract.
+
+[Service:Done:Spend:Neutral:FightersGuild]
+%gold. Earned like a contract.
+
+[Service:Done:BigSpend:Neutral:FightersGuild]
+%gold. Earned like a contract.
+
+[Service:Done:Spend:Happy:FightersGuild]
+%gold! A good day for the guild.
+
+[Service:Done:BigSpend:Happy:FightersGuild]
+%gold! A good day for the guild.
+
+[Service:Done:Nothing:Angry:MagesGuild]
+Nothing? You interrupted my studies for nothing.
+
+[Service:Done:Little:Neutral:MagesGuild]
+%gold. For the guild's coffers.
+
+[Service:Done:Spend:Neutral:MagesGuild]
+%gold. For the guild's coffers.
+
+[Service:Done:BigSpend:Neutral:MagesGuild]
+%gold. For the guild's coffers.
+
+[Service:Done:Spend:Happy:MagesGuild]
+%gold! The guild thanks you.
+
+[Service:Done:BigSpend:Happy:MagesGuild]
+%gold! The guild thanks you.
+
+[Service:Done:Nothing:Angry:Sly]
+Nothing? Keep your purse, then.
+
+[Service:Done:Little:Neutral:Sly]
+%gold. No questions asked.
+
+[Service:Done:Spend:Neutral:Sly]
+%gold. No questions asked.
+
+[Service:Done:BigSpend:Neutral:Sly]
+%gold. No questions asked.
+
+[Service:Done:Spend:Happy:Sly]
+%gold! Nice doing business, friend.
+
+[Service:Done:BigSpend:Happy:Sly]
+%gold! Nice doing business, friend.
+
+[Service:Done:Nothing:Angry:DarkBrotherHood]
+Nothing? Wasting my time is unwise.
+
+[Service:Done:Little:Neutral:DarkBrotherHood]
+%gold. Noted.
+
+[Service:Done:Spend:Neutral:DarkBrotherHood]
+%gold. Noted.
+
+[Service:Done:BigSpend:Neutral:DarkBrotherHood]
+%gold. Noted.
+
+[Service:Done:Spend:Happy:DarkBrotherHood]
+%gold. You'll be remembered. Kindly.
+
+[Service:Done:BigSpend:Happy:DarkBrotherHood]
+%gold. You'll be remembered. Kindly.
+
+[Service:Done:Nothing:Angry:HolyOrder]
+Nothing? May the gods grant you patience.
+
+[Service:Done:Little:Neutral:HolyOrder]
+%gold. The gods see your coin.
+
+[Service:Done:Spend:Neutral:HolyOrder]
+%gold. The gods see your coin.
+
+[Service:Done:BigSpend:Neutral:HolyOrder]
+%gold. The gods see your coin.
+
+[Service:Done:Spend:Happy:HolyOrder]
+%gold! Blessings upon you.
+
+[Service:Done:BigSpend:Happy:HolyOrder]
+%gold! Blessings upon you.
+
+[Service:Done:Nothing:Angry:Temple]
+Nothing? May the gods grant you patience.
+
+[Service:Done:Little:Neutral:Temple]
+%gold. The gods see your coin.
+
+[Service:Done:Spend:Neutral:Temple]
+%gold. The gods see your coin.
+
+[Service:Done:BigSpend:Neutral:Temple]
+%gold. The gods see your coin.
+
+[Service:Done:Spend:Happy:Temple]
+%gold! Blessings upon you.
+
+[Service:Done:BigSpend:Happy:Temple]
+%gold! Blessings upon you.
+
+[Service:Done:Nothing:Angry:KnightlyOrder]
+Nothing? A knight's time is not to be wasted.
+
+[Service:Done:Little:Neutral:KnightlyOrder]
+%gold. Honourably settled.
+
+[Service:Done:Spend:Neutral:KnightlyOrder]
+%gold. Honourably settled.
+
+[Service:Done:BigSpend:Neutral:KnightlyOrder]
+%gold. Honourably settled.
+
+[Service:Done:Spend:Happy:KnightlyOrder]
+%gold! A worthy transaction.
+
+[Service:Done:BigSpend:Happy:KnightlyOrder]
+%gold! A worthy transaction.
+
+[Service:Done:Nothing:Angry:Bards]
+Nothing? Not even worth a verse.
+
+[Service:Done:Little:Neutral:Bards]
+%gold. That's a verse or two.
+
+[Service:Done:Spend:Neutral:Bards]
+%gold. That's a verse or two.
+
+[Service:Done:BigSpend:Neutral:Bards]
+%gold. That's a verse or two.
+
+[Service:Done:Spend:Happy:Bards]
+%gold! That's worth a song!
+
+[Service:Done:BigSpend:Happy:Bards]
+%gold! That's worth a song!
+
+[Service:Done:Nothing:Angry:Necromancers]
+Nothing? Then leave the dead in peace.
+
+[Service:Done:Little:Neutral:Necromancers]
+%gold. Acceptable.
+
+[Service:Done:Spend:Neutral:Necromancers]
+%gold. Acceptable.
+
+[Service:Done:BigSpend:Neutral:Necromancers]
+%gold. Acceptable.
+
+[Service:Done:Spend:Happy:Necromancers]
+%gold. Most useful.
+
+[Service:Done:BigSpend:Happy:Necromancers]
+%gold. Most useful.
+
+[Service:Done:Nothing:Angry:Witches]
+Nothing? The coven's time is not free.
+
+[Service:Done:Little:Neutral:Witches]
+%gold. Accepted.
+
+[Service:Done:Spend:Neutral:Witches]
+%gold. Accepted.
+
+[Service:Done:BigSpend:Neutral:Witches]
+%gold. Accepted.
+
+[Service:Done:Spend:Happy:Witches]
+%gold. The coven thanks you.
+
+[Service:Done:BigSpend:Happy:Witches]
+%gold. The coven thanks you.
+
+# ===== Children (benign) =====
+[Service:Done:Nothing:Angry:Children]
+You didn't buy anything! Hmph.
+
+[Service:Done:Nothing:Neutral:Children]
+Nothing? Okay.
+
+[Service:Done:Nothing:Happy:Children]
+Nothing? That's okay! Come back!
+
+[Service:Done:Little:Angry:Children]
+%gold. That's not much.
+
+[Service:Done:Little:Neutral:Children]
+%gold! Thank you.
+
+[Service:Done:Little:Happy:Children]
+%gold! Yay, thank you!
+
+[Service:Done:Spend:Angry:Children]
+%gold. Fine.
+
+[Service:Done:Spend:Neutral:Children]
+%gold! That's a lot!
+
+[Service:Done:Spend:Happy:Children]
+%gold! Wow, thank you!
+
+[Service:Done:BigSpend:Angry:Children]
+%gold! Wow. Okay, I'm not cross anymore.
+
+[Service:Done:BigSpend:Neutral:Children]
+%gold! That's so much!
+
+[Service:Done:BigSpend:Happy:Children]
+%gold! That's more than I've ever seen!
+
+[Service:Done:Sale:Angry:Children]
+Here's your %gold.
+
+[Service:Done:Sale:Neutral:Children]
+%gold for you!
+
+[Service:Done:Sale:Happy:Children]
+%gold! You brought cool things!
+
+[Service:Done:BigSale:Angry:Children]
+%gold! That's all my money!
+
+[Service:Done:BigSale:Neutral:Children]
+%gold! So much!
+
+[Service:Done:BigSale:Happy:Children]
+%gold! You're rich!
+
+[Service:Done:Swap:Angry:Children]
+A swap. Fine.
+
+[Service:Done:Swap:Neutral:Children]
+A swap!
+
+[Service:Done:Swap:Happy:Children]
+Swapsies! Fun!
+
+[Service:Done:Banked:Angry:Children]
+It's done.
+
+[Service:Done:Banked:Neutral:Children]
+All done!
+
+[Service:Done:Banked:Happy:Children]
+All done! That was easy!
+
+# ===== Red Lantern / Prostitutes (shared) =====
+[Service:Done:Nothing:Angry:RedLantern]
+Nothing? Looking is free. Barely.
+
+[Service:Done:Nothing:Neutral:RedLantern]
+Just looking? That's how it starts.
+
+[Service:Done:Nothing:Happy:RedLantern]
+Nothing today, sweetling? You know where to find me.
+
+[Service:Done:Little:Angry:RedLantern]
+%gold. A light purse, I see.
+
+[Service:Done:Little:Neutral:RedLantern]
+%gold. Business is business.
+
+[Service:Done:Little:Happy:RedLantern]
+%gold. Thank you, sweetling.
+
+[Service:Done:Spend:Angry:RedLantern]
+%gold. Fine.
+
+[Service:Done:Spend:Neutral:RedLantern]
+%gold. A good customer.
+
+[Service:Done:Spend:Happy:RedLantern]
+%gold! You know how to treat a professional.
+
+[Service:Done:BigSpend:Angry:RedLantern]
+%gold. All right, you're forgiven.
+
+[Service:Done:BigSpend:Neutral:RedLantern]
+%gold. A very good customer.
+
+[Service:Done:BigSpend:Happy:RedLantern]
+%gold! Come back soon, generous one.
+
+[Service:Done:Sale:Angry:RedLantern]
+%gold. Don't get used to it.
+
+[Service:Done:Sale:Neutral:RedLantern]
+%gold. Fair.
+
+[Service:Done:Sale:Happy:RedLantern]
+%gold. Lovely doing business.
+
+[Service:Done:BigSale:Angry:RedLantern]
+%gold. That's a night's earnings, and more.
+
+[Service:Done:BigSale:Neutral:RedLantern]
+%gold. A big deal.
+
+[Service:Done:BigSale:Happy:RedLantern]
+%gold! You drive a sweet bargain.
+
+[Service:Done:Swap:Angry:RedLantern]
+A swap. Fine.
+
+[Service:Done:Swap:Neutral:RedLantern]
+Even trade.
+
+[Service:Done:Swap:Happy:RedLantern]
+A sweet swap.
+
+[Service:Done:Banked:Angry:RedLantern]
+Done.
+
+[Service:Done:Banked:Neutral:RedLantern]
+Handled.
+
+[Service:Done:Banked:Happy:RedLantern]
+All settled, sweetling.
+
+# ===== Rep (Low = disliked, High = liked) =====
+[Service:Done:Nothing:Angry:Rep:Low]
+Nothing. As I expected from you.
+
+[Service:Done:Nothing:Neutral:Rep:Low]
+Nothing. Fine. Good riddance to the bother.
+
+[Service:Done:Nothing:Happy:Rep:Low]
+Nothing? Can't say I'm surprised.
+
+[Service:Done:Little:Angry:Rep:Low]
+%gold. Your coin's as good as anyone's, sadly.
+
+[Service:Done:Little:Neutral:Rep:Low]
+%gold. I'll take it. Not you.
+
+[Service:Done:Little:Happy:Rep:Low]
+%gold. Coin's coin, even yours.
+
+[Service:Done:Spend:Angry:Rep:Low]
+%gold. Your coin's as good as anyone's, sadly.
+
+[Service:Done:Spend:Neutral:Rep:Low]
+%gold. I'll take it. Not you.
+
+[Service:Done:Spend:Happy:Rep:Low]
+%gold. Coin's coin, even yours.
+
+[Service:Done:BigSpend:Angry:Rep:Low]
+%gold. Your coin's as good as anyone's, sadly.
+
+[Service:Done:BigSpend:Neutral:Rep:Low]
+%gold. I'll take it. Not you.
+
+[Service:Done:BigSpend:Happy:Rep:Low]
+%gold. Coin's coin, even yours.
+
+[Service:Done:Nothing:Angry:Rep:High]
+Nothing? Even you have off days.
+
+[Service:Done:Nothing:Neutral:Rep:High]
+Nothing today? Always good to see you anyway.
+
+[Service:Done:Nothing:Happy:Rep:High]
+Nothing? No matter, friend. You're always welcome.
+
+[Service:Done:Little:Angry:Rep:High]
+%gold. For you, I'll stop grumbling.
+
+[Service:Done:Little:Neutral:Rep:High]
+%gold. Always a pleasure with you.
+
+[Service:Done:Little:Happy:Rep:High]
+%gold! Always a pleasure, friend.
+
+[Service:Done:Spend:Angry:Rep:High]
+%gold. For you, I'll stop grumbling.
+
+[Service:Done:Spend:Neutral:Rep:High]
+%gold. Always a pleasure with you.
+
+[Service:Done:Spend:Happy:Rep:High]
+%gold! Always a pleasure, friend.
+
+[Service:Done:BigSpend:Angry:Rep:High]
+%gold. For you, I'll stop grumbling.
+
+[Service:Done:BigSpend:Neutral:Rep:High]
+%gold. Always a pleasure with you.
+
+[Service:Done:BigSpend:Happy:Rep:High]
+%gold! Always a pleasure, friend.

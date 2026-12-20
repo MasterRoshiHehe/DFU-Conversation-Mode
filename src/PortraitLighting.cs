@@ -127,74 +127,6 @@ namespace ConversationMode
         }
         static bool snapNext;
 
-        // Call at the end of a frame in which the NPC's sprite was rendered normally.
-        // Samples the sprite quad on screen and its texture at the same UVs; light = screen / texture.
-        public static bool MeasureSprite(GameObject npc, Camera cam, out Color light)
-        {
-            light = Color.white;
-            MeshFilter mf = null;
-            MeshRenderer mr = null;
-            foreach (MeshRenderer r in npc.GetComponentsInChildren<MeshRenderer>())
-            {
-                if (r == null || !r.enabled) continue;
-                MeshFilter f = r.GetComponent<MeshFilter>();
-                if (f != null && f.sharedMesh != null && f.sharedMesh.vertexCount >= 4) { mr = r; mf = f; break; }
-            }
-            if (mr == null || mr.sharedMaterial == null)
-                return false;
-            Texture tex = mr.sharedMaterial.mainTexture;
-            if (tex == null)
-                return false;
-
-            Mesh mesh = mf.sharedMesh;
-            Vector3[] verts = mesh.vertices;
-            Vector2[] uvs = mesh.uv;
-            if (verts.Length < 4 || uvs.Length != verts.Length)
-                return false;
-            // Corners of the quad by local position: bottom-left, bottom-right, top-left, top-right.
-            int bl = -1, br = -1, tl = -1, tr = -1;
-            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
-            for (int i = 0; i < 4; i++)
-            {
-                minX = Mathf.Min(minX, verts[i].x); maxX = Mathf.Max(maxX, verts[i].x);
-                minY = Mathf.Min(minY, verts[i].y); maxY = Mathf.Max(maxY, verts[i].y);
-            }
-            float midX = (minX + maxX) * 0.5f, midY = (minY + maxY) * 0.5f;
-            for (int i = 0; i < 4; i++)
-            {
-                bool right = verts[i].x > midX, top = verts[i].y > midY;
-                if (!right && !top) bl = i; else if (right && !top) br = i; else if (!right) tl = i; else tr = i;
-            }
-            if (bl < 0 || br < 0 || tl < 0 || tr < 0)
-                return false;
-
-            // Read the world without any UI on top: retro mode already renders into the camera's own texture;
-            // otherwise render this frame once more into a temporary texture (same view, lights, shadows,
-            // post effects; no talk window, subtitles or HUD over the sprite).
-            RenderTexture own = null;
-            RenderTexture source = cam.targetTexture;
-            if (source == null)
-            {
-                own = RenderTexture.GetTemporary(Mathf.Max(16, Screen.width), Mathf.Max(16, Screen.height), 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-                cam.targetTexture = own;
-                source = own;
-            }
-            try
-            {
-                if (own != null)
-                    cam.Render();
-                return MeasureFrom(source, mr, mf, verts, uvs, bl, br, tl, tr, tex, cam, out light);
-            }
-            finally
-            {
-                if (own != null)
-                {
-                    cam.targetTexture = null;
-                    RenderTexture.ReleaseTemporary(own);
-                }
-            }
-        }
-
         static bool MeasureFrom(RenderTexture source, MeshRenderer mr, MeshFilter mf, Vector3[] verts, Vector2[] uvs,
             int bl, int br, int tl, int tr, Texture tex, Camera cam, out Color light)
         {
@@ -299,7 +231,7 @@ namespace ConversationMode
         {
             if (Time.unscaledTime >= nextLightScan)
             {
-                lights = Object.FindObjectsOfType<Light>();
+                lights = SceneCache.Lights();   // v0.77.0: built after transitions, not here
                 nextLightScan = Time.unscaledTime + 1f;
             }
 

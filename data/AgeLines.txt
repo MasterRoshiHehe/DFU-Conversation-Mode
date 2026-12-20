@@ -1,0 +1,3528 @@
+# AgeLines.txt - NPC answers to "How old are you?" by LOOK stage (Conversation Mode 0.69.4+). NPC writer 2, 2026-12-20.
+# Keys: [About:Age:<Vague|Tease>:<Child|Young|Adult|Mature|Elderly>] and [...:<Stage>:<Angry|Neutral|Happy>]; web-tag variants on the mood-less stage key.
+# Rules: never a number, never a stage other than the NPC's look. Vague hints at the stage, Tease dodges playfully but stays in the stage.
+# Lie section at the end: understates within the look stage.
+# Child: gentle only; no Lover, RedLantern, Sly, Underworld, guild or temple variants. Refuse lines stay in AboutLines.txt.
+
+[About:Age:Vague:Child]
+I'm not grown up yet.
+Little still. But I'm growing!
+Not very old at all.
+Old enough to help out. Mostly.
+
+[About:Age:Vague:Child:Angry]
+Not grown up. Stop asking.
+Little. So what?
+I'm not a baby, if that's what you mean.
+Old enough to not like that question.
+
+[About:Age:Vague:Child:Neutral]
+Not grown up yet.
+I'm still a child.
+Not very old.
+Young. Everyone says so.
+
+[About:Age:Vague:Child:Happy]
+Not grown up yet, but soon!
+Little, but getting bigger every day!
+Young! Very young!
+Old enough to stay up a bit later. Sometimes.
+
+[About:Age:Tease:Child]
+Guess!
+Bet you can't guess!
+How old do you think?
+That's a secret. A little one.
+
+[About:Age:Tease:Child:Angry]
+Guess. Or don't.
+Why do you want to know?
+Not telling you.
+You guess. I'm not saying.
+
+[About:Age:Tease:Child:Neutral]
+Guess!
+How old do you think I am?
+Can you guess?
+Older than a baby. Hehe.
+
+[About:Age:Tease:Child:Happy]
+Guess! Go on, guess!
+Bet you can't guess!
+Hehe. How old do I look?
+It's a secret! Guess!
+
+[About:Age:Vague:Young]
+Young still.
+Not long grown.
+Young enough.
+My life's still mostly ahead of me.
+
+[About:Age:Vague:Young:Angry]
+Young. Is that a problem?
+Young enough to be tired of that question.
+Young. Don't make anything of it.
+Not long grown, and no business of yours.
+
+[About:Age:Vague:Young:Neutral]
+Young, still.
+Not long out of childhood.
+Young enough.
+Still young, I suppose.
+
+[About:Age:Vague:Young:Happy]
+Young, and glad of it!
+Still young. The best years, they say!
+Young enough to try everything once.
+Barely grown, and loving every day of it.
+
+[About:Age:Tease:Young]
+Guess.
+How old do I look?
+Young enough. You can see that much.
+Young enough to still get asked that.
+
+[About:Age:Tease:Young:Angry]
+Guess. You're looking hard enough.
+Young. Now stop staring.
+How old do I look? Answer carefully.
+Young enough to know when someone's prying.
+
+[About:Age:Tease:Young:Neutral]
+How old do I look?
+Guess. Young, obviously.
+Young enough. You can see that.
+Would you believe me if I told you?
+
+[About:Age:Tease:Young:Happy]
+Guess! Young, obviously.
+How old do I look? Be kind.
+Young! Isn't it obvious?
+Young! You'd have guessed that, surely.
+
+[About:Age:Vague:Adult]
+Neither young nor old.
+Grown, and then some.
+In my prime, I'd like to think.
+Old enough to know a few things.
+
+[About:Age:Vague:Adult:Angry]
+Grown. That's all you need to know.
+Old enough to have no patience for this.
+Neither young nor old. Leave it.
+In my prime, and too busy for this.
+
+[About:Age:Vague:Adult:Neutral]
+In my prime, I suppose.
+Grown, well grown.
+Neither green nor grey.
+Old enough to know better, young enough not to care.
+
+[About:Age:Vague:Adult:Happy]
+In my prime! Can't you tell?
+Grown, and the better for it.
+Right in the middle, and loving it.
+Old enough to know things, young enough to enjoy them.
+
+[About:Age:Tease:Adult]
+How old do I look?
+Guess. Neither green nor grey, I'll give you that.
+Old enough to keep my own counsel.
+Somewhere in the good years.
+
+[About:Age:Tease:Adult:Angry]
+How old do I look? Careful now.
+Guess, and guess kindly.
+Grown. More than that is my business.
+In my prime. Don't push it.
+
+[About:Age:Tease:Adult:Neutral]
+How old do I look?
+Guess. I'm somewhere in the good years.
+Older than a lad, younger than a grandfather. Guess.
+Grown. You can work out the rest.
+
+[About:Age:Tease:Adult:Happy]
+Guess! I'll tell you if you're warm.
+How old do I look? Flatter me.
+In my prime, as you can plainly see.
+Old enough to be interesting. Guess.
+
+[About:Age:Vague:Mature]
+Not young anymore.
+Well past my youth.
+Seasoned, let's say.
+The grey is coming in, if you must know.
+
+[About:Age:Vague:Mature:Angry]
+Not young. Happy?
+Old enough to be tired of rude questions.
+Past my youth. Leave it there.
+Seasoned. And short on patience.
+
+[About:Age:Vague:Mature:Neutral]
+Not young anymore.
+Past my youth.
+Seasoned, let's say.
+Further along than I'd like.
+
+[About:Age:Vague:Mature:Happy]
+Seasoned, like a good stew!
+Past my youth, and none the worse for it.
+Not young, but not done yet!
+The grey's coming in, and I've earned every hair.
+
+[About:Age:Tease:Mature]
+How old do I look? Be gentle.
+Guess. But mind the grey.
+Old enough to have stopped counting.
+Not as young as I used to be. Guess the rest.
+
+[About:Age:Tease:Mature:Angry]
+How old do I look? Think before you answer.
+Guess. And be kind about it.
+Not young. Don't rub it in.
+Old enough to have stopped answering that.
+
+[About:Age:Tease:Mature:Neutral]
+Guess. Mind the grey.
+How old do I look? Truthfully.
+Not as young as I was. Guess the rest.
+Old enough to have stopped counting.
+
+[About:Age:Tease:Mature:Happy]
+Guess, and flatter me.
+How old do I look? Lie a little.
+Old enough to know better, and I do it anyway.
+Seasoned! Guess how seasoned.
+
+[About:Age:Vague:Elderly]
+Old.
+Older than most.
+Long in the tooth.
+These old bones have seen a lot.
+
+[About:Age:Vague:Elderly:Angry]
+Old. Satisfied?
+Old enough to have no patience left.
+Old, and tired of the question.
+Old. These bones ache when people pry.
+
+[About:Age:Vague:Elderly:Neutral]
+Old.
+Older than most around here.
+Long in the tooth, I'm afraid.
+These old bones have seen a great deal.
+
+[About:Age:Vague:Elderly:Happy]
+Old as the hills, and still here!
+Old, and still kicking!
+Ancient, to hear the young ones tell it.
+These old bones have plenty of life in them yet.
+
+[About:Age:Tease:Elderly]
+How old do I look? Old, I'd wager.
+Guess. Go on, start high.
+Older than you, that's certain.
+Old enough to stop answering that.
+
+[About:Age:Tease:Elderly:Angry]
+Old. You can see that. Why ask?
+Guess. Start high.
+Older than your manners, that's certain.
+Old enough not to suffer fools.
+
+[About:Age:Tease:Elderly:Neutral]
+Older than you, that's certain.
+Guess. Start high.
+How old do I look? Old, I'd wager.
+Old enough to have forgotten. Almost.
+
+[About:Age:Tease:Elderly:Happy]
+Guess! Start high, then go higher.
+Older than you, young one. Ha!
+Old enough to tell you stories you wouldn't believe.
+How old do I look? Old as the hills, they say.
+
+[About:Age:Vague:Child:Arch:Innocent]
+I'm still little, but I'm good at helping!
+Not grown up yet. Mama says I'm growing fast.
+I'm young. Is that all right?
+
+[About:Age:Tease:Child:Arch:Innocent]
+Guess! I won't mind if you're wrong.
+Can you tell? I'm not very big yet.
+Hehe. How old do you think?
+
+[About:Age:Vague:Young:Arch:Innocent]
+Young, I think. Everyone says I've a lot to learn.
+Still young. Is that bad?
+Not long grown, but I'm trying my best.
+
+[About:Age:Tease:Young:Arch:Innocent]
+How old do I look? Oh, don't be too honest.
+Guess! I'm young, that part's easy.
+Young enough to still believe most people. Guess the rest.
+
+[About:Age:Vague:Adult:Arch:Innocent]
+Grown, I suppose, though I don't always feel it.
+In my prime, they tell me.
+Old enough, I think. Is that a good answer?
+
+[About:Age:Tease:Adult:Arch:Innocent]
+Guess! I hope you guess young.
+How old do I look? Please be kind.
+Grown, but I still feel new to it all. Guess.
+
+[About:Age:Vague:Mature:Arch:Innocent]
+Not young anymore, I'm afraid.
+Further along than I feel inside.
+Past my youth, but I still see the good in things.
+
+[About:Age:Tease:Mature:Arch:Innocent]
+Guess. But be gentle, please.
+How old do I look? Oh, I don't mind the grey.
+Older than I feel. Guess how much.
+
+[About:Age:Vague:Elderly:Arch:Innocent]
+Old, I'm afraid. But I still feel young inside.
+Very old. Isn't it wonderful to have lived so long?
+Old. Everyone's been very kind about it.
+
+[About:Age:Tease:Elderly:Arch:Innocent]
+Guess! Oh, start high, dear.
+How old do I look? Old, I think.
+Older than you. But my heart is still young.
+
+[About:Age:Vague:Child:Arch:Everyman]
+Not grown up yet. Same as most kids round here.
+Little. Littler than I'd like.
+Not very old. Just ordinary young.
+
+[About:Age:Tease:Child:Arch:Everyman]
+Guess! Everybody guesses wrong.
+How old do you think? Go on.
+Older than a baby, younger than you.
+
+[About:Age:Vague:Young:Arch:Everyman]
+Young, same as most of the town.
+Not long grown. Nothing special.
+Young enough. Same as anyone.
+
+[About:Age:Tease:Young:Arch:Everyman]
+Guess. You'll get close.
+How old do I look? Young, like everyone says.
+Young enough. Not much else to it.
+
+[About:Age:Vague:Adult:Arch:Everyman]
+Grown, same as anyone.
+Neither young nor old. Ordinary, really.
+Middling. Nothing to write home about.
+
+[About:Age:Tease:Adult:Arch:Everyman]
+Guess. It's not exciting, I promise.
+How old do I look? Ordinary age, I'd say.
+Grown. Guess the rest, if you care.
+
+[About:Age:Vague:Mature:Arch:Everyman]
+Not young anymore. Happens to us all.
+Getting on, like the rest of us.
+Past my youth. The knees remind me.
+
+[About:Age:Tease:Mature:Arch:Everyman]
+Guess. Mind the knees.
+How old do I look? Be honest, I can take it.
+Old enough to complain about the young. Guess.
+
+[About:Age:Vague:Elderly:Arch:Everyman]
+Old. Plain old.
+Older than most round here.
+Old as dirt, the young ones say.
+
+[About:Age:Tease:Elderly:Arch:Everyman]
+Guess. Start high. Higher.
+How old do I look? Old, that's how.
+Old enough to remember when bread was cheap. Guess.
+
+[About:Age:Vague:Child:Arch:Hero]
+Not grown up yet. But I'll be a hero one day!
+Little now. Not forever.
+Young. But I'm brave already.
+
+[About:Age:Tease:Child:Arch:Hero]
+Guess! I'm strong for my age.
+How old do you think? Heroes don't tell!
+Guess. I'll be big soon.
+
+[About:Age:Vague:Young:Arch:Hero]
+Young, and with everything yet to prove.
+Not long grown. Old enough to stand my ground.
+Young. My best deeds are ahead of me.
+
+[About:Age:Tease:Young:Arch:Hero]
+How old do I look? Young enough to have something to prove.
+Guess. Young, and ready for anything.
+Old enough to fight, young enough to fight well.
+
+[About:Age:Vague:Adult:Arch:Hero]
+In my prime, where a fighter should be.
+Grown, and tested.
+Old enough to have earned a few scars.
+
+[About:Age:Tease:Adult:Arch:Hero]
+How old do I look? Old enough to have done some things worth telling.
+Guess. In my prime, that's what matters.
+Grown, and not slowing down. Guess the rest.
+
+[About:Age:Vague:Mature:Arch:Hero]
+Past my youth, not past my courage.
+Seasoned. Like a good blade.
+Not young, but still able.
+
+[About:Age:Tease:Mature:Arch:Hero]
+Guess. But I'll still match anyone younger.
+How old do I look? Seasoned, I hope.
+Old enough to have outlived my rivals. Guess.
+
+[About:Age:Vague:Elderly:Arch:Hero]
+Old. Old, but still standing.
+Older than most of my foes ever got.
+Old, and every year was hard won.
+
+[About:Age:Tease:Elderly:Arch:Hero]
+Guess. Start high. I've outlasted a lot.
+How old do I look? Old, and still unbeaten.
+Older than you. And I've seen worse days than this.
+
+[About:Age:Vague:Child:Arch:Outlaw]
+Not grown up. Don't tell me what to do, though.
+Little. But I'm fast.
+Young. So what?
+
+[About:Age:Tease:Child:Arch:Outlaw]
+Guess. Not telling.
+Why, are you a guard?
+Bet you can't guess. Hehe.
+
+[About:Age:Vague:Young:Arch:Outlaw]
+Young enough to run faster than the guard.
+Not long grown. Long enough to learn some tricks.
+Young. Got a problem with that?
+
+[About:Age:Tease:Young:Arch:Outlaw]
+Guess. I'm not filling out any forms.
+How old do I look? Old enough.
+Young. Now why would you care, unless you're counting heads for someone?
+
+[About:Age:Vague:Adult:Arch:Outlaw]
+Old enough to know who to avoid.
+Grown. Grown and careful.
+In my prime. Wouldn't you like to know what I do with it.
+
+[About:Age:Tease:Adult:Arch:Outlaw]
+Guess. I don't give out what I don't have to.
+How old do I look? That's all you get.
+Grown. The rest is my business.
+
+[About:Age:Vague:Mature:Arch:Outlaw]
+Older than most in my line of life get.
+Past my youth, and still free.
+Seasoned. And still nobody's servant.
+
+[About:Age:Tease:Mature:Arch:Outlaw]
+Guess. And guess quietly.
+How old do I look? Old enough to be careful who asks.
+Old enough to have outrun a lot. Guess the rest.
+
+[About:Age:Vague:Elderly:Arch:Outlaw]
+Old. Somehow.
+Older than anyone thought I'd get.
+Old, and still not caught.
+
+[About:Age:Tease:Elderly:Arch:Outlaw]
+Guess. I've outlived every warrant. Heh.
+How old do I look? Old and crafty.
+Older than you, and slipperier.
+
+[About:Age:Vague:Child:Arch:Explorer]
+Not grown up yet. When I am, I'll go everywhere!
+Little. But I've been all over town.
+Young. Too young to travel, they say.
+
+[About:Age:Tease:Child:Arch:Explorer]
+Guess! Then tell me where you're from.
+How old do you think? Have you been far away?
+Guess! I'll guess where you're from.
+
+[About:Age:Vague:Young:Arch:Explorer]
+Young, with a lot of road ahead.
+Not long grown. Not long enough to have seen much.
+Young. I've barely left the first milestone.
+
+[About:Age:Tease:Young:Arch:Explorer]
+How old do I look? Young, and restless.
+Guess. Young enough to want to go everywhere.
+Old enough to leave home. Guess the rest.
+
+[About:Age:Vague:Adult:Arch:Explorer]
+Grown, and well travelled.
+In my prime, with miles behind me.
+Old enough to have seen a few provinces.
+
+[About:Age:Tease:Adult:Arch:Explorer]
+Guess. Count the roads I've walked, not the years.
+How old do I look? Weathered, I hope.
+Grown. Old enough to have lost count of the miles.
+
+[About:Age:Vague:Mature:Arch:Explorer]
+Past my youth, but not past wandering.
+Seasoned by sun and road.
+Not young, but the road still calls.
+
+[About:Age:Tease:Mature:Arch:Explorer]
+Guess. The weather adds a few, mind.
+How old do I look? Blame the road for the rest.
+Old enough to have worn out a lot of boots. Guess.
+
+[About:Age:Vague:Elderly:Arch:Explorer]
+Old. I've seen most of the Iliac Bay, and more.
+Old as the old roads.
+Old, and still curious.
+
+[About:Age:Tease:Elderly:Arch:Explorer]
+Guess. I've walked longer than you've lived.
+How old do I look? Old, and widely travelled.
+Older than you. Tell me where you've been, and I'll tell you if it changed.
+
+[About:Age:Vague:Child:Arch:Creator]
+Not grown up yet. I make things, though!
+Little. I drew a horse yesterday.
+Young. But I'm good with my hands.
+
+[About:Age:Tease:Child:Arch:Creator]
+Guess! I'll draw you a picture if you guess right.
+How old do you think?
+Guess. I'm older than my best drawing.
+
+[About:Age:Vague:Young:Arch:Creator]
+Young. Still learning my craft.
+Not long grown. My best work is ahead of me.
+Young, with a head full of ideas.
+
+[About:Age:Tease:Young:Arch:Creator]
+How old do I look? Young enough to still have all my ideas.
+Guess. Young, and still making.
+Old enough to have made something worth seeing. Guess the rest.
+
+[About:Age:Vague:Adult:Arch:Creator]
+In my prime, and at my best work.
+Grown, and getting better at what I do.
+Old enough to have made a few things I'm proud of.
+
+[About:Age:Tease:Adult:Arch:Creator]
+Guess. I'd rather you guessed what I've made.
+How old do I look? Measure me by my work.
+Grown. The rest isn't interesting. The work is.
+
+[About:Age:Vague:Mature:Arch:Creator]
+Past my youth, and the better craftsman for it.
+Seasoned. Like good wood.
+Not young, but my hands remember everything.
+
+[About:Age:Tease:Mature:Arch:Creator]
+Guess. Craft ages well, and so do I.
+How old do I look? Weathered, like a well-used tool.
+Old enough to have made a lifetime of things. Guess.
+
+[About:Age:Vague:Elderly:Arch:Creator]
+Old. Old enough to have left something behind.
+Old, and still making.
+Old as my oldest work, almost.
+
+[About:Age:Tease:Elderly:Arch:Creator]
+Guess. My work will outlast the answer.
+How old do I look? Old, and still sharp.
+Older than you. I was making things before you were born.
+
+[About:Age:Vague:Child:Arch:Ruler]
+I'm young, but I'll be in charge one day.
+Not grown up. But I know how things should be done.
+Young. That doesn't mean you can boss me.
+
+[About:Age:Tease:Child:Arch:Ruler]
+Guess. And be quick about it.
+That's not a question for you to ask. Guess.
+How old do you think? Answer properly.
+
+[About:Age:Vague:Young:Arch:Ruler]
+Young. But old enough to command.
+Not long grown, and already responsible for much.
+Young. Do not mistake that for weak.
+
+[About:Age:Tease:Young:Arch:Ruler]
+You may guess.
+How old do I look? Old enough to be obeyed.
+Young. Your point being?
+
+[About:Age:Vague:Adult:Arch:Ruler]
+In my prime, as one who leads should be.
+Grown, and well established.
+Old enough to command respect.
+
+[About:Age:Tease:Adult:Arch:Ruler]
+You may guess, if you are careful.
+How old do I look? Old enough to expect manners.
+Grown. Beyond that, it is my affair.
+
+[About:Age:Vague:Mature:Arch:Ruler]
+Past my youth, and the wiser ruler for it.
+Seasoned in authority.
+Not young. Experienced.
+
+[About:Age:Tease:Mature:Arch:Ruler]
+You may guess. Kindly.
+How old do I look? Distinguished, I trust.
+Old enough to have outlasted my critics. Guess.
+
+[About:Age:Vague:Elderly:Arch:Ruler]
+Old, and long accustomed to being obeyed.
+Old. Old enough to have seen many rise and fall.
+Old, and still in command of my faculties.
+
+[About:Age:Tease:Elderly:Arch:Ruler]
+Guess, and show some respect while you do.
+How old do I look? Venerable, I would hope.
+Older than you, and far more experienced.
+
+[About:Age:Vague:Child:Arch:Magician]
+I'm little. But I dream big things.
+Not grown up. I saw a star fall once.
+Young. I can almost see the future.
+
+[About:Age:Tease:Child:Arch:Magician]
+Guess! I already know if you'll be right.
+Hehe. The stars know. Do you?
+How old do you think? I know what you'll say.
+
+[About:Age:Vague:Young:Arch:Magician]
+Young. But I've dreamed a great deal already.
+Not long grown, but I dream deep.
+Young. My dreams feel much older.
+
+[About:Age:Tease:Young:Arch:Magician]
+Guess. The stars would tell you.
+How old do I look? Look closer.
+Young, they say. I feel the turns of the world all the same.
+
+[About:Age:Vague:Adult:Arch:Magician]
+Grown, in this turning of the wheel.
+In my prime. A good time to see clearly.
+Old enough to see the patterns.
+
+[About:Age:Tease:Adult:Arch:Magician]
+Guess. You may be closer than you think.
+How old do I look? What do you see?
+Grown. The rest is written somewhere. Not here.
+
+[About:Age:Vague:Mature:Arch:Magician]
+Past my youth. The visions grow clearer with time.
+Seasoned. The patterns are plainer now.
+Not young. The world has whispered to me a long while.
+
+[About:Age:Tease:Mature:Arch:Magician]
+Guess. I already know your answer.
+How old do I look? Interesting. Tell me.
+Old enough to have seen my own dreams come true. Guess.
+
+[About:Age:Vague:Elderly:Arch:Magician]
+Old. Old enough to see the end of things from here.
+Old as some secrets.
+Old. Time and I have an understanding.
+
+[About:Age:Tease:Elderly:Arch:Magician]
+Guess. Time keeps its own count.
+How old do I look? The truth is in your eyes.
+Older than you. And I dreamed of you once, I think.
+
+[About:Age:Vague:Young:Arch:Lover]
+Young, and in full bloom.
+Young enough to enjoy every moment.
+Not long grown, and not wasting a day.
+
+[About:Age:Tease:Young:Arch:Lover]
+How old do I look? Say something nice.
+Guess. Young, and lovely, I'd hope.
+Young enough to blush when you stare like that.
+
+[About:Age:Vague:Adult:Arch:Lover]
+In my prime. Haven't you noticed?
+Grown, and at my loveliest.
+Old enough to know what I like.
+
+[About:Age:Tease:Adult:Arch:Lover]
+How old do I look? Careful, flattery works.
+Guess. Do I look a day out of my prime?
+A lady never says. Nor a gentleman. Guess.
+
+[About:Age:Vague:Mature:Arch:Lover]
+Past my youth, and more beautiful for it, I hope.
+Seasoned, like fine wine.
+Not young, but still worth a second look.
+
+[About:Age:Tease:Mature:Arch:Lover]
+Guess. And lie a little, sweetly.
+How old do I look? Be charming.
+Old enough to know every trick of charm. Guess.
+
+[About:Age:Vague:Elderly:Arch:Lover]
+Old, but the heart doesn't age.
+Old, and I've loved every year.
+Old, and I still turn a few heads.
+
+[About:Age:Tease:Elderly:Arch:Lover]
+Guess. Then tell me I don't look it.
+How old do I look? Flatter an old heart.
+Older than you, darling, and wiser in love.
+
+[About:Age:Vague:Child:Arch:Caregiver]
+Not grown up yet. I look after my little brother, though.
+Little, but I help a lot.
+Young. Have you eaten today?
+
+[About:Age:Tease:Child:Arch:Caregiver]
+Guess! Then tell me if you're hungry.
+How old do you think?
+Guess. I'm big enough to help!
+
+[About:Age:Vague:Young:Arch:Caregiver]
+Young, but I've always looked after others.
+Not long grown. Have you had a proper meal?
+Young, dear. Now, are you all right?
+
+[About:Age:Tease:Young:Arch:Caregiver]
+How old do I look? Never mind me, how are you?
+Guess. Young, and fussing already.
+Young enough. You look tired, you know.
+
+[About:Age:Vague:Adult:Arch:Caregiver]
+Grown, with plenty to look after.
+In my prime, and busy with it.
+Old enough to worry about everyone.
+
+[About:Age:Tease:Adult:Arch:Caregiver]
+Guess, dear. Then sit and rest a moment.
+How old do I look? Tired, probably.
+Grown. Now, have you eaten?
+
+[About:Age:Vague:Mature:Arch:Caregiver]
+Past my youth, dear. I've raised more than my share.
+Seasoned. Plenty of years of looking after folk.
+Not young. Old enough to scold you properly.
+
+[About:Age:Tease:Mature:Arch:Caregiver]
+Guess, dear. And then eat something.
+How old do I look? Never mind. You look peaky.
+Old enough to scold you like a parent. Guess.
+
+[About:Age:Vague:Elderly:Arch:Caregiver]
+Old, dear. Old enough to worry about everyone.
+Very old. I've nursed most of this town.
+Old. Now, are you keeping warm?
+
+[About:Age:Tease:Elderly:Arch:Caregiver]
+Guess, dear. Old enough to tell you to wrap up warm.
+How old do I look? Old, and still fussing.
+Older than you, little one. Have you eaten?
+
+[About:Age:Vague:Child:Arch:Jester]
+Not grown up. Grown-ups are boring. Hehe.
+Little! Littler than you!
+Young. Younger than my jokes.
+
+[About:Age:Tease:Child:Arch:Jester]
+Guess! Wrong! Hehe.
+Older than a baby! Hehe. Guess.
+How old do you think? Ha! Wrong!
+
+[About:Age:Vague:Young:Arch:Jester]
+Young, and silly with it.
+Not long grown. Not very sensible either.
+Young enough to laugh at everything.
+
+[About:Age:Tease:Young:Arch:Jester]
+Guess. Wrong. Guess again.
+How old do I look? Don't say wise.
+Young! Too young to be this funny, really.
+
+[About:Age:Vague:Adult:Arch:Jester]
+Grown, unfortunately.
+In my prime. A shame, it's wasted on me.
+Old enough to know better, too silly to care.
+
+[About:Age:Tease:Adult:Arch:Jester]
+Guess. Then guess again. Then give up.
+How old do I look? Don't answer. I'll cry.
+Somewhere between my first joke and my last.
+
+[About:Age:Vague:Mature:Arch:Jester]
+Past my youth. My jokes are older still.
+Seasoned. Like a good jest.
+Not young. I've had time to perfect my wit.
+
+[About:Age:Tease:Mature:Arch:Jester]
+Guess. And if you say old, I'll weep.
+How old do I look? No, don't. Ha.
+Old enough to have heard every joke twice. Guess.
+
+[About:Age:Vague:Elderly:Arch:Jester]
+Old! Older than my best joke!
+Old as the hills. And sillier.
+Ancient. Ask me how the hills were young.
+
+[About:Age:Tease:Elderly:Arch:Jester]
+Guess. Then add a bit. Then a bit more. Ha!
+How old do I look? Don't be cruel.
+Older than you, and I still laugh more.
+
+[About:Age:Vague:Child:Arch:Sage]
+I'm young. I read a lot, though.
+Not grown up. I want to know everything first.
+Little. But I ask good questions.
+
+[About:Age:Tease:Child:Arch:Sage]
+Guess. Then I'll ask you something.
+How old do you think? Why do you want to know?
+Guess! Can you work it out?
+
+[About:Age:Vague:Young:Arch:Sage]
+Young, and with much still to learn.
+Not long grown. The books are older than me.
+Young. Knowledge, not years, is what I measure.
+
+[About:Age:Tease:Young:Arch:Sage]
+How old do I look? An interesting question.
+Guess. Then tell me how you reasoned it.
+Young. Does it matter to what I know?
+
+[About:Age:Vague:Adult:Arch:Sage]
+In my prime of learning.
+Grown, and still studying.
+Old enough to know how little I know.
+
+[About:Age:Tease:Adult:Arch:Sage]
+Guess, and tell me your reasoning.
+How old do I look? An interesting test of observation.
+Grown. The years matter less than what fills them.
+
+[About:Age:Vague:Mature:Arch:Sage]
+Past my youth, and wiser for it, I hope.
+Seasoned. Years are a teacher.
+Not young. Old enough to have changed my mind on many things.
+
+[About:Age:Tease:Mature:Arch:Sage]
+Guess. Observe closely.
+How old do I look? Consider it carefully.
+Old enough to have learned patience with questions. Guess.
+
+[About:Age:Vague:Elderly:Arch:Sage]
+Old, and still learning.
+Very old. I've forgotten more than most will ever know.
+Old. The years have been my best teachers.
+
+[About:Age:Tease:Elderly:Arch:Sage]
+Guess. You'll find it a lesson in humility.
+How old do I look? The answer may teach you something.
+Older than you. Wisdom is the only thing that grows with age.
+
+[About:Age:Vague:Child:Race:Argonian]
+I'm not long hatched.
+Little still. My scales are soft yet.
+Young. I'm still growing.
+
+[About:Age:Tease:Child:Race:Argonian]
+Guess! Can you tell with scales?
+How old do you think I am?
+Hehe. Scales are hard to read, aren't they?
+
+[About:Age:Vague:Young:Race:Argonian]
+Not long hatched, as we say.
+Young. My scales are still bright.
+Young enough. The marsh would call me a sapling.
+
+[About:Age:Tease:Young:Race:Argonian]
+Guess. Scales are hard to read, I know.
+How old do I look? Can you even tell?
+Young. You'd need a good eye to see more.
+
+[About:Age:Vague:Adult:Race:Argonian]
+Grown, and well grown.
+In my prime, as my people count it.
+Neither young nor old. The middle of the river.
+
+[About:Age:Tease:Adult:Race:Argonian]
+Guess. Most of your kind guess badly.
+How old do I look? Look at the scales.
+Grown. The rest is between me and the Hist.
+
+[About:Age:Vague:Mature:Race:Argonian]
+Past my youth. My scales are dulling.
+Seasoned, like an old root.
+Not young. The marsh has worn on me a while.
+
+[About:Age:Tease:Mature:Race:Argonian]
+Guess. My scales will give you a hint.
+How old do I look? Dull scales, I know.
+Old enough to have shed a great many times. Guess.
+
+[About:Age:Vague:Elderly:Race:Argonian]
+Old. My scales are pale with it.
+Very old. Older than most of my clutch.
+Old, as old as the slow rivers.
+
+[About:Age:Tease:Elderly:Race:Argonian]
+Guess. The pale scales should help.
+How old do I look? Old, I think you can see.
+Older than you. The Hist has watched me a long while.
+
+[About:Age:Vague:Child:Race:Breton]
+I'm not grown up yet.
+Little still. But I'm clever.
+Young. Very young.
+
+[About:Age:Tease:Child:Race:Breton]
+Guess!
+How old do you think? Be polite.
+That's a secret. Guess!
+
+[About:Age:Vague:Young:Race:Breton]
+Young, still.
+Not long grown, as it happens.
+Young. The world's still new to me.
+
+[About:Age:Tease:Young:Race:Breton]
+How old do I look? Courteously, please.
+Guess. Young, clearly.
+Young. That's as much as polite company needs.
+
+[About:Age:Vague:Adult:Race:Breton]
+Grown, and comfortably so.
+In my prime, I should think.
+Neither young nor old. Respectable, let's say.
+
+[About:Age:Tease:Adult:Race:Breton]
+Guess, if you must.
+How old do I look? Be gracious.
+Grown. A Breton doesn't say more in the street.
+
+[About:Age:Vague:Mature:Race:Breton]
+Past my youth, I'll admit.
+Seasoned. Distinguished, I'd prefer.
+Not young. Old enough to have opinions about High Rock.
+
+[About:Age:Tease:Mature:Race:Breton]
+Guess. Graciously.
+How old do I look? Distinguished, I hope.
+Old enough to remember better days in High Rock. Guess.
+
+[About:Age:Vague:Elderly:Race:Breton]
+Old. Quite old.
+Older than most in High Rock, I think.
+Old, and proud of it.
+
+[About:Age:Tease:Elderly:Race:Breton]
+Guess, and be kind to an old Breton.
+How old do I look? Venerable, surely.
+Older than you. That much is certain.
+
+[About:Age:Vague:Child:Race:DarkElf]
+I'm young. Very young, for a Dunmer.
+Not grown up.
+Little still.
+
+[About:Age:Tease:Child:Race:DarkElf]
+Guess. You'll get it wrong.
+How old do you think? Outlanders never know.
+Guess.
+
+[About:Age:Vague:Young:Race:DarkElf]
+Young, for a Dunmer.
+Not long grown, by our measure.
+Young. Don't let it fool you.
+
+[About:Age:Tease:Young:Race:DarkElf]
+Guess. Outlanders always guess wrong.
+How old do I look? Young, by our measure.
+Young. Count it how you like.
+
+[About:Age:Vague:Adult:Race:DarkElf]
+Grown, by our measure.
+In my prime, as we count it.
+Old enough to have learned to be careful.
+
+[About:Age:Tease:Adult:Race:DarkElf]
+Guess. You'll be wrong; outlanders always are.
+How old do I look? Elves age differently.
+Grown. That's all you'll get.
+
+[About:Age:Vague:Mature:Race:DarkElf]
+Past my youth, even for a Dunmer.
+Seasoned, by our count.
+Not young. Not even by our reckoning.
+
+[About:Age:Tease:Mature:Race:DarkElf]
+Guess. It'll be wrong, but guess.
+How old do I look? Old, for a Dunmer, I'd wager.
+Old enough to have little patience left. Guess.
+
+[About:Age:Vague:Elderly:Race:DarkElf]
+Old. Old even for a Dunmer.
+Very old, by any count.
+Old, and my ancestors are waiting.
+
+[About:Age:Tease:Elderly:Race:DarkElf]
+Guess. Then add more. Elves, remember.
+How old do I look? Old, by any reckoning.
+Older than you. Older than your grandparents, likely.
+
+[About:Age:Vague:Child:Race:HighElf]
+I'm not grown up.
+Young. Very young, for my people.
+Little still.
+
+[About:Age:Tease:Child:Race:HighElf]
+Guess. Properly, please.
+How old do you think?
+That is not a polite question. Guess anyway.
+
+[About:Age:Vague:Young:Race:HighElf]
+Young, by our measure.
+Not long grown, as Altmer reckon it.
+Young. Our years run slower than yours.
+
+[About:Age:Tease:Young:Race:HighElf]
+How old do I look? To an Altmer, young.
+Guess. Young, by our reckoning.
+Young, as my people count. Your count would differ.
+
+[About:Age:Vague:Adult:Race:HighElf]
+In my prime, by Altmer measure.
+Grown, as we reckon it.
+Old enough to be taken seriously among my people.
+
+[About:Age:Tease:Adult:Race:HighElf]
+Guess, if you think you can.
+How old do I look? Your measure won't serve.
+Grown, by our reckoning. The rest would mean little to you.
+
+[About:Age:Vague:Mature:Race:HighElf]
+Past my youth, even by our measure.
+Seasoned, as Altmer count it.
+Not young. Not even among my people.
+
+[About:Age:Tease:Mature:Race:HighElf]
+Guess. Our years would astonish you.
+How old do I look? Mature, by our reckoning.
+Old enough, even for an Altmer. Guess.
+
+[About:Age:Vague:Elderly:Race:HighElf]
+Old, even by Altmer reckoning.
+Ancient, to your eyes. Old, to mine.
+Old. My people will tell you that is a long time.
+
+[About:Age:Tease:Elderly:Race:HighElf]
+Guess. Then be humbled.
+How old do I look? Old, even for my kind.
+Older than your oldest elder, I imagine.
+
+[About:Age:Vague:Child:Race:Khajiit]
+This one is still a kitten.
+This one is small. But growing!
+Young. This one is very young.
+
+[About:Age:Tease:Child:Race:Khajiit]
+Guess! This one will wait.
+How old does this one look?
+Hehe. This one will not tell.
+
+[About:Age:Vague:Young:Race:Khajiit]
+This one is young. Not long out of kittenhood.
+Young, as this one's mother would say.
+This one has seen few moons. Still young.
+
+[About:Age:Tease:Young:Race:Khajiit]
+Guess, friend. This one is young, you can see.
+How old does this one look?
+This one is young. That is all you need.
+
+[About:Age:Vague:Adult:Race:Khajiit]
+This one is grown, and in good years.
+In the prime of life, this one is.
+This one has seen many moons. Not too many.
+
+[About:Age:Tease:Adult:Race:Khajiit]
+Guess. This one will wait.
+How old does this one look? Be kind.
+This one is grown. The rest stays with this one.
+
+[About:Age:Vague:Mature:Race:Khajiit]
+This one is not young anymore.
+Many moons, this one has seen. More than this one likes.
+This one is seasoned. The fur is greying.
+
+[About:Age:Tease:Mature:Race:Khajiit]
+Guess. Count the grey in this one's fur.
+How old does this one look? Gently, please.
+This one is old enough to know many tricks. Guess.
+
+[About:Age:Vague:Elderly:Race:Khajiit]
+This one is old. Very old.
+Many, many moons. This one stopped counting.
+Old. This one's whiskers are white.
+
+[About:Age:Tease:Elderly:Race:Khajiit]
+Guess. Start high, friend.
+How old does this one look? Old, yes?
+This one is older than you. That much is plain.
+
+[About:Age:Vague:Child:Race:Nord]
+Not grown up yet. But I'm tough!
+Little. Strong, though.
+Young. Too young for the hunt, they say.
+
+[About:Age:Tease:Child:Race:Nord]
+Guess! Bet I'm stronger than you think.
+How old do you think?
+Guess! I'm tough for my size.
+
+[About:Age:Vague:Young:Race:Nord]
+Young, and strong with it.
+Not long grown. Still got my best fights ahead.
+Young. Young and hardy.
+
+[About:Age:Tease:Young:Race:Nord]
+Guess. Young, and strong.
+How old do I look? Old enough to drink you under the table.
+Young. Ha! Look at me.
+
+[About:Age:Vague:Adult:Race:Nord]
+Grown, and in my prime.
+Neither young nor old. Strong as ever.
+Old enough to have seen a few hard winters.
+
+[About:Age:Tease:Adult:Race:Nord]
+Guess. Count the winters.
+How old do I look? Strong, I hope.
+Grown. Ha! What's it to you?
+
+[About:Age:Vague:Mature:Race:Nord]
+Past my youth, but still strong.
+Seasoned. Many hard winters.
+Not young. The cold gets into the bones.
+
+[About:Age:Tease:Mature:Race:Nord]
+Guess. Many winters, I'll tell you that.
+How old do I look? Weathered, like a good Nord.
+Old enough to tell tales of old Skyrim. Guess.
+
+[About:Age:Vague:Elderly:Race:Nord]
+Old. Old as the snow.
+Old, and still standing.
+Older than most Nords get.
+
+[About:Age:Tease:Elderly:Race:Nord]
+Guess. Then add a few winters.
+How old do I look? Old and tough.
+Older than you. Ha! And still stronger.
+
+[About:Age:Vague:Child:Race:Orc]
+Not grown. But strong.
+Little. Bigger soon.
+Young. Too young to fight, Father says.
+
+[About:Age:Tease:Child:Race:Orc]
+Guess.
+Why?
+You guess.
+
+[About:Age:Vague:Young:Race:Orc]
+Young. Strong.
+Not long grown. Strong enough.
+Young. Don't think that means weak.
+
+[About:Age:Tease:Young:Race:Orc]
+Guess.
+How old do I look? Strong. That's how.
+Young. Want to test me?
+
+[About:Age:Vague:Adult:Race:Orc]
+Grown. Strong.
+In my prime.
+Old enough to have earned respect.
+
+[About:Age:Tease:Adult:Race:Orc]
+Guess.
+How old do I look? Strong enough.
+Grown. Enough said.
+
+[About:Age:Vague:Mature:Race:Orc]
+Past youth. Still strong.
+Seasoned. Tough.
+Not young. Still dangerous.
+
+[About:Age:Tease:Mature:Race:Orc]
+Guess. Careful.
+How old do I look? Old enough to have broken many heads.
+Old enough to know better than to answer. Guess.
+
+[About:Age:Vague:Elderly:Race:Orc]
+Old. Rare, for an Orc.
+Old. Malacath kept me alive.
+Old. Old and tough.
+
+[About:Age:Tease:Elderly:Race:Orc]
+Guess. Few Orcs get this old.
+How old do I look? Old. Respect it.
+Older than you. And tougher.
+
+[About:Age:Vague:Child:Race:Redguard]
+I'm young. But I'm learning the sword.
+Not grown up. Soon, though.
+Little still.
+
+[About:Age:Tease:Child:Race:Redguard]
+Guess!
+How old do you think?
+Guess. I'm quicker than I look.
+
+[About:Age:Vague:Young:Race:Redguard]
+Young, with a blade arm still learning.
+Not long grown. Old enough to have honour.
+Young. My training is not yet finished.
+
+[About:Age:Tease:Young:Race:Redguard]
+Guess. Young, and quick.
+How old do I look? Young enough to be fast.
+Young. Honour does not wait on age.
+
+[About:Age:Vague:Adult:Race:Redguard]
+Grown, and in my prime.
+Old enough to have honour, and to keep it.
+Neither young nor old. Steady.
+
+[About:Age:Tease:Adult:Race:Redguard]
+Guess. With respect.
+How old do I look? Respectably, I hope.
+Grown. Ask what matters, not years.
+
+[About:Age:Vague:Mature:Race:Redguard]
+Past my youth, with honour intact.
+Seasoned, under many suns.
+Not young. The desert sun ages us all.
+
+[About:Age:Tease:Mature:Race:Redguard]
+Guess. And mind your manners.
+How old do I look? Sun-weathered.
+Old enough to have earned respect. Guess.
+
+[About:Age:Vague:Elderly:Race:Redguard]
+Old. Older than many warriors I knew.
+Old, and still with honour.
+Old as the dunes, almost.
+
+[About:Age:Tease:Elderly:Race:Redguard]
+Guess. With respect.
+How old do I look? Old, and proud.
+Older than you, by a good many summers.
+
+[About:Age:Vague:Child:Race:WoodElf]
+I'm little still.
+Not grown up yet.
+Young. I can climb, though.
+
+[About:Age:Tease:Child:Race:WoodElf]
+Guess!
+How old do you think?
+Hehe. Guess!
+
+[About:Age:Vague:Young:Race:WoodElf]
+Young, as the Green counts.
+Not long grown. Still a sapling.
+Young, and quick on my feet.
+
+[About:Age:Tease:Young:Race:WoodElf]
+Guess. Young, as you can see.
+How old do I look? Young, by Bosmer measure.
+Young, like a green sapling.
+
+[About:Age:Vague:Adult:Race:WoodElf]
+Grown, by our measure.
+In my prime, as a Bosmer reckons.
+Old enough to know the woods well.
+
+[About:Age:Tease:Adult:Race:WoodElf]
+Guess. You'll be wrong; elves are tricky.
+How old do I look? Bosmer age differently.
+Grown. Like a good tree, not finished yet.
+
+[About:Age:Vague:Mature:Race:WoodElf]
+Past my youth, even for a Bosmer.
+Seasoned, like old bark.
+Not young. Not by our reckoning either.
+
+[About:Age:Tease:Mature:Race:WoodElf]
+Guess. Count the rings.
+How old do I look? An old tree, eh?
+Old enough to remember the old woods. Guess.
+
+[About:Age:Vague:Elderly:Race:WoodElf]
+Old, even for a Bosmer.
+Old as some of the old trees.
+Very old. The Green has been good to me.
+
+[About:Age:Tease:Elderly:Race:WoodElf]
+Guess. Then think of an old oak.
+How old do I look? Old, by any count.
+Older than you. Older than many trees.
+
+[About:Age:Vague:Child:Race:Imperial]
+I'm not grown up yet.
+Little still.
+Young. Very young.
+
+[About:Age:Tease:Child:Race:Imperial]
+Guess!
+How old do you think?
+That's a secret. Guess!
+
+[About:Age:Vague:Young:Race:Imperial]
+Young, and full of prospects.
+Not long grown. Still making my way.
+Young. Old enough to be a proper citizen.
+
+[About:Age:Tease:Young:Race:Imperial]
+Guess. Young, clearly.
+How old do I look? Young, and promising.
+Young. That's what matters.
+
+[About:Age:Vague:Adult:Race:Imperial]
+Grown, and established.
+In my prime. A respectable age.
+Old enough to be taken seriously.
+
+[About:Age:Tease:Adult:Race:Imperial]
+Guess. Discreetly, please.
+How old do I look? Respectable, I trust.
+Grown. Beyond that is my own affair.
+
+[About:Age:Vague:Mature:Race:Imperial]
+Past my youth. Old enough to remember better laws.
+Seasoned. Distinguished, I'd say.
+Not young. Experienced.
+
+[About:Age:Tease:Mature:Race:Imperial]
+Guess. Politely.
+How old do I look? Distinguished, I hope.
+Old enough to have served the Empire a long while. Guess.
+
+[About:Age:Vague:Elderly:Race:Imperial]
+Old. Old enough to remember an older Empire.
+Very old.
+Old, and dignified with it.
+
+[About:Age:Tease:Elderly:Race:Imperial]
+Guess, and be respectful.
+How old do I look? Venerable.
+Older than you. That's plain.
+
+[About:Age:Vague:Child:Gender:Male]
+I'm not a grown man yet. But I will be.
+Little. I'm the smallest boy on my street.
+Young. Too young to grow a beard.
+
+[About:Age:Tease:Child:Gender:Male]
+Guess! I'm big for a boy my age.
+How old do you think?
+Guess! I'll be a man soon.
+
+[About:Age:Vague:Young:Gender:Male]
+Young. Barely a man, some would say.
+Not long a grown man.
+Young. The beard's still coming in.
+
+[About:Age:Tease:Young:Gender:Male]
+Guess. Young, as you can see.
+How old do I look? Man enough.
+Young. Old enough to be called a man.
+
+[About:Age:Vague:Adult:Gender:Male]
+A grown man, in his prime.
+Grown, and a man of some years.
+Neither lad nor greybeard.
+
+[About:Age:Tease:Adult:Gender:Male]
+Guess. A man doesn't count his years aloud.
+How old do I look? Man enough.
+A grown man. The rest is my own.
+
+[About:Age:Vague:Mature:Gender:Male]
+Past my youth. The beard's going grey.
+A man of seasoned years.
+Not young. Old enough to be called sir.
+
+[About:Age:Tease:Mature:Gender:Male]
+Guess. Mind the grey in the beard.
+How old do I look? A distinguished man, I hope.
+Old enough to be a grandfather, maybe. Guess.
+
+[About:Age:Vague:Elderly:Gender:Male]
+An old man. Plainly.
+Old. An old greybeard.
+Old. Old enough to be everyone's grandfather.
+
+[About:Age:Tease:Elderly:Gender:Male]
+Guess. Then look at this old man's beard.
+How old do I look? An old man, that's how.
+Older than you, that's sure. Ha.
+
+[About:Age:Vague:Child:Gender:Female]
+I'm not a grown lady yet.
+Little. I'm the smallest girl in my family.
+Young. Too young for the dances, Mama says.
+
+[About:Age:Tease:Child:Gender:Female]
+Guess! I'm tall for a girl.
+How old do you think?
+Guess! I'll be grown soon.
+
+[About:Age:Vague:Young:Gender:Female]
+Young. Barely a woman, some would say.
+Not long a grown woman.
+Young. Still the youngest in the family.
+
+[About:Age:Tease:Young:Gender:Female]
+A woman doesn't say. Guess.
+How old do I look? Be sweet.
+Young. That's all a lady needs to tell.
+
+[About:Age:Vague:Adult:Gender:Female]
+A grown woman, in her prime.
+Grown, and a woman of some years.
+Neither girl nor grandmother.
+
+[About:Age:Tease:Adult:Gender:Female]
+Guess. A woman never tells.
+How old do I look? Choose your words with care.
+A grown woman. The rest is mine to keep.
+
+[About:Age:Vague:Mature:Gender:Female]
+Past my youth. The grey is coming in.
+A woman of seasoned years.
+Not young. Old enough to be called madam.
+
+[About:Age:Tease:Mature:Gender:Female]
+Guess. And be very gallant about it.
+How old do I look? A woman of distinction, I hope.
+Old enough to be a grandmother, maybe. Guess.
+
+[About:Age:Vague:Elderly:Gender:Female]
+An old woman. Plainly.
+Old. An old grey woman.
+Old. Old enough to be everyone's grandmother.
+
+[About:Age:Tease:Elderly:Gender:Female]
+Guess. Then look at this old woman's grey hair.
+How old do I look? An old woman, that's how.
+Older than you, dear. Hehe.
+
+[About:Age:Vague:Child:Tone:Polite]
+You asked nicely! I'm still little.
+Not grown up yet. Thank you for asking nicely.
+Young. You're very polite.
+
+[About:Age:Tease:Child:Tone:Polite]
+You asked so nicely! Guess!
+Guess! You're nice.
+How old do you think? You're polite, so I'll let you guess.
+
+[About:Age:Vague:Young:Tone:Polite]
+Since you ask so kindly, still young.
+Young. Thank you for asking with such manners.
+Not long grown, if you'll forgive the vagueness.
+
+[About:Age:Tease:Young:Tone:Polite]
+Such manners. I'll let you guess.
+How old do I look? Kindly, as you asked.
+Young. You've earned that much by asking so nicely.
+
+[About:Age:Vague:Adult:Tone:Polite]
+Since you ask courteously, in my prime.
+Grown. Thank you for asking so politely.
+Neither young nor old, kind stranger.
+
+[About:Age:Tease:Adult:Tone:Polite]
+You ask so nicely, I'll let you guess.
+How old do I look? Courteously now.
+Grown. Your manners earn you that much.
+
+[About:Age:Vague:Mature:Tone:Polite]
+Kindly asked. Past my youth, I'm afraid.
+Seasoned. Thank you for asking with such grace.
+Not young, kind stranger. Not young at all.
+
+[About:Age:Tease:Mature:Tone:Polite]
+So kindly asked. Guess, and I'll forgive any answer.
+How old do I look? Be as gracious as your question.
+Old enough to appreciate good manners. Guess.
+
+[About:Age:Vague:Elderly:Tone:Polite]
+Since you ask so sweetly, old. Very old.
+Old. Thank you for asking so kindly.
+Old, kind stranger. Older than most.
+
+[About:Age:Tease:Elderly:Tone:Polite]
+Such manners! Guess, and start high.
+How old do I look? Old, I'm sure, but you're too polite to say.
+Older than you. And you have lovely manners.
+
+[About:Age:Vague:Child:Tone:Normal]
+Not grown up yet.
+Little.
+Young.
+
+[About:Age:Tease:Child:Tone:Normal]
+Guess!
+How old do you think?
+Guess.
+
+[About:Age:Vague:Young:Tone:Normal]
+Young.
+Not long grown.
+Young, still.
+
+[About:Age:Tease:Young:Tone:Normal]
+Guess.
+How old do I look?
+Young. You can see that.
+
+[About:Age:Vague:Adult:Tone:Normal]
+Grown.
+In my prime.
+Neither young nor old.
+
+[About:Age:Tease:Adult:Tone:Normal]
+Guess.
+How old do I look?
+Grown. That's enough.
+
+[About:Age:Vague:Mature:Tone:Normal]
+Not young.
+Past my youth.
+Seasoned.
+
+[About:Age:Tease:Mature:Tone:Normal]
+Guess.
+How old do I look?
+Not young. Guess the rest.
+
+[About:Age:Vague:Elderly:Tone:Normal]
+Old.
+Older than most.
+Long in the tooth.
+
+[About:Age:Tease:Elderly:Tone:Normal]
+Guess. Start high.
+How old do I look?
+Older than you.
+
+[About:Age:Vague:Child:Tone:Blunt]
+That's rude! I'm little. So?
+Not grown up. You don't have to be mean.
+Young. Ask nicer.
+
+[About:Age:Tease:Child:Tone:Blunt]
+Not telling. You're rude.
+Guess. Rude people have to guess.
+Why are you so grumpy? Guess.
+
+[About:Age:Vague:Young:Tone:Blunt]
+Young. You could have asked nicer.
+Not long grown. Manners cost nothing.
+Young. Blunt, aren't you?
+
+[About:Age:Tease:Young:Tone:Blunt]
+Guess. You've no manners, so guess.
+How old do I look? Since you're so direct.
+Young. That's all a blunt question gets.
+
+[About:Age:Vague:Adult:Tone:Blunt]
+Grown. Ask nicer next time.
+In my prime, and not keen on rude questions.
+Neither young nor old. And not answering more.
+
+[About:Age:Tease:Adult:Tone:Blunt]
+Guess. That's what blunt questions get.
+How old do I look? Bluntly, then.
+Grown. You'll get no more, asking like that.
+
+[About:Age:Vague:Mature:Tone:Blunt]
+Not young. You could have been gentler about it.
+Past my youth. And past caring for rudeness.
+Seasoned. Mind your tongue.
+
+[About:Age:Tease:Mature:Tone:Blunt]
+Guess. And mind your tone.
+How old do I look? Bluntly, as you asked.
+Old enough to want better manners. Guess.
+
+[About:Age:Vague:Elderly:Tone:Blunt]
+Old. Satisfied, you rude thing?
+Old. Old enough to tell you to mind your tongue.
+Old. And you could learn some respect.
+
+[About:Age:Tease:Elderly:Tone:Blunt]
+Guess. Rude questions get no answers.
+How old do I look? Old, since you're so blunt.
+Older than you. And far better mannered.
+
+[About:Age:Vague:Child:Rep:Low]
+Not grown up. Why do you want to know?
+Little. Are you a bad person?
+Young. Mama said not to talk to you.
+
+[About:Age:Tease:Child:Rep:Low]
+Not telling you.
+Guess. But I'm not supposed to talk to you.
+Why do you want to know?
+
+[About:Age:Vague:Young:Rep:Low]
+Young. Why would you care?
+Not long grown. Not that it's your business.
+Young. What's it to you?
+
+[About:Age:Tease:Young:Rep:Low]
+Guess. I'm not telling someone like you.
+How old do I look? Not that you should care.
+Young. That's all you're getting.
+
+[About:Age:Vague:Adult:Rep:Low]
+Grown. That's all you need to know.
+In my prime. Not your concern.
+Old enough to know your sort.
+
+[About:Age:Tease:Adult:Rep:Low]
+Guess. I'm not sharing with you.
+How old do I look? Don't get comfortable.
+Grown. Now what do you really want?
+
+[About:Age:Vague:Mature:Rep:Low]
+Not young. Old enough to recognise trouble.
+Past my youth. Why are you asking?
+Seasoned. Seasoned enough to be wary of you.
+
+[About:Age:Tease:Mature:Rep:Low]
+Guess. And then move along.
+How old do I look? Never mind.
+Old enough to be suspicious of you. Guess.
+
+[About:Age:Vague:Elderly:Rep:Low]
+Old. Old enough to see through you.
+Very old. I've seen your sort before.
+Old. And not a fool.
+
+[About:Age:Tease:Elderly:Rep:Low]
+Guess. I don't trust you with the answer.
+How old do I look? Old enough to know trouble when I see it.
+Older than you, and wiser to your tricks.
+
+[About:Age:Vague:Child:Rep:High]
+Not grown up yet. You're the one everyone talks about!
+Little. I want to be like you!
+Young. Are you a hero?
+
+[About:Age:Tease:Child:Rep:High]
+Guess! You're famous!
+How old do you think? Hehe, you're asking me!
+Guess! Then tell me a story!
+
+[About:Age:Vague:Young:Rep:High]
+Young. Funny thing for someone like you to ask.
+Not long grown. It's an honour you asked.
+Young. You're very kind to take an interest.
+
+[About:Age:Tease:Young:Rep:High]
+How old do I look? I'm flattered you want to know.
+Guess. You've earned a guess.
+Young. For you, I'll even say that much.
+
+[About:Age:Vague:Adult:Rep:High]
+Grown. You're good to ask.
+In my prime, as you are, I expect.
+Neither young nor old, friend.
+
+[About:Age:Tease:Adult:Rep:High]
+Guess. For you, I'll tell you if you're close.
+How old do I look? I'd trust your eye.
+Grown. You're welcome to guess the rest.
+
+[About:Age:Vague:Mature:Rep:High]
+Past my youth, friend.
+Seasoned. Kind of you to wonder.
+Not young. But good company keeps me feeling so.
+
+[About:Age:Tease:Mature:Rep:High]
+Guess. I trust you to be kind.
+How old do I look? Be honest, you always are.
+Old enough to know good folk when I meet them. Guess.
+
+[About:Age:Vague:Elderly:Rep:High]
+Old, friend. Old and glad to know you.
+Very old. Kind of you to take an interest.
+Old. And grateful for good company.
+
+[About:Age:Tease:Elderly:Rep:High]
+Guess, friend. Start high.
+How old do I look? Honestly, I don't mind from you.
+Older than you, but you've done more good than I ever did.
+
+[About:Age:Vague:Child:Social:Commoners]
+Not grown up. I help with the chores, though.
+Little.
+Young. Too young for real work, they say.
+
+[About:Age:Tease:Child:Social:Commoners]
+Guess!
+How old do you think?
+Guess. I'm a good helper.
+
+[About:Age:Vague:Young:Social:Commoners]
+Young, and working already.
+Not long grown. Life's hard on the young round here.
+Young. Old enough to earn my keep.
+
+[About:Age:Tease:Young:Social:Commoners]
+Guess. Young, and tired already.
+How old do I look? Young, I hope.
+Young. Old enough to work, that's what counts.
+
+[About:Age:Vague:Adult:Social:Commoners]
+Grown, and working hard.
+In my prime, for what it's worth.
+Old enough to know the price of bread.
+
+[About:Age:Tease:Adult:Social:Commoners]
+Guess. Hard work adds a few, mind.
+How old do I look? Tired, probably.
+Grown. Old enough to have done a lot of work.
+
+[About:Age:Vague:Mature:Social:Commoners]
+Past my youth. My back knows it.
+Seasoned by hard work.
+Not young. Long years of honest toil.
+
+[About:Age:Tease:Mature:Social:Commoners]
+Guess. Hard work adds years.
+How old do I look? Worn, I bet.
+Old enough to have worked more than I've slept. Guess.
+
+[About:Age:Vague:Elderly:Social:Commoners]
+Old. Worked all my life.
+Old as the plough.
+Old. Too old for hard work, not that it stops me.
+
+[About:Age:Tease:Elderly:Social:Commoners]
+Guess. Then add a few for the hard work.
+How old do I look? Old and worn.
+Older than you. Worked longer, too.
+
+[About:Age:Vague:Child:Social:Nobility]
+I'm young. But I'm of a noble house.
+Not grown up yet. Father says I must learn my letters first.
+Young. But I'm a noble, you know.
+
+[About:Age:Tease:Child:Social:Nobility]
+You may guess.
+Guess. And bow.
+How old do you think? Answer properly.
+
+[About:Age:Vague:Young:Social:Nobility]
+Young, and heir to much.
+Not long grown, and already burdened by duties of the house.
+Young. A noble's youth is not idle.
+
+[About:Age:Tease:Young:Social:Nobility]
+One does not discuss such things. But you may guess.
+How old do I look? Answer graciously.
+Young. That is all a commoner needs know.
+
+[About:Age:Vague:Adult:Social:Nobility]
+In my prime, as befits a noble.
+Grown, and of good standing.
+Old enough to manage my house.
+
+[About:Age:Tease:Adult:Social:Nobility]
+One does not tell one's age to strangers. Guess.
+How old do I look? Discreetly, please.
+Grown. A noble keeps the rest private.
+
+[About:Age:Vague:Mature:Social:Nobility]
+Past my youth, and of long standing.
+Seasoned. Distinguished.
+Not young. A noble ages gracefully.
+
+[About:Age:Tease:Mature:Social:Nobility]
+Guess. And be gracious.
+How old do I look? Distinguished, surely.
+Old enough to have seen many courts. Guess.
+
+[About:Age:Vague:Elderly:Social:Nobility]
+Old. A noble of long lineage, and long years.
+Very old. Venerable.
+Old, and the head of my house.
+
+[About:Age:Tease:Elderly:Social:Nobility]
+Guess. With all due respect.
+How old do I look? Venerable, I should hope.
+Older than you, and older still is my house.
+
+[About:Age:Vague:Child:Social:Merchants]
+I'm young. I help with the counting.
+Not grown up. But I know my coins!
+Little. Mama says I'll trade one day.
+
+[About:Age:Tease:Child:Social:Merchants]
+Guess! A coin if you're right. Hehe, not really.
+How old do you think?
+Guess! I'm good at numbers. But not telling.
+
+[About:Age:Vague:Young:Social:Merchants]
+Young, and still learning the trade.
+Not long grown. Old enough to strike a deal.
+Young. Old enough to know a good bargain.
+
+[About:Age:Tease:Young:Social:Merchants]
+Guess. I don't give out information for free.
+How old do I look? Young, and sharp.
+Young. Old enough to drive a hard bargain.
+
+[About:Age:Vague:Adult:Social:Merchants]
+In my prime. Business is good.
+Grown, and established in my trade.
+Old enough to know every trick in the book.
+
+[About:Age:Tease:Adult:Social:Merchants]
+Guess. That information has value.
+How old do I look? Successful, I hope.
+Grown. The rest would cost you.
+
+[About:Age:Vague:Mature:Social:Merchants]
+Past my youth, and seasoned in trade.
+Seasoned. Like a good deal, aged well.
+Not young. Long enough in trade to spot a swindler.
+
+[About:Age:Tease:Mature:Social:Merchants]
+Guess. I'll give you that one for free.
+How old do I look? Prosperous, I'd hope.
+Old enough to have seen every scheme. Guess.
+
+[About:Age:Vague:Elderly:Social:Merchants]
+Old. Old as my oldest debts.
+Very old. Long in trade.
+Old, and still haggling.
+
+[About:Age:Tease:Elderly:Social:Merchants]
+Guess. I've traded longer than you've lived.
+How old do I look? Old and shrewd.
+Older than you. And richer, I'll wager.
+
+[About:Age:Vague:Young:Social:Scholars]
+Young, and still at my studies.
+Not long grown. Not long out of my first books.
+Young. The libraries are older than me by far.
+
+[About:Age:Tease:Young:Social:Scholars]
+Guess. Then show me your reasoning.
+How old do I look? An interesting question.
+Young. That is the least interesting thing about me.
+
+[About:Age:Vague:Adult:Social:Scholars]
+In my prime of study.
+Grown, and well read.
+Old enough to have written a few treatises.
+
+[About:Age:Tease:Adult:Social:Scholars]
+Guess. I'd like to hear your method.
+How old do I look? Consider it an exercise.
+Grown. Years matter less than learning.
+
+[About:Age:Vague:Mature:Social:Scholars]
+Past my youth, and the better scholar for it.
+Seasoned. Many years among books.
+Not young. Old enough to have changed my mind often.
+
+[About:Age:Tease:Mature:Social:Scholars]
+Guess. Observe carefully.
+How old do I look? Scholarly, I hope.
+Old enough to have read most of what matters. Guess.
+
+[About:Age:Vague:Elderly:Social:Scholars]
+Old. Old enough to have forgotten more than most learn.
+Very old. As old as some of my books.
+Old, and still learning.
+
+[About:Age:Tease:Elderly:Social:Scholars]
+Guess. Then consider how little you know.
+How old do I look? Venerable, I hope.
+Older than you, and older than most of the theories you know.
+
+[About:Age:Vague:Young:Social:Underworld]
+Young enough to run, old enough to know when to.
+Not long grown. Long enough on the streets.
+Young. The streets age you fast, though.
+
+[About:Age:Tease:Young:Social:Underworld]
+Guess. I don't give out freebies.
+How old do I look? Street-wise.
+Young. Why, who's asking?
+
+[About:Age:Vague:Adult:Social:Underworld]
+Grown, and still alive. That's something round here.
+In my prime. Careful, too.
+Old enough to know who's who.
+
+[About:Age:Tease:Adult:Social:Underworld]
+Guess. I'm not filling in any ledgers for you.
+How old do I look? Wary.
+Grown. Now what's this really about?
+
+[About:Age:Vague:Mature:Social:Underworld]
+Past my youth. Most don't get this far in my line.
+Seasoned. Hard years.
+Not young. Old enough to have buried friends.
+
+[About:Age:Tease:Mature:Social:Underworld]
+Guess. And keep it quiet.
+How old do I look? Lucky, I'd say.
+Old enough to know too much. Guess.
+
+[About:Age:Vague:Elderly:Social:Underworld]
+Old. Rare enough, in my circles.
+Very old. Somehow still here.
+Old, and still a step ahead.
+
+[About:Age:Tease:Elderly:Social:Underworld]
+Guess. Then wonder how I got this old.
+How old do I look? Old and careful.
+Older than you, and I mean to stay that way.
+
+[About:Age:Vague:Young:FightersGuild]
+Young, and still learning the blade.
+Not long grown. Old enough for the guild, though.
+Young. Strong and quick.
+
+[About:Age:Tease:Young:FightersGuild]
+Guess. Young, and fit for the fight.
+How old do I look? Fit for a contract.
+Young. Old enough to swing a sword, that's what matters.
+
+[About:Age:Vague:Adult:FightersGuild]
+In my prime. A fighter's best years.
+Grown, and battle-tested.
+Old enough to have taken a few hard contracts.
+
+[About:Age:Tease:Adult:FightersGuild]
+Guess. Count the scars.
+How old do I look? Hard-bitten, I hope.
+Grown. Old enough to have survived.
+
+[About:Age:Vague:Mature:FightersGuild]
+Past my youth. Still fit for the guild.
+Seasoned. Many contracts behind me.
+Not young. The old wounds remind me.
+
+[About:Age:Tease:Mature:FightersGuild]
+Guess. Count the scars, add a few.
+How old do I look? Battle-worn.
+Old enough to train the young ones. Guess.
+
+[About:Age:Vague:Elderly:FightersGuild]
+Old. Old for a fighter.
+Old, and still alive. That's a fighter's best boast.
+Very old. I've outlived most of my guild mates.
+
+[About:Age:Tease:Elderly:FightersGuild]
+Guess. Few fighters get this old.
+How old do I look? Old and scarred.
+Older than you. And I've fought more than you have.
+
+[About:Age:Vague:Young:MagesGuild]
+Young, and still an apprentice in many ways.
+Not long grown. My studies have barely begun.
+Young. Magic takes years, and I'm early in them.
+
+[About:Age:Tease:Young:MagesGuild]
+Guess. Magic doesn't make one look younger, sadly.
+How old do I look? Studious, I hope.
+Young. That's all the guild records would tell you.
+
+[About:Age:Vague:Adult:MagesGuild]
+In my prime of study.
+Grown, and well along in my arts.
+Old enough to have mastered a few spells.
+
+[About:Age:Tease:Adult:MagesGuild]
+Guess. No, I haven't enchanted myself.
+How old do I look? Learned, I hope.
+Grown. The rest is guild business.
+
+[About:Age:Vague:Mature:MagesGuild]
+Past my youth. My magic is the better for it.
+Seasoned in the arts.
+Not young. Years of study tell.
+
+[About:Age:Tease:Mature:MagesGuild]
+Guess. And no, it's not an illusion.
+How old do I look? Wise, I trust.
+Old enough to know many spells. Guess.
+
+[About:Age:Vague:Elderly:MagesGuild]
+Old. Old enough to remember the guild's older days.
+Very old. Old in the arts.
+Old, and still learning magic.
+
+[About:Age:Tease:Elderly:MagesGuild]
+Guess. Magic doesn't stop the years, sadly.
+How old do I look? Old and wise.
+Older than you, and older than most of the guild.
+
+[About:Age:Vague:Young:HolyOrder]
+Young, and new to my vows.
+Not long grown. Not long in service.
+Young. The gods have only begun with me.
+
+[About:Age:Tease:Young:HolyOrder]
+Guess. The gods know, and that's enough.
+How old do I look? Young in service.
+Young. My faith is older than me, though.
+
+[About:Age:Vague:Adult:HolyOrder]
+In my prime, and devoted.
+Grown, and long in service.
+Old enough to have kept my vows a while.
+
+[About:Age:Tease:Adult:HolyOrder]
+Guess. The gods count my years, not me.
+How old do I look? Faithful, I hope.
+Grown. The rest belongs to the gods.
+
+[About:Age:Vague:Mature:HolyOrder]
+Past my youth, and long in faith.
+Seasoned in service.
+Not young. The gods have been with me a long time.
+
+[About:Age:Tease:Mature:HolyOrder]
+Guess. The gods know the answer.
+How old do I look? Devoted, I hope.
+Old enough to have prayed through many seasons. Guess.
+
+[About:Age:Vague:Elderly:HolyOrder]
+Old. Old in years and in faith.
+Very old. The gods have kept me long.
+Old, and grateful for every year.
+
+[About:Age:Tease:Elderly:HolyOrder]
+Guess. The gods have been generous with years.
+How old do I look? Old and blessed.
+Older than you. The gods have kept me a long while.
+
+[About:Age:Vague:Young:Temple]
+Young, and new to the temple.
+Not long grown. Still a novice at heart.
+Young. My devotion is not.
+
+[About:Age:Tease:Young:Temple]
+Guess. The temple keeps the count.
+How old do I look? Young in faith, perhaps.
+Young. The gods don't mind.
+
+[About:Age:Vague:Adult:Temple]
+In my prime, and in the temple's service.
+Grown, and long devoted.
+Old enough to guide others.
+
+[About:Age:Tease:Adult:Temple]
+Guess. The temple knows.
+How old do I look? At peace, I hope.
+Grown. My years are the temple's concern.
+
+[About:Age:Vague:Mature:Temple]
+Past my youth, and steady in faith.
+Seasoned in the temple's ways.
+Not young. Many prayers behind me.
+
+[About:Age:Tease:Mature:Temple]
+Guess, and the gods will forgive you if you're wrong.
+How old do I look? Serene, I hope.
+Old enough to have seen many seasons of worship. Guess.
+
+[About:Age:Vague:Elderly:Temple]
+Old. Old in faith and in years.
+Very old. The temple has long been my home.
+Old, and at peace with it.
+
+[About:Age:Tease:Elderly:Temple]
+Guess, child of the gods. Start high.
+How old do I look? Old and content.
+Older than you. Old enough to have blessed your parents, perhaps.
+
+[About:Age:Vague:Young:KnightlyOrder]
+Young. A young knight, but sworn all the same.
+Not long grown. Not long sworn.
+Young, and eager to prove myself.
+
+[About:Age:Tease:Young:KnightlyOrder]
+Guess. A knight's age is in deeds, not years.
+How old do I look? Young and sworn.
+Young. My oath is what matters.
+
+[About:Age:Vague:Adult:KnightlyOrder]
+In my prime, as a knight should be.
+Grown, and long sworn.
+Old enough to have earned my spurs.
+
+[About:Age:Tease:Adult:KnightlyOrder]
+Guess. Count my deeds instead.
+How old do I look? Knightly, I hope.
+Grown. My oath is all you need know of me.
+
+[About:Age:Vague:Mature:KnightlyOrder]
+Past my youth. A seasoned knight.
+Seasoned in service to the order.
+Not young. Many campaigns behind me.
+
+[About:Age:Tease:Mature:KnightlyOrder]
+Guess. And with respect.
+How old do I look? Veteran.
+Old enough to command younger knights. Guess.
+
+[About:Age:Vague:Elderly:KnightlyOrder]
+Old. An old knight, still sworn.
+Very old. My order has outlived many. So have I.
+Old, and honour-bound still.
+
+[About:Age:Tease:Elderly:KnightlyOrder]
+Guess. Few knights reach my years.
+How old do I look? Old and honourable.
+Older than you, and sworn longer than you've lived.
+
+[About:Age:Vague:Young:DarkBrotherHood]
+Young. Don't let that comfort you.
+Not long grown. Long enough.
+Young. Some learn quickly.
+
+[About:Age:Tease:Young:DarkBrotherHood]
+Guess. Carefully.
+How old do I look? Harmless, I hope.
+Young. Why would you need to know?
+
+[About:Age:Vague:Adult:DarkBrotherHood]
+Grown. Old enough to be patient.
+In my prime.
+Old enough to know how fragile people are.
+
+[About:Age:Tease:Adult:DarkBrotherHood]
+Guess. I'd think before you do.
+How old do I look? Unremarkable, I trust.
+Grown. Asking questions is dangerous, you know.
+
+[About:Age:Vague:Mature:DarkBrotherHood]
+Past my youth. Old enough to be very patient.
+Seasoned.
+Not young. Old enough to have seen many people come and go.
+
+[About:Age:Tease:Mature:DarkBrotherHood]
+Guess. Quietly.
+How old do I look? Forgettable, I'd hope.
+Old enough to be careful who I talk to. Guess.
+
+[About:Age:Vague:Elderly:DarkBrotherHood]
+Old. Older than many who crossed me.
+Very old. Patience is a virtue.
+Old, and still here. Others are not.
+
+[About:Age:Tease:Elderly:DarkBrotherHood]
+Guess. Then forget you asked.
+How old do I look? Old and harmless. Surely.
+Older than you. And I intend to stay so.
+
+[About:Age:Vague:Young:Necromancers]
+Young. For now.
+Not long grown. Death is patient, though.
+Young. The dead are older.
+
+[About:Age:Tease:Young:Necromancers]
+Guess. The dead could tell you.
+How old do I look? Alive, at least.
+Young. I study what comes after.
+
+[About:Age:Vague:Adult:Necromancers]
+In my prime. Before the long sleep.
+Grown. Old enough to understand death.
+Neither young nor old. The dead don't care.
+
+[About:Age:Tease:Adult:Necromancers]
+Guess. Death won't care what you say.
+How old do I look? Pale, perhaps.
+Grown. And still among the living.
+
+[About:Age:Vague:Mature:Necromancers]
+Past my youth. Death draws nearer, and I'm ready.
+Seasoned, like old bone.
+Not young. I've spent long years among the dead.
+
+[About:Age:Tease:Mature:Necromancers]
+Guess. The dead whisper it to me.
+How old do I look? Gaunt, I'd wager.
+Old enough to have learned death's secrets. Guess.
+
+[About:Age:Vague:Elderly:Necromancers]
+Old. Death and I are old friends.
+Very old. Closer to the grave than most.
+Old, and I have studied my own ending.
+
+[About:Age:Tease:Elderly:Necromancers]
+Guess. Then wonder how I've cheated the grave.
+How old do I look? Old as a tomb.
+Older than you. And I know what waits for both of us.
+
+[About:Age:Vague:Young:Bards]
+Young, with songs yet to write.
+Not long grown. My best verses are ahead.
+Young, like a new melody.
+
+[About:Age:Tease:Young:Bards]
+Guess, and I'll put your answer in a song.
+How old do I look? Inspired, I hope.
+Young. Old enough to have a few songs to my name.
+
+[About:Age:Vague:Adult:Bards]
+In my prime, like the chorus of a good song.
+Grown, and well sung.
+Old enough to have played every tavern tune.
+
+[About:Age:Tease:Adult:Bards]
+Guess. I'll sing you the answer some day.
+How old do I look? Artistic, I hope.
+Grown. The rest is in my ballads.
+
+[About:Age:Vague:Mature:Bards]
+Past my youth. The songs are older now.
+Seasoned, like an old ballad.
+Not young. My voice has years in it.
+
+[About:Age:Tease:Mature:Bards]
+Guess. And make it rhyme.
+How old do I look? Like a well-worn lute.
+Old enough to know every ballad by heart. Guess.
+
+[About:Age:Vague:Elderly:Bards]
+Old. As old as the old songs.
+Very old. I've sung for many lords.
+Old, and still singing.
+
+[About:Age:Tease:Elderly:Bards]
+Guess. I'll tell you in a song.
+How old do I look? Old as a ballad.
+Older than you. Older than most of the songs you know.
+
+[About:Age:Vague:Young:Witches]
+Young, but the coven sees promise.
+Not long grown. The old ways are older.
+Young. Don't let it fool you.
+
+[About:Age:Tease:Young:Witches]
+Guess. The moon knows.
+How old do I look? Hmm. Interesting.
+Young. Witches don't give their age freely.
+
+[About:Age:Vague:Adult:Witches]
+In my prime. My power too.
+Grown. Old enough to know the old ways.
+Neither maiden nor crone.
+
+[About:Age:Tease:Adult:Witches]
+Guess. If you dare.
+How old do I look? Careful.
+Grown. Witches keep such things close.
+
+[About:Age:Vague:Mature:Witches]
+Past my youth. My power has grown with the years.
+Seasoned. Like old herbs.
+Not young. Old enough to know many charms.
+
+[About:Age:Tease:Mature:Witches]
+Guess. And mind the curse. Hehe.
+How old do I look? Wise, I hope.
+Old enough to be feared. Guess.
+
+[About:Age:Vague:Elderly:Witches]
+Old. A crone, they'd say.
+Very old. Old as some spells.
+Old, and powerful with it.
+
+[About:Age:Tease:Elderly:Witches]
+Guess, little one. Then tremble.
+How old do I look? Old as the hills, and as wicked. Hehe.
+Older than you. Older than your village, perhaps.
+
+[About:Age:Vague:Young:Sly]
+Young. Young and quick-fingered. Kidding.
+Not long grown. Long enough to learn some tricks.
+Young. Quick, too.
+
+[About:Age:Tease:Young:Sly]
+Guess. I don't give anything away for free.
+How old do I look? Innocent, I hope. Heh.
+Young. What's it worth to you?
+
+[About:Age:Vague:Adult:Sly]
+Grown. And careful.
+In my prime. Slippery, too.
+Old enough to know when to be quiet.
+
+[About:Age:Tease:Adult:Sly]
+Guess. I'd rather not say.
+How old do I look? Trustworthy, surely.
+Grown. That's all you'll get for free.
+
+[About:Age:Vague:Mature:Sly]
+Past my youth. Old enough to know every trick.
+Seasoned. Slippery.
+Not young. Still nimble enough.
+
+[About:Age:Tease:Mature:Sly]
+Guess. And keep your hand off my purse.
+How old do I look? Harmless, I trust.
+Old enough to have learned to keep secrets. Guess.
+
+[About:Age:Vague:Elderly:Sly]
+Old. Old and still nimble.
+Very old. Too old to catch.
+Old, and still sharper than most.
+
+[About:Age:Tease:Elderly:Sly]
+Guess. I've been lying about it for years.
+How old do I look? Innocent. Heh.
+Older than you. And quicker, still.
+
+[About:Age:Vague:Young:RedLantern]
+Young, and very much in demand.
+Not long grown, sweet.
+Young, and at my loveliest.
+
+[About:Age:Tease:Young:RedLantern]
+Guess, sweet. And make it flattering.
+How old do I look? Tempting, I hope.
+Young enough to make you blush.
+
+[About:Age:Vague:Adult:RedLantern]
+In my prime, darling.
+Grown, and experienced.
+Old enough to know what you like.
+
+[About:Age:Tease:Adult:RedLantern]
+Guess, darling. Flattery is welcome.
+How old do I look? Irresistible, I trust.
+Grown. Experienced, too. Guess the rest.
+
+[About:Age:Vague:Mature:RedLantern]
+Past my youth, darling, but not past my charms.
+Seasoned. And skilled.
+Not young. Experienced, though.
+
+[About:Age:Tease:Mature:RedLantern]
+Guess, and lie sweetly.
+How old do I look? Still tempting, surely.
+Old enough to know every trick. Guess.
+
+[About:Age:Vague:Elderly:RedLantern]
+Old, sweet. But I've a few tricks left.
+Very old. I've seen it all.
+Old, and I've forgotten more than most young ones know.
+
+[About:Age:Tease:Elderly:RedLantern]
+Guess, darling. Then pay me a compliment.
+How old do I look? Still charming, I hope.
+Older than you, and far more experienced.
+
+# ===== Lie (CM 0.69.6+): a vague FALSE claim that still stays inside the NPC's look stage. It understates within the stage, never names another stage, never a number. =====
+
+[About:Age:Lie:Child]
+I'm nearly grown up, you know.
+Almost big! Almost.
+I'm older than my brother. So I'm nearly grown!
+Nearly a grown-up. Very nearly.
+
+[About:Age:Lie:Child:Angry]
+I'm nearly grown! Don't treat me like a baby.
+Almost grown up. So there.
+I'm big enough.
+Nearly grown, and that's that.
+
+[About:Age:Lie:Child:Neutral]
+Nearly grown up.
+Almost big.
+I'm practically grown.
+Not that little, really.
+
+[About:Age:Lie:Child:Happy]
+I'm nearly grown up! Can't you tell?
+Almost big! Look how tall I am!
+Practically grown. Hehe.
+I'm the oldest of all my friends. So I'm nearly grown!
+
+[About:Age:Lie:Young]
+Only just grown, truly.
+Hardly grown at all. A mere sprout.
+The youngest of my lot, by far.
+The baby of my family, still.
+
+[About:Age:Lie:Young:Angry]
+Barely grown. Happy?
+Only just grown. Now drop it.
+Young. Very young. Leave it.
+Hardly grown. Why do you care?
+
+[About:Age:Lie:Young:Neutral]
+Only just grown, really.
+Very young. Barely grown.
+Very young, truly.
+Hardly grown at all.
+
+[About:Age:Lie:Young:Happy]
+Barely grown! Fresh as morning.
+Only just grown. Isn't it lovely?
+Barely grown, and proud of it. Ha!
+Hardly grown at all, and enjoying it.
+
+[About:Age:Lie:Adult]
+Barely into my prime.
+Only just grown into my prime.
+Fresh in my prime, really.
+Hardly past the start of my good years.
+
+[About:Age:Lie:Adult:Angry]
+Barely in my prime. Satisfied?
+Only just into my prime. Leave it.
+Early in my prime. Don't argue.
+Barely into my good years. Stop asking.
+
+[About:Age:Lie:Adult:Neutral]
+Barely into my prime.
+Early in my good years.
+Only just in my prime, really.
+Hardly into my prime at all.
+
+[About:Age:Lie:Adult:Happy]
+Barely into my prime! Can't you tell?
+Only just into my good years, and loving them.
+Early in my prime, of course!
+Hardly into my prime. Flattering, isn't it?
+
+[About:Age:Lie:Mature]
+Hardly a grey hair on me. Barely seasoned.
+Only just past my youth. Only just.
+Barely seasoned. Practically in my prime still.
+A touch past my youth. A small touch.
+
+[About:Age:Lie:Mature:Angry]
+Barely past my youth. Don't look at the grey.
+Only just seasoned. And don't argue.
+Hardly past my youth. Mind your eyes.
+A touch seasoned. A touch, I said.
+
+[About:Age:Lie:Mature:Neutral]
+Only just past my youth.
+Barely seasoned, really.
+Hardly any grey to speak of.
+Just a little past my youth.
+
+[About:Age:Lie:Mature:Happy]
+Barely past my youth! The grey is a trick of the light.
+Only just seasoned. Lightly seasoned!
+Hardly a day past my youth. Ha!
+A touch past my youth, and not a hair more.
+
+[About:Age:Lie:Elderly]
+Old? A little, perhaps.
+Not so very old. Old-ish.
+Not as old as people say.
+Only a little old. Hardly worth mentioning.
+
+[About:Age:Lie:Elderly:Angry]
+Not that old. Watch your tongue.
+Old-ish. Not old. Old-ish.
+A little old. A little.
+Not as old as they say, and don't you repeat it.
+
+[About:Age:Lie:Elderly:Neutral]
+Not so very old.
+Only a little old.
+Old-ish, I suppose.
+Not as old as I'm made out to be.
+
+[About:Age:Lie:Elderly:Happy]
+Old? Me? Only a little!
+Not so very old. Still spry!
+Old-ish. Just barely. Ha!
+Only a little old. Young at heart, mostly.
+
+[About:Age:Lie:Young:Arch:Lover]
+Only just grown, darling. Fresh as a flower.
+Barely grown. Isn't youth lovely?
+Only just grown, sweet. Truly.
+
+[About:Age:Lie:Adult:Arch:Lover]
+Barely into my prime, darling.
+Only just in my loveliest years.
+Early in my prime. And at my most charming.
+
+[About:Age:Lie:Mature:Arch:Lover]
+Barely past my youth, darling. The light is kind to us both.
+Hardly seasoned. Still in bloom, really.
+Only a touch past my youth. You'd never know, would you?
+
+[About:Age:Lie:Elderly:Arch:Lover]
+Old? Only a little, darling. My heart says otherwise.
+Not so very old. Still lovely, I'm told.
+Only a little old. Hardly worth mentioning between us.
+
+[About:Age:Lie:Young:Arch:Ruler]
+Only just grown, and already in authority.
+Barely grown. Youth is no bar to command.
+Young. Younger than my responsibilities.
+
+[About:Age:Lie:Adult:Arch:Ruler]
+Barely into my prime, and already established.
+Early in my prime. My best years of rule ahead.
+Only just in my prime.
+
+[About:Age:Lie:Mature:Arch:Ruler]
+Only just past my youth. Hardly a grey hair.
+Barely seasoned. Still fit to rule.
+A touch past my youth. A mere touch.
+
+[About:Age:Lie:Elderly:Arch:Ruler]
+Not so very old. Fit to rule for many years yet.
+Only a little old. Hardly worth remarking on.
+Old-ish. Distinguished, rather than old.
+
+[About:Age:Lie:Child:Arch:Magician]
+Nearly grown. The stars said so.
+Almost big. I dreamed it.
+Practically grown up, in my dreams.
+
+[About:Age:Lie:Young:Arch:Magician]
+Barely grown. The stars still call me young.
+Only just grown, in this turning of the wheel.
+Barely grown, whatever you'd guess.
+
+[About:Age:Lie:Adult:Arch:Magician]
+Barely into my prime. Time runs oddly for me.
+Early in my prime, as the patterns tell it.
+Only just in my prime. The visions agree.
+
+[About:Age:Lie:Mature:Arch:Magician]
+Barely seasoned. Time touches me lightly.
+Only just past my youth. The years slide off me.
+Hardly past my youth. The patterns favour me.
+
+[About:Age:Lie:Elderly:Arch:Magician]
+Not so very old. Time and I have a bargain.
+Only a little old. I have ways of slowing the years.
+Old-ish. The years forget me, now and then.
+
+[About:Age:Lie:Child:Arch:Innocent]
+I'm nearly grown up! I think.
+Almost big. Mama says soon.
+Practically grown. Is that right?
+
+[About:Age:Lie:Young:Arch:Innocent]
+Only just grown. Is that bad?
+Barely grown, I think.
+Younger than most, I suppose.
+
+[About:Age:Lie:Adult:Arch:Innocent]
+Barely into my prime, I'd hope.
+Only just in my prime. I think.
+Early in my prime. Isn't that what everyone says?
+
+[About:Age:Lie:Mature:Arch:Innocent]
+Only just past my youth. I hope.
+Barely seasoned. Is that silly to say?
+A touch past my youth. Just a touch.
+
+[About:Age:Lie:Elderly:Arch:Innocent]
+Not so very old, I hope.
+Only a little old. That's what I tell myself.
+Old-ish. But I don't feel it.
+
+[About:Age:Lie:Child:Arch:Everyman]
+Nearly grown up. Like my cousin.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Arch:Everyman]
+Only just grown. Same as most of my mates.
+Barely grown.
+Barely grown, honest.
+
+[About:Age:Lie:Adult:Arch:Everyman]
+Barely into my prime. Like everyone says.
+Only just in my prime.
+Early in my good years.
+
+[About:Age:Lie:Mature:Arch:Everyman]
+Only just past my youth. Honest.
+Barely seasoned.
+A touch past my youth. Hardly any.
+
+[About:Age:Lie:Elderly:Arch:Everyman]
+Not that old. Not really.
+Only a little old.
+Old-ish. Don't tell anyone.
+
+[About:Age:Lie:Child:Arch:Hero]
+Nearly grown! I can lift almost anything.
+Almost big. Big enough to be brave.
+Practically grown. And strong.
+
+[About:Age:Lie:Young:Arch:Hero]
+Only just grown, and already tested.
+Barely grown. Plenty of years to win glory.
+Younger than my deeds suggest.
+
+[About:Age:Lie:Adult:Arch:Hero]
+Barely into my prime. My best feats are ahead.
+Only just in my prime, and far from finished.
+Early in my prime. Much yet to prove.
+
+[About:Age:Lie:Mature:Arch:Hero]
+Only just past my youth. Still as quick as ever.
+Barely seasoned. Still fit for any fight.
+Hardly past my youth. The sword arm agrees.
+
+[About:Age:Lie:Elderly:Arch:Hero]
+Not so very old. Still able to fight.
+Only a little old. My courage hasn't aged a day.
+Old-ish. Still standing, as you see.
+
+[About:Age:Lie:Child:Arch:Outlaw]
+Nearly grown. So don't tell me what to do.
+Almost big. Big enough.
+Practically grown.
+
+[About:Age:Lie:Young:Arch:Outlaw]
+Only just grown. Officially.
+Barely grown. Whatever the guard says.
+Younger than you'd think. Heh.
+
+[About:Age:Lie:Adult:Arch:Outlaw]
+Barely into my prime. Believe that, if you like.
+Only just in my prime. Honest. Heh.
+Early in my prime. Mostly.
+
+[About:Age:Lie:Mature:Arch:Outlaw]
+Only just past my youth. Who's counting?
+Barely seasoned. Says me.
+A touch past my youth. Prove otherwise.
+
+[About:Age:Lie:Elderly:Arch:Outlaw]
+Not so very old. No warrant says otherwise. Heh.
+Only a little old.
+Old-ish. Not old. Old-ish.
+
+[About:Age:Lie:Child:Arch:Explorer]
+Nearly grown! Then I'll travel!
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Arch:Explorer]
+Only just grown, with every road ahead.
+Barely grown.
+Younger than the dust on my boots says.
+
+[About:Age:Lie:Adult:Arch:Explorer]
+Barely into my prime. The road keeps me young.
+Only just in my prime.
+Early in my prime, with plenty of road left.
+
+[About:Age:Lie:Mature:Arch:Explorer]
+Only just past my youth. The road keeps you fresh.
+Barely seasoned. That's just sun on my face.
+Hardly past my youth. Wind-burned, not old.
+
+[About:Age:Lie:Elderly:Arch:Explorer]
+Not so very old. The road keeps me going.
+Only a little old. Still restless.
+Old-ish. Not too old for one more journey.
+
+[About:Age:Lie:Child:Arch:Creator]
+Nearly grown! I make things like a grown-up.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Arch:Creator]
+Only just grown, with all my best work ahead.
+Barely grown.
+Younger than my craft suggests.
+
+[About:Age:Lie:Adult:Arch:Creator]
+Barely into my prime. My finest work is coming.
+Only just in my prime.
+Early in my prime, still learning my art.
+
+[About:Age:Lie:Mature:Arch:Creator]
+Only just past my youth. My hands are as steady as ever.
+Barely seasoned.
+Hardly past my youth. The work keeps me young.
+
+[About:Age:Lie:Elderly:Arch:Creator]
+Not so very old. Still making things.
+Only a little old. Hands still steady.
+Old-ish. Not too old to make my best work yet.
+
+[About:Age:Lie:Child:Arch:Caregiver]
+Nearly grown up! I can look after anyone.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Arch:Caregiver]
+Only just grown, dear.
+Barely grown, but I've looked after people for ages.
+Younger than all my worries make me seem.
+
+[About:Age:Lie:Adult:Arch:Caregiver]
+Barely into my prime, dear.
+Only just in my prime.
+Early in my prime. Too busy to feel it.
+
+[About:Age:Lie:Mature:Arch:Caregiver]
+Only just past my youth, dear.
+Barely seasoned. All the fussing hasn't aged me a bit.
+Hardly past my youth.
+
+[About:Age:Lie:Elderly:Arch:Caregiver]
+Not so very old, dear. Still able to fuss over you.
+Only a little old.
+Old-ish. Not too old to look after you.
+
+[About:Age:Lie:Child:Arch:Jester]
+Nearly grown! Hehe. Not really. Yes really.
+Almost big!
+Practically grown. Ha!
+
+[About:Age:Lie:Young:Arch:Jester]
+Only just grown. Fresh from the egg. Ha.
+Barely grown. Practically new.
+Younger than my jokes.
+
+[About:Age:Lie:Adult:Arch:Jester]
+Barely into my prime. Practically a pup. Ha!
+Only just in my prime. Honest.
+Early in my prime. Mostly.
+
+[About:Age:Lie:Mature:Arch:Jester]
+Only just past my youth. The grey is chalk. Ha!
+Barely seasoned. Lightly salted.
+Hardly past my youth. Stop laughing.
+
+[About:Age:Lie:Elderly:Arch:Jester]
+Not so very old! Ha, who am I fooling? Not so very old!
+Only a little old. A small, slightly creaky amount.
+Old-ish. Old-ish! Ha.
+
+[About:Age:Lie:Child:Arch:Sage]
+Nearly grown up. I've read about it.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Arch:Sage]
+Only just grown, by reasonable measure.
+Barely grown.
+Younger than my learning suggests.
+
+[About:Age:Lie:Adult:Arch:Sage]
+Barely into my prime, by most reckonings.
+Only just in my prime.
+Early in my prime, I'd argue.
+
+[About:Age:Lie:Mature:Arch:Sage]
+Only just past my youth, if one defines youth generously.
+Barely seasoned, by a lenient measure.
+Hardly past my youth. The definitions vary.
+
+[About:Age:Lie:Elderly:Arch:Sage]
+Not so very old, as these things are measured.
+Only a little old, relatively speaking.
+Old-ish, by a kind reckoning.
+
+[About:Age:Lie:Child:Race:Argonian]
+Nearly grown. My scales are almost hard.
+Almost big.
+Practically grown, for a hatchling.
+
+[About:Age:Lie:Young:Race:Argonian]
+Only just hatched, nearly. My scales are bright as new.
+Barely grown.
+Very young, as my people count.
+
+[About:Age:Lie:Adult:Race:Argonian]
+Barely into my prime. My scales say so.
+Only just in my prime.
+Early in my prime, as the marsh counts.
+
+[About:Age:Lie:Mature:Race:Argonian]
+Only just past my youth. The dull scales are the weather.
+Barely seasoned.
+Hardly past my youth. I shed well.
+
+[About:Age:Lie:Elderly:Race:Argonian]
+Not so very old. Pale scales run in my clutch.
+Only a little old.
+Old-ish. The Hist keeps me well.
+
+[About:Age:Lie:Child:Race:Breton]
+Nearly grown up.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:Breton]
+Only just grown, I assure you.
+Barely grown.
+Very young indeed.
+
+[About:Age:Lie:Adult:Race:Breton]
+Barely into my prime, I assure you.
+Only just in my prime.
+Early in my prime, as it happens.
+
+[About:Age:Lie:Mature:Race:Breton]
+Only just past my youth. Breton blood ages gracefully.
+Barely seasoned.
+A touch past my youth, no more.
+
+[About:Age:Lie:Elderly:Race:Breton]
+Not so very old. We age well in High Rock.
+Only a little old.
+Old-ish. Distinguished, really.
+
+[About:Age:Lie:Child:Race:DarkElf]
+Nearly grown.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:DarkElf]
+Barely grown, by our measure.
+Only just grown, for a Dunmer.
+Very young, as we count.
+
+[About:Age:Lie:Adult:Race:DarkElf]
+Barely into my prime, by Dunmer reckoning.
+Only just in my prime.
+Early in my prime, as we count.
+
+[About:Age:Lie:Mature:Race:DarkElf]
+Only just past my youth, for a Dunmer.
+Barely seasoned, by our measure.
+Hardly past my youth. Elves, remember.
+
+[About:Age:Lie:Elderly:Race:DarkElf]
+Not so very old, for a Dunmer.
+Only a little old, by our count.
+Old-ish. My ancestors were far older.
+
+[About:Age:Lie:Child:Race:HighElf]
+Nearly grown.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:HighElf]
+Barely grown, by Altmer measure.
+Only just grown, as we reckon it.
+Very young, for my people.
+
+[About:Age:Lie:Adult:Race:HighElf]
+Barely into my prime, by Altmer measure.
+Only just in my prime, as we count.
+Early in my prime. Our years run long.
+
+[About:Age:Lie:Mature:Race:HighElf]
+Only just past my youth, by our reckoning.
+Barely seasoned, as Altmer count it.
+Hardly past my youth. Our measure differs from yours.
+
+[About:Age:Lie:Elderly:Race:HighElf]
+Not so very old, for an Altmer.
+Only a little old, as we reckon.
+Old-ish, by our long measure.
+
+[About:Age:Lie:Child:Race:Khajiit]
+This one is nearly grown!
+This one is almost big.
+This one is practically grown.
+
+[About:Age:Lie:Young:Race:Khajiit]
+This one is only just grown. Barely out of kittenhood.
+This one is barely grown.
+This one is very young, yes.
+
+[About:Age:Lie:Adult:Race:Khajiit]
+This one is barely into the prime of life.
+This one is only just in good years.
+Early in the prime, this one is.
+
+[About:Age:Lie:Mature:Race:Khajiit]
+This one is only just past youth. The grey is dust.
+This one is barely seasoned.
+Hardly past youth, this one.
+
+[About:Age:Lie:Elderly:Race:Khajiit]
+This one is not so very old.
+Only a little old, this one is.
+This one is old-ish. The whiskers lie.
+
+[About:Age:Lie:Child:Race:Nord]
+Nearly grown! Strong as a grown-up, too.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:Nord]
+Only just grown. Hardy, though.
+Barely grown.
+Very young. Strong, too.
+
+[About:Age:Lie:Adult:Race:Nord]
+Barely into my prime. Strong as ever.
+Only just in my prime.
+Early in my prime. Ha!
+
+[About:Age:Lie:Mature:Race:Nord]
+Only just past my youth. The cold keeps a Nord fresh.
+Barely seasoned.
+A touch past my youth. Just a touch.
+
+[About:Age:Lie:Elderly:Race:Nord]
+Not so very old. Nords last.
+Only a little old.
+Old-ish. Still tough as old leather.
+
+[About:Age:Lie:Child:Race:Orc]
+Nearly grown.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:Orc]
+Barely grown.
+Only just grown.
+Very young.
+
+[About:Age:Lie:Adult:Race:Orc]
+Barely into my prime.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:Race:Orc]
+Barely past youth.
+Barely seasoned.
+Hardly past youth. Don't argue.
+
+[About:Age:Lie:Elderly:Race:Orc]
+Not that old.
+Only a little old.
+Old-ish. Still strong.
+
+[About:Age:Lie:Child:Race:Redguard]
+Nearly grown.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:Redguard]
+Only just grown, and quick.
+Barely grown.
+Very young, by my honour.
+
+[About:Age:Lie:Adult:Race:Redguard]
+Barely into my prime.
+Only just in my prime, on my honour.
+Early in my prime.
+
+[About:Age:Lie:Mature:Race:Redguard]
+Only just past my youth. The sun weathers us, that is all.
+Barely seasoned.
+A touch past my youth, no more.
+
+[About:Age:Lie:Elderly:Race:Redguard]
+Not so very old.
+Only a little old, on my honour.
+Old-ish. The desert makes us look older.
+
+[About:Age:Lie:Child:Race:WoodElf]
+Nearly grown!
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:WoodElf]
+Only just grown, like a fresh sapling.
+Barely grown, by our measure.
+Very young, as Bosmer go.
+
+[About:Age:Lie:Adult:Race:WoodElf]
+Barely into my prime, by Bosmer measure.
+Only just in my prime.
+Early in my prime, as we count.
+
+[About:Age:Lie:Mature:Race:WoodElf]
+Only just past my youth, for a Bosmer.
+Barely seasoned, like young bark.
+Hardly past my youth. Elves, you see.
+
+[About:Age:Lie:Elderly:Race:WoodElf]
+Not so very old, for a Bosmer.
+Only a little old.
+Old-ish. Like a tree in its middle years.
+
+[About:Age:Lie:Child:Race:Imperial]
+Nearly grown up.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Race:Imperial]
+Only just grown, I assure you.
+Barely grown.
+Very young indeed.
+
+[About:Age:Lie:Adult:Race:Imperial]
+Barely into my prime.
+Only just in my prime, as it happens.
+Early in my prime.
+
+[About:Age:Lie:Mature:Race:Imperial]
+Only just past my youth.
+Barely seasoned. Distinguished, at most.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Race:Imperial]
+Not so very old.
+Only a little old. Dignified, rather.
+Old-ish. Hardly ancient.
+
+[About:Age:Lie:Child:Gender:Male]
+Nearly a grown man!
+Almost a man.
+Practically grown. Taller every day.
+
+[About:Age:Lie:Young:Gender:Male]
+Only just a grown man.
+Barely a man.
+Very young. The beard is new.
+
+[About:Age:Lie:Adult:Gender:Male]
+Barely into my prime. A man in his best years.
+Only just in my prime.
+Early in my prime, as men go.
+
+[About:Age:Lie:Mature:Gender:Male]
+Only just past my youth. The grey is from worry.
+Barely seasoned.
+A touch past my youth. A handsome touch.
+
+[About:Age:Lie:Elderly:Gender:Male]
+Not so very old, for a man.
+Only a little old.
+Old-ish. Not an old man. Not quite.
+
+[About:Age:Lie:Child:Gender:Female]
+Nearly a grown lady!
+Almost grown.
+Practically grown up.
+
+[About:Age:Lie:Young:Gender:Female]
+Only just a grown woman.
+Barely a woman.
+Very young, I'll have you know.
+
+[About:Age:Lie:Adult:Gender:Female]
+Barely into my prime. A woman in her best years.
+Only just in my prime.
+Early in my prime, as a lady should be.
+
+[About:Age:Lie:Mature:Gender:Female]
+Only just past my youth. A lady never shows more.
+Barely seasoned.
+A touch past my youth. A becoming touch.
+
+[About:Age:Lie:Elderly:Gender:Female]
+Not so very old, for a woman.
+Only a little old.
+Old-ish. Not an old woman. Not quite.
+
+[About:Age:Lie:Child:Tone:Polite]
+You asked so nicely! I'm nearly grown up.
+Almost big.
+Practically grown. Thank you for asking!
+
+[About:Age:Lie:Young:Tone:Polite]
+Since you ask so kindly, only just grown.
+Barely grown, kind stranger.
+Very young, and thank you for asking so nicely.
+
+[About:Age:Lie:Adult:Tone:Polite]
+So kindly asked. Barely into my prime.
+Only just in my prime, kind stranger.
+Early in my prime, since you ask so politely.
+
+[About:Age:Lie:Mature:Tone:Polite]
+You ask so graciously. Only just past my youth.
+Barely seasoned, kind stranger.
+A touch past my youth. You're very gallant to ask.
+
+[About:Age:Lie:Elderly:Tone:Polite]
+Such manners. Not so very old.
+Only a little old, kind stranger.
+Old-ish. You're far too polite to say otherwise.
+
+[About:Age:Lie:Child:Tone:Normal]
+Nearly grown up.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Tone:Normal]
+Only just grown.
+Barely grown.
+Very young.
+
+[About:Age:Lie:Adult:Tone:Normal]
+Barely into my prime.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:Tone:Normal]
+Only just past my youth.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Tone:Normal]
+Not so very old.
+Only a little old.
+Old-ish.
+
+[About:Age:Lie:Child:Tone:Blunt]
+Nearly grown! Don't be mean.
+Almost big.
+Practically grown. So there.
+
+[About:Age:Lie:Young:Tone:Blunt]
+Only just grown. Ask nicer.
+Barely grown. Manners.
+Very young. Rude, aren't you?
+
+[About:Age:Lie:Adult:Tone:Blunt]
+Barely into my prime. You could have asked nicer.
+Only just in my prime.
+Early in my prime. Mind your tone.
+
+[About:Age:Lie:Mature:Tone:Blunt]
+Only just past my youth. And that's rude.
+Barely seasoned. Watch it.
+A touch past my youth. A touch, I said.
+
+[About:Age:Lie:Elderly:Tone:Blunt]
+Not so very old. Rude thing.
+Only a little old. Manners.
+Old-ish. And you're rude.
+
+[About:Age:Lie:Child:Rep:Low]
+Nearly grown. Not that I should talk to you.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Rep:Low]
+Only just grown. Not that it's your business.
+Barely grown.
+Very young. Why?
+
+[About:Age:Lie:Adult:Rep:Low]
+Barely into my prime. Satisfied?
+Only just in my prime.
+Early in my prime. Move along.
+
+[About:Age:Lie:Mature:Rep:Low]
+Only just past my youth. Not your business.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Rep:Low]
+Not so very old. Not old enough to be fooled by you.
+Only a little old.
+Old-ish. Sharp enough, though.
+
+[About:Age:Lie:Child:Rep:High]
+Nearly grown! Just like you!
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Rep:High]
+Only just grown, friend.
+Barely grown.
+Very young. Flattering that you ask.
+
+[About:Age:Lie:Adult:Rep:High]
+Barely into my prime, friend.
+Only just in my prime.
+Early in my prime. Kind of you to ask.
+
+[About:Age:Lie:Mature:Rep:High]
+Only just past my youth, friend.
+Barely seasoned.
+A touch past my youth. You're kind to wonder.
+
+[About:Age:Lie:Elderly:Rep:High]
+Not so very old, friend.
+Only a little old.
+Old-ish. Good company keeps me young at heart.
+
+[About:Age:Lie:Child:Social:Commoners]
+Nearly grown! I do grown-up chores.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Social:Commoners]
+Only just grown.
+Barely grown.
+Very young. Work makes you look older, though.
+
+[About:Age:Lie:Adult:Social:Commoners]
+Barely into my prime. Hard work keeps you fit.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:Social:Commoners]
+Only just past my youth. It's the work that greys you.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Social:Commoners]
+Not so very old. Hard work keeps you going.
+Only a little old.
+Old-ish. Still working.
+
+[About:Age:Lie:Child:Social:Nobility]
+Nearly grown. Father says I'll be presented soon.
+Almost grown.
+Practically grown.
+
+[About:Age:Lie:Young:Social:Nobility]
+Only just come of age.
+Barely grown.
+Very young, and newly presented.
+
+[About:Age:Lie:Adult:Social:Nobility]
+Barely into my prime.
+Only just in my prime, as befits my house.
+Early in my prime.
+
+[About:Age:Lie:Mature:Social:Nobility]
+Only just past my youth. Nobility ages with grace.
+Barely seasoned.
+A touch past my youth. Distinguished, rather.
+
+[About:Age:Lie:Elderly:Social:Nobility]
+Not so very old. A noble ages slowly.
+Only a little old.
+Old-ish. Venerable is the word.
+
+[About:Age:Lie:Child:Social:Merchants]
+Nearly grown! I can count coin like a grown-up.
+Almost big.
+Practically grown.
+
+[About:Age:Lie:Young:Social:Merchants]
+Only just grown, but sharp.
+Barely grown.
+Very young. Don't let it fool you in a deal.
+
+[About:Age:Lie:Adult:Social:Merchants]
+Barely into my prime. Business is good for the health.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:Social:Merchants]
+Only just past my youth. Success keeps you young.
+Barely seasoned.
+A touch past my youth. Prosperity agrees with me.
+
+[About:Age:Lie:Elderly:Social:Merchants]
+Not so very old. Still haggling.
+Only a little old.
+Old-ish. Too sharp to be old.
+
+[About:Age:Lie:Young:Social:Scholars]
+Only just grown.
+Barely grown, academically speaking.
+Very young, for my learning.
+
+[About:Age:Lie:Adult:Social:Scholars]
+Barely into my prime.
+Only just in my prime, by reasonable measure.
+Early in my prime.
+
+[About:Age:Lie:Mature:Social:Scholars]
+Only just past my youth, by a generous definition.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Social:Scholars]
+Not so very old, relatively speaking.
+Only a little old.
+Old-ish. The mind stays young.
+
+[About:Age:Lie:Young:Social:Underworld]
+Only just grown. Heh.
+Barely grown.
+Very young. Officially.
+
+[About:Age:Lie:Adult:Social:Underworld]
+Barely into my prime.
+Only just in my prime. Says me.
+Early in my prime.
+
+[About:Age:Lie:Mature:Social:Underworld]
+Only just past my youth. Who's checking?
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Social:Underworld]
+Not so very old.
+Only a little old. Heh.
+Old-ish. Nobody's proved otherwise.
+
+[About:Age:Lie:Young:FightersGuild]
+Only just grown, and fit for any contract.
+Barely grown.
+Very young. Strong, though.
+
+[About:Age:Lie:Adult:FightersGuild]
+Barely into my prime. Fighting fit.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:FightersGuild]
+Only just past my youth. Still fighting fit.
+Barely seasoned. The scars add years.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:FightersGuild]
+Not so very old. Still swinging.
+Only a little old.
+Old-ish. Not too old for a fight.
+
+[About:Age:Lie:Young:MagesGuild]
+Only just grown.
+Barely grown.
+Very young, for my studies.
+
+[About:Age:Lie:Adult:MagesGuild]
+Barely into my prime.
+Only just in my prime.
+Early in my prime. Study keeps the mind fresh.
+
+[About:Age:Lie:Mature:MagesGuild]
+Only just past my youth. No illusions, I promise.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:MagesGuild]
+Not so very old. Magic has its comforts.
+Only a little old.
+Old-ish. The arts keep me lively.
+
+[About:Age:Lie:Young:HolyOrder]
+Only just grown, and newly sworn.
+Barely grown.
+Very young in years.
+
+[About:Age:Lie:Adult:HolyOrder]
+Barely into my prime.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:HolyOrder]
+Only just past my youth. The gods are kind.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:HolyOrder]
+Not so very old. The gods forgive a small vanity.
+Only a little old.
+Old-ish, by the gods' grace.
+
+[About:Age:Lie:Young:Temple]
+Only just grown.
+Barely grown.
+Very young in years.
+
+[About:Age:Lie:Adult:Temple]
+Barely into my prime.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:Temple]
+Only just past my youth.
+Barely seasoned. Serenity keeps one fresh.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Temple]
+Not so very old.
+Only a little old. May the gods forgive the fib.
+Old-ish.
+
+[About:Age:Lie:Young:KnightlyOrder]
+Only just grown, and already sworn.
+Barely grown.
+Very young, for a knight.
+
+[About:Age:Lie:Adult:KnightlyOrder]
+Barely into my prime.
+Only just in my prime.
+Early in my prime, with many quests ahead.
+
+[About:Age:Lie:Mature:KnightlyOrder]
+Only just past my youth. Still fit to ride.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:KnightlyOrder]
+Not so very old. Still fit for the order.
+Only a little old.
+Old-ish. Old knights are the hardest to kill.
+
+[About:Age:Lie:Young:DarkBrotherHood]
+Only just grown. Harmless, surely.
+Barely grown.
+Very young.
+
+[About:Age:Lie:Adult:DarkBrotherHood]
+Barely into my prime.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:DarkBrotherHood]
+Only just past my youth.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:DarkBrotherHood]
+Not so very old.
+Only a little old.
+Old-ish. Old enough to be patient.
+
+[About:Age:Lie:Young:Necromancers]
+Only just grown. Death has not touched me yet.
+Barely grown.
+Very young.
+
+[About:Age:Lie:Adult:Necromancers]
+Barely into my prime.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:Necromancers]
+Only just past my youth. Death can wait.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Necromancers]
+Not so very old. I have my ways.
+Only a little old.
+Old-ish. The grave can wait a while longer.
+
+[About:Age:Lie:Young:Bards]
+Only just grown, a fresh new tune.
+Barely grown.
+Very young, like a new verse.
+
+[About:Age:Lie:Adult:Bards]
+Barely into my prime, like the second verse.
+Only just in my prime.
+Early in my prime.
+
+[About:Age:Lie:Mature:Bards]
+Only just past my youth. Music keeps you young.
+Barely seasoned.
+A touch past my youth, like a fine old ballad.
+
+[About:Age:Lie:Elderly:Bards]
+Not so very old. The songs keep me young.
+Only a little old.
+Old-ish. Still in good voice.
+
+[About:Age:Lie:Young:Witches]
+Only just grown. Hehe.
+Barely grown, a maiden still.
+Very young. Truly. Hehe.
+
+[About:Age:Lie:Adult:Witches]
+Barely into my prime.
+Only just in my prime.
+Early in my prime. The herbs help.
+
+[About:Age:Lie:Mature:Witches]
+Only just past my youth. A few charms help.
+Barely seasoned.
+A touch past my youth.
+
+[About:Age:Lie:Elderly:Witches]
+Not so very old. Hehe.
+Only a little old.
+Old-ish. A crone? Never.
+
+[About:Age:Lie:Young:Sly]
+Only just grown. Trust me.
+Barely grown. Heh.
+Very young. Honest.
+
+[About:Age:Lie:Adult:Sly]
+Barely into my prime. Honest.
+Only just in my prime.
+Early in my prime. Would I lie?
+
+[About:Age:Lie:Mature:Sly]
+Only just past my youth. Would I lie to you?
+Barely seasoned.
+A touch past my youth. Heh.
+
+[About:Age:Lie:Elderly:Sly]
+Not so very old. Honest.
+Only a little old.
+Old-ish. Believe me.
+
+[About:Age:Lie:Young:RedLantern]
+Only just grown, sweet. Fresh as dew.
+Barely grown, darling.
+Very young. Isn't that what you like to hear?
+
+[About:Age:Lie:Adult:RedLantern]
+Barely into my prime, darling.
+Only just in my prime, sweet.
+Early in my prime. And at my best.
+
+[About:Age:Lie:Mature:RedLantern]
+Only just past my youth, darling. The candlelight is kind.
+Barely seasoned, sweet.
+A touch past my youth. Hardly noticeable, wouldn't you say?
+
+[About:Age:Lie:Elderly:RedLantern]
+Not so very old, darling.
+Only a little old, sweet.
+Old-ish. But still charming, surely.
+

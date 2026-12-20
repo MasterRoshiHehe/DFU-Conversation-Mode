@@ -1,0 +1,1923 @@
+# InnLines.txt - innkeeper room price quote (CM, Service:Room family). Writer thread, 2026-12-19.
+# Quote: [Service:Room:Quote(:<Deal|Fair|Steep>):<Angry|Neutral|Happy>](:variant). Tokens %gold, %nights. Never decides anything.
+# Player rows: [Service:Room:Accept|Decline:<Tone>] (complete sentences). NPC: [Service:Room:Declined:<Mood>](:variant).
+
+[Service:Room:Quote:Angry]
+For %nights? %gold. Take it or don't.
+%gold for %nights. I'm not haggling.
+That's %gold for %nights. Well?
+It will cost you %gold for %nights. Decide.
+%gold. For %nights. Quickly, now.
+For %nights, that comes to %gold. Yes or no?
+
+[Service:Room:Quote:Neutral]
+For %nights? That'll be %gold.
+%gold for %nights. Will that do?
+For %nights, it's %gold.
+That comes to %gold for %nights.
+For %nights, then. %gold, if you please.
+%gold covers %nights. Shall I put you down?
+
+[Service:Room:Quote:Happy]
+For %nights? Of course! That's %gold.
+For %nights, just %gold. How does that sound?
+%gold for %nights, and you're very welcome.
+Lovely. That comes to %gold for %nights.
+For %nights? %gold, and a warm welcome thrown in.
+That'd be %gold for %nights. Shall we?
+
+[Service:Room:Quote:Deal:Angry]
+%gold for %nights. Less than you deserve, but there it is.
+%gold for %nights. Don't make me regret the price.
+I'll say %gold for %nights. Don't push your luck.
+
+[Service:Room:Quote:Deal:Angry:Tone:Polite]
+Such good manners. %gold for %nights, then.
+Kindly asked, kindly priced. %gold for %nights.
+
+[Service:Room:Quote:Deal:Angry:Tone:Normal]
+%gold for %nights. A good price.
+For %nights, %gold. You're in luck.
+
+[Service:Room:Quote:Deal:Angry:Tone:Blunt]
+Blunt, but I like you. %gold for %nights.
+Straight to it. Fine. %gold for %nights, cheap.
+
+[Service:Room:Quote:Deal:Angry:Arch:Caregiver]
+%gold for %nights. Less than usual, but you look like you need the rest.
+
+[Service:Room:Quote:Deal:Angry:Arch:Creator]
+%gold for %nights. Under the usual. Don't ask why.
+
+[Service:Room:Quote:Deal:Angry:Arch:Everyman]
+%gold for %nights. Don't say I never did you a favour.
+
+[Service:Room:Quote:Deal:Angry:Arch:Explorer]
+%gold for %nights. A traveller's discount.
+
+[Service:Room:Quote:Deal:Angry:Arch:Hero]
+%gold for %nights. You look like you've earned some rest.
+
+[Service:Room:Quote:Deal:Angry:Arch:Innocent]
+Oh, %gold for %nights! I knocked some off, is that all right?
+
+[Service:Room:Quote:Deal:Angry:Arch:Jester]
+%gold for %nights. A bargain! Don't tell the owner. Oh wait, that's me.
+
+[Service:Room:Quote:Deal:Angry:Arch:Lover]
+%gold for %nights. For you, a little less.
+
+[Service:Room:Quote:Deal:Angry:Arch:Magician]
+%gold for %nights. I'm in a generous humour.
+
+[Service:Room:Quote:Deal:Angry:Arch:Outlaw]
+%gold for %nights. Cheaper than the official rate. Don't ask.
+
+[Service:Room:Quote:Deal:Angry:Arch:Ruler]
+%gold for %nights. A generous rate. Be grateful.
+
+[Service:Room:Quote:Deal:Angry:Arch:Sage]
+%gold for %nights. A modest discount.
+
+[Service:Room:Quote:Deal:Angry:Social:Commoners]
+%gold for %nights. Cheaper than most'd give you.
+
+[Service:Room:Quote:Deal:Angry:Social:Merchants]
+%gold for %nights. A bargain, and I don't say that lightly.
+
+[Service:Room:Quote:Deal:Angry:Social:Nobility]
+%gold for %nights. A courtesy rate.
+
+[Service:Room:Quote:Deal:Angry:Social:Scholars]
+%gold for %nights. Below the customary rate.
+
+[Service:Room:Quote:Deal:Angry:Social:Underworld]
+%gold for %nights. Mates' rates.
+
+[Service:Room:Quote:Deal:Angry:FightersGuild]
+%gold for %nights. A guild discount, of sorts.
+
+[Service:Room:Quote:Deal:Angry:MagesGuild]
+%gold for %nights. A scholar's rate.
+
+[Service:Room:Quote:Deal:Angry:HolyOrder]
+%gold for %nights. The Divines favour charity.
+
+[Service:Room:Quote:Deal:Angry:Temple]
+%gold for %nights. Charity is a virtue.
+
+[Service:Room:Quote:Deal:Angry:KnightlyOrder]
+%gold for %nights. An honourable rate.
+
+[Service:Room:Quote:Deal:Angry:DarkBrotherHood]
+%gold for %nights. A quiet discount.
+
+[Service:Room:Quote:Deal:Angry:Necromancers]
+%gold for %nights. Cheap. The living are a bore to charge.
+
+[Service:Room:Quote:Deal:Angry:Bards]
+%gold for %nights. A song's worth of discount.
+
+[Service:Room:Quote:Deal:Angry:Witches]
+%gold for %nights. The coven looks after its own.
+
+[Service:Room:Quote:Deal:Angry:Sly]
+%gold for %nights. Discount for friends of the shadows.
+
+[Service:Room:Quote:Deal:Angry:Gender:Male]
+%gold for %nights. Don't say I'm not generous.
+
+[Service:Room:Quote:Deal:Angry:Gender:Female]
+%gold for %nights. I'll be kind.
+
+[Service:Room:Quote:Deal:Angry:Rep:Low]
+%gold for %nights. Despite what I've heard about you.
+
+[Service:Room:Quote:Deal:Angry:Rep:High]
+%gold for %nights. For someone of your name, gladly.
+
+[Service:Room:Quote:Deal:Angry:RedLantern]
+%gold for %nights, love. Room only, mind.
+
+[Service:Room:Quote:Deal:Angry:Age:Young]
+%gold for %nights! I knocked some off.
+
+[Service:Room:Quote:Deal:Angry:Age:Mature]
+%gold for %nights. I've been at this long enough to be kind.
+
+[Service:Room:Quote:Deal:Angry:Age:Elderly]
+%gold for %nights. Cheaper than in my day.
+
+[Service:Room:Quote:Deal:Angry:Race:DarkElf]
+%gold for %nights. Less than most would pay.
+
+[Service:Room:Quote:Deal:Angry:Race:HighElf]
+%gold for %nights. A modest sum.
+
+[Service:Room:Quote:Deal:Angry:Race:WoodElf]
+%gold for %nights! Cheap, eh?
+
+[Service:Room:Quote:Deal:Angry:Race:Nord]
+%gold for %nights. Cheaper than a mead.
+
+[Service:Room:Quote:Deal:Angry:Race:Breton]
+%gold for %nights. A generous rate.
+
+[Service:Room:Quote:Deal:Angry:Race:Redguard]
+%gold for %nights. A good rate.
+
+[Service:Room:Quote:Deal:Angry:Race:Imperial]
+%gold for %nights. A fair rate, citizen.
+
+[Service:Room:Quote:Deal:Angry:Race:Orc]
+%gold for %nights. Cheap.
+
+[Service:Room:Quote:Deal:Angry:Race:Khajiit]
+%gold for %nights. This one gives a good price.
+
+[Service:Room:Quote:Deal:Angry:Race:Argonian]
+%gold for %nights. A fair price.
+
+[Service:Room:Quote:Deal:Neutral]
+For %nights, I can do %gold. A fair bit under the usual.
+%gold for %nights. You've caught me in a generous mood.
+Seeing as you asked so well, %gold for %nights.
+For %nights? I'll let you have it for %gold.
+Call it %gold for %nights. That's a good price.
+
+[Service:Room:Quote:Deal:Neutral:Tone:Polite]
+Such good manners. %gold for %nights, then.
+Kindly asked, kindly priced. %gold for %nights.
+
+[Service:Room:Quote:Deal:Neutral:Tone:Normal]
+%gold for %nights. A good price.
+For %nights, %gold. You're in luck.
+
+[Service:Room:Quote:Deal:Neutral:Tone:Blunt]
+Blunt, but I like you. %gold for %nights.
+Straight to it. Fine. %gold for %nights, cheap.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Caregiver]
+%gold for %nights, dear. I've knocked a little off.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Creator]
+%gold for %nights. I like a guest with taste.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Everyman]
+%gold for %nights. Cheaper than usual, between us.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Explorer]
+%gold for %nights. I know what the road costs.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Hero]
+%gold for %nights. A fair price for a fighter.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Innocent]
+%gold for %nights. I hope that's not too little!
+
+[Service:Room:Quote:Deal:Neutral:Arch:Jester]
+%gold for %nights. Cheaper than laughs, and I give those away.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Lover]
+%gold for %nights, sweet. I like the look of you.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Magician]
+%gold for %nights. A lesser sum than usual.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Outlaw]
+%gold for %nights. I don't charge friends full price.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Ruler]
+%gold for %nights. I reward good conduct.
+
+[Service:Room:Quote:Deal:Neutral:Arch:Sage]
+%gold for %nights. Below the usual, as it happens.
+
+[Service:Room:Quote:Deal:Neutral:Social:Commoners]
+%gold for %nights. Between us folk.
+
+[Service:Room:Quote:Deal:Neutral:Social:Merchants]
+%gold for %nights. Good custom deserves a good price.
+
+[Service:Room:Quote:Deal:Neutral:Social:Nobility]
+%gold for %nights. I'm feeling magnanimous.
+
+[Service:Room:Quote:Deal:Neutral:Social:Scholars]
+%gold for %nights. A modest sum.
+
+[Service:Room:Quote:Deal:Neutral:Social:Underworld]
+%gold for %nights. Keep it quiet.
+
+[Service:Room:Quote:Deal:Neutral:FightersGuild]
+%gold for %nights. Fighters' rate.
+
+[Service:Room:Quote:Deal:Neutral:MagesGuild]
+%gold for %nights. Reduced, for a fellow seeker.
+
+[Service:Room:Quote:Deal:Neutral:HolyOrder]
+%gold for %nights. A pilgrim's rate.
+
+[Service:Room:Quote:Deal:Neutral:Temple]
+%gold for %nights. Blessings and a discount.
+
+[Service:Room:Quote:Deal:Neutral:KnightlyOrder]
+%gold for %nights. For one of good conduct.
+
+[Service:Room:Quote:Deal:Neutral:DarkBrotherHood]
+%gold for %nights. Sleep well.
+
+[Service:Room:Quote:Deal:Neutral:Necromancers]
+%gold for %nights. Sleep like the dead.
+
+[Service:Room:Quote:Deal:Neutral:Bards]
+%gold for %nights. For a fellow wanderer.
+
+[Service:Room:Quote:Deal:Neutral:Witches]
+%gold for %nights. A small kindness.
+
+[Service:Room:Quote:Deal:Neutral:Sly]
+%gold for %nights. Keep it quiet.
+
+[Service:Room:Quote:Deal:Neutral:Gender:Male]
+%gold for %nights, friend. Fair as I can make it.
+
+[Service:Room:Quote:Deal:Neutral:Gender:Female]
+%gold for %nights, dear.
+
+[Service:Room:Quote:Deal:Neutral:Rep:Low]
+%gold for %nights. Don't make me regret it.
+
+[Service:Room:Quote:Deal:Neutral:Rep:High]
+%gold for %nights. You've a good reputation.
+
+[Service:Room:Quote:Deal:Neutral:RedLantern]
+%gold for %nights. Sweet price for a sweet guest.
+
+[Service:Room:Quote:Deal:Neutral:Age:Young]
+%gold for %nights. That's cheap, right?
+
+[Service:Room:Quote:Deal:Neutral:Age:Mature]
+%gold for %nights. Below the usual.
+
+[Service:Room:Quote:Deal:Neutral:Age:Elderly]
+%gold for %nights. An old one's kindness.
+
+[Service:Room:Quote:Deal:Neutral:Race:DarkElf]
+%gold for %nights. A fair rate.
+
+[Service:Room:Quote:Deal:Neutral:Race:HighElf]
+%gold for %nights. I'm feeling generous.
+
+[Service:Room:Quote:Deal:Neutral:Race:WoodElf]
+%gold for %nights. A friend's rate.
+
+[Service:Room:Quote:Deal:Neutral:Race:Nord]
+%gold for %nights. Good price, eh?
+
+[Service:Room:Quote:Deal:Neutral:Race:Breton]
+%gold for %nights. I'm in a good humour.
+
+[Service:Room:Quote:Deal:Neutral:Race:Redguard]
+%gold for %nights. Fair, for a warrior.
+
+[Service:Room:Quote:Deal:Neutral:Race:Imperial]
+%gold for %nights. Below the usual.
+
+[Service:Room:Quote:Deal:Neutral:Race:Orc]
+%gold for %nights. Good price.
+
+[Service:Room:Quote:Deal:Neutral:Race:Khajiit]
+%gold for %nights. For a friend of Khajiit.
+
+[Service:Room:Quote:Deal:Neutral:Race:Argonian]
+%gold for %nights. I give a good rate.
+
+[Service:Room:Quote:Deal:Happy]
+For you? %gold for %nights. Don't tell the others.
+%gold for %nights. A well-spoken guest deserves a kindness.
+Just %gold for %nights. I like you.
+%gold for %nights, and that's me being generous.
+Oh, for you, %gold covers %nights. My pleasure.
+
+[Service:Room:Quote:Deal:Happy:Tone:Polite]
+Such good manners. %gold for %nights, then.
+Kindly asked, kindly priced. %gold for %nights.
+
+[Service:Room:Quote:Deal:Happy:Tone:Normal]
+%gold for %nights. A good price.
+For %nights, %gold. You're in luck.
+
+[Service:Room:Quote:Deal:Happy:Tone:Blunt]
+Blunt, but I like you. %gold for %nights.
+Straight to it. Fine. %gold for %nights, cheap.
+
+[Service:Room:Quote:Deal:Happy:Arch:Caregiver]
+For you, %gold for %nights. Get some proper rest.
+
+[Service:Room:Quote:Deal:Happy:Arch:Creator]
+%gold for %nights. You'll appreciate the place, I can tell.
+
+[Service:Room:Quote:Deal:Happy:Arch:Everyman]
+%gold for %nights. Can't say fairer than that.
+
+[Service:Room:Quote:Deal:Happy:Arch:Explorer]
+%gold for %nights. I've slept rough enough to want you to rest well.
+
+[Service:Room:Quote:Deal:Happy:Arch:Hero]
+%gold for %nights. Rest well. You've earned it.
+
+[Service:Room:Quote:Deal:Happy:Arch:Innocent]
+Just %gold for %nights! Is that good?
+
+[Service:Room:Quote:Deal:Happy:Arch:Jester]
+%gold for %nights. Practically robbing myself, ha!
+
+[Service:Room:Quote:Deal:Happy:Arch:Lover]
+Mm, %gold for %nights. Just for you.
+
+[Service:Room:Quote:Deal:Happy:Arch:Magician]
+%gold for %nights. Consider it a small kindness.
+
+[Service:Room:Quote:Deal:Happy:Arch:Outlaw]
+%gold for %nights. Keep the difference.
+
+[Service:Room:Quote:Deal:Happy:Arch:Ruler]
+%gold for %nights. Loyal guests are treated well here.
+
+[Service:Room:Quote:Deal:Happy:Arch:Sage]
+%gold for %nights. I've reduced it a little.
+
+[Service:Room:Quote:Deal:Happy:Social:Commoners]
+%gold for %nights. Good as I can do.
+
+[Service:Room:Quote:Deal:Happy:Social:Merchants]
+%gold for %nights. I'd rather have a returning guest than a full purse.
+
+[Service:Room:Quote:Deal:Happy:Social:Nobility]
+%gold for %nights. For a guest of quality.
+
+[Service:Room:Quote:Deal:Happy:Social:Scholars]
+%gold for %nights. I've reduced it, as it happens.
+
+[Service:Room:Quote:Deal:Happy:Social:Underworld]
+%gold for %nights. For a friend.
+
+[Service:Room:Quote:Deal:Happy:FightersGuild]
+%gold for %nights. Rest your sword arm.
+
+[Service:Room:Quote:Deal:Happy:MagesGuild]
+%gold for %nights. Rest your mind.
+
+[Service:Room:Quote:Deal:Happy:HolyOrder]
+%gold for %nights. Rest in peace. Well, not that kind.
+
+[Service:Room:Quote:Deal:Happy:Temple]
+%gold for %nights. Rest well, by the Divines.
+
+[Service:Room:Quote:Deal:Happy:KnightlyOrder]
+%gold for %nights. Rest, and be welcome.
+
+[Service:Room:Quote:Deal:Happy:DarkBrotherHood]
+%gold for %nights. Rest. While you can.
+
+[Service:Room:Quote:Deal:Happy:Necromancers]
+%gold for %nights. Rest well.
+
+[Service:Room:Quote:Deal:Happy:Bards]
+%gold for %nights. Sing me something and it's yours.
+
+[Service:Room:Quote:Deal:Happy:Witches]
+%gold for %nights. Rest under the moons.
+
+[Service:Room:Quote:Deal:Happy:Sly]
+%gold for %nights. For a friend.
+
+[Service:Room:Quote:Deal:Happy:Gender:Male]
+%gold for %nights. Good price for a good guest.
+
+[Service:Room:Quote:Deal:Happy:Gender:Female]
+%gold for %nights. Just for you, dear.
+
+[Service:Room:Quote:Deal:Happy:Rep:Low]
+%gold for %nights. Behave, and we'll get on.
+
+[Service:Room:Quote:Deal:Happy:Rep:High]
+%gold for %nights. An honour to host you.
+
+[Service:Room:Quote:Deal:Happy:RedLantern]
+Mm, %gold for %nights, love.
+
+[Service:Room:Quote:Deal:Happy:Age:Young]
+%gold for %nights! Bargain!
+
+[Service:Room:Quote:Deal:Happy:Age:Mature]
+%gold for %nights. Good price, that.
+
+[Service:Room:Quote:Deal:Happy:Age:Elderly]
+%gold for %nights, child. Rest well.
+
+[Service:Room:Quote:Deal:Happy:Race:DarkElf]
+%gold for %nights. Welcome, traveller.
+
+[Service:Room:Quote:Deal:Happy:Race:HighElf]
+%gold for %nights. A kindness.
+
+[Service:Room:Quote:Deal:Happy:Race:WoodElf]
+%gold for %nights! Bargain!
+
+[Service:Room:Quote:Deal:Happy:Race:Nord]
+%gold for %nights! Rest well!
+
+[Service:Room:Quote:Deal:Happy:Race:Breton]
+%gold for %nights. Lovely.
+
+[Service:Room:Quote:Deal:Happy:Race:Redguard]
+%gold for %nights. Rest well.
+
+[Service:Room:Quote:Deal:Happy:Race:Imperial]
+%gold for %nights, citizen. Rest well.
+
+[Service:Room:Quote:Deal:Happy:Race:Orc]
+%gold for %nights. Rest.
+
+[Service:Room:Quote:Deal:Happy:Race:Khajiit]
+%gold for %nights. This one is generous today.
+
+[Service:Room:Quote:Deal:Happy:Race:Argonian]
+%gold for %nights. Rest well, friend.
+
+[Service:Room:Quote:Fair:Angry]
+%gold for %nights. Same as anyone.
+%gold for %nights. The usual.
+It's %gold for %nights, like it says.
+%gold for %nights. I don't do favours.
+
+[Service:Room:Quote:Fair:Angry:Tone:Polite]
+Thank you for asking so nicely. %gold for %nights.
+Of course. %gold for %nights, the honest rate.
+
+[Service:Room:Quote:Fair:Angry:Tone:Normal]
+%gold for %nights.
+That's %gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Tone:Blunt]
+Straight to it, then. %gold for %nights.
+No chatter? Fine. %gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Arch:Caregiver]
+%gold for %nights. Fair's fair, even when I'm cross.
+
+[Service:Room:Quote:Fair:Angry:Arch:Creator]
+%gold for %nights. It's built well, it's priced well.
+
+[Service:Room:Quote:Fair:Angry:Arch:Everyman]
+%gold for %nights. Same as everyone.
+
+[Service:Room:Quote:Fair:Angry:Arch:Explorer]
+%gold for %nights. Standard rate on any road.
+
+[Service:Room:Quote:Fair:Angry:Arch:Hero]
+%gold for %nights. Same for all, as it should be.
+
+[Service:Room:Quote:Fair:Angry:Arch:Innocent]
+Um. %gold for %nights. That's the price.
+
+[Service:Room:Quote:Fair:Angry:Arch:Jester]
+%gold for %nights. No jokes. Well, one: the price.
+
+[Service:Room:Quote:Fair:Angry:Arch:Lover]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Arch:Magician]
+%gold for %nights. The established rate.
+
+[Service:Room:Quote:Fair:Angry:Arch:Outlaw]
+%gold for %nights. Same as anyone.
+
+[Service:Room:Quote:Fair:Angry:Arch:Ruler]
+%gold for %nights. The house rate.
+
+[Service:Room:Quote:Fair:Angry:Arch:Sage]
+%gold for %nights. The going rate.
+
+[Service:Room:Quote:Fair:Angry:Social:Commoners]
+%gold for %nights. Same as anyone.
+
+[Service:Room:Quote:Fair:Angry:Social:Merchants]
+%gold for %nights. The going rate.
+
+[Service:Room:Quote:Fair:Angry:Social:Nobility]
+%gold for %nights. The proper rate.
+
+[Service:Room:Quote:Fair:Angry:Social:Scholars]
+%gold for %nights. The customary rate.
+
+[Service:Room:Quote:Fair:Angry:Social:Underworld]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:FightersGuild]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:MagesGuild]
+%gold for %nights. The standard rate.
+
+[Service:Room:Quote:Fair:Angry:HolyOrder]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Temple]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:KnightlyOrder]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:DarkBrotherHood]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Necromancers]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Bards]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Witches]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Sly]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Gender:Male]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Gender:Female]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Rep:Low]
+%gold for %nights. Payment first. I've heard about you.
+
+[Service:Room:Quote:Fair:Angry:Rep:High]
+%gold for %nights. Your name's good.
+
+[Service:Room:Quote:Fair:Angry:RedLantern]
+%gold for %nights, love.
+
+[Service:Room:Quote:Fair:Angry:Age:Young]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Age:Mature]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Age:Elderly]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:DarkElf]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:HighElf]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:WoodElf]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:Nord]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:Breton]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:Redguard]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:Imperial]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:Orc]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:Khajiit]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Angry:Race:Argonian]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral]
+That'll be %gold for %nights. The usual rate.
+%gold for %nights. Fair price.
+Standard rate. %gold for %nights.
+That's %gold for %nights, same as always.
+For %nights, that comes to %gold. Fair enough?
+
+[Service:Room:Quote:Fair:Neutral:Tone:Polite]
+Thank you for asking so nicely. %gold for %nights.
+Of course. %gold for %nights, the honest rate.
+
+[Service:Room:Quote:Fair:Neutral:Tone:Normal]
+%gold for %nights.
+It's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Tone:Blunt]
+Straight to it, then. %gold for %nights.
+No chatter? Fine. %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Caregiver]
+%gold for %nights, dear. The usual.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Creator]
+That's %gold for %nights. Honest work, honest price.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Everyman]
+That'll be %gold for %nights. No more, no less.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Explorer]
+It's %gold for %nights. Fair for these parts.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Hero]
+%gold for %nights. Fair and square.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Innocent]
+%gold for %nights, I think. Yes, that's right.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Jester]
+That's %gold for %nights. The fleas are free.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Lover]
+That'll be %gold for %nights, sweet.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Magician]
+It's %gold for %nights. Simple arithmetic.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Outlaw]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Ruler]
+That's %gold for %nights. No exceptions.
+
+[Service:Room:Quote:Fair:Neutral:Arch:Sage]
+That'll be %gold for %nights. That is customary.
+
+[Service:Room:Quote:Fair:Neutral:Social:Commoners]
+It's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Social:Merchants]
+%gold for %nights. Competitive, I assure you.
+
+[Service:Room:Quote:Fair:Neutral:Social:Nobility]
+That's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Social:Scholars]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Social:Underworld]
+It's %gold for %nights. No questions.
+
+[Service:Room:Quote:Fair:Neutral:FightersGuild]
+%gold for %nights. Plain dealing.
+
+[Service:Room:Quote:Fair:Neutral:MagesGuild]
+That's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:HolyOrder]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Temple]
+It's %gold for %nights. Peace be with you.
+
+[Service:Room:Quote:Fair:Neutral:KnightlyOrder]
+%gold for %nights. On my honour, fair.
+
+[Service:Room:Quote:Fair:Neutral:DarkBrotherHood]
+That's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Necromancers]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Bards]
+It's %gold for %nights. In tune with the market.
+
+[Service:Room:Quote:Fair:Neutral:Witches]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Sly]
+That's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Gender:Male]
+That'll be %gold for %nights, friend.
+
+[Service:Room:Quote:Fair:Neutral:Gender:Female]
+It's %gold for %nights, dear.
+
+[Service:Room:Quote:Fair:Neutral:Rep:Low]
+%gold for %nights. Up front.
+
+[Service:Room:Quote:Fair:Neutral:Rep:High]
+That's %gold for %nights. Welcome.
+
+[Service:Room:Quote:Fair:Neutral:RedLantern]
+That'll be %gold for %nights. Company's extra.
+
+[Service:Room:Quote:Fair:Neutral:Age:Young]
+It's %gold for %nights. I think.
+
+[Service:Room:Quote:Fair:Neutral:Age:Mature]
+%gold for %nights. Always has been.
+
+[Service:Room:Quote:Fair:Neutral:Age:Elderly]
+That's %gold for %nights, as ever.
+
+[Service:Room:Quote:Fair:Neutral:Race:DarkElf]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Race:HighElf]
+It's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Race:WoodElf]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Race:Nord]
+That's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Race:Breton]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Race:Redguard]
+It's %gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Race:Imperial]
+%gold for %nights, citizen.
+
+[Service:Room:Quote:Fair:Neutral:Race:Orc]
+%gold for %nights.
+
+[Service:Room:Quote:Fair:Neutral:Race:Khajiit]
+That's %gold for %nights, friend.
+
+[Service:Room:Quote:Fair:Neutral:Race:Argonian]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Fair:Happy]
+%gold for %nights, and worth every coin!
+For %nights? %gold, the honest rate.
+Just the usual, %gold for %nights.
+%gold for %nights. You'll sleep well, I promise.
+%gold for %nights. Fair as fair can be.
+
+[Service:Room:Quote:Fair:Happy:Tone:Polite]
+Thank you for asking so nicely. %gold for %nights.
+Of course. %gold for %nights, the honest rate.
+
+[Service:Room:Quote:Fair:Happy:Tone:Normal]
+%gold for %nights.
+It's %gold for %nights.
+
+[Service:Room:Quote:Fair:Happy:Tone:Blunt]
+Straight to it, then. %gold for %nights.
+No chatter? Fine. %gold for %nights.
+
+[Service:Room:Quote:Fair:Happy:Arch:Caregiver]
+%gold for %nights, and I'll make sure you're comfortable.
+
+[Service:Room:Quote:Fair:Happy:Arch:Creator]
+%gold for %nights. Every corner of it made with care.
+
+[Service:Room:Quote:Fair:Happy:Arch:Everyman]
+%gold for %nights. Honest rate for honest folk.
+
+[Service:Room:Quote:Fair:Happy:Arch:Explorer]
+%gold for %nights. Not bad, for this far out.
+
+[Service:Room:Quote:Fair:Happy:Arch:Hero]
+%gold for %nights. Honest price.
+
+[Service:Room:Quote:Fair:Happy:Arch:Innocent]
+%gold for %nights! I hope you like it.
+
+[Service:Room:Quote:Fair:Happy:Arch:Jester]
+%gold for %nights. Ha, a fair joke for a fair price.
+
+[Service:Room:Quote:Fair:Happy:Arch:Lover]
+Mm, %gold for %nights. Sleep well.
+
+[Service:Room:Quote:Fair:Happy:Arch:Magician]
+%gold for %nights. Quite reasonable.
+
+[Service:Room:Quote:Fair:Happy:Arch:Outlaw]
+%gold for %nights. No questions asked.
+
+[Service:Room:Quote:Fair:Happy:Arch:Ruler]
+%gold for %nights. Standard terms.
+
+[Service:Room:Quote:Fair:Happy:Arch:Sage]
+%gold for %nights. Reasonable, I think.
+
+[Service:Room:Quote:Fair:Happy:Social:Commoners]
+%gold for %nights. Fair price, that.
+
+[Service:Room:Quote:Fair:Happy:Social:Merchants]
+%gold for %nights. You'll find none better nearby.
+
+[Service:Room:Quote:Fair:Happy:Social:Nobility]
+%gold for %nights. Quite proper.
+
+[Service:Room:Quote:Fair:Happy:Social:Scholars]
+%gold for %nights. Reasonable, by any measure.
+
+[Service:Room:Quote:Fair:Happy:Social:Underworld]
+%gold for %nights. Easy.
+
+[Service:Room:Quote:Fair:Happy:FightersGuild]
+%gold for %nights. Fair price.
+
+[Service:Room:Quote:Fair:Happy:MagesGuild]
+%gold for %nights. Reasonable.
+
+[Service:Room:Quote:Fair:Happy:HolyOrder]
+%gold for %nights. Fair, by any god.
+
+[Service:Room:Quote:Fair:Happy:Temple]
+%gold for %nights. Blessings.
+
+[Service:Room:Quote:Fair:Happy:KnightlyOrder]
+%gold for %nights. Fair and true.
+
+[Service:Room:Quote:Fair:Happy:DarkBrotherHood]
+%gold for %nights. Quiet rooms.
+
+[Service:Room:Quote:Fair:Happy:Necromancers]
+%gold for %nights. Quiet as a crypt.
+
+[Service:Room:Quote:Fair:Happy:Bards]
+%gold for %nights. Fair as a ballad.
+
+[Service:Room:Quote:Fair:Happy:Witches]
+%gold for %nights. Fair.
+
+[Service:Room:Quote:Fair:Happy:Sly]
+%gold for %nights. No questions asked.
+
+[Service:Room:Quote:Fair:Happy:Gender:Male]
+%gold for %nights. Solid rate.
+
+[Service:Room:Quote:Fair:Happy:Gender:Female]
+%gold for %nights. Fair price.
+
+[Service:Room:Quote:Fair:Happy:Rep:Low]
+%gold for %nights. Mind yourself.
+
+[Service:Room:Quote:Fair:Happy:Rep:High]
+%gold for %nights, and welcome.
+
+[Service:Room:Quote:Fair:Happy:RedLantern]
+%gold for %nights, love. Fair.
+
+[Service:Room:Quote:Fair:Happy:Age:Young]
+%gold for %nights. That's the price.
+
+[Service:Room:Quote:Fair:Happy:Age:Mature]
+%gold for %nights. Fair price.
+
+[Service:Room:Quote:Fair:Happy:Age:Elderly]
+%gold for %nights. Fair, I think.
+
+[Service:Room:Quote:Fair:Happy:Race:DarkElf]
+%gold for %nights. Fair.
+
+[Service:Room:Quote:Fair:Happy:Race:HighElf]
+%gold for %nights. Quite reasonable.
+
+[Service:Room:Quote:Fair:Happy:Race:WoodElf]
+%gold for %nights. Fair!
+
+[Service:Room:Quote:Fair:Happy:Race:Nord]
+%gold for %nights. Fair.
+
+[Service:Room:Quote:Fair:Happy:Race:Breton]
+%gold for %nights. Fair.
+
+[Service:Room:Quote:Fair:Happy:Race:Redguard]
+%gold for %nights. Fair.
+
+[Service:Room:Quote:Fair:Happy:Race:Imperial]
+%gold for %nights. Standard rate.
+
+[Service:Room:Quote:Fair:Happy:Race:Orc]
+%gold for %nights. Fair.
+
+[Service:Room:Quote:Fair:Happy:Race:Khajiit]
+%gold for %nights. Fair, yes?
+
+[Service:Room:Quote:Fair:Happy:Race:Argonian]
+%gold for %nights. Fair.
+
+[Service:Room:Quote:Steep:Angry]
+%gold for %nights. Manners cost extra here.
+For %nights? %gold. That's the price for you.
+%gold. For %nights. Don't like it, don't take it.
+For you, %gold for %nights. Mind your tongue next time.
+For %nights, that will be %gold. I've had a long day.
+
+[Service:Room:Quote:Steep:Angry:Tone:Polite]
+Polite, I'll grant. Still, %gold for %nights.
+Sweet words don't lower prices. %gold for %nights.
+
+[Service:Room:Quote:Steep:Angry:Tone:Normal]
+%gold for %nights. That's how it is.
+For %nights? %gold, these days.
+
+[Service:Room:Quote:Steep:Angry:Tone:Blunt]
+Talk like that, pay like that. %gold for %nights.
+Rude costs extra. %gold for %nights.
+
+[Service:Room:Quote:Steep:Angry:Arch:Caregiver]
+%gold for %nights. I'm sorry, I can't do better today.
+
+[Service:Room:Quote:Steep:Angry:Arch:Creator]
+%gold for %nights. Quality costs.
+
+[Service:Room:Quote:Steep:Angry:Arch:Everyman]
+%gold for %nights. Everything's dearer these days.
+
+[Service:Room:Quote:Steep:Angry:Arch:Explorer]
+%gold for %nights. I've paid worse in stranger places.
+
+[Service:Room:Quote:Steep:Angry:Arch:Hero]
+%gold for %nights. I don't like the price either.
+
+[Service:Room:Quote:Steep:Angry:Arch:Innocent]
+Oh. %gold for %nights. I'm sorry, I don't set the prices.
+
+[Service:Room:Quote:Steep:Angry:Arch:Jester]
+%gold for %nights. Steep, I know. The joke's on you.
+
+[Service:Room:Quote:Steep:Angry:Arch:Lover]
+%gold for %nights. Comfort isn't cheap.
+
+[Service:Room:Quote:Steep:Angry:Arch:Magician]
+%gold for %nights. Everything has its price.
+
+[Service:Room:Quote:Steep:Angry:Arch:Outlaw]
+%gold for %nights. That's what it costs to keep quiet.
+
+[Service:Room:Quote:Steep:Angry:Arch:Ruler]
+%gold for %nights. My house, my prices.
+
+[Service:Room:Quote:Steep:Angry:Arch:Sage]
+%gold for %nights. The market is what it is.
+
+[Service:Room:Quote:Steep:Angry:Social:Commoners]
+%gold for %nights. Everything's dear these days.
+
+[Service:Room:Quote:Steep:Angry:Social:Merchants]
+%gold for %nights. Demand is high.
+
+[Service:Room:Quote:Steep:Angry:Social:Nobility]
+%gold for %nights. Standards must be kept.
+
+[Service:Room:Quote:Steep:Angry:Social:Scholars]
+%gold for %nights. Regrettable, but accurate.
+
+[Service:Room:Quote:Steep:Angry:Social:Underworld]
+%gold for %nights. Quiet costs.
+
+[Service:Room:Quote:Steep:Angry:FightersGuild]
+%gold for %nights. No discounts for soft hands.
+
+[Service:Room:Quote:Steep:Angry:MagesGuild]
+%gold for %nights. Reagents aren't the only things that cost.
+
+[Service:Room:Quote:Steep:Angry:HolyOrder]
+%gold for %nights. Even the faithful must pay.
+
+[Service:Room:Quote:Steep:Angry:Temple]
+%gold for %nights. Forgive the price.
+
+[Service:Room:Quote:Steep:Angry:KnightlyOrder]
+%gold for %nights. I'd lower it if I could.
+
+[Service:Room:Quote:Steep:Angry:DarkBrotherHood]
+%gold for %nights. Silence costs.
+
+[Service:Room:Quote:Steep:Angry:Necromancers]
+%gold for %nights. Everything costs.
+
+[Service:Room:Quote:Steep:Angry:Bards]
+%gold for %nights. Steep as a high note.
+
+[Service:Room:Quote:Steep:Angry:Witches]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Angry:Sly]
+%gold for %nights. Quiet costs extra.
+
+[Service:Room:Quote:Steep:Angry:Gender:Male]
+%gold for %nights. Not my fault.
+
+[Service:Room:Quote:Steep:Angry:Gender:Female]
+%gold for %nights. I'm sorry.
+
+[Service:Room:Quote:Steep:Angry:Rep:Low]
+%gold for %nights. Your name's put the price up.
+
+[Service:Room:Quote:Steep:Angry:Rep:High]
+%gold for %nights. Even for you, I'm afraid.
+
+[Service:Room:Quote:Steep:Angry:RedLantern]
+%gold for %nights, love. Busy season.
+
+[Service:Room:Quote:Steep:Angry:Age:Young]
+%gold for %nights. Sorry, not my rules.
+
+[Service:Room:Quote:Steep:Angry:Age:Mature]
+%gold for %nights. Prices aren't what they were.
+
+[Service:Room:Quote:Steep:Angry:Age:Elderly]
+%gold for %nights. In my day it was a few coppers.
+
+[Service:Room:Quote:Steep:Angry:Race:DarkElf]
+%gold for %nights. Strangers pay extra.
+
+[Service:Room:Quote:Steep:Angry:Race:HighElf]
+%gold for %nights. Quality is never cheap.
+
+[Service:Room:Quote:Steep:Angry:Race:WoodElf]
+%gold for %nights. Sorry!
+
+[Service:Room:Quote:Steep:Angry:Race:Nord]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Angry:Race:Breton]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Angry:Race:Redguard]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Angry:Race:Imperial]
+%gold for %nights. Imperial taxes.
+
+[Service:Room:Quote:Steep:Angry:Race:Orc]
+%gold for %nights. Steep.
+
+[Service:Room:Quote:Steep:Angry:Race:Khajiit]
+%gold for %nights. This one must eat too.
+
+[Service:Room:Quote:Steep:Angry:Race:Argonian]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Neutral]
+%gold for %nights. Prices are up.
+For %nights? That'll be %gold. Times are hard.
+%gold for %nights. I know, I know.
+It's %gold for %nights. Busy season.
+For %nights, that comes to %gold, I'm afraid.
+
+[Service:Room:Quote:Steep:Neutral:Tone:Polite]
+Polite, I'll grant. Still, %gold for %nights.
+Sweet words don't lower prices. %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Tone:Normal]
+%gold for %nights. That's how it is.
+For %nights? %gold, these days.
+
+[Service:Room:Quote:Steep:Neutral:Tone:Blunt]
+Talk like that, pay like that. %gold for %nights.
+Rude costs extra. %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Caregiver]
+%gold for %nights, I'm afraid. It pains me to ask it.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Creator]
+That's %gold for %nights. Good things aren't cheap.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Everyman]
+That'll be %gold for %nights. Don't blame me, blame the times.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Explorer]
+It's %gold for %nights. Steep, but you'll be dry.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Hero]
+%gold for %nights. It is what it is.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Innocent]
+%gold for %nights. Is that too much? It's too much, isn't it?
+
+[Service:Room:Quote:Steep:Neutral:Arch:Jester]
+That's %gold for %nights. I'd laugh, but I'd cry.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Lover]
+That'll be %gold for %nights, sweet. Sorry.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Magician]
+It's %gold for %nights. Not negotiable.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Outlaw]
+%gold for %nights. Discretion isn't free.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Ruler]
+That's %gold for %nights. Not open to debate.
+
+[Service:Room:Quote:Steep:Neutral:Arch:Sage]
+That'll be %gold for %nights. Supply and demand.
+
+[Service:Room:Quote:Steep:Neutral:Social:Commoners]
+It's %gold for %nights. Taxes, you know.
+
+[Service:Room:Quote:Steep:Neutral:Social:Merchants]
+%gold for %nights. Costs are up.
+
+[Service:Room:Quote:Steep:Neutral:Social:Nobility]
+That's %gold for %nights. One doesn't haggle.
+
+[Service:Room:Quote:Steep:Neutral:Social:Scholars]
+That'll be %gold for %nights. I've done the sums.
+
+[Service:Room:Quote:Steep:Neutral:Social:Underworld]
+It's %gold for %nights. I don't do favours.
+
+[Service:Room:Quote:Steep:Neutral:FightersGuild]
+%gold for %nights. Costs of the trade.
+
+[Service:Room:Quote:Steep:Neutral:MagesGuild]
+That's %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:HolyOrder]
+That'll be %gold for %nights. The Divines forgive the price.
+
+[Service:Room:Quote:Steep:Neutral:Temple]
+It's %gold for %nights. Tithes are due.
+
+[Service:Room:Quote:Steep:Neutral:KnightlyOrder]
+%gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:DarkBrotherHood]
+That's %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Necromancers]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Bards]
+It's %gold for %nights. Sorry, it's a sad song.
+
+[Service:Room:Quote:Steep:Neutral:Witches]
+%gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Sly]
+That's %gold for %nights. Hard times for all.
+
+[Service:Room:Quote:Steep:Neutral:Gender:Male]
+That'll be %gold for %nights. That's the trade.
+
+[Service:Room:Quote:Steep:Neutral:Gender:Female]
+It's %gold for %nights, dear. Steep, I know.
+
+[Service:Room:Quote:Steep:Neutral:Rep:Low]
+%gold for %nights. Troublemakers pay extra.
+
+[Service:Room:Quote:Steep:Neutral:Rep:High]
+That's %gold for %nights. I'm sorry.
+
+[Service:Room:Quote:Steep:Neutral:RedLantern]
+That'll be %gold for %nights. The lantern doesn't light itself.
+
+[Service:Room:Quote:Steep:Neutral:Age:Young]
+It's %gold for %nights. I know, right?
+
+[Service:Room:Quote:Steep:Neutral:Age:Mature]
+%gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Age:Elderly]
+That's %gold for %nights. Robbery, I know.
+
+[Service:Room:Quote:Steep:Neutral:Race:DarkElf]
+That'll be %gold for %nights. Don't haggle with a Dunmer.
+
+[Service:Room:Quote:Steep:Neutral:Race:HighElf]
+It's %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Race:WoodElf]
+%gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Race:Nord]
+That's %gold for %nights. Hard times.
+
+[Service:Room:Quote:Steep:Neutral:Race:Breton]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Race:Redguard]
+It's %gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Race:Imperial]
+%gold for %nights.
+
+[Service:Room:Quote:Steep:Neutral:Race:Orc]
+%gold for %nights. Pay.
+
+[Service:Room:Quote:Steep:Neutral:Race:Khajiit]
+That's %gold for %nights. Khajiit does not haggle today.
+
+[Service:Room:Quote:Steep:Neutral:Race:Argonian]
+That'll be %gold for %nights.
+
+[Service:Room:Quote:Steep:Happy]
+%gold for %nights. I'm sorry, it's a busy time.
+For %nights? %gold, I'm afraid. Still worth it!
+Ah, %gold for %nights. Steep, I know, but the rooms are good.
+%gold for %nights. I wish I could do better.
+For %nights, that will be %gold. Prices, you know how it is.
+
+[Service:Room:Quote:Steep:Happy:Tone:Polite]
+Polite, I'll grant. Still, %gold for %nights.
+Sweet words don't lower prices. %gold for %nights.
+
+[Service:Room:Quote:Steep:Happy:Tone:Normal]
+%gold for %nights. That's how it is.
+For %nights? %gold, these days.
+
+[Service:Room:Quote:Steep:Happy:Tone:Blunt]
+Talk like that, pay like that. %gold for %nights.
+Rude costs extra. %gold for %nights.
+
+[Service:Room:Quote:Steep:Happy:Arch:Caregiver]
+%gold for %nights. Steep, I know. I'm sorry, dear.
+
+[Service:Room:Quote:Steep:Happy:Arch:Creator]
+%gold for %nights. You get what you pay for.
+
+[Service:Room:Quote:Steep:Happy:Arch:Everyman]
+%gold for %nights. Hard times for all of us.
+
+[Service:Room:Quote:Steep:Happy:Arch:Explorer]
+%gold for %nights. The road teaches you to pay for a roof.
+
+[Service:Room:Quote:Steep:Happy:Arch:Hero]
+%gold for %nights. I'd do better if I could.
+
+[Service:Room:Quote:Steep:Happy:Arch:Innocent]
+%gold for %nights. I'm so sorry!
+
+[Service:Room:Quote:Steep:Happy:Arch:Jester]
+%gold for %nights. Ha! No, really.
+
+[Service:Room:Quote:Steep:Happy:Arch:Lover]
+%gold for %nights. Worth it, I promise.
+
+[Service:Room:Quote:Steep:Happy:Arch:Magician]
+%gold for %nights. A small fortune, I know.
+
+[Service:Room:Quote:Steep:Happy:Arch:Outlaw]
+%gold for %nights. Includes my silence.
+
+[Service:Room:Quote:Steep:Happy:Arch:Ruler]
+%gold for %nights. Quality has its price.
+
+[Service:Room:Quote:Steep:Happy:Arch:Sage]
+%gold for %nights. I'm told that's steep. It is.
+
+[Service:Room:Quote:Steep:Happy:Social:Commoners]
+%gold for %nights. Not my doing, honest.
+
+[Service:Room:Quote:Steep:Happy:Social:Merchants]
+%gold for %nights. I don't make the market.
+
+[Service:Room:Quote:Steep:Happy:Social:Nobility]
+%gold for %nights. Refinement has its cost.
+
+[Service:Room:Quote:Steep:Happy:Social:Scholars]
+%gold for %nights. Not cheap, I concede.
+
+[Service:Room:Quote:Steep:Happy:Social:Underworld]
+%gold for %nights. Take it or leave it.
+
+[Service:Room:Quote:Steep:Happy:FightersGuild]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Happy:MagesGuild]
+%gold for %nights. Steep, I concede.
+
+[Service:Room:Quote:Steep:Happy:HolyOrder]
+%gold for %nights. Forgive me.
+
+[Service:Room:Quote:Steep:Happy:Temple]
+%gold for %nights. I'm sorry, truly.
+
+[Service:Room:Quote:Steep:Happy:KnightlyOrder]
+%gold for %nights. Honour forbids me to lie: it's dear.
+
+[Service:Room:Quote:Steep:Happy:DarkBrotherHood]
+%gold for %nights. Nobody will disturb you.
+
+[Service:Room:Quote:Steep:Happy:Necromancers]
+%gold for %nights. Steep, but restful.
+
+[Service:Room:Quote:Steep:Happy:Bards]
+%gold for %nights. I'd play you a lament for it.
+
+[Service:Room:Quote:Steep:Happy:Witches]
+%gold for %nights. The old powers don't pay rent.
+
+[Service:Room:Quote:Steep:Happy:Sly]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Happy:Gender:Male]
+%gold for %nights. Steep, I'll grant you.
+
+[Service:Room:Quote:Steep:Happy:Gender:Female]
+%gold for %nights. Sorry, dear.
+
+[Service:Room:Quote:Steep:Happy:Rep:Low]
+%gold for %nights. Call it insurance.
+
+[Service:Room:Quote:Steep:Happy:Rep:High]
+%gold for %nights. Steep, even for a good name.
+
+[Service:Room:Quote:Steep:Happy:RedLantern]
+%gold for %nights. Worth every coin, love.
+
+[Service:Room:Quote:Steep:Happy:Age:Young]
+%gold for %nights. Steep, sorry.
+
+[Service:Room:Quote:Steep:Happy:Age:Mature]
+%gold for %nights. I remember when it was half that.
+
+[Service:Room:Quote:Steep:Happy:Age:Elderly]
+%gold for %nights. Everything's dearer now.
+
+[Service:Room:Quote:Steep:Happy:Race:DarkElf]
+%gold for %nights. That's the price.
+
+[Service:Room:Quote:Steep:Happy:Race:HighElf]
+%gold for %nights. You'll find it worth the price.
+
+[Service:Room:Quote:Steep:Happy:Race:WoodElf]
+%gold for %nights. Steep, I know.
+
+[Service:Room:Quote:Steep:Happy:Race:Nord]
+%gold for %nights. Sorry.
+
+[Service:Room:Quote:Steep:Happy:Race:Breton]
+%gold for %nights. Regrettable, but true.
+
+[Service:Room:Quote:Steep:Happy:Race:Redguard]
+%gold for %nights. That's the price.
+
+[Service:Room:Quote:Steep:Happy:Race:Imperial]
+%gold for %nights. The Empire's levies, you understand.
+
+[Service:Room:Quote:Steep:Happy:Race:Orc]
+%gold for %nights. That's it.
+
+[Service:Room:Quote:Steep:Happy:Race:Khajiit]
+%gold for %nights. This one is sorry.
+
+[Service:Room:Quote:Steep:Happy:Race:Argonian]
+%gold for %nights. I'm sorry.
+
+[Service:Room:Accept:Polite]
+That sounds fair. I'll take it, thank you.
+Yes, please. That will do nicely.
+Thank you, I'd be glad to.
+That's very reasonable. Yes, please.
+I'll gladly take it. Thank you kindly.
+Yes, thank you. Here's the coin.
+
+[Service:Room:Accept:Normal]
+Deal. I'll take it.
+Sounds fine. I'll take it.
+All right, here you go.
+Fair enough. Yes.
+Done. Here's the coin.
+Yes, that works.
+
+[Service:Room:Accept:Blunt]
+Fine. Take it.
+Yes. Here.
+Done.
+Whatever. Here's your coin.
+Fine. Let's get it over with.
+Yes, yes. Take the coin.
+
+[Service:Room:Decline:Polite]
+I'm afraid that's more than I can manage. Thank you all the same.
+I think I'll pass for now, thank you.
+Perhaps another time. Thank you for the offer.
+That's a little too dear for me, I'm sorry.
+On second thought, I'll manage. Thank you.
+I'll have to decline, I'm afraid. Thank you.
+
+[Service:Room:Decline:Normal]
+No, I'll pass.
+Too much for me. Never mind.
+Maybe later.
+I'll think about it.
+No thanks. Not right now.
+That's more than I wanted to spend.
+
+[Service:Room:Decline:Blunt]
+Too much. No.
+Forget it.
+No. That's robbery.
+Not at that price.
+No deal.
+Pass.
+
+[Service:Room:Declined:Angry]
+Then stop wasting my time.
+Fine. Suit yourself.
+Your loss.
+Then why ask?
+Hmph. Sleep in the street, then.
+Fine. Don't come crying later.
+
+[Service:Room:Declined:Angry:Tone:Polite]
+Thank you for letting me know so kindly.
+Of course. Thank you all the same.
+
+[Service:Room:Declined:Angry:Tone:Normal]
+Fine.
+All right.
+
+[Service:Room:Declined:Angry:Tone:Blunt]
+Blunt as ever. Fine.
+No need to snap. Fine.
+
+[Service:Room:Declined:Angry:Arch:Caregiver]
+Then rest somewhere safe, at least.
+
+[Service:Room:Declined:Angry:Arch:Creator]
+Your loss. It's finer than anything nearby.
+
+[Service:Room:Declined:Angry:Arch:Everyman]
+Fine. Suit yourself.
+
+[Service:Room:Declined:Angry:Arch:Explorer]
+The road it is, then. Rather you than me.
+
+[Service:Room:Declined:Angry:Arch:Hero]
+Fine. Stay sharp out there.
+
+[Service:Room:Declined:Angry:Arch:Innocent]
+Oh. All right.
+
+[Service:Room:Declined:Angry:Arch:Jester]
+Ha. Fine.
+
+[Service:Room:Declined:Angry:Arch:Lover]
+Pity.
+
+[Service:Room:Declined:Angry:Arch:Magician]
+As you wish.
+
+[Service:Room:Declined:Angry:Arch:Outlaw]
+Your call.
+
+[Service:Room:Declined:Angry:Arch:Ruler]
+As you wish.
+
+[Service:Room:Declined:Angry:Arch:Sage]
+Very well.
+
+[Service:Room:Declined:Angry:Social:Commoners]
+Suit yourself.
+
+[Service:Room:Declined:Angry:Social:Merchants]
+Your loss. You won't find better.
+
+[Service:Room:Declined:Angry:Social:Nobility]
+As you wish.
+
+[Service:Room:Declined:Angry:Social:Scholars]
+Very well.
+
+[Service:Room:Declined:Angry:Social:Underworld]
+Your call.
+
+[Service:Room:Declined:Angry:FightersGuild]
+Your call.
+
+[Service:Room:Declined:Angry:MagesGuild]
+Very well.
+
+[Service:Room:Declined:Angry:HolyOrder]
+As you wish.
+
+[Service:Room:Declined:Angry:Temple]
+As you wish.
+
+[Service:Room:Declined:Angry:KnightlyOrder]
+As you will.
+
+[Service:Room:Declined:Angry:DarkBrotherHood]
+As you wish.
+
+[Service:Room:Declined:Angry:Necromancers]
+As you wish.
+
+[Service:Room:Declined:Angry:Bards]
+Pity.
+
+[Service:Room:Declined:Angry:Witches]
+As you wish.
+
+[Service:Room:Declined:Angry:Sly]
+Your call.
+
+[Service:Room:Declined:Angry:Gender:Male]
+Your loss.
+
+[Service:Room:Declined:Angry:Gender:Female]
+Your loss.
+
+[Service:Room:Declined:Angry:Rep:Low]
+Good.
+
+[Service:Room:Declined:Angry:Rep:High]
+Of course.
+
+[Service:Room:Declined:Angry:RedLantern]
+Your loss, love.
+
+[Service:Room:Declined:Angry:Age:Young]
+Whatever.
+
+[Service:Room:Declined:Angry:Age:Mature]
+Your choice.
+
+[Service:Room:Declined:Angry:Age:Elderly]
+Your choice.
+
+[Service:Room:Declined:Angry:Race:DarkElf]
+Your loss.
+
+[Service:Room:Declined:Angry:Race:HighElf]
+As you wish.
+
+[Service:Room:Declined:Angry:Race:WoodElf]
+Your loss!
+
+[Service:Room:Declined:Angry:Race:Nord]
+Your loss.
+
+[Service:Room:Declined:Angry:Race:Breton]
+As you wish.
+
+[Service:Room:Declined:Angry:Race:Redguard]
+Your call.
+
+[Service:Room:Declined:Angry:Race:Imperial]
+As you wish.
+
+[Service:Room:Declined:Angry:Race:Orc]
+Fine.
+
+[Service:Room:Declined:Angry:Race:Khajiit]
+As you wish.
+
+[Service:Room:Declined:Angry:Race:Argonian]
+As you wish.
+
+[Service:Room:Declined:Neutral]
+Suit yourself.
+As you like.
+Fair enough. The offer stands.
+No harm done.
+Another time, then.
+Very well. Let me know if you change your mind.
+
+[Service:Room:Declined:Neutral:Tone:Polite]
+Thank you for letting me know so kindly.
+Of course. Thank you all the same.
+
+[Service:Room:Declined:Neutral:Tone:Normal]
+Fine.
+All right.
+
+[Service:Room:Declined:Neutral:Tone:Blunt]
+Blunt as ever. Fine.
+No need to snap. Fine.
+
+[Service:Room:Declined:Neutral:Arch:Caregiver]
+All right, dear. Mind how you go.
+
+[Service:Room:Declined:Neutral:Arch:Creator]
+Suit yourself.
+
+[Service:Room:Declined:Neutral:Arch:Everyman]
+Fair enough.
+
+[Service:Room:Declined:Neutral:Arch:Explorer]
+Your call, traveller.
+
+[Service:Room:Declined:Neutral:Arch:Hero]
+As you wish.
+
+[Service:Room:Declined:Neutral:Arch:Innocent]
+Oh, that's fine!
+
+[Service:Room:Declined:Neutral:Arch:Jester]
+Your loss! The fleas will miss you.
+
+[Service:Room:Declined:Neutral:Arch:Lover]
+Your loss, sweet.
+
+[Service:Room:Declined:Neutral:Arch:Magician]
+Very well.
+
+[Service:Room:Declined:Neutral:Arch:Outlaw]
+Fine.
+
+[Service:Room:Declined:Neutral:Arch:Ruler]
+Very well. Your loss.
+
+[Service:Room:Declined:Neutral:Arch:Sage]
+As you like.
+
+[Service:Room:Declined:Neutral:Social:Commoners]
+Fair enough.
+
+[Service:Room:Declined:Neutral:Social:Merchants]
+Very well. The offer stands for now.
+
+[Service:Room:Declined:Neutral:Social:Nobility]
+Very well.
+
+[Service:Room:Declined:Neutral:Social:Scholars]
+As you like.
+
+[Service:Room:Declined:Neutral:Social:Underworld]
+Fine.
+
+[Service:Room:Declined:Neutral:FightersGuild]
+Fine.
+
+[Service:Room:Declined:Neutral:MagesGuild]
+As you wish.
+
+[Service:Room:Declined:Neutral:HolyOrder]
+The Divines keep you.
+
+[Service:Room:Declined:Neutral:Temple]
+Peace be with you.
+
+[Service:Room:Declined:Neutral:KnightlyOrder]
+Very well.
+
+[Service:Room:Declined:Neutral:DarkBrotherHood]
+Hm.
+
+[Service:Room:Declined:Neutral:Necromancers]
+Hm.
+
+[Service:Room:Declined:Neutral:Bards]
+Suit yourself.
+
+[Service:Room:Declined:Neutral:Witches]
+Hm.
+
+[Service:Room:Declined:Neutral:Sly]
+Fine.
+
+[Service:Room:Declined:Neutral:Gender:Male]
+Fine, friend.
+
+[Service:Room:Declined:Neutral:Gender:Female]
+As you like, dear.
+
+[Service:Room:Declined:Neutral:Rep:Low]
+Fine. Less trouble for me.
+
+[Service:Room:Declined:Neutral:Rep:High]
+Another time, I hope.
+
+[Service:Room:Declined:Neutral:RedLantern]
+Suit yourself, love.
+
+[Service:Room:Declined:Neutral:Age:Young]
+Fine.
+
+[Service:Room:Declined:Neutral:Age:Mature]
+Fair enough.
+
+[Service:Room:Declined:Neutral:Age:Elderly]
+As you like.
+
+[Service:Room:Declined:Neutral:Race:DarkElf]
+Suit yourself.
+
+[Service:Room:Declined:Neutral:Race:HighElf]
+Very well.
+
+[Service:Room:Declined:Neutral:Race:WoodElf]
+Suit yourself.
+
+[Service:Room:Declined:Neutral:Race:Nord]
+Fine.
+
+[Service:Room:Declined:Neutral:Race:Breton]
+Very well.
+
+[Service:Room:Declined:Neutral:Race:Redguard]
+Fine.
+
+[Service:Room:Declined:Neutral:Race:Imperial]
+Very well.
+
+[Service:Room:Declined:Neutral:Race:Orc]
+Your choice.
+
+[Service:Room:Declined:Neutral:Race:Khajiit]
+This one understands.
+
+[Service:Room:Declined:Neutral:Race:Argonian]
+Very well.
+
+[Service:Room:Declined:Happy]
+No trouble at all! Come back any time.
+That's fine. You're always welcome here.
+Oh, all right. Another time, I hope!
+No harm in asking! Come back whenever.
+Of course. I'll be here if you change your mind.
+Not a problem. Safe travels!
+
+[Service:Room:Declined:Happy:Tone:Polite]
+Thank you for letting me know so kindly.
+Of course. Thank you all the same.
+
+[Service:Room:Declined:Happy:Tone:Normal]
+Fine.
+All right.
+
+[Service:Room:Declined:Happy:Tone:Blunt]
+Blunt as ever. Fine.
+No need to snap. Fine.
+
+[Service:Room:Declined:Happy:Arch:Caregiver]
+Of course, dear. Look after yourself.
+
+[Service:Room:Declined:Happy:Arch:Creator]
+Ah, well. Another time, then.
+
+[Service:Room:Declined:Happy:Arch:Everyman]
+No harm done, friend.
+
+[Service:Room:Declined:Happy:Arch:Explorer]
+Safe roads, then. Come back if the weather turns.
+
+[Service:Room:Declined:Happy:Arch:Hero]
+Go well, then.
+
+[Service:Room:Declined:Happy:Arch:Innocent]
+Oh, of course! Maybe another time?
+
+[Service:Room:Declined:Happy:Arch:Jester]
+Ha, fair enough! Come back for the jokes.
+
+[Service:Room:Declined:Happy:Arch:Lover]
+Shame. Another time, then.
+
+[Service:Room:Declined:Happy:Arch:Magician]
+Of course. Another time.
+
+[Service:Room:Declined:Happy:Arch:Outlaw]
+Suit yourself. Nobody saw you here.
+
+[Service:Room:Declined:Happy:Arch:Ruler]
+Very well. Perhaps another time.
+
+[Service:Room:Declined:Happy:Arch:Sage]
+Of course. Another time.
+
+[Service:Room:Declined:Happy:Social:Commoners]
+No harm done.
+
+[Service:Room:Declined:Happy:Social:Merchants]
+Of course. Do come back.
+
+[Service:Room:Declined:Happy:Social:Nobility]
+Of course. Another time.
+
+[Service:Room:Declined:Happy:Social:Scholars]
+Another time, then.
+
+[Service:Room:Declined:Happy:Social:Underworld]
+Suit yourself.
+
+[Service:Room:Declined:Happy:FightersGuild]
+Fair enough. Stay sharp.
+
+[Service:Room:Declined:Happy:MagesGuild]
+Another time, then.
+
+[Service:Room:Declined:Happy:HolyOrder]
+Go with the Gods.
+
+[Service:Room:Declined:Happy:Temple]
+Blessings on your road.
+
+[Service:Room:Declined:Happy:KnightlyOrder]
+Go with honour.
+
+[Service:Room:Declined:Happy:DarkBrotherHood]
+Until next time.
+
+[Service:Room:Declined:Happy:Necromancers]
+Another time.
+
+[Service:Room:Declined:Happy:Bards]
+Ah, well. Another verse, another day.
+
+[Service:Room:Declined:Happy:Witches]
+Another time, then.
+
+[Service:Room:Declined:Happy:Sly]
+Suit yourself.
+
+[Service:Room:Declined:Happy:Gender:Male]
+No harm, friend.
+
+[Service:Room:Declined:Happy:Gender:Female]
+Of course, dear. Come back soon.
+
+[Service:Room:Declined:Happy:Rep:Low]
+Suit yourself.
+
+[Service:Room:Declined:Happy:Rep:High]
+Any time. You're always welcome.
+
+[Service:Room:Declined:Happy:RedLantern]
+Another time, love.
+
+[Service:Room:Declined:Happy:Age:Young]
+Oh. All right!
+
+[Service:Room:Declined:Happy:Age:Mature]
+No harm done.
+
+[Service:Room:Declined:Happy:Age:Elderly]
+Come back any time, child.
+
+[Service:Room:Declined:Happy:Race:DarkElf]
+As you like.
+
+[Service:Room:Declined:Happy:Race:HighElf]
+Of course.
+
+[Service:Room:Declined:Happy:Race:WoodElf]
+Ha, another time!
+
+[Service:Room:Declined:Happy:Race:Nord]
+Ha, another time!
+
+[Service:Room:Declined:Happy:Race:Breton]
+Another time, then.
+
+[Service:Room:Declined:Happy:Race:Redguard]
+Another time.
+
+[Service:Room:Declined:Happy:Race:Imperial]
+Another time, citizen.
+
+[Service:Room:Declined:Happy:Race:Orc]
+Another time.
+
+[Service:Room:Declined:Happy:Race:Khajiit]
+Another time, friend.
+
+[Service:Room:Declined:Happy:Race:Argonian]
+Another time, friend.

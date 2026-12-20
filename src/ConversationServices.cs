@@ -36,6 +36,7 @@ namespace ConversationMode
         public bool Quest;    // v0.39.3: asks for a quest (guild "Get quest", coven quests): offered in the Ask path
         public string SaidAs; // the line the player says when it is used (Ask path wording), null = Label
         public bool FollowUp; // v0.47.0: a follow-up window of a service (ServiceFollowUp.cs), answered as its own step
+        public bool Donation; // v0.68.11: a temple donation amount (ServiceFollowUp.cs DonateRun)
         public string Kind;   // v0.44.0: Room, Food, Repair, Training... (ServiceTalk.cs), the row's sentence and line keys
     }
 
@@ -131,6 +132,7 @@ namespace ConversationMode
             IUserInterfaceWindow top = ui.TopWindow;
             if (activeWindow != null)
             {
+                TickServiceAfter(ui);   // v0.62.0
                 TickFollowUpStep();
                 return;
             }
@@ -197,7 +199,7 @@ namespace ConversationMode
                     return false;
                 }
                 lastOpenTalkFrame = Time.frameCount;
-                FreezeWatch.Step("OpenTalk (" + why + ")");
+                FreezeWatch.Arm("OpenTalk (" + why + ")");
                 GameManager.Instance.TalkManager.TalkToStaticNPC(npc);
                 // v0.47.2: a questor gets the quest offer window instead of the talk; that is no conversation, so the
                 // quest path may open the real one in the same frame (0.46.8 skipped it and the offer went vanilla).
@@ -211,6 +213,22 @@ namespace ConversationMode
                 Debug.LogError(LogTag + "Opening the conversation failed (" + why + "): " + ex);
                 return false;
             }
+        }
+
+        // True when the player is a member of the guild a guild service popup belongs to (true if it can't be told).
+        static bool PopupGuildMember(DaggerfallPopupWindow popup)
+        {
+            try
+            {
+                FieldInfo gg = FindField(popup.GetType(), "guildGroup");
+                if (gg != null && gg.FieldType == typeof(FactionFile.GuildGroups))
+                    return GameManager.Instance.GuildManager.GetGuild((FactionFile.GuildGroups)gg.GetValue(popup)).IsMember();
+                FieldInfo gf = FindField(popup.GetType(), "guild");
+                DaggerfallWorkshop.Game.Guilds.IGuild g = gf != null ? gf.GetValue(popup) as DaggerfallWorkshop.Game.Guilds.IGuild : null;
+                if (g != null) return g.IsMember();
+            }
+            catch (Exception e) { Debug.LogWarning(LogTag + "Guild member check: " + e.Message); }
+            return true;
         }
 
         void StartService(DaggerfallPopupWindow popup)
@@ -252,6 +270,10 @@ namespace ConversationMode
                 CurrentServices.Add(new ServiceEntry { Label = SentenceCase(label), Button = b, Icon = ServiceIconKey(popup, sb[0]), Quest = quest, Kind = quest ? "Quest" : KindOrGuess(ServiceKind(popup, sb[0]), label) });
             }
             AddModButtons(popup);   // v0.44.2: buttons other mods add to a service popup (e.g. OrderService's "Order weapon")
+            // v0.60.10 (user: "the option to leave a guild I am not a member of"): the Leave Guild mod's button is there for
+            // everyone; the row only shows for members of this popup's guild (same member test as vanilla's Join button).
+            if (CurrentServices.Exists(e => e.Kind == "LeaveGuild" || e.Kind == "Join"))
+                Debug.Log(LogTag + "Service popup " + popup.GetType().Name + ": guild member " + PopupGuildMember(popup) + " (Join row only for non-members, leave-guild row only for members).");
             ServicesVersion++;
 
             Debug.Log(LogTag + "Service popup " + popup.GetType().Name + ": " + CurrentServices.Count + " service(s), opening the conversation.");
@@ -327,6 +349,7 @@ namespace ConversationMode
             return GuessKind(label);
         }
 
+        static readonly HashSet<string> customKindsLogged = new HashSet<string>();
         static string GuessKind(string name)
         {
             string l = name.ToLowerInvariant().Replace(" ", "");
@@ -356,7 +379,7 @@ namespace ConversationMode
             if (l.Contains("buy") || l.Contains("trade") || l.Contains("wares")) return "Buy";
             if (l.Contains("identify")) return "Identify";
             if (l.Contains("train")) return "Training";
-            Debug.Log(LogTag + "Service kind Custom: " + name);   // v0.48.4 (writer): so new kinds can be added
+            if (customKindsLogged.Add(name)) Debug.Log(LogTag + "Service kind Custom: " + name);   // v0.60.9: once per name   // v0.48.4 (writer): so new kinds can be added
             return "Custom";
         }
 
@@ -446,6 +469,12 @@ namespace ConversationMode
         void RunService(ServiceEntry entry)
         {
             if (entry == null || servicePopup == null) return;
+            // v0.75.1 CM Auto Test sandbox: guild joins/leaves through the vanilla or another mod's window, and
+            // training, room rent, travel and teleport (they pass game time or move the player) are recorded, not run.
+            if ((entry.Kind == "Join" || entry.Kind == "LeaveGuild") && CMTest.Block(entry.Kind == "Join" ? "GuildJoin" : "GuildLeave", entry.Label)) return;
+            if ((entry.Kind == "Training" || entry.Kind == "Room" || entry.Kind == "Travel" || entry.Kind == "Teleport") && CMTest.Block("TimePass", entry.Kind)) return;
+            if (!entry.Quest && entry.Kind != "Join" && entry.Kind != "LeaveGuild")
+                AboutTalk.NoteService(entry.Label);   // v0.61.0 (user): a used service stays in this NPC's info panel
             if (RunInPlace(entry)) return;   // v0.48.1: the conversation stays open; the service runs under it
             DaggerfallPopupWindow popup = servicePopup;
             DaggerfallTalkWindow talk = activeWindow;
@@ -693,7 +722,8 @@ namespace ConversationMode
 
         public static bool TalkToNpc_Prefix(TalkManager __instance)
         {
-            FreezeWatch.Step("TalkToNpc (greeting / refusal)");
+            FreezeWatch.Arm("TalkToNpc (greeting / refusal)");
+            Witness.OnTalkOpen(__instance);   // v0.76.0 system 8: what this NPC saw the player do (opinion first, line later)
             NpcDisposition.ApplyAtTalk(__instance);   // v0.25.0 SharedDisposition: before greeting / refusal
             HarmonyLoader.TryPatchDynamicPortraits();
             HarmonyLoader.TryPatchTalkWindow();
@@ -713,6 +743,7 @@ namespace ConversationMode
                     return true;
 
                 ConversationModeMain.Refused = false;
+                Prejudice.ForcedBrush = false;
                 RefusalLines.LastGreeting = null;
                 int reaction = (int)Get(__instance, "reactionToPlayer");
                 bool wasRejected = (bool)Get(__instance, "alreadyRejectedOnce");
@@ -734,6 +765,20 @@ namespace ConversationMode
                     if (hard && !rejectedNow)
                         record = DislikeGreeting;
                     refused = hard || rejectedNow;
+                    // v0.66.0 race prejudice: a hostile NPC may refuse the player's race outright today (Web [Sum:PrejudiceRefuseChance])
+                    Prejudice.ForcedBrush = false;
+                    if (!refused && !persuaded && Prejudice.Refuses(__instance))
+                    {
+                        refused = true;
+                        Prejudice.ForcedBrush = true;
+                        record = DislikeGreeting;
+                    }
+                    // v0.76.0 system 8: a witness of something serious may be too frightened to talk for a while
+                    if (!refused && !persuaded && Witness.Fears(__instance))
+                    {
+                        refused = true;
+                        record = DislikeGreeting;
+                    }
                     greeting = Expand(__instance, record);
                     if (!refused)
                         greeting = FlavourGreeting(__instance, greeting);
@@ -865,8 +910,21 @@ namespace ConversationMode
                 // The portrait isn't chosen yet: not Lower for now (swapped by the layout if a Lower portrait shows).
                 ConversationLayout.PortraitIsLower = false;
                 string g = SocialActs.ScaredGreeting(tm) ?? Recognition.Greeting(tm, mood) ?? RefusalLines.PickGreeting(tm, mood, false);   // v0.37.0, v0.51.0 recognition
+                // v0.75.0 ripple: a child warned about the player greets warily
+                string cw = Ripple.Line(tm, "Greet");
+                if (!string.IsNullOrEmpty(cw)) g = cw;
+                // v0.76.0 system 8: a witness speaks of what it saw instead of the greeting
+                string wl = Witness.GreetLine(tm, mood);
+                if (!string.IsNullOrEmpty(wl)) g = wl;
+                // v0.76.1 system 9: otherwise what the town / region says about the player may colour the opening
+                else if (string.IsNullOrEmpty(cw)) { string al = AreaOpinion.GreetLine(tm); if (!string.IsNullOrEmpty(al)) g = al; }
+                // v0.74.0 system 7 (moment A): a bonded NPC may recall one key memory right after its greeting
+                if (!string.IsNullOrEmpty(g)) { string mem = LongMemory.GreetLine(tm, mood); if (!string.IsNullOrEmpty(mem)) g = g + " " + mem; }
                 RefusalLines.LastGreeting = string.IsNullOrEmpty(g) ? null : g;
                 RefusalLines.LastGreetingMood = mood;
+                // v0.66.0 race prejudice: a remark on the player's race before the greeting (Web [Sum:PrejudiceChance] Greet)
+                string pre = Prejudice.Maybe(tm, "Greet");
+                if (!string.IsNullOrEmpty(pre)) return pre + " " + (string.IsNullOrEmpty(g) ? vanilla : g);
                 return string.IsNullOrEmpty(g) ? vanilla : g;
             }
             catch { return vanilla; }
@@ -905,6 +963,14 @@ namespace ConversationMode
             }
             // Social rules (Eyes up here) may react to the question; a bust replaces the answer (v0.23.14).
             try { answer = Social.Answer(question, answer); } catch { }
+            // v0.67.13: the same question asked again today is noticed (AskRepeat.cs); not for brush-offs or deflections
+            try
+            {
+                if (!Social.AnswerSwallowed && Social.Current != null && !Social.Current.Silent && !ConversationModeMain.Refused
+                    && Time.frameCount - ContextualResponses.TierZeroFrame > 2)
+                    answer = AskRepeat.Apply(Social.Current, answer);
+            }
+            catch (Exception ex) { Debug.LogWarning("[ConversationMode] Ask repeat: " + ex.Message); }
             // v0.40.0 Contextual Responses: a brush-off (refusing NPC) or a vanilla tier-0 answer opens the response rows.
             try
             {
@@ -972,10 +1038,9 @@ namespace ConversationMode
         const string HarmonyPatchId = "com.masterroshihehe.conversationmode";
 
         static bool applied;
-        static object harmonyObj;
-        static MethodInfo harmonyPatch;
-        static bool harmonyFiveParams;
-        static Type harmonyMethodTypeCached;
+        static object harmonyObj;   // non-null once patching works (the guard holds the real instance)
+        // v0.77.0: every patch goes through the guard (provider's Harmony copy, patches checked and re-added)
+        public static readonly HarmonyGuard Guard = new HarmonyGuard("[ConversationMode] ", HarmonyPatchId);
         static bool dpPatched;
         static float dpNextTry;
 
@@ -1004,11 +1069,7 @@ namespace ConversationMode
                     Debug.Log("[ConversationMode] Dynamic Portraits found, but its mood method is not; refusing NPCs keep their normal mood.");
                     return;
                 }
-                object postObj = harmonyMethodTypeCached.GetConstructor(new[] { typeof(MethodInfo) }).Invoke(new object[] { postfix });
-                object[] args = harmonyFiveParams
-                    ? new object[] { original, null, postObj, null, null }
-                    : new object[] { original, null, postObj, null };
-                harmonyPatch.Invoke(harmonyObj, args);
+                Guard.Apply(original, postfix, false);
                 Debug.Log("[ConversationMode] Harmony patch applied: DynamicPortraitsMain.GetReputationMoodTag (angry portraits for refusing NPCs).");
 
             }
@@ -1036,7 +1097,7 @@ namespace ConversationMode
                     if (original == null || qaPatched.Contains(t))
                         continue;
                     qaPatched.Add(t);
-                    Patch(harmonyObj, harmonyPatch, harmonyFiveParams, harmonyMethodTypeCached, original, "QAPair_Prefix");
+                    Patch(original, "QAPair_Prefix");
                 }
             }
             catch (Exception ex)
@@ -1089,11 +1150,8 @@ namespace ConversationMode
             try
             {
                 // v0.13.1: use Harmony already loaded by another mod (a Harmony provider mod) first, else the DLL on disk.
-                Assembly harmonyAssembly = null;
-                foreach (Assembly asm in AppDomain.CurrentDomain.GetAssemblies())
-                {
-                    try { if (asm.GetType("HarmonyLib.Harmony", false) != null) { harmonyAssembly = asm; break; } } catch { }
-                }
+                // v0.77.0: Daggerfall.Harmony's own copy wins over any other loaded copy; every copy is listed.
+                Assembly harmonyAssembly = Guard.PickLoaded();
                 if (harmonyAssembly == null && HarmonyProviderModEnabled())
                 {
                     if (!providerWaitLogged) { providerWaitLogged = true; Debug.Log("[ConversationMode] Harmony provider mod enabled; waiting for its library (no second 0Harmony.dll)."); }
@@ -1114,51 +1172,28 @@ namespace ConversationMode
                     harmonyAssembly = Assembly.LoadFrom(fullPath);
                 }
                 applied = true;
-                Type harmonyType = harmonyAssembly.GetType("HarmonyLib.Harmony");
-                Type harmonyMethodType = harmonyAssembly.GetType("HarmonyLib.HarmonyMethod");
-                if (harmonyType == null || harmonyMethodType == null) { Debug.LogError("[ConversationMode] Harmony types not found."); return; }
-
-                object harmony = harmonyType.GetConstructor(new[] { typeof(string) }).Invoke(new object[] { HarmonyPatchId });
-
-                MethodInfo patchMethod = null;
-                bool fiveParams = false;
-                foreach (var m in harmonyType.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
-                {
-                    if (m.Name != "Patch") continue;
-                    var p = m.GetParameters();
-                    if ((p.Length == 4 || p.Length == 5) && p[0].ParameterType == typeof(MethodBase) && p[1].ParameterType.Name == "HarmonyMethod")
-                    {
-                        patchMethod = m;
-                        fiveParams = p.Length == 5;
-                        break;
-                    }
-                }
-                if (patchMethod == null) { Debug.LogError("[ConversationMode] Harmony Patch method not found."); return; }
-
-                harmonyObj = harmony;
-                harmonyPatch = patchMethod;
-                harmonyFiveParams = fiveParams;
-                harmonyMethodTypeCached = harmonyMethodType;
+                if (!Guard.Init(harmonyAssembly)) return;
+                harmonyObj = Guard;
                 const BindingFlags Inst = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-                Patch(harmony, patchMethod, fiveParams, harmonyMethodType,
+                Patch(
                     typeof(TalkManager).GetMethod("TalkToNpc", Inst, null, Type.EmptyTypes, null), "TalkToNpc_Prefix");
-                Patch(harmony, patchMethod, fiveParams, harmonyMethodType,
+                Patch(
                     typeof(TalkManager).GetMethod("GetAnswerText", Inst), "GetAnswerText_Prefix");
-                Patch(harmony, patchMethod, fiveParams, harmonyMethodType,
+                Patch(
                     typeof(TalkManager).GetMethod("ExpandRandomTextRecord", Inst, null, new[] { typeof(int) }, null), "ExpandRandomTextRecord_Prefix");
-                PatchPostfix(harmony, patchMethod, fiveParams, harmonyMethodType,
+                PatchPostfix(
                     typeof(TalkManager).GetMethod("GetPCGreetingText", Inst), "PCGreeting_Postfix");
-                PatchPostfix(harmony, patchMethod, fiveParams, harmonyMethodType,
+                PatchPostfix(
                     typeof(TalkManager).GetMethod("GetReactionToPlayer_0_1_2", Inst), "ReactionTier_Postfix");   // v0.37.0
                 // v0.22.2: plain message boxes raised over the conversation (Advanced Dialogue's "You bought X an
                 // ale", "not enough gold", ...) become a notice line inside the conversation.
-                PatchPostfix(harmony, patchMethod, fiveParams, harmonyMethodType,
+                PatchPostfix(
                     typeof(DaggerfallUI).GetMethod("MessageBox", new[] { typeof(string), typeof(bool), typeof(DaggerfallWorkshop.Utility.IMacroContextProvider) }), "MessageBox_Postfix");
                 // v0.22.6: the talk window's own handlers each play the click, so one press of ours that drives two or
                 // three of its buttons (Places = Where is + Location) clicked 2-3 times. Clicks closer than 0.1 s merge.
-                Patch(harmony, patchMethod, fiveParams, harmonyMethodType,
+                Patch(
                     typeof(DaggerfallUI).GetMethod("PlayOneShot", new[] { typeof(DaggerfallWorkshop.SoundClips) }), "PlayOneShot_Prefix");
-                PatchPostfix(harmony, patchMethod, fiveParams, harmonyMethodType,
+                PatchPostfix(
                     typeof(DaggerfallUI).GetMethod("MessageBox", new[] { typeof(string[]), typeof(DaggerfallWorkshop.Utility.IMacroContextProvider) }), "MessageBoxLines_Postfix");
             }
             catch (Exception ex)
@@ -1167,7 +1202,7 @@ namespace ConversationMode
             }
         }
 
-        static void PatchPostfix(object harmony, MethodInfo patchMethod, bool fiveParams, Type harmonyMethodType, MethodInfo original, string postfixName)
+        static void PatchPostfix(MethodInfo original, string postfixName)
         {
             MethodInfo postfix = typeof(TalkPatches).GetMethod(postfixName, BindingFlags.Static | BindingFlags.Public);
             if (original == null || postfix == null)
@@ -1175,11 +1210,7 @@ namespace ConversationMode
                 Debug.LogError("[ConversationMode] Patch target not found for " + postfixName);
                 return;
             }
-            object postObj = harmonyMethodType.GetConstructor(new[] { typeof(MethodInfo) }).Invoke(new object[] { postfix });
-            object[] args = fiveParams
-                ? new object[] { original, null, postObj, null, null }
-                : new object[] { original, null, postObj, null };
-            patchMethod.Invoke(harmony, args);
+            Guard.Apply(original, postfix, false);
             Debug.Log("[ConversationMode] Harmony patch applied: " + original.DeclaringType.Name + "." + original.Name + " (postfix)");
         }
 
@@ -1200,9 +1231,7 @@ namespace ConversationMode
                 MethodInfo m = t.GetMethod("OnGUI", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
                 if (m == null || m.IsAbstract || m.GetMethodBody() == null) { guiFailed.Add(t); return false; }
                 MethodInfo prefix = typeof(TalkPatches).GetMethod("OnGui_Prefix", BindingFlags.Static | BindingFlags.Public);
-                object prefixObj = harmonyMethodTypeCached.GetConstructor(new[] { typeof(MethodInfo) }).Invoke(new object[] { prefix });
-                object[] args = harmonyFiveParams ? new object[] { m, prefixObj, null, null, null } : new object[] { m, prefixObj, null, null };
-                harmonyPatch.Invoke(harmonyObj, args);
+                Guard.Apply(m, prefix, true);
                 guiGated.Add(t);
                 return true;
             }
@@ -1214,7 +1243,7 @@ namespace ConversationMode
             }
         }
 
-        static void Patch(object harmony, MethodInfo patchMethod, bool fiveParams, Type harmonyMethodType, MethodInfo original, string prefixName)
+        static void Patch(MethodInfo original, string prefixName)
         {
             MethodInfo prefix = typeof(TalkPatches).GetMethod(prefixName, BindingFlags.Static | BindingFlags.Public);
             if (original == null || prefix == null)
@@ -1222,11 +1251,7 @@ namespace ConversationMode
                 Debug.LogError("[ConversationMode] Patch target not found for " + prefixName);
                 return;
             }
-            object prefixObj = harmonyMethodType.GetConstructor(new[] { typeof(MethodInfo) }).Invoke(new object[] { prefix });
-            object[] args = fiveParams
-                ? new object[] { original, prefixObj, null, null, null }
-                : new object[] { original, prefixObj, null, null };
-            patchMethod.Invoke(harmony, args);
+            Guard.Apply(original, prefix, true);
             Debug.Log("[ConversationMode] Harmony patch applied: " + original.DeclaringType.Name + "." + original.Name);
         }
     }
@@ -1406,6 +1431,18 @@ namespace ConversationMode
         {
             if (!Enabled)
                 return null;
+            // v0.76.0 system 8: a frightened witness
+            string wf = Witness.FearLine(tm);
+            if (!string.IsNullOrEmpty(wf)) { LastLine = wf; return wf; }
+            // v0.75.0 ripple: a child warned about the player
+            string cw = Ripple.Line(tm, "Refuse");
+            if (!string.IsNullOrEmpty(cw)) { LastLine = cw; return cw; }
+            // v0.66.0 race prejudice: a brush-off aimed at the player's race (always when race was the reason today)
+            if (ConversationModeMain.Instance != null)
+            {
+                string pb = Prejudice.ForcedBrush && ConversationModeMain.Refused ? Prejudice.ForcedLine(tm, "Brush") : Prejudice.Maybe(tm, "Brush");
+                if (!string.IsNullOrEmpty(pb)) { LastLine = pb; return pb; }
+            }
             return PickCore(tm, count, "", true, true);
         }
 
@@ -1472,6 +1509,17 @@ namespace ConversationMode
 
                 string uniqueKey = Archetypes.UniqueKey(tm);
                 List<string> archKeys = Archetypes.LineKeys(tm);
+                // v0.65.1 age tag: [<root>Age:<Young|Mature|Elderly>] (writer age batch 2). Children keep their own lines.
+                string ageKey = null;
+                try
+                {
+                    if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null && ConversationModeMain.Instance != null)
+                    {
+                        string ag = NpcAge.StageFromTags(ConversationModeMain.Instance.NpcTagsFor(tm.StaticNPC));
+                        if (ag == "Young" || ag == "Mature" || ag == "Elderly") ageKey = "Age:" + ag;
+                    }
+                }
+                catch { }
                 // Weighted choice of section: the more specific, the likelier. Pressed again: the PressN pools.
                 bool inside = false;
                 try { inside = GameManager.Instance.PlayerEnterExit.IsPlayerInside; } catch { }
@@ -1488,8 +1536,8 @@ namespace ConversationMode
                 for (int tier = press; tier >= 0 && choices.Count == 0; tier--)
                 {
                     string pre = root + (tier > 0 ? "Press" + tier + ":" : "") + (pass == 0 ? "Lower:" : "");
-                    Add(choices, modFaction != null ? pre + modFaction : null, 6);
-                    Add(choices, guildKey != null && !child ? pre + "Guild:" + guildKey : null, 4);
+                    Add(choices, modFaction != null ? pre + modFaction : null, 6, "Faction");
+                    Add(choices, guildKey != null && !child ? pre + "Guild:" + guildKey : null, 4, "Guild");
                     if (child && choices.Count > 0)
                         continue;   // children use their own lines only
                     // v0.33.0: a lore NPC's own section wins outright; the archetype voice weighs most after the factions.
@@ -1499,18 +1547,19 @@ namespace ConversationMode
                         if (active.TryGetValue(pre + uniqueKey, out up) && up.Count > 0) { choices.Clear(); choices.Add(new KeyValuePair<List<string>, int>(up, 1)); break; }
                     }
                     for (int ak = 0; ak < archKeys.Count; ak++)
-                        Add(choices, pre + archKeys[ak], ak == 0 && archKeys.Count > 1 ? 7 : 5);
-                    Add(choices, socialKey != null ? pre + "Social:" + socialKey : null, 3);
-                    Add(choices, raceKey != null ? pre + "Race:" + raceKey : null, 3);
-                    Add(choices, gender != null ? pre + "Gender:" + gender : null, 2);
-                    Add(choices, pre + "Generic", 1);
+                        Add(choices, pre + archKeys[ak], ak == 0 && archKeys.Count > 1 ? 7 : 5, ak == 0 && archKeys.Count > 1 ? "ArchLead" : "Arch");
+                    Add(choices, ageKey != null ? pre + ageKey : null, 4, "Age");
+                    Add(choices, socialKey != null ? pre + "Social:" + socialKey : null, 3, "Social");
+                    Add(choices, raceKey != null ? pre + "Race:" + raceKey : null, 3, "Race");
+                    Add(choices, gender != null ? pre + "Gender:" + gender : null, 2, "Gender");
+                    Add(choices, pre + "Generic", 1, "Generic");
                     // About the player: base and first two pressed tiers only (the later tiers are pure anger).
                     if (tier <= 2)
                     {
                         string pp = root + (pass == 0 ? "Lower:" : "") + "Player:";
-                        Add(choices, pGender != null ? pp + "Gender:" + pGender : null, 2);
-                        Add(choices, pRace != null ? pp + "Race:" + pRace : null, 2);
-                        Add(choices, pClass != null ? pp + "Class:" + pClass : null, 2);
+                        Add(choices, pGender != null ? pp + "Gender:" + pGender : null, 2, "PlayerGender");
+                        Add(choices, pRace != null && !SameRaceAsPlayer(tm, raceKey, pRace) ? pp + "Race:" + pRace : null, 2, "PlayerRace");
+                        Add(choices, pClass != null ? pp + "Class:" + pClass : null, 2, "PlayerClass");
                     }
                 }
                 if (choices.Count == 0)
@@ -1596,8 +1645,23 @@ namespace ConversationMode
         }
 
         // Placeholders about the player: %race %class %man %lad %boy %sir %he %him %his
+        // v0.64.6 (user): races are shown by their own names (Dunmer, Altmer, Bosmer). Internal keys and Web.txt
+        // tags keep the engine names ("Dark Elf"); only text the player reads goes through this.
+        static readonly System.Text.RegularExpressions.Regex LoreRaceRx = new System.Text.RegularExpressions.Regex(
+            @"\b(Dark|High|Wood)[ -]?(Elf|Elves|Elven)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
+        internal static string LoreRaces(string line)
+        {
+            if (string.IsNullOrEmpty(line) || line.IndexOf("lf", StringComparison.OrdinalIgnoreCase) < 0 && line.IndexOf("lve", StringComparison.OrdinalIgnoreCase) < 0) return line;
+            return LoreRaceRx.Replace(line, m =>
+            {
+                string w = m.Groups[1].Value.ToLowerInvariant();
+                return w == "dark" ? "Dunmer" : w == "high" ? "Altmer" : "Bosmer";
+            });
+        }
+
         internal static string PlayerTokens(string line)
         {
+            line = LoreRaces(line);
             // v0.20.8: {eject} = saying this line throws the player out (Ejector); the tag is not shown.
             if (line != null && line.IndexOf("{eject}", StringComparison.OrdinalIgnoreCase) >= 0)
             {
@@ -1621,7 +1685,7 @@ namespace ConversationMode
                 bool f = pe.Gender == DaggerfallWorkshop.Game.Entity.Genders.Female;
                 string race = pe.RaceTemplate != null && !string.IsNullOrEmpty(pe.RaceTemplate.Name) ? pe.RaceTemplate.Name : pe.Race.ToString();
                 string cls = pe.Career != null && !string.IsNullOrEmpty(pe.Career.Name) ? pe.Career.Name.ToLowerInvariant() : "wanderer";
-                return line.Replace("%race", race).Replace("%class", cls)
+                return line.Replace("%race", LoreRaces(race)).Replace("%class", cls)
                     .Replace("%man", f ? "woman" : "man").Replace("%lad", f ? "lass" : "lad").Replace("%boy", f ? "girl" : "boy")
                     .Replace("%sir", f ? "madam" : "sir").Replace("%him", f ? "her" : "him").Replace("%his", f ? "her" : "his")
                     .Replace("%he", f ? "she" : "he");
@@ -1629,8 +1693,28 @@ namespace ConversationMode
             catch { return line; }
         }
 
-        static void Add(List<KeyValuePair<List<string>, int>> choices, string key, int weight)
+        // v0.67.22: the section weights are Web.txt [Sum:RefusalWeight] rows (Choice = the kind of section); the old number is the fallback.
+        // v0.67.27 (tester: a Redguard teacher told a Redguard player "This isn't Hammerfell, Redguard"): the [Player:Race:X]
+        // sections are how others see the player's race, so an NPC of the player's own race never uses them. Both the engine's
+        // race and the name-bank race (NPCFR) count, so a wrong saved race cannot turn kin into an outsider.
+        static bool SameRaceAsPlayer(TalkManager tm, string npcRace, string playerRace)
         {
+            string a = npcRace != null ? npcRace.Replace(" ", "") : null, b = null;
+            try { b = Archetypes.RaceKey(tm); } catch { }
+            string p = playerRace.Replace(" ", "");
+            return string.Equals(a, p, StringComparison.OrdinalIgnoreCase) || string.Equals(b, p, StringComparison.OrdinalIgnoreCase);
+        }
+
+        static int RefusalWeight(string kind, int old)
+        {
+            SocialContext c = Social.Current;
+            if (c == null || !Web.HasTable("Sum", "RefusalWeight")) return old;
+            return Mathf.Max(1, Mathf.RoundToInt(Web.Sum("RefusalWeight", c, 0f, old, null, -1, kind)));
+        }
+
+        static void Add(List<KeyValuePair<List<string>, int>> choices, string key, int weight, string kind)
+        {
+            weight = RefusalWeight(kind, weight);
             List<string> pool;
             Dictionary<string, List<string>> d = active ?? pools;
             if (key != null && d.TryGetValue(key, out pool) && pool.Count > 0)

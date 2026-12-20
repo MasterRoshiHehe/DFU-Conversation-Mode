@@ -119,7 +119,18 @@ namespace ConversationMode
                     {
                         passed[i] = PassedRoll(tm, i, cache[i]);
                         // v0.25.0: a tone roll moves the NPC's opinion (once per tone per conversation, like vanilla's cache).
-                        if (passed[i] >= 0)
+                        // v0.67.12 (tester exploit: leave and re-enter, ask again, opinion up every time): a passed tone roll
+                        // warms an NPC once per tone per in-game day, not once per conversation. Failures still count.
+                        bool gain = passed[i] >= 0;
+                        SocialNpcRecord rec = Social.Current != null ? Social.Current.Npc : null;
+                        if (gain && passed[i] != 0 && rec != null)
+                        {
+                            int day = Social.Today();
+                            if (rec.ToneDay != day) { rec.ToneDay = day; rec.ToneMask = 0; }
+                            if ((rec.ToneMask & (1 << i)) != 0) { gain = false; Debug.Log("[ConversationMode] Tone " + (i == 0 ? "polite" : "blunt") + " passed again today: no opinion gain."); }
+                            else rec.ToneMask |= 1 << i;
+                        }
+                        if (gain)
                             NpcDisposition.Change(Social.Current, passed[i] != 0 ? "TonePassed" : "ToneFailed", 0, (i == 0 ? "polite" : "blunt") + " tone " + (passed[i] != 0 ? "passed" : "failed"));
                     }
                 }

@@ -21395,3 +21395,904 @@ Bluntly put. Rude and wrong. Pay up.
 No nuance at all. Rude and wrong. Pay up.
 No nuance at all. Blunt and insulting. Pay.
 
+# ===== Tone replies per archetype for Bribe Generous/Insulted/Refuse, Intimidate Fail/Brave (tone audit step 5, writer 2026-12-19) =====
+
+[Bribe:Generous:Tone:Polite:Arch:Innocent]
+Oh, how lovely of you! Thank you so much.
+You're so kind. I couldn't say no.
+You're the nicest person I've met all day.
+
+[Bribe:Generous:Tone:Normal:Arch:Innocent]
+Oh! That's a lot. Thank you.
+Really? For me? Thank you.
+That's so generous. All right.
+
+[Bribe:Generous:Tone:Blunt:Arch:Innocent]
+Oh. That's very generous, even if you're gruff.
+You're rough, but you're kind. Thank you.
+I'll take it. You don't have to be so cross, though.
+
+[Bribe:Insulted:Tone:Polite:Arch:Innocent]
+Oh. I thought you liked me more than that.
+You're so nice, but that's very little.
+I'm sorry, that's not enough.
+
+[Bribe:Insulted:Tone:Normal:Arch:Innocent]
+Oh. That's all?
+That's not very much.
+I'm worth more than that, I think.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Innocent]
+That's mean. And it's not much either.
+You don't have to be so rude about it.
+That hurts. Both of them.
+
+[Bribe:Refuse:Tone:Polite:Arch:Innocent]
+You're very kind, but it feels wrong.
+Thank you, but I couldn't.
+It's sweet of you. No, though.
+
+[Bribe:Refuse:Tone:Normal:Arch:Innocent]
+No, I can't take that.
+That doesn't feel right.
+No, thank you.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Innocent]
+You're scaring me. No.
+I don't want your money when you talk like that.
+No. Please don't shout.
+
+[Intimidate:Fail:Tone:Polite:Arch:Innocent]
+You're too nice to be scary.
+Oh. Was that a threat? It didn't feel like one.
+I'm not scared. You seem kind.
+
+[Intimidate:Fail:Tone:Normal:Arch:Innocent]
+Um. I'm not scared.
+That's not very frightening.
+Are you trying to scare me?
+
+[Intimidate:Fail:Tone:Blunt:Arch:Innocent]
+You're loud, but I'm not scared.
+Shouting won't help.
+I've been shouted at before. I'm fine.
+
+[Intimidate:Brave:Tone:Polite:Arch:Innocent]
+Even nicely said, I won't do it.
+I'm small, but I'm not giving in.
+Please don't. I won't bend.
+
+[Intimidate:Brave:Tone:Normal:Arch:Innocent]
+I won't let you push me.
+I'm being brave. No.
+You can't make me.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Innocent]
+You're mean. And no.
+I'm not going to cry. No.
+Shout all you want. No.
+
+[Bribe:Generous:Tone:Polite:Arch:Everyman]
+Well, aren't you proper. Thanks.
+Fancy words and good coin. Done.
+Kind of you. Very kind.
+
+[Bribe:Generous:Tone:Normal:Arch:Everyman]
+That's decent of you. Deal.
+Generous. Thanks, friend.
+That'll help. Done.
+
+[Bribe:Generous:Tone:Blunt:Arch:Everyman]
+Blunt, but fair. I'll take it.
+No frills. Good coin. Done.
+Rough talk, good money. Fine.
+
+[Bribe:Insulted:Tone:Polite:Arch:Everyman]
+Nice words, friend. Small purse.
+Polite, but that's not enough.
+You're proper, I'll give you that. The coin isn't.
+
+[Bribe:Insulted:Tone:Normal:Arch:Everyman]
+Come on. That's nothing.
+That's an insult, friend.
+Folk have to eat, you know.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Everyman]
+Rude and cheap. No.
+Toss me scraps and talk down to me? No.
+Not for that, and not like that.
+
+[Bribe:Refuse:Tone:Polite:Arch:Everyman]
+Kind offer. Still no.
+You're polite, friend. No thanks.
+I'll pass, but thanks.
+
+[Bribe:Refuse:Tone:Normal:Arch:Everyman]
+Nah. Keep it.
+Not my sort of thing.
+No thanks, friend.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Everyman]
+Not with that tone, friend.
+Keep it. And calm down.
+No. Manners cost nothing, you know.
+
+[Intimidate:Fail:Tone:Polite:Arch:Everyman]
+Polite threats? Don't work on regular folk.
+Nice try, friend.
+You're too proper to scare me.
+
+[Intimidate:Fail:Tone:Normal:Arch:Everyman]
+Nah. Not scared.
+Seen worse, friend.
+Is that it?
+
+[Intimidate:Fail:Tone:Blunt:Arch:Everyman]
+Loud. Not scary.
+You shout like my neighbour. Doesn't work.
+Nah.
+
+[Intimidate:Brave:Tone:Polite:Arch:Everyman]
+Polite or not, I'm not budging.
+I'm ordinary, not a pushover.
+No, friend. Not happening.
+
+[Intimidate:Brave:Tone:Normal:Arch:Everyman]
+I won't be pushed.
+No. I stand my ground.
+Not this time.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Everyman]
+Rude won't work on me.
+Shout all you like. No.
+I've had worse. No.
+
+[Bribe:Generous:Tone:Polite:Arch:Hero]
+A generous offer, honourably made. I accept.
+Your courtesy does you credit. Very well.
+Graciously offered. I'll take it.
+
+[Bribe:Generous:Tone:Normal:Arch:Hero]
+Generous. I'll accept.
+A fair offer. Done.
+Very well.
+
+[Bribe:Generous:Tone:Blunt:Arch:Hero]
+Blunt, but honest. I respect that. Done.
+Straight talk. Good coin. Fine.
+No pretence. I like it. Accepted.
+
+[Bribe:Insulted:Tone:Polite:Arch:Hero]
+Your manners are fine. Your offer is not.
+Courteous, but insulting.
+Honour isn't sold that cheap.
+
+[Bribe:Insulted:Tone:Normal:Arch:Hero]
+That's an insult.
+My honour's worth more.
+No.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Hero]
+Rude and cheap. Dishonourable.
+You insult me twice.
+No.
+
+[Bribe:Refuse:Tone:Polite:Arch:Hero]
+Kindly offered, but my honour isn't for sale.
+No. Courtesy doesn't change that.
+I'll not be bought, however politely.
+
+[Bribe:Refuse:Tone:Normal:Arch:Hero]
+My honour isn't for sale.
+No.
+Keep it.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Hero]
+Shove that at me again and see.
+No. Show some respect.
+I'll not take coin from someone so rude.
+
+[Intimidate:Fail:Tone:Polite:Arch:Hero]
+A polite threat? I've faced dragons. Hardly.
+I'm not moved.
+Very civil. Very empty.
+
+[Intimidate:Fail:Tone:Normal:Arch:Hero]
+I don't scare.
+I've faced worse.
+No.
+
+[Intimidate:Fail:Tone:Blunt:Arch:Hero]
+Loud. Empty.
+Shouting won't move me.
+Try a real challenge.
+
+[Intimidate:Brave:Tone:Polite:Arch:Hero]
+Even courteously, I won't yield.
+I stand firm.
+No.
+
+[Intimidate:Brave:Tone:Normal:Arch:Hero]
+I won't bow.
+Do your worst. I'm not afraid.
+I stand.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Hero]
+You'd threaten me? I stand firm.
+Bluster. I'm not moved.
+I don't bend to bullies.
+
+[Bribe:Generous:Tone:Polite:Arch:Caregiver]
+Oh, how very kind. Thank you, dear.
+You're so thoughtful. I'll put it to good use.
+Such a generous soul.
+
+[Bribe:Generous:Tone:Normal:Arch:Caregiver]
+That's generous, love. Thank you.
+You're kind. I'll take it.
+That'll help so many.
+
+[Bribe:Generous:Tone:Blunt:Arch:Caregiver]
+Gruff, but generous. Thank you, dear.
+You've a good heart under that.
+All right, love. Thank you.
+
+[Bribe:Insulted:Tone:Polite:Arch:Caregiver]
+Oh, dear. That's very little.
+You're sweet, but that won't do.
+I'm sorry, love. It's not enough.
+
+[Bribe:Insulted:Tone:Normal:Arch:Caregiver]
+Oh. That's not much, dear.
+That won't help anyone.
+Hardly enough, love.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Caregiver]
+Rude, and so little. Shame on you.
+Don't talk to me like that, dear. Or offer that.
+No, love.
+
+[Bribe:Refuse:Tone:Polite:Arch:Caregiver]
+You're kind, dear, but no.
+I couldn't, love.
+No, but thank you.
+
+[Bribe:Refuse:Tone:Normal:Arch:Caregiver]
+No, dear.
+Keep it for yourself.
+No, love.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Caregiver]
+Not like that, dear.
+Mind your tone, love. No.
+No.
+
+[Intimidate:Fail:Tone:Polite:Arch:Caregiver]
+Oh, dear. You're not very good at that.
+That's sweet. Not scary.
+No, love.
+
+[Intimidate:Fail:Tone:Normal:Arch:Caregiver]
+Oh, please. You don't frighten me.
+I've raised worse than you.
+No, dear.
+
+[Intimidate:Fail:Tone:Blunt:Arch:Caregiver]
+Shouting at me? I've heard it all.
+Calm down, dear.
+No.
+
+[Intimidate:Brave:Tone:Polite:Arch:Caregiver]
+I won't be pushed, dear.
+Politely or not, no.
+I protect others. I won't bend.
+
+[Intimidate:Brave:Tone:Normal:Arch:Caregiver]
+You won't frighten me, love.
+No. I stand firm.
+Not today, dear.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Caregiver]
+Shout all you like. No.
+I've faced worse tempers.
+No, dear.
+
+[Bribe:Generous:Tone:Polite:Arch:Explorer]
+Generous and civil. My road gets easier. Thanks.
+Kindly done. I'll take it.
+That'll fund a long trip. Thank you.
+
+[Bribe:Generous:Tone:Normal:Arch:Explorer]
+That's generous. Deal.
+That'll buy a few roads. Thanks.
+Done.
+
+[Bribe:Generous:Tone:Blunt:Arch:Explorer]
+Straight to it. I like that. Done.
+No fuss. Good. Thanks.
+Fine. Generous.
+
+[Bribe:Insulted:Tone:Polite:Arch:Explorer]
+Nice manners. Short purse.
+That wouldn't buy a mile.
+Not enough, I'm afraid.
+
+[Bribe:Insulted:Tone:Normal:Arch:Explorer]
+That's nothing.
+Not worth the walk.
+No.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Explorer]
+Rude and stingy. No.
+I've been offered more by bandits.
+No.
+
+[Bribe:Refuse:Tone:Polite:Arch:Explorer]
+Thanks, but no.
+Kind. No.
+I'll pass.
+
+[Bribe:Refuse:Tone:Normal:Arch:Explorer]
+No.
+Keep it.
+Not interested.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Explorer]
+Not with that tone.
+No.
+Back off.
+
+[Intimidate:Fail:Tone:Polite:Arch:Explorer]
+Polite threats? I've faced worse on the road.
+Not scared.
+Nice try.
+
+[Intimidate:Fail:Tone:Normal:Arch:Explorer]
+I've seen scarier.
+No.
+Not scared.
+
+[Intimidate:Fail:Tone:Blunt:Arch:Explorer]
+I've met trolls with better threats.
+Loud. Not scary.
+No.
+
+[Intimidate:Brave:Tone:Polite:Arch:Explorer]
+No, thank you. I'll take my chances.
+I don't scare easily.
+No.
+
+[Intimidate:Brave:Tone:Normal:Arch:Explorer]
+I'm not afraid.
+No.
+I'll stand my ground.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Explorer]
+Shout. I'm still not moving.
+No.
+Not happening.
+
+[Bribe:Generous:Tone:Polite:Arch:Outlaw]
+Ha. Polite and rich. My favourite mark. Done.
+Fancy words, good coin. Fine.
+All right. Deal.
+
+[Bribe:Generous:Tone:Normal:Arch:Outlaw]
+Now we're talking.
+Good coin. Done.
+Deal.
+
+[Bribe:Generous:Tone:Blunt:Arch:Outlaw]
+Straight talk, fat purse. I like you.
+No nonsense. Done.
+Now that's business.
+
+[Bribe:Insulted:Tone:Polite:Arch:Outlaw]
+Manners won't make up the difference.
+Ha. Cheap.
+No.
+
+[Bribe:Insulted:Tone:Normal:Arch:Outlaw]
+That? Insulting.
+You think I'm cheap?
+No.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Outlaw]
+Rude and cheap? You've got some nerve.
+Insulting.
+No.
+
+[Bribe:Refuse:Tone:Polite:Arch:Outlaw]
+Nice try. No.
+Not for sale.
+No.
+
+[Bribe:Refuse:Tone:Normal:Arch:Outlaw]
+No.
+Keep it.
+Not interested.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Outlaw]
+Talk to me like that again.
+No.
+Put it away.
+
+[Intimidate:Fail:Tone:Polite:Arch:Outlaw]
+Ha. Polite threats. Cute.
+No.
+Try again.
+
+[Intimidate:Fail:Tone:Normal:Arch:Outlaw]
+Ha. No.
+Not scared.
+Is that it?
+
+[Intimidate:Fail:Tone:Blunt:Arch:Outlaw]
+Big talk. Small threat.
+Ha.
+No.
+
+[Intimidate:Brave:Tone:Polite:Arch:Outlaw]
+No.
+Not happening.
+I'm not afraid.
+
+[Intimidate:Brave:Tone:Normal:Arch:Outlaw]
+You don't scare me.
+No.
+Try it.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Outlaw]
+Shout. I'm still here.
+No.
+Not afraid.
+
+[Bribe:Generous:Tone:Polite:Arch:Lover]
+Mm. Generous and charming. I like you.
+Such a gentle offer. Accepted, darling.
+You know how to treat someone.
+
+[Bribe:Generous:Tone:Normal:Arch:Lover]
+Generous. Thank you, darling.
+That's sweet. Done.
+All right.
+
+[Bribe:Generous:Tone:Blunt:Arch:Lover]
+Rough, but generous. I'll take it.
+Not romantic. But generous.
+Fine.
+
+[Bribe:Insulted:Tone:Polite:Arch:Lover]
+Sweet words, cheap purse.
+Charming, but no.
+Not enough, darling.
+
+[Bribe:Insulted:Tone:Normal:Arch:Lover]
+That's all I'm worth to you?
+No, darling.
+That's an insult.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Lover]
+Rude and cheap. Hardly a romance.
+No.
+Insulting.
+
+[Bribe:Refuse:Tone:Polite:Arch:Lover]
+You're sweet. No.
+Not for coin, darling.
+No.
+
+[Bribe:Refuse:Tone:Normal:Arch:Lover]
+No.
+Not for sale.
+Keep it.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Lover]
+Not with that tone.
+No.
+Put it away.
+
+[Intimidate:Fail:Tone:Polite:Arch:Lover]
+Oh, darling. You're not scary.
+Charming threat. No.
+No.
+
+[Intimidate:Fail:Tone:Normal:Arch:Lover]
+Not scared.
+No, darling.
+Try again.
+
+[Intimidate:Fail:Tone:Blunt:Arch:Lover]
+Loud. Not scary.
+No.
+Darling, please.
+
+[Intimidate:Brave:Tone:Polite:Arch:Lover]
+No, darling.
+I won't bend.
+No.
+
+[Intimidate:Brave:Tone:Normal:Arch:Lover]
+You don't frighten me.
+No.
+Not happening.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Lover]
+Shout all you like.
+No.
+Not afraid.
+
+[Bribe:Generous:Tone:Polite:Arch:Creator]
+Graciously given. Thank you.
+That'll fund a lot of work. Thanks.
+Kindly done.
+
+[Bribe:Generous:Tone:Normal:Arch:Creator]
+Generous. Done.
+That helps. Thanks.
+Deal.
+
+[Bribe:Generous:Tone:Blunt:Arch:Creator]
+Blunt, but useful. Fine.
+Done.
+Good.
+
+[Bribe:Insulted:Tone:Polite:Arch:Creator]
+Nice manners. Poor offer.
+That won't buy materials.
+No.
+
+[Bribe:Insulted:Tone:Normal:Arch:Creator]
+That's nothing.
+My time's worth more.
+No.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Creator]
+Rude and cheap.
+No.
+Insulting.
+
+[Bribe:Refuse:Tone:Polite:Arch:Creator]
+Thank you, but no.
+Kind. No.
+I'll pass.
+
+[Bribe:Refuse:Tone:Normal:Arch:Creator]
+No.
+Keep it.
+Not interested.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Creator]
+No.
+Not like that.
+Put it away.
+
+[Intimidate:Fail:Tone:Polite:Arch:Creator]
+Polite threat? Not scary.
+No.
+Nice try.
+
+[Intimidate:Fail:Tone:Normal:Arch:Creator]
+Not scared.
+No.
+Is that it?
+
+[Intimidate:Fail:Tone:Blunt:Arch:Creator]
+Loud. Not scary.
+No.
+Try harder.
+
+[Intimidate:Brave:Tone:Polite:Arch:Creator]
+No.
+I won't bend.
+Not happening.
+
+[Intimidate:Brave:Tone:Normal:Arch:Creator]
+You don't scare me.
+No.
+I stand firm.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Creator]
+Shout. Still no.
+No.
+Not afraid.
+
+[Bribe:Generous:Tone:Polite:Arch:Jester]
+Ha! Polite AND generous? Are you real?
+Bravo. Accepted.
+What a performance. Done.
+
+[Bribe:Generous:Tone:Normal:Arch:Jester]
+Ha! Generous. Done.
+Now that's funny money.
+Deal.
+
+[Bribe:Generous:Tone:Blunt:Arch:Jester]
+Ha! Rude, but rich. My favourite.
+Done.
+Fine.
+
+[Bribe:Insulted:Tone:Polite:Arch:Jester]
+Ha! Lovely words, tiny purse.
+That's a joke, right?
+No.
+
+[Bribe:Insulted:Tone:Normal:Arch:Jester]
+Ha. That's a joke.
+No.
+Funny.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Jester]
+Rude and cheap. A double act.
+No.
+Ha.
+
+[Bribe:Refuse:Tone:Polite:Arch:Jester]
+Ha. No.
+Nice try.
+No.
+
+[Bribe:Refuse:Tone:Normal:Arch:Jester]
+No.
+Keep it.
+Ha. No.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Jester]
+No.
+Ha. Not like that.
+Put it away.
+
+[Intimidate:Fail:Tone:Polite:Arch:Jester]
+Ha! Polite threats. Hilarious.
+No.
+Nice try.
+
+[Intimidate:Fail:Tone:Normal:Arch:Jester]
+Ha. No.
+Not scared.
+Funny.
+
+[Intimidate:Fail:Tone:Blunt:Arch:Jester]
+Ha! Loud and silly.
+No.
+Try harder.
+
+[Intimidate:Brave:Tone:Polite:Arch:Jester]
+Ha. No.
+Not happening.
+No.
+
+[Intimidate:Brave:Tone:Normal:Arch:Jester]
+You don't scare me.
+No.
+Ha.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Jester]
+Shout. Still no.
+No.
+Ha.
+
+[Bribe:Generous:Tone:Polite:Arch:Sage]
+A gracious and generous offer. Accepted.
+Kindly given. Thank you.
+Courteous. Done.
+
+[Bribe:Generous:Tone:Normal:Arch:Sage]
+Generous. Accepted.
+Reasonable. Done.
+Very well.
+
+[Bribe:Generous:Tone:Blunt:Arch:Sage]
+Direct, and generous. Acceptable.
+Done.
+Fine.
+
+[Bribe:Insulted:Tone:Polite:Arch:Sage]
+Courteous, but insufficient.
+No.
+Not enough.
+
+[Bribe:Insulted:Tone:Normal:Arch:Sage]
+Insufficient.
+No.
+Insulting.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Sage]
+Rude and insufficient.
+No.
+Insulting.
+
+[Bribe:Refuse:Tone:Polite:Arch:Sage]
+Thank you, but no.
+No.
+I decline.
+
+[Bribe:Refuse:Tone:Normal:Arch:Sage]
+No.
+I decline.
+Keep it.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Sage]
+No.
+Not like that.
+I decline.
+
+[Intimidate:Fail:Tone:Polite:Arch:Sage]
+A polite threat is a contradiction.
+No.
+Unconvincing.
+
+[Intimidate:Fail:Tone:Normal:Arch:Sage]
+Unconvincing.
+No.
+Is that it?
+
+[Intimidate:Fail:Tone:Blunt:Arch:Sage]
+Loud. Unconvincing.
+No.
+Try reason.
+
+[Intimidate:Brave:Tone:Polite:Arch:Sage]
+No.
+I won't yield.
+Not happening.
+
+[Intimidate:Brave:Tone:Normal:Arch:Sage]
+I'm not afraid.
+No.
+I stand.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Sage]
+Shouting proves nothing.
+No.
+Not afraid.
+
+[Bribe:Generous:Tone:Polite:Arch:Magician]
+Generous and courteous. Accepted.
+Kindly given.
+Very well.
+
+[Bribe:Generous:Tone:Normal:Arch:Magician]
+Generous. Done.
+Accepted.
+Very well.
+
+[Bribe:Generous:Tone:Blunt:Arch:Magician]
+Blunt, but generous. Fine.
+Done.
+Accepted.
+
+[Bribe:Insulted:Tone:Polite:Arch:Magician]
+Courteous. Insufficient.
+No.
+Not enough.
+
+[Bribe:Insulted:Tone:Normal:Arch:Magician]
+Insulting.
+No.
+That's nothing.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Magician]
+Rude and cheap.
+No.
+Insulting.
+
+[Bribe:Refuse:Tone:Polite:Arch:Magician]
+No, thank you.
+No.
+I decline.
+
+[Bribe:Refuse:Tone:Normal:Arch:Magician]
+No.
+Keep it.
+I decline.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Magician]
+No.
+Not like that.
+Put it away.
+
+[Intimidate:Fail:Tone:Polite:Arch:Magician]
+A polite threat? Quaint.
+No.
+Unconvincing.
+
+[Intimidate:Fail:Tone:Normal:Arch:Magician]
+Not scared.
+No.
+Is that it?
+
+[Intimidate:Fail:Tone:Blunt:Arch:Magician]
+Loud. Empty.
+No.
+Try harder.
+
+[Intimidate:Brave:Tone:Polite:Arch:Magician]
+No.
+I won't yield.
+Not happening.
+
+[Intimidate:Brave:Tone:Normal:Arch:Magician]
+I'm not afraid.
+No.
+I stand.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Magician]
+Shout. Still no.
+No.
+Not afraid.
+
+[Bribe:Generous:Tone:Polite:Arch:Ruler]
+A generous tribute, properly offered. Accepted.
+Your courtesy is noted. Very well.
+Graciously given.
+
+[Bribe:Generous:Tone:Normal:Arch:Ruler]
+Generous. Accepted.
+Very well.
+Done.
+
+[Bribe:Generous:Tone:Blunt:Arch:Ruler]
+Crude, but generous. Accepted.
+Done.
+Very well.
+
+[Bribe:Insulted:Tone:Polite:Arch:Ruler]
+Courteous, but insulting.
+No.
+Insufficient.
+
+[Bribe:Insulted:Tone:Normal:Arch:Ruler]
+Insulting.
+No.
+Hardly.
+
+[Bribe:Insulted:Tone:Blunt:Arch:Ruler]
+Rude and cheap. Outrageous.
+No.
+Insulting.
+
+[Bribe:Refuse:Tone:Polite:Arch:Ruler]
+No, though your manners are noted.
+No.
+I decline.
+
+[Bribe:Refuse:Tone:Normal:Arch:Ruler]
+No.
+I decline.
+Keep it.
+
+[Bribe:Refuse:Tone:Blunt:Arch:Ruler]
+No. Mind your tongue.
+No.
+Insolent.
+
+[Intimidate:Fail:Tone:Polite:Arch:Ruler]
+A polite threat? Laughable.
+No.
+Unconvincing.
+
+[Intimidate:Fail:Tone:Normal:Arch:Ruler]
+You don't frighten me.
+No.
+Is that it?
+
+[Intimidate:Fail:Tone:Blunt:Arch:Ruler]
+Insolence. Not fear.
+No.
+Try harder.
+
+[Intimidate:Brave:Tone:Polite:Arch:Ruler]
+No.
+I don't yield.
+Not happening.
+
+[Intimidate:Brave:Tone:Normal:Arch:Ruler]
+I don't bow.
+No.
+I stand.
+
+[Intimidate:Brave:Tone:Blunt:Arch:Ruler]
+Shout. I don't bow.
+No.
+Insolent.

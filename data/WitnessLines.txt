@@ -1,0 +1,2190 @@
+# WitnessLines.txt - witness reactions (CM system 8). NPC writer 2, 2026-12-20.
+# Replace the greeting when the NPC saw the act (a minute to 3 days later). Moods: Angry|Neutral|Happy.
+# 1) [Witness:<Kind>:<Attitude>(:<Mood>)] then [Witness:<Attitude>(:<Mood>)]. Kinds StruckNpc, StruckByNpc, Ejected, Fined, BribePaid, CaughtPeeking, Threatened, Donated.
+#    Attitudes Disapprove|Approve|Amused|Scared|Concerned. Web-tag variants sit on [Witness:<Attitude>:<variant>] and fit any kind.
+# 2) [Witness:Fear:<Kind>] then [Witness:Fear]: too frightened to talk. No apology hook.
+# 3) [Memory:Greet:<SawViolence|SawKindness>(:<Recent|Earlier|Long|Forgiven>)(:<Mood>)], variants on the plain key.
+# Children: Scared and Approve only, Fear, and the two Memory keys. No tone variants (greeting).
+
+[Witness:Disapprove]
+I saw what you did.
+I know what you did. I saw it.
+Don't think nobody noticed. I did.
+I saw that. Shameful.
+I was there. I saw everything.
+
+[Witness:Disapprove:Angry]
+I saw what you did. Disgraceful.
+I saw everything. You should be ashamed.
+Don't think I didn't see you.
+
+[Witness:Disapprove:Neutral]
+I saw what you did.
+I was there. I saw it all.
+I noticed what you did. Not good.
+
+[Witness:Disapprove:Happy]
+I saw what you did. I expected better.
+I like most people. That was hard to watch.
+I saw it. I'd hoped you were better than that.
+
+[Witness:Approve]
+I saw what you did. Good.
+I saw that. Well done.
+I noticed. I liked it.
+I saw it all. Good for you.
+I was there. I approve.
+
+[Witness:Approve:Angry]
+I saw what you did. Fine. That was something.
+I'm in a foul mood, but I saw that. Good.
+I saw it. I'll grant you that one.
+
+[Witness:Approve:Neutral]
+I saw what you did. Good.
+I noticed. Well done.
+I was there. That was right.
+
+[Witness:Approve:Happy]
+I saw what you did! Wonderful!
+I saw it all! Well done!
+That was something to see. Good for you!
+
+[Witness:Amused]
+Ha! I saw that.
+I saw what happened. Hehe.
+I was there. Still laughing.
+That was something to see. Ha!
+I saw that. You should have seen yourself.
+
+[Witness:Amused:Angry]
+Hmph. I saw that. Almost funny.
+I saw it. Even I nearly laughed.
+I saw that. It was the only good part of my day.
+
+[Witness:Amused:Neutral]
+I saw that. Ha.
+I saw what happened. Amusing.
+I was there. Quite a show.
+
+[Witness:Amused:Happy]
+Ha! I saw that!
+I saw it all! Ha ha!
+That was the funniest thing I've seen in ages!
+
+[Witness:Scared]
+I saw what you did. Please, keep away from me.
+I saw it. I don't want trouble.
+I was there. I'm not looking for any trouble.
+I saw what happened. You frighten me.
+I saw that. Please don't do it to me.
+
+[Witness:Scared:Angry]
+I saw what you did. Keep away from me!
+I saw it. Stay back.
+I saw that. Don't you come near me.
+
+[Witness:Scared:Neutral]
+I saw what you did. I don't want trouble.
+I saw it. Please, keep your distance.
+I was there. I'm nervous around you now.
+
+[Witness:Scared:Happy]
+I saw what you did. I'm not smiling now.
+I saw it. I'd rather we stayed friendly.
+I saw that. Please, let's keep things pleasant.
+
+[Witness:Concerned]
+I saw what happened to you. Are you all right?
+I saw it happen. Are you hurt?
+I was there. That looked unpleasant.
+I saw it. Are you well?
+I saw what happened. Are you all right?
+
+[Witness:Concerned:Angry]
+I saw what happened to you. Disgraceful of them.
+I saw that. It shouldn't happen to anyone.
+I saw it. Are you hurt? That made me furious.
+
+[Witness:Concerned:Neutral]
+I saw what happened. Are you all right?
+I saw it happen. Are you hurt?
+I was there. Are you well?
+
+[Witness:Concerned:Happy]
+I saw what happened. I'm glad you're still standing.
+I saw it happen. You seem all right, thank the gods.
+I saw it. You look well, at least.
+
+[Witness:StruckNpc:Disapprove]
+I saw you hit that poor soul.
+I saw you strike someone. Shameful.
+Hitting people? I saw it.
+I saw that punch. Disgraceful.
+I saw you lash out at someone.
+
+[Witness:StruckNpc:Disapprove:Angry]
+I saw you hit someone. Disgraceful!
+I saw that blow. You should be ashamed.
+Striking people? I saw it. Coward.
+
+[Witness:StruckNpc:Disapprove:Neutral]
+I saw you hit someone.
+I saw you strike that poor soul.
+I saw that punch. Not right.
+
+[Witness:StruckNpc:Disapprove:Happy]
+I saw you hit someone. That spoiled a good day.
+I saw that blow. I expected better of you.
+I saw you strike someone. Shame.
+
+[Witness:StruckNpc:Scared]
+I saw you hit someone. Please don't hit me.
+I saw that blow. I don't want trouble.
+I saw you strike someone. Keep away.
+I saw what your fists can do.
+I saw you hit that poor soul. I'm frightened of you.
+
+[Witness:StruckNpc:Scared:Angry]
+I saw you hit someone. Keep away from me!
+I saw that blow. Don't you touch me.
+I saw what you did. Stay back!
+
+[Witness:StruckNpc:Scared:Neutral]
+I saw you hit someone. I don't want trouble.
+I saw that blow. Please, keep your distance.
+I saw you strike someone. I'm nervous now.
+
+[Witness:StruckNpc:Scared:Happy]
+I saw you hit someone. Let's keep things friendly. Please.
+I saw that blow. I'm on your side. Truly.
+I saw it. Let's be pleasant, shall we?
+
+[Witness:StruckNpc:Approve]
+I saw that punch. Good one.
+I saw you hit someone. Probably had it coming.
+I saw that blow. Not bad.
+I saw you stand up for yourself.
+I saw you strike someone. Ha. Nice.
+
+[Witness:StruckNpc:Approve:Angry]
+I saw that punch. Best thing I've seen all day.
+I saw you hit someone. Good. Someone had to.
+I saw that blow. Deserved, I'd wager.
+
+[Witness:StruckNpc:Approve:Neutral]
+I saw that punch. Good arm.
+I saw you hit someone. Fair enough.
+I saw that blow. Not bad.
+
+[Witness:StruckNpc:Approve:Happy]
+I saw that punch! Ha! Good one!
+I saw you hit someone! Well done!
+That blow! I loved it!
+
+[Witness:StruckNpc:Amused]
+I saw you hit someone. Ha! Quite a show.
+I saw that punch. Hehe.
+I saw that blow. Funniest thing all week.
+Ha! I saw that. What a swing.
+I saw you hit someone. I shouldn't laugh. I am.
+
+[Witness:StruckNpc:Amused:Angry]
+I saw that punch. Almost made me laugh.
+I saw you hit someone. Ha. Fine, it was funny.
+I saw that blow. Only good thing in ages.
+
+[Witness:StruckNpc:Amused:Neutral]
+I saw that punch. Ha.
+I saw you hit someone. Amusing.
+I saw that blow. Quite a show.
+
+[Witness:StruckNpc:Amused:Happy]
+I saw that punch! Ha ha!
+I saw you hit someone! What a show!
+That blow! I'm still laughing!
+
+[Witness:StruckByNpc:Amused]
+I saw you get hit. Ha!
+I saw that. You didn't see it coming.
+I saw someone clout you. Hehe.
+I saw you get hit. I shouldn't laugh. I am.
+Ha! I saw that. Right on target.
+
+[Witness:StruckByNpc:Amused:Angry]
+I saw you get hit. Serves you right, probably.
+I saw that. It was almost funny.
+I saw someone hit you. Ha.
+
+[Witness:StruckByNpc:Amused:Neutral]
+I saw you get hit. Ha.
+I saw that. You didn't duck.
+I saw someone clout you. Amusing.
+
+[Witness:StruckByNpc:Amused:Happy]
+I saw you get hit! Ha ha!
+I saw that! You should have seen your face!
+Ha! I saw that! What a show!
+
+[Witness:StruckByNpc:Concerned]
+I saw you get hit. Are you hurt?
+I saw someone strike you. Are you all right?
+I saw that. Are you well?
+I saw what happened to you. Let me know if you need anything.
+I saw you get hit. That looked painful.
+
+[Witness:StruckByNpc:Concerned:Angry]
+I saw someone hit you. Disgraceful. Are you hurt?
+I saw that. Nobody deserves that.
+I saw you get hit. It made my blood boil.
+
+[Witness:StruckByNpc:Concerned:Neutral]
+I saw you get hit. Are you all right?
+I saw someone strike you. Are you hurt?
+I saw that. Are you well?
+
+[Witness:StruckByNpc:Concerned:Happy]
+I saw you get hit. You look all right, at least.
+I saw that. Glad you're still standing.
+I saw someone strike you. You seem well, thank the gods.
+
+[Witness:StruckByNpc:Disapprove]
+I saw you get hit. You must have earned it.
+I saw someone strike you. I doubt it was for nothing.
+I saw that. What did you do to deserve it?
+I saw you get hit. People don't do that for no reason.
+I saw that blow. I wonder what you did.
+
+[Witness:StruckByNpc:Disapprove:Angry]
+I saw you get hit. Deserved, I'm sure.
+I saw that. You must have earned it.
+I saw someone strike you. Good.
+
+[Witness:StruckByNpc:Disapprove:Neutral]
+I saw you get hit. What did you do?
+I saw that. You must have provoked it.
+I saw someone strike you. I doubt it was for nothing.
+
+[Witness:StruckByNpc:Disapprove:Happy]
+I saw you get hit. I hope you learned something.
+I saw that. Maybe mind your manners.
+I saw someone strike you. A lesson, perhaps.
+
+[Witness:StruckByNpc:Scared]
+I saw you get hit. I don't want to be next.
+I saw that. Is there going to be more trouble?
+I saw someone strike you. I'm frightened.
+I saw that blow. I don't want trouble near me.
+I saw you get hit. Please, don't bring it here.
+
+[Witness:StruckByNpc:Scared:Angry]
+I saw you get hit. Keep your trouble away from me!
+I saw that. Don't bring it near me.
+I saw someone strike you. I want no part of it.
+
+[Witness:StruckByNpc:Scared:Neutral]
+I saw you get hit. I don't want trouble.
+I saw that. Is it over?
+I saw someone strike you. I'm nervous.
+
+[Witness:StruckByNpc:Scared:Happy]
+I saw you get hit. I hope that's the end of it.
+I saw that. Let's keep things calm.
+I saw someone strike you. Please, no more trouble.
+
+[Witness:Ejected:Disapprove]
+I saw you get thrown out.
+I saw them send you off. Deserved, I expect.
+I saw you being shown out.
+I saw you get sent packing.
+I saw you get sent away. I'm not surprised.
+
+[Witness:Ejected:Disapprove:Angry]
+I saw you get thrown out. Good riddance.
+I saw them send you off. Rightly so.
+I saw you get sent packing. You earned it.
+
+[Witness:Ejected:Disapprove:Neutral]
+I saw you get thrown out.
+I saw them send you off.
+I saw you get sent packing.
+
+[Witness:Ejected:Disapprove:Happy]
+I saw you get thrown out. Behave yourself, eh?
+I saw them send you off. A shame.
+I saw you get sent packing. I hope you've learned.
+
+[Witness:Ejected:Scared]
+I saw you get thrown out. I don't want trouble.
+I saw you get sent packing. Please, no trouble here.
+I saw them send you off. I'm nervous now.
+I saw you get sent away. What did you do?
+I saw that. I'd rather not see it again.
+
+[Witness:Ejected:Scared:Angry]
+I saw you get thrown out. Don't bring trouble here!
+I saw you get sent packing. Keep away.
+I saw that. I want no part of it.
+
+[Witness:Ejected:Scared:Neutral]
+I saw you get thrown out. I don't want trouble.
+I saw you get sent packing.
+I saw them send you off. I'm uneasy.
+
+[Witness:Ejected:Scared:Happy]
+I saw you get thrown out. Let's keep it calm here.
+I saw you get sent packing. Please, no trouble.
+I saw that. Let's be friends, quietly.
+
+[Witness:Ejected:Amused]
+I saw you get thrown out. Ha!
+I saw them send you off. What a scene!
+I saw you get sent packing. Hehe.
+I saw you being shown out. Quite the exit.
+Ha! I saw that. Out you went!
+
+[Witness:Ejected:Amused:Angry]
+I saw you get thrown out. Almost funny.
+I saw them send you off. Ha.
+I saw you get sent packing. Only good part of my day.
+
+[Witness:Ejected:Amused:Neutral]
+I saw you get thrown out. Ha.
+I saw them send you off. Amusing.
+I saw that exit. Quite something.
+
+[Witness:Ejected:Amused:Happy]
+I saw you get thrown out! Ha ha!
+I saw them send you off! What a show!
+Out you went! I saw it all!
+
+[Witness:Fined:Disapprove]
+I saw you get fined.
+I saw them make you pay.
+I saw you pay up. Deserved, I expect.
+I saw you get charged for your trouble.
+I saw that fine. Earned, I'm sure.
+
+[Witness:Fined:Disapprove:Angry]
+I saw you get fined. Good.
+I saw them make you pay. Rightly so.
+I saw you pay up. Serves you right.
+
+[Witness:Fined:Disapprove:Neutral]
+I saw you get fined.
+I saw them make you pay.
+I saw you pay up.
+
+[Witness:Fined:Disapprove:Happy]
+I saw you get fined. Lesson learned, I hope.
+I saw them make you pay. Behave, eh?
+I saw you pay up. Better luck behaving next time.
+
+[Witness:Fined:Scared]
+I saw you get fined. I don't want trouble.
+I saw them make you pay. What did you do?
+I saw that. I'm nervous now.
+I saw you pay up. Please, no trouble here.
+I saw that fine. Let's keep things quiet.
+
+[Witness:Fined:Scared:Angry]
+I saw you get fined. Keep your trouble away!
+I saw them make you pay. Stay back.
+I saw that. No trouble here.
+
+[Witness:Fined:Scared:Neutral]
+I saw you get fined. I don't want trouble.
+I saw them make you pay.
+I saw that. I'm uneasy.
+
+[Witness:Fined:Scared:Happy]
+I saw you get fined. Let's keep it calm.
+I saw them make you pay. Please, no trouble.
+I saw that. Let's be pleasant.
+
+[Witness:Fined:Amused]
+I saw you get fined. Ha!
+I saw them make you pay. Hehe.
+I saw you pay up. Your face!
+I saw that fine. Ha! Expensive day.
+Ha! I saw that. Lighter purse now?
+
+[Witness:Fined:Amused:Angry]
+I saw you get fined. Ha.
+I saw them make you pay. Almost funny.
+I saw that. Only good part of my day.
+
+[Witness:Fined:Amused:Neutral]
+I saw you get fined. Ha.
+I saw them make you pay. Amusing.
+I saw that. Costly.
+
+[Witness:Fined:Amused:Happy]
+I saw you get fined! Ha ha!
+I saw them make you pay! Your face!
+Ha! I saw that! Expensive!
+
+[Witness:BribePaid:Disapprove]
+I saw you pay someone off.
+I saw that bribe.
+I saw you grease a palm. Shameful.
+I saw you buy your way out.
+I saw coin change hands. Dishonest.
+
+[Witness:BribePaid:Disapprove:Angry]
+I saw that bribe. Disgraceful.
+I saw you pay someone off. Corrupt.
+I saw you buy your way. Shameful.
+
+[Witness:BribePaid:Disapprove:Neutral]
+I saw that bribe.
+I saw you pay someone off.
+I saw coin change hands.
+
+[Witness:BribePaid:Disapprove:Happy]
+I saw that bribe. I expected better.
+I saw you pay someone off. A shame.
+I saw coin change hands. Not your finest moment.
+
+[Witness:BribePaid:Scared]
+I saw that bribe. I won't say anything.
+I saw you pay someone off. I saw nothing. Nothing.
+I saw that. I don't want trouble.
+I saw coin change hands. I'm keeping quiet.
+I saw that bribe. Please, leave me out of it.
+
+[Witness:BribePaid:Scared:Angry]
+I saw that bribe. Leave me out of it!
+I saw you pay someone off. I want no part.
+I saw that. Keep away.
+
+[Witness:BribePaid:Scared:Neutral]
+I saw that bribe. I won't say a word.
+I saw you pay someone off. I'm keeping quiet.
+I saw that. I don't want trouble.
+
+[Witness:BribePaid:Scared:Happy]
+I saw that bribe. Our secret. Truly.
+I saw you pay someone off. I didn't see anything.
+I saw that. Let's stay friends.
+
+[Witness:BribePaid:Amused]
+I saw that bribe. Ha!
+I saw you pay someone off. Smooth. Hehe.
+I saw coin change hands. Ha!
+I saw you buy your way. Clever.
+Ha! I saw that. Well played.
+
+[Witness:BribePaid:Amused:Angry]
+I saw that bribe. Ha. Typical.
+I saw you pay someone off. Almost funny.
+I saw coin change hands. Ha.
+
+[Witness:BribePaid:Amused:Neutral]
+I saw that bribe. Ha.
+I saw you pay someone off. Amusing.
+I saw coin change hands. Clever.
+
+[Witness:BribePaid:Amused:Happy]
+I saw that bribe! Ha ha!
+I saw you pay someone off! Smooth!
+I saw coin change hands! Ha!
+
+[Witness:CaughtPeeking:Disapprove]
+I saw you staring at that poor soul.
+I saw where your eyes went. Shameful.
+I saw you gawking at someone.
+I saw you get caught staring.
+I saw you looking where you shouldn't.
+
+[Witness:CaughtPeeking:Disapprove:Angry]
+I saw you staring. Disgusting.
+I saw where your eyes went. Shameful.
+I saw you get caught gawking. Serves you right.
+
+[Witness:CaughtPeeking:Disapprove:Neutral]
+I saw you staring at someone.
+I saw where your eyes went.
+I saw you get caught looking.
+
+[Witness:CaughtPeeking:Disapprove:Happy]
+I saw you staring. Mind your eyes, eh?
+I saw where your eyes went. Tsk.
+I saw you get caught looking. Behave.
+
+[Witness:CaughtPeeking:Scared]
+I saw you staring at someone. Please don't look at me like that.
+I saw where your eyes went. I'm uneasy.
+I saw you get caught staring. Keep your eyes to yourself.
+I saw you gawking. It frightened me.
+I saw that. Please, don't stare at me.
+
+[Witness:CaughtPeeking:Scared:Angry]
+I saw you staring. Don't you look at me like that!
+I saw where your eyes went. Keep away.
+I saw that. Stay back.
+
+[Witness:CaughtPeeking:Scared:Neutral]
+I saw you staring. I'm uneasy now.
+I saw where your eyes went.
+I saw that. Please, don't.
+
+[Witness:CaughtPeeking:Scared:Happy]
+I saw you staring. Let's keep things proper.
+I saw where your eyes went. Please, don't.
+I saw that. Let's be polite.
+
+[Witness:CaughtPeeking:Amused]
+I saw you get caught staring. Ha!
+I saw where your eyes went. Hehe.
+I saw you gawking. And getting caught!
+Ha! I saw that. Subtle, you are not.
+I saw you staring. Your face when they noticed!
+
+[Witness:CaughtPeeking:Amused:Angry]
+I saw you get caught staring. Ha.
+I saw where your eyes went. Almost funny.
+I saw that. Ha.
+
+[Witness:CaughtPeeking:Amused:Neutral]
+I saw you get caught staring. Ha.
+I saw where your eyes went. Amusing.
+I saw that. Not subtle.
+
+[Witness:CaughtPeeking:Amused:Happy]
+I saw you get caught staring! Ha ha!
+I saw where your eyes went! Hehe!
+Ha! Caught! I saw it all!
+
+[Witness:Threatened:Disapprove]
+I saw you threaten someone.
+I heard what you said to that poor soul.
+I saw you bully someone. Shameful.
+I saw you make threats.
+I heard you threaten someone. Disgraceful.
+
+[Witness:Threatened:Disapprove:Angry]
+I heard you threaten someone. Disgraceful!
+I saw you bully someone. Coward.
+I heard what you said. Shameful.
+
+[Witness:Threatened:Disapprove:Neutral]
+I heard you threaten someone.
+I saw you make threats.
+I heard what you said.
+
+[Witness:Threatened:Disapprove:Happy]
+I heard you threaten someone. That spoiled my mood.
+I saw you make threats. I expected better.
+I heard what you said. Shame.
+
+[Witness:Threatened:Scared]
+I heard you threaten someone. Please don't threaten me.
+I saw you make threats. I'm frightened.
+I heard what you said. I don't want trouble.
+I saw you bully someone. Keep away.
+I heard you threaten someone. I'll do whatever you want.
+
+[Witness:Threatened:Scared:Angry]
+I heard you threaten someone. Keep away from me!
+I saw you make threats. Stay back.
+I heard what you said. Don't come near me.
+
+[Witness:Threatened:Scared:Neutral]
+I heard you threaten someone. I don't want trouble.
+I saw you make threats. I'm nervous.
+I heard what you said. Please, no trouble.
+
+[Witness:Threatened:Scared:Happy]
+I heard you threaten someone. Let's stay friendly. Please.
+I saw you make threats. I'm on your side.
+I heard what you said. Let's be pleasant.
+
+[Witness:Donated:Approve]
+I saw you give generously.
+I saw your gift. Kind of you.
+I saw you give. Good on you.
+I saw your generosity. Well done.
+I saw you give someone money. A kind thing.
+
+[Witness:Donated:Approve:Angry]
+I saw you give generously. Fine. That was good.
+I saw your gift. I'll grant you that.
+I saw you give. Good, even on a bad day.
+
+[Witness:Donated:Approve:Neutral]
+I saw you give generously.
+I saw your gift. Kind of you.
+I saw you give. Well done.
+
+[Witness:Donated:Approve:Happy]
+I saw you give generously! Wonderful!
+I saw your gift! How kind!
+I saw you give! Bless you!
+
+[Witness:Donated:Disapprove]
+I saw you throw money about.
+I saw your gift. Showing off, were you?
+I saw you give. Buying favour, I expect.
+I saw your generosity. Very public, wasn't it?
+I saw you hand out money. Vulgar.
+
+[Witness:Donated:Disapprove:Angry]
+I saw you throw money about. Vulgar.
+I saw your gift. Showing off.
+I saw you buy favour.
+
+[Witness:Donated:Disapprove:Neutral]
+I saw you throw money about.
+I saw your gift. Very public.
+I saw you give. Buying favour?
+
+[Witness:Donated:Disapprove:Happy]
+I saw your gift. Generous, if a little showy.
+I saw you give. Very public of you.
+I saw you hand out money. Careful, people will expect it.
+
+[Witness:Disapprove:Arch:Innocent]
+I saw what happened. I didn't think you were like that.
+I saw it. I thought better of you, truly.
+I was there. It made me so sad to watch.
+I saw all of it. Why would anyone do that?
+
+[Witness:Approve:Arch:Innocent]
+I saw what you did! That was lovely.
+I saw it. You've a good heart, I think.
+I was there. It made me smile all day.
+I saw what you did. The world needs more of that.
+
+[Witness:Amused:Arch:Innocent]
+I saw what happened. I'm sorry, I couldn't help giggling.
+Hehe. I saw that. I shouldn't laugh.
+I saw it. Oh, it was silly.
+I was there. I laughed, I'm afraid.
+
+[Witness:Scared:Arch:Innocent]
+I saw what happened. It frightened me.
+I saw it. I don't like trouble, please.
+I was there. I've been jumpy ever since.
+I saw all of it. Please be gentle around me.
+
+[Witness:Concerned:Arch:Innocent]
+I saw what happened to you. Oh, are you all right?
+I saw it. I was so worried for you.
+I was there. Does it hurt?
+I saw it happen. I hope you're not badly hurt.
+
+[Witness:Disapprove:Arch:Everyman]
+I saw what happened. Not how decent folk behave.
+I saw it. Didn't sit right with me.
+I was there. Plenty of us saw it.
+I saw all that. Not on, friend.
+
+[Witness:Approve:Arch:Everyman]
+I saw what you did. Good on you.
+I saw it. Decent of you.
+I was there. More folk should do the same.
+I saw what you did. That's the right way.
+
+[Witness:Amused:Arch:Everyman]
+I saw what happened. Ha. Gave us all a laugh.
+I saw it. Best bit of the week.
+I was there. Folk are still talking about it.
+Ha. I saw that. Couldn't help myself.
+
+[Witness:Scared:Arch:Everyman]
+I saw what happened. I just want a quiet life.
+I saw it. Please, no trouble for me.
+I was there. I keep my head down after that.
+I saw all of it. I'm just an ordinary sort.
+
+[Witness:Concerned:Arch:Everyman]
+I saw what happened to you. You all right, friend?
+I saw it. Rough luck. Are you hurt?
+I was there. Shouldn't happen to anyone.
+I saw it happen. Need a hand with anything?
+
+[Witness:Disapprove:Arch:Hero]
+I saw what happened. That was beneath anyone with honour.
+I saw it. Have some courage, and do better.
+I was there. I'd have stepped in if I could.
+I saw all of it. A true warrior would never.
+
+[Witness:Approve:Arch:Hero]
+I saw what you did. That took courage.
+I saw it. Well done. Truly.
+I was there. That's how it's done.
+I saw what you did. I'd stand beside you any day.
+
+[Witness:Amused:Arch:Hero]
+I saw what happened. Ha! Not your finest hour.
+I saw it. I'll admit, I laughed.
+I was there. A tale for the barracks, that.
+Ha! I saw that. Get back up and try again.
+
+[Witness:Scared:Arch:Hero]
+I saw what happened. I'm not afraid of you. I'm just careful.
+I saw it. I'd rather not have to stop you.
+I was there. I'm watching you now.
+I saw all of it. Don't make me stand against you.
+
+[Witness:Concerned:Arch:Hero]
+I saw what happened to you. Are you hurt? I'll stand with you.
+I saw it. You took that well. Are you all right?
+I was there. I should have stepped in.
+I saw it happen. Nobody should face that alone.
+
+[Witness:Disapprove:Arch:Outlaw]
+I saw what happened. Even I wouldn't.
+I saw it. Sloppy, and cruel with it.
+I was there. Not a good look.
+I saw all of it. There are rules, even for people like us.
+
+[Witness:Approve:Arch:Outlaw]
+I saw what you did. Ha. Good.
+I saw it. Didn't think you had it in you.
+I was there. That's my kind of trouble.
+I saw what you did. You've got some nerve.
+
+[Witness:Amused:Arch:Outlaw]
+I saw what happened. Ha! Brilliant.
+I saw it. Made my whole week.
+I was there. You should do that more often.
+Ha! I saw that. Pure chaos.
+
+[Witness:Scared:Arch:Outlaw]
+I saw what happened. I'll keep out of your way.
+I saw it. You and me, we don't need trouble.
+I was there. I know when to step back.
+I saw all of it. Fine. You win. I'm staying clear.
+
+[Witness:Concerned:Arch:Outlaw]
+I saw what happened to you. Want me to find out who?
+I saw it. You all right?
+I was there. Nobody does that to someone I know.
+I saw it happen. That'll want settling.
+
+[Witness:Disapprove:Arch:Explorer]
+I saw what happened. I've seen better manners in the wilds.
+I saw it. Not something I'd want to see again.
+I was there. Every land has a word for that, and none are kind.
+I saw all of it. Not your best road.
+
+[Witness:Approve:Arch:Explorer]
+I saw what you did. Good. That's worth remembering.
+I saw it. I've seen a lot, and that was good.
+I was there. One for my travel stories.
+I saw what you did. Well done.
+
+[Witness:Amused:Arch:Explorer]
+I saw what happened. Ha! One for my stories.
+I saw it. I've seen strange things, but that!
+I was there. I'll be telling that one in every inn.
+Ha! I saw that. Wonderful.
+
+[Witness:Scared:Arch:Explorer]
+I saw what happened. I'm good at leaving places quickly.
+I saw it. I'd rather not be the next tale.
+I was there. I know danger when I see it.
+I saw all of it. I'll keep my distance, if you don't mind.
+
+[Witness:Concerned:Arch:Explorer]
+I saw what happened to you. Are you hurt? I've a little skill with wounds.
+I saw it. Rough. Are you all right?
+I was there. Take a rest before you go on.
+I saw it happen. Are you well enough to travel?
+
+[Witness:Disapprove:Arch:Creator]
+I saw what happened. Ugly. Truly ugly.
+I saw it. It spoiled the whole day for me.
+I was there. Some things can't be unmade.
+I saw all of it. Clumsy and cruel.
+
+[Witness:Approve:Arch:Creator]
+I saw what you did. Beautifully done.
+I saw it. That's how a good thing gets made.
+I was there. It inspired me, honestly.
+I saw what you did. Lovely.
+
+[Witness:Amused:Arch:Creator]
+I saw what happened. Ha! I could paint that.
+I saw it. Perfectly absurd.
+I was there. I'm still sketching it in my head.
+Ha! I saw that. Comic genius.
+
+[Witness:Scared:Arch:Creator]
+I saw what happened. I don't do well with violence.
+I saw it. My hands haven't stopped shaking.
+I was there. Please, no trouble near me.
+I saw all of it. I'd like to keep my hands unbroken.
+
+[Witness:Concerned:Arch:Creator]
+I saw what happened to you. Are you all right?
+I saw it. Awful. Are you hurt?
+I was there. I couldn't look away.
+I saw it happen. I hope you mend well.
+
+[Witness:Disapprove:Arch:Ruler]
+I saw what happened. That will not do.
+I saw it. Order matters here.
+I was there. I expect better conduct.
+I saw all of it. Remember whose company you keep.
+
+[Witness:Approve:Arch:Ruler]
+I saw what you did. Well done.
+I saw it. That is how one should behave.
+I was there. You have my approval.
+I saw what you did. Correct, and well handled.
+
+[Witness:Amused:Arch:Ruler]
+I saw what happened. I was almost amused.
+I saw it. Hmph. Diverting.
+I was there. Even I found it funny.
+I saw that. Quite the spectacle.
+
+[Witness:Scared:Arch:Ruler]
+I saw what happened. Keep your distance from me.
+I saw it. I'll be careful with you now.
+I was there. Do not mistake my caution for weakness.
+I saw all of it. You would be wise to stop there.
+
+[Witness:Concerned:Arch:Ruler]
+I saw what happened to you. That should not have been allowed.
+I saw it. Are you hurt?
+I was there. It was badly done.
+I saw it happen. I don't tolerate such things.
+
+[Witness:Disapprove:Arch:Magician]
+I saw what happened. Foolish, and cruel.
+I saw it. Every act has its echo, you know.
+I was there. Interesting. And deeply unwise.
+I saw all of it. You've changed how I see you.
+
+[Witness:Approve:Arch:Magician]
+I saw what you did. Interesting. Very good.
+I saw it. Sound judgement.
+I was there. Quite the choice. I approve.
+I saw what you did. Wise.
+
+[Witness:Amused:Arch:Magician]
+I saw what happened. Ha. Fascinating.
+I saw it. Absurd and delightful.
+I was there. I'll think on it for days.
+I saw that. Oh, what a curious thing.
+
+[Witness:Scared:Arch:Magician]
+I saw what happened. I'll keep a ward up around you.
+I saw it. I'd rather not be involved.
+I was there. Unpredictable. I don't like that.
+I saw all of it. Please, keep that away from me.
+
+[Witness:Concerned:Arch:Magician]
+I saw what happened to you. Are you hurt?
+I saw it. I could look at that for you.
+I was there. Strange thing, that. Are you well?
+I saw it happen. I hope it's not serious.
+
+[Witness:Disapprove:Arch:Lover]
+I saw what happened. It broke my heart a little.
+I saw it. How could you?
+I was there. There's no warmth in that.
+I saw all of it. I'd hoped you were kinder.
+
+[Witness:Approve:Arch:Lover]
+I saw what you did. That was lovely.
+I saw it. Oh, you have a warm heart.
+I was there. I liked you even more after.
+I saw what you did. Sweet.
+
+[Witness:Amused:Arch:Lover]
+I saw what happened. Hehe. Cute.
+I saw it. Oh, I laughed.
+I was there. You're charming even when it goes wrong.
+Hehe. I saw that.
+
+[Witness:Scared:Arch:Lover]
+I saw what happened. You scare me a little now.
+I saw it. Please be gentle with me.
+I was there. I want things soft between us.
+I saw all of it. I don't like rough things.
+
+[Witness:Concerned:Arch:Lover]
+I saw what happened to you. Oh, are you hurt?
+I saw it. Poor thing. Are you all right?
+I was there. I wanted to run to you.
+I saw it happen. Let me know you're well.
+
+[Witness:Disapprove:Arch:Caregiver]
+I saw what happened. That hurt to watch.
+I saw it. People deserve better.
+I was there. I hope you'll make it right.
+I saw all of it. That's no way to treat anyone.
+
+[Witness:Approve:Arch:Caregiver]
+I saw what you did. Bless you.
+I saw it. That's a kind soul.
+I was there. Thank you for that.
+I saw what you did. Good of you.
+
+[Witness:Amused:Arch:Caregiver]
+I saw what happened. I shouldn't laugh. Oh dear.
+I saw it. Hehe. I hope no one was hurt.
+I was there. Funny, in its way.
+I saw that. Oh my.
+
+[Witness:Scared:Arch:Caregiver]
+I saw what happened. Please, no more of that.
+I saw it. I've seen enough hurt.
+I was there. Please keep calm around me.
+I saw all of it. Not near me, please.
+
+[Witness:Concerned:Arch:Caregiver]
+I saw what happened to you. Are you hurt? Let me see.
+I saw it. You poor thing.
+I was there. Take care of yourself, will you?
+I saw it happen. Rest, if you can.
+
+[Witness:Disapprove:Arch:Jester]
+I saw what happened. Even I couldn't make that funny.
+I saw it. Not a good joke.
+I was there. The crowd did not cheer.
+I saw all of it. Bad show.
+
+[Witness:Approve:Arch:Jester]
+I saw what you did. Ha! Good show.
+I saw it. Applause, applause.
+I was there. A fine performance.
+I saw what you did. Bravo.
+
+[Witness:Amused:Arch:Jester]
+I saw what happened. Ha! Best show in town.
+I saw it. Do it again!
+I was there. Haha! Perfect timing.
+Ha! I saw that. Comedy.
+
+[Witness:Scared:Arch:Jester]
+I saw what happened. I'm not laughing now.
+I saw it. My jokes stop here.
+I was there. You're a bit much, even for me.
+I saw all of it. Funny how scared I am.
+
+[Witness:Concerned:Arch:Jester]
+I saw what happened to you. That wasn't funny at all. Are you all right?
+I saw it. Even I couldn't laugh.
+I was there. Rough crowd. Are you hurt?
+I saw it happen. Still in one piece?
+
+[Witness:Disapprove:Arch:Sage]
+I saw what happened. Wisdom would have chosen otherwise.
+I saw it. A poor choice.
+I was there. Reflect on that.
+I saw all of it. I expected better reasoning.
+
+[Witness:Approve:Arch:Sage]
+I saw what you did. A wise act.
+I saw it. Well judged.
+I was there. Worth remembering.
+I saw what you did. Good reasoning.
+
+[Witness:Amused:Arch:Sage]
+I saw what happened. Ha. A lesson in folly.
+I saw it. Curious. And funny.
+I was there. A small comedy of errors.
+I saw that. Amusing.
+
+[Witness:Scared:Arch:Sage]
+I saw what happened. I'd prefer to keep my distance.
+I saw it. Prudence tells me to step back.
+I was there. I fear what else you might do.
+I saw all of it. I'll be cautious now.
+
+[Witness:Concerned:Arch:Sage]
+I saw what happened to you. Are you injured?
+I saw it. I hope it's not serious.
+I was there. These things should not happen.
+I saw it happen. Rest. Heal.
+
+[Witness:Disapprove:Race:Argonian]
+I saw what happened. The marsh remembers such things, and so do I.
+I saw it. That was not a good current to swim in.
+
+[Witness:Approve:Race:Argonian]
+I saw what you did. Good. The Hist would smile on that.
+I saw it. A warm-blooded kindness. I liked it.
+
+[Witness:Amused:Race:Argonian]
+I saw what happened. My tail is still twitching with laughter.
+I saw it. Ha. Very soft-skinned of you.
+
+[Witness:Scared:Race:Argonian]
+I saw what happened. I will keep to the shallows, away from you.
+I saw it. My scales went cold.
+
+[Witness:Concerned:Race:Argonian]
+I saw what happened to you. Soft skin bruises easily. Are you hurt?
+I saw it. Are you well? I have seen worse wounds heal.
+
+[Witness:Disapprove:Race:Breton]
+I saw what happened. Hardly the conduct of a civilised person.
+I saw it. Even in the worst Breton courts, that would be frowned upon.
+
+[Witness:Approve:Race:Breton]
+I saw what you did. Very gracious.
+I saw it. Rather elegant, I thought.
+
+[Witness:Amused:Race:Breton]
+I saw what happened. Ha! The court gossips would adore it.
+I saw it. Deliciously awkward.
+
+[Witness:Scared:Race:Breton]
+I saw what happened. I'd rather keep my distance, if it's all the same.
+I saw it. I've no wish to be part of any scene.
+
+[Witness:Concerned:Race:Breton]
+I saw what happened to you. How dreadful. Are you all right?
+I saw it. Are you hurt? Shocking business.
+
+[Witness:Disapprove:Race:DarkElf]
+I saw what happened. Disgraceful, even by outlander standards.
+I saw it. My ancestors would spit.
+
+[Witness:Approve:Race:DarkElf]
+I saw what you did. Hm. Not bad, outlander.
+I saw it. You may have some worth after all.
+
+[Witness:Amused:Race:DarkElf]
+I saw what happened. Ha. Outlanders.
+I saw it. That will keep me smiling a while.
+
+[Witness:Scared:Race:DarkElf]
+I saw what happened. I'll be keeping an eye on you. From afar.
+I saw it. I've survived worse than you, but I'd rather not test it.
+
+[Witness:Concerned:Race:DarkElf]
+I saw what happened to you. Are you hurt? Ash and blood, what a mess.
+I saw it. You'll live. Are you all right?
+
+[Witness:Disapprove:Race:HighElf]
+I saw what happened. How very crude.
+I saw it. One expects so little, and still you managed less.
+
+[Witness:Approve:Race:HighElf]
+I saw what you did. Acceptable. More than acceptable.
+I saw it. A refined choice.
+
+[Witness:Amused:Race:HighElf]
+I saw what happened. How quaint. Ha.
+I saw it. Lesser folk do provide amusement.
+
+[Witness:Scared:Race:HighElf]
+I saw what happened. Kindly stay at a distance from me.
+I saw it. I would prefer you kept that brutishness away.
+
+[Witness:Concerned:Race:HighElf]
+I saw what happened to you. Most unfortunate. Are you injured?
+I saw it. Barbaric. Are you well?
+
+[Witness:Disapprove:Race:Khajiit]
+This one saw what happened. It was not good.
+Khajiit saw it. This one did not like it.
+
+[Witness:Approve:Race:Khajiit]
+This one saw what you did. Good, very good.
+Khajiit saw it. This one is pleased.
+
+[Witness:Amused:Race:Khajiit]
+This one saw what happened. Ha! Khajiit laughed and laughed.
+Khajiit saw it. Such a show, yes?
+
+[Witness:Scared:Race:Khajiit]
+This one saw what happened. Khajiit will stay out of your way.
+This one saw it. Khajiit's fur still stands on end.
+
+[Witness:Concerned:Race:Khajiit]
+This one saw what happened to you. Are you hurt, friend?
+Khajiit saw it. Is friend hurt?
+
+[Witness:Disapprove:Race:Nord]
+I saw what happened. No honour in that.
+I saw it. My kin would be ashamed for you.
+
+[Witness:Approve:Race:Nord]
+I saw what you did. Ha! Good!
+I saw it. That's the stuff of a proper Nord tale.
+
+[Witness:Amused:Race:Nord]
+I saw what happened. Hah! A fine laugh.
+I saw it. I'll be telling that one around the hearth.
+
+[Witness:Scared:Race:Nord]
+I saw what happened. I don't fear you. But I'll not turn my back on you.
+I saw it. Keep your trouble away from me.
+
+[Witness:Concerned:Race:Nord]
+I saw what happened to you. Shake it off. You all right?
+I saw it. Tough hide, I hope. Are you hurt?
+
+[Witness:Disapprove:Race:Orc]
+I saw what happened. Weak.
+I saw it. A stronghold would have thrown you out for that.
+
+[Witness:Approve:Race:Orc]
+I saw what you did. Good. Strong.
+I saw it. You've some blood in you.
+
+[Witness:Amused:Race:Orc]
+I saw what happened. Hah. Good laugh.
+I saw it. Not bad. Made me grin.
+
+[Witness:Scared:Race:Orc]
+I saw what happened. I'll watch you. Close.
+I saw it. Don't push your luck with me.
+
+[Witness:Concerned:Race:Orc]
+I saw what happened to you. Still standing. Good.
+I saw it. Hurt? Walk it off, or see a healer.
+
+[Witness:Disapprove:Race:Redguard]
+I saw what happened. That was not the way of a warrior.
+I saw it. There was no discipline in that.
+
+[Witness:Approve:Race:Redguard]
+I saw what you did. Well done.
+I saw it. There was skill and spirit in that.
+
+[Witness:Amused:Race:Redguard]
+I saw what happened. Ha! I laughed.
+I saw it. You've a talent for spectacle.
+
+[Witness:Scared:Race:Redguard]
+I saw what happened. I'll be on my guard with you.
+I saw it. Mind yourself near me.
+
+[Witness:Concerned:Race:Redguard]
+I saw what happened to you. Are you hurt? You took it well.
+I saw it. A bad turn. Are you all right?
+
+[Witness:Disapprove:Race:WoodElf]
+I saw what happened. Not the Green Pact way at all.
+I saw it. Even a wolf has more manners.
+
+[Witness:Approve:Race:WoodElf]
+I saw what you did. Good of you!
+I saw it. Lovely. Truly.
+
+[Witness:Amused:Race:WoodElf]
+I saw what happened. Ha! I nearly fell over laughing.
+I saw it. Quick, wasn't it? Hehe.
+
+[Witness:Scared:Race:WoodElf]
+I saw what happened. I'm quick on my feet, you know. Stay back.
+I saw it. I'll be keeping out of your way.
+
+[Witness:Concerned:Race:WoodElf]
+I saw what happened to you. Are you hurt?
+I saw it. Poor thing. Are you all right?
+
+[Witness:Disapprove:Race:Imperial]
+I saw what happened. Hardly the conduct the Empire expects.
+I saw it. There are laws for a reason.
+
+[Witness:Approve:Race:Imperial]
+I saw what you did. Admirable.
+I saw it. A proper citizen, you are.
+
+[Witness:Amused:Race:Imperial]
+I saw what happened. Ha. Quite the scene.
+I saw it. I'll admit, it was funny.
+
+[Witness:Scared:Race:Imperial]
+I saw what happened. I'd rather not be involved.
+I saw it. I'll keep my distance, thank you.
+
+[Witness:Concerned:Race:Imperial]
+I saw what happened to you. Are you all right?
+I saw it. A disgrace. Are you hurt?
+
+[Witness:Disapprove:Social:Commoners]
+I saw what happened. Ain't right, that.
+I saw it. Decent folk don't behave so.
+
+[Witness:Approve:Social:Commoners]
+I saw what you did. Good on you.
+I saw it. Folk round here will like that.
+
+[Witness:Amused:Social:Commoners]
+I saw what happened. Ha! Gave me a laugh.
+I saw it. Best thing all week.
+
+[Witness:Scared:Social:Commoners]
+I saw what happened. I've no wish for trouble.
+I saw it. I've got enough troubles already.
+
+[Witness:Concerned:Social:Commoners]
+I saw what happened to you. You all right?
+I saw it. Nasty business. You hurt?
+
+[Witness:Disapprove:Social:Nobility]
+I saw what happened. How very common of you.
+I saw it. Breeding tells, I suppose.
+
+[Witness:Approve:Social:Nobility]
+I saw what you did. Rather well done.
+I saw it. Quite proper.
+
+[Witness:Amused:Social:Nobility]
+I saw what happened. Ha. How droll.
+I saw it. Rather diverting.
+
+[Witness:Scared:Social:Nobility]
+I saw what happened. Keep your distance, please.
+I saw it. I shall be careful around you.
+
+[Witness:Concerned:Social:Nobility]
+I saw what happened to you. How appalling. Are you hurt?
+I saw it. Simply not done. Are you well?
+
+[Witness:Disapprove:Social:Merchants]
+I saw what happened. Bad for business, that.
+I saw it. Nobody trades with that sort.
+
+[Witness:Approve:Social:Merchants]
+I saw what you did. Good. A sound investment in goodwill.
+I saw it. People remember that sort of thing.
+
+[Witness:Amused:Social:Merchants]
+I saw what happened. Ha! Free entertainment.
+I saw it. Better than any show I'd pay for.
+
+[Witness:Scared:Social:Merchants]
+I saw what happened. Please, no trouble near my livelihood.
+I saw it. I'd rather keep things peaceful.
+
+[Witness:Concerned:Social:Merchants]
+I saw what happened to you. Are you all right?
+I saw it. A bad day for you. Are you hurt?
+
+[Witness:Disapprove:Social:Scholars]
+I saw what happened. Deplorable.
+I saw it. Not a reasoned act.
+
+[Witness:Approve:Social:Scholars]
+I saw what you did. Commendable.
+I saw it. A thoughtful act.
+
+[Witness:Amused:Social:Scholars]
+I saw what happened. Ha. Curious behaviour.
+I saw it. Rather comic, I thought.
+
+[Witness:Scared:Social:Scholars]
+I saw what happened. I'd prefer to keep my distance.
+I saw it. Violence unsettles me greatly.
+
+[Witness:Concerned:Social:Scholars]
+I saw what happened to you. Are you injured?
+I saw it. Most distressing. Are you well?
+
+[Witness:Disapprove:Social:Underworld]
+I saw what happened. Sloppy.
+I saw it. You draw too much attention.
+
+[Witness:Approve:Social:Underworld]
+I saw what you did. Nice.
+I saw it. You've got nerve.
+
+[Witness:Amused:Social:Underworld]
+I saw what happened. Ha.
+I saw it. Good laugh, that.
+
+[Witness:Scared:Social:Underworld]
+I saw what happened. I never saw a thing.
+I saw it. I'm staying out of your way.
+
+[Witness:Concerned:Social:Underworld]
+I saw what happened to you. You good?
+I saw it. Someone owes you for that.
+
+[Witness:Disapprove:FightersGuild]
+I saw what happened. No discipline.
+I saw it. You'd not last a day in our hall.
+
+[Witness:Approve:FightersGuild]
+I saw what you did. Good.
+I saw it. That's a fighter's spirit.
+
+[Witness:Amused:FightersGuild]
+I saw what happened. Ha! Sloppy, but funny.
+I saw it. The lads will laugh at that one.
+
+[Witness:Scared:FightersGuild]
+I saw what happened. I'll be ready if you try anything.
+I saw it. Keep your fists to yourself near me.
+
+[Witness:Concerned:FightersGuild]
+I saw what happened to you. Keep your guard up next time. Hurt?
+I saw it. You took that badly. Are you all right?
+
+[Witness:Disapprove:MagesGuild]
+I saw what happened. Quite irrational.
+I saw it. Poor judgement, poorly applied.
+
+[Witness:Approve:MagesGuild]
+I saw what you did. Very sensible.
+I saw it. A well-considered act.
+
+[Witness:Amused:MagesGuild]
+I saw what happened. Ha. An interesting result.
+I saw it. Rather comic.
+
+[Witness:Scared:MagesGuild]
+I saw what happened. I'll keep a ward ready.
+I saw it. Do keep away from me.
+
+[Witness:Concerned:MagesGuild]
+I saw what happened to you. Are you hurt? A healing spell might help.
+I saw it. Are you well?
+
+[Witness:Disapprove:HolyOrder]
+I saw what happened. The gods saw it too.
+I saw it. You should seek forgiveness.
+
+[Witness:Approve:HolyOrder]
+I saw what you did. Blessed be.
+I saw it. The gods smile on that.
+
+[Witness:Amused:HolyOrder]
+I saw what happened. Hm. The gods have a sense of humour.
+I saw it. I'll admit, I smiled.
+
+[Witness:Scared:HolyOrder]
+I saw what happened. May the gods keep me from you.
+I saw it. I'll pray for calm between us.
+
+[Witness:Concerned:HolyOrder]
+I saw what happened to you. The gods keep you. Are you hurt?
+I saw it. Are you well? Seek a temple's care.
+
+[Witness:Disapprove:KnightlyOrder]
+I saw what happened. Unchivalrous.
+I saw it. That offends every vow I hold.
+
+[Witness:Approve:KnightlyOrder]
+I saw what you did. Honourable.
+I saw it. A worthy deed.
+
+[Witness:Amused:KnightlyOrder]
+I saw what happened. Ha. Unseemly, but funny.
+I saw it. I confess I laughed.
+
+[Witness:Scared:KnightlyOrder]
+I saw what happened. I'm sworn to stop such things. Don't make me.
+I saw it. I'm watching you.
+
+[Witness:Concerned:KnightlyOrder]
+I saw what happened to you. Are you injured? It should not have happened.
+I saw it. Are you well? I'll remember that.
+
+[Witness:Disapprove:DarkBrotherHood]
+I saw what happened. Amateurish.
+I saw it. So much noise for so little.
+
+[Witness:Approve:DarkBrotherHood]
+I saw what you did. Interesting.
+I saw it. Not bad.
+
+[Witness:Amused:DarkBrotherHood]
+I saw what happened. Hm. Amusing.
+I saw it. Rather entertaining.
+
+[Witness:Scared:DarkBrotherHood]
+I saw what happened. Careful. I am not as easy as that.
+I saw it. Keep your distance.
+
+[Witness:Concerned:DarkBrotherHood]
+I saw what happened to you. You'll live.
+I saw it. Clumsy work on their part.
+
+[Witness:Disapprove:Necromancers]
+I saw what happened. Wasteful.
+I saw it. Crude.
+
+[Witness:Approve:Necromancers]
+I saw what you did. Mm. Good.
+I saw it. Not uninteresting.
+
+[Witness:Amused:Necromancers]
+I saw what happened. Heh.
+I saw it. Life is so comic.
+
+[Witness:Scared:Necromancers]
+I saw what happened. Keep away from me.
+I saw it. I don't want your attention.
+
+[Witness:Concerned:Necromancers]
+I saw what happened to you. Still breathing. Good.
+I saw it. You seem intact.
+
+[Witness:Disapprove:Bards]
+I saw what happened. No one will sing of that kindly.
+I saw it. A sour note.
+
+[Witness:Approve:Bards]
+I saw what you did. That deserves a song.
+I saw it. Lovely.
+
+[Witness:Amused:Bards]
+I saw what happened. Ha! That's going in a ballad.
+I saw it. Pure comedy.
+
+[Witness:Scared:Bards]
+I saw what happened. I'd rather not end up in that verse.
+I saw it. I'll keep well away.
+
+[Witness:Concerned:Bards]
+I saw what happened to you. Are you hurt?
+I saw it. A sad verse, that. Are you all right?
+
+[Witness:Disapprove:Witches]
+I saw what happened. Nature won't forget.
+I saw it. Ill done.
+
+[Witness:Approve:Witches]
+I saw what you did. Good.
+I saw it. The coven would approve.
+
+[Witness:Amused:Witches]
+I saw what happened. Hehehe.
+I saw it. What fun.
+
+[Witness:Scared:Witches]
+I saw what happened. Keep your distance, or else.
+I saw it. Stay away from me.
+
+[Witness:Concerned:Witches]
+I saw what happened to you. Hurt? I know a remedy.
+I saw it. Are you well?
+
+[Witness:Disapprove:Sly]
+I saw what happened. Clumsy.
+I saw it. Too loud, too obvious.
+
+[Witness:Approve:Sly]
+I saw what you did. Neat.
+I saw it. Very smooth.
+
+[Witness:Amused:Sly]
+I saw what happened. Ha. Lovely.
+I saw it. Good fun.
+
+[Witness:Scared:Sly]
+I saw what happened. I didn't see a thing. Understood?
+I saw it. I'm keeping out of your way.
+
+[Witness:Concerned:Sly]
+I saw what happened to you. You all right?
+I saw it. Someone owes you for that.
+
+[Witness:Disapprove:RedLantern]
+I saw what happened. Not the sort I want near me.
+I saw it. I've no time for that sort.
+
+[Witness:Approve:RedLantern]
+I saw what you did. Sweet of you.
+I saw it. I like that sort.
+
+[Witness:Amused:RedLantern]
+I saw what happened. Hehe. Darling.
+I saw it. You're a show.
+
+[Witness:Scared:RedLantern]
+I saw what happened. Keep it gentle with me.
+I saw it. I've seen enough rough sorts.
+
+[Witness:Concerned:RedLantern]
+I saw what happened to you. Oh, are you hurt, love?
+I saw it. Poor dear. Are you all right?
+
+[Witness:Disapprove:Gender:Male]
+I saw what happened. Poor form, that.
+I saw it. Poor show.
+
+[Witness:Approve:Gender:Male]
+I saw what you did. Good on you.
+I saw it. Well done.
+
+[Witness:Amused:Gender:Male]
+I saw what happened. Hah!
+I saw it. Had a good laugh.
+
+[Witness:Scared:Gender:Male]
+I saw what happened. I'm keeping well clear.
+I saw it. Easy now.
+
+[Witness:Concerned:Gender:Male]
+I saw what happened to you. Are you hurt?
+I saw it. Rough. You all right?
+
+[Witness:Disapprove:Gender:Female]
+I saw what happened. Shameful.
+I saw it. Disgraceful.
+
+[Witness:Approve:Gender:Female]
+I saw what you did. Lovely.
+I saw it. How kind.
+
+[Witness:Amused:Gender:Female]
+I saw what happened. Hehe!
+I saw it. Oh, I laughed.
+
+[Witness:Scared:Gender:Female]
+I saw what happened. Please keep away from me.
+I saw it. I'm nervous now.
+
+[Witness:Concerned:Gender:Female]
+I saw what happened to you. Are you all right?
+I saw it. Oh, are you hurt?
+
+[Witness:Disapprove:Age:Young]
+I saw what happened. That's not cool.
+I saw it. Not right.
+
+[Witness:Approve:Age:Young]
+I saw what you did. Brilliant!
+I saw it. That was great.
+
+[Witness:Amused:Age:Young]
+I saw what happened. Ha! Amazing.
+I saw it. Couldn't stop laughing.
+
+[Witness:Scared:Age:Young]
+I saw what happened. Please, no trouble.
+I saw it. I'm a bit scared now.
+
+[Witness:Concerned:Age:Young]
+I saw what happened to you. You all right?
+I saw it. Are you hurt?
+
+[Witness:Disapprove:Age:Mature]
+I saw what happened. Not good.
+I saw it. I'd have expected better.
+
+[Witness:Approve:Age:Mature]
+I saw what you did. Good.
+I saw it. Well done.
+
+[Witness:Amused:Age:Mature]
+I saw what happened. Ha.
+I saw it. Gave me a laugh.
+
+[Witness:Scared:Age:Mature]
+I saw what happened. I'll keep clear of you.
+I saw it. No trouble, please.
+
+[Witness:Concerned:Age:Mature]
+I saw what happened to you. Are you hurt?
+I saw it. Are you all right?
+
+[Witness:Disapprove:Age:Elderly]
+I saw what happened. In my day, that never happened.
+I saw it. Shameful. At my age, I've seen enough of that.
+
+[Witness:Approve:Age:Elderly]
+I saw what you did. Good. Takes me back.
+I saw it. Bless you.
+
+[Witness:Amused:Age:Elderly]
+I saw what happened. Hehe. Made an old one laugh.
+I saw it. Ha. I haven't laughed like that in years.
+
+[Witness:Scared:Age:Elderly]
+I saw what happened. Please, I'm too old for trouble.
+I saw it. Keep away from these old bones.
+
+[Witness:Concerned:Age:Elderly]
+I saw what happened to you. Are you hurt, young one?
+I saw it. Mind yourself. Are you all right?
+
+[Witness:Disapprove:Rep:Low]
+I saw what happened. Just what I'd expect from you.
+I saw it. Fits what I've heard of you.
+
+[Witness:Approve:Rep:Low]
+I saw what you did. Surprised me. Good.
+I saw it. Maybe you're not all bad.
+
+[Witness:Amused:Rep:Low]
+I saw what happened. Ha. Serves you right.
+I saw it. Couldn't happen to a better person.
+
+[Witness:Scared:Rep:Low]
+I saw what happened. Everything they say is true, isn't it?
+I saw it. Stay away from me.
+
+[Witness:Concerned:Rep:Low]
+I saw what happened to you. Not that I care much. You all right?
+I saw it. Well. You'll live.
+
+[Witness:Disapprove:Rep:High]
+I saw what happened. Not like you at all.
+I saw it. I thought better of you.
+
+[Witness:Approve:Rep:High]
+I saw what you did. Just what I'd expect from you.
+I saw it. You live up to what they say of you.
+
+[Witness:Amused:Rep:High]
+I saw what happened. Ha! Even you have off days.
+I saw it. Nice to see you're human.
+
+[Witness:Scared:Rep:High]
+I saw what happened. That's not the person I'd heard of.
+I saw it. You frightened me.
+
+[Witness:Concerned:Rep:High]
+I saw what happened to you. Are you hurt? You of all people.
+I saw it. Are you all right? That shouldn't happen to you.
+
+[Witness:Scared:Children]
+I saw what happened. It was scary.
+I saw it. Please don't be cross with me.
+I saw that. I got really scared.
+I saw what happened. I wanted to run and hide.
+I saw it. I'm going to stay out of trouble.
+I saw that. Are you going to be nice now?
+
+[Witness:Approve:Children]
+I saw what you did! That was kind!
+I saw it! You're nice!
+I saw what you did. When I'm grown, I want to be like that.
+I saw it! That was really good!
+I saw what you did. Everyone says that's what good people do.
+I saw it. You're my favourite now!
+
+[Witness:Fear]
+I can't talk to you. Not after what I saw.
+Please, leave me be. I saw what you did.
+No. I'm too frightened to talk to you.
+I'd rather not speak with you. Please.
+Not you. I can't. Not after that.
+Please, I don't want any trouble. Let me be.
+I saw what you're capable of. I won't talk.
+I'm sorry, I can't. You frighten me.
+Leave me alone, please. I'm shaking as it is.
+I won't talk to you. I'm too scared.
+
+[Witness:Fear:StruckNpc]
+I saw you hit someone. I'm not talking to you.
+Please, don't hit me. Just let me be.
+I saw what your fists did. I can't talk to you.
+Stay back, please. I saw you hit that poor soul.
+No. Not after I saw you strike someone.
+I don't want to be next. Leave me be.
+I saw that blow. I'm too frightened to talk.
+Please, keep your hands away. I won't talk.
+
+[Witness:Fear:Threatened]
+I heard you threaten someone. I won't talk to you.
+Please, leave me be. I heard what you said back there.
+I don't want threats of my own. Let me be.
+I heard your threats. I'm too frightened to talk.
+No. Not after the things I heard you say.
+Please, keep your threats for someone else. Leave me be.
+I heard how you speak to people. I'd rather not.
+I'm too scared to talk to you. I heard it all.
+
+[Witness:Fear:StruckByNpc]
+I saw that fight. I don't want to be part of it.
+Please, I want no part of your trouble.
+Whoever you crossed, I don't want them crossing me. Let me be.
+I saw that. I'm staying out of it.
+No. Your trouble follows you. Leave me be.
+
+[Witness:Fear:Ejected]
+I saw you get thrown out. I don't want trouble.
+Please, leave me be. I saw what happened.
+Not after that scene. I'd rather not talk.
+I saw you get sent packing. I'm keeping well clear.
+No, please. I don't want to be part of that.
+
+[Witness:Fear:Fined]
+I saw you get fined. I don't want trouble with the law.
+Please, leave me be. I saw what happened.
+I don't want to be seen with you. Not after that.
+No. I keep away from trouble.
+I saw that. I'd rather not talk to you.
+
+[Witness:Fear:BribePaid]
+I saw that bribe. I saw nothing. Leave me be.
+Please, I don't want to know any more.
+No. I'm keeping out of your business.
+I saw coin change hands. I won't talk to you.
+I didn't see anything. Please, let me be.
+
+[Witness:Fear:CaughtPeeking]
+I saw where your eyes went. Please, don't look at me.
+I'd rather not talk to you. Not after that.
+Please, leave me be. I saw you staring.
+No. I don't want your eyes on me.
+I saw that. I'm not comfortable talking to you.
+
+[Witness:Fear:Arch:Innocent]
+I'm sorry, I'm too scared. Please let me be.
+I saw what happened, and I can't stop shaking.
+Please don't be angry. I just can't talk now.
+I don't understand people who do that. Please leave me be.
+
+[Witness:Fear:Arch:Everyman]
+Look, I've a quiet life. Leave me out of it.
+Not today. I saw enough.
+I keep my head down. Please, let me be.
+I'm just an ordinary sort. I want no trouble.
+
+[Witness:Fear:Arch:Hero]
+I won't fight you here. But I won't talk to you either.
+Stand back. I saw what you did.
+I'd sooner keep my guard up than talk.
+Not now. I've seen enough of you for one day.
+
+[Witness:Fear:Arch:Outlaw]
+Nope. Not getting mixed up with you.
+I know trouble when I see it. Leave me be.
+I've survived this long by avoiding your sort. Go on.
+Not a chance. I saw it.
+
+[Witness:Fear:Arch:Explorer]
+I've walked away from worse. I'm walking away now.
+Not talking. I know when to leave a place.
+Please, I'd rather not. I saw it.
+I've seen bandits with more restraint. Let me be.
+
+[Witness:Fear:Arch:Creator]
+I can't. My hands are still shaking.
+Please, no. I can't think straight around you.
+I need peace to work. You're not peace. Let me be.
+Not after that. I'm sorry.
+
+[Witness:Fear:Arch:Ruler]
+I will not speak with you. Stand back.
+You have frightened me, and I do not frighten easily. Leave me.
+Keep your distance. We are done.
+I won't be talking with you. Not after that display.
+
+[Witness:Fear:Arch:Magician]
+I'd rather not. Your aura is all wrong.
+I saw it. I'm keeping my distance, and my wards up.
+Not now. I don't trust what you'll do.
+No. Unpredictable things frighten me.
+
+[Witness:Fear:Arch:Lover]
+Please, I can't. You scared me.
+I don't want to be near you. Not after that.
+I saw it. My heart's still racing. Please leave me be.
+Not now. I'm sorry. I'm frightened.
+
+[Witness:Fear:Arch:Caregiver]
+Please, I can't. I've seen enough hurt.
+I'm too frightened to talk. Please, let me be.
+I saw what happened. I can't. Not yet.
+Please keep away. I need to calm down.
+
+[Witness:Fear:Arch:Jester]
+For once, I've got nothing funny to say. Leave me be.
+No jokes today. Please, go easy.
+I saw it. I'm not laughing. Let me be.
+Even a fool knows when to keep quiet. I'm keeping quiet.
+
+[Witness:Fear:Arch:Sage]
+Prudence tells me not to speak with you.
+I saw it. I'll keep my thoughts and my distance.
+Please, let me be. I have nothing to say to you.
+Wisdom says step back. I'm stepping back.
+
+[Witness:Fear:Race:Khajiit]
+This one is too frightened. Please, let Khajiit be.
+Khajiit saw it. This one will not talk now.
+
+[Witness:Fear:Race:Argonian]
+My scales are cold. I won't talk to you.
+I saw it. I'll slip away, if you don't mind.
+
+[Witness:Fear:Race:Nord]
+I'm no coward, but I'm not talking to you.
+Keep away. I saw it.
+
+[Witness:Fear:Race:Orc]
+Not talking. I saw it.
+Back off. I'm watching you.
+
+[Witness:Fear:Race:DarkElf]
+Keep away from me, outlander.
+I saw it. I won't speak with you.
+
+[Witness:Fear:Race:HighElf]
+I will not lower myself to speak with you. Not after that.
+Keep your distance, please.
+
+[Witness:Fear:Race:Breton]
+I'd really rather not. Please, leave me be.
+Not after that scene. I'm sorry.
+
+[Witness:Fear:Race:Redguard]
+I'll keep my guard up and my mouth shut.
+Not now. I saw it.
+
+[Witness:Fear:Race:WoodElf]
+I'm quick on my feet. Don't make me use them.
+I saw it. I'm not talking.
+
+[Witness:Fear:Race:Imperial]
+I'll not speak with you. I saw it.
+Please, keep your distance from me.
+
+[Witness:Fear:Children]
+You scared me. I don't want to talk.
+I saw what happened. I'm too scared.
+Please don't be scary at me.
+I don't want to talk right now. I'm scared.
+You're scary. I'm going to be quiet now.
+I saw it. Can you be nice, please?
+
+[Memory:Greet:SawViolence]
+I remember the violence I saw from you.
+I once saw you hurt someone. I haven't forgotten.
+I've seen your temper. I remember it.
+I remember what I saw you do.
+I saw your cruelty once. It stays with me.
+
+[Memory:Greet:SawViolence:Angry]
+I remember the violence I saw from you. Keep it away from me.
+I saw you hurt someone once. I haven't forgotten.
+I've seen your temper. Don't show it to me.
+
+[Memory:Greet:SawViolence:Neutral]
+I remember what I saw you do.
+I once saw you hurt someone.
+I've seen your temper.
+
+[Memory:Greet:SawViolence:Happy]
+I remember what I saw you do once. Still, here we are.
+I've seen your temper. I'll hope it stays away.
+I once saw you hurt someone. I'm trying to think better of you.
+
+[Memory:Greet:SawViolence:Recent]
+I saw what you did the other day.
+Only days ago I saw your temper.
+I saw you hurt someone the other day.
+
+[Memory:Greet:SawViolence:Recent:Angry]
+I saw what you did the other day. Keep clear of me.
+Only days ago I saw you hurt someone.
+The other day I saw your temper. I remember.
+
+[Memory:Greet:SawViolence:Recent:Neutral]
+I saw what you did the other day.
+The other day, I saw your temper.
+Only days ago I saw you hurt someone.
+
+[Memory:Greet:SawViolence:Recent:Happy]
+I saw what you did the other day. I'm trying not to hold it against you.
+The other day I saw your temper. Let's hope that's the last of it.
+Only days ago I saw you hurt someone. Still, I'll be friendly.
+
+[Memory:Greet:SawViolence:Earlier]
+A while back, I saw you hurt someone.
+I remember what I saw you do a while ago.
+Some time ago I saw your temper. I haven't forgotten.
+
+[Memory:Greet:SawViolence:Earlier:Angry]
+A while back I saw you hurt someone. I still remember it.
+Some time ago I saw what you're capable of.
+I saw your temper a while back. It still sits badly with me.
+
+[Memory:Greet:SawViolence:Earlier:Neutral]
+A while back, I saw you hurt someone.
+Some time ago I saw your temper.
+I remember what I saw you do, a while back.
+
+[Memory:Greet:SawViolence:Earlier:Happy]
+A while back I saw your temper. I've mostly put it behind me.
+Some time ago I saw you hurt someone. Still, people change.
+I remember what I saw, a while ago. I'm willing to forget it.
+
+[Memory:Greet:SawViolence:Long]
+Years ago, I saw you hurt someone.
+I remember what I saw you do, long ago.
+Long ago I saw your temper. It stayed with me.
+
+[Memory:Greet:SawViolence:Long:Angry]
+Years ago I saw you hurt someone. I've never forgotten.
+Long ago I saw what you're capable of. I still remember.
+Years back I saw your temper. Some things don't fade.
+
+[Memory:Greet:SawViolence:Long:Neutral]
+Years ago, I saw you hurt someone.
+Long ago I saw your temper.
+I remember what I saw you do, years back.
+
+[Memory:Greet:SawViolence:Long:Happy]
+Years ago I saw your temper. Feels like another life.
+Long ago I saw you hurt someone. We've all grown since.
+Years back I saw what you did. I can let it go now.
+
+[Memory:Greet:SawViolence:Forgiven]
+I once saw your temper. You've shown me better since.
+I remember the violence I saw. I also remember how you've changed.
+I saw you hurt someone once. That's behind us now.
+You've made me think better of you, since that day.
+
+[Memory:Greet:SawViolence:Forgiven:Angry]
+I saw your temper once. You've made up for it. Don't spoil it.
+I've put what I saw behind me. Mostly.
+I remember what I saw. I've let it go. Don't make me regret it.
+
+[Memory:Greet:SawViolence:Forgiven:Neutral]
+I saw your temper once. That's behind us now.
+I remember what I saw. You've done better since.
+We're past that, I think.
+
+[Memory:Greet:SawViolence:Forgiven:Happy]
+I once saw your temper, and you've more than made up for it!
+That old business? Behind us!
+I remember what I saw. I like who you've been since.
+
+[Memory:Greet:SawKindness]
+I remember the kindness I saw from you.
+I once saw you do a good thing. I haven't forgotten.
+I've seen your generous side. I remember it.
+I remember what I saw you do. It was kind.
+I saw your kindness once. It stays with me.
+
+[Memory:Greet:SawKindness:Angry]
+I remember a kindness I saw from you. That counts for something today.
+I'm in no mood, but I remember your generosity.
+I once saw you do a good thing. I'll grant you that.
+
+[Memory:Greet:SawKindness:Neutral]
+I remember the kindness I saw from you.
+I once saw you do a good thing.
+I've seen your generous side.
+
+[Memory:Greet:SawKindness:Happy]
+I remember the kindness I saw from you! It's good to see you.
+I once saw you do a good thing. You're welcome here.
+I've seen your generous side! I remember it well.
+
+[Memory:Greet:SawKindness:Recent]
+I saw your generosity the other day.
+Only days ago I saw you do a good thing.
+I saw your kindness the other day.
+
+[Memory:Greet:SawKindness:Recent:Angry]
+I saw your kindness the other day. That's the only reason I'm talking.
+Only days ago I saw you do a good thing. I'll remember it.
+The other day I saw your generosity. Fine.
+
+[Memory:Greet:SawKindness:Recent:Neutral]
+I saw your generosity the other day.
+The other day, I saw your kindness.
+Only days ago I saw you do a good thing.
+
+[Memory:Greet:SawKindness:Recent:Happy]
+I saw your generosity the other day! Good to see you again!
+The other day I saw your kindness. You made my day.
+Only days ago I saw you do a good thing! Welcome!
+
+[Memory:Greet:SawKindness:Earlier]
+A while back, I saw you do a good thing.
+I remember your kindness from a while ago.
+Some time ago I saw your generosity. I haven't forgotten.
+
+[Memory:Greet:SawKindness:Earlier:Angry]
+A while back I saw your kindness. I'll remember that.
+Some time ago I saw you do a good thing. It counts.
+I saw your generosity a while back. That earns you a word.
+
+[Memory:Greet:SawKindness:Earlier:Neutral]
+A while back, I saw you do a good thing.
+Some time ago I saw your generosity.
+I remember your kindness, a while back.
+
+[Memory:Greet:SawKindness:Earlier:Happy]
+A while back I saw your kindness. It still warms me.
+Some time ago I saw your generosity. Lovely to see you.
+I remember what you did, a while ago. Such a good thing.
+
+[Memory:Greet:SawKindness:Long]
+Years ago, I saw you do a good thing.
+I remember your kindness from long ago.
+Long ago I saw your generosity. It stayed with me.
+
+[Memory:Greet:SawKindness:Long:Angry]
+Years ago I saw your kindness. That still counts.
+Long ago I saw you do a good thing. I remember.
+Years back I saw your generosity. Some things don't fade.
+
+[Memory:Greet:SawKindness:Long:Neutral]
+Years ago, I saw you do a good thing.
+Long ago I saw your generosity.
+I remember your kindness, years back.
+
+[Memory:Greet:SawKindness:Long:Happy]
+Years ago I saw your kindness! I've never forgotten.
+Long ago I saw your generosity. It's good to see you again.
+Years back I saw you do a good thing. I still smile about it.
+
+[Memory:Greet:SawViolence:Children]
+I remember when you were scary.
+I saw you be mean once. I remember.
+You scared me before. Please be nice.
+I saw what you did that time. I didn't like it.
+
+[Memory:Greet:SawKindness:Children]
+I remember you! You were kind!
+I saw you do something nice once!
+You're the nice one! I remember!
+I saw you be really kind. I remember.
+
+[Memory:Greet:SawViolence:Arch:Innocent]
+I still think about what I saw you do. It made me sad.
+I remember seeing you hurt someone. I hope you're kinder now.
+I saw something cruel from you once. I'm trying to forget it.
+I remember that day. I didn't know people could be like that.
+
+[Memory:Greet:SawKindness:Arch:Innocent]
+I remember the kind thing you did! It made me so happy.
+I saw your good heart once. I knew you were nice.
+I still smile about what I saw you do.
+You did something lovely once. I remember.
+
+[Memory:Greet:SawViolence:Arch:Everyman]
+I remember what I saw from you. Not forgotten, friend.
+Folk don't forget a temper like the one I saw.
+I saw you hurt someone once. Just so you know.
+I remember that bit of trouble you caused.
+
+[Memory:Greet:SawKindness:Arch:Everyman]
+I remember that good turn I saw you do. Decent of you.
+I saw you do right by folk once. I remember.
+You did a good thing once. I saw it.
+Good to see you. I remember what you did.
+
+[Memory:Greet:SawViolence:Arch:Hero]
+I remember what I saw you do. I'm still watching.
+I saw your cruelty once. Prove me wrong.
+I haven't forgotten the violence I saw from you.
+I saw you hurt someone once. Don't let it happen again.
+
+[Memory:Greet:SawKindness:Arch:Hero]
+I remember a good deed I saw from you. Well done.
+I saw your courage and kindness once. I remember.
+You did right once, in front of me. I honour that.
+I remember what I saw you do. Good.
+
+[Memory:Greet:SawViolence:Arch:Outlaw]
+I remember your little show of temper. Ha.
+I saw what you can do. I've kept it in mind.
+You hurt someone once. I saw. I notice things.
+Saw your fists fly once. I remember.
+
+[Memory:Greet:SawKindness:Arch:Outlaw]
+I saw you go soft once. Generous, eh?
+I remember that kind thing you did. Didn't expect it.
+You gave something away once. I saw. Odd, but fine.
+I remember your good deed. Won't tell anyone.
+
+[Memory:Greet:SawViolence:Arch:Explorer]
+I've seen a lot in my travels. I still remember what I saw you do.
+I saw your temper once. It stuck with me.
+I remember the trouble I saw from you.
+Of everything I've seen, I remember what you did.
+
+[Memory:Greet:SawKindness:Arch:Explorer]
+I remember the kindness I saw from you. A good tale to tell.
+I saw you do a good thing once. I tell people about it.
+Of all I've seen, your kindness stood out.
+I remember what you did. Good.
+
+[Memory:Greet:SawViolence:Arch:Creator]
+I remember what I saw you do. It was ugly.
+I saw your cruelty once. I still see it, sometimes.
+I can't unsee what you did.
+I remember your temper. It spoiled a lovely day.
+
+[Memory:Greet:SawKindness:Arch:Creator]
+I remember the kindness I saw from you. It inspired me.
+I saw you do a beautiful thing once.
+Your generosity stayed with me.
+I remember what you did. Lovely.
+
+[Memory:Greet:SawViolence:Arch:Ruler]
+I remember what I saw you do. It was noted.
+I saw your temper once. I keep record of such things.
+Your conduct that day was not forgotten.
+I saw violence from you once. Do not repeat it.
+
+[Memory:Greet:SawKindness:Arch:Ruler]
+I remember the kindness I saw from you. It was noted.
+Your generosity did not go unseen.
+I saw you conduct yourself well. I remember.
+I remember what you did. Commendable.
+
+[Memory:Greet:SawViolence:Arch:Magician]
+I remember what I saw you do. Curious, and troubling.
+I saw your temper once. Such things leave a mark.
+Your violence left an impression. I recall it.
+I remember that day. I've thought on it since.
+
+[Memory:Greet:SawKindness:Arch:Magician]
+I remember your kindness. Rare, and interesting.
+I saw you do a good thing once. It left an impression.
+Your generosity lingers in my mind.
+I recall what you did. Good.
+
+[Memory:Greet:SawViolence:Arch:Lover]
+I remember seeing you hurt someone. It broke my heart a little.
+I saw your cruel side once. I wish I hadn't.
+I still think about what I saw you do.
+I remember your temper. I'd hoped you were softer.
+
+[Memory:Greet:SawKindness:Arch:Lover]
+I remember the sweet thing I saw you do.
+I saw your kind heart once. I liked you more for it.
+Your generosity made me warm all over.
+I remember what you did. Sweet.
+
+[Memory:Greet:SawViolence:Arch:Caregiver]
+I remember seeing you hurt someone. I hope you've changed.
+I saw your temper once. It worried me.
+I still think of the one you hurt.
+I remember what I saw. Please be gentler.
+
+[Memory:Greet:SawKindness:Arch:Caregiver]
+I remember your kindness. Bless you for it.
+I saw you help once. I've thought well of you since.
+Your generosity warmed my heart.
+I remember what you did. Thank you.
+
+[Memory:Greet:SawViolence:Arch:Jester]
+I remember your little performance. Not a comedy.
+I saw your temper once. No one laughed.
+I remember what you did. Bad show.
+I saw you hurt someone once. Worst act in town.
+
+[Memory:Greet:SawKindness:Arch:Jester]
+I remember your good deed. Applause!
+I saw you do something kind once. A crowd pleaser.
+Your generosity got my cheers.
+I remember what you did. Bravo.
+
+[Memory:Greet:SawViolence:Arch:Sage]
+I remember what I saw you do. It was unwise.
+I saw your temper once. I've reflected on it.
+Your violence taught me something about you.
+I remember that day. A poor choice.
+
+[Memory:Greet:SawKindness:Arch:Sage]
+I remember your kindness. A wise act.
+I saw you do a good thing once. I've reflected on it.
+Your generosity taught me something about you.
+I remember what you did. Good.
+

@@ -28,39 +28,7 @@ namespace ConversationMode
         public static bool IntelligenceGate = true;   // Immersive > IntelligenceGate
         public static bool RaceAffinity = true;       // Immersive > RaceAffinity (v0.23.1)
 
-        // v0.23.2 (user, lore): ONE tunable table. Each row: player race, NPC race ("*" = any other race),
-        // Spot = bonus to the race glance, Read = bonus to the other glance checks (guild, nobility, mood, secrets),
-        // Both = row also applies the other way round, Smart = scaled by the player's Intelligence (kinship and
-        // feuds need a mind to know them; prejudice works on anyone).
-        struct Rel { public string me, npc; public int spot, read; public bool both, smart; public string why; }
-        static Rel R(string me, string npc, int spot, int read, bool both, bool smart, string why)
-        { return new Rel { me = me, npc = npc, spot = spot, read = read, both = both, smart = smart, why = why }; }
-
         public const int SameRace = 15;   // spot and read, Smart
-        static readonly Rel[] Relations =
-        {
-            // Daggerfall-era views of a race, held by everyone else
-            R("*", "Orc", 10, -5, false, false, "Orcs are seen as beasts: everyone notices one, nobody looks past the monster"),
-            R("*", "Wood Elf", 5, 5, false, false, "Bosmer are taken for wildlings and bandits: watched closely"),
-            // Old feuds: hatred keeps a sharp eye on the other side
-            R("Dark Elf", "Argonian", 10, 10, true, true, "Dunmer slavery and raids"),
-            R("Dark Elf", "Nord", 10, 10, true, true, "Skyrim and Morrowind wars"),
-            R("Orc", "Breton", 10, 10, true, true, "Orsinium sacked by the Bretons"),
-            R("Orc", "Redguard", 10, 10, true, true, "Redguards joined the siege of Orsinium"),
-            R("Wood Elf", "Khajiit", 10, 10, true, true, "Valenwood and Elsweyr border wars"),
-            R("Redguard", "Breton", 5, 5, true, true, "Iliac Bay rivalry"),
-            R("Redguard", "Imperial", 5, 5, true, true, "conquest of Hammerfell"),
-            R("Nord", "High Elf", 5, 5, true, true, "Atmoran wars against the elves"),
-            R("Wood Elf", "High Elf", 5, 5, true, true, "Bosmer resentment of Altmer rule"),
-            // Kinship and familiarity
-            R("Breton", "High Elf", 5, 5, true, true, "elven blood"),
-            R("Nord", "Imperial", 5, 5, true, true, "shared legions"),
-            // Disdain: looking down on someone means not really looking (one way)
-            R("High Elf", "Khajiit", 0, -5, false, false, "Altmer disdain"),
-            R("High Elf", "Argonian", 0, -5, false, false, "Altmer disdain"),
-            R("High Elf", "Orc", 0, -5, false, false, "Altmer disdain"),
-        };
-
         // ---- v0.23.3 SOCIAL DESIGN RULES (HANDOFF.md "Social design rules"). One tunable block. ----
         // Personality = how you come across and how well you read people. Intelligence = what you know.
         // Social reads (race, mood, lies, bearing, a fighter's stance) lead with Personality; knowledge reads
@@ -122,14 +90,6 @@ namespace ConversationMode
             if (Eq(me, npcRace))
             {
                 sb.Append("same race x" + k.ToString("0.#"));
-            }
-            foreach (Rel r in Relations)
-            {
-                bool hit = (Eq(r.me, me) || (r.me == "*" && !Eq(me, r.npc))) && Eq(r.npc, npcRace);
-                if (!hit && r.both) hit = Eq(r.npc, me) && Eq(r.me, npcRace);
-                if (!hit) continue;
-                if (sb.Length > 0) sb.Append("; ");
-                sb.Append(r.why + (r.smart && k != 1f ? " x" + k.ToString("0.#") : ""));
             }
             // v0.42.4: Web.txt [Sum:RaceSpot] / [Sum:RaceRead] (Race:<player> & NpcRace:<npc> rows; Smart = the
             // Intelligence scale for kinship and feuds; SameRace = 1 for the same race).

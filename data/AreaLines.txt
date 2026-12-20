@@ -1,0 +1,2433 @@
+# AreaLines.txt - area opinion (CM system 9). NPC writer 2, 2026-12-20.
+# GOSSIP = what this town says lately: [Area:Gossip:<Mood>:<Part>:<Act>] then [Area:Gossip:<Mood>:<Part>].
+#   Acts Brawl|Threat|Bribe|Leering|Rude|Trouble (Hostile/Wary only), Generous (Warm/Celebrated only).
+# REPUTATION = what reached the region: [Area:Rep:<Mood>:<Part>:<Tag>] then [Area:Rep:<Mood>:<Part>].
+#   Tags Brawler|Bully|Menace|Briber|Peeper|Creep (Hostile/Wary), Generous (Warm/Celebrated). Liar/Reliable/Charmer/Coward not written (nothing feeds them).
+# Moods Hostile|Wary|Warm|Celebrated (Neutral never speaks). Parts: Greet = replaces the greeting, Idle = player silent, never ends the talk.
+# Variants sit on the plain Part keys. Arch on all 16, Children (gentle) on all 16, other web tags on the Greet keys.
+# Never claims the NPC saw it, no details, no times. No tone variants.
+
+[Area:Gossip:Hostile:Greet]
+People here have been talking about you. None of it good.
+Word around town is that you're trouble. I've heard enough.
+You. Folk here say nothing kind about you.
+I've heard what people here say about you. I don't like it.
+Everyone in town seems to have a bad word for you.
+Talk around here says you're no good. I believe it.
+Half the town is grumbling about you. What do you want?
+People here are saying ugly things about you. Make it quick.
+
+[Area:Gossip:Wary:Greet]
+People here have been saying things about you.
+Word around town isn't kind to you.
+I've heard some talk about you. I'll be careful.
+Folk around here are wary of you, you know.
+There's some grumbling in town about you.
+Talk here says I should watch myself with you.
+I've heard a few things about you. Not the good sort.
+People here are muttering about you. Well?
+
+[Area:Gossip:Warm:Greet]
+People here have been saying nice things about you.
+Word around town is you're good folk.
+I've heard kind talk about you. Hello.
+Folk around here speak well of you.
+There's good talk in town about you, you know.
+People here seem fond of you. I can see why.
+I've heard pleasant things about you. Welcome.
+Talk around town has been kind to you.
+
+[Area:Gossip:Celebrated:Greet]
+Everyone in town is talking about you! All good things!
+Word around here is you're the best of folk. Hello!
+You! People can't stop speaking well of you!
+The whole town is singing your praises, you know.
+I've heard nothing but wonderful things about you!
+People here adore you. It's an honour.
+Folk around town say you're a blessing. Welcome!
+You're the talk of the town, and all of it kind!
+
+[Area:Gossip:Hostile:Idle]
+Nothing to say? People here have plenty to say about you.
+Quiet now. The town isn't, when it comes to you.
+Silent, are you? Folk here aren't.
+You know what people here call you? I won't repeat it.
+Go on, stay quiet. The town talks enough for both of us.
+I keep hearing your name in angry voices.
+Hm. Everyone has a complaint about you, it seems.
+Say something, or I'll start repeating what the town says.
+
+[Area:Gossip:Wary:Idle]
+Quiet, aren't you? People here say otherwise.
+The town has a few words for you, you know.
+I've heard things. I'm still deciding what to believe.
+You're quieter than the talk around town made you sound.
+Folk here keep their distance from you. I'm trying not to.
+Hm. People here do mutter about you.
+I'm wondering how much of the town's talk is true.
+Not much to say? The town has a bit.
+
+[Area:Gossip:Warm:Idle]
+Quiet, are you? People here say you're good company.
+You know the town speaks well of you?
+I heard kind things about you. Take your time.
+No rush. Folk around here like you.
+Hm. You're quieter than I expected from the talk.
+People here have nice things to say about you.
+Take all the time you like. I've heard good of you.
+I'm glad to finally meet you. Folk speak fondly of you.
+
+[Area:Gossip:Celebrated:Idle]
+Take your time! Everyone here would wait for you.
+Sorry, I'm a little starstruck. The whole town talks of you.
+Quiet, even? People say you're modest too.
+I can't believe I'm talking with you. Everyone loves you here.
+No hurry. I'll tell everyone we spoke!
+You know half the town would trade places with me right now?
+Hm. Even your silence is the talk of the town.
+Whatever you need. People here think the world of you.
+
+[Area:Gossip:Hostile:Greet:Brawl]
+Word around town is you throw your fists at people. Keep them down.
+People here say you're quick to hit. Don't try it with me.
+You're the one the town says can't keep their hands to themselves.
+I've heard you brawl with folk. Stay back.
+Everyone here is talking about your fists. Keep them still.
+
+[Area:Gossip:Wary:Greet:Brawl]
+People here say you're handy with your fists.
+Word is you've been hitting folk. I'll keep my distance.
+I've heard you get violent. Easy, now.
+Talk around town says you lash out.
+Folk here say you strike people. I hope it's not true.
+
+[Area:Gossip:Hostile:Greet:Threat]
+Word around town is you bully people. Not me.
+People here say you go about threatening folk.
+You're the one the town says leans on people.
+I've heard your threats are the talk of the town.
+Everyone here says you push people around. Try it and see.
+
+[Area:Gossip:Wary:Greet:Threat]
+People here say you threaten folk.
+Word is you lean on people. I'll be careful.
+I've heard you can be menacing.
+Talk around town says you bully folk.
+Folk here say you've a threatening way about you.
+
+[Area:Gossip:Hostile:Greet:Bribe]
+Word around town is your coin buys what it shouldn't.
+People here say you grease palms. Not mine.
+You're the one the town says bribes their way through.
+I've heard you pay people off. Disgusting.
+Everyone here says your purse does your talking. Not with me.
+
+[Area:Gossip:Wary:Greet:Bribe]
+People here say you pay people off.
+Word is you buy your way around.
+I've heard you slip coin into the wrong hands.
+Talk around town says you bribe folk.
+Folk here say your purse opens doors it shouldn't.
+
+[Area:Gossip:Hostile:Greet:Leering]
+Word around town is your eyes wander where they shouldn't. Keep them up.
+People here say you stare at folk like meat.
+You're the one the town warns about. Eyes up.
+I've heard you crowd and gawk at people. Back off.
+Everyone here says you leer. Don't you dare.
+
+[Area:Gossip:Wary:Greet:Leering]
+People here say you stare at folk.
+Word is your eyes wander. Keep them on my face.
+I've heard you crowd people. Give me some room.
+Talk around town says you gawk.
+Folk here say you look where you shouldn't.
+
+[Area:Gossip:Hostile:Greet:Rude]
+Word around town is you're rude to everyone. Prove it isn't so.
+People here say you brush folk off. Why should I talk to you?
+You're the one the town says can't spare a kind word.
+I've heard you treat people like dirt.
+Everyone here says you're short with them.
+
+[Area:Gossip:Wary:Greet:Rude]
+People here say you brush folk off.
+Word is you're short with people.
+I've heard you can be rude.
+Talk around town says you're unfriendly.
+Folk here say you've no time for anyone.
+
+[Area:Gossip:Hostile:Greet:Trouble]
+Word around town is you're nothing but trouble.
+People here say trouble follows you everywhere.
+You're the one the town keeps complaining about.
+I've heard you've been a nuisance to half the town.
+Everyone here says you cause problems. Not with me.
+
+[Area:Gossip:Wary:Greet:Trouble]
+People here say you've been in some trouble.
+Word is you've stirred things up.
+I've heard you've caused a bit of bother.
+Talk around town says trouble isn't far from you.
+Folk here say you've had a run of trouble.
+
+[Area:Gossip:Warm:Greet:Generous]
+Word around town is you're generous. Hello!
+People here say you've an open hand.
+I've heard you give freely. That's rare.
+Talk around town says you're kind with your purse.
+Folk here say you're good to people.
+
+[Area:Gossip:Celebrated:Greet:Generous]
+Everyone in town is talking about your generosity!
+People here say you're the kindest soul around!
+You're the generous one! The whole town knows!
+I've heard nothing but praise for your open hand!
+Folk here call you a blessing. Welcome!
+
+[Area:Gossip:Hostile:Idle:Brawl]
+Not hitting anyone right now? The town says you usually are.
+Quiet hands for once. People say they're not.
+Keep those fists where I can see them. The town warned me.
+People here say you settle things with blows. Not here.
+Say something. Better than swinging, which is what I hear you do.
+
+[Area:Gossip:Wary:Idle:Brawl]
+The town says you're quick with your fists. I'm watching them.
+Quiet, aren't you? People say you're louder with your hands.
+Folk here say you fight. I hope that's just talk.
+I keep glancing at your hands. People talk, you see.
+Easy. I've heard about your temper.
+
+[Area:Gossip:Hostile:Idle:Threat]
+Thinking of a threat? The town says you're good at those.
+Silent now. People say you're loud enough when you're bullying.
+Don't bother trying to scare me. I know the talk.
+People here say you push folk around. Not me.
+Go on, say it. I've heard you threaten everyone.
+
+[Area:Gossip:Wary:Idle:Threat]
+Quiet. I'd heard you were more of a talker, with threats.
+The town says you bully folk. Are you deciding whether to?
+Folk here say you lean on people. I'm hoping you won't.
+I'm a bit nervous. People talk about your threats.
+Easy, now. I've heard how you can be.
+
+[Area:Gossip:Hostile:Idle:Bribe]
+Reaching for your purse? The town says that's your way.
+Quiet. Wondering what my price is? There isn't one.
+People here say you buy everyone. Not me.
+Don't bother with coin. I've heard all about it.
+Go on, say something. Or try to pay me to.
+
+[Area:Gossip:Wary:Idle:Bribe]
+The town says your coin does the talking. Not much talking now.
+Quiet. People say you pay your way.
+Folk here say you bribe people. I'd rather you didn't.
+I'm waiting for you to reach for your purse. People talk.
+Hm. Is it true what they say about your coin?
+
+[Area:Gossip:Hostile:Idle:Leering]
+Eyes up. The town warned me about you.
+Don't even think about staring. Everyone says you do.
+People here say you gawk at folk. Don't start with me.
+Say something. Just keep your eyes where they belong.
+I know what the town says about your eyes.
+
+[Area:Gossip:Wary:Idle:Leering]
+Are your eyes wandering? The town says they do.
+Hm. People say you stare. I'd rather you didn't.
+Folk here say you crowd people. Give me some room.
+I'm up here. People told me to say that.
+Quiet. I'm watching where your eyes go. The town warned me.
+
+[Area:Gossip:Hostile:Idle:Rude]
+Not even a rude word? The town says you've plenty.
+Silent. Still ruder than most, I hear.
+People here say you brush everyone off. Go on, then.
+Waiting for the insult I've heard so much about.
+Say something, or prove the town right.
+
+[Area:Gossip:Wary:Idle:Rude]
+Quiet. Better than rude, which is what I've heard.
+The town says you brush folk off. Is that what this is?
+Folk here say you're short with people.
+Hm. I'd heard you were unfriendly.
+Are you ignoring me? People say you do that.
+
+[Area:Gossip:Hostile:Idle:Trouble]
+Nothing to say? The town has a lot to say about your trouble.
+Quiet now. People say you're never quiet for long.
+I'm waiting for the trouble everyone warns about.
+People here say you're a nuisance. Prove them wrong.
+Say something, before you start some trouble.
+
+[Area:Gossip:Wary:Idle:Trouble]
+Quiet. People say trouble is never far from you.
+The town says you stir things up. Not now, I hope.
+Folk here say you've caused some bother.
+Hm. Is all that talk about trouble true?
+I'm hoping for a calm talk. People warned me.
+
+[Area:Gossip:Warm:Idle:Generous]
+Take your time. People say you're generous with it, too.
+Quiet, are you? The town says you give freely.
+Folk here say you're kind with your purse. I like that.
+No rush. I've heard about your open hand.
+You're the generous one people talk about, aren't you?
+
+[Area:Gossip:Celebrated:Idle:Generous]
+Take all the time you need! The town owes you that much.
+Everyone talks about your generosity. I'm honoured.
+Quiet and generous. People say you're modest too!
+Folk here call you a blessing. I'll wait as long as you like.
+I can't wait to tell everyone you spoke with me.
+
+[Area:Rep:Hostile:Greet]
+Your reputation travels, and it's a foul one.
+They say across the region that you're no good.
+I know your sort. The whole region does.
+Folk all over this land speak ill of you. What do you want?
+Your name carries a long way, and none of it good.
+Your reputation got here long before you did.
+Across the region, people curse you. Be quick.
+I've heard of you from far and wide. I want nothing to do with it.
+
+[Area:Rep:Wary:Greet]
+Your reputation's reached even here.
+They say across the region you're one to watch.
+I've heard of you. From all over.
+Folk across this land have mixed words for you. Mostly bad.
+Your name has travelled. I'll be careful.
+Your reputation arrived before you. Hm.
+Across the region, people are wary of you.
+Word of you spreads far. I'll keep my eyes open.
+
+[Area:Rep:Warm:Greet]
+Your reputation travels, and it's a good one.
+They say across the region you're decent.
+I've heard well of you from all over.
+Folk across this land speak kindly of you.
+Your name carries well. Hello.
+Your reputation got here first, and it's a nice one.
+Across the region, people think well of you.
+Word of you is good, far and wide.
+
+[Area:Rep:Celebrated:Greet]
+Your reputation is known across the whole region! It's an honour!
+They say from one end of the land to the other that you're a hero!
+You! Your name is praised everywhere!
+Folk across this land sing your praises!
+Your name carries far, and all of it glowing!
+Your reputation is legendary around here!
+Across the region, people tell tales of you! Welcome!
+I never thought I'd meet you! The whole region knows you!
+
+[Area:Rep:Hostile:Idle]
+Quiet. Your reputation speaks loud enough.
+I've heard of you from all over. Nothing to add?
+Silent? The region isn't, about you.
+Your name's a curse across this land. Say something.
+People far and wide warned me about you.
+Hm. You look just as the stories say.
+Go on. Live up to your reputation, or don't.
+I keep thinking of all I've heard about you, across the region.
+
+[Area:Rep:Wary:Idle]
+Quiet, are you? Your reputation is noisier.
+I've heard of you from far off. Still deciding what to think.
+You're not quite what the stories across the land made you sound like.
+Hm. Your name gets around.
+I'm trying to match you to what I've heard across the region.
+Folk all over talk of you. I'm keeping an open mind. Mostly.
+Not much to say? The region says a fair bit.
+I keep wondering which of the tales are true.
+
+[Area:Rep:Warm:Idle]
+Take your time. Your reputation's a fine one.
+Quiet, are you? People all over speak well of you.
+No rush. I've heard good of you, far and wide.
+Hm. You're quieter than the tales suggested.
+Folk across the region think well of you. Take your time.
+I'm glad to meet you. Your name carries well.
+Whatever you need. Your reputation's earned you that.
+No hurry. People from all over like you.
+
+[Area:Rep:Celebrated:Idle]
+Take your time! The whole region would wait for you.
+I'm sorry, I'm a little starstruck.
+Your reputation is even grander up close.
+Quiet and modest too. Just as the tales say!
+Folk will never believe I spoke with you.
+Whatever you need. Your name is praised everywhere.
+No hurry! I'm honoured just to stand here.
+People from all over talk of you. And here you are!
+
+[Area:Rep:Hostile:Greet:Brawler]
+Your reputation as a brawler reached here long ago.
+They say across the region you fight anyone. Not me.
+You're the brawler folk talk of everywhere. Keep your fists down.
+Your name is known far and wide for violence.
+Across the land, they say you hit first. Back off.
+
+[Area:Rep:Wary:Greet:Brawler]
+Your reputation as a fighter got here first.
+They say across the region you're quick with your fists.
+I've heard you're a brawler. Easy, now.
+Folk all over say you like a scrap.
+Your name travels, and so do the tales of your fists.
+
+[Area:Rep:Hostile:Greet:Bully]
+Your reputation as a bully is known everywhere.
+They say across the region you push the weak around.
+You're the bully folk speak of far and wide. Not with me.
+Your name means cruelty across this land.
+Across the land, they say you prey on people. Get away.
+
+[Area:Rep:Wary:Greet:Bully]
+Your reputation for bullying got here first.
+They say across the region you lean on people.
+I've heard you're a bully. I'll watch myself.
+Folk all over say you throw your weight around.
+Your name travels with tales of bullying.
+
+[Area:Rep:Hostile:Greet:Menace]
+Your reputation as a menace is known everywhere.
+They say across the region you're dangerous. Stay back.
+You're the menace people speak of far and wide.
+Your name strikes fear across this land. Not in me.
+Across the land, people lock their doors when your name comes up.
+
+[Area:Rep:Wary:Greet:Menace]
+Your reputation as dangerous got here first.
+They say across the region you're one to fear.
+I've heard you're a menace. I'll be careful.
+Folk all over say you're trouble of the worst kind.
+Your name travels, and people step aside for it.
+
+[Area:Rep:Hostile:Greet:Briber]
+Your reputation for buying people is known everywhere.
+They say across the region every official is in your pocket. Not me.
+You're the briber folk speak of far and wide.
+Your name stinks of coin and corruption across this land.
+Across the land, they say you buy what you can't earn.
+
+[Area:Rep:Wary:Greet:Briber]
+Your reputation for bribes got here first.
+They say across the region you pay your way through.
+I've heard you buy people. Keep your coin.
+Folk all over say you grease palms.
+Your name travels with the clink of bribes.
+
+[Area:Rep:Hostile:Greet:Peeper]
+Your reputation as a peeper is known everywhere. Eyes up.
+They say across the region you stare at bodies. Disgusting.
+You're the gawker folk warn of far and wide.
+Your name means wandering eyes across this land. Not on me.
+Across the land, people cover up when you pass. I've heard.
+
+[Area:Rep:Wary:Greet:Peeper]
+Your reputation for staring got here first.
+They say across the region your eyes wander.
+I've heard you're a gawker. Keep your eyes up.
+Folk all over say you look where you shouldn't.
+Your name travels with tales of staring.
+
+[Area:Rep:Hostile:Greet:Creep]
+Your reputation as a creep is known everywhere. Back off.
+They say across the region you crowd people. Not me.
+You're the creep folk warn of far and wide.
+Your name makes people shudder across this land.
+Across the land, they say you get too close. Keep your distance.
+
+[Area:Rep:Wary:Greet:Creep]
+Your reputation for crowding people got here first.
+They say across the region you get too close. Give me room.
+I've heard you're a creep. I'll keep my distance.
+Folk all over say you make people uneasy.
+Your name travels, and people step back from it.
+
+[Area:Rep:Warm:Greet:Generous]
+Your reputation for generosity got here first. Hello!
+They say across the region you've an open hand.
+I've heard you give freely, from all over.
+Folk across this land speak of your kindness.
+Your name travels with tales of generosity.
+
+[Area:Rep:Celebrated:Greet:Generous]
+Your generosity is famous across the whole region!
+They say from one end of the land to the other that you're the kindest soul!
+You! Your open hand is legendary!
+Folk all over bless your name!
+Across the land, they tell of your kindness. It's an honour!
+
+[Area:Rep:Hostile:Idle:Brawler]
+Thinking of starting a fight? Your reputation says so.
+Keep your fists still. I know what you're known for.
+Quiet hands. Not what the region says of them.
+Go on, say something. Better than the brawling you're known for.
+I've heard of you across the land. Stay back.
+
+[Area:Rep:Wary:Idle:Brawler]
+I keep watching your hands. Your reputation, you see.
+Quiet. The tales say you're louder with your fists.
+Folk all over say you fight. I hope not here.
+Easy. I know what you're known for.
+Hm. You don't look like the brawler they describe. Quite.
+
+[Area:Rep:Hostile:Idle:Bully]
+Deciding who to push around? Your reputation says so.
+I won't be bullied. I know what you're known for.
+Silent now. Not what the region says of you.
+Go on, try to frighten me. Everyone knows that's your way.
+People all over warned me about you.
+
+[Area:Rep:Wary:Idle:Bully]
+Quiet. I'd heard you were louder with the weak.
+Your reputation as a bully makes me nervous.
+Folk all over say you lean on people. Please don't.
+Easy, now. I know your name.
+Hm. Is it true what they say across the region?
+
+[Area:Rep:Hostile:Idle:Menace]
+Silent. Somehow more frightening, given your reputation.
+I know what you're known for. Keep away.
+Go on. Prove the whole region right.
+Your name alone makes people nervous. Not me. Much.
+I'm not afraid of your reputation. Say something.
+
+[Area:Rep:Wary:Idle:Menace]
+Quiet. Your reputation makes that unsettling.
+I'm trying not to be nervous. You're known everywhere.
+Folk all over say you're dangerous.
+Hm. Are the tales true?
+Easy. I've heard what you're capable of.
+
+[Area:Rep:Hostile:Idle:Briber]
+Wondering what I cost? Nothing. Your reputation won't help.
+Keep your purse shut. I know what you're known for.
+Go on, try buying me. The whole region knows you would.
+Silent? Your coin usually speaks for you, they say.
+People all over know you buy your friends.
+
+[Area:Rep:Wary:Idle:Briber]
+Quiet. Waiting for your purse to open, are you?
+Your reputation for bribes makes me careful.
+Folk all over say you pay your way.
+Hm. Is it true what they say about your coin?
+I'd rather talk than be paid. Just so you know.
+
+[Area:Rep:Hostile:Idle:Peeper]
+Eyes up. I know your reputation.
+Don't you dare stare. Everyone across the region warned me.
+Silent, are you? The tales say your eyes do the talking.
+I know what you're known for. Keep your eyes up.
+Say something. And keep your eyes to yourself.
+
+[Area:Rep:Wary:Idle:Peeper]
+Are your eyes wandering? The tales say they do.
+Hm. Your reputation for staring makes me uneasy.
+Folk all over say you gawk. Please don't.
+I'm up here. Your reputation, you know.
+Quiet. I'm keeping an eye on your eyes.
+
+[Area:Rep:Hostile:Idle:Creep]
+Keep your distance. Your reputation warned me.
+Back off. Everyone across the region knows about you.
+Silent, are you? Just stay where you are.
+I know what you're known for. Keep your distance.
+Say something, from a good distance.
+
+[Area:Rep:Wary:Idle:Creep]
+Don't come any closer. Your reputation, you know.
+Hm. The tales say you crowd people.
+Folk all over say you make people uneasy. I'm uneasy.
+Give me some room, please. I've heard things.
+Quiet. Just keep a little distance, please.
+
+[Area:Rep:Warm:Idle:Generous]
+Take your time. Your generosity is well known.
+Quiet? The region says you're generous and modest.
+No rush. Folk all over speak of your kindness.
+I've heard about your open hand from far off.
+You're the generous one from the tales, aren't you?
+
+[Area:Rep:Celebrated:Idle:Generous]
+Take all the time you need! The whole region owes you.
+Your generosity is legendary. I'm honoured.
+Quiet and generous. Just like the tales!
+Folk all over bless your name. I'll wait as long as you like.
+I'll tell everyone I met the most generous soul in the land!
+
+[Area:Gossip:Hostile:Greet:Arch:Innocent]
+People here say mean things about you. I hope they're wrong.
+Everyone in town seems cross with you. Why?
+
+[Area:Gossip:Wary:Greet:Arch:Innocent]
+I've heard some worrying talk about you. Is it true?
+Folk here say to be careful of you. I don't want to believe it.
+
+[Area:Gossip:Warm:Greet:Arch:Innocent]
+People here say you're kind! Hello!
+I've heard such nice things about you.
+
+[Area:Gossip:Celebrated:Greet:Arch:Innocent]
+Everyone talks about you! I'm so happy to meet you!
+The whole town loves you. Oh, hello!
+
+[Area:Gossip:Hostile:Idle:Arch:Innocent]
+People say awful things about you. I keep hoping they're mistaken.
+Why does everyone here dislike you so?
+
+[Area:Gossip:Wary:Idle:Arch:Innocent]
+I'm trying to see the good in you, whatever folk say.
+The talk around town scares me a little.
+
+[Area:Gossip:Warm:Idle:Arch:Innocent]
+Take your time. Everyone says you're lovely.
+I like you already. People say such nice things.
+
+[Area:Gossip:Celebrated:Idle:Arch:Innocent]
+I can't stop smiling. Everyone loves you!
+Is it true, all the wonderful things people say?
+
+[Area:Rep:Hostile:Greet:Arch:Innocent]
+Your reputation is so dark. I hope it's not all true.
+They say terrible things about you everywhere.
+
+[Area:Rep:Wary:Greet:Arch:Innocent]
+I've heard of you from far away. Some of it frightened me.
+Your name travels. I hope you're nicer than the stories.
+
+[Area:Rep:Warm:Greet:Arch:Innocent]
+I've heard good things about you from all over!
+Your reputation is so lovely.
+
+[Area:Rep:Celebrated:Greet:Arch:Innocent]
+You're the one from all the stories! Oh, hello!
+Everyone everywhere loves you!
+
+[Area:Rep:Hostile:Idle:Arch:Innocent]
+Are you really as bad as they say?
+I don't want to believe the stories about you.
+
+[Area:Rep:Wary:Idle:Arch:Innocent]
+I keep wondering which stories are true.
+You don't seem like the stories. Not quite.
+
+[Area:Rep:Warm:Idle:Arch:Innocent]
+The stories about you are kind. I'm glad.
+Take your time. I've heard you're good.
+
+[Area:Rep:Celebrated:Idle:Arch:Innocent]
+I'm meeting someone from the stories!
+I never thought I'd meet you!
+
+[Area:Gossip:Hostile:Greet:Arch:Everyman]
+Folk round here have it in for you, friend.
+Can't say the town likes you much.
+
+[Area:Gossip:Wary:Greet:Arch:Everyman]
+Bit of talk about you going round.
+Folk are a little wary of you, that's all.
+
+[Area:Gossip:Warm:Greet:Arch:Everyman]
+Folk round here like you. Good to meet you.
+Heard decent things about you.
+
+[Area:Gossip:Celebrated:Greet:Arch:Everyman]
+You're well liked round here, friend!
+Everyone's talking you up. Good on you.
+
+[Area:Gossip:Hostile:Idle:Arch:Everyman]
+Can't say I'm keen, with all the talk.
+Folk don't stop grumbling about you.
+
+[Area:Gossip:Wary:Idle:Arch:Everyman]
+Just going by what folk say. Nothing personal.
+Hm. Some say you're trouble.
+
+[Area:Gossip:Warm:Idle:Arch:Everyman]
+No rush, friend. Folk like you.
+Take your time. Heard good things.
+
+[Area:Gossip:Celebrated:Idle:Arch:Everyman]
+Never met someone so well liked.
+Folk would be glad to see us chatting.
+
+[Area:Rep:Hostile:Greet:Arch:Everyman]
+Your name's mud, friend. All over.
+Can't say your reputation does you any favours.
+
+[Area:Rep:Wary:Greet:Arch:Everyman]
+Heard about you from a fair way off.
+Your reputation's mixed, friend. Mostly the bad sort.
+
+[Area:Rep:Warm:Greet:Arch:Everyman]
+Your name's well thought of, friend.
+Heard good of you from all over.
+
+[Area:Rep:Celebrated:Greet:Arch:Everyman]
+You're a proper legend, friend!
+Everyone's heard of you. Good on you.
+
+[Area:Rep:Hostile:Idle:Arch:Everyman]
+Nothing personal. Your reputation's just bad.
+Folk far and wide grumble about you.
+
+[Area:Rep:Wary:Idle:Arch:Everyman]
+Still sizing you up against the stories.
+Hm. Some tales about you are rough.
+
+[Area:Rep:Warm:Idle:Arch:Everyman]
+Take your time, friend. Good name you've got.
+No rush. Folk all over like you.
+
+[Area:Rep:Celebrated:Idle:Arch:Everyman]
+Wait till I tell folk I met you.
+Honour to meet you, honestly.
+
+[Area:Gossip:Hostile:Greet:Arch:Hero]
+The town speaks against you. Prove them wrong, or stay away.
+I've heard what people here say. I'm watching you.
+
+[Area:Gossip:Wary:Greet:Arch:Hero]
+There's talk about you. I'll judge for myself.
+People here doubt you. Earn their trust.
+
+[Area:Gossip:Warm:Greet:Arch:Hero]
+People here speak well of you. Good.
+I've heard you do right by folk.
+
+[Area:Gossip:Celebrated:Greet:Arch:Hero]
+The whole town praises you. Well earned, I'd wager.
+Everyone here speaks of you with honour.
+
+[Area:Gossip:Hostile:Idle:Arch:Hero]
+Say your piece. The town's already said theirs.
+I'll not be swayed by you. I've heard enough.
+
+[Area:Gossip:Wary:Idle:Arch:Hero]
+I'll give you a fair hearing, despite the talk.
+Show me you're better than what they say.
+
+[Area:Gossip:Warm:Idle:Arch:Hero]
+Take your time. I've heard you're worth it.
+Good to meet someone the town respects.
+
+[Area:Gossip:Celebrated:Idle:Arch:Hero]
+It's an honour. Truly.
+Take all the time you need. You've earned it.
+
+[Area:Rep:Hostile:Greet:Arch:Hero]
+Your reputation is a disgrace, across the whole region.
+I know your name. I'll stand against you if I must.
+
+[Area:Rep:Wary:Greet:Arch:Hero]
+Your reputation is uneven. Prove which half is true.
+I've heard of you. I'll keep my guard up.
+
+[Area:Rep:Warm:Greet:Arch:Hero]
+Your name stands for something good. Well met.
+I've heard of your deeds. Well done.
+
+[Area:Rep:Celebrated:Greet:Arch:Hero]
+Your deeds are told everywhere. It's an honour.
+Well met. Your name is known far and wide.
+
+[Area:Rep:Hostile:Idle:Arch:Hero]
+I don't fear your reputation. Speak.
+The tales about you are ugly. Change them.
+
+[Area:Rep:Wary:Idle:Arch:Hero]
+I'm still weighing the tales against you.
+Prove the good half of the stories true.
+
+[Area:Rep:Warm:Idle:Arch:Hero]
+Take your time. Your name has earned it.
+Good to meet you at last.
+
+[Area:Rep:Celebrated:Idle:Arch:Hero]
+To stand beside someone like you. An honour.
+Your deeds inspire people everywhere.
+
+[Area:Gossip:Hostile:Greet:Arch:Outlaw]
+Ha. The town hates you. I almost like that.
+Folk here want you gone. Can't blame them.
+
+[Area:Gossip:Wary:Greet:Arch:Outlaw]
+Bit of talk about you. Could be fun.
+Folk here whisper about you. Interesting.
+
+[Area:Gossip:Warm:Greet:Arch:Outlaw]
+Town likes you. Shame. I'd hoped you were trouble.
+Folk here say you're decent. Boring. But fine.
+
+[Area:Gossip:Celebrated:Greet:Arch:Outlaw]
+Everyone's in love with you. Makes me suspicious.
+Ha. The town's favourite. Let's see.
+
+[Area:Gossip:Hostile:Idle:Arch:Outlaw]
+Go on. Give the town something new to hate.
+Quiet? Disappointing, given the talk.
+
+[Area:Gossip:Wary:Idle:Arch:Outlaw]
+The town's nervous of you. I'm not.
+Hm. All that talk, and you just stand there.
+
+[Area:Gossip:Warm:Idle:Arch:Outlaw]
+The town likes you. I'll try not to hold it against you.
+No hurry. I've heard you're all right.
+
+[Area:Gossip:Celebrated:Idle:Arch:Outlaw]
+Town darling. Ha. Still, take your time.
+I'll admit, I'm curious about the legend.
+
+[Area:Rep:Hostile:Greet:Arch:Outlaw]
+Your reputation's filthy. Respect. Sort of.
+Half the region wants you strung up. Ha.
+
+[Area:Rep:Wary:Greet:Arch:Outlaw]
+Heard of you. Sounds like my kind of trouble.
+Your name gets around. Not always nicely.
+
+[Area:Rep:Warm:Greet:Arch:Outlaw]
+Good reputation. Shame.
+Heard you're one of the good ones. Pity.
+
+[Area:Rep:Celebrated:Greet:Arch:Outlaw]
+The famous one. Ha. Let's see if you live up to it.
+Everyone knows you. Makes me itch.
+
+[Area:Rep:Hostile:Idle:Arch:Outlaw]
+Bad reputation. I've seen worse. Not much worse.
+Go on. Earn the next tale.
+
+[Area:Rep:Wary:Idle:Arch:Outlaw]
+The stories make you sound more fun.
+Hm. Your name's bigger than you look.
+
+[Area:Rep:Warm:Idle:Arch:Outlaw]
+Good name. I'll try not to ruin it for you.
+No rush. I've heard you're all right.
+
+[Area:Rep:Celebrated:Idle:Arch:Outlaw]
+Famous and quiet. Odd combination.
+Fine. You're impressive. Happy?
+
+[Area:Gossip:Hostile:Greet:Arch:Explorer]
+Every town has someone it can't stand. Here, it's you.
+People here have strong words for you.
+
+[Area:Gossip:Wary:Greet:Arch:Explorer]
+Locals are wary of you. I know the feeling.
+The town's been talking. I'd like to hear your side.
+
+[Area:Gossip:Warm:Greet:Arch:Explorer]
+The locals like you. That's not easy to earn.
+People here speak well of you.
+
+[Area:Gossip:Celebrated:Greet:Arch:Explorer]
+Every town has its favourite. Here, it's you!
+The locals sing your praises.
+
+[Area:Gossip:Hostile:Idle:Arch:Explorer]
+I've been in hostile towns. This one hates you more than most.
+Quiet. Wise, given the mood here.
+
+[Area:Gossip:Wary:Idle:Arch:Explorer]
+I'm judging you by what I see, not what they say.
+The talk here makes me curious about you.
+
+[Area:Gossip:Warm:Idle:Arch:Explorer]
+Take your time. You've friends here.
+The locals have good taste. Hello.
+
+[Area:Gossip:Celebrated:Idle:Arch:Explorer]
+I've met famous folk on the road. You beat them all.
+Whatever you need. The town would insist.
+
+[Area:Rep:Hostile:Greet:Arch:Explorer]
+I've heard of you on every road. None of it good.
+Your reputation follows you like a storm.
+
+[Area:Rep:Wary:Greet:Arch:Explorer]
+Your name comes up on the road. Mixed tales.
+I've heard of you in more than one inn.
+
+[Area:Rep:Warm:Greet:Arch:Explorer]
+Your name comes up kindly on the road.
+I've heard good of you in many places.
+
+[Area:Rep:Celebrated:Greet:Arch:Explorer]
+Every road I've walked has a tale of you!
+Your name has reached the far corners.
+
+[Area:Rep:Hostile:Idle:Arch:Explorer]
+The roads talk about you. Badly.
+I've heard your tale in a dozen places. Every telling was grim.
+
+[Area:Rep:Wary:Idle:Arch:Explorer]
+The tales on the road don't quite fit you.
+I'm trying to match you to the stories.
+
+[Area:Rep:Warm:Idle:Arch:Explorer]
+Take your time. You've a good name out there.
+Good tales of you everywhere I've been.
+
+[Area:Rep:Celebrated:Idle:Arch:Explorer]
+One for my own stories, meeting you.
+I'll tell this on every road.
+
+[Area:Gossip:Hostile:Greet:Arch:Creator]
+The town paints an ugly picture of you.
+People here say nothing kind about you.
+
+[Area:Gossip:Wary:Greet:Arch:Creator]
+There's talk about you. I'm still sketching my opinion.
+The town has drawn you a bit darkly.
+
+[Area:Gossip:Warm:Greet:Arch:Creator]
+People here speak well of you. A lovely thing.
+I've heard warm talk about you.
+
+[Area:Gossip:Celebrated:Greet:Arch:Creator]
+The town adores you. It's inspiring, really.
+Everyone praises you. I could write a verse.
+
+[Area:Gossip:Hostile:Idle:Arch:Creator]
+The picture the town paints of you isn't pretty.
+Hm. Ugly talk. Prove it wrong.
+
+[Area:Gossip:Wary:Idle:Arch:Creator]
+I'd rather see you for myself than through gossip.
+The talk around town has a few rough edges.
+
+[Area:Gossip:Warm:Idle:Arch:Creator]
+Take your time. People like you.
+Warm talk about you. I like that.
+
+[Area:Gossip:Celebrated:Idle:Arch:Creator]
+You inspire people. It's beautiful.
+I'd love to capture this moment somehow.
+
+[Area:Rep:Hostile:Greet:Arch:Creator]
+Your reputation is a grim portrait.
+The region paints you in the darkest colours.
+
+[Area:Rep:Wary:Greet:Arch:Creator]
+Your reputation is a half-finished portrait.
+Rough tales about you, here and there.
+
+[Area:Rep:Warm:Greet:Arch:Creator]
+Your reputation is a lovely picture.
+The region speaks kindly of you.
+
+[Area:Rep:Celebrated:Greet:Arch:Creator]
+You're a masterpiece of a reputation!
+Your name is like a work of art. Everyone knows it.
+
+[Area:Rep:Hostile:Idle:Arch:Creator]
+Every tale of you is ugly.
+Prove the picture wrong.
+
+[Area:Rep:Wary:Idle:Arch:Creator]
+I'm still working out the shape of you.
+The stories don't quite fit together.
+
+[Area:Rep:Warm:Idle:Arch:Creator]
+Take your time. Good tales of you.
+Lovely reputation. I'm glad.
+
+[Area:Rep:Celebrated:Idle:Arch:Creator]
+You inspire me. Truly.
+A legend in the flesh.
+
+[Area:Gossip:Hostile:Greet:Arch:Ruler]
+The town speaks poorly of you. I'm inclined to agree.
+Your standing here is low. Mind yourself.
+
+[Area:Gossip:Wary:Greet:Arch:Ruler]
+There's talk about you in town. I've taken note.
+Your conduct here has been questioned.
+
+[Area:Gossip:Warm:Greet:Arch:Ruler]
+The town speaks well of you. Good.
+Your standing here is sound.
+
+[Area:Gossip:Celebrated:Greet:Arch:Ruler]
+The whole town respects you. That's rare.
+Your standing here is excellent.
+
+[Area:Gossip:Hostile:Idle:Arch:Ruler]
+Silence won't repair your standing.
+I'm waiting. The town's opinion of you is already clear.
+
+[Area:Gossip:Wary:Idle:Arch:Ruler]
+Your standing here is uncertain. Choose your words well.
+I've heard enough to be careful.
+
+[Area:Gossip:Warm:Idle:Arch:Ruler]
+Take your time. You've earned some regard.
+You're well regarded here. Speak when ready.
+
+[Area:Gossip:Celebrated:Idle:Arch:Ruler]
+You've my attention, and my respect.
+Speak when you're ready. The town would expect me to wait.
+
+[Area:Rep:Hostile:Greet:Arch:Ruler]
+Your reputation across the region is dismal.
+Your name is held in contempt everywhere.
+
+[Area:Rep:Wary:Greet:Arch:Ruler]
+Your reputation has reached me. Not favourably.
+I know of you. The region is wary.
+
+[Area:Rep:Warm:Greet:Arch:Ruler]
+Your reputation is well regarded.
+I know of you. Favourably.
+
+[Area:Rep:Celebrated:Greet:Arch:Ruler]
+Your reputation precedes you, and it is excellent.
+The whole region holds you in high esteem.
+
+[Area:Rep:Hostile:Idle:Arch:Ruler]
+Your reputation will not be fixed by silence.
+Speak, or step aside.
+
+[Area:Rep:Wary:Idle:Arch:Ruler]
+I'm weighing your reputation against your conduct here.
+Your name is uncertain. Speak carefully.
+
+[Area:Rep:Warm:Idle:Arch:Ruler]
+Take your time. Your name has earned that.
+You're well regarded. Proceed.
+
+[Area:Rep:Celebrated:Idle:Arch:Ruler]
+Your reputation is deserved, I think.
+You have my full attention.
+
+[Area:Gossip:Hostile:Greet:Arch:Magician]
+The town's opinion of you is dark. Interesting.
+People here speak against you. I wonder why.
+
+[Area:Gossip:Wary:Greet:Arch:Magician]
+There's talk about you. Curious.
+The town is uneasy around you. Hm.
+
+[Area:Gossip:Warm:Greet:Arch:Magician]
+The town likes you. Pleasant.
+People speak well of you here. Interesting.
+
+[Area:Gossip:Celebrated:Greet:Arch:Magician]
+The whole town is enchanted by you. Fascinating.
+Everyone praises you. Remarkable.
+
+[Area:Gossip:Hostile:Idle:Arch:Magician]
+Hm. What did you do to earn such talk?
+The town's dislike of you is almost tangible.
+
+[Area:Gossip:Wary:Idle:Arch:Magician]
+I'm curious which of the rumours are true.
+Mixed whispers about you. Intriguing.
+
+[Area:Gossip:Warm:Idle:Arch:Magician]
+Take your time. You have a good aura, by the talk.
+People like you. I can sense why.
+
+[Area:Gossip:Celebrated:Idle:Arch:Magician]
+Your effect on people is remarkable.
+Fascinating, how the town speaks of you.
+
+[Area:Rep:Hostile:Greet:Arch:Magician]
+Your reputation casts a long shadow.
+Across the region, your name is spoken darkly.
+
+[Area:Rep:Wary:Greet:Arch:Magician]
+Your reputation is a puzzle.
+Your name has travelled. In mixed company.
+
+[Area:Rep:Warm:Greet:Arch:Magician]
+Your reputation glows, in a way.
+Across the region, your name is spoken kindly.
+
+[Area:Rep:Celebrated:Greet:Arch:Magician]
+Your reputation is near legendary. Fascinating.
+The whole region speaks your name with wonder.
+
+[Area:Rep:Hostile:Idle:Arch:Magician]
+Shadows follow your name.
+Curious, what makes a reputation so dark.
+
+[Area:Rep:Wary:Idle:Arch:Magician]
+The tales of you don't quite add up.
+I'm turning over what I've heard.
+
+[Area:Rep:Warm:Idle:Arch:Magician]
+Take your time. Your name carries a good light.
+Pleasant, to meet you.
+
+[Area:Rep:Celebrated:Idle:Arch:Magician]
+Remarkable. I'll be thinking of this for days.
+Your name has power. I can feel it.
+
+[Area:Gossip:Hostile:Greet:Arch:Lover]
+The town says such cold things about you.
+People here don't like you at all. That's sad.
+
+[Area:Gossip:Wary:Greet:Arch:Lover]
+I've heard whispers about you. Should I be careful?
+The town is cool on you. I'm curious.
+
+[Area:Gossip:Warm:Greet:Arch:Lover]
+People here say you're sweet. Hello.
+I've heard warm things about you.
+
+[Area:Gossip:Celebrated:Greet:Arch:Lover]
+The whole town adores you. I can see why.
+Everyone loves you. Oh, hello!
+
+[Area:Gossip:Hostile:Idle:Arch:Lover]
+The town's so cold to you. I wish I knew why.
+Hm. People say you're heartless.
+
+[Area:Gossip:Wary:Idle:Arch:Lover]
+I'm trying to see past the whispers.
+You make me curious, whatever people say.
+
+[Area:Gossip:Warm:Idle:Arch:Lover]
+Take your time. People say you're lovely.
+No rush. I like you already.
+
+[Area:Gossip:Celebrated:Idle:Arch:Lover]
+Everyone loves you. I think I might too.
+I'm a little breathless, honestly.
+
+[Area:Rep:Hostile:Greet:Arch:Lover]
+Your reputation is so cold.
+They say across the land you've no heart.
+
+[Area:Rep:Wary:Greet:Arch:Lover]
+Your reputation is a little dangerous.
+I've heard tales of you. Some made me nervous.
+
+[Area:Rep:Warm:Greet:Arch:Lover]
+Your reputation is warm. I like that.
+They say across the land you've a good heart.
+
+[Area:Rep:Celebrated:Greet:Arch:Lover]
+Everyone everywhere adores you!
+Your name makes hearts flutter, you know.
+
+[Area:Rep:Hostile:Idle:Arch:Lover]
+Are you really so heartless?
+The stories about you are so cold.
+
+[Area:Rep:Wary:Idle:Arch:Lover]
+I wonder what you're really like, under the stories.
+You're softer than the tales.
+
+[Area:Rep:Warm:Idle:Arch:Lover]
+Take your time. Your name is a warm one.
+No rush. I've heard you're lovely.
+
+[Area:Rep:Celebrated:Idle:Arch:Lover]
+I'm a little starstruck, honestly.
+I never thought I'd meet you.
+
+[Area:Gossip:Hostile:Greet:Arch:Caregiver]
+People here are upset with you. I hope you'll make it right.
+The town speaks poorly of you. That worries me.
+
+[Area:Gossip:Wary:Greet:Arch:Caregiver]
+There's some worried talk about you.
+Folk here are uneasy. Please be gentle.
+
+[Area:Gossip:Warm:Greet:Arch:Caregiver]
+People here say you're kind. Bless you.
+I've heard you're good to folk.
+
+[Area:Gossip:Celebrated:Greet:Arch:Caregiver]
+The whole town is grateful to you. Bless you.
+Everyone speaks so warmly of you.
+
+[Area:Gossip:Hostile:Idle:Arch:Caregiver]
+The town's hurt by you, I think.
+I hope you'll show them a kinder side.
+
+[Area:Gossip:Wary:Idle:Arch:Caregiver]
+I'd like to think the best of you.
+People are nervous. Please be careful with them.
+
+[Area:Gossip:Warm:Idle:Arch:Caregiver]
+Take your time, dear. People like you.
+No rush. You're welcome here.
+
+[Area:Gossip:Celebrated:Idle:Arch:Caregiver]
+Thank you, for all you've done for folk.
+Take all the time you need.
+
+[Area:Rep:Hostile:Greet:Arch:Caregiver]
+Your reputation hurts to hear.
+Across the region, people fear you. That's sad.
+
+[Area:Rep:Wary:Greet:Arch:Caregiver]
+Your reputation worries me.
+Some tales of you are troubling.
+
+[Area:Rep:Warm:Greet:Arch:Caregiver]
+Your reputation is a kind one. Bless you.
+Across the region, people speak well of you.
+
+[Area:Rep:Celebrated:Greet:Arch:Caregiver]
+You've helped so many, they say. Bless you.
+Everyone everywhere is grateful to you.
+
+[Area:Rep:Hostile:Idle:Arch:Caregiver]
+I hope the tales about you can change.
+It's never too late to be kinder.
+
+[Area:Rep:Wary:Idle:Arch:Caregiver]
+I'd like to believe the better stories.
+Please, prove the kind tales true.
+
+[Area:Rep:Warm:Idle:Arch:Caregiver]
+Take your time. You've a good name.
+No rush. People far and wide like you.
+
+[Area:Rep:Celebrated:Idle:Arch:Caregiver]
+Thank you, for everything people say you've done.
+It's a blessing to meet you.
+
+[Area:Gossip:Hostile:Greet:Arch:Jester]
+The town's booing you. Not a good show.
+Folk here hate you. Tough crowd.
+
+[Area:Gossip:Wary:Greet:Arch:Jester]
+The audience is wary. Better warm them up.
+Bit of heckling about you in town.
+
+[Area:Gossip:Warm:Greet:Arch:Jester]
+The crowd likes you! Nice.
+Good reviews around town.
+
+[Area:Gossip:Celebrated:Greet:Arch:Jester]
+The whole town's cheering for you!
+You're the star of the show around here!
+
+[Area:Gossip:Hostile:Idle:Arch:Jester]
+Nothing? The town's heckling enough.
+Tough crowd for you here. Ha.
+
+[Area:Gossip:Wary:Idle:Arch:Jester]
+Mixed reviews. Win me over.
+Hm. The town's not sure about you either.
+
+[Area:Gossip:Warm:Idle:Arch:Jester]
+Take your time. You've a good audience.
+No rush. Folk like your act.
+
+[Area:Gossip:Celebrated:Idle:Arch:Jester]
+Standing room only for you around here.
+Bravo, bravo. I mean it.
+
+[Area:Rep:Hostile:Greet:Arch:Jester]
+Your reputation gets boos everywhere.
+The whole region hisses at your name.
+
+[Area:Rep:Wary:Greet:Arch:Jester]
+Your reputation gets mixed reviews.
+Heard your act. Not a crowd pleaser.
+
+[Area:Rep:Warm:Greet:Arch:Jester]
+Your reputation gets applause.
+Good reviews, far and wide.
+
+[Area:Rep:Celebrated:Greet:Arch:Jester]
+You're the biggest act in the region!
+Everywhere, they cheer your name!
+
+[Area:Rep:Hostile:Idle:Arch:Jester]
+Worst reviews in the land. Ha.
+Go on. Prove the critics wrong.
+
+[Area:Rep:Wary:Idle:Arch:Jester]
+The critics are split on you.
+Hm. Not what the tales promised.
+
+[Area:Rep:Warm:Idle:Arch:Jester]
+Good reviews. Take a bow.
+No rush. Fine reputation.
+
+[Area:Rep:Celebrated:Idle:Arch:Jester]
+A legend. Applause.
+Encore! Well, say something.
+
+[Area:Gossip:Hostile:Greet:Arch:Sage]
+The town's judgement of you is harsh.
+People here think poorly of you. There's usually a reason.
+
+[Area:Gossip:Wary:Greet:Arch:Sage]
+The town is cautious about you.
+There's talk about you. I'll weigh it.
+
+[Area:Gossip:Warm:Greet:Arch:Sage]
+The town speaks well of you. Good.
+People here think kindly of you.
+
+[Area:Gossip:Celebrated:Greet:Arch:Sage]
+The town holds you in high regard.
+Everyone speaks well of you. Rare.
+
+[Area:Gossip:Hostile:Idle:Arch:Sage]
+The town's judgement weighs heavily on you.
+Hm. Such talk rarely comes from nothing.
+
+[Area:Gossip:Wary:Idle:Arch:Sage]
+I'll weigh what I see against what I hear.
+Talk is not truth. But it is a clue.
+
+[Area:Gossip:Warm:Idle:Arch:Sage]
+Take your time. You're well regarded.
+A good name is worth much.
+
+[Area:Gossip:Celebrated:Idle:Arch:Sage]
+Such regard is earned, not given.
+Speak when you wish. I'll listen.
+
+[Area:Rep:Hostile:Greet:Arch:Sage]
+Your reputation across the region is grim.
+Your name carries a heavy burden.
+
+[Area:Rep:Wary:Greet:Arch:Sage]
+Your reputation is uncertain.
+I know of you. I'll keep an open mind. Mostly.
+
+[Area:Rep:Warm:Greet:Arch:Sage]
+Your reputation is good. That matters.
+Your name is well regarded.
+
+[Area:Rep:Celebrated:Greet:Arch:Sage]
+Your reputation is remarkable.
+The whole region regards you highly.
+
+[Area:Rep:Hostile:Idle:Arch:Sage]
+A bad name can be mended, slowly.
+Reflect on your reputation.
+
+[Area:Rep:Wary:Idle:Arch:Sage]
+The tales about you are inconsistent.
+I'm considering what I've heard.
+
+[Area:Rep:Warm:Idle:Arch:Sage]
+Take your time. Your name is sound.
+A good reputation is a fine thing.
+
+[Area:Rep:Celebrated:Idle:Arch:Sage]
+Such renown is rare.
+I'll listen as long as you like.
+
+[Area:Gossip:Hostile:Greet:Race:Argonian]
+The warm-bloods here speak badly of you. So do I.
+Town talk about you is like stagnant water.
+
+[Area:Gossip:Wary:Greet:Race:Argonian]
+There is murky talk about you here.
+The town's currents run against you.
+
+[Area:Gossip:Warm:Greet:Race:Argonian]
+The town speaks warmly of you. Good.
+I have heard kind talk about you.
+
+[Area:Gossip:Celebrated:Greet:Race:Argonian]
+The whole town glows when they speak of you!
+Everyone here sings of you. Even I.
+
+[Area:Rep:Hostile:Greet:Race:Argonian]
+Your name sours the water across the region.
+The whole land speaks ill of you. I hear it.
+
+[Area:Rep:Wary:Greet:Race:Argonian]
+Your reputation is murky, far and wide.
+I have heard of you, from many shores.
+
+[Area:Rep:Warm:Greet:Race:Argonian]
+Your name flows well across the land.
+Your reputation is warm, like good mud.
+
+[Area:Rep:Celebrated:Greet:Race:Argonian]
+Your name travels on every current!
+The whole region speaks well of you. Even the marsh would.
+
+[Area:Gossip:Hostile:Greet:Race:Breton]
+The town gossip about you is frankly scandalous.
+People here are appalled by you.
+
+[Area:Gossip:Wary:Greet:Race:Breton]
+There's whispering about you around town.
+The talk here is rather unflattering.
+
+[Area:Gossip:Warm:Greet:Race:Breton]
+People here speak so well of you. Charmed.
+Lovely things said about you around town.
+
+[Area:Gossip:Celebrated:Greet:Race:Breton]
+The whole town is enchanted with you!
+You're the toast of the town, you know.
+
+[Area:Rep:Hostile:Greet:Race:Breton]
+Your reputation is a scandal across the region.
+Your name is mud from court to court.
+
+[Area:Rep:Wary:Greet:Race:Breton]
+Your reputation is rather mixed.
+I've heard whispers of you from afar.
+
+[Area:Rep:Warm:Greet:Race:Breton]
+Your reputation is quite charming.
+I've heard lovely things from all over.
+
+[Area:Rep:Celebrated:Greet:Race:Breton]
+You're celebrated in every court!
+Your name is the talk of the region!
+
+[Area:Gossip:Hostile:Greet:Race:DarkElf]
+Even the outlanders here despise you. Impressive.
+The town has nothing but scorn for you.
+
+[Area:Gossip:Wary:Greet:Race:DarkElf]
+The town mutters about you. I'm listening.
+People here distrust you. Wise of them.
+
+[Area:Gossip:Warm:Greet:Race:DarkElf]
+The town likes you. For an outlander, that's something.
+People here speak well of you. Hm.
+
+[Area:Gossip:Celebrated:Greet:Race:DarkElf]
+The whole town honours you. Even I'm impressed.
+Everyone praises you. Rare, for an outlander.
+
+[Area:Rep:Hostile:Greet:Race:DarkElf]
+Your name is ash across the region.
+Your reputation stinks, far and wide.
+
+[Area:Rep:Wary:Greet:Race:DarkElf]
+Your reputation is uneven, outlander.
+I've heard of you. Not all of it pleasant.
+
+[Area:Rep:Warm:Greet:Race:DarkElf]
+Your reputation is decent, outlander.
+I've heard tolerable things about you. High praise.
+
+[Area:Rep:Celebrated:Greet:Race:DarkElf]
+Your name is honoured across the land. Even I bow.
+Your reputation is remarkable, outlander.
+
+[Area:Gossip:Hostile:Greet:Race:HighElf]
+The town finds you as distasteful as I do.
+People here speak of you with contempt. Deserved.
+
+[Area:Gossip:Wary:Greet:Race:HighElf]
+The town is uneasy about you. Understandable.
+There are unflattering whispers about you.
+
+[Area:Gossip:Warm:Greet:Race:HighElf]
+The town thinks well of you. Acceptable.
+People here speak favourably of you.
+
+[Area:Gossip:Celebrated:Greet:Race:HighElf]
+The town is quite taken with you. Remarkable.
+Everyone here admires you. I see why.
+
+[Area:Rep:Hostile:Greet:Race:HighElf]
+Your reputation is beneath contempt across the region.
+Your name is spoken with disdain everywhere.
+
+[Area:Rep:Wary:Greet:Race:HighElf]
+Your reputation is questionable.
+I've heard of you. One remains cautious.
+
+[Area:Rep:Warm:Greet:Race:HighElf]
+Your reputation is respectable.
+Your name is spoken with some regard.
+
+[Area:Rep:Celebrated:Greet:Race:HighElf]
+Your reputation is exemplary.
+Your name is held in the highest regard.
+
+[Area:Gossip:Hostile:Greet:Race:Khajiit]
+This town has bad words for you. Khajiit has heard them all.
+The people here do not like you. This one does not either.
+
+[Area:Gossip:Wary:Greet:Race:Khajiit]
+There is talk about you in town, yes. Khajiit listens.
+This one hears whispers about you.
+
+[Area:Gossip:Warm:Greet:Race:Khajiit]
+The town speaks well of you. Khajiit is pleased.
+This one hears good things about you.
+
+[Area:Gossip:Celebrated:Greet:Race:Khajiit]
+The whole town loves you! Khajiit too!
+This one hears only praise for you.
+
+[Area:Rep:Hostile:Greet:Race:Khajiit]
+Your name is bad across all the land. Khajiit knows.
+This one has heard of you, far and wide. It is not good.
+
+[Area:Rep:Wary:Greet:Race:Khajiit]
+Your name travels, yes. This one is careful.
+Khajiit has heard tales of you. Some are not nice.
+
+[Area:Rep:Warm:Greet:Race:Khajiit]
+Your name is good across the land. Khajiit is glad.
+This one hears kind tales of you.
+
+[Area:Rep:Celebrated:Greet:Race:Khajiit]
+All the land knows your name! This one is honoured!
+Khajiit has heard great tales of you!
+
+[Area:Gossip:Hostile:Greet:Race:Nord]
+The town has no love for you. Neither do I.
+People here curse your name. I'll join them.
+
+[Area:Gossip:Wary:Greet:Race:Nord]
+There's grumbling about you in town.
+People here don't trust you. I'll make up my own mind.
+
+[Area:Gossip:Warm:Greet:Race:Nord]
+The town speaks well of you. Good.
+Folk here like you. That counts.
+
+[Area:Gossip:Celebrated:Greet:Race:Nord]
+The whole town cheers your name! Ha!
+You're a hero around here!
+
+[Area:Rep:Hostile:Greet:Race:Nord]
+Your name is cursed across the region.
+No skald would sing your tale kindly.
+
+[Area:Rep:Wary:Greet:Race:Nord]
+Your reputation's rough. I've heard it.
+Tales of you have reached here. Mixed ones.
+
+[Area:Rep:Warm:Greet:Race:Nord]
+Your name's well known, and well liked.
+Good tales of you travel far.
+
+[Area:Rep:Celebrated:Greet:Race:Nord]
+Your deeds are sung across the land!
+A tale worth telling, yours!
+
+[Area:Gossip:Hostile:Greet:Race:Orc]
+Town hates you. Good enough for me.
+Folk here spit at your name.
+
+[Area:Gossip:Wary:Greet:Race:Orc]
+Town talks about you. Not nicely.
+People here don't trust you.
+
+[Area:Gossip:Warm:Greet:Race:Orc]
+Town likes you. Fine.
+Folk speak well of you here.
+
+[Area:Gossip:Celebrated:Greet:Race:Orc]
+Town loves you. Hah. Not bad.
+Everyone here praises you. Strong.
+
+[Area:Rep:Hostile:Greet:Race:Orc]
+Your name stinks across the region.
+Bad blood follows your name.
+
+[Area:Rep:Wary:Greet:Race:Orc]
+Heard of you. Not sure what to make of it.
+Your name gets around. Rough tales.
+
+[Area:Rep:Warm:Greet:Race:Orc]
+Your name is respected. Good.
+Heard good things about you.
+
+[Area:Rep:Celebrated:Greet:Race:Orc]
+Your name is strong across the land.
+Everyone knows you. Respect.
+
+[Area:Gossip:Hostile:Greet:Race:Redguard]
+The town speaks against you, and loudly.
+People here have no respect for you.
+
+[Area:Gossip:Wary:Greet:Race:Redguard]
+There's talk of you in town. I'll judge you myself.
+People here are cautious of you.
+
+[Area:Gossip:Warm:Greet:Race:Redguard]
+The town respects you. Good.
+People here speak well of you.
+
+[Area:Gossip:Celebrated:Greet:Race:Redguard]
+The whole town honours you!
+You've won the town's respect, and then some.
+
+[Area:Rep:Hostile:Greet:Race:Redguard]
+Your reputation is dishonoured across the region.
+Your name carries no honour, far and wide.
+
+[Area:Rep:Wary:Greet:Race:Redguard]
+Your reputation is uneven.
+I've heard of you. I'll stay on my guard.
+
+[Area:Rep:Warm:Greet:Race:Redguard]
+Your reputation is honourable.
+Your name is spoken with respect.
+
+[Area:Rep:Celebrated:Greet:Race:Redguard]
+Your name is honoured across the land!
+Your reputation is legendary.
+
+[Area:Gossip:Hostile:Greet:Race:WoodElf]
+The whole town can't stand you.
+People here talk about you like a plague of rats.
+
+[Area:Gossip:Wary:Greet:Race:WoodElf]
+There's chatter about you around town.
+Folk here are jumpy about you.
+
+[Area:Gossip:Warm:Greet:Race:WoodElf]
+The town likes you! Lovely.
+People here say nice things about you.
+
+[Area:Gossip:Celebrated:Greet:Race:WoodElf]
+Everyone here adores you!
+The town's mad about you!
+
+[Area:Rep:Hostile:Greet:Race:WoodElf]
+Your name is cursed from forest to coast.
+Your reputation's rotten, far and wide.
+
+[Area:Rep:Wary:Greet:Race:WoodElf]
+Your reputation's a bit thorny.
+I've heard tales of you. Some prickly.
+
+[Area:Rep:Warm:Greet:Race:WoodElf]
+Your reputation's lovely!
+Nice tales of you from all over.
+
+[Area:Rep:Celebrated:Greet:Race:WoodElf]
+Your name's sung from forest to coast!
+Everyone everywhere knows you!
+
+[Area:Gossip:Hostile:Greet:Race:Imperial]
+The town has filed its complaints about you, so to speak.
+People here hold you in low regard.
+
+[Area:Gossip:Wary:Greet:Race:Imperial]
+There's talk about you around town.
+People here are cautious of you.
+
+[Area:Gossip:Warm:Greet:Race:Imperial]
+The town thinks well of you. Good.
+People here speak favourably of you.
+
+[Area:Gossip:Celebrated:Greet:Race:Imperial]
+The whole town honours you.
+Your standing in town is excellent.
+
+[Area:Rep:Hostile:Greet:Race:Imperial]
+Your reputation is a disgrace to the Empire.
+Your name is held in contempt across the region.
+
+[Area:Rep:Wary:Greet:Race:Imperial]
+Your reputation is uncertain.
+I've heard of you. One remains cautious.
+
+[Area:Rep:Warm:Greet:Race:Imperial]
+Your reputation is a credit to you.
+Your name is well respected.
+
+[Area:Rep:Celebrated:Greet:Race:Imperial]
+Your reputation is a credit to the Empire!
+Your name is honoured across the region.
+
+[Area:Gossip:Hostile:Greet:Social:Commoners]
+Folk round here can't stand you.
+Ain't nobody in town got a kind word for you.
+
+[Area:Gossip:Wary:Greet:Social:Commoners]
+Folk round here have been talking about you.
+There's some muttering about you.
+
+[Area:Gossip:Warm:Greet:Social:Commoners]
+Folk round here like you.
+Heard good things from folk.
+
+[Area:Gossip:Celebrated:Greet:Social:Commoners]
+Folk round here think you're grand!
+Everyone's talking you up!
+
+[Area:Rep:Hostile:Greet:Social:Commoners]
+Your name's mud, far and wide.
+Folk all over curse you.
+
+[Area:Rep:Wary:Greet:Social:Commoners]
+Heard of you from all over. Mixed.
+Your name gets about. Not always nice.
+
+[Area:Rep:Warm:Greet:Social:Commoners]
+Folk all over think well of you.
+Good name you've got.
+
+[Area:Rep:Celebrated:Greet:Social:Commoners]
+You're famous, you are!
+Folk all over love you!
+
+[Area:Gossip:Hostile:Greet:Social:Nobility]
+Society here finds you quite intolerable.
+The better families speak of you with distaste.
+
+[Area:Gossip:Wary:Greet:Social:Nobility]
+There's been talk about you in polite company.
+Society is rather wary of you.
+
+[Area:Gossip:Warm:Greet:Social:Nobility]
+Society speaks rather well of you.
+The better families think well of you.
+
+[Area:Gossip:Celebrated:Greet:Social:Nobility]
+You're the darling of society here.
+Every household of note praises you.
+
+[Area:Rep:Hostile:Greet:Social:Nobility]
+Your reputation is a scandal in every great house.
+Your name is unwelcome across the region.
+
+[Area:Rep:Wary:Greet:Social:Nobility]
+Your reputation is a topic of some concern.
+I've heard of you in several houses.
+
+[Area:Rep:Warm:Greet:Social:Nobility]
+Your reputation is quite respectable.
+Your name is well received.
+
+[Area:Rep:Celebrated:Greet:Social:Nobility]
+Your reputation is impeccable.
+Every great house speaks of you.
+
+[Area:Gossip:Hostile:Greet:Social:Merchants]
+The town says you're bad for business.
+Word here is you're trouble. Bad for trade.
+
+[Area:Gossip:Wary:Greet:Social:Merchants]
+There's talk about you. Bad for business, maybe.
+People here are cautious of you.
+
+[Area:Gossip:Warm:Greet:Social:Merchants]
+Folk here speak well of you. Good for business.
+The town likes you. That's worth something.
+
+[Area:Gossip:Celebrated:Greet:Social:Merchants]
+The whole town loves you! Good for everyone!
+Your name sells well around here.
+
+[Area:Rep:Hostile:Greet:Social:Merchants]
+Your reputation is poison across the region.
+Your name is bad for business everywhere.
+
+[Area:Rep:Wary:Greet:Social:Merchants]
+Your reputation is a risky investment.
+Heard of you across the region. Mixed returns.
+
+[Area:Rep:Warm:Greet:Social:Merchants]
+Your reputation is solid.
+Your name is good, far and wide.
+
+[Area:Rep:Celebrated:Greet:Social:Merchants]
+Your reputation is worth a fortune!
+Your name is famous across the land!
+
+[Area:Gossip:Hostile:Greet:Social:Scholars]
+The town's consensus on you is quite negative.
+Local opinion of you is dreadful.
+
+[Area:Gossip:Wary:Greet:Social:Scholars]
+The town's opinion of you is divided. Leaning poor.
+There's talk about you. I've noted it.
+
+[Area:Gossip:Warm:Greet:Social:Scholars]
+Local opinion of you is favourable.
+The town speaks well of you.
+
+[Area:Gossip:Celebrated:Greet:Social:Scholars]
+Local opinion of you is remarkably high.
+The town's regard for you is extraordinary.
+
+[Area:Rep:Hostile:Greet:Social:Scholars]
+Your reputation across the region is dismal.
+Your name is widely condemned.
+
+[Area:Rep:Wary:Greet:Social:Scholars]
+Your reputation is inconsistent.
+Accounts of you vary across the region.
+
+[Area:Rep:Warm:Greet:Social:Scholars]
+Your reputation is favourable.
+Accounts of you are kind.
+
+[Area:Rep:Celebrated:Greet:Social:Scholars]
+Your reputation is remarkable, by every account.
+You're spoken of everywhere.
+
+[Area:Gossip:Hostile:Greet:Social:Underworld]
+Word on the street here is you're bad news.
+Everyone round here wants you gone.
+
+[Area:Gossip:Wary:Greet:Social:Underworld]
+Street talk about you isn't great.
+Heard some things about you.
+
+[Area:Gossip:Warm:Greet:Social:Underworld]
+Street says you're all right.
+Good word about you round here.
+
+[Area:Gossip:Celebrated:Greet:Social:Underworld]
+Street loves you. Funny, that.
+Everyone round here rates you.
+
+[Area:Rep:Hostile:Greet:Social:Underworld]
+Your name's bad news across the region.
+Everyone knows about you. Not in a good way.
+
+[Area:Rep:Wary:Greet:Social:Underworld]
+Your name gets around.
+Heard of you. Not sure yet.
+
+[Area:Rep:Warm:Greet:Social:Underworld]
+Your name's good. Useful.
+Good word about you.
+
+[Area:Rep:Celebrated:Greet:Social:Underworld]
+Everyone knows your name. Big deal around here.
+You're famous. Careful with that.
+
+[Area:Gossip:Hostile:Greet:FightersGuild]
+The town says you're a disgrace. I'd agree.
+People here don't respect you. Neither do I.
+
+[Area:Gossip:Wary:Greet:FightersGuild]
+The town's wary of you. So am I.
+Talk around here says to watch you.
+
+[Area:Gossip:Warm:Greet:FightersGuild]
+The town speaks well of you. Good.
+People here respect you.
+
+[Area:Gossip:Celebrated:Greet:FightersGuild]
+The whole town respects you. Well earned.
+You've got the town on your side.
+
+[Area:Rep:Hostile:Greet:FightersGuild]
+Your reputation is shameful across the region.
+Your name carries no honour.
+
+[Area:Rep:Wary:Greet:FightersGuild]
+Your reputation's rough.
+Heard of you. I'll watch you.
+
+[Area:Rep:Warm:Greet:FightersGuild]
+Your reputation is solid.
+Good name, that.
+
+[Area:Rep:Celebrated:Greet:FightersGuild]
+Your name is known in every hall!
+Your reputation is legendary.
+
+[Area:Gossip:Hostile:Greet:MagesGuild]
+Local opinion of you is quite poor.
+The town speaks of you with distaste.
+
+[Area:Gossip:Wary:Greet:MagesGuild]
+There's talk about you. Curious.
+Local opinion of you is divided.
+
+[Area:Gossip:Warm:Greet:MagesGuild]
+Local opinion of you is favourable.
+The town speaks well of you.
+
+[Area:Gossip:Celebrated:Greet:MagesGuild]
+The town is quite enthralled with you.
+Local opinion of you is remarkable.
+
+[Area:Rep:Hostile:Greet:MagesGuild]
+Your reputation across the region is dismal.
+Your name is widely disliked.
+
+[Area:Rep:Wary:Greet:MagesGuild]
+Your reputation is uncertain.
+I've heard mixed reports of you.
+
+[Area:Rep:Warm:Greet:MagesGuild]
+Your reputation is good.
+Reports of you are favourable.
+
+[Area:Rep:Celebrated:Greet:MagesGuild]
+Your reputation is extraordinary.
+Your name is known in every chapter.
+
+[Area:Gossip:Hostile:Greet:HolyOrder]
+The town speaks against you. The gods may too.
+People here think ill of you.
+
+[Area:Gossip:Wary:Greet:HolyOrder]
+There's troubled talk about you.
+The town is uneasy about you.
+
+[Area:Gossip:Warm:Greet:HolyOrder]
+The town speaks well of you. Blessed be.
+People here think kindly of you.
+
+[Area:Gossip:Celebrated:Greet:HolyOrder]
+The whole town blesses your name!
+People here thank the gods for you.
+
+[Area:Rep:Hostile:Greet:HolyOrder]
+Your reputation is dark across the region.
+Your name is spoken with prayers against you.
+
+[Area:Rep:Wary:Greet:HolyOrder]
+Your reputation is troubled.
+I've heard of you. I pray the best is true.
+
+[Area:Rep:Warm:Greet:HolyOrder]
+Your reputation is blessed.
+Your name is spoken kindly.
+
+[Area:Rep:Celebrated:Greet:HolyOrder]
+Your name is blessed across the land!
+The faithful everywhere speak of you.
+
+[Area:Gossip:Hostile:Greet:KnightlyOrder]
+The town holds you in contempt.
+People here find you dishonourable.
+
+[Area:Gossip:Wary:Greet:KnightlyOrder]
+There's talk of you in town. Questionable.
+The town doubts you.
+
+[Area:Gossip:Warm:Greet:KnightlyOrder]
+The town speaks well of you. Honourable.
+People here respect you.
+
+[Area:Gossip:Celebrated:Greet:KnightlyOrder]
+The whole town honours you!
+Your name is honoured here.
+
+[Area:Rep:Hostile:Greet:KnightlyOrder]
+Your reputation is dishonourable across the region.
+Your name is a stain.
+
+[Area:Rep:Wary:Greet:KnightlyOrder]
+Your reputation is in question.
+I've heard of you. I'll judge your conduct.
+
+[Area:Rep:Warm:Greet:KnightlyOrder]
+Your reputation is honourable.
+Your name is well spoken of.
+
+[Area:Rep:Celebrated:Greet:KnightlyOrder]
+Your name is honoured in every hall!
+Your deeds are known across the land.
+
+[Area:Gossip:Hostile:Greet:DarkBrotherHood]
+The town dislikes you. How tedious.
+People here speak ill of you.
+
+[Area:Gossip:Wary:Greet:DarkBrotherHood]
+There's talk about you. Interesting.
+The town is wary of you.
+
+[Area:Gossip:Warm:Greet:DarkBrotherHood]
+The town likes you. How sweet.
+People here speak well of you.
+
+[Area:Gossip:Celebrated:Greet:DarkBrotherHood]
+The town adores you. Charming.
+Everyone praises you. How lovely.
+
+[Area:Rep:Hostile:Greet:DarkBrotherHood]
+Your reputation is ugly. Noisy, too.
+Your name is everywhere, badly.
+
+[Area:Rep:Wary:Greet:DarkBrotherHood]
+Your reputation is curious.
+I've heard of you.
+
+[Area:Rep:Warm:Greet:DarkBrotherHood]
+Your reputation is pleasant.
+Your name is liked.
+
+[Area:Rep:Celebrated:Greet:DarkBrotherHood]
+Your reputation is famous. Careful with that.
+Everyone knows your name. Remarkable.
+
+[Area:Gossip:Hostile:Greet:Necromancers]
+The living here despise you. Heh.
+People here speak ill of you.
+
+[Area:Gossip:Wary:Greet:Necromancers]
+The town whispers about you.
+The living are wary of you.
+
+[Area:Gossip:Warm:Greet:Necromancers]
+The living here like you. Hm.
+The town speaks well of you.
+
+[Area:Gossip:Celebrated:Greet:Necromancers]
+The living adore you. Curious.
+The town praises you. Strange.
+
+[Area:Rep:Hostile:Greet:Necromancers]
+Your name is cursed across the land.
+Your reputation is foul.
+
+[Area:Rep:Wary:Greet:Necromancers]
+Your reputation is curious.
+Your name travels.
+
+[Area:Rep:Warm:Greet:Necromancers]
+Your reputation is pleasant. Hm.
+Your name is liked.
+
+[Area:Rep:Celebrated:Greet:Necromancers]
+Your name is celebrated. Curious.
+Everyone knows you. Hm.
+
+[Area:Gossip:Hostile:Greet:Bards]
+The town sings no kind songs about you.
+Every tune here about you is sour.
+
+[Area:Gossip:Wary:Greet:Bards]
+The town hums a wary tune about you.
+There's a mixed refrain about you.
+
+[Area:Gossip:Warm:Greet:Bards]
+The town sings your praises.
+Sweet songs about you around here.
+
+[Area:Gossip:Celebrated:Greet:Bards]
+Every song in town is about you!
+The town can't stop singing of you!
+
+[Area:Rep:Hostile:Greet:Bards]
+Every ballad of you across the region is a dirge.
+Your name is a sour note everywhere.
+
+[Area:Rep:Wary:Greet:Bards]
+Your ballad has a few sour notes.
+I've heard songs of you. Mixed.
+
+[Area:Rep:Warm:Greet:Bards]
+Your ballad is a sweet one.
+Fine songs of you, far and wide.
+
+[Area:Rep:Celebrated:Greet:Bards]
+Your ballad is sung across the land!
+You're the subject of every song!
+
+[Area:Gossip:Hostile:Greet:Witches]
+The town curses you. Hehe.
+People here speak ill of you.
+
+[Area:Gossip:Wary:Greet:Witches]
+The town whispers about you.
+There's talk about you.
+
+[Area:Gossip:Warm:Greet:Witches]
+The town likes you. Good.
+People here speak well of you.
+
+[Area:Gossip:Celebrated:Greet:Witches]
+The town adores you. Hehe.
+Everyone praises you.
+
+[Area:Rep:Hostile:Greet:Witches]
+Your name is cursed across the land.
+Your reputation is foul.
+
+[Area:Rep:Wary:Greet:Witches]
+Your reputation is curious.
+Your name travels.
+
+[Area:Rep:Warm:Greet:Witches]
+Your reputation is good.
+Your name is spoken kindly.
+
+[Area:Rep:Celebrated:Greet:Witches]
+Your name is praised everywhere.
+Everyone knows you.
+
+[Area:Gossip:Hostile:Greet:Sly]
+Word here is you're bad news.
+Nobody in town wants you around.
+
+[Area:Gossip:Wary:Greet:Sly]
+Bit of talk about you.
+Heard a few things about you.
+
+[Area:Gossip:Warm:Greet:Sly]
+Word is you're all right.
+Folk here rate you.
+
+[Area:Gossip:Celebrated:Greet:Sly]
+Everyone here rates you.
+Word is you're the best.
+
+[Area:Rep:Hostile:Greet:Sly]
+Your name's bad news everywhere.
+Your reputation's a liability.
+
+[Area:Rep:Wary:Greet:Sly]
+Your name's getting around.
+Heard of you. Careful.
+
+[Area:Rep:Warm:Greet:Sly]
+Your name's good.
+Good word about you.
+
+[Area:Rep:Celebrated:Greet:Sly]
+Your name's big. Careful with it.
+Everyone knows you.
+
+[Area:Gossip:Hostile:Greet:RedLantern]
+Folk here have nothing nice to say about you, love.
+Town gossip about you is nasty.
+
+[Area:Gossip:Wary:Greet:RedLantern]
+There's talk about you, love.
+Folk here are wary of you.
+
+[Area:Gossip:Warm:Greet:RedLantern]
+Folk here say you're sweet, love.
+Nice things said about you.
+
+[Area:Gossip:Celebrated:Greet:RedLantern]
+Everyone here loves you, darling!
+The town adores you, sweetheart.
+
+[Area:Rep:Hostile:Greet:RedLantern]
+Your name's nasty all over, love.
+Your reputation's foul, darling.
+
+[Area:Rep:Wary:Greet:RedLantern]
+Your reputation's a bit rough, love.
+Heard of you, darling. Mixed.
+
+[Area:Rep:Warm:Greet:RedLantern]
+Your reputation's sweet, love.
+Good things about you, darling.
+
+[Area:Rep:Celebrated:Greet:RedLantern]
+Everyone knows you, darling!
+You're famous, love!
+
+[Area:Gossip:Hostile:Greet:Gender:Male]
+The town has no time for you. Neither have I.
+People here speak against you.
+
+[Area:Gossip:Wary:Greet:Gender:Male]
+There's talk about you in town.
+People here are wary of you.
+
+[Area:Gossip:Warm:Greet:Gender:Male]
+The town speaks well of you.
+People here like you.
+
+[Area:Gossip:Celebrated:Greet:Gender:Male]
+The whole town praises you!
+You're well liked here.
+
+[Area:Rep:Hostile:Greet:Gender:Male]
+Your reputation is bad, far and wide.
+Your name is cursed across the region.
+
+[Area:Rep:Wary:Greet:Gender:Male]
+Your reputation is mixed.
+I've heard of you.
+
+[Area:Rep:Warm:Greet:Gender:Male]
+Your reputation is good.
+Your name is well thought of.
+
+[Area:Rep:Celebrated:Greet:Gender:Male]
+Your name is famous across the land!
+Everyone knows you.
+
+[Area:Gossip:Hostile:Greet:Gender:Female]
+The town can't stand you.
+People here say awful things about you.
+
+[Area:Gossip:Wary:Greet:Gender:Female]
+There's whispering about you around town.
+People here are nervous of you.
+
+[Area:Gossip:Warm:Greet:Gender:Female]
+The town says lovely things about you.
+People here are fond of you.
+
+[Area:Gossip:Celebrated:Greet:Gender:Female]
+The whole town adores you!
+Everyone here loves you!
+
+[Area:Rep:Hostile:Greet:Gender:Female]
+Your reputation is dreadful, far and wide.
+Your name is spoken with disgust everywhere.
+
+[Area:Rep:Wary:Greet:Gender:Female]
+Your reputation is worrying.
+I've heard of you. Some of it unsettling.
+
+[Area:Rep:Warm:Greet:Gender:Female]
+Your reputation is lovely.
+Your name is spoken fondly.
+
+[Area:Rep:Celebrated:Greet:Gender:Female]
+Your name is adored across the land!
+Everyone everywhere loves you!
+
+[Area:Gossip:Hostile:Greet:Age:Young]
+Everyone here hates you. Like, really hates you.
+The town talk about you is awful.
+
+[Area:Gossip:Wary:Greet:Age:Young]
+People here talk about you a lot. Not nicely.
+There's gossip about you.
+
+[Area:Gossip:Warm:Greet:Age:Young]
+Everyone here likes you!
+People say you're great.
+
+[Area:Gossip:Celebrated:Greet:Age:Young]
+You're, like, the most loved person in town!
+Everyone talks about you!
+
+[Area:Rep:Hostile:Greet:Age:Young]
+Your name's terrible everywhere.
+Everyone's heard bad stuff about you.
+
+[Area:Rep:Wary:Greet:Age:Young]
+Heard of you. Weird stuff.
+Your name gets around.
+
+[Area:Rep:Warm:Greet:Age:Young]
+Your name's good everywhere!
+Heard great stuff about you.
+
+[Area:Rep:Celebrated:Greet:Age:Young]
+You're famous! Everywhere!
+Everyone knows you!
+
+[Area:Gossip:Hostile:Greet:Age:Mature]
+The town speaks poorly of you.
+People here have little good to say of you.
+
+[Area:Gossip:Wary:Greet:Age:Mature]
+There's talk about you in town.
+People here are cautious.
+
+[Area:Gossip:Warm:Greet:Age:Mature]
+The town speaks well of you.
+People here like you.
+
+[Area:Gossip:Celebrated:Greet:Age:Mature]
+The town holds you in high regard.
+Everyone here speaks well of you.
+
+[Area:Rep:Hostile:Greet:Age:Mature]
+Your reputation is poor across the region.
+Your name is ill regarded.
+
+[Area:Rep:Wary:Greet:Age:Mature]
+Your reputation is mixed.
+I've heard of you.
+
+[Area:Rep:Warm:Greet:Age:Mature]
+Your reputation is good.
+Your name is well thought of.
+
+[Area:Rep:Celebrated:Greet:Age:Mature]
+Your reputation is excellent.
+Your name is known everywhere.
+
+[Area:Gossip:Hostile:Greet:Age:Elderly]
+In all my years, the town has rarely disliked anyone so much.
+People here speak ill of you, and I've heard plenty.
+
+[Area:Gossip:Wary:Greet:Age:Elderly]
+There's talk about you. I've heard a lot of talk in my time.
+People here are wary of you.
+
+[Area:Gossip:Warm:Greet:Age:Elderly]
+The town speaks well of you. That warms an old heart.
+People here like you.
+
+[Area:Gossip:Celebrated:Greet:Age:Elderly]
+In all my years, I've never heard a town so fond of anyone.
+Everyone here speaks well of you.
+
+[Area:Rep:Hostile:Greet:Age:Elderly]
+In all my years, I've rarely heard a worse reputation.
+Your name is cursed across the region.
+
+[Area:Rep:Wary:Greet:Age:Elderly]
+Your reputation is mixed. I've heard many in my time.
+I've heard of you.
+
+[Area:Rep:Warm:Greet:Age:Elderly]
+Your reputation is good. Takes me back.
+Your name is well thought of.
+
+[Area:Rep:Celebrated:Greet:Age:Elderly]
+In all my years, I've rarely heard such praise.
+Your name is known everywhere.
+
+[Area:Gossip:Hostile:Greet:Rep:Low]
+The town says what I already thought of you.
+People here agree with me about you.
+
+[Area:Gossip:Wary:Greet:Rep:Low]
+The town's talk fits what I've heard.
+People here are wary. As am I.
+
+[Area:Gossip:Warm:Greet:Rep:Low]
+The town likes you. Surprising.
+People here speak well of you. Odd.
+
+[Area:Gossip:Celebrated:Greet:Rep:Low]
+The town adores you. I'm baffled.
+Everyone praises you. I don't understand it.
+
+[Area:Rep:Hostile:Greet:Rep:Low]
+Your reputation matches what I know of you.
+Your name is as bad as I thought.
+
+[Area:Rep:Wary:Greet:Rep:Low]
+Your reputation fits.
+I've heard of you. No surprise.
+
+[Area:Rep:Warm:Greet:Rep:Low]
+Your reputation is good. I'm surprised.
+Your name is well spoken of. Strange.
+
+[Area:Rep:Celebrated:Greet:Rep:Low]
+Your name is famous. I don't see it.
+Everyone loves you. Not me, yet.
+
+[Area:Gossip:Hostile:Greet:Rep:High]
+The town speaks against you. I don't understand it.
+People here dislike you. That's not the you I know.
+
+[Area:Gossip:Wary:Greet:Rep:High]
+The town is wary of you. Odd.
+There's some talk about you. Surprising.
+
+[Area:Gossip:Warm:Greet:Rep:High]
+The town speaks well of you. Of course.
+People here like you. As they should.
+
+[Area:Gossip:Celebrated:Greet:Rep:High]
+The whole town adores you. Naturally.
+Everyone praises you. I'd expect nothing less.
+
+[Area:Rep:Hostile:Greet:Rep:High]
+Your reputation is bad. That's not the you I know.
+Your name is cursed. I don't believe it.
+
+[Area:Rep:Wary:Greet:Rep:High]
+Your reputation is mixed. Strange.
+I've heard odd things about you.
+
+[Area:Rep:Warm:Greet:Rep:High]
+Your reputation is good. As it should be.
+Your name is well spoken of.
+
+[Area:Rep:Celebrated:Greet:Rep:High]
+Your name is famous. Rightly so.
+Everyone knows you. Well deserved.
+
+[Area:Gossip:Hostile:Greet:Children]
+The grown-ups say you're not nice.
+Everybody says I shouldn't talk to you.
+People say you're mean.
+
+[Area:Gossip:Wary:Greet:Children]
+The grown-ups whisper about you.
+People say I should be careful with you.
+Are you nice? People say maybe not.
+
+[Area:Gossip:Warm:Greet:Children]
+The grown-ups say you're nice!
+People say you're kind! Hello!
+Everybody likes you!
+
+[Area:Gossip:Celebrated:Greet:Children]
+Everybody loves you!
+You're the one everyone talks about!
+Hello! Everybody says you're the best!
+
+[Area:Gossip:Hostile:Idle:Children]
+The grown-ups say you're not nice. Are you?
+Why does everybody say mean things about you?
+I'm not supposed to talk to you, I think.
+
+[Area:Gossip:Wary:Idle:Children]
+Are you really scary? People say maybe.
+I'm trying to be brave. People say things.
+Are you nice? I can't tell.
+
+[Area:Gossip:Warm:Idle:Children]
+Everybody says you're nice. I think so too.
+You're nice. Everybody says so.
+Do you want to be friends? Everybody likes you.
+
+[Area:Gossip:Celebrated:Idle:Children]
+I'm going to tell everyone I talked to you!
+You're the best! Everybody says so!
+Can I be like you when I grow up?
+
+[Area:Rep:Hostile:Greet:Children]
+People everywhere say you're not nice.
+The grown-ups say bad stories about you.
+Everybody's heard you're mean.
+
+[Area:Rep:Wary:Greet:Children]
+I heard stories about you. Some are scary.
+People far away talk about you.
+Are you the one from the stories?
+
+[Area:Rep:Warm:Greet:Children]
+I heard nice stories about you!
+People everywhere say you're kind!
+You're the nice one from the stories!
+
+[Area:Rep:Celebrated:Greet:Children]
+You're from the stories!
+Everybody knows you! Wow!
+You're famous! Hello!
+
+[Area:Rep:Hostile:Idle:Children]
+Are the stories about you true?
+I don't like the stories about you.
+The grown-ups tell bad stories about you.
+
+[Area:Rep:Wary:Idle:Children]
+Some stories say you're scary. Are you?
+I'm not sure about you yet.
+The stories about you are confusing.
+
+[Area:Rep:Warm:Idle:Children]
+The stories about you are nice.
+I like you. The stories say you're kind.
+You're nice, just like the stories.
+
+[Area:Rep:Celebrated:Idle:Children]
+I'm talking to someone from the stories!
+Wait till I tell everybody!
+Wow. You're really real!
+

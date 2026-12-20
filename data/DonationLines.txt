@@ -1,0 +1,1322 @@
+# DonationLines.txt - temple priest replies to a donation (Conversation Mode). NPC writer 2, 2026-12-20.
+# Keys: [Service:Donate:Thanks:<Token|Fair|Generous|Great>:<Angry|Neutral|Happy>], variants on the mood-less key [Service:Donate:Thanks:<Tier>:<suffix>].
+# [Service:Donate:RepUp:<Mood>] second line only when the deity rep really rose; [Service:Donate:Scorn:<Mood>] refused coin, gold not taken, amount page returns.
+# Variant suffixes: Arch:<A>, Race:<R>, Gender:<G>, Age:<Y>, Rep:Low|High, Tone:<T>, plain deity name. Tokens: %gold %deity %address. No Temple/HolyOrder sections on purpose (they would shadow all others).
+# NPC lines only. No props, no player names, no blessing or outcome claims.
+
+[Service:Donate:Thanks:Token:Angry]
+A few coins. The temple takes what is given.
+Hmph. It is little, but I will not refuse it.
+That will not fill much, but it is taken.
+Small coin, small thanks. Still, thanks.
+Is that all? Well. It is accepted.
+
+[Service:Donate:Thanks:Token:Neutral]
+Every coin helps the temple. Thank you.
+A small gift, kindly given. The temple thanks you.
+It is little, but it is welcome.
+Thank you. Even a few coins count for something here.
+The temple accepts your gift with thanks.
+
+[Service:Donate:Thanks:Token:Happy]
+Thank you, truly! Every bit matters.
+How kind of you! Even a little is a help.
+Bless you for giving what you could.
+A small gift, gladly taken. Thank you!
+Oh, that is thoughtful. The temple is grateful.
+
+[Service:Donate:Thanks:Fair:Angry]
+Very well. The temple accepts %gold.
+That will do. It is taken.
+A fair gift. I will not argue with it.
+Hmph. Decent enough. Thank you.
+Taken. See that you mean it.
+
+[Service:Donate:Thanks:Fair:Neutral]
+The temple thanks you for this gift.
+The temple receives %gold with thanks.
+A gift well given. Thank you.
+Your gift will be put to good use.
+Thank you. The temple is grateful.
+
+[Service:Donate:Thanks:Fair:Happy]
+Thank you, that is truly kind!
+What a fine gift. The temple is glad of it.
+Bless you for this, %address.
+This is a good gift, and gladly taken.
+Oh, thank you! That is most welcome.
+
+[Service:Donate:Thanks:Generous:Angry]
+Well. That is more than I expected. Thank you.
+Hmph. A generous gift. It is taken, and thanks given.
+That is a handsome sum. Do not think I am not grateful.
+Fine. Generous. The temple thanks you.
+I will say it even in a bad mood: that is generous.
+
+[Service:Donate:Thanks:Generous:Neutral]
+That is a generous gift. The temple thanks you.
+You give freely. Thank you.
+A kindness of %gold is not taken lightly here.
+A generous gift, and well received.
+Thank you. This will do a great deal of good.
+
+[Service:Donate:Thanks:Generous:Happy]
+Such generosity! Bless you for it, %address.
+This is wonderful! Thank you, thank you.
+You are far too kind. The temple is in your debt.
+What a generous heart you have!
+I am moved. Thank you for this gift.
+
+[Service:Donate:Thanks:Great:Angry]
+That is a great deal. Well. Thank you.
+Hmph. A gift of that size cannot be waved off. It is accepted with thanks.
+I will not complain about that. The temple is grateful.
+So much? Fine. Thank you. Truly.
+That is a great offering. I will say it plainly: thank you.
+
+[Service:Donate:Thanks:Great:Neutral]
+A great offering. The temple will not forget it.
+This is a gift of rare size. Thank you.
+You honour the temple with this gift.
+The temple is deeply thankful for so great a gift.
+A great offering of %gold, and gratefully received.
+
+[Service:Donate:Thanks:Great:Happy]
+This is overwhelming! Thank you, from my heart!
+A gift this great is a joy to receive. Bless you!
+I hardly know what to say. Thank you, thank you.
+What a gift! The temple will long speak of your kindness.
+You have made a great gift, and a glad day for us all.
+
+[Service:Donate:RepUp:Angry]
+Know that %deity noted it. Do not let it go to your head.
+The gods saw. Be worthy of it.
+Hmph. It seems %deity takes notice of you.
+Do not think it small. %deity noticed.
+Your gift was weighed, and found worth something.
+
+[Service:Donate:RepUp:Neutral]
+Be assured that %deity has taken note.
+I believe %deity looks on you more kindly now.
+The gods have noted this.
+Your gift has not gone unseen by %deity.
+I feel it: %deity is pleased.
+
+[Service:Donate:RepUp:Happy]
+Oh, I feel it! %deity is pleased with you!
+The gods have noticed, and they are glad!
+Surely %deity has heard of this gift.
+How wonderful. %deity looks on you with warmth.
+Today %deity smiles on you, truly!
+
+[Service:Donate:Scorn:Angry]
+A coin tossed with a bark? Keep it. The temple is no beggar.
+Is this how you give? Think again.
+I will not take it like that. Do better.
+Do you offer that to the gods? Think.
+No. Not like this. Take it back.
+
+[Service:Donate:Scorn:Neutral]
+That is not a gift, only a coin thrown. Take it back.
+The temple takes gifts, not insults. Give again.
+Give with a better grace, and I will take it.
+Not like that. Think it over.
+A gift should be given kindly. This is not.
+
+[Service:Donate:Scorn:Happy]
+Oh, no, no. Not like that. Try again, kindly.
+I would love to take it, but not in that way. Try once more.
+A gentler word would do wonders. Try again.
+Let us start over, shall we? Gently.
+I think you can do better than that, and I think you know it.
+
+[Service:Donate:Thanks:Token:Arch:Innocent]
+Oh, thank you! Every little bit is a wonder.
+That was kind of you. Thank you so much.
+I'm sure it will help someone. Thank you.
+
+[Service:Donate:Thanks:Fair:Arch:Innocent]
+Thank you! That is such a kind thing to do.
+I am so glad you gave. Thank you.
+The temple will be so pleased. Thank you!
+
+[Service:Donate:Thanks:Generous:Arch:Innocent]
+Oh, that is so much! Thank you, truly.
+You are so kind. I can hardly believe it.
+What a good heart you have. Thank you!
+
+[Service:Donate:Thanks:Great:Arch:Innocent]
+Oh my. That is so much. Thank you, thank you!
+I did not expect anyone to be this kind. Thank you.
+You have done a wonderful thing. Thank you with all my heart.
+
+[Service:Donate:Thanks:Token:Arch:Everyman]
+Every coin helps, friend. Thanks.
+Not much, but it all adds up. Thanks.
+Times are hard for all of us. That's kind.
+
+[Service:Donate:Thanks:Fair:Arch:Everyman]
+That's decent of you. Thanks.
+Good of you to give. The temple can use it.
+Fair gift, and fairly given. Thank you.
+
+[Service:Donate:Thanks:Generous:Arch:Everyman]
+Now that's generous. Thanks a lot.
+You're a good sort, giving like that.
+That'll do a lot of good. Thank you.
+
+[Service:Donate:Thanks:Great:Arch:Everyman]
+That's a fortune! Thank you, truly.
+I've not seen a gift like that in a long while. Thanks.
+Well, I'll say it: that's mighty generous.
+
+[Service:Donate:Thanks:Token:Arch:Hero]
+Every deed counts, however small. Thank you.
+A small gift, but a willing one. Well done.
+The weak are helped by many small coins. Thank you.
+
+[Service:Donate:Thanks:Fair:Arch:Hero]
+A worthy gift. You have my thanks.
+You give as a person of honour should. Thank you.
+Well given. The temple is stronger for it.
+
+[Service:Donate:Thanks:Generous:Arch:Hero]
+A noble gift. I thank you for it.
+That is a generous act. It is good to see.
+You help those who need help. Thank you.
+
+[Service:Donate:Thanks:Great:Arch:Hero]
+A truly great deed. The temple thanks you.
+Such a gift is worthy of a legend. Thank you.
+I salute your generosity. The temple will remember it.
+
+[Service:Donate:Thanks:Token:Arch:Outlaw]
+Heh. Every coin counts, I suppose. Thanks.
+Not much, but I won't turn it down.
+A few coins. Fine by me. Thanks.
+
+[Service:Donate:Thanks:Fair:Arch:Outlaw]
+Not bad. You've got some heart in you.
+Decent. I'll take it, and the temple will too.
+Huh. Fair enough. Thanks.
+
+[Service:Donate:Thanks:Generous:Arch:Outlaw]
+Well, well. That's more than I expected from you.
+Generous. I like that. Thank you.
+That's a good chunk of coin. Thanks for it.
+
+[Service:Donate:Thanks:Great:Arch:Outlaw]
+Gods, that's a lot. Thank you, honestly.
+Now that is a gift. Nobody's going to believe it.
+You've surprised me. Thank you.
+
+[Service:Donate:Thanks:Token:Arch:Explorer]
+Every traveller leaves something behind. Thanks.
+A small gift for the road's good fortune. Thank you.
+Thank you. Small things carry far.
+
+[Service:Donate:Thanks:Fair:Arch:Explorer]
+A kind gift. May your road be a fair one.
+Thank you. The temple will use it well.
+That is well given. Safe travels to you.
+
+[Service:Donate:Thanks:Generous:Arch:Explorer]
+A generous gift! The road must be kind to you.
+Thank you. Few give so freely on their way.
+That is most kind. May you see far and well.
+
+[Service:Donate:Thanks:Great:Arch:Explorer]
+That is a great gift. Thank you, and good roads.
+To give like that on the road... I'm moved. Thank you.
+You honour the temple. May your journeys reward you.
+
+[Service:Donate:Thanks:Token:Arch:Creator]
+A small gift, thoughtfully given. Thank you.
+Little things build large works. Thank you.
+Thank you. There is craft in giving well.
+
+[Service:Donate:Thanks:Fair:Arch:Creator]
+A gift well chosen. The temple thanks you.
+Thank you. This will go toward something lasting.
+Well given. It will be put to good use.
+
+[Service:Donate:Thanks:Generous:Arch:Creator]
+That is generous. It will build something good. Thank you.
+Such a gift makes lasting work possible. Thank you.
+Thank you. A generous hand is a rare gift of its own.
+
+[Service:Donate:Thanks:Great:Arch:Creator]
+A great gift. Something lasting will come of it.
+You give like someone who knows what endures. Thank you.
+That is a gift to be remembered. Thank you.
+
+[Service:Donate:Thanks:Token:Arch:Ruler]
+Small, but received. You may consider it noted.
+A modest tribute. The temple accepts.
+It is little, but a gesture is a gesture.
+
+[Service:Donate:Thanks:Fair:Arch:Ruler]
+An acceptable tribute. The temple thanks you.
+Well done. A fitting gift.
+You have done what is proper. Thank you.
+
+[Service:Donate:Thanks:Generous:Arch:Ruler]
+A generous tribute. It is acknowledged with thanks.
+That is a gift worthy of respect. Thank you.
+The temple appreciates such generosity. It is noted.
+
+[Service:Donate:Thanks:Great:Arch:Ruler]
+A fitting tribute, and a great one. It is acknowledged.
+Such generosity commands respect. The temple thanks you.
+That is an offering befitting the gods. We thank you.
+
+[Service:Donate:Thanks:Token:Arch:Magician]
+A small coin can turn a great wheel. Thank you.
+Little gifts, I find, return in unexpected ways.
+Thank you. Fate counts even the smallest.
+
+[Service:Donate:Thanks:Fair:Arch:Magician]
+A gift given, a thread woven. Thank you.
+The pattern of things shifts a little. Thank you.
+I thank you. Such gifts have a way of finding their meaning.
+
+[Service:Donate:Thanks:Generous:Arch:Magician]
+Generous, and perhaps it was fated. Thank you.
+The currents shift for those who give so. Thank you.
+A great kindness. It will echo, I think.
+
+[Service:Donate:Thanks:Great:Arch:Magician]
+Such a gift bends the pattern itself. Thank you.
+I felt it before you gave it. Thank you, truly.
+A great offering. The unseen takes note, I believe.
+
+[Service:Donate:Thanks:Token:Arch:Lover]
+How sweet of you. Thank you, %address.
+Even a small gift says something lovely about you.
+Thank you, dear. That was kind.
+
+[Service:Donate:Thanks:Fair:Arch:Lover]
+How kind, and so gracefully given. Thank you.
+You have a generous heart. I can see it.
+Thank you. I will think well of you for this.
+
+[Service:Donate:Thanks:Generous:Arch:Lover]
+You are generous, and it suits you. Thank you.
+What a beautiful gift. Thank you, truly.
+My heart is warm. Thank you for this.
+
+[Service:Donate:Thanks:Great:Arch:Lover]
+Such a gift! You are a wonder, %address.
+I am quite moved. Thank you, from my heart.
+A great gift from a great heart. Thank you.
+
+[Service:Donate:Thanks:Token:Arch:Caregiver]
+Bless you, dear. Every bit helps.
+That was kind. Thank you, and mind you look after yourself.
+Thank you. Have you eaten today?
+
+[Service:Donate:Thanks:Fair:Arch:Caregiver]
+Thank you, dear. You are very kind.
+That will help a great many. Thank you.
+Well, aren't you thoughtful. Thank you.
+
+[Service:Donate:Thanks:Generous:Arch:Caregiver]
+Oh, you shouldn't have, but I'm so glad you did. Thank you.
+This will help so many. Bless you.
+You've a good heart, dear. Thank you.
+
+[Service:Donate:Thanks:Great:Arch:Caregiver]
+Goodness, that's so much! Thank you, dear heart.
+You've done a wonderful thing. Bless you for it.
+Now I'll worry that you've left yourself enough! Thank you.
+
+[Service:Donate:Thanks:Token:Arch:Jester]
+Ha! A coin! Even the gods like a good joke. Thank you.
+A small coin, a large grin. Thank you.
+Hah, thank you. Every little bit, as they say.
+
+[Service:Donate:Thanks:Fair:Arch:Jester]
+Why, thank you! Even the gods might crack a smile.
+A fine gift! I might even stay solemn about it.
+Ha! Generous and pleasant. Thank you.
+
+[Service:Donate:Thanks:Generous:Arch:Jester]
+Well, strike me! That's generous. Thank you!
+Ha! That's a lot of pure kindness. Thank you.
+Now that's generous. I might even stop joking. Almost.
+
+[Service:Donate:Thanks:Great:Arch:Jester]
+Ha! You've left me speechless, which is rare. Thank you.
+A great gift! I'll have to be very solemn about this.
+Wonderful! Now I truly cannot think of a joke. Thank you.
+
+[Service:Donate:Thanks:Token:Arch:Sage]
+A small gift, and still a gift. Thank you.
+The value of giving lies in the will. Thank you.
+Thank you. Even small acts make a ledger of virtue.
+
+[Service:Donate:Thanks:Fair:Arch:Sage]
+A considered gift. The temple thanks you.
+Giving is a discipline. You do it well. Thank you.
+Thank you. Such gifts sustain the learned and the faithful.
+
+[Service:Donate:Thanks:Generous:Arch:Sage]
+A generous gift reflects a generous mind. Thank you.
+Thank you. The wise know the worth of giving.
+Most generous. It is received with gratitude.
+
+[Service:Donate:Thanks:Great:Arch:Sage]
+A great gift. Few understand its worth as you do. Thank you.
+That is a rare generosity. The temple is in your debt.
+A noble offering. I thank you with all sincerity.
+
+[Service:Donate:Thanks:Token:Race:Argonian]
+I thank you for the gift, small though it is.
+Little gifts, freely given. I am grateful.
+I accept it, with thanks.
+
+[Service:Donate:Thanks:Fair:Race:Argonian]
+I thank you. It is a good gift.
+You give well. I am grateful.
+That is kindly done. I thank you.
+
+[Service:Donate:Thanks:Generous:Race:Argonian]
+That is generous. I thank you, truly.
+Few give so freely. I am grateful.
+You are generous. I will not forget it.
+
+[Service:Donate:Thanks:Great:Race:Argonian]
+A great gift. I thank you with all my heart.
+I am grateful beyond words. Thank you.
+Such generosity is rare. I thank you.
+
+[Service:Donate:Thanks:Token:Race:Breton]
+Small, but thoughtfully given. Thank you.
+Every coin is useful. Thank you kindly.
+That is gracious of you. Thank you.
+
+[Service:Donate:Thanks:Fair:Race:Breton]
+That is most gracious. The temple thanks you.
+A fine gift. Thank you.
+How very kind. Thank you.
+
+[Service:Donate:Thanks:Generous:Race:Breton]
+Most generous. Thank you, truly.
+You are very generous. The temple is grateful.
+A gracious gift. I thank you for it.
+
+[Service:Donate:Thanks:Great:Race:Breton]
+A remarkable gift. Thank you with all my heart.
+I am quite overwhelmed. Thank you.
+Such magnanimity! Thank you.
+
+[Service:Donate:Thanks:Token:Race:DarkElf]
+Hm. Small, but not nothing. Thank you.
+Few give anything. You have. Thank you.
+A little coin. I will not scorn it.
+
+[Service:Donate:Thanks:Fair:Race:DarkElf]
+Few give without being asked twice. Thank you.
+A decent gift. It is appreciated.
+That is well done. Thank you.
+
+[Service:Donate:Thanks:Generous:Race:DarkElf]
+That is generous, more than most. Thank you.
+I did not expect that. Thank you.
+You are generous. It is noted, and appreciated.
+
+[Service:Donate:Thanks:Great:Race:DarkElf]
+That is remarkable. Thank you.
+Such a gift is rare in a hard world. Thank you.
+I am not easily moved. I am moved. Thank you.
+
+[Service:Donate:Thanks:Token:Race:HighElf]
+A modest gift, but refined in intent. Thank you.
+The gesture is what matters. Thank you.
+Acceptable, and appreciated.
+
+[Service:Donate:Thanks:Fair:Race:HighElf]
+A gracious gift. The temple thanks you.
+That is well done. Thank you.
+A fitting offering. Thank you.
+
+[Service:Donate:Thanks:Generous:Race:HighElf]
+A truly generous gift. Thank you.
+Such generosity does you credit. Thank you.
+That is fine and generous. We thank you.
+
+[Service:Donate:Thanks:Great:Race:HighElf]
+An exquisite generosity. Thank you.
+A gift worthy of any age. Thank you.
+Remarkable. The temple is deeply grateful.
+
+[Service:Donate:Thanks:Token:Race:Khajiit]
+This one thanks you for the small gift.
+Small coin, but this one is glad of it.
+This one accepts, and is grateful.
+
+[Service:Donate:Thanks:Fair:Race:Khajiit]
+This one thanks you. It is a good gift.
+Kind of you. This one is grateful.
+The temple is glad of it, and this one too.
+
+[Service:Donate:Thanks:Generous:Race:Khajiit]
+This one is surprised, and glad. Thank you.
+Most generous. This one thanks you.
+A generous gift. This one will not forget it.
+
+[Service:Donate:Thanks:Great:Race:Khajiit]
+Such a gift! This one is moved. Thank you.
+This one has no words. Only thanks.
+A great gift. This one thanks you with all warmth.
+
+[Service:Donate:Thanks:Token:Race:Nord]
+A small gift, but honestly given. Thanks.
+Every coin counts. Thank you.
+I'll take it, and gladly.
+
+[Service:Donate:Thanks:Fair:Race:Nord]
+That's a good gift. Thank you.
+Honest of you. The temple thanks you.
+Well given. Thanks.
+
+[Service:Donate:Thanks:Generous:Race:Nord]
+That's a generous gift. Thank you.
+You've a big heart. Thanks for this.
+Now that is a fine gift. Thanks.
+
+[Service:Donate:Thanks:Great:Race:Nord]
+That's a great gift! Thank you, truly.
+A gift worth telling at the hearth! Thanks.
+By the gods, that's generous. Thank you.
+
+[Service:Donate:Thanks:Token:Race:Orc]
+Small. But honest. Thanks.
+A few coins. I will take them.
+It is little. It is accepted.
+
+[Service:Donate:Thanks:Fair:Race:Orc]
+That is a good gift. Thanks.
+You give honestly. I respect that.
+A fair gift. The temple thanks you.
+
+[Service:Donate:Thanks:Generous:Race:Orc]
+That is generous. I respect it. Thanks.
+A strong gift. Thank you.
+You give well. Thanks.
+
+[Service:Donate:Thanks:Great:Race:Orc]
+That is a great gift. I am surprised. Thanks.
+A gift like that earns respect. Thank you.
+Strong gift. Strong heart. Thank you.
+
+[Service:Donate:Thanks:Token:Race:Redguard]
+Small, but given with honour. Thank you.
+A small gift, freely given. I thank you.
+Every grain counts, as we say. Thank you.
+
+[Service:Donate:Thanks:Fair:Race:Redguard]
+A worthy gift. I thank you.
+You give with honour. Thank you.
+That is well done. The temple thanks you.
+
+[Service:Donate:Thanks:Generous:Race:Redguard]
+A generous gift, honourably given. Thank you.
+That is a gift of rare quality. Thanks.
+You do honour to the temple. Thank you.
+
+[Service:Donate:Thanks:Great:Race:Redguard]
+A great gift. I thank you with respect.
+That is the gift of someone with true honour. Thank you.
+I am moved. Thank you for this.
+
+[Service:Donate:Thanks:Token:Race:WoodElf]
+A small gift, like a seed. Thank you.
+Little things grow, with care. Thank you.
+A kind gesture. Thanks.
+
+[Service:Donate:Thanks:Fair:Race:WoodElf]
+A good gift, kindly given. Thank you.
+That is well done. Thank you.
+Thank you. It will help things grow.
+
+[Service:Donate:Thanks:Generous:Race:WoodElf]
+A generous gift. Thank you.
+That is kind, truly. Thank you.
+Plenty to grow on. Thank you.
+
+[Service:Donate:Thanks:Great:Race:WoodElf]
+A great gift! Thank you, truly.
+That is a rare generosity. Thank you.
+Such kindness! The temple thanks you.
+
+[Service:Donate:Thanks:Token:Race:Imperial]
+A modest gift, but gladly accepted. Thank you.
+Every contribution matters. Thank you.
+That is civil of you. Thanks.
+
+[Service:Donate:Thanks:Fair:Race:Imperial]
+A proper gift. The temple thanks you.
+That is well and fairly given. Thank you.
+A fine contribution. Thank you.
+
+[Service:Donate:Thanks:Generous:Race:Imperial]
+A handsome gift. The temple is most grateful.
+Generosity befitting a good citizen. Thank you.
+That is a fine contribution. We thank you.
+
+[Service:Donate:Thanks:Great:Race:Imperial]
+A magnificent gift. Thank you.
+The temple is greatly in your debt. Thank you.
+Such generosity is the mark of a good person. Thank you.
+
+[Service:Donate:Thanks:Token:Gender:Male]
+A humble man of the temple thanks you for this.
+Small, but kind. Thank you, even for a little.
+Thank you. I am only a man, but I know a kind gesture.
+
+[Service:Donate:Thanks:Fair:Gender:Male]
+A man of the temple thanks you for this gift.
+Thank you. I will see it used well, as a man of my word.
+That is kind. I thank you.
+
+[Service:Donate:Thanks:Generous:Gender:Male]
+This man thanks you for so generous a gift.
+Generous. I am grateful, as a man of the temple.
+I will see this well used. Thank you.
+
+[Service:Donate:Thanks:Great:Gender:Male]
+A man of the temple cannot thank you enough.
+That is a great gift. I am humbled. Thank you.
+I thank you from the bottom of my heart.
+
+[Service:Donate:Thanks:Token:Gender:Female]
+A woman of the temple thanks you for this small kindness.
+Thank you. A small gift is still a kind one, and I notice it.
+Small, but kind. Thank you, even for a little.
+
+[Service:Donate:Thanks:Fair:Gender:Female]
+A woman of the temple thanks you for this gift.
+Thank you. I will see it used well, as I would my own.
+That is kind. I thank you.
+
+[Service:Donate:Thanks:Generous:Gender:Female]
+This woman thanks you for so generous a gift.
+Generous. I am grateful, as a woman of the temple.
+I will see this well used. Thank you.
+
+[Service:Donate:Thanks:Great:Gender:Female]
+A woman of the temple cannot thank you enough.
+That is a great gift. I am humbled. Thank you.
+I thank you from the bottom of my heart.
+
+[Service:Donate:Thanks:Token:Age:Young]
+I have not served long, but even I know a kind gift. Thank you.
+Thank you! I'm still learning, but small gifts matter.
+It's little, but I'm grateful. Thank you.
+
+[Service:Donate:Thanks:Fair:Age:Young]
+Thank you! I am still new to this, but I know a good gift.
+That is very kind. Thank you.
+I'll see it's used well. Thank you.
+
+[Service:Donate:Thanks:Generous:Age:Young]
+That's so generous! Thank you.
+I've not seen many gifts like this. Thank you.
+Thank you, truly. It means a lot to someone still learning.
+
+[Service:Donate:Thanks:Great:Age:Young]
+I... that's so much! Thank you, truly.
+I've never seen a gift like it. Thank you.
+I will remember this all my life. Thank you.
+
+[Service:Donate:Thanks:Token:Age:Mature]
+A small gift, but I have learned not to scorn those. Thank you.
+Thank you. Years teach you that little gifts matter.
+Every bit helps. Thank you.
+
+[Service:Donate:Thanks:Fair:Age:Mature]
+That is well given. Thank you.
+A good gift. I have seen worse. Thank you.
+Thank you. It will be put to good use.
+
+[Service:Donate:Thanks:Generous:Age:Mature]
+A generous gift. I have seen few such. Thank you.
+That is generous indeed. Thank you.
+I thank you. It is not often someone gives so freely.
+
+[Service:Donate:Thanks:Great:Age:Mature]
+That is a great gift, one of the finest in my service. Thank you.
+I am deeply grateful. Thank you.
+Such generosity is rare. Thank you with all my heart.
+
+[Service:Donate:Thanks:Token:Age:Elderly]
+A small gift. In my years I have learned that small gifts are the most honest. Thank you.
+Thank you. Time teaches the worth of little things.
+A few coins. I thank you for them.
+
+[Service:Donate:Thanks:Fair:Age:Elderly]
+A good gift. Thank you. These old hands will see it used.
+Well given. I have seen many givers, and you give well.
+Thank you. It is a kind thing to do.
+
+[Service:Donate:Thanks:Generous:Age:Elderly]
+In all my years, few have given so freely. Thank you.
+That is generous. My old heart is warmed. Thank you.
+A generous gift. I thank you.
+
+[Service:Donate:Thanks:Great:Age:Elderly]
+In all my years, I have seen few gifts as great. Thank you.
+My old eyes are wet. Thank you.
+A great gift. I will remember it as long as I live.
+
+[Service:Donate:Thanks:Token:Rep:Low]
+The temple does not ask who gives. It takes the gift.
+A few coins. Perhaps there is more to you than I thought.
+Small, and from you. Still, thank you.
+
+[Service:Donate:Thanks:Fair:Rep:Low]
+I had my doubts about you. Thank you, all the same.
+The gift is good, whoever gives it.
+Well. That was decent of you. Thank you.
+
+[Service:Donate:Thanks:Generous:Rep:Low]
+I did not expect that from you. Thank you.
+A generous gift. Perhaps I judged too soon.
+Generosity speaks louder than rumour. Thank you.
+
+[Service:Donate:Thanks:Great:Rep:Low]
+That is a great gift. It makes me reconsider you. Thank you.
+Whatever they say of you, this is a great kindness.
+I did not expect this. Thank you, truly.
+
+[Service:Donate:Thanks:Token:Rep:High]
+Even a small gift from you is welcome. Thank you.
+You need not give so much, but thank you.
+Thank you. You are known for your kindness here.
+
+[Service:Donate:Thanks:Fair:Rep:High]
+Thank you. It is no surprise from one so well regarded.
+A fine gift from a good name. Thank you.
+The temple is glad of you. Thank you.
+
+[Service:Donate:Thanks:Generous:Rep:High]
+A generous gift from a worthy soul. Thank you.
+You do your good name credit. Thank you.
+Your name is spoken well. This gift shows why.
+
+[Service:Donate:Thanks:Great:Rep:High]
+A great gift from a great name. Thank you.
+We are honoured. Thank you with all our hearts.
+Your fame is well deserved. Thank you.
+
+[Service:Donate:Thanks:Token:Tone:Polite]
+You ask so courteously. Thank you for the gift.
+Kindly said, and kindly given. Thank you.
+Thank you. Good manners make a gift sweeter.
+
+[Service:Donate:Thanks:Fair:Tone:Polite]
+Courteous in word and in gift. Thank you.
+So politely done. The temple thanks you.
+Thank you. It is a pleasure to receive such a gift.
+
+[Service:Donate:Thanks:Generous:Tone:Polite]
+Such courtesy and such generosity. Thank you.
+A kind word and a kind gift. Thank you.
+You are as gracious as you are generous. Thank you.
+
+[Service:Donate:Thanks:Great:Tone:Polite]
+A great gift, graciously given. Thank you.
+Your manners are as fine as your gift. Thank you.
+Such grace and such generosity. We thank you.
+
+[Service:Donate:Thanks:Token:Tone:Normal]
+Thank you. A little goes a long way.
+That's kind. Thanks.
+Thank you for the gift.
+
+[Service:Donate:Thanks:Fair:Tone:Normal]
+Thank you. That is a good gift.
+Kindly done. Thanks.
+The temple thanks you.
+
+[Service:Donate:Thanks:Generous:Tone:Normal]
+That is generous. Thank you.
+Thank you, truly. That's a generous gift.
+Very kind of you. Thanks.
+
+[Service:Donate:Thanks:Great:Tone:Normal]
+That's a great gift. Thank you.
+Thank you. That is wonderfully generous.
+A great gift. Thank you, truly.
+
+[Service:Donate:Thanks:Token:Tone:Blunt]
+Short words and a few coins. Still, thanks.
+You do not waste words. Fine. Thanks.
+Plain giving. The temple takes it.
+
+[Service:Donate:Thanks:Fair:Tone:Blunt]
+Plain words, honest coin. It is accepted.
+No fuss. Good. Thank you.
+Direct, at least. The gift is taken.
+
+[Service:Donate:Thanks:Generous:Tone:Blunt]
+You do not say much, but the gift speaks. Thank you.
+A blunt manner and a generous hand. Thank you.
+Gruff, but generous. Thank you.
+
+[Service:Donate:Thanks:Great:Tone:Blunt]
+Few words, a great gift. I thank you.
+Rough manners, a great heart. Thank you.
+You give like you speak: directly and fully. Thank you.
+
+[Service:Donate:Thanks:Token:Akatosh]
+Akatosh weighs every moment, and every gift. Thank you.
+A small gift, given in good time. Akatosh sees. Thank you.
+Thank you. Akatosh keeps time for all.
+
+[Service:Donate:Thanks:Fair:Akatosh]
+Akatosh thanks you through us. A good gift.
+A gift given in time is a gift well given. Thank you.
+May Akatosh's hours treat you kindly. Thank you.
+
+[Service:Donate:Thanks:Generous:Akatosh]
+A generous gift. Akatosh values those who give. Thank you.
+In the Dragon God's name, thank you.
+Akatosh sees all that passes. This gift is well noted.
+
+[Service:Donate:Thanks:Great:Akatosh]
+A great gift for Akatosh's house. Thank you.
+The Dragon God endures, and so will the memory of this. Thank you.
+May time be gentle with you. Thank you for this gift.
+
+[Service:Donate:Thanks:Token:Arkay]
+Arkay marks each coin as he marks each life. Thank you.
+A small gift for the Wheel. Thank you.
+Thank you. Arkay counts what is given.
+
+[Service:Donate:Thanks:Fair:Arkay]
+Thank you. Arkay honours the living who give.
+A fair gift, given while time allows. Thank you.
+Arkay thanks you. Life and death alike value a gift.
+
+[Service:Donate:Thanks:Generous:Arkay]
+A generous gift. Arkay honours such care for the living. Thank you.
+May Arkay keep your road long. Thank you.
+Thank you. The Wheel turns kindly for those who give.
+
+[Service:Donate:Thanks:Great:Arkay]
+A great gift for Arkay's keeping. Thank you.
+Thank you. Such generosity honours the cycle of life.
+May your own ending be gentle and far off. Thank you.
+
+[Service:Donate:Thanks:Token:Dibella]
+Dibella loves a gift given with grace. Thank you.
+A small gift, a lovely gesture. Thank you.
+Thank you. Beauty lives in small kindnesses.
+
+[Service:Donate:Thanks:Fair:Dibella]
+Dibella smiles on kindness. Thank you.
+A lovely gift, lovingly given. Thank you.
+Thank you. Dibella is pleased by open hearts.
+
+[Service:Donate:Thanks:Generous:Dibella]
+A generous gift, as Dibella loves. Thank you.
+How lovely, and how generous. Thank you.
+Dibella's heart is glad. Thank you.
+
+[Service:Donate:Thanks:Great:Dibella]
+A great and lovely gift for Dibella. Thank you.
+Such generosity is beauty itself. Thank you.
+Dibella cherishes open hands. Thank you.
+
+[Service:Donate:Thanks:Token:Julianos]
+Julianos teaches that small things sum to great ones. Thank you.
+A small gift, a sound reckoning. Thank you.
+Thank you. Julianos values careful giving.
+
+[Service:Donate:Thanks:Fair:Julianos]
+A reasoned gift, well given. Julianos approves. Thank you.
+Thank you. Julianos favours those who give with thought.
+That is a wise gift. Thank you.
+
+[Service:Donate:Thanks:Generous:Julianos]
+A generous gift. Julianos honours scholars and patrons alike. Thank you.
+Thank you. Knowledge and the temple alike are sustained by gifts.
+Wisdom shows in giving well. Thank you.
+
+[Service:Donate:Thanks:Great:Julianos]
+A great gift for Julianos. The temple thanks you.
+Such generosity is wisdom in action. Thank you.
+Julianos would call this a sound and noble act. Thank you.
+
+[Service:Donate:Thanks:Token:Kynareth]
+Kynareth tends the smallest seed. Thank you.
+A small gift, like a drop of rain. Thank you.
+Thank you. Kynareth's gifts are small as well as great.
+
+[Service:Donate:Thanks:Fair:Kynareth]
+Kynareth thanks you for this gift.
+May the winds carry your kindness. Thank you.
+A good gift. Kynareth smiles on the generous.
+
+[Service:Donate:Thanks:Generous:Kynareth]
+A generous gift. May Kynareth's winds be kind to you. Thank you.
+Thank you. Kynareth's rain falls on the giving.
+A kindness like the spring. Thank you.
+
+[Service:Donate:Thanks:Great:Kynareth]
+A great gift for Kynareth's keeping. Thank you.
+Such generosity honours the sky and the earth. Thank you.
+May Kynareth's winds always be at your back. Thank you.
+
+[Service:Donate:Thanks:Token:Mara]
+Mara loves every small kindness. Thank you.
+A small gift, given with love. Thank you.
+Thank you. Mara's mercy begins with small acts.
+
+[Service:Donate:Thanks:Fair:Mara]
+Mara thanks you for this gift.
+A kind gift, kindly given. Mara is pleased.
+Thank you. Mara loves those who give with an open heart.
+
+[Service:Donate:Thanks:Generous:Mara]
+Mara favours kindness freely given. Thank you.
+A generous gift, and a loving one. Thank you.
+Thank you. Mara's mercy is wide, and so is your giving.
+
+[Service:Donate:Thanks:Great:Mara]
+A great gift for Mara's house. Thank you.
+Such love in giving! Mara is moved. Thank you.
+May Mara's mercy cover your path. Thank you.
+
+[Service:Donate:Thanks:Token:Stendarr]
+Stendarr protects the weak. Even a small gift helps. Thank you.
+A small gift for the mercy of Stendarr. Thank you.
+Thank you. Stendarr remembers those who give.
+
+[Service:Donate:Thanks:Fair:Stendarr]
+Stendarr honours those who aid the weak. Thank you.
+A righteous gift. Thank you.
+Thank you. Mercy and justice rest on gifts like this.
+
+[Service:Donate:Thanks:Generous:Stendarr]
+A generous gift in Stendarr's name. Thank you.
+That will help many who need help. Thank you.
+Thank you. Stendarr's mercy is made real by such gifts.
+
+[Service:Donate:Thanks:Great:Stendarr]
+A great gift for the needy. Stendarr thanks you.
+Such mercy is the heart of Stendarr's way. Thank you.
+May Stendarr's shield cover you. Thank you.
+
+[Service:Donate:Thanks:Token:Zenithar]
+Honest coin, however small. Zenithar approves. Thank you.
+Every coin earned honestly honours Zenithar. Thank you.
+A small gift, a fair thing. Thank you.
+
+[Service:Donate:Thanks:Fair:Zenithar]
+Honest coin for honest work. Zenithar approves.
+Zenithar values fair dealing, and fair giving. Thank you.
+A good gift. Zenithar thanks you.
+
+[Service:Donate:Thanks:Generous:Zenithar]
+A generous gift. Zenithar prizes a hand that gives as well as earns. Thank you.
+Thank you. Zenithar honours the industrious and the open-handed.
+Generous coin, honestly given. Thank you.
+
+[Service:Donate:Thanks:Great:Zenithar]
+A great gift. Zenithar would call this good business for the soul. Thank you.
+Such generosity honours Zenithar's way. Thank you.
+May your work prosper. Thank you for this gift.
+
+[Service:Donate:RepUp:Arch:Innocent]
+Oh! I think the gods are pleased with you.
+Something feels warmer. I think they noticed.
+I hope you can feel it too. The gods are glad.
+
+[Service:Donate:RepUp:Arch:Everyman]
+Looks like the gods took notice. Good for you.
+Well now. Even the gods saw that one.
+Seems %deity is pleased. Nice work.
+
+[Service:Donate:RepUp:Arch:Hero]
+The gods mark a righteous deed. They marked this.
+Know that %deity looks on you with approval. Well earned.
+Your deed was seen above. Carry on.
+
+[Service:Donate:RepUp:Arch:Outlaw]
+Even the gods take notice sometimes. Heh.
+Huh. %deity has an eye on you now. Careful.
+Looks like you've got a friend up there.
+
+[Service:Donate:RepUp:Arch:Explorer]
+A good omen for your road. %deity took note.
+The gods saw. May it lead you somewhere fine.
+You travel lighter now, I think. %deity is pleased.
+
+[Service:Donate:RepUp:Arch:Creator]
+The gods approve of what you have made here today.
+A good deed, well shaped. %deity noticed.
+Something fine was made today. The gods saw it.
+
+[Service:Donate:RepUp:Arch:Ruler]
+The gods acknowledge it. As do I.
+Know that %deity has taken note of you. Be worthy.
+Your standing with %deity has improved. See you keep it so.
+
+[Service:Donate:RepUp:Arch:Magician]
+The threads shifted. %deity looked your way.
+I felt it turn, just now. You are seen.
+Something above stirred at your gift.
+
+[Service:Donate:RepUp:Arch:Lover]
+I think %deity is smiling at you. I certainly am.
+How lovely. The gods have noticed you, %address.
+You glow a little, I think. The gods are pleased.
+
+[Service:Donate:RepUp:Arch:Caregiver]
+The gods noticed, dear. They always do.
+I'm so glad. %deity is pleased with you.
+There, you see? Kindness is always noticed.
+
+[Service:Donate:RepUp:Arch:Jester]
+The gods noticed! I would bow, but I might not get up again.
+Ha! %deity is listening. Say something clever.
+A gift, and a smile from above. Not bad.
+
+[Service:Donate:RepUp:Arch:Sage]
+A gift well given draws the gods' regard. So it is.
+Be assured that %deity has marked it. As expected.
+Merit is noticed. It is the way of things.
+
+[Service:Donate:RepUp:Race:Argonian]
+I feel it. %deity looks on you kindly.
+The gods have seen. I am glad.
+Something good has been noted. I am pleased for you.
+
+[Service:Donate:RepUp:Race:Breton]
+The gods have noticed. How wonderful.
+I believe %deity is quite pleased.
+A good sign. %deity took notice.
+
+[Service:Donate:RepUp:Race:DarkElf]
+The gods took note. That is rarer than you think.
+Hm. %deity has seen you. Do not waste it.
+It seems %deity approves. Few get that.
+
+[Service:Donate:RepUp:Race:HighElf]
+The gods acknowledge it. As well they might.
+Know that %deity approves. A fitting reward.
+Your gift has been seen, and valued.
+
+[Service:Donate:RepUp:Race:Khajiit]
+This one believes %deity is pleased.
+The gods have noticed. This one is glad.
+A good sign. This one feels it.
+
+[Service:Donate:RepUp:Race:Nord]
+The gods saw that one. Good.
+I'd say %deity is pleased.
+Well done. They noticed.
+
+[Service:Donate:RepUp:Race:Orc]
+The gods saw. Good.
+Yes, %deity is pleased. I can tell.
+Strong act. They noticed.
+
+[Service:Donate:RepUp:Race:Redguard]
+The gods mark honest giving. They marked yours.
+Know that %deity looks on you with approval.
+A good deed, seen above.
+
+[Service:Donate:RepUp:Race:WoodElf]
+The gods noticed. A good seed, that.
+I feel it in the air: %deity is pleased.
+Something has taken root. The gods are glad.
+
+[Service:Donate:RepUp:Race:Imperial]
+The gods acknowledge such conduct. Well done.
+Be assured that %deity has taken note. A fine thing.
+Your gift has been seen. The temple is pleased too.
+
+[Service:Donate:RepUp:Gender:Male]
+A man of the temple can feel such things. %deity is pleased.
+The gods noticed. I am sure of it.
+I feel it clearly: %deity is glad.
+
+[Service:Donate:RepUp:Gender:Female]
+A woman of the temple can feel such things. %deity is pleased.
+The gods noticed. I am sure of it.
+I feel it clearly: %deity is glad.
+
+[Service:Donate:RepUp:Age:Young]
+I... I think I felt it! %deity noticed!
+Is that what it feels like? The gods are pleased.
+Oh, they noticed. I'm sure of it.
+
+[Service:Donate:RepUp:Age:Mature]
+I have felt this before. The gods are pleased.
+A good sign. %deity noticed.
+Experience tells me: %deity approves.
+
+[Service:Donate:RepUp:Age:Elderly]
+I have felt it only a few times. %deity is pleased.
+These old bones know that feeling. The gods noticed.
+A good sign. I am glad to have witnessed it.
+
+[Service:Donate:RepUp:Rep:Low]
+Even for you, the gods took notice. Make of that what you will.
+Even %deity has seen it. That is something, from you.
+Perhaps there is hope for you yet. The gods noticed.
+
+[Service:Donate:RepUp:Rep:High]
+As you deserve. %deity favours you.
+The gods see good in you. As do we.
+Fitting. %deity holds you in regard.
+
+[Service:Donate:RepUp:Tone:Polite]
+Your courtesy was seen, too. %deity is pleased.
+Kind words and kind coin. The gods noticed both.
+Such grace does not go unseen.
+
+[Service:Donate:RepUp:Tone:Normal]
+The gods noticed. Good.
+Well done. %deity took note.
+That counted for something above.
+
+[Service:Donate:RepUp:Tone:Blunt]
+Plainly given, plainly noted. %deity saw.
+Your gruffness did not hide it. The gods saw.
+Few words, but %deity heard the gift.
+
+[Service:Donate:RepUp:Akatosh]
+Akatosh has marked it. Time will not forget.
+The Dragon God's regard is yours today.
+A moment well spent, and Akatosh saw it.
+
+[Service:Donate:RepUp:Arkay]
+Arkay has marked it. The Wheel turns kindly.
+Arkay has seen the gift, and the giver.
+One day you will be glad Arkay noticed.
+
+[Service:Donate:RepUp:Dibella]
+Dibella looks on you with warmth.
+Dibella's smile is on you. Be glad of it.
+Beauty noticed beauty. Dibella saw.
+
+[Service:Donate:RepUp:Julianos]
+Julianos has weighed it, and found it sound.
+Wisdom noticed wisdom today.
+Julianos approves of the reckoning. Well done.
+
+[Service:Donate:RepUp:Kynareth]
+Kynareth felt it. The wind shifts in your favour.
+Kynareth's regard is on you now.
+Something stirred in the air. Kynareth is pleased.
+
+[Service:Donate:RepUp:Mara]
+Mara's love is on you today.
+Mara has seen your kindness.
+Mara is pleased. I can feel her mercy near.
+
+[Service:Donate:RepUp:Stendarr]
+Stendarr has seen the giver. Well done.
+Stendarr's regard is on those who help the weak.
+Mercy noticed. Stendarr is pleased.
+
+[Service:Donate:RepUp:Zenithar]
+Zenithar has tallied it, and found it good.
+Honest giving. Zenithar noted it.
+Zenithar approves of your open hand.
+
+[Service:Donate:Scorn:Arch:Innocent]
+That was a little rude. Could you try again?
+Oh. That wasn't very nice. Please give kindly.
+I don't think that's how you give. Try again.
+
+[Service:Donate:Scorn:Arch:Everyman]
+Come on, friend. Not like that.
+Barking at a priest and then paying? No.
+Try that again with some manners.
+
+[Service:Donate:Scorn:Arch:Hero]
+A gift without respect is no gift. Try again.
+Honour is in the manner. Do better.
+I will not take it so. Offer it properly.
+
+[Service:Donate:Scorn:Arch:Outlaw]
+Heh. Nice try, but I am no tavern keeper. Try again.
+You can't toss gold at me. Give properly.
+I have been spoken to worse, but not for this. Again.
+
+[Service:Donate:Scorn:Arch:Explorer]
+Not like that. Slow down, give it right.
+A gift given in haste is a gift spoiled. Again.
+That was careless. Try once more.
+
+[Service:Donate:Scorn:Arch:Creator]
+A gift is a craft. That was sloppy. Again.
+Give it with care, or not at all.
+There is form in giving. You have none. Again.
+
+[Service:Donate:Scorn:Arch:Ruler]
+You offer tribute like an insult. Try again.
+Mind your manner when giving. Again.
+I will not accept a gift in such tone.
+
+[Service:Donate:Scorn:Arch:Magician]
+The gift was soured by the giving. Again, softly.
+Give with a clearer heart. Then I will take it.
+Unsettled intent. Try again.
+
+[Service:Donate:Scorn:Arch:Lover]
+Darling, that was not a gift. That was a toss. Try again.
+You can do so much better. Try again, gently.
+Give it sweetly, and I will gladly take it.
+
+[Service:Donate:Scorn:Arch:Caregiver]
+Oh, dear. Not like that. Take a breath and try again.
+You can give kindly, I know you can.
+There now, a little gentler. Try again.
+
+[Service:Donate:Scorn:Arch:Jester]
+Ha! Is that how you give? Try again, with feeling.
+Even I give with more grace, and I am hardly graceful.
+Nice throw. Terrible gift. Again.
+
+[Service:Donate:Scorn:Arch:Sage]
+A gift without grace is only a transaction. Again.
+The manner of giving is part of the gift. Again.
+I cannot take that in such a spirit.
+
+[Service:Donate:Scorn:Race:Argonian]
+I cannot take it so. Offer it kindly.
+The gift is spoiled by how it is given. Try again.
+I would accept it gladly if given with respect.
+
+[Service:Donate:Scorn:Race:Breton]
+That was not well done. Again, with some manners.
+I will not accept a gift offered so.
+A little courtesy, if you please.
+
+[Service:Donate:Scorn:Race:DarkElf]
+You throw coin at a priest. Bold. Try again.
+I take insults poorly and gifts well. Which is this?
+Not like that. Do it properly.
+
+[Service:Donate:Scorn:Race:HighElf]
+A gift without grace is beneath us both. Again.
+I decline to accept it in such a manner.
+Perhaps with a little refinement.
+
+[Service:Donate:Scorn:Race:Khajiit]
+This one will not take it so. Try again, kindly.
+Rough giving. This one declines.
+Give properly, and this one will accept.
+
+[Service:Donate:Scorn:Race:Nord]
+That's no way to give. Try it with some respect.
+Bark at me and give coin? No.
+Give it right, or not at all.
+
+[Service:Donate:Scorn:Race:Orc]
+No. Give it with respect.
+That is an insult. Try again.
+I will not take coin thrown at me.
+
+[Service:Donate:Scorn:Race:Redguard]
+A gift without honour is no gift. Try again.
+I do not accept such giving. Try again.
+Give it as one honourable soul to another.
+
+[Service:Donate:Scorn:Race:WoodElf]
+That soured the gift. Try again, softly.
+You give as if you resent it. Again.
+I will take it gladly if it is given kindly.
+
+[Service:Donate:Scorn:Race:Imperial]
+That is not proper conduct. Try again.
+I cannot accept a gift offered so rudely.
+A little civility, and I will take it.
+
+[Service:Donate:Scorn:Gender:Male]
+A man of the temple does not take a gift tossed at him. Try again.
+I cannot take it in such a spirit.
+Give it with respect, and I will accept.
+
+[Service:Donate:Scorn:Gender:Female]
+A woman of the temple does not take a gift tossed at her. Try again.
+I cannot take it in such a spirit.
+Give it with respect, and I will accept.
+
+[Service:Donate:Scorn:Age:Young]
+That was not nice. I would rather you give kindly.
+I'm still learning, but I know that's not how to give.
+Please. Try again, more gently.
+
+[Service:Donate:Scorn:Age:Mature]
+I have seen many people give gifts. That was not one. Again.
+Give it as you mean it, or not at all.
+Not like that. Again.
+
+[Service:Donate:Scorn:Age:Elderly]
+In all my years, I have rarely seen so poor a giving. Again.
+These old ears did not like that tone. Again.
+Give it kindly, and I will take it.
+
+[Service:Donate:Scorn:Rep:Low]
+That is exactly how I would expect you to give. Again.
+I had hoped for better from you. Try again.
+Do not make me regret my doubt. Again.
+
+[Service:Donate:Scorn:Rep:High]
+That is beneath you. Give it properly.
+I expected better from one so well regarded. Again.
+Surely you can do better than that.
+
+[Service:Donate:Scorn:Tone:Blunt]
+You bark your gifts. That will not do. Again.
+Plain speech is fine. Rudeness is not. Again.
+Say it without the growl, and I will take it.
+
+[Service:Donate:Scorn:Akatosh]
+Akatosh does not take gifts given in contempt. Again.
+Give with respect in the Dragon God's house.
+Offer it properly.
+
+[Service:Donate:Scorn:Arkay]
+Arkay respects the living, and so do I. Give kindly.
+A gift tossed in rudeness. Not here.
+Give with respect, or not at all.
+
+[Service:Donate:Scorn:Dibella]
+Dibella loves grace in giving. That was none. Again.
+Beauty cannot be tossed. Give it sweetly.
+Try again, with a softer heart.
+
+[Service:Donate:Scorn:Julianos]
+Julianos teaches manner before matter. Again.
+A gift thrown carelessly is no gift. Again.
+Think before you give, and give with reason.
+
+[Service:Donate:Scorn:Kynareth]
+Kynareth does not take what is thrown. Give gently.
+That was a gale, not a breeze. Softer.
+Try again with a gentler hand.
+
+[Service:Donate:Scorn:Mara]
+Mara teaches kindness in giving. That was none. Again.
+Give it with love, not contempt.
+A gentler hand, please.
+
+[Service:Donate:Scorn:Stendarr]
+Stendarr values mercy even in giving. That was rough. Again.
+Give it with respect to those it will help.
+Mercy begins in manner. Again.
+
+[Service:Donate:Scorn:Zenithar]
+Zenithar likes honest coin honestly given. That was neither. Again.
+A fair deal needs fair manners. Again.
+Give it properly, and we are square.
+

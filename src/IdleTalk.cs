@@ -33,7 +33,7 @@ namespace ConversationMode
 
         const int Children = 514;
         static Dictionary<string, List<string>> lines;
-        static readonly Dictionary<string, string> lastLine = new Dictionary<string, string>();
+        internal static readonly Dictionary<string, string> lastLine = new Dictionary<string, string>();
 
         public static int LineCount { get { int n = 0; if (lines != null) foreach (var l in lines.Values) n += l.Count; return n; } }
 
@@ -69,10 +69,19 @@ namespace ConversationMode
             string band = NpcDisposition.Band(c, c.Disposition);   // v0.46.0: Web.txt [First:MoodBand]
             string mood = refused ? "Angry" : band == "Low" ? "Angry" : band == "High" ? "Happy" : "Neutral";
             bool child = Web.IsChild(c);   // v0.41.0
+            if (child && Ripple.Warned(c)) { string cw = Ripple.Line(c, "Idle"); if (!string.IsNullOrEmpty(cw)) return cw; }   // v0.75.0 ripple
             // v0.32.0 (user): Lower lines only once the NPC knows about the look; an unaware NPC just finds the
             // silence odd (Upper lines).
             bool lower = !child && !refused && c.Lower && EyesUpHere.AwareOfLook(c);
             string s = stage.ToString();
+            // v0.66.0 race prejudice: an idle remark about the player's race (Web [Sum:PrejudiceChance] Idle)
+            if (!refused && !lower)
+            {
+                string ai = AreaOpinion.Line(c, "Idle");   // v0.76.1 system 9: town / region talk (once per talk)
+                if (!string.IsNullOrEmpty(ai)) return ai;
+                string pi = Prejudice.Maybe(c, "Idle");
+                if (!string.IsNullOrEmpty(pi)) return pi;
+            }
 
             // [kind with mood, kind without mood] pairs, best first
             var chain = new List<string[]>();
@@ -166,6 +175,17 @@ namespace ConversationMode
             idleSince = now;
             // v0.32.0 (user): idling on the Lower portrait risks a stare check, at a lower chance than an answer.
             // A bust or tolerated remark takes the idle line's place (the bust plays its usual sequence).
+            if (ConversationLayout.InteractMode)
+            {
+                string il = null;
+                try { il = InteractIdle(c, idleStage); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Interact idle: " + e.Message); }
+                if (il != null)
+                {
+                    if (debugLog) Debug.Log("[ConversationMode] Interact idle, stage " + idleStage + ": " + il);
+                    lay.AddNpcLineKeepMenu(SvcFill(il, CurTone(), -1, null));
+                    return;
+                }
+            }
             if (c.Lower)
             {
                 EyesUpHere rule = null;

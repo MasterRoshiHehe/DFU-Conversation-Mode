@@ -606,6 +606,8 @@ namespace ConversationMode
 
         void AnswerOffer(Button button, string label)
         {
+            // v0.75.1 CM Auto Test sandbox: a quest is never accepted; the offer is declined instead.
+            if (label == "Accept" && offerNo != null && CMTest.Block("QuestAccept")) { button = offerNo; label = "Decline"; }
             DaggerfallMessageBox mb = offerBox;
             offerBox = null;
             offerNo = null;
@@ -664,7 +666,7 @@ namespace ConversationMode
             return !skinEnabled || layoutMode != 0 || (skins.TryGetValue(w, out rec) && (rec.done || rec.failed));
         }
 
-        ConversationLayout CurrentLayout()
+        internal ConversationLayout CurrentLayout()
         {
             SkinRecord rec;
             if (activeWindow != null && skins.TryGetValue(activeWindow, out rec))

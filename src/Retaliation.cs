@@ -248,8 +248,8 @@ namespace ConversationMode
             {
                 Vector3 pos = GameManager.Instance.PlayerObject.transform.position;
                 StaticNPC talking = TalkManager.Instance.StaticNPC;
-                foreach (StaticNPC s in UnityEngine.Object.FindObjectsOfType<StaticNPC>())
-                    if (s != talking && s.isActiveAndEnabled && (s.transform.position - pos).sqrMagnitude < 64f) n++;
+                foreach (StaticNPC s in SceneCache.Statics())   // v0.77.0
+                    if (s != null && s != talking && s.isActiveAndEnabled && (s.transform.position - pos).sqrMagnitude < 64f) n++;
                 foreach (MobilePersonNPC m in UnityEngine.Object.FindObjectsOfType<MobilePersonNPC>())
                     if (m.isActiveAndEnabled && (m.transform.position - pos).sqrMagnitude < 64f) n++;
             }
@@ -402,7 +402,7 @@ namespace ConversationMode
         {
             if (HitStyle == 1) return false;
             if (HitStyle == 2) return true;
-            return UnityEngine.Random.value < PunchChance(c, r);
+            return SocialActs.Roll(c, "punch") < PunchChance(c, r);
         }
 
         internal static float PunchChance(SocialContext c, Read r)
@@ -423,7 +423,7 @@ namespace ConversationMode
                 if (a.Equals("Hit", StringComparison.OrdinalIgnoreCase))
                 {
                     // v0.33.0: the archetype's readiness to strike (Outlaw/Hero more, Caregiver/Jester/Sage less).
-                    if (CanHit(c, r) && (r.HitScale >= 1f || UnityEngine.Random.value < r.HitScale)) { pool.Add("Hit"); if (r.HitScale >= 2f) pool.Add("Hit"); }
+                    if (CanHit(c, r) && (r.HitScale >= 1f || SocialActs.Roll(c, "hitscale") < r.HitScale)) { pool.Add("Hit"); if (r.HitScale >= 2f) pool.Add("Hit"); }
                     continue;
                 }
                 if (!ActionRuthless.TryGetValue(a, out need)) continue;
@@ -440,7 +440,7 @@ namespace ConversationMode
                 return pool[0];
             // A Brotherhood warning, once started, always continues.
             if (pool.Contains("Warning") && c.Npc.Warnings > 0) return "Warning";
-            return pool[UnityEngine.Random.Range(0, pool.Count)];
+            return pool[SocialActs.RollRange(c, "choose", 0, pool.Count)];
         }
 
         // v0.20.4 (user: throw-outs should be more common in other buildings than temples): on a dismissal the
@@ -455,7 +455,7 @@ namespace ConversationMode
                 if (!pe.IsPlayerInsideBuilding) return false;
                 if (pe.BuildingType == DFLocation.BuildingTypes.Temple && r.Deity != null && TempleMode == 1) return true;   // the player's setting
                 float chance = ThrowOutChance(c, r, pe.BuildingType);
-                float roll = UnityEngine.Random.value;
+                float roll = SocialActs.Roll(c, "throwout");
                 Debug.Log(string.Format("[ConversationMode] Consequences: throw-out chance {0:0%} in {1} (roll {2:0.00}).", Mathf.Min(1f, chance), pe.BuildingType, roll));
                 return roll < chance;
             }
@@ -534,6 +534,7 @@ namespace ConversationMode
             if (PendingArrest == PlayerEntity.Crimes.None || conversationOpen) return;
             PlayerEntity.Crimes crime = PendingArrest;
             PendingArrest = PlayerEntity.Crimes.None;
+            if (CMTest.Block("Arrest", crime.ToString())) return;   // v0.75.1 CM Auto Test sandbox: no guards
             try
             {
                 PlayerEntity p = GameManager.Instance.PlayerEntity;
@@ -554,7 +555,7 @@ namespace ConversationMode
                     if (pe.Interior != null && pe.Interior.FindLowestOuterInteriorDoor(out door, out normal))
                     {
                         door += normal * (GameManager.Instance.PlayerController.radius + 0.1f);
-                        n = UnityEngine.Random.Range(2, 6);
+                        n = SocialActs.RollRange(Social.Current, "guards", 2, 6);
                         for (int i = 0; i < n; i++) p.SpawnCityGuard(door, Vector3.forward);
                     }
                     how = n + " guard(s) through the door of the " + pe.BuildingType;
@@ -576,6 +577,7 @@ namespace ConversationMode
 
         static void Damage(PlayerEntity p, int amount, bool canKill)
         {
+            if (CMTest.Block("Damage", amount + " HP")) return;   // v0.75.1 CM Auto Test sandbox: no damage
             if (!canKill) amount = Mathf.Min(amount, p.CurrentHealth - 1);
             if (amount > 0) p.DecreaseHealth(amount);   // engine path: shields, difficulty and damage mods apply
         }
@@ -608,15 +610,15 @@ namespace ConversationMode
             HitPlan h = new HitPlan();
             h.Punch = Punches(c, r);
             h.DodgeChance = DodgeChance(c);
-            h.Dodged = UnityEngine.Random.value < h.DodgeChance;
+            h.Dodged = SocialActs.Roll(c, "dodge") < h.DodgeChance;
             if (!h.Dodged)
             {
-                float pct = HitShare(c, r, h.Punch, UnityEngine.Random.value);
+                float pct = HitShare(c, r, h.Punch, SocialActs.Roll(c, "hitshare"));
                 h.Pct = pct;
                 h.Amount = Mathf.Max(1, Mathf.RoundToInt(p.MaxHealth * pct));
-                if (h.Punch && UnityEngine.Random.value < Web.Sum("PunchWinds", c, 0f, 0.3f))   // Web.txt [Sum:PunchWinds]
-                    h.Fatigue = Mathf.RoundToInt(Web.Sum("PunchWindAmount", c, 0f, UnityEngine.Random.Range(2, 6),   // v0.55.2
-                        new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Roll", UnityEngine.Random.value } }));
+                if (h.Punch && SocialActs.Roll(c, "punchwinds") < Web.Sum("PunchWinds", c, 0f, 0.3f))   // Web.txt [Sum:PunchWinds]
+                    h.Fatigue = Mathf.RoundToInt(Web.Sum("PunchWindAmount", c, 0f, SocialActs.RollRange(c, "windamt", 2, 6),   // v0.55.2
+                        new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Roll", SocialActs.Roll(c, "windroll") } }));
             }
             PendingHit = h;
             Debug.Log(string.Format("[ConversationMode] Consequences: {0} rolled ({1}), played in sequence.", h.Punch ? "punch" : "slap", h.Dodged ? "dodge" : h.Amount + " HP"));
@@ -655,7 +657,7 @@ namespace ConversationMode
             NpcDisposition.Change(c, "HitLanded", 1, h.Punch ? "punched the player" : "slapped the player");
             Damage(p, h.Amount, false);
             ConversationLayout.Meta((h.Punch ? "Punched for " : "Slapped for ") + h.Amount + " damage", ConversationLayout.MetaBad);   // v0.42.1
-            if (h.Fatigue > 0)
+            if (h.Fatigue > 0 && !CMTest.Block("Fatigue", h.Fatigue.ToString()))   // v0.75.1 CM Auto Test sandbox
                 p.DecreaseFatigue(h.Fatigue, true);
             try
             {
@@ -712,7 +714,7 @@ namespace ConversationMode
         static string Fee(SocialContext c, Read r, bool fine)
         {
             PlayerEntity p = GameManager.Instance.PlayerEntity;
-            int amount = FeeAmount(c, r, UnityEngine.Random.value);
+            int amount = FeeAmount(c, r, SocialActs.Roll(c, "fee"));
             amount = Mathf.Min(amount, p.GoldPieces);
             if (DemandEnabled && ContextualResponses.Enabled && Social.Enabled && amount > 0 && c != null && c.Npc != null)
             {
@@ -753,6 +755,7 @@ namespace ConversationMode
 
         static bool Cast(string key, int duration, int magMin, int magMax)
         {
+            if (CMTest.Block("Spell", key)) return true;   // v0.75.1 CM Auto Test sandbox: the act and its line run, no spell
             try
             {
                 EntityEffectManager m = GameManager.Instance.PlayerEffectManager;
@@ -769,13 +772,13 @@ namespace ConversationMode
         {
             PlayerEntity p = GameManager.Instance.PlayerEntity;
             if (r.P.Spells.Count == 0) return null;
-            string key = r.P.Spells[UnityEngine.Random.Range(0, r.P.Spells.Count)];
+            string key = r.P.Spells[SocialActs.RollRange(c, "spell", 0, r.P.Spells.Count)];
             bool ok;
             switch (key.ToLowerInvariant())
             {
                 case "shock": case "burn": case "frost":
                     if (!PlayerHurtable(p, HurtFloor(c))) return null;
-                    Damage(p, Mathf.Max(1, Mathf.RoundToInt(p.MaxHealth * UnityEngine.Random.Range(0.05f, 0.10f))), false);
+                    Damage(p, Mathf.Max(1, Mathf.RoundToInt(p.MaxHealth * (0.05f + 0.05f * SocialActs.Roll(c, "spelldmg")))), false);
                     string lk = key.ToLowerInvariant();
                     try { DaggerfallUI.Instance.PlayOneShot(lk == "burn" ? SoundClips.SpellImpactFire : lk == "frost" ? SoundClips.SpellImpactCold : SoundClips.SpellImpactShock); } catch { }
                     c.Main.HitFeedback(false);
@@ -810,7 +813,7 @@ namespace ConversationMode
 
         static string Drain(SocialContext c, Read r)
         {
-            string stat = DrainStats[UnityEngine.Random.Range(0, DrainStats.Length)];
+            string stat = DrainStats[SocialActs.RollRange(c, "drain", 0, DrainStats.Length)];
             bool ok = Cast("Drain-" + stat, 1, 1, 3);
             Debug.Log("[ConversationMode] Consequences: drain " + stat + (ok ? "" : " (not available)") + ".");
             if (ok) ConversationLayout.Meta("Drained of " + stat, ConversationLayout.MetaBad);   // v0.42.1
@@ -833,13 +836,13 @@ namespace ConversationMode
             PlayerEntity p = GameManager.Instance.PlayerEntity;
             float dodge = ThroatDodge(c);
             c.Npc.Warnings = 0;
-            if (UnityEngine.Random.value < dodge)
+            if (SocialActs.Roll(c, "throatdodge") < dodge)
             {
                 PlayDodge();
                 Debug.Log(string.Format("[ConversationMode] Consequences: throat cut dodged ({0:0%}).", dodge));
                 return "ThroatDodged";
             }
-            int amount = Mathf.RoundToInt(p.CurrentHealth * UnityEngine.Random.Range(0.6f, 0.9f));
+            int amount = Mathf.RoundToInt(p.CurrentHealth * (0.6f + 0.3f * SocialActs.Roll(c, "throatcut")));
             if (Deadly) amount = p.CurrentHealth;
             Damage(p, Mathf.Max(1, amount), Deadly);
             try { DaggerfallUI.Instance.PlayOneShot(SoundClips.Hit5); } catch { }

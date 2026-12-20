@@ -41,12 +41,17 @@ namespace ConversationMode
         public int LastDay;      // last meeting (in-game day), drives opinion decay
         public int PrevDay;      // the meeting before that ("it's been a while")
         public int FriendlyDay = -1;   // day the first-friendly-answer bonus was given
+        public int ToneDay = -1;       // v0.67.12 (tester exploit): day of the last tone-roll opinion gain
+        public int ToneMask;           // tones (bit 0 Polite, bit 2 Blunt) that already gave their gain that day
         public float VoicePitch;       // v0.31.0: voice-click pitch, set on first talk (0 = not yet)
         public int VoiceV;             // v0.31.3: range version the pitch was rolled with
         public int SeenRank = -1;      // v0.38.0: the player's rank in the guild shared with this NPC at the last meeting
         public List<string> Facts = new List<string>();   // learned facts (permanent)
         public List<string> Flags = new List<string>();   // notable flags: favour, insult... (permanent)
-        public bool HasMemory { get { return Met || (Facts != null && Facts.Count > 0) || (Flags != null && Flags.Count > 0) || Opinion != 0; } }
+        public int Bond;               // v0.74.0 system 7: 1 = bonded (latched; LongMemory, Web [First:Bond]); never pruned
+        public int Wit;                // v0.76.0 system 8: the last witnessed event (Events.Seq) this NPC has reacted to
+        public List<long> Mem = new List<long>();   // v0.74.0 system 7: packed key memories (LongMemory.Pack), bonded NPCs only
+        public bool HasMemory { get { return Met || (Facts != null && Facts.Count > 0) || (Flags != null && Flags.Count > 0) || Opinion != 0 || Bond > 0 || (Mem != null && Mem.Count > 0); } }
     }
 
     public class SocialContext
@@ -54,6 +59,8 @@ namespace ConversationMode
         public bool NoCheckLogged;
         public bool Tolerated; // v0.32.0: a look was noticed and tolerated in this conversation (idle line variant)
         public bool Noticed;  // v0.28.0: a lewd-faction notice line was said in this conversation
+        public bool FistsRaised, Punched;
+        public string FistsReaction, PunchReaction;   // v0.67.19: this talk's [First:FistsRaised] / [First:PunchReaction] result (Interact idle lines)   // v0.67.19: fists raised / a punch landed in this conversation
         public int SpaceStrikes;   // v0.58.0: personal-space reactions in this conversation
         public int NetAtOpen, BustedAtOpen, DismissedAtOpen;   // v0.60.6: today's marks before this conversation
         public bool Silent;   // v0.20.5: the NPC has stopped answering for the rest of this conversation
@@ -112,7 +119,8 @@ namespace ConversationMode
 
         public static int Today()
         {
-            try { return (int)(DaggerfallUnity.Instance.WorldTime.Now.ToSeconds() / 86400UL); }
+            // v0.77.5: CM Auto Test may move CM's own day ahead while its sandbox runs (never the game's clock)
+            try { return (int)(DaggerfallUnity.Instance.WorldTime.Now.ToSeconds() / 86400UL) + (CMTest.Sandbox ? CMTest.DayOffset : 0); }
             catch { return 0; }
         }
 
@@ -173,7 +181,6 @@ namespace ConversationMode
 
         public static void TalkStart(ConversationModeMain m)
         {
-            SocialActs.EndGame();
             ctx = null;
             Current = null;
             shownFired = false;
@@ -277,9 +284,9 @@ namespace ConversationMode
 
         public static void TalkEnd()
         {
-            SocialActs.TalkEnd();   // v0.37.0: a persuasion cut short still counts
             ContextualResponses.TalkEnd();   // v0.40.0
             NpcDisposition.TalkEnd();
+            LongMemory.Reset();   // v0.74.0: one memory mention per talk
             Current = null;
             try { AboutTalk.TalkEnd(); } catch { }
             if (ctx != null)
@@ -347,7 +354,10 @@ namespace ConversationMode
         }
 
         // ---------------- Save data (through ImmersiveNames' save interface) ----------------
-        const int MaxRecords = 20000;
+        const int MaxRecords = 4000;   // v0.60.9 (audit, perf mantra): was 20000 (several MB of save data); oldest met-only records go first
+
+        internal static IEnumerable<SocialNpcRecord> AllRecords() { return npcs.Values; }   // v0.74.0 (LongMemory)
+        public static int RecordCount { get { return npcs.Count; } }
 
         public static List<SocialNpcRecord> Export()
         {
@@ -362,7 +372,8 @@ namespace ConversationMode
             if (list.Count > MaxRecords)
             {
                 // Drop the oldest bare "met" records only; learned facts, flags and opinions are kept.
-                List<SocialNpcRecord> bare = list.FindAll(x => (x.Facts == null || x.Facts.Count == 0) && (x.Flags == null || x.Flags.Count == 0) && x.Opinion == 0);
+                List<SocialNpcRecord> bare = list.FindAll(x => (x.Facts == null || x.Facts.Count == 0) && (x.Flags == null || x.Flags.Count == 0) && x.Opinion == 0
+                    && x.Bond == 0 && (x.Mem == null || x.Mem.Count == 0));   // v0.74.0: bonded NPCs are never dropped
                 bare.Sort((a, b) => a.LastDay.CompareTo(b.LastDay));
                 int drop = Mathf.Min(bare.Count, list.Count - MaxRecords);
                 HashSet<SocialNpcRecord> gone = new HashSet<SocialNpcRecord>(bare.GetRange(0, drop));
@@ -382,6 +393,7 @@ namespace ConversationMode
                     {
                         if (r.Facts == null) r.Facts = new List<string>();
                         if (r.Flags == null) r.Flags = new List<string>();
+                        if (r.Mem == null) r.Mem = new List<long>();
                         npcs[r.Key] = r;
                     }
         }
@@ -480,8 +492,8 @@ namespace ConversationMode
         // literal variant key); "!" = always tried (no 70% roll) while it is at the top. The built-in order is the
         // fallback and the parity check. Khajiit and Argonians try Race:<R> right after Arch:<A>:Race:<R>
         // (their voice changes the grammar: "this one"), before the plain Arch:<A> lines (user lore rule).
-        static readonly string[] StepOrder = { "Unique!", "Royal!", "Deity!", "Temple!", "GuildGroup!", "Children!", "ArchLewd", "ArchRace", "Arch",
-            "TagsLewd", "Tags", "Flavour", "Social", "Race", "Gender", "Rep", "Night", "Tired", "PlayerRace", "Player", "PlayerClass" };
+        static readonly string[] StepOrder = { "Unique!", "Royal!", "Deity!", "Temple!", "GuildGroup!", "Vampire", "Children!", "ArchLewd", "ArchRace", "Arch",
+            "Age", "TagsLewd", "Tags", "Flavour", "Social", "Race", "Gender", "Rep", "Night", "Tired", "PlayerRace", "Player", "PlayerClass" };
 
         // v0.54.0 (user): Web.txt [First:RaceLineKey] may give an NPC another race key for its race line variants, e.g.
         // Ohmes-style Khajiit (NpcTags in our NPCFR JSON) read [..:Race:Ohmes] lines (Khajiit speech, no full-cat looks)
@@ -512,8 +524,8 @@ namespace ConversationMode
             {
                 // v0.30.0: royals always use their own lines (Noble ones as fallback); realm and gender flavour half the time.
                 string realm = Retaliation.RoyalRealm(c);
-                if (realm != null && UnityEngine.Random.value < 0.5f) st["Royal"].Add("Royal:Realm:" + realm);
-                if (c.Gender >= 0 && Enum.IsDefined(typeof(Genders), c.Gender) && UnityEngine.Random.value < 0.5f) st["Royal"].Add("Royal:Gender:" + Enum.GetName(typeof(Genders), c.Gender));
+                if (realm != null && SocialActs.Roll(c, "royalrealm") < 0.5f) st["Royal"].Add("Royal:Realm:" + realm);
+                if (c.Gender >= 0 && Enum.IsDefined(typeof(Genders), c.Gender) && SocialActs.Roll(c, "royalgender") < 0.5f) st["Royal"].Add("Royal:Gender:" + Enum.GetName(typeof(Genders), c.Gender));
                 st["Royal"].Add("Royal");
             }
             string deity = Retaliation.Deity(c);
@@ -522,6 +534,9 @@ namespace ConversationMode
                 if (Enum.IsDefined(typeof(FactionFile.GuildGroups), g)) st["GuildGroup"].Add(Enum.GetName(typeof(FactionFile.GuildGroups), g));
             child = Web.IsChild(c);   // v0.41.0: Web.txt [Group:Children]
             if (child) st["Children"].Add("Children");   // v0.32.0
+            // v0.73.0 system 5: a vampire's own lines ("<kind>:Vampire(:Arch:<A>)"); Web.txt [List:LineVariants] lets the step
+            // through only once the player knows (revealed record VampireClue). The Arch combo is added below.
+            if (!child && c.HasTag("Vampire")) st["Vampire"].Add("Vampire");
             // v0.52.0 TONE RULE: "Tone:<Polite|Normal|Blunt>" = the tone the player speaks in now (a literal step, placed by
             // Web.txt [List:LineVariants]). Lines answering something the player said can notice how it was said.
             {
@@ -552,6 +567,7 @@ namespace ConversationMode
                     }
                     if (archKeys.Count > 1) st["ArchRace"].Add(RaceLineSwap(c, archKeys[0]));
                     st["Arch"].Add(archBase);
+                    if (!child && c.HasTag("Vampire")) st["Vampire"].Insert(0, "Vampire:" + archBase);   // v0.73.0 system 5 (combo first)
                 }
             }
             catch { }
@@ -592,6 +608,8 @@ namespace ConversationMode
                 : c.SocialGroup == (int)FactionFile.SocialGroups.Nobility ? "Noble" : null;
             flavour = Web.First("LineFlavour", c);   // v0.41.0: Web.txt [First:LineFlavour]
             if (flavour != null) st["Flavour"].Add(flavour);
+            // v0.65.0 age tag: "<kind>:Age:<Young|Mature|Elderly>" (Adult = the plain lines; Child = the Children step)
+            try { string ag = NpcAge.Stage(c); if (ag != "Adult" && ag != "Child") st["Age"].Add("Age:" + ag); } catch { }
             if (Enum.IsDefined(typeof(FactionFile.SocialGroups), c.SocialGroup) && c.SocialGroup >= 0)
                 st["Social"].Add("Social:" + Enum.GetName(typeof(FactionFile.SocialGroups), c.SocialGroup));
             // v0.42.4: the name-bank race (Archetypes.RaceKey, same as Arch:<A>:Race:<R>) so Orc NPCs from NPCFR name banks
@@ -613,7 +631,11 @@ namespace ConversationMode
             try
             {
                 PlayerEntity p = GameManager.Instance.PlayerEntity;
-                st["PlayerRace"].Add("PlayerRace:" + p.Race.ToString());
+                // v0.67.27: kin never use the lines about the player's race as an outsider (tester: Redguard teacher, Redguard player)
+                string prs = p.Race.ToString().Replace(" ", "");
+                if (!string.Equals(rk != null ? rk.Replace(" ", "") : null, prs, StringComparison.OrdinalIgnoreCase)
+                    && !(c.Race > 0 && Enum.IsDefined(typeof(Races), c.Race) && string.Equals(Enum.GetName(typeof(Races), c.Race), prs, StringComparison.OrdinalIgnoreCase)))
+                    st["PlayerRace"].Add("PlayerRace:" + p.Race.ToString());
                 st["Player"].Add("Player:" + p.Gender.ToString());
                 if (p.Career != null && !string.IsNullOrEmpty(p.Career.Name)) st["PlayerClass"].Add("PlayerClass:" + p.Career.Name.Replace(" ", ""));
             }
@@ -621,10 +643,46 @@ namespace ConversationMode
             return st;
         }
 
+        // v0.73.0 system 5 self-test: vampire step (hidden until the clue level), age step, child route, Khajiit player keys.
+        internal static string TestVariants()
+        {
+            var bad = new List<string>();
+            const string key = "S|cm-selftest-variants|0|0";
+            try
+            {
+                int a;
+                var rec = new SocialNpcRecord { Key = key };
+                var vamp = new SocialContext { Npc = rec, NpcTags = new List<string> { "Vampire" }, Gender = 0 };
+                if (Variants(vamp, out a).Contains("Vampire")) bad.Add("vampireBeforeClues");
+                AboutTalk.FactsByKey(key, true)["VampireClue"] = "2";
+                if (!Variants(vamp, out a).Contains("Vampire")) bad.Add("vampireRevealed");
+                var plain = new SocialContext { Npc = rec, NpcTags = new List<string>(), Gender = 0 };
+                if (Variants(plain, out a).Exists(k => k.StartsWith("Vampire"))) bad.Add("nonVampire");
+                AboutTalk.ForgetKey(key);
+                var old = new SocialContext { Npc = rec, NpcTags = new List<string> { "Elderly" }, Gender = 1 };
+                if (NpcAge.Enabled && !Variants(old, out a).Contains("Age:Elderly")) bad.Add("ageElderly");
+                if (Variants(plain, out a).Exists(k => k.StartsWith("Age:"))) bad.Add("ageUntagged");
+                var kid = new SocialContext { Npc = rec, NpcTags = new List<string> { "Elderly", "Vampire" }, Gender = 0 };
+                kid.FactionChain.Add(514);
+                List<string> kv = Variants(kid, out a);
+                if (!kv.Contains("Children") || kv.Exists(k => k.StartsWith("Age:") || k.StartsWith("Vampire"))) bad.Add("childRoute");
+                List<string> kh = ContextualResponses.PlayerKeyOrder("Menu:Ask", "Polite", new List<string> { "Refused" }, false, true);
+                if (kh == null || kh[0] != "Menu:Ask:Refused:Polite:Khajiit" || kh[1] != "Menu:Ask:Refused:Polite" || kh[kh.Count - 2] != "Menu:Ask:Polite:Khajiit" || kh[kh.Count - 1] != "Menu:Ask:Polite") bad.Add("khajiitOrder");
+                if (ContextualResponses.PlayerKeyOrder("Menu:Ask", "Polite", null, false, false) != null) bad.Add("nonKhajiit");
+                List<string> nc = ContextualResponses.PlayerKeyOrder("Path:Smooth:Lead", "Blunt", null, true, false);
+                if (nc == null || nc.Count != 1 || nc[0] != "Path:Smooth:Lead:NoCause:Blunt") bad.Add("noCause");
+            }
+            catch (Exception e) { bad.Add("exception " + e.GetType().Name + " " + e.Message); }
+            finally { AboutTalk.ForgetKey(key); }
+            return bad.Count == 0 ? "ok" : "FAIL " + string.Join(",", bad.ToArray());
+        }
+
+        [ThreadStatic] internal static bool SkipDeity;
         internal static List<string> Variants(SocialContext c, out int always)
         {
             bool child;
             Dictionary<string, List<string>> st = VariantSteps(c, out child);
+            if (SkipDeity && st.ContainsKey("Deity")) st["Deity"] = new List<string>();   // v0.68.11: donation lines roll the deity step
             var builtIn = new List<string>(StepOrder);
             if (VoiceRace(c)) { builtIn.Remove("Race"); builtIn.Insert(builtIn.IndexOf("ArchRace") + 1, "Race"); }
             List<string> order = Web.ListOnly("LineVariants", c) ?? builtIn;
@@ -691,22 +749,24 @@ namespace ConversationMode
             int always;
             List<string> variants = Variants(c, out always);
             List<string> pool = null, special;
+            string took = null;
             for (int i = 0; i < variants.Count && pool == null; i++)
             {
                 if (!table.TryGetValue(kind + ":" + variants[i], out special) || special.Count == 0) continue;
-                if (i < always || UnityEngine.Random.value < Web.VariantChance()) pool = special;
+                if (i < always || UnityEngine.Random.value < Web.VariantChance()) { pool = special; took = kind + ":" + variants[i]; }
             }
             if (pool == null && kind == "Dismiss" && table.TryGetValue("WalkOut", out special) && special.Count > 0)
-                pool = special;
+            { pool = special; took = "WalkOut"; }
             if (pool == null && (!table.TryGetValue(kind, out pool) || pool.Count == 0))
                 return null;
+            CMTest.Picked(took ?? kind);   // v0.77.6 CM Auto Test: the section that supplied the line
             return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]);
         }
 
         // v0.28.0: LewdFactionLookLines.txt "Notice" sections. Per-part Cloth tags first, then the whole portrait;
         // ":Warm" (disposition >= 40) before the plain form. Never the same line twice in a row for one NPC.
         internal static string NoticeFollowUp;
-        static readonly Dictionary<SocialNpcRecord, string> lastNotice = new Dictionary<SocialNpcRecord, string>();
+        internal static readonly Dictionary<SocialNpcRecord, string> lastNotice = new Dictionary<SocialNpcRecord, string>();
 
         static string NoticeLine(SocialContext c)
         {
@@ -875,6 +935,17 @@ namespace ConversationMode
         // still looking at the Lower portrait; looked up in time = no check).
         public void TickOpenGrace()
         {
+            if (againCtx != null && Time.unscaledTime >= againAt)
+            {
+                SocialContext a = againCtx;
+                againCtx = null;
+                if (ReferenceEquals(a, Social.Current) && Active && a.Main != null && Watching(a) && a.Npc.EyesUp && !ContextualResponses.LookAllowed(a))
+                {
+                    string l = Bust(a, "Again", 0, null);
+                    if (l != null) a.Main.SayLookLine(l);
+                }
+                else Debug.Log("[ConversationMode] Eyes up here: looked up again in time (no bust).");
+            }
             if (graceCtx == null || Time.unscaledTime < graceUntil) return;
             SocialContext c = graceCtx;
             graceCtx = null;
@@ -894,11 +965,21 @@ namespace ConversationMode
         }
 
         // v0.56.0: flicked back down after being told "eyes up" today: caught again at once (as when the portrait opens).
+        // v0.67.6 (tester: "the camera goes to their chest for a fraction of a second, then back to the face"): the
+        // NPC takes a moment to notice again ([Sum:LookAgainDelay], seconds); looking up before that = no bust.
+        static SocialContext againCtx;
+        static float againAt;
         public string LookAgain(SocialContext c)
         {
             if (!Active || !Watching(c) || !c.Npc.EyesUp || InOpenGrace(c)) return null;
             if (ContextualResponses.LookAllowed(c)) { c.Npc.EyesUp = false; return null; }
-            return Bust(c, "Again", 0, null);
+            if (ReferenceEquals(againCtx, c)) return null;   // already noticing
+            float d = Web.Sum("LookAgainDelay", c, 0f, Web.NoBuiltIn);
+            if (d <= 0f) return Bust(c, "Again", 0, null);
+            againCtx = c;
+            againAt = Time.unscaledTime + d;
+            Debug.Log(string.Format("[ConversationMode] Eyes up here: looked down again after being told today, noticed in {0:0.0}s unless the player looks up.", d));
+            return null;
         }
 
         public string IdleCheck(SocialContext c)
@@ -948,7 +1029,7 @@ namespace ConversationMode
         {
             if (ContextualResponses.LookAllowed(c)) return null;   // v0.40.0: the NPC agreed to the look today
             float p = CatchChance(c) * catchScale;
-            float roll = UnityEngine.Random.value;
+            float roll = SocialActs.Roll(c, "eyesupcatch");
             if (roll >= p)
             {
                 try { GameManager.Instance.PlayerEntity.TallySkill(DFCareer.Skills.Stealth, 1); } catch { }
@@ -956,7 +1037,7 @@ namespace ConversationMode
                 return null;
             }
             float t = Tolerance(c);
-            if (UnityEngine.Random.value < t)
+            if (SocialActs.Roll(c, "eyesuptolerate") < t)
             {
                 c.Npc.Patience--;
                 c.Tolerated = true;
@@ -973,14 +1054,14 @@ namespace ConversationMode
                 // An opening notice is said as the opening line; during a question it follows the answer (the answer
                 // is not swallowed).
                 string notice = NoticeLine(c) ?? ArchNoticeLine(c);
-                if (notice != null && (!c.Noticed || UnityEngine.Random.value < Chance(c, "NoticeAgain", 0.5f)))
+                if (notice != null && (!c.Noticed || SocialActs.Roll(c, "noticeagain") < Chance(c, "NoticeAgain", 0.5f)))
                 {
                     c.Noticed = true;
                     Debug.Log("[ConversationMode] Eyes up here: lewd faction notice line.");
                     if (when == "question") { NoticeFollowUp = notice; return null; }
                     return notice;
                 }
-                return UnityEngine.Random.value < Chance(c, "ToleratedLine", 0.5f) ? Line(c, "Tolerated") : null;
+                return SocialActs.Roll(c, "toleratedline") < Chance(c, "ToleratedLine", 0.5f) ? Line(c, "Tolerated") : null;
             }
             c.Npc.Busted++;
             NpcDisposition.Change(c, "BustedStaring", 1, "busted staring");
@@ -1006,11 +1087,11 @@ namespace ConversationMode
             string acted = null;
             if (strike > r.Tolerance)
             {
-                float roll = UnityEngine.Random.value;
+                float roll = SocialActs.Roll(c, "actchance");
                 float chance = ActChance(c, r, dismiss);
                 // v0.20.5 (user): instead of acting, an angry NPC may simply stop answering ("..." to everything
                 // until the conversation ends). Mild NPCs do it more often than ruthless ones.
-                if (roll < chance && !dismiss && Retaliation.SilentEnabled && UnityEngine.Random.value < SilentChance(c, r))
+                if (roll < chance && !dismiss && Retaliation.SilentEnabled && SocialActs.Roll(c, "silent") < SilentChance(c, r))
                 {
                     c.Silent = true;
                     if (disposition != 0) Social.ChangeDisposition(c, disposition);
@@ -1163,6 +1244,7 @@ namespace ConversationMode
 
         public void ScheduleWalkOut(float seconds, bool throwOut = false)
         {
+            if (CMTest.Block("WalkOut", throwOut ? "thrown out" : "")) return;   // v0.75.1 CM Auto Test sandbox: the talk stays open
             walkOutAt = Time.realtimeSinceStartup + seconds;
             ejectAfter = throwOut;
         }
@@ -1173,6 +1255,7 @@ namespace ConversationMode
             if (ejectAt < 0f || activeWindow != null || Time.realtimeSinceStartup < ejectAt) return;
             if (slideOutT < 1f && Time.realtimeSinceStartup < ejectAt + 2f) return;   // v0.20.11: let the conversation finish tearing down first
             ejectAt = -1f;
+            if (CMTest.Block("ThrownOut")) return;   // v0.75.1 CM Auto Test sandbox
             try
             {
                 PlayerEnterExit pe = GameManager.Instance.PlayerEnterExit;
@@ -1195,12 +1278,17 @@ namespace ConversationMode
             // (or after 30 s at most, e.g. with Talking time "Until clicked").
             ConversationLayout lay = CurrentLayout();
             if (lay != null && lay.IsTalking && Time.realtimeSinceStartup < walkOutAt + 30f) return;
+            // v0.67.5 (user: kicked out before the threat reply finished): lines still queued to be said hold it too
+            if ((speechQueue.Count > 0 || speechWaiting) && Time.realtimeSinceStartup < walkOutAt + 30f) return;
             if (BustSequenceActive && Time.realtimeSinceStartup < walkOutAt + 30f) return;   // v0.24.5: let a late slap land first
+            // v0.60.9 (audit): CloseWindow pops the TOP window; wait while a box (quest, bribe amount) sits on the talk.
+            if (activeWindow != null && DaggerfallUI.UIManager != null && DaggerfallUI.UIManager.TopWindow != activeWindow
+                && Time.realtimeSinceStartup < walkOutAt + 30f) return;
             walkOutAt = -1f;
             if (ejectAfter) { ejectAfter = false; ejectAt = Time.realtimeSinceStartup + 0.4f; }
             if (activeWindow != null)
             {
-                try { activeWindow.CloseWindow(); } catch { }
+                try { if (DaggerfallUI.UIManager.TopWindow == activeWindow) activeWindow.CloseWindow(); } catch { }
             }
         }
 

@@ -22,7 +22,7 @@ namespace ConversationMode
         const int HiddenDisposition = 50;
 
         static Dictionary<string, List<string>> lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        static readonly Dictionary<SocialNpcRecord, int> triedDay = new Dictionary<SocialNpcRecord, int>();
+        internal static readonly Dictionary<string, int> triedDay = new Dictionary<string, int>();
 
         public static void Load(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
@@ -54,9 +54,9 @@ namespace ConversationMode
                 return null;
             int today = Social.Today();
             int d;
-            if (triedDay.TryGetValue(c.Npc, out d) && d == today) return null;
-            triedDay[c.Npc] = today;
-            if (UnityEngine.Random.value > Web.Sum("TasteRemarkChance", c, 0f, Chance)) return null;   // v0.46.0: Web.txt
+            if (triedDay.TryGetValue(c.Npc.Key ?? "", out d) && d == today) return null;
+            triedDay[c.Npc.Key ?? ""] = today;
+            if (SocialActs.Roll(c, "tasteremark") > Web.Sum("TasteRemarkChance", c, 0f, Chance)) return null;   // v0.46.0: Web.txt
 
             NpcArch a = Archetypes.For(c);
             if (a == null) return null;

@@ -802,102 +802,6 @@ I'll do better.
 bad company, I know.
 let's not part like this.
 
-[Bribe:Offer:Peek:Polite]
-Might gold buy a little more of the view?
-Let coin make amends, and let me admire.
-I'd pay well to keep looking.
-Might coin indulge my eyes a while longer?
-I'd gladly pay for the privilege of looking.
-Let me pay generously, and keep looking.
-
-[Bribe:Offer:Peek:Normal]
-Come on. Some gold to let me keep looking?
-How about a few coins, and you let me look?
-I'll pay for the view. Fair's fair.
-A little gold for a little more looking?
-Name your price. I'd like to keep looking.
-Coin says I keep looking. Deal?
-
-[Bribe:Offer:Peek:Blunt]
-Here's gold. Now let me look.
-I'll pay. Stop fussing and let me look.
-How much for the view?
-Gold. Take it. I'm still looking.
-Everyone's got a price. What's yours for a look?
-Coin for the show. Simple.
-
-[Bribe:Offer:Deflect:Polite]
-Perhaps a little gold might loosen the answer?
-I'd gladly pay for an answer.
-Might a token of gold change your mind?
-Allow me to make it worth your while to answer.
-I'd happily compensate you for the information.
-A small gift, perhaps, in exchange for an answer?
-
-[Bribe:Offer:Deflect:Normal]
-A little gold could change your mind.
-How about some coin for an answer?
-I'll pay. Just tell me.
-A few coins for the truth?
-What would it cost to get an answer?
-Gold for an answer. Fair?
-
-[Bribe:Offer:Deflect:Blunt]
-Here's gold. Now talk.
-How much to make you answer?
-Coin. Answer. Simple.
-Everyone talks for gold. Your turn.
-Take the money and tell me.
-Name your price and spill it.
-
-[Bribe:Offer:Refused:Polite]
-Perhaps a little gold would buy a moment of your time?
-I'd gladly pay for a few words with you.
-Might coin persuade you to hear me out?
-Allow me to make it worth your while to talk.
-A small gift for your attention, perhaps?
-I'd pay well for a moment of conversation.
-
-[Bribe:Offer:Refused:Normal]
-Some gold for a minute of your time?
-Come on. I'll pay you to talk.
-How about a few coins and a chat?
-Name your price for a word.
-I'll make it worth your while. Talk to me.
-Gold for a bit of your time?
-
-[Bribe:Offer:Refused:Blunt]
-Here's gold. Now talk to me.
-How much for a minute?
-Take the coin and listen.
-Everyone talks for gold.
-Money. Talk. Now.
-Name your price for a word.
-
-[Bribe:Offer:Dismiss:Polite]
-Perhaps some gold might persuade you to let me stay?
-Allow me to make amends with coin.
-Might a gift change your mind about our conversation?
-I'd gladly pay for another chance.
-A token of gold, and a fresh start?
-Let me pay for the trouble, and stay.
-
-[Bribe:Offer:Dismiss:Normal]
-Come on. A few coins and we keep talking?
-How about some gold to forget all that?
-I'll pay for another chance.
-Gold to smooth it over?
-Name your price, and let's go on.
-Coin for a clean slate?
-
-[Bribe:Offer:Dismiss:Blunt]
-Here's gold. Let's keep talking.
-How much to get over it?
-Take the coin and drop the sulk.
-Gold. Forget it happened.
-Name your price.
-Money says we're fine. Right?
-
 [Bribe:Accept:Peek]
 Hm. Fine. Look, then. You paid for it.
 Well. For that sum, look all you like.
@@ -1102,613 +1006,6 @@ No. And I won't forget it.
 
 
 # ===== Intimidate =====
-[Intimidate:Threat:Strength:Peek:Polite]
-I'd advise against making a fuss. I break things that make a fuss. I'll look where I please.
-Let's be sensible. I'm much stronger than you, and I'm still looking.
-Forgive my frankness, but I could fold you in half. My eyes stay where they are.
-Please don't test me. I'd hate to show you how strong I am. Now, where was I looking?
-
-[Intimidate:Threat:Strength:Peek:Normal]
-I'll look where I like. Want to stop me? Try.
-You see these arms? I'm still looking.
-Say another word and see what happens. I'll keep looking.
-I'll look where I like. You want to argue with these arms?
-
-[Intimidate:Threat:Strength:Peek:Blunt]
-Shut your mouth, or I'll make sure your chosen deity sees you sooner than planned. And I'm still looking.
-I'll look at whatever I want. Try stopping me.
-One more word and you'll be picking your teeth off the floor.
-Complain all you want. I'm bigger. I'm looking.
-
-[Intimidate:Threat:Strength:Deflect:Polite]
-I'd hate for this to turn physical. Please, answer the question.
-I'm a patient person, but a strong one. Answer me.
-Do reconsider. My hands are much less polite than my words.
-I'd rather not have to persuade you with my fists.
-
-[Intimidate:Threat:Strength:Deflect:Normal]
-Answer me, or I'll make you.
-You see these hands? Talk.
-I can ask nicely, or I can ask with my fists.
-Answer, or get hurt.
-
-[Intimidate:Threat:Strength:Deflect:Blunt]
-If you don't open your mouth, I'll open it for you.
-Talk, or I'll make sure your chosen deity sees you sooner than planned.
-Answer me before I lose my temper. And my grip.
-Talk, or I break something you need.
-
-[Intimidate:Threat:Strength:Refused:Polite]
-I'd hate to insist with my hands. Do talk to me.
-Please reconsider. I'm much stronger than I look.
-I'd rather we talked than wrestled.
-Let's not make this physical. Hear me out.
-
-[Intimidate:Threat:Strength:Refused:Normal]
-You'll talk to me, or I'll make you.
-Turn me away again and see what happens.
-I'm asking once. Then I'm not asking.
-Talk, or get hurt.
-
-[Intimidate:Threat:Strength:Refused:Blunt]
-Ignore me again and you'll be eating through a straw.
-Talk, or I'll snap you like kindling.
-You'll listen. One way or another.
-Turn your back on me and you'll regret it.
-
-[Intimidate:Threat:Strength:Dismiss:Polite]
-I'd advise against dismissing me. I don't take it well, and I'm very strong.
-Please, reconsider. I'd hate to lose my temper.
-Let's continue, shall we? For your health.
-I'd rather not show you what I do to people who send me off.
-
-[Intimidate:Threat:Strength:Dismiss:Normal]
-Don't you dare send me off.
-We're not done. Unless you want to be hurt.
-Keep talking, or I'll make you.
-You don't dismiss me.
-
-[Intimidate:Threat:Strength:Dismiss:Blunt]
-Turn your back on me and I'll break it.
-We're done when I say. Or your bones are.
-Dismiss me again and see what happens.
-Shut your sulking before I shut it for you.
-
-[Intimidate:Threat:Blade:Peek:Polite]
-I've a blade at my side and the skill to use it. I'll look where I like, thank you.
-I'm rather good with a sword. Let's keep this civil, and my eyes where they are.
-Mind yourself. My blade is faster than your hand.
-My sword hand is steady, and so are my eyes. I'll keep looking.
-
-[Intimidate:Threat:Blade:Peek:Normal]
-See this sword? I'm still looking.
-My blade says I look where I like.
-Careful. I'm quick with a knife.
-I'm armed and I'm looking. Any objections?
-
-[Intimidate:Threat:Blade:Peek:Blunt]
-I'll look, and my blade will make sure you let me.
-One more word and I'll carve you a new smile.
-Steel says I look. Argue with it.
-Keep yelling and I'll keep my blade handy. I'm still looking.
-
-[Intimidate:Threat:Blade:Deflect:Polite]
-I'd rather not draw my blade over a question. Please answer.
-My sword arm is twitching. Do answer.
-I'm skilled with steel. Let's not test it.
-An answer, please, before I grow impatient. And armed.
-
-[Intimidate:Threat:Blade:Deflect:Normal]
-Answer, or I draw.
-My blade asks the same question. Answer.
-Talk, or meet my sword.
-You want to see how quick I am? Answer.
-
-[Intimidate:Threat:Blade:Deflect:Blunt]
-Talk, or I'll cut the answer out of you.
-Answer before my blade does the asking.
-Open your mouth, or I'll open your throat.
-Talk. Steel's waiting.
-
-[Intimidate:Threat:Blade:Refused:Polite]
-I'd rather talk than draw steel. Wouldn't you?
-My blade is sheathed. Let's keep it that way. Talk to me.
-Please, reconsider. I'm very good with a sword.
-Hear me out, for both our sakes.
-
-[Intimidate:Threat:Blade:Refused:Normal]
-Talk to me, or talk to my sword.
-Turn me away and see my blade.
-I'd talk if I were you. I'm armed.
-Hear me out. My blade insists.
-
-[Intimidate:Threat:Blade:Refused:Blunt]
-Ignore me, and I'll carve my name in you.
-Talk, or bleed.
-My sword says you'll listen.
-Turn away and I'll gut you.
-
-[Intimidate:Threat:Blade:Dismiss:Polite]
-I'd advise against sending me away. My blade dislikes rudeness.
-Let's continue. Steel is a poor end to a conversation.
-Reconsider. I'm rather handy with a sword.
-Please, don't make me draw.
-
-[Intimidate:Threat:Blade:Dismiss:Normal]
-Send me off and I draw.
-We're not done. My blade agrees.
-Keep talking, or meet steel.
-Don't dismiss an armed person.
-
-[Intimidate:Threat:Blade:Dismiss:Blunt]
-Dismiss me and lose a hand.
-We're done when my blade says.
-Turn away and feel steel.
-Shut it and talk, or bleed.
-
-[Intimidate:Threat:Magic:Peek:Polite]
-I'd hate to set your clothes alight. Though then there'd be even more to look at.
-Do mind your temper. I know spells that would curl your hair. I'll keep looking.
-A word of warning: I'm a mage, and I'm still looking.
-Shall we avoid any unfortunate spells? Then let me look in peace.
-
-[Intimidate:Threat:Magic:Peek:Normal]
-My hands crackle when I'm annoyed. I'm still looking.
-Want to see a fireball up close? Then stop fussing.
-I'll look. You'll let me. Or burn.
-I know a dozen ways to make you sit still. I'll keep looking.
-
-[Intimidate:Threat:Magic:Peek:Blunt]
-I'll look, or you'll be ash.
-Fire or quiet. Pick.
-Scream at me and I'll freeze your tongue. I'm looking.
-I'll look, or you'll glow. Your choice.
-
-[Intimidate:Threat:Magic:Deflect:Polite]
-I'd hate to pry the answer out with a spell. Please, answer.
-I know charms that loosen tongues. Painfully. Do answer.
-Let's not make me use magic. Answer.
-My magic is impatient. So am I.
-
-[Intimidate:Threat:Magic:Deflect:Normal]
-Answer, or I'll set you on fire.
-Talk, or meet my magic.
-I can make you answer. You won't like how.
-Speak before I curse you.
-
-[Intimidate:Threat:Magic:Deflect:Blunt]
-Talk, or I'll burn the words out of you.
-Answer, or I'll turn your tongue to ash.
-Speak, or freeze.
-One spell and you'll answer everything.
-
-[Intimidate:Threat:Magic:Refused:Polite]
-I'd hate to compel you with a spell. Please, talk to me.
-Do reconsider. Mages are poor at taking no for an answer.
-Let's talk, before I grow inventive.
-My magic is very persuasive. Hear me out.
-
-[Intimidate:Threat:Magic:Refused:Normal]
-Talk, or I'll make you.
-Turn me away and see what my magic does.
-Hear me out, or burn.
-I'd listen. I'm a mage.
-
-[Intimidate:Threat:Magic:Refused:Blunt]
-Ignore me and I'll curse your bloodline.
-Talk, or I set you alight.
-Listen, or freeze where you stand.
-Turn away and see what fire does.
-
-[Intimidate:Threat:Magic:Dismiss:Polite]
-Dismissing a mage is unwise. Shall we continue?
-Do reconsider. My spells are less patient than I am.
-Let's keep talking. For your safety.
-Please, no need to make me cast anything.
-
-[Intimidate:Threat:Magic:Dismiss:Normal]
-Don't dismiss a mage.
-We're not done, or you'll be ash.
-Keep talking, or I cast.
-Send me off and burn.
-
-[Intimidate:Threat:Magic:Dismiss:Blunt]
-Dismiss me and I'll boil you.
-We're done when I say, or you're frozen.
-Turn away and feel fire.
-Shut your sulk or I'll shut it with a spell.
-
-[Intimidate:Threat:Shadow:Peek:Polite]
-I know where people sleep. Do let me look in peace.
-Do be careful. Shadows have long memories, and so do I.
-I'd hate for you to lie awake wondering where I am. Do let me look.
-I'm very good at being unseen. You'd rather know where I am. Let me look.
-
-[Intimidate:Threat:Shadow:Peek:Normal]
-I know how to find you at night. I'll keep looking.
-You won't hear me coming. I'm still looking.
-I'm quiet. You won't be, if you push me.
-Fuss at me and you'll be checking your shutters every night.
-
-[Intimidate:Threat:Shadow:Peek:Blunt]
-I'll look. And you'll never know when I'm behind you.
-One more word and you'll wake up missing something.
-I know where you live. Hold still.
-Keep shouting and I'll keep a visit in mind. I'm looking.
-
-[Intimidate:Threat:Shadow:Deflect:Polite]
-I'd hate for you to find me in your home one night. Answer, please.
-I'm very good at learning things. One way or another. Answer.
-Shadows tell me things. You'd rather tell me yourself.
-Do answer. I'm very quiet when I'm upset.
-
-[Intimidate:Threat:Shadow:Deflect:Normal]
-Answer, or I'll find out myself. At night.
-Talk, or watch your back.
-I know where you sleep. Answer.
-You'd rather tell me than have me find out.
-
-[Intimidate:Threat:Shadow:Deflect:Blunt]
-Talk, or wake up with a knife at your throat.
-Answer, or I'll come for it in the dark.
-Speak, or never sleep again.
-Tell me, or I'll take it from you. Quietly.
-
-[Intimidate:Threat:Shadow:Refused:Polite]
-I'd rather talk now than visit later. Do hear me out.
-You don't want me finding you at night. Talk to me.
-Shadows follow those who refuse me.
-Please, reconsider. I'm quieter than you think.
-
-[Intimidate:Threat:Shadow:Refused:Normal]
-Talk to me, or I'll find you later.
-Turn me away and watch your back.
-I know where you live. Hear me out.
-Listen, or look over your shoulder forever.
-
-[Intimidate:Threat:Shadow:Refused:Blunt]
-Ignore me and you'll never sleep again.
-Talk, or I'll see you tonight.
-Turn your back on me. See what happens.
-Listen, or find me in your room.
-
-[Intimidate:Threat:Shadow:Dismiss:Polite]
-Dismissing me would be unwise. I know where you sleep.
-Let's continue. I'd hate to visit later.
-Do reconsider. Shadows are patient.
-Please, don't send me away. I always come back.
-
-[Intimidate:Threat:Shadow:Dismiss:Normal]
-Send me off and I'll visit later.
-We're not done. Watch your back.
-Keep talking, or keep looking over your shoulder.
-Don't dismiss someone who knows your door.
-
-[Intimidate:Threat:Shadow:Dismiss:Blunt]
-Dismiss me and wake up with company.
-We're done when I say. Or tonight.
-Turn away and feel a blade in the dark.
-Sulk all you like. I know where you sleep.
-
-[Intimidate:Threat:Guild:Peek:Polite]
-You know who I run with. I'm still looking.
-My associates would be most upset if I were troubled. Do let me look.
-I'd rather not mention you to my friends. Let me look in peace.
-You know the company I keep. I'll look where I like.
-
-[Intimidate:Threat:Guild:Peek:Normal]
-You know who I'm with. I'll look where I want.
-Cross me and you cross all of us.
-Make a fuss and my friends hear your name.
-You know who I run with. Let me look.
-
-[Intimidate:Threat:Guild:Peek:Blunt]
-You know who I am with. I look. You shut up.
-One word to my friends and you disappear.
-Keep yelling and my people find you.
-My friends don't like it when I'm scolded. I'm looking.
-
-[Intimidate:Threat:Guild:Deflect:Polite]
-My associates would be disappointed you didn't answer. Very disappointed.
-You know who I'm with. Do answer.
-I'd hate to bring my friends into this. Answer, please.
-The people I work with are less patient than I am.
-
-[Intimidate:Threat:Guild:Deflect:Normal]
-Answer, or my friends ask next.
-You know who I run with. Talk.
-Do you want my guild asking you? Answer.
-Talk, or I tell the others.
-
-[Intimidate:Threat:Guild:Deflect:Blunt]
-Talk, or my people make you vanish.
-Answer, or you'll meet my friends. Briefly.
-Speak, or they'll find you floating.
-Tell me, or the guild hears your name.
-
-[Intimidate:Threat:Guild:Refused:Polite]
-You know who I'm with. Refusing me is refusing them.
-My associates would want you to hear me out.
-I'd hate to mention your name to my friends. Talk to me.
-Please, reconsider. For your own sake.
-
-[Intimidate:Threat:Guild:Refused:Normal]
-Turn me away and my friends hear of it.
-You know who I run with. Talk.
-Listen, or my people will.
-Don't refuse us.
-
-[Intimidate:Threat:Guild:Refused:Blunt]
-Ignore me and my people bury you.
-Talk, or disappear.
-Refuse me and see who visits.
-Turn away and meet my friends.
-
-[Intimidate:Threat:Guild:Dismiss:Polite]
-Dismissing me would offend my associates.
-Let's continue. My friends would prefer it.
-You know who I'm with. Do reconsider.
-Please, don't make me mention you to them.
-
-[Intimidate:Threat:Guild:Dismiss:Normal]
-Send me off and my friends hear of it.
-We're not done. They'd agree.
-You don't dismiss my lot.
-Keep talking. For your health.
-
-[Intimidate:Threat:Guild:Dismiss:Blunt]
-Dismiss me and my people bury you.
-We're done when we say.
-Turn away and disappear.
-Sulk at me and they'll make it permanent.
-
-[Intimidate:Threat:Rank:Peek:Polite]
-Mind yourself. My rank could ruin you. Now, where was I?
-I outrank most people you'll ever meet. Do behave.
-A person of my standing is rarely scolded. I'll look as I please.
-Do consider my position before raising your voice. I'll keep looking.
-
-[Intimidate:Threat:Rank:Peek:Normal]
-You know who I am? I'll look where I want.
-One word from me and you're ruined. I'm still looking.
-My rank says I look.
-Scold someone of my rank? Bold. I'm still looking.
-
-[Intimidate:Threat:Rank:Peek:Blunt]
-I outrank you, your family, and your street. I'll look.
-One word from me and you're finished.
-Raise your voice to me again and I'll have you in chains.
-Shout all you like. My word ruins you. I'm looking.
-
-[Intimidate:Threat:Rank:Deflect:Polite]
-Someone of my standing expects an answer. Please.
-My rank entitles me to a reply. Do give it.
-I'd hate to remind you of my position. Answer.
-You'd do well to answer someone like me.
-
-[Intimidate:Threat:Rank:Deflect:Normal]
-Answer. You know who I am.
-My rank says you'll talk.
-Don't make me use my position. Answer.
-Talk, or I'll have words with your betters.
-
-[Intimidate:Threat:Rank:Deflect:Blunt]
-Answer, or I'll ruin you.
-Talk, or lose everything you have.
-Speak, or I'll see you in a cell.
-My word could end you. Answer.
-
-[Intimidate:Threat:Rank:Refused:Polite]
-Someone of my rank is rarely refused. Do reconsider.
-My position deserves a hearing, don't you think?
-I'd rather not mention this to your superiors. Talk to me.
-Please, consider who you're refusing.
-
-[Intimidate:Threat:Rank:Refused:Normal]
-You don't refuse someone like me.
-My rank says you'll listen.
-Turn me away and see what my position does.
-Talk to me. You know who I am.
-
-[Intimidate:Threat:Rank:Refused:Blunt]
-Refuse me and lose your living.
-Talk, or I end you.
-Ignore me and you're finished.
-One word from me and you're ruined.
-
-[Intimidate:Threat:Rank:Dismiss:Polite]
-One doesn't dismiss a person of my standing.
-Let's continue. Consider my rank.
-Do reconsider. My position is not trivial.
-Please, remember who I am.
-
-[Intimidate:Threat:Rank:Dismiss:Normal]
-You don't dismiss me.
-We're not done. My rank says so.
-Keep talking. You know who I am.
-Send me off and regret it.
-
-[Intimidate:Threat:Rank:Dismiss:Blunt]
-Dismiss me and lose everything.
-We're done when I say.
-Turn away and I'll ruin you.
-Sulk at your betters and pay for it.
-
-[Intimidate:Threat:Fame:Peek:Polite]
-Do you know what I've done? I've slain worse than you. I'm still looking.
-My reputation precedes me. Please behave.
-You may have heard of me. I'll keep looking, if it's all the same.
-Ask around about me before you scold me further.
-
-[Intimidate:Threat:Fame:Peek:Normal]
-You know my name? Then you know I'll look.
-I've killed things that would eat you. I'm still looking.
-Heard the stories? They're true. Hold still.
-My name's known for a reason. I'll look.
-
-[Intimidate:Threat:Fame:Peek:Blunt]
-I've slain daedra. You're nothing. I'm looking.
-My legend says I look. Argue with it.
-You know what I've done to people who cross me? Ask around.
-Keep shouting and become a story.
-
-[Intimidate:Threat:Fame:Deflect:Polite]
-You've heard of me, surely. Answer, please.
-I'd rather my reputation persuaded you. Answer.
-People tell stories about me. Don't become one. Answer.
-Do answer. You know what I'm capable of.
-
-[Intimidate:Threat:Fame:Deflect:Normal]
-You know who I am. Answer.
-Heard the stories? Answer, then.
-My name should be enough. Talk.
-Don't make me prove the tales. Answer.
-
-[Intimidate:Threat:Fame:Deflect:Blunt]
-Answer, or become my next story.
-Talk. You know what I've done.
-Speak, or I prove the rumours.
-Tell me, or join the tales.
-
-[Intimidate:Threat:Fame:Refused:Polite]
-Most people are glad to speak with me. Do reconsider.
-My name might mean something to you. Hear me out.
-I've saved towns. Surely I'm worth a word.
-Please, ask around about me, then talk.
-
-[Intimidate:Threat:Fame:Refused:Normal]
-You know who I am. Talk.
-Heard of me? Then listen.
-My name's worth a minute.
-Refuse me and see what my reputation does.
-
-[Intimidate:Threat:Fame:Refused:Blunt]
-Turn away from me? Ask what happened to the last one.
-Talk, or become a story.
-Ignore me and regret it.
-You know my name. Listen.
-
-[Intimidate:Threat:Fame:Dismiss:Polite]
-Dismissing me isn't wise. Ask around.
-Let's continue. My name deserves that much.
-Do reconsider. You know my reputation.
-Please, remember who you're talking to.
-
-[Intimidate:Threat:Fame:Dismiss:Normal]
-You don't dismiss someone like me.
-We're not done. You know my name.
-Keep talking. You've heard the stories.
-Send me off and see.
-
-[Intimidate:Threat:Fame:Dismiss:Blunt]
-Dismiss me and become a cautionary tale.
-We're done when I say.
-Turn away and join the stories.
-Sulk at me? Ask what happened to the last one.
-
-[Intimidate:Threat:Strength:Hit:Polite]
-You slapped me. Do it again and see.
-That slap was your last free one.
-
-[Intimidate:Threat:Strength:Hit:Normal]
-Go on, slap me again. See where it gets you.
-You slapped me. Do it again and see.
-That slap was your last free one.
-
-[Intimidate:Threat:Strength:Hit:Blunt]
-Hit me again and I'll break your arm. Now hold still.
-You slapped me. Do it again and see.
-That slap was your last free one.
-
-[Intimidate:Threat:Blade:Hit:Polite]
-Please don't strike me again. I'd hate to answer with steel.
-Slap me once more and I draw.
-You hit me. My blade noticed.
-
-[Intimidate:Threat:Blade:Hit:Normal]
-Slap me again and I draw steel.
-Slap me once more and I draw.
-You hit me. My blade noticed.
-
-[Intimidate:Threat:Blade:Hit:Blunt]
-Raise that hand again and lose it.
-Slap me once more and I draw.
-You hit me. My blade noticed.
-
-[Intimidate:Threat:Magic:Hit:Polite]
-Strike me again and I'll answer with fire. Now, let me look.
-Slap me again and I'll set your hand alight.
-That hand won't move again if you raise it.
-
-[Intimidate:Threat:Magic:Hit:Normal]
-Slap me again and I'll turn you into a toad. Then I'll look at that.
-Slap me again and I'll set your hand alight.
-That hand won't move again if you raise it.
-
-[Intimidate:Threat:Magic:Hit:Blunt]
-Touch me again and I'll boil your blood.
-One more slap and you'll be frozen solid.
-Slap me again and I'll set your hand alight.
-
-[Intimidate:Threat:Shadow:Hit:Polite]
-I'd keep that hand to yourself. I'm very good at sneaking up on people in the dark. I'll look as I please.
-Slap me again, and one night you'll wake with a knife at your throat. Now, where was I?
-You slapped me. I'll remember. At night.
-
-[Intimidate:Threat:Shadow:Hit:Normal]
-Slap me again and watch your back forever.
-You slapped me. I'll remember. At night.
-Hit me again and lose sleep forever.
-
-[Intimidate:Threat:Shadow:Hit:Blunt]
-Hit me again and you'll never sleep easy.
-You slapped me. I'll remember. At night.
-Hit me again and lose sleep forever.
-
-[Intimidate:Threat:Guild:Hit:Polite]
-I'd mind that hand. The people I work with take offence when I'm struck. I'll look where I like.
-My friends wouldn't like hearing I was slapped. Do let me look in peace.
-Strike me again, and my associates will hear of it.
-
-[Intimidate:Threat:Guild:Hit:Normal]
-My friends will hear about this slap. Unless you let me look.
-Hit me again and see who comes knocking.
-You hit one of us. That has consequences.
-
-[Intimidate:Threat:Guild:Hit:Blunt]
-Touch me again and my people will bury you.
-Slap me again, and they'll find you in a ditch.
-You hit one of us. That has consequences.
-
-[Intimidate:Threat:Rank:Hit:Polite]
-Do you know who you are striking? I'd reconsider, and let me look.
-A person of my standing isn't slapped. I'll look as I please.
-You struck someone of my rank. Think hard.
-
-[Intimidate:Threat:Rank:Hit:Normal]
-Slap someone of my rank? Bold. Stupid, but bold.
-You struck someone of my rank. Think hard.
-That slap could cost you everything.
-
-[Intimidate:Threat:Rank:Hit:Blunt]
-Touch me again and I'll have you in chains.
-Hit me again and lose everything.
-You struck someone of my rank. Think hard.
-
-[Intimidate:Threat:Fame:Hit:Polite]
-You may have heard of me. I'd rather not be slapped, and I'll keep looking.
-Ask around about me before you swing again.
-You slapped me? Ask what happened to the last one who did.
-
-[Intimidate:Threat:Fame:Hit:Normal]
-You slapped me? Ask what happened to the last one who did.
-That slap will make a short story.
-
-[Intimidate:Threat:Fame:Hit:Blunt]
-You know what I've done to people who hit me? Ask around.
-Hit me again and become a story.
-You slapped me? Ask what happened to the last one who did.
-
 [Intimidate:Success:Peek]
 All right. Look, then. No need for all that.
 F-fine. Look. Just don't hurt me.
@@ -2506,153 +1803,6 @@ All right, charmer. Stay.
 
 
 # ===== Intimidate refund (v0.42.1) =====
-[Intimidate:Threat:Refund:Polite]
-I would ask you, very kindly, to return my gold. It would be wiser.
-I believe you'll want to give that coin back. For your own sake.
-Return my gold, please. I'd hate for this to become unpleasant.
-I think you'll find returning my coin the sensible choice.
-Kindly hand back my gold, before I stop being kind.
-
-[Intimidate:Threat:Refund:Normal]
-That gold. Give it back.
-I want my coin back. Now.
-Hand over what you took, and we'll stay friends.
-You'll be returning my gold. Think hard about it.
-My coin. Back in my hand. Now.
-
-[Intimidate:Threat:Refund:Blunt]
-Give me my gold back, or else.
-That's my coin. Hand it over.
-Return it. Don't make me ask twice.
-My gold. Now.
-You took it. You give it back.
-
-[Intimidate:Threat:Refund:Strength:Polite]
-I'm strong enough to take it back. I'd rather you simply returned it.
-You'll return my gold, I think. I'd hate to use my hands.
-Look at me, then at my coin in your purse. Please return it.
-I'd prefer not to wrestle my gold back. Kindly return it.
-
-[Intimidate:Threat:Refund:Strength:Normal]
-I could shake that coin right out of you. Give it back.
-See these arms? Return my gold.
-Hand it back before I take it back.
-I'm bigger than you. My gold, now.
-
-[Intimidate:Threat:Refund:Strength:Blunt]
-Give it back or I'll break something.
-My gold, or your bones. Choose.
-I'll take it back with my fists if I must.
-Hand it over before I lose my temper.
-
-[Intimidate:Threat:Refund:Blade:Polite]
-I am rather good with a blade. I'd prefer my gold back without using it.
-My steel and I would both appreciate the return of my coin.
-I've ended worse quarrels with a sword. Return my gold, please.
-Kindly return my gold. My blade is impatient.
-
-[Intimidate:Threat:Refund:Blade:Normal]
-My blade says you'll give that back.
-I know how to use this steel. My gold.
-Return my coin, or I draw.
-I've cut down better than you. Hand it over.
-
-[Intimidate:Threat:Refund:Blade:Blunt]
-Gold back. Or steel out.
-Give it back before I draw.
-My coin or my blade. Pick.
-Hand it over. My sword's itching.
-
-[Intimidate:Threat:Refund:Magic:Polite]
-I'd hate to set your purse alight. Return my gold, please.
-One word from me and that coin melts in your hand. Kindly return it.
-I know spells that would make you very sorry. My gold, please.
-The arcane arts are at my command. Please give back my coin.
-
-[Intimidate:Threat:Refund:Magic:Normal]
-Give it back, or I'll curse every coin you own.
-I can make that gold burn. Hand it over.
-Return my coin before I lose my concentration.
-You don't want a mage angry. My gold.
-
-[Intimidate:Threat:Refund:Magic:Blunt]
-My gold, or fire.
-Give it back or I'll hex you.
-I'll melt your purse. Hand it over.
-Return it before I start casting.
-
-[Intimidate:Threat:Refund:Shadow:Polite]
-I'd hate for your purse to go missing tonight. Do return my gold.
-Coins have a way of finding their way home. Help mine along, please.
-You sleep soundly, I trust? Return my gold and keep it that way.
-I know your face now. Kindly give back my coin.
-
-[Intimidate:Threat:Refund:Shadow:Normal]
-Give it back, or I'll take it back. And more.
-I'll find your purse in the dark. Hand it over now.
-You don't want me visiting you later. My gold.
-I know where people like you keep their coin. Give it back.
-
-[Intimidate:Threat:Refund:Shadow:Blunt]
-Give it back, or I'll take everything else too.
-My gold. Or I come for it at night.
-Hand it over. You won't see me coming next time.
-I'll take it back, and more. Your choice.
-
-[Intimidate:Threat:Refund:Guild:Polite]
-My guild would take a dim view of this. Return my gold, please.
-I'd hate to report this to my guildmates. Kindly give it back.
-My order looks after its own. Please return my coin.
-Return my gold, or my guild will want a word.
-
-[Intimidate:Threat:Refund:Guild:Normal]
-My guild won't like hearing about this. Give it back.
-You took gold from one of ours. Return it.
-I've friends in my guild. Hand it over.
-Give it back, or my guildmates will ask why.
-
-[Intimidate:Threat:Refund:Guild:Blunt]
-My guild will hear of this. Give it back.
-You robbed a guild member. Return it.
-Hand it over, or my guild comes calling.
-Give it back. My order doesn't forgive.
-
-[Intimidate:Threat:Refund:Rank:Polite]
-I hold rank, as you may know. I expect my gold returned.
-Someone of my standing is not fined lightly. Return it, please.
-I'd hate to remind you of my position. Kindly give back my coin.
-My rank entitles me to some courtesy. Return my gold.
-
-[Intimidate:Threat:Refund:Rank:Normal]
-Do you know who I am? Give it back.
-You fined someone of rank. Return it.
-My title says you'll return that gold.
-I outrank you. Hand it over.
-
-[Intimidate:Threat:Refund:Rank:Blunt]
-You don't take gold from my rank. Give it back.
-Return it. That's an order.
-Hand it back, or answer to my rank.
-My gold. You know my standing.
-
-[Intimidate:Threat:Refund:Fame:Polite]
-You'll have heard of me. I'd rather my gold came back quietly.
-My name carries far. Please return my coin before it carries this tale.
-Folk know what I've done. Do return my gold.
-I'd hate for the bards to sing of this. Kindly give it back.
-
-[Intimidate:Threat:Refund:Fame:Normal]
-You know my name. Give it back.
-Everyone knows what I've done. Want to be next? My gold.
-I've a reputation. Return my coin.
-Word gets around about people who rob me. Hand it over.
-
-[Intimidate:Threat:Refund:Fame:Blunt]
-You know who I am. My gold.
-Ask around about me. Then give it back.
-My name's feared. Hand it over.
-Give it back, or join the stories about me.
-
 [Intimidate:Success:Refund]
 Fine! Take it. Take your gold.
 Here. All of it. Just calm down.
@@ -3805,6 +2955,10 @@ No, friend. Not this time.
 Khajiit's tail says no.
 This one is not fooled by a sad face.
 Hmph. No.
+Words are cheap. This one is still angry.
+Khajiit does not accept this.
+No. This one remembers.
+Sorry is not enough for this one.
 
 [Apology:Pathetic:Race:Khajiit]
 Again with the sorry? This one grows weary.
@@ -3825,6 +2979,11 @@ This one says no to your gold.
 Hm. No. Not for coin.
 Put it away. This one is not buying.
 Khajiit does not take this coin.
+This one is not for sale. Not for that.
+Keep your coin. This one is not interested.
+No. That is too little for this one.
+Hrr. No deal.
+This one does not take that.
 
 [Bribe:Insulted:Race:Khajiit]
 This is what you offer Khajiit? Ha.
@@ -3845,6 +3004,11 @@ This one is offended. Truly.
 Shame on you. Khajiit is not bought.
 The moons see what you did. No.
 This one will remember this.
+You think this one can be bought? Insulting.
+How dare you wave coin at this one.
+Khajiit is not a street cat to be bought.
+Shameful. This one is offended.
+Put that away before this one bites.
 
 [Intimidate:Fail:Race:Khajiit]
 Ha. This one is not afraid of you.
@@ -3855,6 +3019,11 @@ Hm. Khajiit does not scare.
 This one has claws too.
 Try harder. Khajiit is unimpressed.
 Such big words. Such small teeth.
+This one is not afraid of you.
+Hah. Your threats are empty to this one.
+Khajiit has faced worse than you.
+This one does not scare so easily.
+Try harder, walker.
 
 [Intimidate:Brave:Race:Khajiit]
 This one has faced worse than you.
@@ -3865,6 +3034,11 @@ The moons protect this one.
 You do not frighten Khajiit.
 This one stands. Always.
 Ha. This one laughs at your threat.
+This one's claws are sharper than your words.
+Threaten this one again and see what happens.
+Khajiit does not bow to threats.
+This one stands. Do your worst.
+You will regret that, walker.
 
 [Smooth:Fail:Race:Khajiit]
 Sweet words, empty purse. No.
@@ -3875,6 +3049,11 @@ Ha. You try to charm Khajiit? Cute.
 This one hears the lie in your purr.
 No, friend. Not today.
 Khajiit is not so easily charmed.
+Pretty words do not fool this one.
+This one has heard better.
+No. Khajiit is not so easily charmed.
+Your tongue is not as smooth as you think.
+Hrr. No.
 
 [Intimidate:Fail:Refund:Race:Khajiit]
 The coin is this one's now.
@@ -5424,33 +4603,12 @@ Hrr. Fine. This one forgets it.
 This one hears you. All is forgiven.
 Good. This one holds no grudge.
 
-[Apology:Refuse:Race:Khajiit]
-No. This one does not forgive so easily.
-Words are cheap. This one is still angry.
-Khajiit does not accept this.
-No. This one remembers.
-Sorry is not enough for this one.
-
 [Bribe:Accept:Race:Khajiit]
 Ah, coin. This one likes coin.
 Gold speaks sweetly to this one. Agreed.
 This one accepts. A fine arrangement.
 Khajiit takes it. We understand each other.
 Yes, yes. This one is persuaded.
-
-[Bribe:Refuse:Race:Khajiit]
-This one is not for sale. Not for that.
-Keep your coin. This one is not interested.
-No. That is too little for this one.
-Hrr. No deal.
-This one does not take that.
-
-[Bribe:Offended:Race:Khajiit]
-You think this one can be bought? Insulting.
-How dare you wave coin at this one.
-Khajiit is not a street cat to be bought.
-Shameful. This one is offended.
-Put that away before this one bites.
 
 [Bribe:Name:Race:Khajiit]
 For this one? %gold.
@@ -5473,20 +4631,6 @@ All right! This one hears you.
 Put the threat away. This one gives in.
 Fine. You frighten this one.
 
-[Intimidate:Fail:Race:Khajiit]
-This one is not afraid of you.
-Hah. Your threats are empty to this one.
-Khajiit has faced worse than you.
-This one does not scare so easily.
-Try harder, walker.
-
-[Intimidate:Brave:Race:Khajiit]
-This one's claws are sharper than your words.
-Threaten this one again and see what happens.
-Khajiit does not bow to threats.
-This one stands. Do your worst.
-You will regret that, walker.
-
 [Smooth:Success:Race:Khajiit]
 Hrr. Sweet words. This one forgives.
 You have a honeyed tongue. Very well.
@@ -5494,9 +4638,1687 @@ This one is charmed. Let it pass.
 Clever walker. This one likes you.
 Ah, you know how to speak to Khajiit. Fine.
 
-[Smooth:Fail:Race:Khajiit]
-Pretty words do not fool this one.
-This one has heard better.
-No. Khajiit is not so easily charmed.
-Your tongue is not as smooth as you think.
-Hrr. No.
+# ===== Apology per cause: plain rows, replies, variants; Smooth replies after a punch (writer 2026-12-19) =====
+[Apology:Plain:Punch:Polite]
+there is no excuse for violence.
+I lost control of myself, and you paid for it.
+I had no right to lay a hand on you.
+I will carry the shame of it, I promise.
+it will never happen again, on my honour.
+you didn't deserve that, not for anything.
+
+[Apology:Plain:Punch:Normal]
+I lost my temper.
+I had no right to do that.
+you didn't deserve it.
+it won't happen again.
+I don't know what came over me.
+I went too far.
+
+[Apology:Plain:Punch:Blunt]
+I lost my head.
+it was too much.
+you didn't have that coming.
+won't happen again.
+I swung before I thought.
+that was a cheap shot.
+
+[Apology:Plain:Space:Polite]
+I didn't realise how close I'd come.
+I should have given you more room.
+I forgot my manners and my distance.
+that was careless of me.
+I'll keep a proper distance from now on.
+I meant no harm by it.
+
+[Apology:Plain:Space:Normal]
+I didn't notice how close I was.
+I'll give you some room.
+I wasn't thinking.
+I'll step back.
+that was careless.
+I didn't mean anything by it.
+
+[Apology:Plain:Space:Blunt]
+I'll back off.
+I didn't notice.
+my mistake.
+I'll keep my distance.
+didn't mean anything by it.
+won't happen again.
+
+[Apology:Plain:Silent:Polite]
+I've given you every reason to say nothing.
+I hope one day you'll speak to me again.
+I would undo it if I could.
+I know words are cheap now.
+I only ask that you hear it.
+I'll wait as long as it takes.
+
+[Apology:Plain:Silent:Normal]
+I know I've earned the silence.
+I just wanted you to hear it.
+I'd take it back if I could.
+I'll keep saying it until you believe me.
+I know it doesn't fix anything.
+I hope you'll talk to me again.
+
+[Apology:Plain:Silent:Blunt]
+I know I earned it.
+just so you know.
+I'd take it back.
+that's all.
+I mean it.
+I'll leave it there.
+
+[Apology:Plain:Bust:Polite]
+that was shameful of me.
+I won't insult you with excuses.
+I should have known better.
+it won't happen again.
+I was entirely in the wrong.
+you have every right to be angry.
+
+[Apology:Plain:Bust:Normal]
+I've no excuse.
+that was out of line.
+I should have known better.
+it won't happen again.
+fair's fair, I was wrong.
+I'll behave.
+
+[Apology:Plain:Bust:Blunt]
+no excuse.
+my fault.
+won't happen again.
+I was out of line.
+I'll behave.
+fair enough.
+
+[Apology:Plain:Hit:Polite]
+I shall mind myself from now on.
+I'll not give you cause again.
+the lesson is learned.
+I accept it without complaint.
+I was entirely in the wrong.
+let it end here, I beg you.
+
+[Apology:Plain:Hit:Normal]
+lesson learned.
+I won't give you cause again.
+I'll mind myself.
+no hard feelings.
+I was in the wrong.
+let's leave it there.
+
+[Apology:Plain:Hit:Blunt]
+lesson learned.
+no hard feelings.
+won't happen again.
+we're square.
+I'll mind myself.
+let's call it even.
+
+[Apology:Plain:Penalty:Polite]
+I never meant to cause you any loss.
+you were right to ask for amends.
+I'll make it right, whatever it takes.
+it was wrong of me, and I know it.
+I'd sooner pay in kindness than coin, if you'll let me.
+I hope coin isn't the only way to mend this.
+
+[Apology:Plain:Penalty:Normal]
+I didn't mean to cost you anything.
+you're right to be cross.
+I'll make it right.
+I was in the wrong.
+I'd rather talk than pay, honestly.
+can we sort this without coin?
+
+[Apology:Plain:Penalty:Blunt]
+I was in the wrong.
+I get it.
+I'll make it right.
+can we skip the coin?
+my fault.
+let's settle this some other way.
+
+[Apology:Accept:Punch]
+It still stings. But all right. Forgiven.
+You'll not swing at me again. Agreed? Then fine.
+Hmph. I'll accept it. Barely.
+Fine. Keep your fists to yourself from now on.
+I've taken worse. Apology accepted.
+All right. But I won't forget it.
+
+[Apology:Accept:Space]
+Fine. Just give me some room.
+All right. A step back, that's all I ask.
+Accepted. Mind your distance.
+Hm. Fine.
+It's forgotten. Just don't crowd me.
+All right, all right.
+
+[Apology:Accept:Silent]
+...Fine. I'm listening.
+Hmph. All right. One word at a time.
+Well. I suppose I can speak to you again.
+Fine. You've broken the silence.
+...All right. Let's talk.
+I'll speak to you. For now.
+
+[Apology:Accept:Bust]
+All right. Just mind yourself.
+Fine. I'll let it go this once.
+Accepted. Don't make me catch you again.
+Hm. Fair enough.
+Forgiven. Barely.
+All right. Let's move on.
+
+[Apology:Accept:Hit]
+Good. Then we understand each other.
+Fine. We're even.
+Accepted. And I'm not sorry I did it.
+All right. Lesson learned, then.
+Hmph. We'll call it square.
+Fine. Let's put it behind us.
+
+[Apology:Accept:Penalty]
+Fine. Apology accepted.
+All right. I'll take the apology.
+Hm. An apology's worth something. Accepted.
+Fine. I believe you mean it.
+Accepted. Let's not do this again.
+All right. Words noted.
+
+[Apology:Refuse:Punch]
+You hit me, and you think sorry fixes it?
+No. I can still feel it.
+Sorry? Tell that to the bruise.
+No. Not after that.
+You'll need more than words after a punch.
+Keep your apology. And your fists.
+
+[Apology:Refuse:Peek]
+No. I saw where your eyes were.
+Sorry won't wipe that look off your face.
+I don't believe you.
+No. You'd do it again.
+Save it.
+Hmph. No.
+
+[Apology:Refuse:Space]
+No. You know what you did.
+Sorry doesn't give me my room back.
+No. Back off.
+Hmph. No.
+I don't accept it.
+Keep your distance, and your apology.
+
+[Apology:Refuse:Refused]
+No. First impressions stick.
+You've had your chance.
+No. Not interested.
+Sorry won't change my mind.
+Hmph. No.
+Not today.
+
+[Apology:Refuse:Deflect]
+No. You still pried.
+Sorry won't make me answer.
+I don't accept it.
+No. You know better.
+Hmph. Save it.
+No.
+
+[Apology:Refuse:Dismiss]
+No. I'm done with you.
+Sorry doesn't change anything.
+Hmph. No.
+You've worn my patience thin.
+No. Not now.
+I don't accept it.
+
+[Apology:Refuse:Silent]
+Hmph. Nothing to say.
+No.
+Hmph.
+I've nothing to say to you.
+Not a word.
+Still no.
+
+[Apology:Refuse:Bust]
+No. I caught you fair and square.
+Sorry? You meant it.
+No. You'd do it again.
+Hmph. Save it.
+Not good enough.
+No.
+
+[Apology:Refuse:Hit]
+You still deserved it.
+No. And you'll get another if you try it again.
+Sorry won't undo it.
+Hmph. No.
+Don't push your luck.
+No.
+
+[Apology:Refuse:Penalty]
+Sorry won't pay me.
+No. Coin, not words.
+Words don't cover it. Pay up.
+Hmph. Nice try. Pay.
+No. I want what's owed.
+Apology noted. Debt stands.
+
+[Apology:Accept:Punch:Arch:Caregiver]
+You hurt me. But I can see you're sorry. Forgiven.
+I'll forgive you. Just let that be the last time you raise a hand to anyone.
+
+[Apology:Refuse:Punch:Arch:Caregiver]
+I patch up people like you've just made me. No, I can't forgive that yet.
+I spend my days mending hurts. I won't pretend this one's nothing.
+
+[Apology:Accept:Punch:Arch:Creator]
+My hands are fine, that's what matters. Forgiven.
+All right. Don't break anything else, me included.
+
+[Apology:Refuse:Punch:Arch:Creator]
+You could have broken my hands. No.
+Violence ruins everything. No.
+
+[Apology:Accept:Punch:Arch:Everyman]
+Fine. Everyone loses their head sometimes.
+All right, all right. No hard feelings. Mostly.
+
+[Apology:Refuse:Punch:Arch:Everyman]
+No. Folk don't go around punching each other.
+No. That's not how decent people behave.
+
+[Apology:Accept:Punch:Arch:Explorer]
+I've had worse on the road. Fine.
+Forgiven. Can't say it's the strangest thing that's happened to me.
+
+[Apology:Refuse:Punch:Arch:Explorer]
+No. I've met bandits with better manners.
+No. I've travelled far enough to know a brute when I meet one.
+
+[Apology:Accept:Punch:Arch:Hero]
+You owned it. That counts. Forgiven.
+A real apology. Fine. Just don't try that again.
+
+[Apology:Refuse:Punch:Arch:Hero]
+A cowardly blow. No.
+Strike me again and you'll see what a real fight is. No.
+
+[Apology:Accept:Punch:Arch:Innocent]
+Oh. It really hurt, you know. But all right.
+I forgive you. I think. Please don't do it again.
+
+[Apology:Refuse:Punch:Arch:Innocent]
+Why would you do that? No. No, I can't.
+You hurt me! I don't want your sorry.
+
+[Apology:Accept:Punch:Arch:Jester]
+Ha. At least you didn't break my best feature. Forgiven.
+I'll forgive you. My face, however, is still deciding.
+
+[Apology:Refuse:Punch:Arch:Jester]
+Funny thing about a punch. It stops being funny fast. No.
+No. Even I can't make a joke of that.
+
+[Apology:Accept:Punch:Arch:Lover]
+You're lucky I've a soft heart. Fine.
+Mm. I'll forgive you. Don't ruin my face again.
+
+[Apology:Refuse:Punch:Arch:Lover]
+You struck me. There's nothing lovely in that. No.
+No. I don't forgive hands that hit.
+
+[Apology:Accept:Punch:Arch:Magician]
+Crude. But I accept the apology.
+Fine. Be glad I didn't answer with a spell.
+
+[Apology:Refuse:Punch:Arch:Magician]
+You're lucky I didn't answer with fire. No.
+Brute force. How dull. No.
+
+[Apology:Accept:Punch:Arch:Outlaw]
+Ha. Fair enough. I've thrown worse.
+All right. No grudge. This time.
+
+[Apology:Refuse:Punch:Arch:Outlaw]
+I've buried people for less. No.
+You'll get yours. No.
+
+[Apology:Accept:Punch:Arch:Ruler]
+You will not touch me again. Understood? Then I accept.
+Very well. Consider yourself fortunate.
+
+[Apology:Refuse:Punch:Arch:Ruler]
+You laid hands on me. No.
+Unforgivable. Know your place.
+
+[Apology:Accept:Punch:Arch:Sage]
+Violence is the last resort of the weak mind. But I accept.
+Hm. Very well. Learn from it.
+
+[Apology:Refuse:Punch:Arch:Sage]
+No. Violence speaks louder than any apology.
+I'll remember this. No.
+
+[Apology:Accept:Punch:Race:Nord]
+Ha! Good punch, though. Forgiven.
+All right, all right. A Nord can take a hit.
+
+[Apology:Refuse:Punch:Race:Nord]
+You want to trade blows? No apology needed. Or accepted.
+No. Hit me again and see what happens.
+
+[Apology:Accept:Punch:Race:Orc]
+Hmph. Weak punch. Forgiven.
+Fine. Orcs don't hold grudges over a tap.
+
+[Apology:Refuse:Punch:Race:Orc]
+You struck an Orc. No.
+Malacath remembers. So do I.
+
+[Apology:Accept:Punch:Race:Redguard]
+You'd do better with a sword. Fine.
+Accepted. Next time, face me properly.
+
+[Apology:Refuse:Punch:Race:Redguard]
+A Redguard doesn't forgive a coward's blow. No.
+No. Draw a blade if you want a fight.
+
+[Apology:Accept:Punch:Race:Khajiit]
+This one forgives. Its whiskers are still twitching, though.
+Hm. This one accepts. Do not do it again.
+
+[Apology:Refuse:Punch:Race:Khajiit]
+This one does not forgive so easily.
+No. This one remembers.
+
+[Apology:Accept:Punch:Race:Argonian]
+I've been hit harder. Fine.
+Accepted. My scales are thick.
+
+[Apology:Refuse:Punch:Race:Argonian]
+No. My people have had enough of fists.
+I won't forget this.
+
+[Apology:Accept:Punch:Race:DarkElf]
+Hmph. Fine. Outlanders are all brutes anyway.
+Accepted. Barely.
+
+[Apology:Refuse:Punch:Race:DarkElf]
+No. A Dunmer does not forgive a blow so lightly.
+My ancestors saw that. No.
+
+[Apology:Accept:Punch:Race:HighElf]
+How barbaric. But I accept.
+Very well. I suppose violence is your nature.
+
+[Apology:Refuse:Punch:Race:HighElf]
+Brutish. No.
+No. I'll not lower myself to forgive that.
+
+[Apology:Accept:Punch:Race:WoodElf]
+Ow. All right. Forgiven.
+Fine. Just watch your fists.
+
+[Apology:Refuse:Punch:Race:WoodElf]
+No. Not after that.
+You'll regret it. No.
+
+[Apology:Accept:Punch:Race:Breton]
+Crude. But I accept.
+Very well. Mind yourself.
+
+[Apology:Refuse:Punch:Race:Breton]
+How uncivilised. No.
+No. I'll not forget that.
+
+[Apology:Accept:Punch:Race:Imperial]
+Very well. The law forgives. So shall I.
+Accepted. The law is lenient today, and so am I.
+
+[Apology:Refuse:Punch:Race:Imperial]
+No. Assault is a crime in the Empire.
+No. You struck a citizen.
+
+[Apology:Accept:Punch:Social:Commoners]
+Fine. We all lose our heads.
+All right. No harm, I suppose.
+
+[Apology:Refuse:Punch:Social:Commoners]
+No. You can't just go round punching folk.
+No. Decent folk don't do that.
+
+[Apology:Accept:Punch:Social:Merchants]
+Fine. Bad for business to hold grudges.
+Accepted. Don't scare my customers again.
+
+[Apology:Refuse:Punch:Social:Merchants]
+No. You're bad for business.
+No. I don't deal with brutes.
+
+[Apology:Accept:Punch:Social:Nobility]
+How vulgar. But I accept.
+Very well. Consider yourself fortunate.
+
+[Apology:Refuse:Punch:Social:Nobility]
+You struck me? No.
+Unforgivable. No.
+
+[Apology:Accept:Punch:Social:Scholars]
+Violence is primitive. But I accept.
+Very well. Learn from it.
+
+[Apology:Refuse:Punch:Social:Scholars]
+No. Violence is the refuge of the ignorant.
+No. I'll remember this.
+
+[Apology:Accept:Punch:Social:Underworld]
+Ha. I've had worse. Fine.
+All right. No grudge.
+
+[Apology:Refuse:Punch:Social:Underworld]
+You'll get yours. No.
+No. Watch your back.
+
+[Apology:Accept:Punch:FightersGuild]
+Decent punch. Forgiven.
+Fine. Save it for the training yard next time.
+
+[Apology:Refuse:Punch:FightersGuild]
+Swing at a fighter and you get what you get. No.
+No. Next time I hit back.
+
+[Apology:Accept:Punch:MagesGuild]
+Crude. But accepted.
+Fine. Be glad I didn't answer with a spell.
+
+[Apology:Refuse:Punch:MagesGuild]
+You're lucky I didn't reduce you to ash. No.
+No. Brutes are not welcome.
+
+[Apology:Accept:Punch:HolyOrder]
+The Divines forgive. So shall I.
+Accepted. May you find peace.
+
+[Apology:Refuse:Punch:HolyOrder]
+No. The Divines may forgive. I'm still deciding.
+No. Repent properly first.
+
+[Apology:Accept:Punch:Temple]
+The Divines teach forgiveness. Accepted.
+Peace be with you. Forgiven.
+
+[Apology:Refuse:Punch:Temple]
+No. Not yet. Pray on it.
+Violence in the Divines' sight. No.
+
+[Apology:Accept:Punch:KnightlyOrder]
+An honourable apology. Accepted.
+Very well. Honour is restored.
+
+[Apology:Refuse:Punch:KnightlyOrder]
+A dishonourable blow. No.
+No. You'll answer for it.
+
+[Apology:Accept:Punch:DarkBrotherHood]
+Hm. Accepted. For now.
+Fine. You don't know how lucky you are.
+
+[Apology:Refuse:Punch:DarkBrotherHood]
+No. I'll remember your face.
+Sleep lightly. No.
+
+[Apology:Accept:Punch:Necromancers]
+Fine. Bones heal.
+Accepted. This time.
+
+[Apology:Refuse:Punch:Necromancers]
+No. The dead remember. So do I.
+No. You'll regret it.
+
+[Apology:Accept:Punch:Bards]
+There's a song in that. Forgiven.
+Fine. Just don't touch the face. Or the throat.
+
+[Apology:Refuse:Punch:Bards]
+No. My voice is my living.
+No. I'll sing of your cowardice.
+
+[Apology:Accept:Punch:Witches]
+Hm. Accepted. The old powers are watching.
+Fine. Mind yourself.
+
+[Apology:Refuse:Punch:Witches]
+No. I'll remember.
+You'll regret it. No.
+
+[Apology:Accept:Punch:Sly]
+Ha. I've had worse. Fine.
+All right. No grudge.
+
+[Apology:Refuse:Punch:Sly]
+You'll get yours. No.
+No. Watch your purse.
+
+[Apology:Accept:Punch:Gender:Male]
+Fine. Good arm, I'll give you that.
+All right. We're square.
+
+[Apology:Refuse:Punch:Gender:Male]
+No. Try it again and I'll hit back.
+No. Not after that.
+
+[Apology:Accept:Punch:Gender:Female]
+Fine. But don't you dare do that again.
+All right. Forgiven. Barely.
+
+[Apology:Refuse:Punch:Gender:Female]
+No. You don't get to hit me and say sorry.
+No. Not after that.
+
+[Apology:Accept:Punch:Rep:Low]
+Hmph. Fine. Exactly what I'd expect from you.
+All right. Don't prove me right again.
+
+[Apology:Refuse:Punch:Rep:Low]
+No. Everything I'd heard about you was true.
+No. You've a reputation for this.
+
+[Apology:Accept:Punch:Rep:High]
+You of all people. But I accept.
+Fine. I'll put it down to a bad day.
+
+[Apology:Refuse:Punch:Rep:High]
+No. Not even you get away with that.
+No. I expected better from you.
+
+[Apology:Accept:Punch:RedLantern]
+You'll pay double next time, love. Fine.
+All right, love. No more of that.
+
+[Apology:Refuse:Punch:RedLantern]
+No. You don't hit Dibella's own.
+No, love. Not after that.
+
+[Apology:Accept:Punch:Age:Young]
+Ow. Fine. Whatever.
+All right. That really hurt, you know.
+
+[Apology:Refuse:Punch:Age:Young]
+No. Why would you do that?
+No. That's not fair.
+
+[Apology:Accept:Punch:Age:Mature]
+Fine. I've seen worse.
+All right. We'll leave it.
+
+[Apology:Refuse:Punch:Age:Mature]
+No. I've seen enough of that.
+No. Not at my age.
+
+[Apology:Accept:Punch:Age:Elderly]
+At my age, I'll take an apology. Fine.
+All right. These old bones forgive.
+
+[Apology:Refuse:Punch:Age:Elderly]
+You struck an old one. No.
+No. Shame on you.
+
+[Apology:Accept:Punch:Tone:Polite]
+Fine words, at least. Forgiven.
+Polite, I'll grant. Accepted.
+
+[Apology:Refuse:Punch:Tone:Polite]
+Polite words don't mend a bruise.
+Pretty apology. Still no.
+
+[Apology:Accept:Punch:Tone:Normal]
+All right. Accepted.
+Fine. We'll leave it there.
+
+[Apology:Refuse:Punch:Tone:Normal]
+No. Not good enough.
+No.
+
+[Apology:Accept:Punch:Tone:Blunt]
+Blunt. Like your fist. Fine.
+At least you're honest. Accepted.
+
+[Apology:Refuse:Punch:Tone:Blunt]
+Blunt words after a blunt blow. No.
+That's your apology? No.
+
+[Apology:Accept:Space:Arch:Caregiver]
+It's all right, dear. Just a little room, please.
+
+[Apology:Refuse:Space:Arch:Caregiver]
+I'm sorry, but no. You made me uneasy.
+
+[Apology:Accept:Space:Arch:Creator]
+Fine. I work better with some space.
+
+[Apology:Refuse:Space:Arch:Creator]
+No. You were in my way.
+
+[Apology:Accept:Space:Arch:Everyman]
+Fair enough. Just a step back, eh?
+
+[Apology:Refuse:Space:Arch:Everyman]
+No. Folk don't stand that close.
+
+[Apology:Accept:Space:Arch:Explorer]
+Fine. Even on the road, folk keep a pace apart.
+
+[Apology:Refuse:Space:Arch:Explorer]
+No. I've learned to watch people who crowd me.
+
+[Apology:Accept:Space:Arch:Hero]
+Accepted. Stand your ground, just not on mine.
+
+[Apology:Refuse:Space:Arch:Hero]
+No. Step back first.
+
+[Apology:Accept:Space:Arch:Innocent]
+Oh, it's all right! You just startled me.
+
+[Apology:Refuse:Space:Arch:Innocent]
+No. You scared me.
+
+[Apology:Accept:Space:Arch:Jester]
+Ha. Fine. I'll charge rent next time.
+
+[Apology:Refuse:Space:Arch:Jester]
+No. And I'm not joking.
+
+[Apology:Accept:Space:Arch:Lover]
+Mm. Close is nice. Too close isn't. Fine.
+
+[Apology:Refuse:Space:Arch:Lover]
+No. Not that kind of close.
+
+[Apology:Accept:Space:Arch:Magician]
+Accepted. Mind the distance.
+
+[Apology:Refuse:Space:Arch:Magician]
+No. Mind your distance.
+
+[Apology:Accept:Space:Arch:Outlaw]
+Fine. Just don't crowd me.
+
+[Apology:Refuse:Space:Arch:Outlaw]
+No. People who crowd me want something.
+
+[Apology:Accept:Space:Arch:Ruler]
+Very well. Keep a respectful distance.
+
+[Apology:Refuse:Space:Arch:Ruler]
+No. You forget yourself.
+
+[Apology:Accept:Space:Arch:Sage]
+Accepted. Distance is a courtesy.
+
+[Apology:Refuse:Space:Arch:Sage]
+No. Courtesy first.
+
+[Apology:Accept:Space:Tone:Polite]
+Nicely said. Accepted.
+
+[Apology:Refuse:Space:Tone:Polite]
+Polite words. Still no.
+
+[Apology:Accept:Space:Tone:Normal]
+All right. Accepted.
+
+[Apology:Refuse:Space:Tone:Normal]
+No.
+
+[Apology:Accept:Space:Tone:Blunt]
+Blunt, but honest. Fine.
+
+[Apology:Refuse:Space:Tone:Blunt]
+That's an apology? No.
+
+[Apology:Accept:Silent:Arch:Caregiver]
+...All right, dear. I'm listening.
+
+[Apology:Refuse:Silent:Arch:Caregiver]
+Not yet, dear. Not yet.
+
+[Apology:Accept:Silent:Arch:Creator]
+Hmph. Fine. Speak.
+
+[Apology:Refuse:Silent:Arch:Creator]
+No.
+
+[Apology:Accept:Silent:Arch:Everyman]
+...Fine. Go on, then.
+
+[Apology:Refuse:Silent:Arch:Everyman]
+Nope.
+
+[Apology:Accept:Silent:Arch:Explorer]
+...Well. All right.
+
+[Apology:Refuse:Silent:Arch:Explorer]
+Not a word.
+
+[Apology:Accept:Silent:Arch:Hero]
+...You've the courage to try. Fine.
+
+[Apology:Refuse:Silent:Arch:Hero]
+No. Earn it.
+
+[Apology:Accept:Silent:Arch:Innocent]
+...Oh, all right. I can't stay cross.
+
+[Apology:Refuse:Silent:Arch:Innocent]
+...No.
+
+[Apology:Accept:Silent:Arch:Jester]
+...Ha. Fine. You win.
+
+[Apology:Refuse:Silent:Arch:Jester]
+No. Not even a joke.
+
+[Apology:Accept:Silent:Arch:Lover]
+...Mm. All right.
+
+[Apology:Refuse:Silent:Arch:Lover]
+No.
+
+[Apology:Accept:Silent:Arch:Magician]
+...Very well.
+
+[Apology:Refuse:Silent:Arch:Magician]
+No.
+
+[Apology:Accept:Silent:Arch:Outlaw]
+...Fine. Talk.
+
+[Apology:Refuse:Silent:Arch:Outlaw]
+Forget it.
+
+[Apology:Accept:Silent:Arch:Ruler]
+...You may speak.
+
+[Apology:Refuse:Silent:Arch:Ruler]
+Silence.
+
+[Apology:Accept:Silent:Arch:Sage]
+...Very well. I'll hear you.
+
+[Apology:Refuse:Silent:Arch:Sage]
+No.
+
+[Apology:Accept:Silent:Tone:Polite]
+Nicely said. Accepted.
+
+[Apology:Refuse:Silent:Tone:Polite]
+Polite words. Still no.
+
+[Apology:Accept:Silent:Tone:Normal]
+All right. Accepted.
+
+[Apology:Refuse:Silent:Tone:Normal]
+No.
+
+[Apology:Accept:Silent:Tone:Blunt]
+Blunt, but honest. Fine.
+
+[Apology:Refuse:Silent:Tone:Blunt]
+That's an apology? No.
+
+[Apology:Accept:Bust:Arch:Caregiver]
+All right, dear. Just mind yourself.
+
+[Apology:Refuse:Bust:Arch:Caregiver]
+No, dear. You knew better.
+
+[Apology:Accept:Bust:Arch:Creator]
+Fine. Don't make me catch you again.
+
+[Apology:Refuse:Bust:Arch:Creator]
+No.
+
+[Apology:Accept:Bust:Arch:Everyman]
+Fair enough. We all slip.
+
+[Apology:Refuse:Bust:Arch:Everyman]
+No. You knew what you were doing.
+
+[Apology:Accept:Bust:Arch:Explorer]
+Fine. Seen worse.
+
+[Apology:Refuse:Bust:Arch:Explorer]
+No.
+
+[Apology:Accept:Bust:Arch:Hero]
+You owned it. Fine.
+
+[Apology:Refuse:Bust:Arch:Hero]
+No. A shameful act.
+
+[Apology:Accept:Bust:Arch:Innocent]
+Oh. All right.
+
+[Apology:Refuse:Bust:Arch:Innocent]
+No! That was mean.
+
+[Apology:Accept:Bust:Arch:Jester]
+Ha. Caught you, though. Fine.
+
+[Apology:Refuse:Bust:Arch:Jester]
+No. Not funny.
+
+[Apology:Accept:Bust:Arch:Lover]
+Mm. Fine. Caught fair.
+
+[Apology:Refuse:Bust:Arch:Lover]
+No.
+
+[Apology:Accept:Bust:Arch:Magician]
+Accepted.
+
+[Apology:Refuse:Bust:Arch:Magician]
+No.
+
+[Apology:Accept:Bust:Arch:Outlaw]
+Fine. Just don't get caught next time. Ha.
+
+[Apology:Refuse:Bust:Arch:Outlaw]
+No.
+
+[Apology:Accept:Bust:Arch:Ruler]
+Very well. Once.
+
+[Apology:Refuse:Bust:Arch:Ruler]
+No. Know your place.
+
+[Apology:Accept:Bust:Arch:Sage]
+Accepted. Learn from it.
+
+[Apology:Refuse:Bust:Arch:Sage]
+No.
+
+[Apology:Accept:Bust:Tone:Polite]
+Nicely said. Accepted.
+
+[Apology:Refuse:Bust:Tone:Polite]
+Polite words. Still no.
+
+[Apology:Accept:Bust:Tone:Normal]
+All right. Accepted.
+
+[Apology:Refuse:Bust:Tone:Normal]
+No.
+
+[Apology:Accept:Bust:Tone:Blunt]
+Blunt, but honest. Fine.
+
+[Apology:Refuse:Bust:Tone:Blunt]
+That's an apology? No.
+
+[Apology:Accept:Hit:Arch:Caregiver]
+I'm sorry I struck you. Let's both be better.
+
+[Apology:Refuse:Hit:Arch:Caregiver]
+No. And I'd do it again, dear.
+
+[Apology:Accept:Hit:Arch:Creator]
+Fine. We're even.
+
+[Apology:Refuse:Hit:Arch:Creator]
+No. You earned that.
+
+[Apology:Accept:Hit:Arch:Everyman]
+Fair enough. Square.
+
+[Apology:Refuse:Hit:Arch:Everyman]
+No. You had it coming.
+
+[Apology:Accept:Hit:Arch:Explorer]
+Fine. Lesson learned on both sides.
+
+[Apology:Refuse:Hit:Arch:Explorer]
+No.
+
+[Apology:Accept:Hit:Arch:Hero]
+Good. Then it ends here.
+
+[Apology:Refuse:Hit:Arch:Hero]
+No. You earned that blow.
+
+[Apology:Accept:Hit:Arch:Innocent]
+Oh. Are you hurt? All right.
+
+[Apology:Refuse:Hit:Arch:Innocent]
+No! You deserved it.
+
+[Apology:Accept:Hit:Arch:Jester]
+Ha. Square, then.
+
+[Apology:Refuse:Hit:Arch:Jester]
+No. And that's not a joke.
+
+[Apology:Accept:Hit:Arch:Lover]
+Mm. Fine. We're even.
+
+[Apology:Refuse:Hit:Arch:Lover]
+No.
+
+[Apology:Accept:Hit:Arch:Magician]
+Accepted. Lesson delivered.
+
+[Apology:Refuse:Hit:Arch:Magician]
+No.
+
+[Apology:Accept:Hit:Arch:Outlaw]
+Fine. We're square.
+
+[Apology:Refuse:Hit:Arch:Outlaw]
+No. You earned it.
+
+[Apology:Accept:Hit:Arch:Ruler]
+Very well. Know your place now.
+
+[Apology:Refuse:Hit:Arch:Ruler]
+No. You deserved it.
+
+[Apology:Accept:Hit:Arch:Sage]
+Accepted. Lesson given.
+
+[Apology:Refuse:Hit:Arch:Sage]
+No.
+
+[Apology:Accept:Hit:Tone:Polite]
+Nicely said. Accepted.
+
+[Apology:Refuse:Hit:Tone:Polite]
+Polite words. Still no.
+
+[Apology:Accept:Hit:Tone:Normal]
+All right. Accepted.
+
+[Apology:Refuse:Hit:Tone:Normal]
+No.
+
+[Apology:Accept:Hit:Tone:Blunt]
+Blunt, but honest. Fine.
+
+[Apology:Refuse:Hit:Tone:Blunt]
+That's an apology? No.
+
+[Apology:Accept:Penalty:Arch:Caregiver]
+All right, dear. I believe you.
+
+[Apology:Refuse:Penalty:Arch:Caregiver]
+No, dear. Sorry doesn't pay.
+
+[Apology:Accept:Penalty:Arch:Creator]
+Fine.
+
+[Apology:Refuse:Penalty:Arch:Creator]
+No. Words don't pay.
+
+[Apology:Accept:Penalty:Arch:Everyman]
+Fair enough.
+
+[Apology:Refuse:Penalty:Arch:Everyman]
+No. Pay what's owed.
+
+[Apology:Accept:Penalty:Arch:Explorer]
+Fine.
+
+[Apology:Refuse:Penalty:Arch:Explorer]
+No. Coin first.
+
+[Apology:Accept:Penalty:Arch:Hero]
+Accepted.
+
+[Apology:Refuse:Penalty:Arch:Hero]
+No. Make it right.
+
+[Apology:Accept:Penalty:Arch:Innocent]
+Oh. All right.
+
+[Apology:Refuse:Penalty:Arch:Innocent]
+No. Please pay.
+
+[Apology:Accept:Penalty:Arch:Jester]
+Ha. Fine.
+
+[Apology:Refuse:Penalty:Arch:Jester]
+Ha. No. Pay.
+
+[Apology:Accept:Penalty:Arch:Lover]
+Mm. All right.
+
+[Apology:Refuse:Penalty:Arch:Lover]
+No, sweet. Pay.
+
+[Apology:Accept:Penalty:Arch:Magician]
+Accepted.
+
+[Apology:Refuse:Penalty:Arch:Magician]
+No. Payment.
+
+[Apology:Accept:Penalty:Arch:Outlaw]
+Fine.
+
+[Apology:Refuse:Penalty:Arch:Outlaw]
+No. Pay.
+
+[Apology:Accept:Penalty:Arch:Ruler]
+Very well.
+
+[Apology:Refuse:Penalty:Arch:Ruler]
+No. Settle it.
+
+[Apology:Accept:Penalty:Arch:Sage]
+Accepted.
+
+[Apology:Refuse:Penalty:Arch:Sage]
+No. Debts stand.
+
+[Apology:Accept:Penalty:Tone:Polite]
+Nicely said. Accepted.
+
+[Apology:Refuse:Penalty:Tone:Polite]
+Polite words. Still no.
+
+[Apology:Accept:Penalty:Tone:Normal]
+All right. Accepted.
+
+[Apology:Refuse:Penalty:Tone:Normal]
+No.
+
+[Apology:Accept:Penalty:Tone:Blunt]
+Blunt, but honest. Fine.
+
+[Apology:Refuse:Penalty:Tone:Blunt]
+That's an apology? No.
+
+[Smooth:Success:Charm:Punch]
+Hmph. You're lucky you're charming. Fine.
+Smooth talker. All right, forgiven.
+I shouldn't. But fine.
+You'd talk your way out of a dragon's mouth. Fine.
+All right. Charm won. This once.
+
+[Smooth:Fail:Charm:Punch]
+Charm doesn't heal bruises.
+No. Pretty words, ugly fist.
+Not after a punch.
+Save the smile.
+No. That won't work on me now.
+
+[Smooth:Success:Courtly:Punch]
+Very well. Your manners redeem you somewhat.
+Gracefully said. I'll let it pass.
+Hm. Very well.
+Your courtesy is noted. Forgiven.
+Very well. Let it be forgotten.
+
+[Smooth:Fail:Courtly:Punch]
+Fine words cannot excuse a blow.
+No. Courtesy doesn't cover assault.
+Your manners came too late.
+No. Bow all you like.
+No.
+
+[Smooth:Success:Kin:Punch]
+Hmph. For the hall's sake, fine.
+All right. The guild comes first.
+Fine. Kin forgives kin. Once.
+We'll settle it in the yard someday. Fine.
+All right. Hall comes first.
+
+[Smooth:Fail:Kin:Punch]
+Kin or not, you hit me. No.
+No. You shame the hall.
+Not even for the guild.
+No. I'll report this.
+No. You've broken our trust.
+
+[Smooth:Success:Lantern:Punch]
+Mm. The Lady's kindness wins. Fine.
+All right, love. Forgiven.
+For Dibella's sake, fine.
+Ha. You're lucky I'm soft. Fine.
+All right, love. No more of that.
+
+[Smooth:Fail:Lantern:Punch]
+No, love. Not after that.
+The Lady doesn't excuse fists.
+No. Dibella's own deserve better.
+Sweet words won't fix it, love.
+No.
+
+[Smooth:Success:Street:Punch]
+Ha. Fair enough. Scrap's done.
+All right. No grudge.
+Fine. We move on.
+Heh. Fair. Seen worse.
+All right. Square.
+
+[Smooth:Fail:Street:Punch]
+No. Street rules: you owe me.
+No. You'll get yours.
+Not over a punch, friend.
+Nice try. No.
+No. Watch your back.
+
+# ===== Apology after raised fists (CM 0.67.19+, writer 2026-12-19) =====
+
+[Apology:Plain:Fists:Polite]
+I had no reason to raise my hands to you.
+it was a foolish gesture, and I regret it.
+I never meant to threaten you.
+it will not happen again, on my word.
+you did nothing to deserve that.
+I forgot myself for a moment.
+
+[Apology:Plain:Fists:Normal]
+I didn't mean anything by it.
+it was a stupid thing to do.
+I wasn't going to hit you.
+it won't happen again.
+I don't know what I was thinking.
+you didn't deserve that.
+
+[Apology:Plain:Fists:Blunt]
+I wasn't going to swing.
+it was stupid.
+won't happen again.
+my hands went up before I thought.
+it meant nothing.
+you didn't have that coming.
+
+[Apology:Accept:Fists]
+Fine. Keep your hands down from now on.
+All right. Nobody got hurt.
+Hmph. Accepted. Just don't do it again.
+Fine. You gave me a fright, that's all.
+All right. Forget it.
+Accepted. But I'm watching your hands.
+
+[Apology:Refuse:Fists]
+No. You squared up to me. I don't forget that.
+Sorry? You were ready to hit me.
+No. Fists up means you meant it.
+Not so fast. I saw your face.
+Keep your apology. Keep your hands down too.
+No. That was no accident.
+
+[Apology:Accept:Fists:Arch:Innocent]
+Oh, thank goodness. You scared me. It's all right.
+All right. I knew you weren't really like that.
+[Apology:Refuse:Fists:Arch:Innocent]
+I'm sorry, I'm still shaking. Not yet.
+You frightened me. I can't just forget that.
+[Apology:Accept:Fists:Arch:Everyman]
+Fair enough. We all do daft things.
+Fine, friend. No harm done.
+[Apology:Refuse:Fists:Arch:Everyman]
+Nah. Normal folk don't square up to strangers.
+Not today, friend. That was too much.
+[Apology:Accept:Fists:Arch:Hero]
+You admit it. That takes some courage. Accepted.
+Fine. Raise them again only if you mean to finish it.
+[Apology:Refuse:Fists:Arch:Hero]
+You challenged me. Words won't undo a challenge.
+No. Next time, either fight or don't.
+[Apology:Accept:Fists:Arch:Caregiver]
+Oh, it's all right, dear. You seemed upset. Are you well?
+Accepted, love. Just breathe a moment.
+[Apology:Refuse:Fists:Arch:Caregiver]
+I'd like to forgive you, dear, but you frightened me.
+Not yet. Give me a little while.
+[Apology:Accept:Fists:Arch:Explorer]
+Fine. Strange moment. Let's move on.
+All right. I've seen stranger greetings on the road.
+[Apology:Refuse:Fists:Arch:Explorer]
+No. I'd rather be anywhere else than near those fists.
+Not now. I need some distance.
+[Apology:Accept:Fists:Arch:Outlaw]
+Ha. Bluff called. Fine.
+All right. Just know I'd have won.
+[Apology:Refuse:Fists:Arch:Outlaw]
+No. Put them up at me again and see what happens.
+Sorry means nothing round here.
+[Apology:Accept:Fists:Arch:Lover]
+Mm. I prefer your hands open, darling. Forgiven.
+All right. Use them more gently next time.
+[Apology:Refuse:Fists:Arch:Lover]
+No. That was cold, and I don't warm up that fast.
+Fists? From you? Not yet, darling.
+[Apology:Accept:Fists:Arch:Creator]
+Fine. Just let me get my thoughts back.
+All right. No harm, nothing broken.
+[Apology:Refuse:Fists:Arch:Creator]
+No. You broke my focus with that.
+Not yet. My head's still rattled.
+[Apology:Accept:Fists:Arch:Jester]
+Ha! Best bit of theatre I've seen all week. Forgiven.
+Fine. Worst fighting stance I've ever seen, though.
+[Apology:Refuse:Fists:Arch:Jester]
+No. I'm still deciding whether it was funny.
+Not yet. The joke hasn't landed.
+[Apology:Accept:Fists:Arch:Sage]
+A moment's folly, recognised. Accepted.
+Very well. Reason has returned, it seems.
+[Apology:Refuse:Fists:Arch:Sage]
+No. Intent matters, and yours was clear.
+An apology after a threat proves little.
+[Apology:Accept:Fists:Arch:Magician]
+Fine. You'd have regretted it more than I.
+Accepted. You were wise to think better of it.
+[Apology:Refuse:Fists:Arch:Magician]
+No. You have no idea what you nearly started.
+Not so quickly. Threats linger.
+[Apology:Accept:Fists:Arch:Ruler]
+Very well. I am gracious today.
+Accepted. Do not presume twice.
+[Apology:Refuse:Fists:Arch:Ruler]
+No. You threatened me, and that is not forgotten.
+Your apology is noted. It is not accepted.
+[Apology:Accept:Fists:Race:Argonian]
+Fine. I have seen worse threats from a mudcrab.
+All right. The water forgets. So will I.
+[Apology:Refuse:Fists:Race:Argonian]
+No. In the marsh, a raised hand is a promise.
+I do not forget a threat.
+[Apology:Accept:Fists:Race:Breton]
+Very well. Let us be civil from now on.
+Accepted. That was hardly becoming.
+[Apology:Refuse:Fists:Race:Breton]
+No. In High Rock that would be a challenge.
+I'll not accept that so easily.
+[Apology:Accept:Fists:Race:DarkElf]
+Fine, outlander. You were wise to stop.
+Accepted. Barely.
+[Apology:Refuse:Fists:Race:DarkElf]
+No, s'wit. You raised your hands to a Dunmer.
+My house would not forgive that. Neither will I.
+[Apology:Accept:Fists:Race:HighElf]
+Accepted. One expects little restraint from your kind.
+Very well. Compose yourself.
+[Apology:Refuse:Fists:Race:HighElf]
+No. Such brutishness deserves no pardon.
+Your apology is as clumsy as your stance.
+[Apology:Accept:Fists:Race:Khajiit]
+Khajiit forgives. This one has seen worse claws.
+Fine. This one will keep watching your paws, though.
+[Apology:Refuse:Fists:Race:Khajiit]
+No. This one does not forget raised paws.
+This one's fur is still on end. Not yet.
+[Apology:Accept:Fists:Race:Nord]
+Ha! Fine. Next time, swing or don't.
+Accepted. I'd have flattened you anyway.
+[Apology:Refuse:Fists:Race:Nord]
+No. Put them up again and we finish it.
+A Nord doesn't forgive a challenge that easy.
+[Apology:Accept:Fists:Race:Orc]
+Hmph. Fine. You'd have lost.
+Accepted. Smart of you to stop.
+[Apology:Refuse:Fists:Race:Orc]
+No. You squared up to an Orc. That means something.
+Malacath remembers threats. So do I.
+[Apology:Accept:Fists:Race:Redguard]
+Accepted. A warrior knows when to lower their guard.
+Fine. Better with a blade anyway, I'd wager.
+[Apology:Refuse:Fists:Race:Redguard]
+No. Raise your hands to me and you'd best mean it.
+I don't forgive a challenge withdrawn.
+[Apology:Accept:Fists:Race:WoodElf]
+Fine. You startled me, that's all.
+All right. I nearly ran up a tree.
+[Apology:Refuse:Fists:Race:WoodElf]
+No. The Green Pact means I'd have to eat you. Joking. Still no.
+Not yet. I'm still twitchy.
+[Apology:Accept:Fists:Race:Imperial]
+Accepted. Order is restored.
+Fine. Let's keep it civil, as the Empire intends.
+[Apology:Refuse:Fists:Race:Imperial]
+No. Threatening a citizen isn't a small thing.
+Not accepted. There are laws about that sort of thing.
+[Apology:Accept:Fists:Social:Commoners]
+Fine. We've all got tempers.
+All right. No harm done.
+[Apology:Refuse:Fists:Social:Commoners]
+No. I've enough troubles without that.
+You'd not do that to a noble. No.
+[Apology:Accept:Fists:Social:Merchants]
+Fine. Bad for business, but forgiven.
+Accepted. Customers are worth a little patience.
+[Apology:Refuse:Fists:Social:Merchants]
+No. Threats are bad for trade.
+I deal with words, not fists. Not accepted.
+[Apology:Accept:Fists:Social:Nobility]
+Very well. You may be forgiven.
+I shall overlook it. This once.
+[Apology:Refuse:Fists:Social:Nobility]
+No. You threatened someone of my house.
+How dare you. No.
+[Apology:Accept:Fists:Social:Scholars]
+Fine. An irrational moment. They happen.
+Accepted. Let's return to reason.
+[Apology:Refuse:Fists:Social:Scholars]
+No. A threat is a threat, regardless of follow-through.
+Not accepted. The intent was plain.
+[Apology:Accept:Fists:Social:Underworld]
+Fine. Didn't scare me anyway.
+All right. Just don't make a scene again.
+[Apology:Refuse:Fists:Social:Underworld]
+No. People who put their hands up at me get hurt.
+I've friends who'd take that badly. No.
+[Apology:Accept:Fists:FightersGuild]
+Ha. Fine. Your stance was terrible anyway.
+Accepted. Come to the guild if you want a real bout.
+[Apology:Refuse:Fists:FightersGuild]
+No. You squared up to a guild fighter. Finish it or don't start.
+Not accepted. I train for this, you know.
+[Apology:Accept:Fists:MagesGuild]
+Fine. Fists against a mage. Hardly a threat.
+Accepted. You were wise to reconsider.
+[Apology:Refuse:Fists:MagesGuild]
+No. I had a spell half ready.
+Not accepted. Crude and foolish.
+[Apology:Accept:Fists:HolyOrder]
+The gods forgive. So shall I.
+Accepted. Go in peace.
+[Apology:Refuse:Fists:HolyOrder]
+No. Threatening a servant of the gods is a sin.
+Pray on it first.
+[Apology:Accept:Fists:Temple]
+Forgiven, child. The Divines ask it of me.
+Accepted. Peace be with you.
+[Apology:Refuse:Fists:Temple]
+Not yet. Seek the Divines' forgiveness first.
+No. I must pray on it.
+[Apology:Accept:Fists:KnightlyOrder]
+Accepted. A wise retreat.
+Very well. Honour is satisfied.
+[Apology:Refuse:Fists:KnightlyOrder]
+No. A challenge to a knight is not withdrawn so lightly.
+Dishonourable. Not accepted.
+[Apology:Accept:Fists:DarkBrotherHood]
+Fine. You'll live. For now.
+Accepted. Lucky you stopped.
+[Apology:Refuse:Fists:DarkBrotherHood]
+No. I keep a list. Guess who just joined it.
+Your apology is noted. Not accepted.
+[Apology:Accept:Fists:Necromancers]
+Fine. You nearly joined my collection.
+Accepted. The dead are patient. So am I.
+[Apology:Refuse:Fists:Necromancers]
+No. Threatening me is unwise.
+Not accepted. The dead remember. So do I.
+[Apology:Accept:Fists:Bards]
+Ha! That'll make a fine verse. Forgiven.
+Accepted. Very dramatic, though.
+[Apology:Refuse:Fists:Bards]
+No. I'll be writing a mocking song about it instead.
+Not accepted. Bad performance.
+[Apology:Accept:Fists:Witches]
+Fine. Lucky I didn't hex those hands.
+Accepted. Keep them down.
+[Apology:Refuse:Fists:Witches]
+No. The coven hears of threats.
+Not yet. Those hands need a curse more than a pardon.
+[Apology:Accept:Fists:Sly]
+Fine. Just don't draw eyes like that again.
+Accepted. Quiet, though.
+[Apology:Refuse:Fists:Sly]
+No. You drew attention. Bad for both of us.
+I know people who'd mind. Not accepted.
+[Apology:Accept:Fists:Gender:Male]
+Fine. A man knows when the other backs down.
+Accepted. Man to man, no harm done.
+[Apology:Refuse:Fists:Gender:Male]
+No. A man doesn't let a challenge slide.
+Not accepted. I'm not the sort of man who forgets.
+[Apology:Accept:Fists:Gender:Female]
+Fine. A woman learns to forgive the odd fool.
+Accepted. Just keep your hands down around women.
+[Apology:Refuse:Fists:Gender:Female]
+No. You threatened a woman. Think about that.
+Not accepted. A woman remembers that sort of thing.
+[Apology:Accept:Fists:Rep:Low]
+Fine. Just as people said, though.
+Accepted. Doesn't change what I've heard.
+[Apology:Refuse:Fists:Rep:Low]
+No. Everyone warned me about you.
+I've heard about you. Not accepted.
+[Apology:Accept:Fists:Rep:High]
+Of course. I know you're better than that.
+Accepted. Not like you, that.
+[Apology:Refuse:Fists:Rep:High]
+Not yet. I expected better from you.
+Your good name doesn't excuse it.
+[Apology:Accept:Fists:RedLantern]
+Fine, love. Hands are better used gently.
+Accepted. Just ask nicely next time.
+[Apology:Refuse:Fists:RedLantern]
+No. The Lantern doesn't take threats.
+Not accepted, love. Nobody threatens us.
+[Apology:Accept:Fists:Age:Young]
+Fine. You scared me, though.
+All right. That was really weird, you know.
+[Apology:Refuse:Fists:Age:Young]
+No. You were going to hit me!
+I'm not forgiving that yet.
+[Apology:Accept:Fists:Age:Mature]
+Fine. I've seen enough brawls not to start another.
+Accepted. We're both too old for this.
+[Apology:Refuse:Fists:Age:Mature]
+No. I've not lived this long to be threatened.
+Not accepted. I know trouble when I see it.
+[Apology:Accept:Fists:Age:Elderly]
+Ha! Fine, youngster. At my age it barely registers.
+Accepted. I've survived worse than you.
+[Apology:Refuse:Fists:Age:Elderly]
+No. Threatening an old soul? Shameful.
+Not accepted, youngster.
+[Apology:Accept:Fists:Tone:Polite]
+Such manners now. Fine, accepted.
+Graciously put. All right.
+[Apology:Refuse:Fists:Tone:Polite]
+Pretty words. But your fists said otherwise.
+Polite now. No.
+[Apology:Accept:Fists:Tone:Normal]
+Fine. Accepted.
+All right. Let's forget it.
+[Apology:Refuse:Fists:Tone:Normal]
+No. Not that easily.
+Not accepted.
+[Apology:Accept:Fists:Tone:Blunt]
+Blunt. Like your fists. Fine.
+At least it's honest. Accepted.
+[Apology:Refuse:Fists:Tone:Blunt]
+That's your apology? No.
+Blunt words after a threat. No.
+
+[Smooth:Success:Charm:Fists]
+Hmph. You're lucky you're charming. Fine.
+All right. Nobody got hurt. Charm wins.
+Fine. You talk better than you brawl.
+Smooth. All right, forget it.
+I shouldn't. But fine.
+
+[Smooth:Fail:Charm:Fists]
+Charm doesn't undo a threat.
+No. Pretty words, ugly fists.
+Save the smile.
+Not after that.
+No. That won't work on me now.
+
+[Smooth:Success:Courtly:Fists]
+Very well. Let us be civil.
+Graciously said. I'll let it pass.
+Fine. Manners restored.
+All right. We'll forget the lapse.
+Well put. Accepted.
+
+[Smooth:Fail:Courtly:Fists]
+Fine words don't hide raised fists.
+No. Courtesy came too late.
+Manners after a threat? No.
+Not so easily.
+No. I saw what you were.
+
+[Smooth:Success:Kin:Fists]
+Kin is kin. Fine.
+All right. Our blood runs hot. Forgiven.
+For our people's sake. Fine.
+Fair. We don't fight our own.
+All right, kin. Drop it.
+
+[Smooth:Fail:Kin:Fists]
+Kin don't square up to kin. No.
+Our blood doesn't excuse that.
+No. You shame our people.
+Being kin makes it worse.
+Not for blood or coin.
+
+[Smooth:Success:Lantern:Fists]
+Mm. All right, love. Forgiven.
+Fine. The Lantern teaches forgiveness.
+Sweet talk. Fine.
+All right. Hands down, hearts open.
+Dibella would approve. Fine.
+
+[Smooth:Fail:Lantern:Fists]
+No. The Lantern doesn't welcome threats.
+Sweet words won't fix that.
+Not this time, love.
+No. Dibella has limits too.
+Save it for someone softer.
+
+[Smooth:Success:Street:Fists]
+Ha. Fine. All bluff, I knew it.
+All right. Street rules. Forgotten.
+Fine. Nobody swung, nobody's hurt.
+Fair. I'd have done the same.
+All right. We're square.
+
+[Smooth:Fail:Street:Fists]
+On the street, fists up means you meant it.
+No. I know a real threat.
+Nah. Street talk won't cover that.
+No. You squared up. Own it.
+Not having it.
+
+# ===== Tone replies for Bribe Generous/Insulted/Refuse, Intimidate Fail/Brave (tone audit step 5, writer 2026-12-19) =====
+
+[Bribe:Generous:Tone:Polite]
+Such a generous gift, and so graciously offered. Thank you.
+You are too kind. I accept, gladly.
+Generous and well-mannered. A rare pairing.
+With manners like yours, how could I refuse?
+My thanks. You make this very easy.
+
+[Bribe:Generous:Tone:Normal]
+That's generous. I'll take it.
+Now that's an offer. Thanks.
+Very kind of you. Done.
+That'll do nicely.
+Generous. I like that.
+
+[Bribe:Generous:Tone:Blunt]
+Blunt, but generous. Fine by me.
+No sweet talk, just coin. I'll take it.
+You don't waste words. Or gold, it seems. Done.
+Straight to the point, and plenty. Good.
+Rough manners, fat purse. I'll live with that.
+
+[Bribe:Insulted:Tone:Polite]
+You say it so nicely, and offer so little.
+Lovely manners. Shame about the amount.
+Such courtesy, for such a paltry sum.
+Politeness doesn't make up the difference.
+Your words are worth more than that offer.
+
+[Bribe:Insulted:Tone:Normal]
+That's it? You insult me.
+Is that all I'm worth?
+That's barely anything.
+Keep it. That's an insult.
+Really? That little?
+
+[Bribe:Insulted:Tone:Blunt]
+You toss that at me like I'm a beggar?
+Rude and cheap. Lovely combination.
+Talk like that and offer that? No.
+That's an insult, and so's your tone.
+Cheap coin and a sharp tongue. Keep both.
+
+[Bribe:Refuse:Tone:Polite]
+You ask very nicely, but no.
+Thank you, truly, but I can't accept.
+Kindly offered, kindly refused.
+Your manners are fine. My answer is still no.
+I appreciate the courtesy. Not the coin.
+
+[Bribe:Refuse:Tone:Normal]
+Keep your coin.
+No. Not for sale.
+I don't want it.
+Put that away.
+No thanks.
+
+[Bribe:Refuse:Tone:Blunt]
+Shoving coin at me won't work.
+Talk to me like that and keep your gold.
+No. And mind your tone.
+I'm not bought by anyone that rude.
+Rude and pushy. No.
+
+[Intimidate:Fail:Tone:Polite]
+A threat with a bow? I'm not impressed.
+Very courteous. Not at all frightening.
+You threaten like a courtier. It doesn't work.
+Manners make a poor weapon.
+You're far too polite to be scary.
+
+[Intimidate:Fail:Tone:Normal]
+You don't scare me.
+Is that supposed to frighten me?
+Threats? Pathetic.
+Nice try.
+I've heard worse.
+
+[Intimidate:Fail:Tone:Blunt]
+All bark, no bite.
+Loud mouth. Small threat.
+You think shouting scares me?
+Try harder.
+Rude, but not frightening.
+
+[Intimidate:Brave:Tone:Polite]
+Even a polite threat is a threat. I won't bend.
+Your courtesy doesn't hide what you mean. No.
+Say it as nicely as you like. I'm not afraid.
+I won't be cowed, however well you ask.
+Politely refused. I don't bow.
+
+[Intimidate:Brave:Tone:Normal]
+I'm not afraid of you.
+You dare threaten me? No.
+I don't bow to bullies.
+Threats won't work on me.
+I'll stand my ground.
+
+[Intimidate:Brave:Tone:Blunt]
+Talk to me like that? I'm not backing down.
+Shout all you like. I'm still here.
+Rude and threatening. Neither works.
+I don't bow to loud mouths.
+You'll need more than rudeness.

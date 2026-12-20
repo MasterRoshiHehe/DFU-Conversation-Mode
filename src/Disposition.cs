@@ -59,7 +59,7 @@ namespace ConversationMode
         //               player's bond with that court (stranger 0, in service +10, sworn +20, inner circle +30).
         public class Parts
         {
-            public int Base, Standing, Temper, Feel, Envy, Ceiling, Unearned, Rep, RepCap, Total;
+            public int Base, Standing, Temper, Feel, Envy, Ceiling, Unearned, Rep, RepCap, Total, Tags;
             public string Bond, Why;
         }
         static Parts cur;          // this conversation's parts (without opinion)
@@ -93,6 +93,18 @@ namespace ConversationMode
             if (feelWhy.Length > 0) why.Append(feelWhy);
             if (envyWhy.Length > 0) why.Append(envyWhy);
             if (unique) UniqueRep(tm, a, p);
+            // v0.72.0 system 4: what this NPC has heard of the player's deeds (invisible tags), capped nudge, outside the ceiling
+            try
+            {
+                SocialContext tc = Social.Current != null && Social.Current.Tm == tm ? Social.Current : null;
+                if (tc == null) { tc = new SocialContext { Tm = tm, Npc = r }; Social.FillContext(tc, tm); }
+                p.Tags = PlayerTags.Nudge(tc);
+                // v0.76.1 system 9: street NPCs (no records) also go by the fresh town talk, at most +-5
+                if (tm != null && tm.CurrentNPCType == TalkManager.NPCType.Mobile) p.Tags += AreaOpinion.MobileNudge(tc);
+                // v0.75.0 ripple: a child whose parents warned it about the player (checked as the talk opens)
+                if (Web.IsChild(tc)) { Ripple.CheckChild(tc); p.Tags += Ripple.Disposition(tc); }
+            }
+            catch { p.Tags = 0; }
             p.Why = why.ToString();
             cur = p; curKey = key; curBase = baseValue;
             return p;
@@ -111,7 +123,7 @@ namespace ConversationMode
 
         static int Total(Parts p, int opinion)
         {
-            return Clamp100(p.Unearned + p.Rep + opinion);
+            return Clamp100(p.Unearned + p.Rep + p.Tags + opinion);
         }
 
         static int Combine(int baseValue, int opinion)
@@ -268,6 +280,16 @@ namespace ConversationMode
                 p.Bond != null ? " + court favour " + p.Rep + " (" + p.Bond + ", cap " + p.RepCap + ")" : "", op, a != null ? a.ToString() : "none", p.Feel, p.Envy);
         }
 
+        // v0.74.0: days away captured when a talk's first decay moved LastDay (key -> day, days away, TimesMet then). Memory only.
+        internal static readonly Dictionary<string, int[]> awayAtOpen = new Dictionary<string, int[]>();
+        public static int AwayDays(SocialNpcRecord r, int today)
+        {
+            if (r == null) return 0;
+            int[] a;
+            if (r.Key != null && awayAtOpen.TryGetValue(r.Key, out a) && a[0] == today && a[2] == r.TimesMet && r.LastDay == today) return a[1];
+            return r.LastDay > 0 ? Mathf.Max(0, today - r.LastDay) : 0;
+        }
+
         // Lazy decay, once per new day of meeting. Also moves LastDay/PrevDay.
         public static void Decay(SocialNpcRecord r, int today)
         {
@@ -281,15 +303,24 @@ namespace ConversationMode
                     float forgive = 1f;
                     if (r.Opinion < 0)
                         try { NpcArch na = Archetypes.For(TalkManager.Instance); if (na != null) forgive = na.Forgive; } catch { }
-                    int steps = DecaySteps(today - r.LastDay, r.Opinion, forgive);
+                    int steps = DecaySteps(today - r.LastDay, r.Opinion, forgive, LongMemory.Bonded(r));   // v0.74.0: bonded = half rate
                     if (steps > 0)
                     {
                         int old = r.Opinion;
                         r.Opinion = r.Opinion > 0 ? Mathf.Max(0, r.Opinion - steps) : Mathf.Min(0, r.Opinion + steps);
+                        // v0.74.0 (user 04:08): a bonded NPC's grudge decays only to a floor until the player has earned forgiveness
+                        if (old < 0)
+                        {
+                            int floor = 0;
+                            try { floor = LongMemory.GrudgeFloor(r); } catch { }
+                            if (floor < 0 && old <= floor && r.Opinion > floor) r.Opinion = floor;   // above the floor (won back) it fades on
+                        }
                         if (r.Opinion != old)
                             Debug.Log(string.Format("[ConversationMode] Opinion {0}: {1} -> {2} (decay, {3} days away).", r.Key, old, r.Opinion, today - r.LastDay));
                     }
                 }
+                // v0.74.0: the time away as it was at this talk's open (the greeting reads it after LastDay moved)
+                awayAtOpen[r.Key] = new int[] { today, today - r.LastDay, r.TimesMet };
                 r.PrevDay = r.LastDay;
                 r.LastDay = today;
             }
@@ -297,9 +328,9 @@ namespace ConversationMode
 
         // v0.46.0: Web.txt [Sum:DecaySteps] (points the opinion moves back toward 0), own numbers Days (away),
         // Opinion, Forgive (the archetype's, 1 = average; only for a grudge).
-        internal static int DecaySteps(int daysAway, int opinion, float forgive)
+        internal static int DecaySteps(int daysAway, int opinion, float forgive, bool bonded = false)
         {
-            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Days", daysAway }, { "Opinion", opinion }, { "Forgive", forgive } };
+            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Days", daysAway }, { "Opinion", opinion }, { "Forgive", forgive }, { "Bonded", bonded ? 1 : 0 } };
             return Mathf.RoundToInt(Web.Sum("DecaySteps", null, 0f, Web.NoBuiltIn, v));
         }
 
@@ -313,6 +344,7 @@ namespace ConversationMode
             if (r.LastDay <= 0) r.LastDay = today;
             r.Met = true;
             r.TimesMet++;
+            try { LongMemory.CheckBond(r, 0); } catch { }   // v0.74.0 system 7: met 5+ times bonds
         }
 
         // Called from the TalkToNpc prefix, after vanilla set reactionToPlayer and before greeting / refusal.
@@ -367,20 +399,20 @@ namespace ConversationMode
         // numbers, e.g. Ratio and Greed for a bribe). v0.48.0: Web.txt only (the old amounts were removed after a clean self-test).
         public static int ChangeAmount(SocialContext c, string key, Dictionary<string, float> vars = null)
         {
-            return Mathf.RoundToInt(Web.Sum("OpinionChange", c, 0f, Web.NoBuiltIn, vars, null, -1, key));
+            return Mathf.RoundToInt(Web.Sum("OpinionChange", c, 0f, Web.NoBuiltIn, vars, null, ConversationModeMain.SpokenTone(), key));
         }
 
         public static void Change(SocialContext c, string key, int tier, string reason, Dictionary<string, float> vars = null)
         {
             if (!Social.Enabled || c == null || c.Npc == null) return;
-            TownTalk.Record(c, key);   // v0.53.0: the act may become town gossip ([Sum:ActSeverity])
+            TownTalk.Record(c, key, vars);   // v0.53.0: the act may become town gossip ([Sum:ActSeverity])
             Adjust(c, ChangeAmount(c, key, vars), tier, reason);
         }
 
         // v0.60.6 (user): "Apology appears only when a cause you know about exists". Every opinion change comes from
         // something the player did (Change keys + Second chances results), so the net change per NPC today tells whether
         // the player left a bad mark earlier today. Memory only, never saved; forgotten at the next day.
-        static readonly Dictionary<string, KeyValuePair<int, int>> today = new Dictionary<string, KeyValuePair<int, int>>();
+        internal static readonly Dictionary<string, KeyValuePair<int, int>> today = new Dictionary<string, KeyValuePair<int, int>>();
         static void NoteToday(string key, int delta)
         {
             if (string.IsNullOrEmpty(key) || delta == 0) return;
@@ -406,7 +438,7 @@ namespace ConversationMode
             {
                 float scaled = delta * GainScale(c, old);
                 int whole = Mathf.FloorToInt(scaled);
-                if (UnityEngine.Random.value < scaled - whole) whole++;
+                if (SocialActs.Roll(c, "gainscale") < scaled - whole) whole++;
                 if (whole != delta)
                     Debug.Log(string.Format("[ConversationMode] Opinion gain {0} -> {1} (already at {2}).", delta, whole, old));
                 delta = whole;
@@ -423,6 +455,7 @@ namespace ConversationMode
             }
             catch { }
             r.Opinion = now;
+            try { LongMemory.CheckBond(r, 0); } catch { }   // v0.74.0 system 7: opinion beyond +-30 bonds
             if (applied && ReferenceEquals(c, Social.Current))
             {
                 try
@@ -447,6 +480,17 @@ namespace ConversationMode
                 InWorldPortrait.Shake();   // v0.27.0 (user): the portrait shakes when the NPC thinks less of you
             if (moodAfter != moodBefore && ReferenceEquals(c, Social.Current) && !ConversationModeMain.Refused)
                 DpMood.Mood(moodAfter < 0 ? "Ang" : moodAfter > 0 ? "Hap" : "", 0f, "opinion " + reason);
+            // v0.67.18 (user): any opinion drop during the talk shows a negative portrait, even when the mood band
+            // stays the same. The Los reaction also cuts off a positive reaction from vanilla's answer roll.
+            if (now < old && ReferenceEquals(c, Social.Current) && !ConversationModeMain.Refused)
+            {
+                try
+                {
+                    if (moodAfter == moodBefore) DpMood.Mood("Ang", 4f, "opinion drop: " + reason);
+                    DpMood.React("Los", "opinion drop: " + reason);
+                }
+                catch { }
+            }
         }
 
         // v0.46.0: Web.txt [Sum:GainScale] (gains shrink the fonder the NPC already is; own number Old), and the opinion

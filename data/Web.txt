@@ -39,7 +39,8 @@
 
 # ================= Groups =================
 [Group:Children]
-Any = NpcFaction:514
+# v0.65.0: the editor's Age tag "Child" also makes an NPC a child for every safety rule (never the other way round)
+Any = NpcFaction:514, NpcTag:Child
 
 # The Red Lantern (1300, from Weeberfall) and the Prostitutes (512) always share lines and rules (user rule).
 [Group:Lewd]
@@ -103,6 +104,9 @@ Is:Royal = -30
 [Sum:PatienceScale]
 Base = 1
 Is:LooksWelcome = x3
+# v0.65.0 age: the young shrug off a stare a little longer, the old have less patience for it
+Age:Young = x1.15
+Age:Elderly = x0.8
 
 # Hit damage (multiplies the share of the player's health a slap / punch takes).
 [Sum:HitDamage]
@@ -318,6 +322,10 @@ SameGuild = -(0.05 + 0.01*Rank)
 ProfileRuthless < 1 = -clamp((Level - 5)*0.01, 0, 0.1)
 True = -0.25*Fear
 NpcFears:Stare = x1.5
+# v0.65.0 age: elders take a stare worse, the young are quicker to laugh it off
+Age:Elderly = +0.06
+Age:Mature = +0.02
+Age:Young = -0.03
 
 # ================= v0.42.0: what an NPC is and says about itself =================
 # The NPC's job for %job / %ajob in lines (lower case). NpcOwnFaction = its own faction only (not a parent).
@@ -419,6 +427,10 @@ True = Royal!
 True = Deity!
 True = Temple!
 True = GuildGroup!
+# v0.73.0 system 5: a vampire's own lines ("<kind>:Vampire:Arch:<A>", then "<kind>:Vampire"), only once the player knows:
+# VampireClue = the clue level in the NPC's revealed record (system 2). Nothing sets it yet (the vampire feature is not
+# built), so this step never passes until it is.
+NpcTag:Vampire & VampireClue >= 2 = Vampire
 True = Children!
 True = ArchLewd
 # v0.54.4 (user met a first-person Khajiit): a Khajiit's own race lines always win when the section exists (no 70%
@@ -429,6 +441,9 @@ NpcRace:Khajiit = Race!
 True = ArchRace
 NpcRace:Argonian = Race
 True = Arch
+# v0.65.0 age tag: "<kind>:Age:<Young|Mature|Elderly>" (Adult = plain lines; children use the Children step).
+# v0.73.0 system 5 (user): right after Arch.
+True = Age
 # v0.52.0 TONE RULE: "<kind>:Tone:<Polite|Normal|Blunt>" lines (answers that notice how the player said it).
 True = Tone
 True = TagsLewd
@@ -459,6 +474,16 @@ NpcGuild:KnightlyOrder & NpcGender:Female = dame
 NpcGuild:KnightlyOrder = sir
 NpcGuild:Temple & NpcGender:Female = sister
 NpcGuild:Temple = brother
+# v0.65.0 age: elders and the young get their own address
+Age:Elderly & Tone:Blunt & NpcGender:Female = old woman
+Age:Elderly & Tone:Blunt = old man
+Age:Elderly & Tone:Polite = elder
+Age:Elderly & NpcGender:Female = grandmother
+Age:Elderly = grandfather
+Age:Young & Tone:Blunt & NpcGender:Female = girl
+Age:Young & Tone:Blunt = boy
+Age:Young & !Tone:Polite & NpcGender:Female = lass
+Age:Young & !Tone:Polite = lad
 Is:Lewd & Tone:Blunt = sweetheart
 Is:Lewd = my dear
 !NpcGender:Female & !NpcGender:Male = friend
@@ -484,6 +509,15 @@ Level >= 15 = Fame
 
 [Group:FighterNpc]
 Any = NpcGuild:FightersGuild, NpcGuild:KnightlyOrder
+
+# v0.67.15: people whose job is to keep the peace (knights, temple knights, guards; NPCFR tag "Guard").
+# v0.67.19 (user): lowering raised fists (no punch) offers an apology moment, cause "Fists", in case it was a mistake.
+# Children never (code guard). Narrow it here (e.g. only when the NPC took it badly) if it shows too often.
+[Group:FistsApology]
+Any = True
+
+[Group:GuardLike]
+Any = NpcGuild:KnightlyOrder, NpcType:KnightlyGuard, NpcTag:Guard
 
 [Group:ShadowMember]
 Any = MemberGroup:ThievesGuild, MemberGroup:DarkBrotherHood
@@ -766,6 +800,19 @@ Ruthless >= 1 = 0.15
 # ---------------- Opinion changes (Choice = what happened) ----------------
 # Own numbers where listed: Ratio (bribe / price), Greed, Ranks (promotion steps), Score (persuasion).
 [Sum:OpinionChange]
+# v0.68.11 temple donation (Vars: TierN 0..3, Donations today). TONE: polite fits a devout temple, blunt a trader's plain business.
+Choice:Donation = 2
+Choice:Donation & TierN >= 2 = 3
+Choice:Donation & TierN >= 3 = 3
+Choice:Donation & TierN < 1 = -3
+Choice:Donation & Tone:Polite & NpcGuild:Temple = 1
+Choice:Donation & Tone:Polite & NpcArch:Sage = 1
+Choice:Donation & Tone:Polite & NpcArch:Caregiver = 1
+Choice:Donation & Tone:Blunt & NpcGuild:Temple = -2
+Choice:Donation & Tone:Blunt & NpcArch:Outlaw = 1
+Choice:Donation & Tone:Blunt & NpcSocial:Merchants = 1
+Choice:Donation & Donations >= 3 = -1
+Choice:Donation & Donations >= 6 = -2
 Choice:FriendlyAnswer = 1
 Choice:BustedStaring = -3
 Choice:BustedPatience = -3
@@ -786,11 +833,25 @@ Choice:IntimidateFailed = -5
 Choice:PromotionEnvious = -2*Ranks
 Choice:PromotionProud = 2*Ranks
 Choice:TonePassed = 2
+Choice:AskRepeatAnnoyed = -1
+Choice:AskRepeatRefused = -2
 Choice:ToneFailed = -2
 Choice:Persuade = clamp(Score*2, -6, 8)
 Choice:DemandPaid = 1
 Choice:DemandHaggled = 0
 Choice:DemandHaggleOffended = -3
+# v0.63.0 Interact (fist): raising fists, and each punch reaction ([First:PunchReaction]).
+Choice:FistsRaised = -1
+Choice:FistsRaisedGuards = -3
+Choice:PunchLaugh = -2
+Choice:PunchRespect = 2
+Choice:PunchAngry = -8
+Choice:PunchHitBack = -6
+Choice:PunchGuards = -10
+Choice:PunchScared = -8
+Choice:PunchThrowOut = -8
+Choice:PunchRetaliate = -8
+Choice:PunchFlee = -8
 Choice:DemandCalledOut = -2
 Choice:DemandRefused = -8
 Choice:DemandIgnored = -6
@@ -802,6 +863,20 @@ Choice:SpaceDismissed & Blunt >= 1 = -2
 Choice:SpaceStepBack & Is:Lewd = set 0
 Choice:SpaceWarn & Is:Lewd = set 0
 Choice:SpaceDismissed & Is:Lewd = set 0
+# v0.67.24 (tone audit, tone must matter after the act too): the tone the act was spoken in shifts how it lands, by the NPC's
+# own taste for that tone ([Sum:ToneTaste], 0 when no tone was spoken). A win in a tone they like lands a point better, in a
+# tone they dislike a point worse; a loss in a liked tone stings less, in a disliked tone more. Interact (fist) and the
+# vanilla tone roll (TonePassed / ToneFailed) are not part of this.
+Is:OpinionGainActs & Sum:ToneTaste >= 0.06 = +1
+Is:OpinionGainActs & Sum:ToneTaste <= -0.06 = -1
+Is:OpinionLossActs & Sum:ToneTaste >= 0.06 = +1
+Is:OpinionLossActs & Sum:ToneTaste <= -0.06 = -1
+
+[Group:OpinionGainActs]
+Any = Choice:BribeTaken, Choice:BribeTheirPrice, Choice:Persuade, Choice:DemandPaid, Choice:FriendlyAnswer
+
+[Group:OpinionLossActs]
+Any = Choice:Intimidated, Choice:IntimidateBrave, Choice:IntimidateFailed, Choice:BribeOffended, Choice:BribeRefused, Choice:BribeAskedOffended, Choice:DemandHaggleOffended, Choice:DemandCalledOut, Choice:DemandRefused
 
 # ---------------- Consequences of a bust (who the NPC is comes from RetaliationTable.txt profiles) ----------------
 # Own numbers: ProfileRuthless / ProfileTolerance / ProfileDismiss (the profile), Member (1 = shares a guild with the
@@ -1015,6 +1090,9 @@ True = clamp(trunc(CourtRep/3), -20, Cap)
 [Sum:DecaySteps]
 Opinion < 0 = floor(min(Days, 60)*Forgive/4)
 Opinion >= 0 = floor(min(Days, 60)/4)
+# v0.74.0 system 7: bonded NPCs forget at half rate (at most about 8 points per absence); grudges also stop at [Sum:GrudgeFloor]
+Bonded >= 1 & Opinion < 0 = set floor(min(Days, 64)*Forgive/8)
+Bonded >= 1 & Opinion >= 0 = set floor(min(Days, 64)/8)
 
 # Gains shrink the fonder the NPC already is (own number Old = the opinion before).
 [Sum:GainScale]
@@ -1346,7 +1424,18 @@ Choice:High & BribeTries >= 1 = 2.5
 # Chance = the act's own table result). Shared limits go here.
 [Sum:ActOdds]
 True = Chance + Sum:ToneFit
+# v0.65.0 age (second chances): the young are easier to charm or buy, elders accept a sincere sorry but scorn threats
+Age:Young & Choice:Smooth = +0.05
+Age:Young & Choice:Bribe = +0.05
+Age:Elderly & Choice:Apology = +0.05
+Age:Elderly & Choice:Smooth = -0.05
+Age:Elderly & Choice:Intimidate = -0.05
 Choice:Smooth = set clamp(Chance + Sum:ToneFit, 0.05, 0.9)
+# v0.74.0 system 7: key memories sway second chances (moment C)
+MemGood >= 30 = +0.05
+MemGood >= 80 = +0.05
+MemGrudge >= 30 & GrudgeForgive < 1 = -0.05
+MemGrudge >= 80 & GrudgeForgive < 1 = -0.05
 Chance <= 0 = set 0
 Min = 0
 Max = 0.95
@@ -1360,40 +1449,74 @@ Max = 0.95
 [Sum:ToneReplyChance]
 Base = 0.6
 
+# v0.67.24 (user rule 2026-12-19: tone must change an NPC's reaction as strongly as in vanilla Daggerfall, and the NPC's
+# personality counts more than the player's skill): ToneFit = a smaller skill term + the NPC's taste for the tone, which is
+# now about twice as strong and covers all 12 archetypes, the social groups and a real taste for Normal.
 [Sum:ToneFit]
-# The skill the tone speaks with (apologies already count it through [Sum:GoodwillTotal]).
-!Choice:Apology = Sum:ToneSkill * 0.5
-# Who likes courtesy.
-Tone:Polite & NpcSocial:Nobility = +0.06
-Tone:Polite & NpcPrimary:Ruler = +0.05
-Tone:Polite & NpcPrimary:Sage = +0.04
-Tone:Polite & NpcPrimary:Innocent = +0.04
-Tone:Polite & NpcPrimary:Caregiver = +0.03
-Tone:Polite & NpcType:Temple = +0.03
-Tone:Polite & NpcSocial:Underworld = -0.04
-Tone:Polite & NpcPrimary:Outlaw = -0.05
-Tone:Polite & NpcPrimary:Jester = -0.03
-# Who likes plain speaking.
-Tone:Blunt & NpcSocial:Underworld = +0.06
-Tone:Blunt & NpcPrimary:Outlaw = +0.06
-Tone:Blunt & NpcPrimary:Hero = +0.03
-Tone:Blunt & NpcPrimary:Everyman = +0.02
-Tone:Blunt & Is:Tough = +0.04
-Tone:Blunt & NpcSocial:Nobility = -0.08
-Tone:Blunt & NpcPrimary:Ruler = -0.06
-Tone:Blunt & NpcPrimary:Innocent = -0.06
-Tone:Blunt & NpcPrimary:Caregiver = -0.04
-Tone:Blunt & NpcFears:Insolence = -0.08
-Tone:Normal & NpcPrimary:Everyman = +0.03
-# A cold NPC takes bluntness worse and courtesy a little better.
-Tone:Blunt & NpcDisposition < 0 = -0.03
-Tone:Polite & NpcDisposition < -20 = +0.03
+# The skill the tone speaks with (apologies already count it through [Sum:GoodwillTotal]). Smaller than the NPC's taste.
+!Choice:Apology = Sum:ToneSkill * 0.3
+True = Sum:ToneTaste * Sum:ToneTasteScale
 # Per act: an apology needs manners. The other acts' own tone rows sit in their tables ([Sum:BribeAccept],
 # [Sum:IntimidateChance], [Sum:SmoothWay], [Sum:SmoothChanceTotal], [Sum:DemandHaggle], [Sum:DemandCallOut],
-# [Sum:LookChanceTotal]); the rows above are the NPC's general taste and count for every act.
+# [Sum:LookChanceTotal]).
 Choice:Apology & Tone:Polite = +0.05
 Choice:Apology & Tone:Blunt = -0.06
 Choice:Apology & Tone:Blunt & NpcSocial:Underworld = +0.04
+
+# How much of the NPC's general taste counts for an act. Acts that have their own tone rows for the same NPC groups
+# count it at 40%, so tone is not counted twice there (v0.67.24).
+[Sum:ToneTasteScale]
+Base = 1
+Choice:Bribe = set 0.4
+Choice:Intimidate = set 0.4
+Choice:Haggle = set 0.4
+Choice:CallOut = set 0.4
+
+# The NPC's own taste for the tone (all acts). Add a row for any new NPC group or archetype here.
+[Sum:ToneTaste]
+# Who likes courtesy.
+Tone:Polite & NpcSocial:Nobility = +0.12
+Tone:Polite & NpcPrimary:Ruler = +0.10
+Tone:Polite & NpcPrimary:Sage = +0.08
+Tone:Polite & NpcPrimary:Innocent = +0.08
+Tone:Polite & NpcPrimary:Caregiver = +0.06
+Tone:Polite & NpcPrimary:Lover = +0.06
+Tone:Polite & NpcPrimary:Magician = +0.04
+Tone:Polite & NpcType:Temple = +0.06
+Tone:Polite & NpcSocial:Underworld = -0.08
+Tone:Polite & NpcPrimary:Outlaw = -0.10
+Tone:Polite & NpcPrimary:Jester = -0.06
+Tone:Polite & NpcPrimary:Explorer = -0.04
+# Who likes plain speaking.
+Tone:Blunt & NpcSocial:Underworld = +0.12
+Tone:Blunt & NpcPrimary:Outlaw = +0.12
+Tone:Blunt & NpcPrimary:Hero = +0.06
+Tone:Blunt & NpcPrimary:Everyman = +0.04
+Tone:Blunt & NpcPrimary:Explorer = +0.06
+Tone:Blunt & NpcPrimary:Jester = +0.04
+Tone:Blunt & Is:Tough = +0.08
+Tone:Blunt & NpcSocial:Nobility = -0.16
+Tone:Blunt & NpcPrimary:Ruler = -0.12
+Tone:Blunt & NpcPrimary:Innocent = -0.12
+Tone:Blunt & NpcPrimary:Caregiver = -0.08
+Tone:Blunt & NpcPrimary:Sage = -0.04
+Tone:Blunt & NpcPrimary:Lover = -0.04
+Tone:Blunt & NpcFears:Insolence = -0.16
+# Who likes an ordinary, even voice (Normal is a real choice, not only the safe default).
+Tone:Normal & NpcPrimary:Everyman = +0.08
+Tone:Normal & NpcPrimary:Creator = +0.06
+Tone:Normal & NpcPrimary:Hero = +0.04
+Tone:Normal & NpcPrimary:Explorer = +0.04
+Tone:Normal & NpcPrimary:Sage = +0.03
+Tone:Normal & NpcSocial:Commoners = +0.06
+Tone:Normal & NpcSocial:Scholars = +0.05
+Tone:Normal & NpcSocial:Merchants = +0.05
+Tone:Normal & NpcSocial:Nobility = -0.04
+Tone:Normal & NpcPrimary:Ruler = -0.04
+Tone:Normal & NpcPrimary:Lover = -0.03
+# A cold NPC takes bluntness worse and courtesy a little better.
+Tone:Blunt & NpcDisposition < 0 = -0.06
+Tone:Polite & NpcDisposition < -20 = +0.06
 
 # Failed apologies before the NPC finds the player pathetic.
 [Sum:PatheticAt]
@@ -1428,6 +1551,24 @@ Mood < 0 = Angry
 Mood > 0 = Happy
 Default = Neutral
 
+# v0.62.0 (user 2026-12-19): after a service window opened from the conversation closes, what the NPC remarks on.
+# Own numbers: GoldPaid / GoldGot (the player's gold change), Items (items added, removed or changed, wagon too),
+# Spells (spells added to the spellbook), Gold (the player's gold before). Choice = the service kind (Buy, Sell, Repair,
+# BuySpells, MakeMagicItems, Banking, Identify, Recharge, Training...). Lines: [Service:Done:<Kind>:<Outcome>:<Mood>],
+# then [Service:Done:<Outcome>:<Mood>]. None = no remark.
+[First:ServiceOutcome]
+Choice:Travel = None
+Choice:Teleport = None
+Choice:Banking & GoldPaid < 1 & GoldGot < 1 & Items < 1 = Nothing
+Choice:Banking = Banked
+GoldPaid < 1 & GoldGot < 1 & Items < 1 & Spells < 1 = Nothing
+GoldPaid >= 2000 = BigSpend
+GoldPaid >= 200 = Spend
+GoldPaid >= 1 = Little
+GoldGot >= 2000 = BigSale
+GoldGot >= 1 = Sale
+Default = Swap
+
 # v0.52.0 TONE RULE: 1 = the NPC refuses a service because of how it was asked (reason "Rude",
 # [Service:Refuse:Rude:<Mood>] lines). Only proud or easily insulted NPCs who already dislike the player.
 [Sum:ServiceRefuseTone]
@@ -1435,18 +1576,39 @@ Tone:Blunt & NpcFears:Insolence & NpcDisposition < 0 = set 1
 Tone:Blunt & NpcSocial:Nobility & NpcDisposition < -10 = set 1
 Tone:Blunt & NpcPrimary:Ruler & NpcDisposition < -10 = set 1
 Tone:Blunt & NpcSocial:Underworld = set 0
+# v0.67.11 (user): merchants want the money; asking bluntly only loses it when they really dislike the player
+NpcSocial:Merchants & NpcDisposition > -40 = set 0
 
-# A grudge closes the services: refused talk, the silent treatment, dismissed by this NPC.
+# v0.67.11 (user 2026-12-19: "a merchant would want to earn money even though they don't necessarily like a person;
+# refuse only if they utterly hate me"): a brush-off at the greeting no longer closes the services. Only real hatred
+# does (1 = no services today). Later rows override earlier ones.
+[Sum:ServiceHate]
+NpcDisposition <= -60 = set 1
+# proud or principled types turn people away a little sooner
+NpcPrimary:Ruler & NpcDisposition <= -50 = set 1
+NpcPrimary:Hero & NpcDisposition <= -50 = set 1
+NpcSocial:Nobility & NpcDisposition <= -50 = set 1
+# a cold refusal to the player's face today plus strong dislike
+Silent & NpcDisposition <= -30 = set 1
+Dismissed > 0 & NpcDisposition <= -30 = set 1
+Tone:Blunt & NpcDisposition <= -50 & !NpcSocial:Merchants = set 1
+# trade comes first: merchants serve almost anyone; carers and the money-minded too
+NpcSocial:Merchants & NpcDisposition > -80 = set 0
+NpcPrimary:Caregiver & NpcDisposition > -80 = set 0
+NpcSocial:Underworld & NpcDisposition > -70 = set 0
+Is:Children = set 0
+
+# What closes the services: only [Sum:ServiceHate] (tone refusals are [Sum:ServiceRefuseTone]).
 [Group:ServiceGrudge]
-Any = Refused, Silent, Dismissed > 0
+Any = Sum:ServiceHate >= 1
 
 # v0.48.4: the reason a service refusal names ([Service:Refuse:<reason>:<Mood>] lines), first match wins.
 [First:GrudgeReason]
 Silent = Silent
 Dismissed > 0 = Dismissed
 Busted > 0 = Busted
-Refused = Refused
-Rude = Sum:ServiceRefuseTone >= 1
+Sum:ServiceRefuseTone >= 1 & Sum:ServiceHate < 1 = Rude
+Sum:ServiceHate >= 1 = Refused
 Default = None
 
 # v0.46.0: the chance each matching line variant is used (0.7 = 70%); the rest fall through to the next variant.
@@ -1543,6 +1705,9 @@ MetBefore >= 7 = Familiar
 MetBefore >= 3 & DaysAway <= 45 = Seen
 MetBefore >= 1 & DaysAway <= 10 = Seen
 MetBefore >= 1 & DaysAway <= 40 = Unsure
+# v0.74.0 system 7: a bonded NPC never takes the player for a stranger again
+Bonded >= 1 & MetBefore >= 3 = Familiar
+Bonded >= 1 = Seen
 Default = Stranger
 
 # Time away, for the line: Today (met earlier today) | Recent (1-6 days) | Long (7+).
@@ -1555,6 +1720,9 @@ Default = Long
 # bother, strong feelings either way stick, a memorable player (striking race, presence) is easier to place.
 [Sum:RecognitionChance]
 Base = 0.6
+# v0.65.0 age: the young remember faces well, elders forget a little more
+Age:Young = +0.05
+Age:Elderly = -0.10
 DaysAway < 1 = +0.25
 NpcSocial:Merchants = +0.15
 NpcSocial:Nobility = -0.10
@@ -1588,12 +1756,12 @@ DaysAway >= 20 = +0.2
 
 # How big the place is. Everyone hears everything in a hamlet; a city forgets fast.
 [First:TownSize]
-None = TownType < 0
-Large = TownType == 0 & TownBuildings >= 120
-Medium = TownType == 0
-Medium = TownBuildings >= 60
-Small = TownBuildings >= 20
-Hamlet = TownType >= 1
+TownType < 0 = None
+TownType == 0 & TownBuildings >= 120 = Large
+TownType == 0 = Medium
+TownBuildings >= 60 = Medium
+TownBuildings >= 20 = Small
+TownType >= 1 = Hamlet
 Default = None
 
 # How loudly the town hears an act. Choice = the act: an opinion-change reason (BustedStaring, Intimidated,
@@ -1612,6 +1780,16 @@ Choice:BribeTheirPrice = +1
 Choice:BribeOffended = +2
 Choice:DemandRefused = +3
 Choice:DemandIgnored = +2
+Choice:FistsRaisedGuards = +1
+Choice:PunchLaugh = +2
+Choice:PunchRespect = +2
+Choice:PunchAngry = +3
+Choice:PunchHitBack = +3
+Choice:PunchGuards = +4
+Choice:PunchScared = +3
+Choice:PunchThrowOut = +3
+Choice:PunchRetaliate = +3
+Choice:PunchFlee = +3
 Choice:DemandCalledOut = +1
 Choice:RetaliationFee = +1
 Choice:SpaceWarn = +1
@@ -1623,11 +1801,16 @@ Choice:RetaliationDrain = +5
 Choice:RetaliationWarning = +6
 Choice:RetaliationArrest = +8
 Choice:ThrownOut = +3
+# v0.76.1 system 9: good deeds are talked about too (their sign comes from [Sum:GossipValence])
+Choice:Donation = +2
 # who it happened with: the shadow guilds keep quiet about bribes, nobles and guards are talked about
 NpcSocial:Underworld & Choice:BribeTaken = set 0
 NpcSocial:Underworld & Choice:BribeTheirPrice = set 0
 NpcSocial:Nobility = x1.5
 NpcType:KnightlyGuard = x1.5
+# v0.69.3 (user): being fined by Red Lantern workers / prostitutes counts for less (low-ranking citizens)
+Is:Lewd & Choice:RetaliationFine = x0.5
+Is:Lewd & Choice:RetaliationFee = x0.5
 # the size of the place
 TownSize:Hamlet = x1.5
 TownSize:Small = x1.3
@@ -1679,8 +1862,6 @@ Base = 20
 # Khajiit_Female_Nya). 1 = normal, 0 = always exactly the recorded pitch.
 [Sum:BarkPitchSpan]
 Base = 1
-# the Nya clips are already very high pitched: stay close to 1.0
-Choice:Khajiit_Female_Nya = set 0.2
 
 # ===================== v0.54.0 NPC TAGS (user 2026-12-18) =====================
 # Our own NPCFR JSON key "NpcTags": ["Ohmes", ...] on an NPC's record (NPCFR ignores it). Condition NpcTag:<word>.
@@ -1689,16 +1870,20 @@ Choice:Khajiit_Female_Nya = set 0.2
 Any = NpcTag:Ohmes, NpcTag:Ohmes-raht
 
 # Which voice clip groups an NPC may use (Choice = <Race>_<Gender>_<clip tag without digits>); 0 = not this NPC.
-# The Nya clips are only for Ohmes-style Khajiit; other Khajiit keep the clicks until their own clips are added.
+# Every clip may be used (1); a row "Choice:<Race>_<Gender>_<Tag> & <condition> = set 0" can bar a clip group.
 [Sum:BarkAllowed]
 Base = 1
-Choice:Khajiit_Female_Nya & !Is:Ohmes = set 0
-Choice:Khajiit_Male_Nya & !Is:Ohmes = set 0
+
+# v0.60.13 (user): the voice folder an NPC's barks come from (src\Voices\<folder>). Keep = its race's folder.
+# Ohmes-style Khajiit use the Ohmes folder; without Ohmes clips for their gender they use the Khajiit ones.
+[First:VoiceRaceKey]
+Is:Ohmes & NpcRace:Khajiit = Ohmes
+Default = Keep
 
 # The race key an NPC's race line variants use ([<kind>:Race:<key>], [<kind>:Arch:<A>:Race:<key>]). Keep = its race.
 # Ohmes-style Khajiit read Race:Ohmes lines (Khajiit speech without full-cat looks).
 [First:RaceLineKey]
-Ohmes = Is:Ohmes & NpcRace:Khajiit
+Is:Ohmes & NpcRace:Khajiit = Ohmes
 Default = Keep
 
 # ================= v0.55.0: main menu categories (user 2026-12-18, research/menu-categories-spec.md) =================
@@ -1781,6 +1966,20 @@ True = 2.5
 Min = 0
 Max = 10
 
+# v0.67.6 (tester): looking down again after "eyes up" today is noticed after this many seconds (was instant), so the
+# Lower view is not cut away after a fraction of a second. Sharp-eyed and touchy NPCs notice faster.
+[Sum:LookAgainDelay]
+Base = 1.4
+NpcArch:Ruler = -0.3
+NpcArch:Sage = -0.2
+NpcArch:Innocent = +0.3
+NpcArch:Lover = +0.3
+NpcArch:Jester = +0.2
+NpcSocial:Underworld = -0.2
+Age:Elderly = +0.3
+Min = 0.6
+Max = 3
+
 # ================= v0.58.0: personal space (user, research/personal-space-spec.md) =================
 # Zooming in on ANY portrait = leaning in. From [Sum:SpaceZoomStart] the NPC may notice how close the player is, one
 # check every [Sum:SpaceCheckEvery] seconds held close at [Sum:SpaceCatch]. Own numbers: Zoom, CloseSeconds (seconds held
@@ -1846,3 +2045,1568 @@ Max = 3
 True = 1.5
 Min = 0
 Max = 6
+
+# ===================== v0.63.0 INTERACT MODE: FIST (user 2026-12-19, research/interact-mode-spec.md) =====================
+# Interact is outside tone (spec answer 1): these tables never read Tone. Choice = the hand pose (Fist).
+# 1 = the pose can be used on this NPC. Children never (also enforced in code).
+[Sum:InteractAllowed]
+Base = 1
+Is:Children = set 0
+
+# A punch is a short click on the portrait: at most this far (share of the screen height) and this long (seconds)
+# between press and release. Anything longer or further is a drag and does nothing, so nothing happens by accident.
+[Sum:InteractClickMove]
+True = 0.03
+
+# v0.63.4 fist aim: the cursor is the aim point; the fist sits this far right (X) and down (Y) of it, as a share
+# of the portrait's on-screen height (so the gap follows the zoom). Lower = the Lower portrait is shown, which
+# depicts more of the body per screen height, so the same aim gap is a smaller share of it.
+[Sum:FistAimX]
+True = 0.31
+Lower >= 1 = x0.7
+
+[Sum:FistAimY]
+True = 0.23
+Lower >= 1 = x0.7
+
+[Sum:InteractClickTime]
+True = 0.4
+
+# Seconds between punches.
+[Sum:PunchCooldown]
+True = 1.0
+
+# The NPC's reaction to raised fists, before any punch: Amused, Wary, Nervous, Challenge, BackAway, Guards
+# (Guards = the NPC warns it will call the guards). Lines [Interact:Fists:<Reaction>:<Mood>].
+[First:FistsRaised]
+NpcRoyal = Guards
+# v0.67.3 repeat offender: someone who punched this NPC lately gets no amusement or challenge
+Repeat >= 1 & NpcArch:Ruler = Guards
+Repeat >= 1 & Ejected >= 1 & NpcGuild:KnightlyOrder = Guards
+Repeat >= 1 & Is:Tough = Challenge
+Repeat >= 1 & NpcArch:Outlaw = Challenge
+Repeat >= 1 & NpcArch:Innocent = Nervous
+Repeat >= 1 & NpcArch:Caregiver = Nervous
+Repeat >= 1 & Ejected >= 1 = Guards
+Repeat >= 1 = Wary
+NpcGuild:KnightlyOrder = Challenge
+Disposition >= 50 & !Is:Tough = Amused
+Is:Tough & NpcArch:Jester = Amused
+Is:Tough = Challenge
+NpcArch:Hero = Challenge
+NpcArch:Outlaw = Challenge
+NpcArch:Jester = Amused
+NpcArch:Ruler = Guards
+NpcArch:Innocent = Nervous
+NpcArch:Caregiver = Nervous
+NpcArch:Lover = Nervous
+NpcArch:Everyman = BackAway
+NpcArch:Sage = Wary
+Default = Wary
+
+# Chance (0..1) that a punch lands: the player's agility, hand-to-hand skill and luck; tough and heroic NPCs dodge more.
+[Sum:PunchHit]
+Base = 0.45
+True = AGI/400 + HandToHand/300 + LUC/1000
+Is:Tough = -0.15
+NpcArch:Hero = -0.05
+NpcArch:Explorer = -0.05
+Min = 0.05
+Max = 0.95
+
+# How hard a landed punch is (about 0..2): the player's strength and hand-to-hand skill against the NPC's build.
+[Sum:PunchPower]
+Base = 0
+True = STR/120 + HandToHand/200
+True = x(50/Sum:NpcStrength)
+Min = 0
+Max = 2
+
+# Own number Power = [Sum:PunchPower].
+# v0.64.1 (user): which punch animation plays (WEAPON10 records). Zoom = portrait height on screen / screen height;
+# ClickX/ClickY = where the click lands inside the portrait (0..1 from its top-left). Uppercut (record 5) only when
+# zoomed in and the click is on the lower part; otherwise a jab from the side the click is on.
+[First:PunchMove]
+Zoom >= 1.5 & ClickY >= 0.55 = Uppercut
+ClickX < 0.5 = JabLeft
+Default = JabRight
+
+# v0.64.2: how much more ruthless a punch makes the NPC's consequence profile (added to its ruthlessness for
+# Retaliate; Immersive > MaxRuthlessness still caps it). Choice = Weak | Solid | Hard | Miss.
+[Sum:PunchRuthless]
+Choice:Solid = 1
+Choice:Hard = 1
+Choice:Hard & NpcArch:Ruler = 1
+Choice:Hard & NpcArch:Outlaw = 1
+
+# v0.63.7 (user): a beat before the NPC reacts to a punch (seconds after the click; sound, opinion and the meta note
+# are instant). Choice = the reaction; vars Power (0 on a miss) and Hit. Fear is quick, a hard hit stuns,
+# a laugh or a cold stare takes its time; hot-headed archetypes snap back, thinkers pause.
+[Sum:PunchReactDelay]
+True = 0.9
+Choice:Scared = x0.6
+Choice:HitBack = x0.7
+Choice:Laugh = x1.3
+Choice:Respect = x1.3
+Choice:ThrowOut = x1.2
+Choice:Retaliate = x1.1
+Choice:Flee = x0.6
+Power >= 0.9 = 0.5
+Hit == 0 = x0.8
+NpcArch:Outlaw = x0.8
+NpcArch:Hero = x0.85
+NpcArch:Sage = x1.2
+NpcArch:Ruler = x1.15
+Is:Tough = x0.85
+Min = 0.35
+Max = 2.2
+
+# v0.63.7: the same beat when the fists go up. Choice = the FistsRaised reaction.
+[Sum:FistsReactDelay]
+True = 0.8
+Choice:Nervous = x0.7
+Choice:BackAway = x0.7
+Choice:Amused = x1.3
+Choice:Challenge = x1.1
+NpcArch:Sage = x1.2
+Min = 0.3
+Max = 1.8
+
+[First:PunchStrength]
+Power >= 0.9 = Hard
+Power >= 0.45 = Solid
+Default = Weak
+
+# What the NPC does after a punch. Choice = Weak | Solid | Hard | Miss. Laugh (shrugs it off), Respect (a good hit
+# impresses a light-hearted fighter; opinion rises), Angry, HitBack, Guards (arrest, NPC leaves), Scared, ThrowOut.
+# Lines [Interact:Punch:<Reaction>:<Choice>:<Mood>] then [Interact:Punch:<Reaction>:<Mood>].
+[First:PunchReaction]
+# v0.64.2 (user: "all I have had happen is being thrown out"): Retaliate = the NPC uses its own consequence profile
+# (RetaliationTable.txt: spells/curses/drains for casters, fines for courts, fees, Brotherhood warnings, hits) through
+# Retaliation.Choose, so a mage casts, a knight fines, a thug hits. Flee = the NPC runs off. Roll (0..1) per punch
+# keeps it varied. Vars: ProfileSpells (spells in the profile), Ruthless (profile + punch boost), Power, Hit.
+# v0.67.15 (user: "a temple guard is just taking the punches and doing nothing"): a knight laughed off EVERY weak or
+# missed punch (the Laugh rows came first). Now guards and fighters laugh off the first one at most; from the second
+# punch today (Assaults = earlier hits on this NPC today) they hit back, then call the guards / throw you out.
+Assaults >= 3 & Is:GuardLike & Roll < 0.5 = Guards
+Assaults >= 2 & Is:GuardLike & Roll < 0.6 = HitBack
+Assaults >= 2 & Is:GuardLike = ThrowOut
+Assaults >= 1 & Is:GuardLike & Roll < 0.75 = HitBack
+Assaults >= 1 & Is:Tough & Roll < 0.6 = HitBack
+Assaults >= 2 & Is:Tough & Roll < 0.5 = ThrowOut
+Choice:Miss & Is:Tough & Assaults < 1 = Laugh
+Choice:Miss & NpcArch:Jester & Assaults < 2 = Laugh
+Choice:Weak & Is:Tough & Assaults < 1 = Laugh
+Choice:Weak & NpcArch:Jester & Assaults < 2 & Roll < 0.7 = Laugh
+Choice:Weak & NpcArch:Hero & Assaults < 1 & Roll < 0.6 = Laugh
+Choice:Solid & Is:Tough & NpcArch:Jester = Respect
+Choice:Solid & Is:Tough & NpcArch:Hero = Respect
+Choice:Hard & Is:Tough & NpcArch:Hero = Respect
+Choice:Hard & Is:Tough & NpcArch:Explorer = Respect
+# v0.67.3 repeat offender (user): Repeat = 1 when a roll beat [Sum:RepeatAssaultPressure] (recent assaults on this NPC,
+# being thrown out for it, town talk of it). Then: guards more often, tough/outlaw types hit back, the rest throw you out.
+Repeat >= 1 & NpcRoyal = Guards
+Repeat >= 1 & NpcArch:Ruler & Roll < 0.6 = Guards
+Repeat >= 1 & NpcGuild:KnightlyOrder & Roll < 0.7 = Guards
+Repeat >= 1 & Is:Tough & Roll < 0.6 = HitBack
+Repeat >= 1 & NpcArch:Outlaw & Roll < 0.5 = HitBack
+Repeat >= 1 & NpcArch:Hero & Roll < 0.4 = HitBack
+Repeat >= 1 & ProfileSpells >= 1 & Roll < 0.5 = Retaliate
+Repeat >= 1 & Ejected >= 1 & Roll < 0.3 = Guards
+Repeat >= 1 & Roll < 0.2 = Guards
+Repeat >= 1 & NpcArch:Innocent & Roll < 0.5 = Flee
+Repeat >= 1 & NpcArch:Caregiver & Roll < 0.4 = Flee
+Repeat >= 1 = ThrowOut
+NpcRoyal = Guards
+NpcGuild:KnightlyOrder & Roll < 0.5 = Guards
+NpcGuild:KnightlyOrder = Retaliate
+ProfileSpells >= 1 & Roll < 0.7 = Retaliate
+ProfileSpells >= 1 & Choice:Hard & Roll < 0.85 = Scared
+ProfileSpells >= 1 & Roll < 0.9 = ThrowOut
+NpcArch:Ruler & Roll < 0.5 = Guards
+NpcArch:Ruler = Retaliate
+Is:Tough & Roll < 0.65 = HitBack
+Is:Tough = Retaliate
+NpcArch:Outlaw & Roll < 0.6 = HitBack
+NpcArch:Outlaw = Retaliate
+Choice:Hard & NpcArch:Innocent & Roll < 0.5 = Flee
+Choice:Hard & Roll < 0.35 = Scared
+Choice:Hard & Roll < 0.55 = Flee
+NpcArch:Innocent & Roll < 0.55 = Scared
+NpcArch:Caregiver & Roll < 0.55 = Scared
+NpcArch:Sage & Roll < 0.45 = ThrowOut
+NpcArch:Magician & Roll < 0.45 = ThrowOut
+Ruthless >= 1 & Roll < 0.55 = Retaliate
+Roll < 0.15 = Flee
+Roll < 0.35 = ThrowOut
+Default = Angry
+
+
+# ===================== v0.65.0 AGE TAG (user 2026-12-19, research/age-tag-spec.md) =====================
+# Our NPCFR JSON "NpcTags" may hold one life stage (the editor's Age picker). Condition Age:<stage>; number AgeYears.
+[First:AgeLook]
+NpcTag:Child = Child
+NpcTag:Young = Young
+NpcTag:Mature = Mature
+NpcTag:Elderly = Elderly
+NpcTag:Old = Elderly
+Default = Adult
+
+# Lifespan scale per race (research/race-lifespans.md, accepted by the user): human bands Child <18, Young 18-25, Adult 26-39, Mature 40-59, Elderly 60+ (user 2026-12-19), x scale; the end
+# of childhood is capped at x2 in code. Ohmes-tagged Khajiit read their own row (default x1 until lore says otherwise).
+[Sum:AgeScale]
+Base = 1
+NpcRace:HighElf = set 4
+NpcRace:DarkElf = set 2
+NpcRace:WoodElf = set 2
+NpcRace:Orc = set 0.8
+NpcRace:Breton = set 1.1
+Is:Ohmes = set 1
+
+# "How old are you?" answered as Number (%age), Vague, Refuse (the question is deflected; second chances apply),
+# Lie (a younger number, [Sum:AgeLie], unused since 0.69.2) or Tease. Choice = the life stage; Roll 0..1 per NPC and day.
+# ================= Player tags (v0.72.0, foundation system 4) =================
+# Invisible scores (-100..100) of what the player is known for. HIDDEN: never shown in the UI. Read as Tag:<Name> (what
+# this NPC heard), TagTrue:<Name> (what the player really did), TagBand:<Name>:<Band>, TagNudge. Tags: Brawler Bully
+# Generous Briber Peeper Liar Reliable Charmer Coward Menace Creep (Liar/Reliable/Charmer/Coward wait for their acts).
+# Which tags an event feeds (Choice = event kind from [First:EventKind]).
+[List:EventTags]
+Choice:StruckNpc = Brawler
+Choice:StruckNpc & Is:Children = Menace
+Choice:Threatened = Bully
+Choice:Threatened = Menace
+Choice:Ejected = Menace
+Choice:Fined = Menace
+Choice:BribePaid = Briber
+Choice:CaughtPeeking = Peeper
+Choice:PersonalSpace = Creep
+Choice:Donated = Generous
+
+# Points per event (Choice = tag, own number Sev 1..3): severity 1 = 2, 2 = 4, 3 = 8 (user 2026-12-20).
+[Sum:TagPoints]
+True = 2*Sev
+Sev >= 3 = +2
+# violence against a child weighs extra (user)
+Choice:Menace & Is:Children = +4
+
+# How fast tags fade: points per week back toward 0 (true score and every heard copy).
+[Sum:TagDriftPerWeek]
+True = 1
+
+# When the news arrives (days; own numbers Roll 0..1, Sev): the involved NPC's factions after ~1-2 days, the region it
+# happened in after ~1-2 weeks. Further spread (guild networks, neighbouring regions, travel time) = the ripple, later.
+[Sum:TagFactionDelayDays]
+True = 1 + Roll
+[Sum:TagRegionDelayDays]
+True = 7 + 7*Roll
+Sev >= 3 = -3
+
+# Faction types that pass the news on (the NPC's own chain). Provinces and commoners hear through the region copy.
+[List:TagNewsFactionTypes]
+True = Group
+True = Subgroup
+True = Individual
+True = Official
+True = VampireClan
+True = WitchesCoven
+True = Temple
+True = KnightlyGuard
+True = MagicUser
+True = Generic
+True = Thieves
+True = Courts
+
+# Band of a heard score (own number Score).
+[First:TagBand]
+Score >= 70 = Notorious
+Score >= 40 = Known
+Score >= 15 = Noticed
+Default = None
+
+# The most a player's tags move an NPC's disposition (either way).
+[Sum:TagNudgeCap]
+True = 10
+
+# How an NPC feels about a tag (Choice = tag): -1 wary .. +1 admires. Archetype and faction decide (user).
+# (Never use Disposition or Trust here: this table feeds both.)
+[Sum:TagAttitude]
+Choice:Brawler = -0.6
+Choice:Brawler & NpcArch:Hero = set 0.3
+Choice:Brawler & NpcArch:Outlaw = set 0.5
+Choice:Brawler & NpcGuild:FightersGuild = set 0.4
+Choice:Brawler & NpcGuild:KnightlyOrder = set -0.3
+Choice:Brawler & NpcArch:Caregiver = set -1
+Choice:Brawler & NpcArch:Innocent = set -1
+Choice:Bully = -1
+Choice:Bully & NpcArch:Outlaw = set 0.2
+Choice:Bully & NpcArch:Ruler = set -0.3
+Choice:Bully & Is:Sly = set 0
+Choice:Menace = -1
+Choice:Menace & NpcArch:Outlaw = set 0.3
+Choice:Menace & Is:Sly = set 0.2
+Choice:Generous = 0.8
+Choice:Generous & NpcGuild:Temple = set 1
+Choice:Generous & NpcArch:Caregiver = set 1
+Choice:Generous & NpcArch:Outlaw = set 0.3
+Choice:Briber = -0.5
+Choice:Briber & Is:Sly = set 0.4
+Choice:Briber & NpcArch:Ruler = set -0.2
+Choice:Briber & NpcGuild:KnightlyOrder = set -1
+Choice:Briber & NpcGuild:HolyOrder = set -0.8
+Choice:Peeper = -0.8
+Choice:Peeper & Is:Lewd = set 0.2
+Choice:Peeper & NpcArch:Lover = set -0.2
+Choice:Creep = -1
+Choice:Creep & Is:Lewd = set -0.3
+Choice:Liar = -0.7
+Choice:Liar & Is:Sly = set 0
+Choice:Liar & NpcArch:Jester = set -0.2
+Choice:Reliable = 0.8
+Choice:Reliable & NpcArch:Ruler = set 1
+Choice:Charmer = 0.4
+Choice:Charmer & NpcArch:Lover = set 0.8
+Choice:Charmer & NpcArch:Sage = set -0.2
+Choice:Coward = -0.5
+Choice:Coward & NpcArch:Hero = set -1
+Choice:Coward & NpcGuild:FightersGuild = set -1
+Choice:Coward & NpcArch:Caregiver = set 0
+
+# ================= Trust (v0.71.0, foundation system 3) =================
+# Does this NPC trust the player? Computed when asked, never saved. Read through the number Trust and the condition
+# TrustBand:<Wary|Stranger|Neutral|Trusting> by name giving, age answers and every later feature (refusal responses,
+# recommendations, vampire clues, follow-up questions). Defaults proposed by the builder 2026-12-20, user to confirm.
+[Sum:Trust]
+True = 0.5*Disposition
+True = 0.3*FactionRep
+True = 0.2*LegalRep
+True = 2*min(TimesMet, 10)
+# outlaws read a clean record the other way round
+NpcArch:Outlaw = -0.4*LegalRep
+NpcArch:Innocent = +10
+NpcArch:Caregiver = +5
+NpcArch:Everyman = +5
+NpcArch:Lover = +5
+NpcArch:Ruler = -10
+NpcArch:Outlaw = -5
+NpcArch:Sage = -5
+NpcArch:Magician = -5
+Tone:Polite = +5
+Tone:Blunt = -10
+# v0.72.0 system 4: what the NPC heard of the player's deeds (capped admire/wary nudge, see [Sum:TagAttitude])
+True = TagNudge
+# v0.74.0 system 7: key memories (good deeds build trust; a grudge costs it until the player has earned forgiveness)
+True = 0.2*min(MemGood, 100)
+GrudgeForgive < 1 = -0.3*min(MemGrudge, 100)*(1 - GrudgeForgive)
+# v0.76.0 system 8: what it saw the player do in the last days (summed severity); outlaws are less put off by violence
+True = -4*min(WitnessBad, 9)
+True = 3*min(WitnessGood, 9)
+NpcArch:Outlaw = 2*min(WitnessBad, 9)
+
+# Wary = distrusts the player; Stranger = doesn't know the player yet (first meeting); Neutral; Trusting. Own number Trust.
+[First:TrustBand]
+Trust < -10 = Wary
+Trust >= 30 = Trusting
+TimesMet < 2 = Stranger
+Default = Neutral
+
+# ================= Names (v0.70.0, foundation system 2: what the NPC has revealed) =================
+# The title an NPC uses with its name: "Kind|Word". Kinds: Function (what it does for its guild, the game's own faction
+# names from FACTION.TXT/UESP, user 2026-12-20), Official, Member (plain members, flavoured per faction), Noble, Honorific
+# (commoners, rolled from the name seed against [Sum:CommonerTitleChance]: own number Honorific = 1 when it won), None.
+# Choice = the NPC's gender (Male/Female). First matching row wins.
+[First:NameTitle]
+Is:Children = None
+# Mages Guild functions
+NpcOwnFaction:60 = Function|Academic
+NpcOwnFaction:61 = Function|Patrician
+NpcOwnFaction:62 = Function|Traveler
+NpcOwnFaction:63 = Function|Mercenary Mage
+NpcOwnFaction:64 = Function|Isolationist
+NpcOwnFaction:65 = Function|Utility Mage
+NpcOwnFaction:66 = Function|Cabalist
+NpcOwnFaction:801 = Function|Odylic Mage
+NpcOwnFaction:802 = Function|Crafter
+# Guild officials keep their own titles
+NpcOwnFaction:68 = Official|Archmagister
+NpcOwnFaction:69 = Official|Guildmagister
+NpcOwnFaction:70 = Official|Master of Academia
+NpcOwnFaction:71 = Official|Master of Incunabula
+NpcOwnFaction:72 = Official|Master at Arms
+NpcOwnFaction:73 = Official|Palatinus
+NpcOwnFaction:74 = Official|Master of the Scry
+NpcOwnFaction:76 = Official|Master of Initiates
+NpcOwnFaction:77 = Official|Guildmaster
+# Fighters Guild functions
+NpcOwnFaction:849 = Function|Trainer
+NpcOwnFaction:850 = Function|Equipper
+NpcOwnFaction:851 = Function|Quester
+# Thieves Guild functions
+NpcOwnFaction:803 = Function|Shadow Trainer
+NpcOwnFaction:804 = Function|Shadow Schemer
+NpcOwnFaction:805 = Function|Shadow Appraiser
+NpcOwnFaction:806 = Function|Shadow Spy
+# Dark Brotherhood functions
+NpcOwnFaction:807 = Function|Dark Slayer
+NpcOwnFaction:839 = Function|Dark Trainer
+NpcOwnFaction:840 = Function|Dark Mixer
+NpcOwnFaction:841 = Function|Venom Master
+NpcOwnFaction:842 = Function|Dark Plotter
+NpcOwnFaction:843 = Function|Dark Binder
+# Temple functions (Teachers of <god> 241-254, per-god Apothecaries/Mixers/Binders/Summoners/Crafters/Smiths/Enchanters/Spellsmiths)
+NpcOwnFaction:240 = Function|Missionary
+NpcOwnFaction:241 = Function|Teacher
+NpcOwnFaction:243 = Function|Teacher
+NpcOwnFaction:245 = Function|Teacher
+NpcOwnFaction:247 = Function|Teacher
+NpcOwnFaction:249 = Function|Teacher
+NpcOwnFaction:250 = Function|Teacher
+NpcOwnFaction:252 = Function|Teacher
+NpcOwnFaction:254 = Function|Teacher
+NpcOwnFaction:810 = Function|Treasurer
+NpcOwnFaction:811 = Function|Blesser
+NpcOwnFaction:813 = Function|Healer
+NpcOwnFaction:453 = Function|Apothecary
+NpcOwnFaction:462 = Function|Apothecary
+NpcOwnFaction:468 = Function|Apothecary
+NpcOwnFaction:473 = Function|Apothecary
+NpcOwnFaction:485 = Function|Apothecary
+NpcOwnFaction:490 = Function|Apothecary
+NpcOwnFaction:454 = Function|Mixer
+NpcOwnFaction:463 = Function|Mixer
+NpcOwnFaction:469 = Function|Mixer
+NpcOwnFaction:474 = Function|Mixer
+NpcOwnFaction:487 = Function|Mixer
+NpcOwnFaction:491 = Function|Mixer
+NpcOwnFaction:455 = Function|Binder
+NpcOwnFaction:456 = Function|Summoner
+NpcOwnFaction:464 = Function|Summoner
+NpcOwnFaction:470 = Function|Summoner
+NpcOwnFaction:475 = Function|Summoner
+NpcOwnFaction:482 = Function|Summoner
+NpcOwnFaction:488 = Function|Summoner
+NpcOwnFaction:492 = Function|Summoner
+NpcOwnFaction:498 = Function|Summoner
+NpcOwnFaction:480 = Function|Crafter
+NpcOwnFaction:481 = Function|Smith
+NpcOwnFaction:496 = Function|Enchanter
+NpcOwnFaction:497 = Function|Spellsmith
+# Knightly order functions
+NpcOwnFaction:845 = Function|Smith
+NpcOwnFaction:846 = Function|Quester
+NpcOwnFaction:847 = Function|Healer
+NpcOwnFaction:848 = Function|Seneschal
+# Plain members (no function in the game files): a "Member"-style title flavoured for the faction (user 2026-12-20)
+NpcGuild:KnightlyOrder & Choice:Female = Member|Dame
+NpcGuild:KnightlyOrder = Member|Sir
+NpcOwnFaction:853 & Choice:Female = Member|Dame
+NpcOwnFaction:853 = Member|Sir
+NpcGuild:DarkBrotherHood & Choice:Female = Member|Sister
+NpcGuild:DarkBrotherHood = Member|Brother
+NpcGuild:HolyOrder & Choice:Female = Member|Sister
+NpcGuild:HolyOrder = Member|Brother
+NpcGuild:Witches = Member|Sister
+NpcGuild:Necromancers = Member|Adept
+NpcGuild:MagesGuild = Member|Associate
+NpcGuild:FightersGuild & Choice:Female = Member|Guildswoman
+NpcGuild:FightersGuild = Member|Guildsman
+NpcFaction:42 = Member|Shadow
+NpcGuild:Bards = Member|Bard
+# Nobles
+NpcSocial:Nobility & Choice:Female = Noble|Lady
+NpcSocial:Nobility = Noble|Lord
+NpcOwnFaction:242 & Choice:Female = Noble|Lady
+NpcOwnFaction:242 = Noble|Lord
+# Commoners who think highly of themselves (seeded roll won)
+Honorific >= 1 & Choice:Female = Honorific|Mistress
+Honorific >= 1 = Honorific|Master
+Default = None
+
+# Chance (0..1) that a commoner uses an honorific with its name; rolled once per NPC from its name seed (user 2026-12-20:
+# personality, self-regard, semi-high social rank, service NPCs in a high-quality building).
+[Sum:CommonerTitleChance]
+NpcArch:Ruler = +0.5
+NpcArch:Hero = +0.2
+NpcArch:Sage = +0.2
+NpcArch:Magician = +0.2
+NpcArch:Creator = +0.1
+NpcSocial:Merchants = +0.2
+NpcSocial:Scholars = +0.25
+Services >= 1 & BuildingQuality >= 14 = +0.3
+Services >= 1 & BuildingQuality >= 18 = +0.15
+NpcArch:Innocent = x0.3
+NpcArch:Everyman = x0.3
+NpcArch:Jester = x0.3
+NpcArch:Caregiver = x0.5
+NpcArch:Outlaw = x0.3
+NpcSocial:Underworld = x0
+Is:Children = x0
+
+# Names that already start with a title (the game's named NPCs, "Lord Kain", "Queen Aubk-i"): always given whole.
+[List:NameTitleWords]
+True = Lord
+True = Lady
+True = King
+True = Queen
+True = Prince
+True = Princess
+True = Baron
+True = Baroness
+True = Count
+True = Countess
+True = Duke
+True = Duchess
+True = Sir
+True = Dame
+
+# Which form of its name an NPC gives when asked: First | TitleLast | Title | Full | Refuse. Choice = the title kind from
+# [First:NameTitle] (Function/Official/Member/Noble/Honorific/None). Own numbers: Roll (0..1, seeded per NPC), Forced (a won
+# retry after a refusal), HasLast (the name has a last name). Children always give their first name (user).
+# Nobles hold the first name back until opinion is high (user 2026-12-20). Tone changes the outcome (tone rule).
+[First:NameGive]
+Is:Children = First
+NpcRoyal = Full
+Forced >= 1 & Choice:Noble = TitleLast
+Forced >= 1 = First
+Disposition <= -30 = Refuse
+Disposition <= -10 & NpcArch:Outlaw = Refuse
+Disposition <= -10 & Tone:Blunt & Roll < 0.6 = Refuse
+NpcArch:Outlaw & Opinion < 10 & Roll < 0.35 = Refuse
+# v0.71.0 trust (system 3): distrust alone can refuse; a wary NPC never offers its first name
+TrustBand:Wary & Roll < 0.5 = Refuse
+# nobles: Lord/Lady <last> until they like you
+Choice:Noble & Opinion < 30 = TitleLast
+Choice:Noble = Full
+# officials and proud function holders: the title is the answer
+Choice:Official & NpcArch:Ruler & Opinion < 20 = Title
+Choice:Official & Tone:Blunt & Opinion < 20 = Title
+Choice:Official & Opinion < 20 = TitleLast
+Choice:Function & NpcArch:Ruler & Tone:Blunt & Opinion < 20 = Title
+Choice:Function & NpcArch:Ruler & Opinion < 20 = TitleLast
+Choice:Honorific & Opinion < 20 & Roll < 0.7 = TitleLast
+TrustBand:Wary & !Choice:None = TitleLast
+TrustBand:Wary = Full
+# well known to each other: the whole name
+Opinion >= 40 = Full
+TimesMet >= 4 & Opinion >= 15 = Full
+TrustBand:Trusting = First
+# open, trusting personalities give the first name first
+NpcArch:Innocent = First
+NpcArch:Everyman & Roll < 0.6 = First
+NpcArch:Caregiver & Roll < 0.6 = First
+NpcArch:Jester & Roll < 0.6 = First
+NpcArch:Lover & Roll < 0.5 = First
+NpcArch:Explorer & Roll < 0.4 = First
+# polite asks get the formal answer from titled NPCs; blunt asks get the short one
+Choice:Function & Tone:Polite & Roll < 0.5 = TitleLast
+Choice:Member & Tone:Polite & Roll < 0.4 = TitleLast
+Tone:Blunt & Roll < 0.4 = First
+Choice:Function & Roll < 0.4 = TitleLast
+Choice:Member & Roll < 0.3 = TitleLast
+NpcArch:Sage & HasLast >= 1 = Full
+NpcArch:Creator & HasLast >= 1 = Full
+Default = Full
+
+[First:AgeReveal]
+# v0.69.2 (user 2026-12-20): NPCs never say a number for their age, only a vague answer. Outcomes: Vague | Refuse | Tease | Lie
+# (Lie = a vague false claim, still inside the NPC's look stage; lines [About:Age:Lie:<Stage>...]).
+# (Number and Lie used %age; their lines in AboutLines.txt are no longer used.)
+Disposition <= -20 = Refuse
+TrustBand:Wary & Roll < 0.5 = Refuse
+# v0.69.6 (user): vain / secretive NPCs may LIE, as a vague false claim inside their own look stage (no numbers)
+NpcArch:Lover & Choice:Elderly = Lie
+NpcArch:Lover & Choice:Mature & Roll < 0.6 = Lie
+NpcArch:Ruler & Choice:Elderly & Tone:Polite & Roll < 0.3 = Lie
+NpcArch:Magician & Roll < 0.3 = Lie
+NpcArch:Lover = Vague
+NpcArch:Jester & Roll < 0.6 = Tease
+NpcArch:Ruler & Tone:Blunt = Refuse
+NpcArch:Outlaw & Disposition < 20 = Refuse
+Default = Vague
+
+# The share of their real years a lying NPC admits to. Choice = the life stage.
+[Sum:AgeLie]
+Base = 0.8
+Choice:Elderly = set 0.75
+Choice:Young = set 1.15
+
+# Voice bark pitch by age (1 = as recorded). Choice = the life stage. Unity's pitch also changes speed slightly.
+[Sum:BarkAgePitch]
+Base = 1
+Choice:Child = set 1.25
+Choice:Young = set 1.07
+Choice:Mature = set 0.96
+Choice:Elderly = set 0.9
+NpcRace:Orc & Choice:Elderly = x0.97
+# v0.68.13 (user): the Ohmes clips sit very high, so their whole age range is a little lower (same system, one row).
+Is:Ohmes = x0.93
+
+# v0.67.31 (user): voice clips are recorded at High / Mid / Low pitch (file name "-High|Mid|Low"). BarkClipPitch pulls each clip
+# toward Mid before the age pitch (pitch also changes speed, so keep it gentle). BarkClipFit picks the clip whose pitch suits the
+# NPC's age stage (Choice = <Stage>_<Pitch>; highest wins; clips without a pitch suffix = None, e.g. the Nya clips).
+[Sum:BarkClipPitch]
+Base = 1
+Choice:High = set 0.92
+Choice:Low = set 1.08
+
+[Sum:BarkClipFit]
+Base = 1
+Choice:Child_High = set 3
+Choice:Child_Mid = set 2
+Choice:Child_Low = set 0
+Choice:Young_High = set 2
+Choice:Young_Mid = set 3
+Choice:Young_Low = set 1
+Choice:Adult_High = set 1
+Choice:Adult_Mid = set 3
+Choice:Adult_Low = set 1
+Choice:Mature_High = set 0
+Choice:Mature_Mid = set 3
+Choice:Mature_Low = set 2
+Choice:Elderly_High = set 0
+Choice:Elderly_Mid = set 2
+Choice:Elderly_Low = set 3
+
+# ================= v0.66.0: race prejudice (user 2026-12-19, research/elder-scrolls-racism.md, Prejudice.cs) =================
+# Score scale: -1 warm (kin), 0 mild quip, 1 cool, 2 hostile. Lines: PrejudiceLines.txt [Prejudice:<Kind>:<NpcRace>:<Target>:<Level>].
+# Target = the player's race. Children never speak these (code guard). Setting Immersive > RacePrejudice.
+# The race pair. Choice = <NpcRace>_<PlayerRace>; vars SameRace (1/0).
+[Sum:PrejudiceBase]
+Base = 0.5
+Choice:DarkElf_Argonian = set 2
+Choice:DarkElf_Khajiit = set 1.7
+Choice:DarkElf_Nord = set 1.4
+Choice:DarkElf_Imperial = set 1
+Choice:DarkElf_Redguard = set 1.6
+Choice:DarkElf_HighElf = set 1
+Choice:DarkElf_WoodElf = set 0.3
+Choice:DarkElf_Breton = set 0.7
+Choice:DarkElf_Orc = set 1.2
+Choice:HighElf_WoodElf = set 1
+Choice:HighElf_Khajiit = set 0.6
+Choice:HighElf_Breton = set 1.2
+Choice:HighElf_Nord = set 1.3
+Choice:HighElf_Redguard = set 1.2
+Choice:HighElf_Imperial = set 1
+Choice:HighElf_Orc = set 1.9
+Choice:HighElf_DarkElf = set 1
+Choice:HighElf_Argonian = set 1.5
+Choice:WoodElf_HighElf = set 1
+Choice:WoodElf_Imperial = set 0.2
+Choice:WoodElf_Khajiit = set 0.6
+Choice:WoodElf_Argonian = set -0.3
+Choice:WoodElf_Orc = set 0.3
+Choice:WoodElf_Nord = set 0.3
+Choice:WoodElf_Breton = set 0.3
+Choice:WoodElf_Redguard = set 0.3
+Choice:WoodElf_DarkElf = set 0.6
+Choice:Nord_DarkElf = set 1.5
+Choice:Nord_HighElf = set 1.5
+Choice:Nord_WoodElf = set 1
+Choice:Nord_Imperial = set -0.1
+Choice:Nord_Breton = set 0.5
+Choice:Nord_Redguard = set 0.3
+Choice:Nord_Orc = set 1
+Choice:Nord_Khajiit = set 1
+Choice:Nord_Argonian = set 1
+Choice:Breton_Orc = set 2
+Choice:Breton_Redguard = set 1
+Choice:Breton_Argonian = set 1
+Choice:Breton_Khajiit = set 1
+Choice:Breton_HighElf = set 1
+Choice:Breton_DarkElf = set 0.7
+Choice:Breton_Nord = set 0.4
+Choice:Breton_WoodElf = set 0.4
+Choice:Breton_Imperial = set 0.2
+Choice:Redguard_Nord = set 0.5
+Choice:Redguard_Breton = set 1
+Choice:Redguard_Imperial = set 1
+Choice:Redguard_DarkElf = set 1.2
+Choice:Redguard_Orc = set 1
+Choice:Redguard_HighElf = set 1
+Choice:Redguard_WoodElf = set 0.4
+Choice:Redguard_Khajiit = set 0.6
+Choice:Redguard_Argonian = set 0.6
+Choice:Orc_Breton = set 1.4
+Choice:Orc_Redguard = set 1
+Choice:Orc_Nord = set 1
+Choice:Orc_Imperial = set 1.1
+Choice:Orc_DarkElf = set 1.1
+Choice:Orc_HighElf = set 1.3
+Choice:Orc_WoodElf = set 0.9
+Choice:Orc_Khajiit = set 0.9
+Choice:Orc_Argonian = set 0.9
+Choice:Khajiit_WoodElf = set 0.4
+Choice:Khajiit_DarkElf = set 1.1
+Choice:Khajiit_HighElf = set 0.4
+Choice:Khajiit_Imperial = set 0.4
+Choice:Khajiit_Argonian = set 0.5
+Choice:Khajiit_Breton = set 0.4
+Choice:Khajiit_Nord = set 0.5
+Choice:Khajiit_Redguard = set 0.4
+Choice:Khajiit_Orc = set 0.5
+Choice:Argonian_DarkElf = set 2
+Choice:Argonian_Imperial = set 1
+Choice:Argonian_Khajiit = set 0.4
+Choice:Argonian_Breton = set 0.5
+Choice:Argonian_Nord = set 0.6
+Choice:Argonian_Redguard = set 0.5
+Choice:Argonian_HighElf = set 0.7
+Choice:Argonian_WoodElf = set 0.2
+Choice:Argonian_Orc = set 0.5
+Choice:Imperial_Orc = set 1.5
+Choice:Imperial_Argonian = set 1
+Choice:Imperial_Khajiit = set 1
+Choice:Imperial_DarkElf = set 0.6
+Choice:Imperial_Nord = set -0.1
+Choice:Imperial_Breton = set 0.1
+Choice:Imperial_Redguard = set 0.4
+Choice:Imperial_HighElf = set 0.4
+Choice:Imperial_WoodElf = set 0.3
+SameRace >= 1 = set -1
+
+# This NPC's own leanings on top of the race pair (var Base). Tone counts where the player spoke (Opinion).
+[Sum:PrejudiceScore]
+True = Base
+NpcArch:Ruler = +0.4
+NpcArch:Outlaw = +0.2
+NpcArch:Jester = +0.1
+NpcArch:Everyman = +0.1
+NpcArch:Hero = -0.2
+NpcArch:Caregiver = -0.5
+NpcArch:Innocent = -0.3
+NpcArch:Sage = -0.3
+NpcArch:Explorer = -0.4
+NpcArch:Lover = -0.2
+NpcArch:Magician = -0.1
+NpcArch:Creator = -0.1
+NpcSocial:Nobility = +0.3
+NpcSocial:Merchants = -0.3
+NpcSocial:Scholars = -0.2
+NpcSocial:Underworld = -0.1
+NpcGuild:MagesGuild = -0.2
+NpcGuild:Temple = -0.2
+NpcGuild:KnightlyOrder = +0.1
+Age:Elderly = +0.2
+Age:Young = -0.1
+NpcDisposition < 0 = +0.4
+NpcDisposition >= 50 = -0.5
+NpcDisposition >= 70 = -0.4
+LegalRep < -10 = +0.2
+PER >= 70 = -0.2
+PER < 30 = +0.2
+Tone:Blunt = +0.25
+Tone:Polite = -0.2
+
+# Score -> level
+[First:PrejudiceLevel]
+Score < -0.3 = Warm
+Score < 0.75 = Mild
+Score < 1.5 = Cool
+Default = Hostile
+
+# How often a kind fires. Choice = Greet|Brush|Idle|Service|Opinion; var LevelN 0 Warm .. 3 Hostile.
+[Sum:PrejudiceChance]
+Base = 0
+Choice:Greet = +0.3
+Choice:Brush = +0.5
+Choice:Idle = +0.25
+Choice:Service = +0.2
+Choice:Opinion = +0.85
+LevelN == 0 = x0.7
+LevelN == 1 = x0.6
+LevelN >= 3 = x1.5
+NpcSocial:Merchants & Choice:Service = x0.5
+Max = 0.95
+
+# Writer request: how often the Any:Any web-tag variants (Arch, Social, guild, Gender, Rep, RedLantern, Age, Tone) are tried
+# before the race keys, and how often Any:<Target> (classic slurs for the player's race) beats <NpcRace>:Any. Choice = kind.
+[Sum:PrejudiceWebTagChance]
+Base = 0.40
+
+[Sum:PrejudiceTargetFirstChance]
+Base = 0.35
+
+# A hostile NPC refuses to talk to the player's race today (seeded per NPC and day). Var LevelN.
+[Sum:PrejudiceRefuseChance]
+Base = 0
+LevelN >= 3 = +0.15
+LevelN >= 3 & NpcArch:Ruler = +0.10
+LevelN >= 3 & NpcArch:Outlaw = +0.05
+NpcArch:Caregiver = x0.3
+NpcSocial:Merchants = x0.3
+NpcDisposition >= 40 = set 0
+Min = 0
+Max = 0.4
+
+
+# ================= v0.67.0: innkeeper room quote (user 2026-12-19) =================
+# The innkeeper names the price for a room after the player asks; the player accepts or declines. Multiplier on the game's
+# room price. Vars: Days, Prejudice (0 Warm .. 3 Hostile, the NPC's race attitude; 1 when the feature is off). Tone counts.
+[Sum:RoomPriceScale]
+Base = 1
+Tone:Polite = x0.95
+Tone:Blunt = x1.08
+NpcDisposition >= 50 = x0.92
+NpcDisposition >= 75 = x0.95
+NpcDisposition < 0 = x1.08
+NpcDisposition < -20 = x1.07
+Prejudice == 0 = x0.95
+Prejudice >= 2 = x1.08
+Prejudice >= 3 = x1.12
+NpcArch:Caregiver = x0.95
+NpcArch:Innocent = x0.97
+NpcArch:Ruler = x1.06
+NpcArch:Outlaw = x1.05
+NpcArch:Jester = x1.02
+NpcSocial:Underworld = x1.04
+Is:Lewd = x0.97
+LegalRep < -10 = x1.06
+Days >= 7 = x0.95
+Min = 0.7
+Max = 1.6
+
+# How the quote sounds (Service:Room:Quote:<band>), var Scale.
+[First:RoomPriceBand]
+Scale < 0.95 = Deal
+Scale > 1.05 = Steep
+Default = Fair
+
+# ================= v0.67.3: repeat offender (user 2026-12-19) =================
+# "If you've already been kicked out for assaulting someone, the rates for getting kicked out, beat up or guards called
+# should be slightly raised." Days an NPC remembers punches (flags Assault:/AssaultEjected:, one small string each).
+[Sum:AssaultMemoryDays]
+Base = 7
+NpcArch:Caregiver = -2
+NpcArch:Innocent = -2
+NpcArch:Ruler = +5
+NpcArch:Outlaw = +3
+NpcArch:Hero = +2
+Is:Tough = +2
+Min = 2
+Max = 21
+
+# Chance (0..1) that the NPC acts on it (var Repeat). Vars: Assaults (punches landed in memory), Ejected (1 = threw the
+# player out / called guards / retaliated for it), TownEjected (town talk weight of throw-outs here).
+[Sum:RepeatAssaultPressure]
+Base = 0
+Assaults >= 1 = +0.15
+Assaults >= 3 = +0.10
+Assaults >= 6 = +0.10
+Ejected >= 1 = +0.20
+TownEjected >= 3 = +0.05
+NpcArch:Ruler = x1.3
+NpcArch:Outlaw = x1.2
+Is:Tough = x1.2
+NpcArch:Jester = x0.7
+NpcArch:Caregiver = x0.8
+NpcArch:Lover = x0.8
+NpcSocial:Nobility = x1.2
+NpcSocial:Merchants = x1.1
+NpcGuild:KnightlyOrder = x1.3
+NpcGuild:Temple = x0.9
+Age:Elderly = x0.9
+LegalRep < -10 = +0.05
+Disposition >= 60 = x0.6
+Max = 0.75
+
+# ================= v0.67.13: asked the same thing again (user 2026-12-19, AskRepeat.cs) =================
+# How many repeats of the same question (same NPC, same day) the NPC takes patiently. Tone counts (TONE RULE).
+[Sum:AskRepeatPatience]
+Base = 1
+NpcPrimary:Caregiver = +1
+NpcPrimary:Innocent = +1
+NpcPrimary:Sage = +0.5
+NpcPrimary:Everyman = +0.5
+NpcPrimary:Jester = +0.5
+NpcPrimary:Lover = +0.5
+NpcPrimary:Ruler = -0.5
+NpcPrimary:Outlaw = -0.5
+NpcPrimary:Hero = -0.25
+NpcSocial:Merchants = +0.5
+NpcSocial:Nobility = -0.5
+NpcGuild:Temple = +0.5
+NpcDisposition >= 40 = +1
+NpcDisposition < 0 = -0.5
+NpcDisposition <= -30 = -0.5
+Tone:Polite = +0.5
+Tone:Blunt = -0.5
+Is:Children = +0.5
+Min = 0
+Max = 4
+
+# Stage of the reply. Own numbers: Over (repeats before this one minus patience), Repeats.
+# 1 = patient "as I said" + answer, 2 = annoyed + answer (opinion AskRepeatAnnoyed), 3 = no answer (AskRepeatRefused).
+[First:AskRepeatStage]
+Over > 1.5 = 3
+Over > 0 = 2
+Default = 1
+
+# ================= v0.67.16: "What did I do?" (user 2026-12-19, Second chances) =================
+# The chance the NPC explains the cause instead of deflecting ("You know what you did"). Choice = the cause
+# (NoCause, Earlier, Punch, Space, Peek, Bust, Penalty, Dismiss, Silent, Hit, Refused). Tone counts.
+[Sum:WhyExplainChance]
+Base = 0.6
+Choice:NoCause = +0.3
+NpcPrimary:Caregiver = +0.2
+NpcPrimary:Sage = +0.15
+NpcPrimary:Innocent = +0.15
+NpcPrimary:Everyman = +0.1
+NpcPrimary:Ruler = -0.2
+NpcPrimary:Outlaw = -0.15
+NpcPrimary:Jester = -0.05
+NpcDisposition >= 40 = +0.15
+NpcDisposition < -20 = -0.15
+NpcDisposition < -50 = -0.15
+Tone:Polite = +0.15
+Tone:Blunt = -0.2
+Choice:Punch = -0.1
+Choice:Fists = +0.1
+Choice:Silent = -0.3
+Is:Children = +0.2
+Min = 0.05
+Max = 0.95
+
+# v0.67.22: how likely each kind of line section is picked for a greeting / brush-off (more specific = likelier). Choice = the kind.
+# Rows add to the start (0); a missing row or table keeps the old number. A lore NPC's own section and children's lines are not weighed.
+[Sum:RefusalWeight]
+Choice:Faction = 6
+Choice:Guild = 4
+Choice:ArchLead = 7
+Choice:Arch = 5
+Choice:Age = 4
+Choice:Social = 3
+Choice:Race = 3
+Choice:Gender = 2
+Choice:Generic = 1
+Choice:PlayerGender = 2
+Choice:PlayerRace = 2
+Choice:PlayerClass = 2
+
+# v0.68.9 (user: a click after zooming out from Lower threw the view back into Lower): a drag only counts as moving onto the
+# Lower spot after this share of the screen height, and no switch to Lower follows another within this many seconds.
+[Sum:LookClickSlop]
+Base = 0.02
+
+[Sum:LookSwitchLock]
+Base = 1.5
+
+# ================= v0.68.11: temple donations (user 2026-12-20, research/temple-donation-plan.md, ServiceFollowUp.cs) =================
+# The game's own donation handler keeps the gold and the reputation roll. These tables are the mod's part.
+# The fixed sums offered on the amount page (only those the player can afford are shown, plus "an amount of my own").
+[List:DonationSums]
+True = 10
+True = 50
+True = 100
+True = 500
+True = 1000
+True = 5000
+
+# What a sum means to this temple: Scale = 50 + 20 per rank the player holds in THIS temple (0 for a visitor).
+# Vars: Amount, Rank. A new initiate's 100 gold is a fair gift, a high-ranked patron's is closer to a token.
+[Sum:DonationScale]
+Base = 50
+True = 20*Rank
+
+# The tier of a gift = Ratio (Amount / Scale). Token / Fair / Generous / Great (lines [Service:Donate:Thanks:<Tier>:<Mood>]).
+[First:DonationTier]
+Ratio < 0.5 = Token
+Ratio < 3 = Fair
+Ratio < 12 = Generous
+True = Great
+
+# Does the NPC take the coin? 1 = always. A scorn line must exist ([Service:Donate:Scorn:<Mood>]), else the coin is taken.
+# Choice = the tier. TONE: a gruff token coin may be scorned by a learned or devout priest.
+[Sum:DonationAccept]
+Base = 1
+Choice:Token & Tone:Blunt & NpcGuild:Temple & NpcArch:Sage = -0.4
+Choice:Token & Tone:Blunt & NpcGuild:Temple & NpcArch:Caregiver = -0.25
+Choice:Token & Tone:Blunt & NpcGuild:Temple = -0.15
+Choice:Token & Tone:Polite = 0.1
+
+# v0.68.11: chance the god's own donation lines are used (the rest of the time the normal variant order applies).
+[Sum:DonationDeityChance]
+Base = 0.3
+
+# ================= v0.69.0 FOUNDATION 1: notable-act event stream (Events.cs, research/foundations/01-event-stream.md) =================
+# Which act kind an offered act is (Choice = the act key of NpcDisposition.Change / retaliation / throw-out; vars of the moment:
+# Hit, EjectNow...). "None" = not recorded. Kinds the user listed that have no feature yet (gift given, flirted, helped, apologised,
+# vampire reveal, gift refused, pat, slap) get their rows when those features exist: add Choice:<their key> = <Kind>.
+[First:EventKind]
+Choice:HitLanded = StruckByNpc
+Choice:PunchLaugh & Hit >= 1 = StruckNpc
+Choice:PunchRespect & Hit >= 1 = StruckNpc
+Choice:PunchAngry & Hit >= 1 = StruckNpc
+Choice:PunchHitBack & Hit >= 1 = StruckNpc
+Choice:PunchGuards & Hit >= 1 = StruckNpc
+Choice:PunchScared & Hit >= 1 = StruckNpc
+Choice:PunchThrowOut & Hit >= 1 = StruckNpc
+Choice:PunchRetaliate & Hit >= 1 = StruckNpc
+Choice:PunchFlee & Hit >= 1 = StruckNpc
+# a punch that missed but made the NPC throw you out / call guards / retaliate still leaves the ejection on record
+EjectNow >= 1 & Hit < 1 & Choice:PunchThrowOut = Ejected
+EjectNow >= 1 & Hit < 1 & Choice:PunchGuards = Ejected
+EjectNow >= 1 & Hit < 1 & Choice:PunchRetaliate = Ejected
+Choice:RetaliationFine = Fined
+Choice:RetaliationFee = Fined
+Choice:BribeTaken = BribePaid
+Choice:BribeTheirPrice = BribePaid
+Choice:DemandRefused = DemandRefused
+Choice:DemandIgnored = DemandRefused
+Choice:BustedStaring = CaughtPeeking
+Choice:BustedPatience = CaughtPeeking
+Choice:Intimidated = Threatened
+Choice:IntimidateFailed = Threatened
+Choice:IntimidateBrave = Threatened
+Choice:Donation = Donated
+Choice:SpaceStepBack = PersonalSpace
+Choice:SpaceWarn = PersonalSpace
+Choice:SpaceDismissed = PersonalSpace
+Default = None
+
+# Severity 1..3 (3 = catastrophic: may spread region wide later). Choice = the kind. The catastrophic list so far: assaulting a noble.
+# Murder and temple theft join it when those acts exist as events. Proposed defaults (user 2026-12-20): space 1, punch 2.
+[Sum:EventSeverity]
+Base = 1
+Choice:StruckNpc = +1
+Choice:StruckNpc & NpcSocial:Nobility = set 3
+Choice:StruckNpc & NpcRoyal = set 3
+# v0.69.3 (user): a fine from Red Lantern workers / prostitutes counts for less. Severity 1 is the floor, so this only
+# matters if fines are raised later; the town gossip weight is halved in [Sum:ActSeverity].
+Choice:Fined & Is:Lewd = x0.5
+Choice:Ejected = +1
+# v0.72.0: donations by tier (TierN 0 small .. 3 lavish)
+Choice:Donated & TierN >= 2 = +1
+Choice:Donated & TierN >= 3 = +1
+
+# Kinds recorded for children (never anything lewd). v0.72.0 (user): violence against a child is recorded too, so the
+# player's tags remember it (extra Menace); CM itself never lets the player hit or threaten a child.
+[List:EventChildKinds]
+True = Helped
+True = GiftGiven
+True = Apologised
+True = BribeRefused
+True = DemandRefused
+True = StruckNpc
+True = Threatened
+
+# Limits (user): 8 records per NPC, 20 per town, a hard total, fade 30 days (90 for severity 3).
+[Sum:EventMaxPerNpc]
+Base = 8
+[Sum:EventMaxPerTown]
+Base = 20
+[Sum:EventMaxTotal]
+Base = 400
+[Sum:EventFadeDays]
+Base = 30
+[Sum:EventFadeDaysSevere]
+Base = 90
+
+# ======================================================================================================================
+# v0.74.0 FOUNDATION SYSTEM 7: long-term NPC memory (LongMemory.cs; spec research/foundations/01b-long-term-memory.md)
+# Hidden values: never shown on screen; log lines only behind the tester log.
+# ======================================================================================================================
+
+# Bond (vars TimesMet, Opinion, Severity of the act just recorded). Latched: a bonded NPC stays bonded, is never pruned,
+# never a stranger again, and forgets at half rate.
+[First:Bond]
+TimesMet >= 5 = Met
+Opinion > 30 = Liked
+Opinion < -30 = Grudge
+Severity >= 2 = Event
+Default = None
+
+# Stable ids of act kinds inside packed memories. NEVER renumber or reuse an id (saved games hold them); add new kinds at the end.
+[Sum:MemoryKindId]
+Choice:StruckNpc = set 1
+Choice:StruckByNpc = set 2
+Choice:Ejected = set 3
+Choice:Fined = set 4
+Choice:BribePaid = set 5
+Choice:DemandRefused = set 6
+Choice:CaughtPeeking = set 7
+Choice:Threatened = set 8
+Choice:Donated = set 9
+Choice:PersonalSpace = set 10
+Choice:GiftGiven = set 11
+Choice:Helped = set 12
+Choice:Apologised = set 13
+Choice:BribeRefused = set 14
+# v0.76.0 system 8: what a bonded witness saw
+Choice:SawViolence = set 15
+Choice:SawKindness = set 16
+
+# +1 good memory, -1 grudge, 0 neither (never mentioned)
+[Sum:MemoryValence]
+Choice:SawViolence = set -1
+Choice:SawKindness = set 1
+Choice:StruckNpc = set -1
+Choice:Ejected = set -1
+Choice:Fined = set -1
+Choice:Threatened = set -1
+Choice:CaughtPeeking = set -1
+Choice:PersonalSpace = set -1
+Choice:DemandRefused = set -1
+Choice:Donated = set 1
+Choice:GiftGiven = set 1
+Choice:Helped = set 1
+Choice:Apologised = set 1
+
+# Key memories (user 03:57): severity 2-3 acts plus gifts, donations and help. 0 = not a key memory. Var Severity; Choice = kind.
+[Sum:MemoryWeight]
+Severity >= 2 = +20*Severity
+Choice:Donated = set 15 + 15*Severity
+Choice:GiftGiven = set 30 + 10*Severity
+Choice:Helped = set 30 + 10*Severity
+Choice:StruckByNpc = set 0
+# v0.76.0 system 8: seen, not suffered: weighs less than the same act done to the NPC
+Choice:SawViolence = set 10 + 10*Severity
+Choice:SawKindness = set 15 + 5*Severity
+Min = 0
+Max = 127
+
+# Children remember only gentle kinds (never violent memories)
+[List:MemoryChildKinds]
+True = SawKindness
+True = GiftGiven
+True = Helped
+True = Apologised
+
+[Sum:MemoryMaxPerNpc]
+Base = 16
+
+# How much a memory counts (vars Weight, Count): repeats add a quarter each, up to 9
+[Sum:MemoryStrength]
+True = Weight*(1 + 0.25*(min(Count, 9) - 1))
+
+# Era of a memory for its wording (var Days since it last happened)
+[First:MemoryEra]
+Days <= 13 = Recent
+Days <= 364 = Earlier
+Default = Long
+
+# A memory this fresh from a severity 2-3 act overrides the cooldown and the one-mention-per-talk limit
+[Sum:MemoryFreshDays]
+Base = 2
+
+# Per memory, never per NPC (user 04:02): the same memory is not mentioned again for this many days
+[Sum:MemoryMentionCooldownDays]
+Base = 3
+
+# Which memory comes up (Choice = kind; vars Weight, Count, Days, Severity, Good, Grudge, Fresh, FreshGrudge, GrudgeForgive).
+# Low opinion surfaces grudges, high opinion good memories; a fresh severe grudge with low opinion pushes good memories aside.
+[Sum:MemoryPick]
+True = Weight + 5*min(Count, 6)
+Days <= 13 = +15
+Days >= 365 = -10
+Fresh >= 1 & Severity >= 2 = +40
+Good >= 1 & Opinion < 0 = x0.3
+Grudge >= 1 & Opinion >= 20 = x0.3
+Grudge >= 1 & GrudgeForgive >= 1 = x0.5
+Good >= 1 & FreshGrudge >= 1 & Opinion < 10 = set 0
+NpcArch:Caregiver & Good >= 1 = x1.3
+NpcArch:Innocent & Good >= 1 = x1.2
+NpcArch:Lover & Good >= 1 = x1.2
+NpcArch:Ruler & Grudge >= 1 = x1.3
+NpcArch:Outlaw & Grudge >= 1 = x1.2
+NpcArch:Hero & Grudge >= 1 = x1.1
+Min = 0
+
+# Chance the picked memory is said (Choice = moment Greet | Again | Decide; vars as above + Count).
+# A forgiven grudge (GrudgeForgive >= 1, user 04:08) comes up less and less the more the player has made up, never below 1%.
+[Sum:MemoryMentionChance]
+Base = 0.30
+Choice:Again = +0.35
+Choice:Decide = -0.10
+Fresh >= 1 & Severity >= 2 = +0.25
+Opinion >= 30 = +0.10
+Opinion <= -30 = +0.10
+NpcArch:Caregiver = +0.10
+NpcArch:Everyman = +0.05
+NpcArch:Lover = +0.10
+NpcArch:Jester = +0.05
+NpcArch:Sage = -0.05
+NpcArch:Explorer = -0.10
+NpcArch:Ruler & Grudge >= 1 = +0.15
+Age:Elderly = +0.05
+Tone:Blunt & Grudge >= 1 = +0.05
+Tone:Polite & Good >= 1 = +0.05
+Grudge >= 1 & GrudgeForgive >= 1 = x max(0.01, 0.5/(GrudgeForgive*GrudgeForgive))
+Min = 0.01
+Max = 0.95
+
+# Forgiveness (vars MemGood, MemGrudge, Opinion): the player's effort (good memories + opinion won back) against the grudge.
+# >= 1 = forgiven: the grudge floor is gone and the grudge is mentioned rarely.
+[Sum:GrudgeForgive]
+True = (MemGood + max(Opinion, 0)) / max(MemGrudge, 1)
+Min = 0
+Max = 10
+
+# The highest a bonded NPC's bad opinion decays to while it holds a grudge (vars MemGrudge, GrudgeForgive). 0 = no floor.
+[Sum:GrudgeFloor]
+True = -0.5*min(MemGrudge, 120)*max(0, 1 - GrudgeForgive)
+Min = -80
+Max = 0
+
+# Absence greetings for bonded NPCs (var AwayDays = whole days since the last meeting)
+[First:AbsenceTier]
+AwayDays >= 365 = Year
+AwayDays >= 30 = Month
+AwayDays >= 14 = Fortnight
+AwayDays >= 7 = Week
+Default = None
+
+# Chance a bonded NPC greets with the absence line (Choice = tier)
+[Sum:AbsenceGreetChance]
+Base = 0.85
+Choice:Year = +0.10
+NpcArch:Explorer = -0.15
+NpcArch:Ruler = -0.10
+NpcArch:Caregiver = +0.05
+NpcArch:Lover = +0.05
+Age:Elderly = -0.05
+Min = 0.30
+Max = 0.95
+
+# ======================================================================================================================
+# v0.75.0 RIPPLE: how news of the player spreads (Ripple.cs + PlayerTags.cs; spec research/foundations/07-ripple.md)
+# The News queue is the ledger: origin pixel + region, severity, channel delay; arrival where the player meets an NPC =
+# delay + the engine's slowest travel time x [Sum:RippleSpeedFactor] (never below 1.0). Hidden values, tester log only.
+# ======================================================================================================================
+
+# Guild / temple / court network reach by severity (var Sev): Region = its own region's branches, Neighbours = also the
+# neighbouring regions' branches, All = every branch anywhere
+[First:RippleNetworkReach]
+Sev >= 3 = All
+Sev >= 2 = Neighbours
+Default = Region
+
+# Ordinary townsfolk: only severity 3 crosses into neighbouring regions
+[First:RippleTownReach]
+Sev >= 3 = Neighbours
+Default = Region
+
+# How many neighbour steps "Neighbours" means (vars Sev, Network)
+[Sum:RippleRegionHops]
+Base = 1
+
+# News travels at the slowest traveller's speed times this (1.0 = a slow traveller; higher = slower; never below 1.0)
+[Sum:RippleSpeedFactor]
+Base = 1.0
+
+# Ledger size; past it the oldest items are settled early where they surely arrived
+[Sum:RippleLedgerCap]
+Base = 400
+
+# Neighbouring regions, editable. Rows "Choice:<Region> = <Neighbour>". A region listed here uses ONLY these rows; regions
+# not listed use the table generated from the world map (Player.log prints it in this form with the tester log on).
+[List:RegionNeighbours]
+
+# ---------------- Per-child warning mark ("my mum says stay away from you") ----------------
+# Tags that make parents warn their children
+[List:ChildWarnTags]
+True = Brawler
+True = Bully
+True = Menace
+True = Creep
+True = Peeper
+
+# News level at the child's location (vars Scary = strongest scary tag heard there, Good = Generous/Reliable heard there,
+# Severe = 1 when severity 3 news has arrived there). 0 = nothing to warn about.
+[Sum:ChildWarnLevel]
+Scary >= 15 = +1
+Scary >= 40 = +1
+Scary >= 70 = +1
+Severe >= 1 = set 3
+Good >= 40 = -1
+Good >= 70 = -1
+Min = 0
+Max = 3
+
+# The child's one roll per worse news level (var Level): not every parent warns their child
+[Sum:ChildWarnChance]
+Level >= 1 = set 0.25
+Level >= 2 = set 0.50
+Level >= 3 = set 0.85
+NpcSocial:Nobility = +0.10
+NpcSocial:Underworld = -0.15
+NpcArch:Outlaw = -0.10
+NpcArch:Jester = -0.05
+NpcArch:Explorer = -0.05
+NpcArch:Innocent = +0.05
+NpcArch:Caregiver = +0.05
+Level < 1 = set 0
+Min = 0
+Max = 0.95
+
+# Days the news must stay below the warned level before the mark fades
+[Sum:ChildWarnFadeDays]
+Base = 14
+
+# Gentle deeds with a warned child slowly lift the mark (each adds ChildWarnLift; 1.0 = lifted)
+[List:ChildWarnLiftKinds]
+True = GiftGiven
+True = Helped
+True = Apologised
+
+[Sum:ChildWarnLift]
+Base = 0.25
+
+# A warned child's disposition (var Level): wary, more likely to refuse or not answer
+[Sum:ChildWarnDisposition]
+True = -10*Level
+Max = 0
+
+# ================= Witness reactions (v0.76.0, foundation system 8; user GO 2026-12-20 04:50, spec 08-witness-reactions.md) =================
+# Inside: everyone in the building saw it (DFU has no rooms). Outside: static NPCs in the player's city block roll
+# [Sum:WitnessChanceHere], those in the 4 blocks next to it roll [Sum:WitnessChanceNear] (own numbers Severity; Choice = the act
+# kind; the NPC's archetype/factions apply). Street NPCs are never witnesses. Everything here is hidden from the player.
+[List:WitnessKinds]
+True = StruckNpc
+True = StruckByNpc
+True = Ejected
+True = Fined
+True = BribePaid
+True = CaughtPeeking
+True = Threatened
+True = Donated
+
+# outdoor witnesses stored per event (hashed ids)
+[Sum:WitnessMax]
+Base = 6
+
+# a witness reacts to acts of the last N days; later the town gossip covers it
+[Sum:WitnessWindowDays]
+Base = 3
+
+[Sum:WitnessChanceHere]
+Base = 0.6
+Night = x0.6
+Severity >= 3 = x1.25
+Choice:CaughtPeeking = x0.5
+Choice:BribePaid = x0.5
+NpcArch:Explorer = x1.2
+NpcArch:Jester = x1.15
+NpcArch:Sage = x0.85
+Max = 0.95
+
+[Sum:WitnessChanceNear]
+Base = 0.2
+Night = x0.6
+Severity >= 3 = x1.5
+Choice:CaughtPeeking = x0.3
+Choice:BribePaid = x0.3
+NpcArch:Explorer = x1.2
+NpcArch:Jester = x1.15
+NpcArch:Sage = x0.85
+Max = 0.6
+
+# Opinion change for one witnessed act. Own numbers: Severity, Valence (+1 good / -1 bad, [Sum:MemoryValence]), VictimTie
+# (shares the target's faction or guild), VictimNoble, DaysAgo. Choice = the kind; Tone = the tone the player used in the act.
+# Children never admire a bad act (also enforced in code).
+[Sum:WitnessOpinion]
+Choice:StruckNpc = set -3 - 2*Severity
+Choice:Threatened = set -2 - Severity
+Choice:Ejected = set -2
+Choice:Fined = set -1
+Choice:BribePaid = set -2
+Choice:CaughtPeeking = set -2
+Choice:StruckByNpc = set 0
+Choice:Donated = set 1 + Severity
+Valence < 0 & VictimTie >= 1 = x1.5
+Valence < 0 & VictimNoble >= 1 = x1.3
+NpcArch:Hero & Valence < 0 = x1.4
+NpcArch:Caregiver & Valence < 0 = x1.3
+NpcArch:Caregiver & Valence > 0 = x1.3
+NpcArch:Innocent & Valence < 0 = x1.2
+NpcArch:Ruler & Choice:BribePaid = x1.5
+NpcArch:Jester & Choice:StruckNpc = x0.5
+NpcArch:Jester & Choice:CaughtPeeking = x0.5
+NpcArch:Lover & Choice:CaughtPeeking = x0.3
+Is:Lewd & Choice:CaughtPeeking = set 0
+Is:Sly & Choice:BribePaid = set 0
+Is:Honest & Choice:BribePaid = x1.5
+Is:Tough & Choice:StruckNpc = x0.7
+# an outlaw admires a good punch (unless it hit one of its own)
+NpcArch:Outlaw & Choice:StruckNpc & VictimTie < 1 = set Severity
+Tone:Blunt & Valence < 0 = x1.2
+Tone:Polite & Valence < 0 = x0.8
+Tone:Polite & Valence > 0 = x1.2
+Is:Children & Valence < 0 = x1.5
+Min = -15
+Max = 10
+
+# most a witness's opinion can move from witnessing in one day
+[Sum:WitnessDailyCap]
+Base = 15
+
+# How the witness takes it (line key part). Own numbers as [Sum:WitnessOpinion] plus Delta (its change) and Fear (1 = frightened).
+[First:WitnessAttitude]
+Fear >= 1 = Scared
+Is:Children & Valence < 0 = Scared
+Choice:StruckByNpc & NpcArch:Caregiver = Concerned
+Choice:StruckByNpc = Amused
+NpcArch:Jester & Valence < 0 & Delta > -4 = Amused
+Delta > 0 = Approve
+Valence > 0 & Delta >= 0 = Approve
+Default = Disapprove
+
+# chance the witness says something about it (instead of its greeting) on the talk where it reacts
+[Sum:WitnessLineChance]
+Base = 1
+Choice:StruckByNpc = set 0.6
+
+# Fear: after a serious act some witnesses won't talk to the player for a few days (one seeded roll per witness and act).
+[Sum:WitnessFearDays]
+Base = 2
+
+[Sum:WitnessFearChance]
+Base = 0
+Choice:StruckNpc & Severity >= 2 = set 0.15
+Choice:StruckNpc & Severity >= 3 = set 0.35
+Choice:Threatened & Severity >= 2 = set 0.15
+NpcArch:Innocent = x2
+NpcArch:Caregiver = x1.3
+NpcArch:Hero = x0.2
+NpcArch:Outlaw = x0.3
+Is:Tough = x0.3
+Is:Children = x2
+VictimTie >= 1 = x1.3
+Max = 0.8
+
+# A bonded witness keeps a key memory of what it saw (system 7). Own number Severity.
+[First:WitnessMemoryKind]
+Choice:StruckNpc & Severity >= 2 = SawViolence
+Choice:Threatened & Severity >= 2 = SawViolence
+Choice:Donated = SawKindness
+Default = None
+
+# A child who sees violence is warned at once (user 04:49): which acts, and the warning level (own number Severity).
+[List:ChildWarnSeenKinds]
+True = StruckNpc
+True = Threatened
+
+[Sum:ChildWarnSeenLevel]
+Base = 1
+Severity >= 2 = set 2
+Severity >= 3 = set 3
+
+# ================= Area opinion (v0.76.1, foundation system 9; user answers 2026-12-20 04:49/04:51, spec 09-area-opinion.md) =================
+# Two reads, never saved, never shown: GOSSIP (this town's fresh talk, TownTalk) and REPUTATION (the region's arrived tags +
+# legal rep). Each gives one of Hostile / Wary / Neutral / Warm / Celebrated. Lines [Area:Gossip|Rep:<Mood>:<Greet|Idle>(:<Act|Tag>)].
+# No opinion points for static NPCs (the tag nudge already counts the news); street NPCs get [Sum:AreaMobileNudge] (max +-5).
+
+# +1 = a good deed the town praises, -1 = a bad one (Choice = the act as TownTalk records it)
+[Sum:GossipValence]
+Base = -1
+Choice:Donation = set 1
+
+# own numbers Good, Bad (summed gossip weights here + region-wide), Reach ([Sum:GossipReach] of this NPC)
+[Sum:AreaGossip]
+True = (Good - Bad)*Reach
+
+# own number Score
+[First:AreaGossipMood]
+Score <= -20 = Hostile
+Score <= -6 = Wary
+Score >= 20 = Celebrated
+Score >= 6 = Warm
+Default = Neutral
+
+# the loudest act on the winning side, as a broad word for lines (Choice = TownTalk act)
+[First:AreaGossipAct]
+Choice:PunchLaugh = Brawl
+Choice:PunchRespect = Brawl
+Choice:PunchAngry = Brawl
+Choice:PunchHitBack = Brawl
+Choice:PunchGuards = Brawl
+Choice:PunchScared = Brawl
+Choice:PunchThrowOut = Brawl
+Choice:PunchRetaliate = Brawl
+Choice:PunchFlee = Brawl
+Choice:Intimidated = Threat
+Choice:IntimidateFailed = Threat
+Choice:IntimidateBrave = Threat
+Choice:DemandRefused = Threat
+Choice:DemandIgnored = Threat
+Choice:DemandCalledOut = Threat
+Choice:FistsRaisedGuards = Threat
+Choice:BribeTaken = Bribe
+Choice:BribeTheirPrice = Bribe
+Choice:BribeOffended = Bribe
+Choice:BustedStaring = Leering
+Choice:SpaceWarn = Leering
+Choice:SpaceDismissed = Leering
+Choice:Dismissed = Rude
+Choice:HitLanded = Trouble
+Choice:HitDodged = Trouble
+Choice:RetaliationFee = Trouble
+Choice:RetaliationFine = Trouble
+Choice:RetaliationCurse = Trouble
+Choice:RetaliationSpell = Trouble
+Choice:RetaliationDrain = Trouble
+Choice:RetaliationWarning = Trouble
+Choice:RetaliationArrest = Trouble
+Choice:ThrownOut = Trouble
+Choice:Donation = Generous
+
+# how each arrived tag (0..100 heard in the region) counts toward the reputation read (Choice = tag)
+[Sum:AreaTagWeight]
+Choice:Generous = set 1
+Choice:Reliable = set 1
+Choice:Charmer = set 0.5
+Choice:Brawler = set -1
+Choice:Bully = set -1
+Choice:Menace = set -1.5
+Choice:Briber = set -0.5
+Choice:Peeper = set -0.7
+Choice:Creep = set -0.7
+Choice:Liar = set -0.7
+Choice:Coward = set -0.5
+
+# own number TagScore (sum of heard x weight)
+[Sum:AreaRep]
+True = TagScore
+True = 0.25*LegalRep
+
+# own number Score
+[First:AreaRepMood]
+Score <= -40 = Hostile
+Score <= -15 = Wary
+Score >= 40 = Celebrated
+Score >= 15 = Warm
+Default = Neutral
+
+# chance of an area line (Choice = Greet | Idle; own numbers Gossip, Rep). At most one per talk and per NPC per day (code).
+[Sum:AreaLineChance]
+Base = 0.35
+Choice:Idle = x0.5
+Gossip <= -20 = x1.4
+Gossip >= 20 = x1.4
+NpcArch:Jester = x1.5
+NpcArch:Explorer = x1.3
+NpcArch:Sage = x0.6
+NpcArch:Ruler = x0.7
+NpcSocial:Merchants = x1.2
+NpcSocial:Nobility = x0.7
+Max = 0.9
+
+# when both reads have something to say: chance the fresh town gossip speaks (own numbers Gossip, Rep)
+[Sum:AreaGossipFirst]
+Base = 0.5
+Gossip <= -20 = set 0.8
+Gossip >= 20 = set 0.8
+
+# street NPCs only (no records): the town talk nudges their disposition (own number Gossip); the code caps it at +-5
+[Sum:AreaMobileNudge]
+True = Gossip/4
+Min = -5
+Max = 5
+
+# v0.76.2: chance a witness uses the act's own lines ([Witness:<Kind>:<Attitude>]) rather than the general attitude lines that
+# carry the archetype/race/social variants (Choice = the act kind). Children always get the general (gentle) lines first.
+[Sum:WitnessKindLineChance]
+Base = 0.6
+
+# v0.76.2: chance an area line uses the act/tag lines ([Area:...:<Act|Tag>]) rather than the general mood lines with variants
+[Sum:AreaActLineChance]
+Base = 0.6

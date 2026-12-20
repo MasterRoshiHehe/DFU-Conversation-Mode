@@ -99,9 +99,8 @@ namespace ConversationMode
                 if (!InWorldPortrait.IsPortraitCamera(c))
                     Instance.PushLevelPose(c);
                 InWorldPortrait.PreCull(c, Instance);
-                Vignette.PreCull(c);   // v0.56.2
             };
-            Camera.onPostRender += c => { if (Instance != null) Instance.PopLevelPose(c); InWorldPortrait.PostRender(c); Vignette.PostRender(c); };
+            Camera.onPostRender += c => { if (Instance != null) Instance.PopLevelPose(c); InWorldPortrait.PostRender(c); };
         }
 
         // v0.19.8: hit recoil (user: a slap kicks the view to a random side). Render-only like the Level pose:
@@ -265,6 +264,7 @@ namespace ConversationMode
         struct PosedFlat { public Transform t; public Renderer r; public bool faceY; public Quaternion saved; }
         readonly List<PosedFlat> posedFlats = new List<PosedFlat>();
         bool posedFlatsTurned;
+        int posedGatherTalk = -1, talkSerial; GameObject posedGatherNpc;
         const float PosedFlatRange = 80f;
 
         void GatherPosedFlats(Camera cam, GameObject talkNpc)
@@ -275,8 +275,8 @@ namespace ConversationMode
             Vector3 c = cam.transform.position;
             float r2 = PosedFlatRange * PosedFlatRange;
             Transform skip = talkNpc != null ? talkNpc.transform : null;
-            foreach (Billboard b in UnityEngine.Object.FindObjectsOfType<Billboard>())
-                AddPosedFlat(b.transform, b.FaceY, c, r2, skip);
+            foreach (Billboard b in SceneCache.Billboards())   // v0.77.0: built after transitions, not at talk open
+                if (b != null) AddPosedFlat(b.transform, b.FaceY, c, r2, skip);
             foreach (MobileUnit m in UnityEngine.Object.FindObjectsOfType<MobileUnit>())
                 AddPosedFlat(m.transform, false, c, r2, skip);
             foreach (MobilePersonAsset m in UnityEngine.Object.FindObjectsOfType<MobilePersonAsset>())
@@ -344,6 +344,7 @@ namespace ConversationMode
         {
             focusRecords = new List<FocusRecord>();
             tagOnlyRecords.Clear();
+            npcTagRecords.Clear();   // v0.60.9 (audit): a reload duplicated them
             MouthOverlay.Clear();
             int files = 0;
             try
@@ -508,7 +509,7 @@ namespace ConversationMode
             try
             {
                 Texture tex = activeWindow != null ? WindowPortraitTex(activeWindow) : null;
-                string n = tex != null ? tex.name ?? "" : "";
+                string n = tex != null ? PortraitName(tex) ?? "" : "";
                 if (n.IndexOf("_Low", StringComparison.Ordinal) < 0)
                     return lastLowerTags;
                 string mood = n.IndexOf("_Hap", StringComparison.Ordinal) >= 0 ? "Happy" : n.IndexOf("_Ang", StringComparison.Ordinal) >= 0 ? "Angry" : "Neutral";
@@ -858,6 +859,8 @@ namespace ConversationMode
         // ---------------- Framing ----------------
         // Returns true and sets fovTo / focus shift when the NPC has a portrait spot.
         public static bool SkewEnabled = true;   // Camera > SkewPortraits
+        public static bool UpperLevelOnly = true;   // v0.68.10 (user): Camera > UpperLevelOnly, Upper portraits are always Level
+        bool spotIsUpper;
         bool forceUpperSpot;   // Eyes up here: frame the Upper spot while DP still shows Lower
 
         bool SetupFocus(Camera cam)
@@ -886,6 +889,7 @@ namespace ConversationMode
             if (lower && rec.HasLower) spot = rec.Lower;
             else if (rec.HasUpper) spot = rec.Upper;
             else spot = rec.Lower;
+            spotIsUpper = !(lower && rec.HasLower) && rec.HasUpper;
             if (spot.HasSlide)
                 npcSlideIn = spot.SlideIn;
             npcSlideDelay = spot.SlideDelay;
@@ -964,6 +968,9 @@ namespace ConversationMode
             focusFeetY = feet.y;
             if (focusView != 0)
                 focusAngle = 2;   // a viewpoint is a posed view like Level (Skew does not apply)
+            // v0.68.10 (user: Upper portraits warp when seen from a wrong angle): Upper is Level only (no Upright/skew, no
+            // Above/Below/Left/Right viewpoint, no plain unposed view); Lower is untouched. Camera > UpperLevelOnly.
+            if (UpperLevelOnly && spotIsUpper) { focusAngle = 2; focusView = 0; }
             if (focusAngle == 3)
             {
                 // Skew from very close up, or looking steeply down/up at the spot, looks wrong whatever the framing:
@@ -978,9 +985,16 @@ namespace ConversationMode
                     Debug.Log(string.Format(LogTag + "PortraitFocus: {0:0.00} m from the NPC, {1:0} deg up/down: Upright shown as Level.", flatNear.magnitude, steep));
                 }
             }
-            posedFlats.Clear();
+            // v0.60.9 (audit): gathered once per conversation (zoom switches and refocus re-ran three scene scans)
             if (focusAngle == 2 || focusAngle == 3)
-                GatherPosedFlats(cam, tm.StaticNPC.gameObject);
+            {
+                if (posedGatherTalk != talkSerial || posedGatherNpc != tm.StaticNPC.gameObject)
+                {
+                    posedGatherTalk = talkSerial; posedGatherNpc = tm.StaticNPC.gameObject;
+                    GatherPosedFlats(cam, tm.StaticNPC.gameObject);
+                }
+            }
+            else { posedFlats.Clear(); posedGatherTalk = -1; }
             focusCentre = centre;
             focusRight = right;
             focusSide = side;
@@ -1066,7 +1080,7 @@ namespace ConversationMode
                 Texture2D tex = Reflect.Field<Texture2D>(activeWindow, "texturePortrait");
                 // v0.23.20: going up after a bust the window still holds the Lower picture; its edges say nothing
                 // about the Upper one (a solid Lower made the Upper view "Fill screen" = far too close).
-                if (forceUpperSpot && tex != null && tex.name != null && tex.name.Contains("_Low"))
+                if (forceUpperSpot && tex != null && (PortraitName(tex) ?? "").Contains("_Low"))
                     tex = null;
                 if (tex != null && ConversationLayout.HasSolidEdges(tex))
                 {

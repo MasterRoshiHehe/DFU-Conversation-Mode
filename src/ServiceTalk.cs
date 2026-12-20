@@ -119,14 +119,23 @@ namespace ConversationMode
         public static bool ServiceLeadShown()
         {
             if (Instance == null || Instance.servicePopup == null || !Instance.serviceTalkOpened) return false;
+            bool? member = null;
             foreach (ServiceEntry e in CurrentServices)
-                if (!e.Quest && !e.FollowUp) return true;
+            {
+                if (e.Quest || e.FollowUp) continue;
+                if (e.Kind == "Join" || e.Kind == "LeaveGuild")
+                {
+                    if (member == null) member = PopupGuildMember(Instance.servicePopup);
+                    if ((e.Kind == "Join") == member.Value) continue;
+                }
+                return true;
+            }
             return false;
         }
 
         // v0.48.6: wording for menu rows/headers built in code: [Menu:<Name>:<Tone>] lines, else the built-in sentence.
-        static readonly Dictionary<string, string> menuSaid = new Dictionary<string, string>();
-        static string menuNpc;
+        internal static readonly Dictionary<string, string> menuSaid = new Dictionary<string, string>();
+        internal static string menuNpc;
         public static string MenuSay(string name, int tone, string[] fallback, bool lead)
         {
             // cached per NPC (headers ask for it every frame; the wording must not change while the menu is open)
@@ -137,6 +146,20 @@ namespace ConversationMode
             string s;
             if (menuSaid.TryGetValue(k, out s)) return s;
             s = SvcFill(SvcSay("Menu:" + name, tone, fallback, lead), tone, -1, null);
+            if (c != null) menuSaid[k] = s;
+            return s;
+        }
+
+        // v0.67.29: a player row from the writer's "<name>:<Tone>" section (e.g. Row:About:Race), cached per NPC like MenuSay.
+        internal static string RowSay(string name, int tone, string[] fallback)
+        {
+            SocialContext c = Social.Current;
+            string npc = c != null && c.Npc != null ? c.Npc.Key : "";
+            if (npc != menuNpc) { menuSaid.Clear(); menuNpc = npc; }
+            string k = "Row|" + name + "|" + tone;
+            string s;
+            if (menuSaid.TryGetValue(k, out s)) return s;
+            s = SvcFill(SvcSay(name, tone, fallback, false), tone, -1, null);
             if (c != null) menuSaid[k] = s;
             return s;
         }
@@ -186,15 +209,15 @@ namespace ConversationMode
         };
 
         // v0.46.0: Web.txt [Group:ServiceGrudge] (refused, silent treatment, dismissed today = no services).
-        static bool SvcGrudge()
+        static bool SvcGrudge() { return SvcGrudgeFor(Social.Current); }
+        internal static bool SvcGrudgeFor(SocialContext c)
         {
-            SocialContext c = Social.Current;
             bool b = Refused || (c != null && (c.Silent || (c.Npc != null && c.Npc.Dismissed > 0)));
-            return c != null ? Web.Is("ServiceGrudge", c, b) || ToneRefusesService(c) : b;
+            return c != null ? Web.IsTone("ServiceGrudge", c, CurTone()) || ToneRefusesService(c) : b;
         }
 
         // v0.52.0 TONE RULE: a service asked for in the wrong tone can be refused (Web.txt [Sum:ServiceRefuseTone], 1 = refuse).
-        static bool ToneRefusesService(SocialContext c)
+        internal static bool ToneRefusesService(SocialContext c)
         {
             return c != null && Web.Sum("ServiceRefuseTone", c, 0f, Web.NoBuiltIn, null, CurTone()) >= 1f;
         }
@@ -225,10 +248,18 @@ namespace ConversationMode
             return ContextualResponses.Find(e, ev => ev != null && specific != null ? specific : generic, -1, fallback);
         }
 
+        // v0.60.16: the address word alone. SvcFill("%address") used to call itself for it, so any service line that opens
+        // with %address recursed until the stack ran out (tester + user hard freeze at the spell maker, Gothway Garden).
+        static string SvcAddress(int tone, int gold)
+        {
+            ContextualResponses.Ev e = SvcEv();
+            return e != null ? (ContextualResponses.Fill(e, "%address", tone, gold) ?? "") : "";
+        }
+
         static string SvcFill(string s, int tone, int gold, ServiceEntry entry)
         {
             if (string.IsNullOrEmpty(s)) return s;
-            if (s.StartsWith("%address")) { string f = SvcFill(s.Substring(8), tone, gold, entry); string a = SvcFill("%address", tone, gold, entry); if (a.Length == 0) { f = f.TrimStart(',', ' '); a = f.Length > 0 ? f.Substring(0, 1) : ""; f = f.Length > 0 ? f.Substring(1) : ""; } return (a.Length > 0 ? char.ToUpperInvariant(a[0]) + a.Substring(1) : "") + f; }   // a lead may open with the address
+            if (s.StartsWith("%address")) { string f = SvcFill(s.Substring(8), tone, gold, entry); string a = SvcAddress(tone, gold); if (a.Length == 0) { f = f.TrimStart(',', ' '); a = f.Length > 0 ? f.Substring(0, 1) : ""; f = f.Length > 0 ? f.Substring(1) : ""; } return (a.Length > 0 ? char.ToUpperInvariant(a[0]) + a.Substring(1) : "") + f; }   // a lead may open with the address
             if (entry != null)
             {
                 // v0.48.4 (writer): %label = the button label exactly as shown (no article, case kept).
@@ -244,14 +275,18 @@ namespace ConversationMode
         // ---- The step ----
         public void OpenServices()
         {
+            donationFrags = null;
             ConversationLayout lay = CurrentLayout();
             if (lay == null || servicePopup == null) return;
             int tone = lay.ToneIndex();
             var frags = new List<string> { SvcSay("Service:Lead", tone, SvcLead, true) };
             var rows = new List<ConversationLayout.ResponseRow>();
+            bool member = PopupGuildMember(servicePopup);   // v0.60.10 (user): checked live, so joining/leaving in this talk counts
             foreach (ServiceEntry e in CurrentServices)
             {
                 if (e.Quest) continue;
+                if (e.Kind == "Join" && member) continue;
+                if (e.Kind == "LeaveGuild" && !member) continue;
                 ServiceEntry entry = e;
                 string kind = entry.Kind ?? "Custom";
                 if (kind == "Room")
@@ -262,6 +297,17 @@ namespace ConversationMode
                 }
                 string[] fb;
                 if (!SvcRows.TryGetValue(kind, out fb)) fb = SvcRows["Custom"];
+                if (kind == "Donate")
+                {
+                    // v0.68.14 (user 2026-12-20): the donation mid row runs into the amount rows ("...accept a donation of..." > "100 gold for Mara's temple?")
+                    string dmid = SvcSay("Service:Donate", tone, DonateMidFallback, true);
+                    if (dmid != null && dmid.TrimEnd().EndsWith("..."))
+                    {
+                        List<string> lead0 = frags;
+                        rows.Add(Row(SvcFill(ContextualResponses.RowText(dmid), tone, -1, entry), true, () => OpenDonation(entry, lead0, dmid)));
+                        continue;
+                    }
+                }
                 string frag = SvcSay("Service:" + kind, tone, fb, false);
                 rows.Add(Row(SvcFill(ContextualResponses.RowText(frag), tone, -1, entry), false, () => SpeakService(entry, With(frags, frag), -1, 0)));
             }
@@ -345,8 +391,10 @@ namespace ConversationMode
             {
                 int days = RoomDays[i];
                 int price = RoomPrice(days);
-                string frag = (rented ? RoomMore[i] : RoomNew[i]) + (free || price <= 0 ? "" : " at %gold") + end;   // v0.54.2: no "at 0 gold" on Heart's Day
-                rows.Add(Row(SvcFill(frag, tone, price, entry), false, () => SpeakService(entry, With(frags, frag), days, price)));
+                // v0.67.0 (user): the player no longer names the price; the innkeeper quotes it after the row.
+                string frag = (rented ? RoomMore[i] : RoomNew[i]) + end;
+                string nights = rented ? RoomMore[i] : RoomNew[i];
+                rows.Add(Row(SvcFill(frag, tone, price, entry), false, () => { roomNights = nights; SpeakService(entry, With(frags, frag), days, price); }));
             }
             ServiceStep(lay, rows, frags, entry, () => OpenServices());
         }
@@ -379,7 +427,8 @@ namespace ConversationMode
             if (kind == "Room")
             {
                 lay.AddPlayerLine(said);
-                RentInConversation(entry, days, price, mood, tone);
+                if (FreeRooms() || price <= 0) RentInConversation(entry, days, price, mood, tone);
+                else QuoteRoom(entry, days, price, mood, tone);
                 return;
             }
             if (TryJoinInConversation(servicePopup, entry)) return;
@@ -392,8 +441,77 @@ namespace ConversationMode
                 return;
             }
             string reply = SvcFill(SvcReply("Service:Reply:" + kind + ":" + mood, "Service:Reply:" + mood, SvcReplyBuiltIn[mood]), tone, -1, entry);
+            // v0.66.0 race prejudice: a grumble about the player's race before the reply (Web [Sum:PrejudiceChance] Service)
+            string ps = Prejudice.Maybe(TalkManager.Instance, "Service", tone);
+            if (!string.IsNullOrEmpty(ps)) reply = ps + " " + reply;
             Log("Service '{0}' ({1}) asked in the sentence path; it opens after the answer.", entry.Label, kind);
             SayLines(SplitSpeech(reply), () => RunService(entry));
+        }
+
+        // v0.67.0 innkeeper quote (user 2026-12-19): the innkeeper names the price (Web [Sum:RoomPriceScale] x the game's
+        // price; tone, disposition, archetype, social group, race prejudice and rep move it), then the player accepts or
+        // declines. Lines [Service:Room:Quote:<Deal|Fair|Steep>:<Mood>] / [Service:Room:Quote:<Mood>] (%gold, %nights),
+        // rows [Service:Room:Accept|Decline:<Tone>], reply [Service:Room:Declined:<Mood>].
+        static string roomNights = "";
+        static readonly string[] RoomAcceptFb = { "That sounds fair. I'll take it.", "Deal. I'll take it.", "Fine. Here's the coin." };
+        static readonly string[] RoomDeclineFb = { "I'm afraid I'll have to decline.", "No, that's too much for me.", "Too rich for me. Forget it." };
+        static readonly Dictionary<string, string> RoomQuoteFb = new Dictionary<string, string>
+        {
+            { "Angry", "That'll be %gold for %nights. Take it or leave it." },
+            { "Neutral", "%nights comes to %gold." },
+            { "Happy", "For %nights, that's %gold. A fair price, I think." },
+        };
+        static readonly Dictionary<string, string> RoomDeclinedFb = new Dictionary<string, string>
+        {
+            { "Angry", "Suit yourself." },
+            { "Neutral", "As you like. The offer stands if you change your mind." },
+            { "Happy", "No harm in asking. Come back if you change your mind." },
+        };
+
+        void QuoteRoom(ServiceEntry entry, int days, int basePrice, string mood, int tone)
+        {
+            ConversationLayout lay = CurrentLayout();
+            SocialContext c = Social.Current;
+            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Days", days }, { "Prejudice", 1 } };
+            try { if (c != null) v["Prejudice"] = Prejudice.Enabled ? Prejudice.Level(c, tone) : 1; } catch { }
+            float scale = c != null ? Web.Sum("RoomPriceScale", c, 1f, Web.NoBuiltIn, v, null, tone, "Room") : 1f;
+            int price = Mathf.Max(1, Mathf.RoundToInt(basePrice * Mathf.Clamp(scale, 0.3f, 3f)));
+            v["Scale"] = scale;
+            string band = c != null ? (Web.FirstWord("RoomPriceBand", c, "Fair", null, tone, null, v) ?? "Fair") : "Fair";
+            string fb; RoomQuoteFb.TryGetValue(mood, out fb);
+            string quote = SvcReply("Service:Room:Quote:" + band + ":" + mood, "Service:Room:Quote:" + mood, fb ?? RoomQuoteFb["Neutral"]);
+            quote = System.Text.RegularExpressions.Regex.Replace(quote, @"(^|[.!?]\s+)%nights", mm => mm.Groups[1].Value + (string.IsNullOrEmpty(roomNights) ? "" : char.ToUpperInvariant(roomNights[0]) + roomNights.Substring(1)));
+            quote = SvcFill(quote.Replace("%nights", roomNights ?? ""), tone, price, entry);
+            Log("Room quote: {0} day(s), game price {1}, scale {2:0.00} -> {3} gold ({4}, {5}).", days, basePrice, scale, price, band, mood);
+            SayLines(SplitSpeech(quote), () =>
+            {
+                ConversationLayout l2 = CurrentLayout();
+                if (l2 == null) return;
+                int t = l2.ToneIndex();
+                string yes = SvcSay("Service:Room:Accept", t, RoomAcceptFb, false);
+                string no = SvcSay("Service:Room:Decline", t, RoomDeclineFb, false);
+                var rows = new List<ConversationLayout.ResponseRow>
+                {
+                    new ConversationLayout.ResponseRow { Labels = new[] { yes, yes, yes }, Act = () =>
+                    {
+                        l2.ClearResponseRows();
+                        l2.AddPlayerLine(SvcFill(yes, t, price, entry));
+                        RentInConversation(entry, days, price, SvcMood(), t);
+                    } },
+                    new ConversationLayout.ResponseRow { Labels = new[] { no, no, no }, Act = () =>
+                    {
+                        l2.ClearResponseRows();
+                        l2.AddPlayerLine(SvcFill(no, t, price, entry));
+                        string m2 = SvcMood();
+                        string d; RoomDeclinedFb.TryGetValue(m2, out d);
+                        string line = SvcReply(null, "Service:Room:Declined:" + m2, d ?? RoomDeclinedFb["Neutral"]);
+                        Log("Room quote declined ({0} gold).", price);
+                        SayLines(SplitSpeech(SvcFill(line, t, price, entry)), null);
+                    } },
+                };
+                l2.SetResponseRows(rows, true, null, null);
+                l2.ServiceRows = true;
+            });
         }
 
         void RentInConversation(ServiceEntry entry, int days, int price, string mood, int tone)

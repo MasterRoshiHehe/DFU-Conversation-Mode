@@ -58,9 +58,9 @@ namespace ConversationMode
             if (dodgeT >= DodgeOut + DodgeBack) EndDodgePulse();
         }
 
-        void EndDodgePulse()
+        void EndDodgePulse(bool ending = false)
         {
-            if (activeWindow == null) dodgeQueued = -1f;
+            if (activeWindow == null || ending) dodgeQueued = -1f;
             if (dodgeT < 0f) return;
             dodgeT = -1f;
             if (zoomCamera != null) zoomCamera.fieldOfView = dodgeBaseFov;

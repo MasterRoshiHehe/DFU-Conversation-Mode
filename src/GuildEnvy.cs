@@ -33,7 +33,7 @@ namespace ConversationMode
         const float RemarkChance = 0.25f;
 
         static Dictionary<string, List<string>> lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        static readonly Dictionary<string, int> remarkDay = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, int> remarkDay = new Dictionary<string, int>();
         static string pendingPromotion;   // "Envy" / "Proud" for this conversation's remark
 
         public static void Load(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
@@ -202,7 +202,7 @@ namespace ConversationMode
                 Shared s = Find(c.Tm);
                 if (s == null) return null;
                 remarkDay[c.Npc.Key] = today;
-                if (UnityEngine.Random.value > Web.Sum("GuildRemarkChance", c, 0f, RemarkChance)) return null;   // Web.txt [Sum:GuildRemarkChance]
+                if (SocialActs.Roll(c, "guildremark") > Web.Sum("GuildRemarkChance", c, 0f, RemarkChance)) return null;   // Web.txt [Sum:GuildRemarkChance]
                 kind = RemarkKind(c, s.PlayerRank - s.NpcRank, s.Envy, CloseFriend());
             }
             pendingPromotion = null;

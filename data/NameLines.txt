@@ -1,0 +1,1259 @@
+# NameLines.txt - NPC answers when asked their name (CM 0.70.0 name forms). NPC writer 2, 2026-12-20.
+# Keys: [About:Who:<First|TitleLast|Title|Full|Refuse>] and [...:<Angry|Neutral|Happy>]; web-tag variants on the mood-less form key.
+# Tokens: %first %last %title %full. Every Title/TitleLast line fits any title word. Refuse = deflect into Second chances: promises and denies nothing later.
+# Children: only [About:Who:First:Children]. Older [About:Who:<Mood>] lines stay the First fallback.
+
+[About:Who:First]
+I'm %first.
+%first.
+Call me %first.
+The name's %first.
+
+[About:Who:First:Angry]
+%first. There.
+It's %first. Happy now?
+%first, if you must know.
+%first. What of it?
+
+[About:Who:First:Neutral]
+I'm %first.
+%first.
+You can call me %first.
+My name is %first.
+
+[About:Who:First:Happy]
+I'm %first! Pleased to meet you.
+%first. And you're very welcome to use it.
+Call me %first! Everyone does.
+%first, at your service.
+
+[About:Who:TitleLast]
+%title %last.
+I am %title %last.
+You may call me %title %last.
+%title %last, to you.
+
+[About:Who:TitleLast:Angry]
+%title %last. Remember it.
+It's %title %last, and I'd thank you to use it.
+%title %last. That's all you need.
+You address me as %title %last.
+
+[About:Who:TitleLast:Neutral]
+%title %last.
+I am %title %last.
+You may call me %title %last.
+%title %last, if you please.
+
+[About:Who:TitleLast:Happy]
+%title %last, and a pleasure to meet you.
+I'm %title %last. Delighted.
+You may call me %title %last. Charmed, I'm sure.
+%title %last, at your service.
+
+[About:Who:Title]
+%title.
+Call me %title.
+%title will do.
+You may address me as %title.
+
+[About:Who:Title:Angry]
+%title. That's all you need to know.
+%title, to you.
+It's %title, and that's enough.
+%title. Mind you use it.
+
+[About:Who:Title:Neutral]
+%title will do.
+Call me %title.
+%title.
+Address me as %title.
+
+[About:Who:Title:Happy]
+Just call me %title!
+%title. It suits me, doesn't it?
+%title will do nicely.
+Call me %title, and we'll get along fine.
+
+[About:Who:Full]
+%full.
+My name is %full.
+I'm %full.
+%full, at your service.
+
+[About:Who:Full:Angry]
+%full. Now you know.
+It's %full. Satisfied?
+%full. Don't wear it out.
+%full. Was that so important?
+
+[About:Who:Full:Neutral]
+My name is %full.
+I'm %full.
+%full.
+%full, if you need the whole of it.
+
+[About:Who:Full:Happy]
+I'm %full! A pleasure.
+%full, and very glad to meet you.
+My name's %full. And yours?
+%full! The whole thing, just for you.
+
+[About:Who:Refuse]
+My name is my own.
+I'd rather keep that to myself.
+Why do you want to know?
+Names aren't given out to strangers.
+
+[About:Who:Refuse:Angry]
+That's none of your business.
+Why should I tell you?
+My name stays with me.
+You don't need my name.
+
+[About:Who:Refuse:Neutral]
+I'd rather not say.
+My name is my own business.
+I keep my name to myself, thank you.
+Why do you ask?
+
+[About:Who:Refuse:Happy]
+Ha, wouldn't you like to know?
+Oh, a name is a precious thing. I'll keep mine.
+That's a secret, I'm afraid.
+Now, why would you want that?
+
+[About:Who:First:Children]
+I'm %first!
+%first! What's yours?
+My name's %first. Mama picked it.
+%first. Hehe.
+I'm %first. Are you a grown-up adventurer?
+%first! I'm not supposed to talk to strangers. But it's %first.
+
+[About:Who:First:Arch:Innocent]
+I'm %first! It's nice to meet you.
+%first. I hope we'll be friends.
+My name is %first. What's yours?
+
+[About:Who:TitleLast:Arch:Innocent]
+I'm %title %last. I hope that's all right.
+%title %last. Is that what you wanted?
+You can call me %title %last, if that's proper.
+
+[About:Who:Title:Arch:Innocent]
+Just %title, I suppose.
+People call me %title.
+%title. Is that all right?
+
+[About:Who:Full:Arch:Innocent]
+I'm %full! Pleased to meet you.
+My name's %full. It's nice of you to ask.
+%full. What a nice question.
+
+[About:Who:Refuse:Arch:Innocent]
+I don't think I should say. Sorry.
+My mother always said not to give my name to strangers.
+I'd rather not, if that's all right.
+
+[About:Who:First:Arch:Everyman]
+%first. Nothing fancy.
+I'm %first. Just %first.
+Call me %first. Everyone does.
+
+[About:Who:TitleLast:Arch:Everyman]
+%title %last. Sounds grand, but I'm ordinary enough.
+%title %last. That's what they call me.
+It's %title %last.
+
+[About:Who:Title:Arch:Everyman]
+%title. That's what folk call me.
+Just %title.
+%title will do fine.
+
+[About:Who:Full:Arch:Everyman]
+%full. Plain as bread.
+I'm %full.
+%full. Nothing special about it.
+
+[About:Who:Refuse:Arch:Everyman]
+Just someone. Nobody special.
+No need for names, is there?
+Why bother with names?
+
+[About:Who:First:Arch:Hero]
+%first. Remember it.
+I'm %first.
+%first. A name I mean to make known.
+
+[About:Who:TitleLast:Arch:Hero]
+%title %last. A name with deeds behind it.
+I am %title %last.
+%title %last, and proud of it.
+
+[About:Who:Title:Arch:Hero]
+%title. The title was earned.
+Call me %title. I fought for it.
+%title. That's enough.
+
+[About:Who:Full:Arch:Hero]
+%full. One day you'll hear it in songs.
+I am %full.
+%full. Remember it.
+
+[About:Who:Refuse:Arch:Hero]
+My name will be known by my deeds, not by my telling you.
+Deeds speak louder than names.
+Why should a stranger have it?
+
+[About:Who:First:Arch:Outlaw]
+%first. Don't spread it around.
+Call me %first. Just %first.
+%first. That's all you get.
+
+[About:Who:TitleLast:Arch:Outlaw]
+%title %last. Fancy, eh?
+They call me %title %last. Some of them.
+%title %last. Don't laugh.
+
+[About:Who:Title:Arch:Outlaw]
+%title. That's what I go by.
+Call me %title. Heh.
+%title. Enough said.
+
+[About:Who:Full:Arch:Outlaw]
+%full. Keep it quiet.
+%full. Now you know more than the guard does.
+I'm %full. Don't go writing it down.
+
+[About:Who:Refuse:Arch:Outlaw]
+Names get people hanged.
+Who's asking?
+I don't give my name away for free.
+What's in a name? Trouble, usually.
+
+[About:Who:First:Arch:Explorer]
+%first. And where are you from?
+I'm %first.
+%first. Pleased to meet a fellow traveller.
+
+[About:Who:TitleLast:Arch:Explorer]
+%title %last, of nowhere in particular.
+%title %last. I've been called worse on the road.
+%title %last.
+
+[About:Who:Title:Arch:Explorer]
+%title. That's what they call me here.
+Just %title.
+%title. I've had other names elsewhere.
+
+[About:Who:Full:Arch:Explorer]
+%full. Known on a few roads.
+I'm %full.
+%full. And you?
+
+[About:Who:Refuse:Arch:Explorer]
+I've gone by many names. Pick one.
+Names are for those who stay put.
+Why? Are you keeping a map of us?
+
+[About:Who:First:Arch:Creator]
+%first. You'll see it on my work one day.
+I'm %first.
+%first.
+
+[About:Who:TitleLast:Arch:Creator]
+%title %last.
+I'm %title %last. You might have seen my work.
+%title %last.
+
+[About:Who:Title:Arch:Creator]
+%title. My work speaks for itself.
+Call me %title.
+%title. That's what my craft has earned me.
+
+[About:Who:Full:Arch:Creator]
+%full. Remember it, it'll be on something fine one day.
+I'm %full.
+%full.
+
+[About:Who:Refuse:Arch:Creator]
+My work is my name. Judge me by that.
+Names don't matter. The work does.
+Let my work introduce me.
+
+[About:Who:First:Arch:Ruler]
+You may call me %first. A privilege.
+%first. Use it with respect.
+I'm %first.
+
+[About:Who:TitleLast:Arch:Ruler]
+%title %last. You will address me so.
+I am %title %last.
+It's %title %last, to you.
+
+[About:Who:Title:Arch:Ruler]
+%title. That is how I am addressed.
+You will call me %title.
+%title. Nothing less.
+
+[About:Who:Full:Arch:Ruler]
+I am %full.
+%full. You should know it already.
+%full. Use it with respect.
+
+[About:Who:Refuse:Arch:Ruler]
+You may address me with respect. My name is not required.
+Those who need my name know it.
+My name is not for every stranger.
+
+[About:Who:First:Arch:Magician]
+%first. A small word for a large thing.
+They call me %first.
+%first. Names have power, you know.
+
+[About:Who:TitleLast:Arch:Magician]
+%title %last, in this life.
+%title %last. One of my names.
+%title %last.
+
+[About:Who:Title:Arch:Magician]
+%title. One name among many.
+Call me %title.
+%title. The rest is hidden.
+
+[About:Who:Full:Arch:Magician]
+%full. Use it carefully.
+I am %full, for now.
+%full. Names are strange things.
+
+[About:Who:Refuse:Arch:Magician]
+Names hold power. I keep mine.
+My true name? No.
+A name is a door. I keep mine closed.
+
+[About:Who:First:Arch:Lover]
+%first, darling.
+I'm %first. Say it again, I like how it sounds.
+%first. And yours?
+
+[About:Who:TitleLast:Arch:Lover]
+%title %last. Charmed.
+I'm %title %last. Delighted.
+%title %last, at your pleasure.
+
+[About:Who:Title:Arch:Lover]
+%title, darling.
+Call me %title. Sweetly, if you can.
+%title. It suits me, don't you think?
+
+[About:Who:Full:Arch:Lover]
+%full. Say it slowly.
+I'm %full. And you are?
+%full. Lovely to meet you.
+
+[About:Who:Refuse:Arch:Lover]
+Wouldn't you like to know, darling?
+A little mystery is more fun.
+Names spoil the mystery, darling.
+
+[About:Who:First:Arch:Caregiver]
+I'm %first, dear.
+%first. Now, are you all right?
+Call me %first. Have you eaten?
+
+[About:Who:TitleLast:Arch:Caregiver]
+%title %last, dear.
+I'm %title %last. Now, are you well?
+%title %last.
+
+[About:Who:Title:Arch:Caregiver]
+%title, dear.
+Just %title. Now, how are you?
+%title will do.
+
+[About:Who:Full:Arch:Caregiver]
+%full, dear.
+I'm %full. And you look tired.
+%full. Have you eaten today?
+
+[About:Who:Refuse:Arch:Caregiver]
+Don't you worry about my name. How are you keeping?
+My name doesn't matter, dear.
+You don't need my name to be looked after.
+
+[About:Who:First:Arch:Jester]
+%first! Or the Fool, depending who you ask.
+I'm %first. Don't wear it out.
+%first. Ha! Easy to remember, hard to forget.
+
+[About:Who:TitleLast:Arch:Jester]
+%title %last. Fancy, isn't it? Ha!
+%title %last. Try saying it with a straight face.
+%title %last.
+
+[About:Who:Title:Arch:Jester]
+%title. Impressive, I know. Ha!
+Call me %title. Or don't.
+%title. It sounds better than it is.
+
+[About:Who:Full:Arch:Jester]
+%full! The whole thing, no extra charge.
+%full. Ha!
+I'm %full. Don't laugh.
+
+[About:Who:Refuse:Arch:Jester]
+Guess! Wrong. Ha!
+My name? Oh, I've forgotten. Ha.
+I'd tell you, but then you'd know.
+
+[About:Who:First:Arch:Sage]
+%first.
+I'm %first.
+%first. A name is only a label.
+
+[About:Who:TitleLast:Arch:Sage]
+%title %last.
+I am %title %last.
+%title %last, if you need a label.
+
+[About:Who:Title:Arch:Sage]
+%title.
+Call me %title.
+%title. A title is only a description.
+
+[About:Who:Full:Arch:Sage]
+%full.
+I am %full.
+%full. Though a name tells you little.
+
+[About:Who:Refuse:Arch:Sage]
+A name tells you nothing of value.
+Why does my name matter to you?
+Names are the least of what a person is.
+
+[About:Who:First:Race:Argonian]
+I am %first.
+%first. Your tongue may twist on it.
+They call me %first here.
+
+[About:Who:TitleLast:Race:Argonian]
+I am %title %last, as your folk would have it.
+%title %last.
+%title %last, in the names of this land.
+
+[About:Who:Title:Race:Argonian]
+%title will do.
+Call me %title.
+%title. Simpler for your tongue.
+
+[About:Who:Full:Race:Argonian]
+I am %full.
+%full, as I am known here.
+%full.
+
+[About:Who:Refuse:Race:Argonian]
+My hatching-name is not for strangers.
+A name is a gift. Strangers do not receive it.
+Why does a stranger need my name?
+
+[About:Who:First:Race:Breton]
+%first, a pleasure.
+I'm %first.
+%first, if you please.
+
+[About:Who:TitleLast:Race:Breton]
+%title %last, of High Rock.
+I am %title %last. Enchanted.
+%title %last, at your service.
+
+[About:Who:Title:Race:Breton]
+%title.
+You may call me %title.
+%title, if you please.
+
+[About:Who:Full:Race:Breton]
+%full. A pleasure, truly.
+I am %full.
+%full, of High Rock.
+
+[About:Who:Refuse:Race:Breton]
+A Breton keeps a few things private. My name is one.
+I'd prefer not to say.
+Courtesy goes both ways. Why do you ask?
+
+[About:Who:First:Race:DarkElf]
+%first.
+I'm %first. Don't mangle it.
+%first. Outlanders always say it wrong.
+
+[About:Who:TitleLast:Race:DarkElf]
+%title %last.
+%title %last. Remember it.
+I am %title %last.
+
+[About:Who:Title:Race:DarkElf]
+%title. That's enough for an outlander.
+%title.
+Call me %title.
+
+[About:Who:Full:Race:DarkElf]
+%full.
+I am %full. Of House none-of-your-business.
+%full. Say it right.
+
+[About:Who:Refuse:Race:DarkElf]
+My name is for my own people.
+Outlanders don't need my name.
+Why should I tell you?
+
+[About:Who:First:Race:HighElf]
+%first. You may use it.
+I am %first.
+%first.
+
+[About:Who:TitleLast:Race:HighElf]
+%title %last.
+I am %title %last.
+You will address me as %title %last.
+
+[About:Who:Title:Race:HighElf]
+%title. That should suffice.
+You may call me %title.
+%title. Nothing less.
+
+[About:Who:Full:Race:HighElf]
+I am %full.
+%full. Do try to pronounce it properly.
+%full.
+
+[About:Who:Refuse:Race:HighElf]
+My name is not for casual use.
+That is a familiarity I do not grant.
+I see no need to share it.
+
+[About:Who:First:Race:Khajiit]
+This one is %first.
+%first, this one is called.
+Call this one %first.
+
+[About:Who:TitleLast:Race:Khajiit]
+This one is %title %last.
+%title %last, this one is called here.
+%title %last. This one answers to it.
+
+[About:Who:Title:Race:Khajiit]
+This one is %title.
+Call this one %title.
+%title. That is enough for you.
+
+[About:Who:Full:Race:Khajiit]
+This one is %full.
+%full, this one is.
+This one is called %full.
+
+[About:Who:Refuse:Race:Khajiit]
+This one keeps its name.
+Why does the stranger want this one's name?
+Khajiit do not give names to strangers.
+
+[About:Who:First:Race:Nord]
+%first.
+I'm %first.
+%first. A good, strong name.
+
+[About:Who:TitleLast:Race:Nord]
+%title %last.
+I'm %title %last.
+%title %last, and proud of it.
+
+[About:Who:Title:Race:Nord]
+%title.
+Call me %title.
+%title. That'll do.
+
+[About:Who:Full:Race:Nord]
+%full. A good name.
+I'm %full.
+%full. Say it loud.
+
+[About:Who:Refuse:Race:Nord]
+My name's my own.
+Why should I tell you?
+A name's a thing to keep.
+
+[About:Who:First:Race:Orc]
+%first.
+%first.
+I am %first.
+
+[About:Who:TitleLast:Race:Orc]
+%title %last.
+%title %last. Remember.
+I am %title %last.
+
+[About:Who:Title:Race:Orc]
+%title.
+%title. Enough.
+Call me %title.
+
+[About:Who:Full:Race:Orc]
+%full.
+I am %full.
+%full. A strong name.
+
+[About:Who:Refuse:Race:Orc]
+No.
+Why?
+My name is mine.
+
+[About:Who:First:Race:Redguard]
+%first.
+I am %first.
+%first. A name with honour.
+
+[About:Who:TitleLast:Race:Redguard]
+%title %last.
+I am %title %last.
+%title %last, with honour.
+
+[About:Who:Title:Race:Redguard]
+%title.
+Call me %title.
+%title. That is enough.
+
+[About:Who:Full:Race:Redguard]
+%full.
+I am %full.
+%full, with honour.
+
+[About:Who:Refuse:Race:Redguard]
+A name is honour. I do not give it lightly.
+Why do you ask?
+My name stays with me.
+
+[About:Who:First:Race:WoodElf]
+%first.
+I'm %first.
+%first. Nice to meet you.
+
+[About:Who:TitleLast:Race:WoodElf]
+%title %last.
+I'm %title %last.
+%title %last, as it happens.
+
+[About:Who:Title:Race:WoodElf]
+%title.
+Call me %title.
+Just %title.
+
+[About:Who:Full:Race:WoodElf]
+%full.
+I'm %full.
+%full. A bit of a mouthful, I know.
+
+[About:Who:Refuse:Race:WoodElf]
+A name is a personal thing.
+Why do you need it?
+I'll keep that one.
+
+[About:Who:First:Race:Imperial]
+%first.
+I'm %first.
+%first, a citizen of the Empire.
+
+[About:Who:TitleLast:Race:Imperial]
+%title %last.
+I am %title %last.
+%title %last, at your service.
+
+[About:Who:Title:Race:Imperial]
+%title.
+You may call me %title.
+%title. That's proper.
+
+[About:Who:Full:Race:Imperial]
+%full.
+I am %full.
+%full, citizen of the Empire.
+
+[About:Who:Refuse:Race:Imperial]
+That's a private matter.
+I'd rather not give my name.
+My name isn't public record.
+
+[About:Who:First:Gender:Male]
+%first. A man's name, plain and simple.
+I'm %first.
+%first.
+
+[About:Who:TitleLast:Gender:Male]
+%title %last.
+I'm %title %last.
+%title %last, and a man of my word.
+
+[About:Who:Title:Gender:Male]
+%title.
+Call me %title.
+%title. That's how a man like me is addressed.
+
+[About:Who:Full:Gender:Male]
+%full.
+I'm %full.
+%full. A man's whole name.
+
+[About:Who:Refuse:Gender:Male]
+A man's name is his own.
+Why do you ask?
+My name stays with me.
+
+[About:Who:First:Gender:Female]
+%first.
+I'm %first.
+%first. A woman's name, plain and simple.
+
+[About:Who:TitleLast:Gender:Female]
+%title %last.
+I'm %title %last.
+%title %last, and a woman of my word.
+
+[About:Who:Title:Gender:Female]
+%title.
+Call me %title.
+%title. That's how a woman like me is addressed.
+
+[About:Who:Full:Gender:Female]
+%full.
+I'm %full.
+%full. A woman's whole name.
+
+[About:Who:Refuse:Gender:Female]
+A woman's name is her own.
+Why do you ask?
+My name stays with me.
+
+[About:Who:First:Tone:Polite]
+Since you ask so kindly, %first.
+%first. And thank you for asking so nicely.
+I'm %first. You have lovely manners.
+
+[About:Who:TitleLast:Tone:Polite]
+Kindly asked. %title %last.
+%title %last. Thank you for your courtesy.
+I'm %title %last. Such manners.
+
+[About:Who:Title:Tone:Polite]
+You ask so kindly. %title will do.
+%title. Thank you for asking politely.
+Call me %title. Your courtesy is noted.
+
+[About:Who:Full:Tone:Polite]
+Since you ask so kindly, %full.
+%full. A pleasure, with manners like yours.
+I'm %full. Thank you for asking nicely.
+
+[About:Who:Refuse:Tone:Polite]
+You ask kindly, but I'd rather not.
+Kindly asked. Still, I keep my name.
+Such manners. Even so, my name stays with me.
+
+[About:Who:First:Tone:Normal]
+%first.
+I'm %first.
+Call me %first.
+
+[About:Who:TitleLast:Tone:Normal]
+%title %last.
+I'm %title %last.
+%title %last.
+
+[About:Who:Title:Tone:Normal]
+%title.
+Call me %title.
+%title will do.
+
+[About:Who:Full:Tone:Normal]
+%full.
+I'm %full.
+My name's %full.
+
+[About:Who:Refuse:Tone:Normal]
+I'd rather not say.
+My name's my own.
+Why do you ask?
+
+[About:Who:First:Tone:Blunt]
+%first. You could ask nicer.
+%first. Manners.
+I'm %first. Ask politely next time.
+
+[About:Who:TitleLast:Tone:Blunt]
+%title %last. And mind your tone.
+%title %last. Ask properly.
+It's %title %last. Use it, and less bark.
+
+[About:Who:Title:Tone:Blunt]
+%title. That's all a blunt question gets.
+%title. Manners.
+%title. Watch your tone.
+
+[About:Who:Full:Tone:Blunt]
+%full. Rude, aren't you?
+%full. Ask nicer.
+%full. And mind your manners.
+
+[About:Who:Refuse:Tone:Blunt]
+Not when you ask like that.
+Ask nicer.
+Rude questions get no names.
+
+[About:Who:First:Rep:Low]
+%first. Not that you'll need it.
+%first. Don't get comfortable.
+It's %first. What do you want?
+
+[About:Who:TitleLast:Rep:Low]
+%title %last. That's all you'll get.
+%title %last. Keep your distance.
+%title %last. Why do you ask?
+
+[About:Who:Title:Rep:Low]
+%title. Nothing more for you.
+%title. That'll do for your sort.
+Call me %title, and keep your distance.
+
+[About:Who:Full:Rep:Low]
+%full. Now what do you want?
+%full. Don't make me regret it.
+%full. Mind you behave.
+
+[About:Who:Refuse:Rep:Low]
+I've heard about you. No.
+Not to you.
+I know your sort. My name stays with me.
+
+[About:Who:First:Rep:High]
+%first! It's an honour.
+I'm %first. I've heard good things about you.
+%first. Please, call me %first.
+
+[About:Who:TitleLast:Rep:High]
+%title %last, honoured to meet you.
+%title %last. It's a pleasure.
+I'm %title %last. Your reputation precedes you.
+
+[About:Who:Title:Rep:High]
+%title, and honoured.
+Call me %title. A pleasure.
+%title. It's good to meet you.
+
+[About:Who:Full:Rep:High]
+%full! An honour.
+I'm %full. Your name's well known.
+%full. It's a pleasure to meet you.
+
+[About:Who:Refuse:Rep:High]
+Forgive me. My name I keep, even from you.
+I'm honoured, but I keep my name private.
+A private soul, I'm afraid.
+
+[About:Who:First:Social:Commoners]
+%first. Just %first.
+I'm %first.
+%first. Nothing fancy.
+
+[About:Who:TitleLast:Social:Commoners]
+%title %last.
+It's %title %last.
+%title %last. That's me.
+
+[About:Who:Title:Social:Commoners]
+%title. That's what they call me.
+%title.
+%title will do.
+
+[About:Who:Full:Social:Commoners]
+%full.
+I'm %full.
+%full. Plain folk.
+
+[About:Who:Refuse:Social:Commoners]
+Just a working body. No need for names.
+What's my name to you?
+Just a face in the crowd.
+
+[About:Who:First:Social:Nobility]
+%first. A privilege few enjoy.
+You may call me %first.
+%first. Don't make a habit of it.
+
+[About:Who:TitleLast:Social:Nobility]
+%title %last.
+I am %title %last.
+%title %last. You will address me thus.
+
+[About:Who:Title:Social:Nobility]
+%title.
+You will address me as %title.
+%title. As is proper.
+
+[About:Who:Full:Social:Nobility]
+%full, of a noble house.
+I am %full.
+%full. You should have known.
+
+[About:Who:Refuse:Social:Nobility]
+My name is not for common ears.
+Those of standing know it.
+One does not give one's name to strangers.
+
+[About:Who:First:Social:Merchants]
+%first. Come see me for a good deal.
+I'm %first.
+%first. Good name for business.
+
+[About:Who:TitleLast:Social:Merchants]
+%title %last. Known for fair prices.
+%title %last.
+%title %last. Remember it next time you need something.
+
+[About:Who:Title:Social:Merchants]
+%title.
+Call me %title. Good for business.
+%title.
+
+[About:Who:Full:Social:Merchants]
+%full. Fair dealer.
+I'm %full.
+%full. Spread it about, it's good for trade.
+
+[About:Who:Refuse:Social:Merchants]
+Names cost extra. Ha.
+What's it worth to you?
+A good merchant keeps a few things close.
+
+[About:Who:First:Social:Scholars]
+%first.
+I'm %first.
+%first. You may have seen it on a treatise.
+
+[About:Who:TitleLast:Social:Scholars]
+%title %last.
+I am %title %last.
+%title %last. You may know my work.
+
+[About:Who:Title:Social:Scholars]
+%title.
+Call me %title.
+%title. Academically speaking.
+
+[About:Who:Full:Social:Scholars]
+%full.
+I am %full.
+%full. Do cite it properly.
+
+[About:Who:Refuse:Social:Scholars]
+My name is of less interest than my work.
+Why do you ask?
+A name tells you little.
+
+[About:Who:First:Social:Underworld]
+%first. Don't spread it.
+%first. Who wants to know?
+Call me %first.
+
+[About:Who:TitleLast:Social:Underworld]
+%title %last. Heh.
+%title %last.
+%title %last. Don't ask how I got it.
+
+[About:Who:Title:Social:Underworld]
+%title.
+Call me %title.
+%title. That's enough.
+
+[About:Who:Full:Social:Underworld]
+%full. Keep it to yourself.
+%full. You never heard it from me.
+%full.
+
+[About:Who:Refuse:Social:Underworld]
+Names get people killed.
+Who's asking?
+No names.
+
+[About:Who:First:FightersGuild]
+%first.
+I'm %first.
+%first. Need someone to swing a sword?
+
+[About:Who:TitleLast:FightersGuild]
+%title %last.
+I'm %title %last.
+%title %last, of the guild.
+
+[About:Who:Title:FightersGuild]
+%title.
+Call me %title.
+%title, of the guild.
+
+[About:Who:Full:FightersGuild]
+%full.
+I'm %full.
+%full, of the guild.
+
+[About:Who:Refuse:FightersGuild]
+My name's for contracts, not chatter.
+Why?
+You don't need my name to hire me.
+
+[About:Who:First:MagesGuild]
+%first.
+I am %first.
+%first. Of the guild.
+
+[About:Who:TitleLast:MagesGuild]
+%title %last.
+I am %title %last.
+%title %last, of the guild.
+
+[About:Who:Title:MagesGuild]
+%title.
+You may call me %title.
+%title. The guild's title.
+
+[About:Who:Full:MagesGuild]
+%full.
+I am %full.
+%full, of the guild.
+
+[About:Who:Refuse:MagesGuild]
+Names hold power. I'll keep mine.
+Why do you ask?
+My name is for the guild's records.
+
+[About:Who:First:HolyOrder]
+%first.
+I am %first.
+%first, in the gods' service.
+
+[About:Who:TitleLast:HolyOrder]
+%title %last.
+I am %title %last.
+%title %last, in service.
+
+[About:Who:Title:HolyOrder]
+%title.
+You may call me %title.
+%title, in the gods' name.
+
+[About:Who:Full:HolyOrder]
+%full.
+I am %full.
+%full, in service to the gods.
+
+[About:Who:Refuse:HolyOrder]
+The gods know my name. That is enough.
+My name is not important.
+I serve. My name does not matter.
+
+[About:Who:First:Temple]
+%first.
+I am %first.
+%first, of the temple.
+
+[About:Who:TitleLast:Temple]
+%title %last.
+I am %title %last.
+%title %last, of the temple.
+
+[About:Who:Title:Temple]
+%title.
+You may call me %title.
+%title, of the temple.
+
+[About:Who:Full:Temple]
+%full.
+I am %full.
+%full, of the temple.
+
+[About:Who:Refuse:Temple]
+My name belongs to the temple.
+It does not matter.
+The gods know it.
+
+[About:Who:First:KnightlyOrder]
+%first.
+I am %first.
+%first, sworn of the order.
+
+[About:Who:TitleLast:KnightlyOrder]
+%title %last.
+I am %title %last.
+%title %last, of the order.
+
+[About:Who:Title:KnightlyOrder]
+%title.
+You may address me as %title.
+%title, of the order.
+
+[About:Who:Full:KnightlyOrder]
+%full.
+I am %full.
+%full, sworn of the order.
+
+[About:Who:Refuse:KnightlyOrder]
+My oath matters, not my name.
+Why do you ask?
+My name is pledged to the order.
+
+[About:Who:First:DarkBrotherHood]
+%first.
+Call me %first.
+%first. Don't use it carelessly.
+
+[About:Who:TitleLast:DarkBrotherHood]
+%title %last.
+%title %last.
+%title %last.
+
+[About:Who:Title:DarkBrotherHood]
+%title.
+Call me %title.
+%title. That will do.
+
+[About:Who:Full:DarkBrotherHood]
+%full. Forget it once you've heard it.
+%full.
+%full. Remember who told you.
+
+[About:Who:Refuse:DarkBrotherHood]
+Names are dangerous things.
+Why would you want my name?
+No.
+
+[About:Who:First:Necromancers]
+%first.
+I am %first.
+%first. The dead know it.
+
+[About:Who:TitleLast:Necromancers]
+%title %last.
+I am %title %last.
+%title %last.
+
+[About:Who:Title:Necromancers]
+%title.
+Call me %title.
+%title. The rest is for the grave.
+
+[About:Who:Full:Necromancers]
+%full.
+I am %full.
+%full. Written on a tomb somewhere, perhaps.
+
+[About:Who:Refuse:Necromancers]
+The dead know my name. You do not need it.
+Names have power.
+Why do you want it?
+
+[About:Who:First:Bards]
+%first! The bard.
+I'm %first. You may have heard of me.
+%first. Perhaps you've heard my songs.
+
+[About:Who:TitleLast:Bards]
+%title %last. Perhaps you've heard my songs?
+%title %last.
+%title %last, musician.
+
+[About:Who:Title:Bards]
+%title.
+Call me %title.
+%title. It's in all my songs.
+
+[About:Who:Full:Bards]
+%full! Sung in a few taverns.
+I'm %full.
+%full. It sounds lovely set to music.
+
+[About:Who:Refuse:Bards]
+A good bard keeps a little mystery.
+Guess, and I'll write a song about it.
+My songs are my name.
+
+[About:Who:First:Witches]
+%first.
+Call me %first.
+%first. Hehe.
+
+[About:Who:TitleLast:Witches]
+%title %last.
+%title %last.
+%title %last. Hehe.
+
+[About:Who:Title:Witches]
+%title.
+Call me %title.
+%title. That's enough for you.
+
+[About:Who:Full:Witches]
+%full.
+%full. Use it carefully.
+%full. Hehe.
+
+[About:Who:Refuse:Witches]
+Names have power. I keep mine.
+Why do you want my name?
+No, little one.
+
+[About:Who:First:Sly]
+%first. Maybe.
+Call me %first.
+%first. Heh.
+
+[About:Who:TitleLast:Sly]
+%title %last. Today, anyway.
+%title %last.
+%title %last. Heh.
+
+[About:Who:Title:Sly]
+%title.
+Call me %title.
+%title. Heh.
+
+[About:Who:Full:Sly]
+%full. Or so I'm told.
+%full. Heh.
+%full.
+
+[About:Who:Refuse:Sly]
+Names are dangerous.
+Who's asking?
+What's it worth to you?
+
+[About:Who:First:RedLantern]
+%first, sweet.
+Call me %first, darling.
+%first. Say it nicely.
+
+[About:Who:TitleLast:RedLantern]
+%title %last, darling.
+%title %last. Charmed.
+%title %last, sweet.
+
+[About:Who:Title:RedLantern]
+%title, darling.
+Call me %title. Sweetly.
+%title.
+
+[About:Who:Full:RedLantern]
+%full, darling.
+%full. Say it slowly.
+%full, sweet.
+
+[About:Who:Refuse:RedLantern]
+A little mystery, darling.
+Names spoil the fun.
+Oh, you don't need that, sweet.
+

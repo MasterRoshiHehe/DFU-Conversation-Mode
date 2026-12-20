@@ -30,7 +30,7 @@ namespace ConversationMode
 {
     public static class SocialActs
     {
-        public static bool PersuadeOn = false, BribeOn = true, IntimidateOn = true;   // Immersive > Persuade / Bribe / Intimidate
+        public static bool BribeOn = true, IntimidateOn = true;   // Immersive > Bribe / Intimidate
         public static int Version;   // bumps when an act is used (the Social list rebuilds)
 
         public static readonly string[] Approaches = { "Admire", "Joke", "Coerce", "Boast" };
@@ -38,12 +38,11 @@ namespace ConversationMode
         const int Children = 514;
 
         static Dictionary<string, List<string>> lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        static readonly Dictionary<string, int> persuadeDay = new Dictionary<string, int>();
-        static readonly Dictionary<string, int> bribeDay = new Dictionary<string, int>();
-        static readonly Dictionary<string, int> intimidateDay = new Dictionary<string, int>();
-        static readonly Dictionary<string, int> openDay = new Dictionary<string, int>();
-        static readonly Dictionary<string, int> scaredDay = new Dictionary<string, int>();
-        static readonly Dictionary<string, KeyValuePair<int, int>> bonus = new Dictionary<string, KeyValuePair<int, int>>();
+        internal static readonly Dictionary<string, int> bribeDay = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, int> intimidateDay = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, int> openDay = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, int> scaredDay = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, KeyValuePair<int, int>> bonus = new Dictionary<string, KeyValuePair<int, int>>();
 
         public static void Load(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
@@ -100,51 +99,6 @@ namespace ConversationMode
         {
             if (key != null) d[key] = Social.Today();
             Version++;
-        }
-
-        internal const bool PersuadeMenu = false;
-        // v0.41.4 (user): the standing Bribe / Intimidate rows are gone from Social; the contextual responses
-        // (ContextualResponses.cs) replace them. Logic and lines stay for reuse.
-        internal const bool StandingMenu = false;
-
-        public static bool CanPersuade()
-        {
-            SocialContext c = Ready();
-            // v0.39.12 (user): the Persuade minigame is gone from the menu; logic + lines kept for reuse in the question paths.
-            return PersuadeMenu && PersuadeOn && c != null && !UsedToday(persuadeDay, c.Npc.Key);
-        }
-
-        public static bool CanBribe()
-        {
-            SocialContext c = Ready();
-            return BribeOn && c != null && !ConversationModeMain.Refused && !Web.IsChild(c)
-                && !UsedToday(bribeDay, c.Npc.Key) && BribeOffers(c).Count > 0;
-        }
-
-        public static bool CanIntimidate()
-        {
-            SocialContext c = Ready();
-            return IntimidateOn && c != null && !ConversationModeMain.Refused && !Web.IsChild(c)
-                && !UsedToday(intimidateDay, c.Npc.Key);
-        }
-
-        public static bool AnyAvailable()
-        {
-            try { return game != null || CanPersuade() || (StandingMenu && (CanBribe() || CanIntimidate())); }
-            catch { return false; }
-        }
-
-        // The Social list: verbs, in a fixed order (spec: muscle memory). Skill tags only with SkillFeedback = Skill name.
-        public static List<KeyValuePair<string, Action>> Rows()
-        {
-            var r = new List<KeyValuePair<string, Action>>();
-            ConversationModeMain m = ConversationModeMain.Instance;
-            if (m == null || game != null) return r;
-            bool tags = ToneFeedback.Mode == ToneFeedback.SkillName;
-            if (CanPersuade()) r.Add(new KeyValuePair<string, Action>(tags ? "Let me convince you of something... [Etiquette]" : "Let me convince you of something...", m.StartPersuade));
-            if (StandingMenu && CanBribe()) r.Add(new KeyValuePair<string, Action>(tags ? "Perhaps some gold would help... [Gold]" : "Perhaps some gold would help...", m.StartBribe));
-            if (StandingMenu && CanIntimidate()) r.Add(new KeyValuePair<string, Action>(tags ? "You would do well to listen to me... [Streetwise]" : "You would do well to listen to me...", m.StartIntimidate));
-            return r;
         }
 
         // ---------------- Effects that outlast the act ----------------
@@ -228,11 +182,17 @@ namespace ConversationMode
         // The outcome then goes through the same shared steps for every act: the opinion table [Sum:OpinionChange]
         // (NpcDisposition.Change), DP mood, and ContextualResponses.Win / Lose / Escalate ([Sum:MakeUp], [Sum:FailCost],
         // [Sum:EscalateChance]).
+        internal static float Odds(SocialContext c, string act, float chance, ContextualResponses.Ev e)
+        {
+            return Web.Sum("ActOdds", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Chance", chance } }, e, ConversationModeMain.CurTone(), act);
+        }
+
         public static bool Try(SocialContext c, string act, string detail, float chance, float roll, ContextualResponses.Ev e, out float odds)
         {
             // v0.51.2 TONE RULE (user): the tone the player speaks in always counts ([Sum:ToneFit] inside [Sum:ActOdds]).
-            odds = Web.Sum("ActOdds", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Chance", chance } }, e, ConversationModeMain.CurTone(), act);
+            odds = Odds(c, act, chance, e);
             bool ok = roll < odds;
+            try { LongMemory.NoteDecision(c, ok); } catch { }   // v0.74.0 system 7 (moment C): the reply may recall a key memory
             Debug.Log(string.Format("[ConversationMode] Act {0}{1}: chance {2:0.00} roll {3:0.00} -> {4}.", act,
                 string.IsNullOrEmpty(detail) ? "" : " (" + detail + ")", odds, roll, ok ? "worked" : "failed"));
             return ok;
@@ -252,6 +212,34 @@ namespace ConversationMode
             }
         }
 
+        // v0.67.22: one seeded roll per NPC, day, salt and occurrence. Replaces UnityEngine.Random for outcomes (hits, dodges,
+        // fines, remarks, noticing) so loading a save and repeating the same act gives the same result (no reload fishing).
+        // The occurrence counters are memory only, cleared on load / new game (GameMemory.ResetAll) and at a new day.
+        static int rollDay = -1;
+        static readonly Dictionary<string, int> rollCount = new Dictionary<string, int>();
+        internal static void ResetRolls() { rollCount.Clear(); rollDay = -1; }
+
+        internal static float Roll(SocialContext c, string salt)
+        {
+            string k = c != null && c.Npc != null ? c.Npc.Key : null;
+            if (k == null) return UnityEngine.Random.value;
+            int day = Social.Today();
+            if (day != rollDay) { rollCount.Clear(); rollDay = day; }
+            string ck = k + "|" + salt;
+            int n;
+            rollCount.TryGetValue(ck, out n);
+            rollCount[ck] = n + 1;
+            uint sh = 2166136261;
+            unchecked { foreach (char ch in salt) { sh ^= ch; sh *= 16777619; } }
+            return Seeded(k, day * 4096 + (n & 4095), (int)(sh & 0x7fffffff));
+        }
+
+        // lo .. hi-1
+        internal static int RollRange(SocialContext c, string salt, int lo, int hi)
+        {
+            return hi <= lo ? lo : Mathf.Clamp(lo + (int)(Roll(c, salt) * (hi - lo)), lo, hi - 1);
+        }
+
         internal static PlayerEntity Player { get { return GameManager.Instance.PlayerEntity; } }
         internal static int Skill(DFCareer.Skills s) { return Player.Skills.GetLiveSkillValue(s); }
 
@@ -259,26 +247,6 @@ namespace ConversationMode
         {
             int mood;
             try { return ConversationModeMain.Disposition(out mood); } catch { return 0; }
-        }
-
-        // ---------------- Persuade ----------------
-        public class PersuadeGame
-        {
-            public SocialContext C;
-            public int Round, Score;
-            public int[] Used = new int[4];
-        }
-        static PersuadeGame game;
-        public static PersuadeGame Game { get { return game; } }
-
-        public static void BeginPersuade(SocialContext c) { game = new PersuadeGame { C = c }; Version++; }
-        public static void EndGame() { if (game != null) { game = null; Version++; } }
-
-        // The conversation ended in the middle of a persuasion: the rounds played still count.
-        public static void TalkEnd()
-        {
-            if (game == null) return;
-            try { FinishPersuade(); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Persuade end failed: " + e.Message); game = null; }
         }
 
         // Vanilla's tone tables per social group (commoners, merchants, scholars, nobility, underworld).
@@ -335,48 +303,6 @@ namespace ConversationMode
             return Mathf.Clamp(chance, 0.05f, 0.90f);
         }
 
-        static readonly DFCareer.Skills[] ApproachSkill = { DFCareer.Skills.Etiquette, DFCareer.Skills.Streetwise, DFCareer.Skills.Streetwise, DFCareer.Skills.Etiquette };
-
-        // One round: "Crit", "Success" or "Fail".
-        public static string PersuadeRound(int ap)
-        {
-            if (game == null) return "Fail";
-            SocialContext c = game.C;
-            if (game.Round == 0) Use(persuadeDay, c.Npc.Key);
-            float chance = PersuadeChance(c, ap, game.Used[ap]);
-            float roll = Seeded(c.Npc.Key, Social.Today() * 16 + game.Round, 100 + ap * 10 + game.Used[ap]);
-            string result = roll < chance * 0.25f && Pref(c, ap) >= 0f ? "Crit" : roll < chance ? "Success" : "Fail";
-            game.Score += result == "Crit" ? 2 : result == "Success" ? 1 : -1;
-            game.Used[ap]++;
-            game.Round++;
-            try { Player.TallySkill(ApproachSkill[ap], 1); } catch { }
-            DpMood.React(result == "Fail" ? "Los" : "Win", "persuade " + Approaches[ap]);
-            Debug.Log(string.Format("[ConversationMode] Persuade round {0}: {1} chance {2:0.00} roll {3:0.00} pref {4:+0.0;-0.0} -> {5} (score {6}).",
-                game.Round, Approaches[ap], chance, roll, Pref(c, ap), result, game.Score));
-            return result;
-        }
-
-        // Ends the game; returns "Won", "Lost" or "Even" (null when no round was played).
-        public static string FinishPersuade()
-        {
-            PersuadeGame g = game;
-            EndGame();
-            if (g == null || g.Round == 0) return null;
-            SocialContext c = g.C;
-            NpcDisposition.Change(c, "Persuade", 1, "persuade (score " + g.Score + ")",
-                new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Score", g.Score } });
-            string result = g.Score > 0 ? "Won" : g.Score < 0 ? "Lost" : "Even";
-            if (g.Score > 0)
-            {
-                Open(c);
-                SetBonus(c, g.Score >= 3 ? 2 : 1);
-            }
-            else if (g.Score <= -2)
-                SetBonus(c, -1);
-            Debug.Log("[ConversationMode] Persuade over: score " + g.Score + ", " + result + ".");
-            return result;
-        }
-
         // ---------------- Bribe ----------------
         internal static float Greed(SocialContext c)
         {
@@ -426,20 +352,6 @@ namespace ConversationMode
         internal static bool BribeOffends(SocialContext c, float greed, float roll)
         {
             return Web.Sum("BribeOffended", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Greed", greed }, { "Roll", roll } }, null, ConversationModeMain.CurTone()) >= 1f;
-        }
-
-        public static List<int> BribeOffers(SocialContext c)
-        {
-            var r = new List<int>();
-            int gold = 0;
-            try { gold = Player.GoldPieces; } catch { }
-            int price = Price(c);
-            foreach (float f in new[] { 0.5f, 1f, 2f })
-            {
-                int a = Mathf.Max(5, Mathf.RoundToInt(price * f / 5f) * 5);
-                if (a <= gold && !r.Contains(a)) r.Add(a);
-            }
-            return r;
         }
 
         // "Accept", "Refuse" or "Offended".
@@ -562,113 +474,9 @@ namespace ConversationMode
 
     public partial class ConversationModeMain
     {
-        static readonly string[] PersuadeFallbackOpen = { "You strike me as someone worth knowing.", "Here's one you'll like.", "You'd do well to hear me out.", "I've done things worth hearing about." };
         static readonly List<string> NoTexts = new List<string>();
         static readonly List<Action> NoActions = new List<Action>();
 
         void Busy(ConversationLayout lay) { lay.BeginChoices("", NoTexts, NoActions); }
-
-        // ---------------- Persuade ----------------
-        internal void StartPersuade()
-        {
-            ConversationLayout lay = CurrentLayout();
-            SocialContext c = Social.Current;
-            if (lay == null || c == null || !SocialActs.CanPersuade()) return;
-            SocialActs.BeginPersuade(c);
-            PersuadeChoices();
-        }
-
-        void PersuadeChoices()
-        {
-            ConversationLayout lay = CurrentLayout();
-            SocialActs.PersuadeGame g = SocialActs.Game;
-            if (lay == null || g == null) { SocialActs.EndGame(); return; }
-            var texts = new List<string>();
-            var acts = new List<Action>();
-            for (int i = 0; i < SocialActs.Approaches.Length; i++)
-            {
-                int ap = i;
-                texts.Add(SocialActs.Approaches[i]);
-                acts.Add(() => PersuadeRound(ap));
-            }
-            texts.Add(g.Round == 0 ? "Never mind." : "That's enough for now.");
-            acts.Add(PersuadeFinish);
-            lay.BeginChoices("Round " + (g.Round + 1) + " of " + SocialActs.Rounds, texts, acts);
-        }
-
-        void PersuadeRound(int ap)
-        {
-            ConversationLayout lay = CurrentLayout();
-            SocialActs.PersuadeGame g = SocialActs.Game;
-            if (lay == null || g == null) { SocialActs.EndGame(); return; }
-            Busy(lay);
-            string name = SocialActs.Approaches[ap];
-            lay.AddPlayerLine(SocialActs.Line(g.C, "Persuade:" + name + ":Open") ?? PersuadeFallbackOpen[ap]);
-            string result = SocialActs.PersuadeRound(ap);
-            string answer = SocialActs.Line(g.C, "Persuade:" + name + ":" + result);
-            if (answer == null && result == "Crit") answer = SocialActs.Line(g.C, "Persuade:" + name + ":Success");
-            if (answer == null) answer = result == "Fail" ? "Hm. No." : "Hm. Go on.";
-            Action next = g.Round < SocialActs.Rounds ? (Action)PersuadeChoices : PersuadeFinish;
-            SayLines(new List<string> { answer }, next, true);
-        }
-
-        void PersuadeFinish()
-        {
-            ConversationLayout lay = CurrentLayout();
-            SocialActs.PersuadeGame g = SocialActs.Game;
-            SocialContext c = g != null ? g.C : null;
-            string result = SocialActs.FinishPersuade();
-            if (lay != null) lay.EndOffer();
-            if (result == null || c == null) return;
-            string closing = SocialActs.Line(c, "Persuade:Result:" + result);
-            if (!string.IsNullOrEmpty(closing)) SayLines(new List<string> { closing }, null);
-        }
-
-        // ---------------- Bribe ----------------
-        internal void StartBribe()
-        {
-            ConversationLayout lay = CurrentLayout();
-            SocialContext c = Social.Current;
-            if (lay == null || c == null || !SocialActs.CanBribe()) return;
-            var texts = new List<string>();
-            var acts = new List<Action>();
-            foreach (int amount in SocialActs.BribeOffers(c))
-            {
-                int a = amount;
-                texts.Add(a + " gold");
-                acts.Add(() => BribeOffer(c, a));
-            }
-            texts.Add("Never mind.");
-            acts.Add(() => { ConversationLayout l = CurrentLayout(); if (l != null) l.EndOffer(); });
-            lay.BeginChoices("", texts, acts);
-        }
-
-        void BribeOffer(SocialContext c, int amount)
-        {
-            ConversationLayout lay = CurrentLayout();
-            if (lay == null || c != Social.Current) { if (lay != null) lay.EndOffer(); return; }
-            Busy(lay);
-            lay.AddPlayerLine(SocialActs.Line(c, "Bribe:Offer") ?? "Perhaps a little coin would help.");
-            string kind = SocialActs.Bribe(c, amount);
-            if (kind == "Generous") kind = "Accept";
-            if (kind == "Insulted") kind = "Refuse";
-            string answer = SocialActs.Line(c, "Bribe:" + kind) ?? (kind == "Accept" ? "Well, now." : "Keep your coin.");
-            SayLines(new List<string> { answer }, () => { ConversationLayout l = CurrentLayout(); if (l != null) l.EndOffer(); }, true);
-        }
-
-        // ---------------- Intimidate ----------------
-        internal void StartIntimidate()
-        {
-            ConversationLayout lay = CurrentLayout();
-            SocialContext c = Social.Current;
-            if (lay == null || c == null || !SocialActs.CanIntimidate()) return;
-            Busy(lay);
-            lay.AddPlayerLine(SocialActs.Line(c, "Intimidate:Open") ?? "Talk. Or you'll wish you had.");
-            string kind = SocialActs.Intimidate(c);
-            string answer = SocialActs.Line(c, "Intimidate:" + kind);
-            if (answer == null && kind == "Brave") answer = SocialActs.Line(c, "Intimidate:Fail");
-            if (answer == null) answer = kind == "Success" ? "Fine. What do you want to know?" : "You don't scare me.";
-            SayLines(new List<string> { answer }, () => { ConversationLayout l = CurrentLayout(); if (l != null) l.EndOffer(); }, true);
-        }
     }
 }

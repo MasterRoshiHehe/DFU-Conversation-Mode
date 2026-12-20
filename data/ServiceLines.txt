@@ -8802,23 +8802,8 @@ tell me what this item is.
 name the powers of an item for me.
 study an item for me.
 
-[Service:Donate:Polite]
-accept a donation?
-take a donation for the temple?
-let me make an offering?
-take some coin for your cause?
 
-[Service:Donate:Normal]
-accept a donation?
-take a donation for the temple?
-let me make an offering?
-take some coin for your cause?
 
-[Service:Donate:Blunt]
-accept a donation.
-take a donation for the temple.
-let me make an offering.
-take some coin for your cause.
 
 [Service:CureDisease:Polite]
 cure my disease?
@@ -9495,3 +9480,34 @@ Your purse is too light, friend.
 Ah, not enough coin. This one is sorry.
 Too little gold, friend. Come back when your purse is fuller.
 This one would help, but the coin is short.
+
+# v0.68.14 temple donation, player side (Conversation Writer 2)
+[Service:Donate:Polite]
+accept a donation of...
+let me make an offering of...
+
+[Service:Donate:Amount:Polite]
+%gold?
+
+[Service:Donate:Own:Polite]
+...let me think...
+
+[Service:Donate:Normal]
+take a donation of...
+let me make an offering of...
+
+[Service:Donate:Amount:Normal]
+%gold?
+
+[Service:Donate:Own:Normal]
+...let's see...
+
+[Service:Donate:Blunt]
+take...
+let me make an offering of...
+
+[Service:Donate:Amount:Blunt]
+%gold.
+
+[Service:Donate:Own:Blunt]
+...hmm...

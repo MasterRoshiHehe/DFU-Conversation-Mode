@@ -74,7 +74,7 @@ namespace ConversationMode
 
         static bool NotUpper(Texture tex)
         {
-            string n = tex != null ? tex.name : null;
+            string n = ConversationModeMain.PortraitName(tex);
             if (string.IsNullOrEmpty(n) || n.IndexOf('_') < 0 || tex.width <= 8 || tex.height <= 8) return true;
             bool low = n.IndexOf("_Low", StringComparison.Ordinal) >= 0;
             return ExpectLowerPicture ? !low : low;
@@ -255,12 +255,10 @@ namespace ConversationMode
         // transparents and before the camera's image effects.
         static GameObject screenGo, depthGo;
         static MeshRenderer screenMr, depthMr;
-        // v0.59.3: vignette and switch-fade quads ride on the composite's mesh (see Vignette.cs).
-        static GameObject vigGo, snapGo;
-        static MeshRenderer vigMr, snapMr;
-        static Material vigMat, snapMat;
-        static Mesh vigMesh;
-        static readonly Vector3[] vigVerts = new Vector3[4];
+        // v0.59.3: the switch-fade quad rides on the composite's mesh.
+        static GameObject snapGo;
+        static MeshRenderer snapMr;
+        static Material snapMat;
         static RenderTexture snapRt;
         static float snapAlpha, snapFadeTime = 0.25f;
         static int snapTickFrame = -1;
@@ -308,49 +306,9 @@ namespace ConversationMode
         {
             if (!on || screenGo == null || screenMesh == null || compositeShader == null)
             {
-                if (vigMr != null) vigMr.enabled = false;
                 if (snapMr != null) snapMr.enabled = false;
                 return;
             }
-            float va = Vignette.Alpha;
-            vigMr = ScreenLayer(ref vigGo, ref vigMat, "ConversationMode Vignette", 3999);
-            // v0.59.6 (user: it lagged behind the camera): the composite keeps the corners of the view the portrait was
-            // rendered with (so the portrait stays on the NPC); the vignette belongs to the screen, so it gets its
-            // own quad from the camera's matrices of THIS frame.
-            Camera cam = MainCam();
-            if (va > 0.001f && cam != null)
-            {
-                if (vigMesh == null)
-                {
-                    vigMesh = new Mesh();
-                    vigMesh.MarkDynamic();
-                    vigMesh.vertices = vigVerts;
-                    vigMesh.uv = new[] { new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, 0), new Vector2(1, 0) };
-                    vigMesh.triangles = new[] { 0, 1, 2, 2, 1, 3 };
-                    vigMesh.colors = new[] { Color.white, Color.white, Color.white, Color.white };
-                }
-                Matrix4x4 inv = (cam.projectionMatrix * cam.worldToCameraMatrix).inverse;
-                Vector3 eye = cam.transform.position;
-                Vector3 fwd = cam.worldToCameraMatrix.inverse.MultiplyVector(Vector3.back).normalized;
-                float dd = cam.nearClipPlane * 2.5f;   // a hair behind the composite (2x near), so it stays under it
-                Vector2[] cn = { new Vector2(-1, 1), new Vector2(1, 1), new Vector2(-1, -1), new Vector2(1, -1) };
-                for (int i = 0; i < 4; i++)
-                {
-                    Vector3 far = inv.MultiplyPoint(new Vector3(cn[i].x, cn[i].y, 1f));
-                    Vector3 near = inv.MultiplyPoint(new Vector3(cn[i].x, cn[i].y, -1f));
-                    Vector3 dir = (far - near).normalized;
-                    vigVerts[i] = eye + dir * (dd / Mathf.Max(1e-4f, Vector3.Dot(dir, fwd)));
-                }
-                vigMesh.vertices = vigVerts;
-                vigMesh.RecalculateBounds();
-                vigGo.GetComponent<MeshFilter>().sharedMesh = vigMesh;
-                vigMat.mainTexture = Vignette.Texture;
-                vigMat.color = new Color(1f, 1f, 1f, va);
-                vigMr.enabled = true;
-                Vignette.LogDrawn(vigGo.layer, vigMat.renderQueue);
-            }
-            else vigMr.enabled = false;
-
             if (snapTickFrame != Time.frameCount)
             {
                 snapTickFrame = Time.frameCount;
@@ -366,6 +324,7 @@ namespace ConversationMode
             }
             else snapMr.enabled = false;
         }
+        static readonly Vector2[] NdcCorners = { new Vector2(-1, 1), new Vector2(1, 1), new Vector2(-1, -1), new Vector2(1, -1) };
         static Material depthMat;
         static Mesh screenMesh;
         static readonly Vector3[] screenVerts = new Vector3[4];
@@ -417,7 +376,7 @@ namespace ConversationMode
             // spots): the quad then leaned back ~18 deg and the picture was keystoned (bottom bigger, top squeezed).
             Matrix4x4 view = portraitCam != null ? portraitCam.worldToCameraMatrix : main.worldToCameraMatrix;
             Vector3 fwd = view.inverse.MultiplyVector(Vector3.back).normalized;   // camera space looks down -z
-            Vector2[] ndc = { new Vector2(-1, 1), new Vector2(1, 1), new Vector2(-1, -1), new Vector2(1, -1) };
+            Vector2[] ndc = NdcCorners;   // v0.60.9: no array per frame
             for (int i = 0; i < 4; i++)
             {
                 Vector3 far = inv.MultiplyPoint(new Vector3(ndc[i].x, ndc[i].y, 1f));
@@ -503,9 +462,8 @@ namespace ConversationMode
                 if (depthGo != null) UnityEngine.Object.Destroy(depthGo);
                 if (screenMesh != null) UnityEngine.Object.Destroy(screenMesh);
                 screenGo = depthGo = null; screenMr = depthMr = null; screenMesh = null;
-                if (vigGo != null) UnityEngine.Object.Destroy(vigGo);
                 if (snapGo != null) UnityEngine.Object.Destroy(snapGo);
-                vigGo = snapGo = null; vigMr = snapMr = null; snapAlpha = 0f;
+                snapGo = null; snapMr = null; snapAlpha = 0f;
                 if (compositeMat != null) UnityEngine.Object.Destroy(compositeMat);
                 if (depthMat != null) UnityEngine.Object.Destroy(depthMat);
                 compositeMat = depthMat = null;
@@ -858,22 +816,19 @@ namespace ConversationMode
                     SwapMaterials(false);
                     portraitCam.clearFlags = CameraClearFlags.Depth;
                 }
-                bool world = Shadows && BeginWorldShadows(main);
-                // Lights past the per-pixel limit fall back to per-vertex lighting, which on a 4-vertex quad as big
-                // as the portrait smears the light (fine on the small sprite). Light the portrait per pixel only.
-                // v0.21.1 (player reports: portraits from very dark to very bright in the same room, worst in temples
-                // with many candles): with more lights than the per-pixel limit, Unity's forward path hands the rest
-                // to per-vertex lights and spherical harmonics. On a quad as big as the portrait, four corner
-                // vertices near a candle blow out one side while the rest goes flat, and SH lights the whole quad
-                // without falloff. The sprite (deferred) gets every light per pixel, so the portrait now does too:
-                // the pixel light limit is lifted and every light in range is made per-pixel for this one render.
+                // v0.60.9 (audit): one try/finally from the world-shadow setup to the restore, so a throw part-way never
+                // leaves the world hidden or lights forced per-pixel.
+                bool world = false;
                 int pixelLights = QualitySettings.pixelLightCount;
-                if (pixelLights < MaxPixelLights)
-                    QualitySettings.pixelLightCount = MaxPixelLights;
-                ForceLightsPerPixel(main, pixelLights, true);
-                if (world) CullShadowCasters();
                 try
                 {
+                    world = Shadows && BeginWorldShadows(main);
+                    // Lights past the per-pixel limit fall back to per-vertex lighting (smeared on a big quad); every
+                    // light in range is made per-pixel for this one render (v0.21.1).
+                    if (pixelLights < MaxPixelLights)
+                        QualitySettings.pixelLightCount = MaxPixelLights;
+                    ForceLightsPerPixel(main, pixelLights, true);
+                    if (world) CullShadowCasters();
                     portraitCam.Render();
                 }
                 finally
@@ -881,8 +836,8 @@ namespace ConversationMode
                     RestoreLights();
                     if (QualitySettings.pixelLightCount != pixelLights)
                         QualitySettings.pixelLightCount = pixelLights;
-                    if (world)
-                        EndWorldShadows();
+                    if (world || Shadows)
+                        EndWorldShadows();   // also after a throw inside BeginWorldShadows
                 }
                 portraitCam.clearFlags = CameraClearFlags.SolidColor;
                 SaveBase();
@@ -1184,7 +1139,7 @@ namespace ConversationMode
             shadowRank.Clear();
             if (Time.realtimeSinceStartup - lightsScanAt > 1f)
             {
-                allLights = UnityEngine.Object.FindObjectsOfType<Light>();
+                allLights = SceneCache.Lights();   // v0.77.0: built after transitions, not here
                 lightsScanAt = Time.realtimeSinceStartup;
             }
             int reach = 0, auto = 0, vertex = 0, shadowed = 0;
@@ -1502,7 +1457,6 @@ namespace ConversationMode
             // v0.59.6 (user: the vignette sat in front of the portrait): the portrait camera also draws main's layers,
             // so the vignette and the switch-fade quads must be off while the portrait is rendered (main's pre-cull
             // turns them back on).
-            if (vigMr != null) vigMr.enabled = false;
             if (snapMr != null) snapMr.enabled = false;
             bool posed = owner != null && owner.PushLevelPose(main);
             try

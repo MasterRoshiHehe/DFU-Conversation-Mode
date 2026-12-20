@@ -20,7 +20,7 @@ I'm %npc, and I'm a little upset.
 %npc. That's all.
 It's %npc. You scared me a bit.
 %npc. Why are you frowning?
-I'm %npc. Can we start again?
+I'm %npc. Can we start over on a better foot?
 %npc. I'd hoped for a nicer meeting.
 My name's %npc. Please stop glaring.
 %npc. There. Happy?
@@ -57,7 +57,7 @@ My name's %npc, and you're wonderful.
 %npc! Will you remember it?
 It's %npc! Friends call me that. So you can too.
 I'm %npc! I feel like I know you already.
-%npc! Say it again, I like how it sounds.
+%npc! I like how it sounds when I say it.
 Oh! %npc. I'm so happy to meet you.
 %npc. And I hope you'll visit again.
 I'm %npc, your new friend.
@@ -611,7 +611,7 @@ You first. No? %npc, then.
 Depends who's asking. %npc.
 %npc. That's all you're getting.
 Call me %npc. Or don't call me.
-%npc. Ask again and it costs you.
+%npc. That one's free. The next costs you.
 Names get people hanged. %npc.
 %npc. Keep it quiet.
 %npc. Satisfied, snoop?
@@ -1193,9 +1193,9 @@ Beauty is everywhere. %target know it too.
 
 [About:Who:Angry:Arch:Ruler]
 You may address me as %npc. Carefully.
-%npc. You should already know that.
+%npc. A name you'd do well to remember.
 I am %npc. Mind your tone.
-I am %npc. You should know that already.
+I am %npc. Most people know it without asking.
 %npc. Address me properly.
 You do not know? %npc. Remember it.
 %npc. And you are no one.
@@ -1623,7 +1623,7 @@ I'm %npc. Charmed.
 %npc. Remember it.
 %npc. Lovely to meet you.
 I'm %npc. You have nice eyes.
-%npc. Say it again.
+%npc. Try saying it yourself.
 %npc. Mm, hello.
 It's %npc.
 %npc, love.
@@ -1632,13 +1632,13 @@ I'm %npc. A pleasure.
 %npc. Isn't it pretty?
 
 [About:Who:Happy:Arch:Lover]
-%npc, darling. Say it again, I like your voice.
+%npc, darling. Say it back, I'd like to hear your voice.
 I'm %npc. Yours, if you're lucky.
 %npc. Remember it fondly.
 %npc, darling. Whisper it.
 I'm %npc, and I'm yours to know.
 %npc! Oh, I like you.
-%npc. Say it like that again.
+%npc. Now you say it. Softly.
 It's %npc, sweet thing.
 %npc. Remember it in your dreams.
 I'm %npc, and you're adorable.
@@ -2517,7 +2517,7 @@ Why would you ask that? I'm nobody.
 I'm not in anything! Please stop.
 No! I mean, no.
 I don't know what you're talking about.
-Please don't ask that again.
+Please don't ask me that.
 I'm just me. Nothing else.
 That's a strange question. I'm leaving it.
 I'm not hiding anything!
@@ -3060,7 +3060,7 @@ My order is my honour.
 I serve, and I'm proud. Step back.
 My oath is iron.
 Respect the order, stranger.
-I serve. I'll not explain twice.
+I serve. That is all you need.
 
 [About:Guild:Proud:Neutral:Arch:Hero]
 I'm sworn to my order. Proudly.
@@ -3341,7 +3341,7 @@ That's mine to keep. Anything else?
 Ask me something else, friend.
 Honour keeps that one. Another?
 Not that. Go on.
-I'll pass. Ask again.
+I'll pass. Ask another day.
 Leave that. What else?
 That stays with me. Next?
 Not today. Anything else?
@@ -4456,7 +4456,7 @@ I govern alone.
 No guild. Satisfied?
 My rank needs no banner.
 I am my own institution.
-No guild. Do not ask again.
+No guild. Leave it there.
 I owe no guild.
 
 [About:Guild:Neutral:Neutral:Arch:Ruler]

@@ -238,13 +238,34 @@ namespace ConversationMode
             catch { return null; }
         }
 
-        static NpcArch Pick(TalkManager tm, string key)
+        // v0.76.0 (witness reactions): the archetype of a static NPC from its record key, without a conversation.
+        public static NpcArch For(StaticNPC sn, string key)
+        {
+            if (!Enabled || sn == null || key == null) return null;
+            NpcArch a;
+            if (cache.TryGetValue(key, out a)) return a;
+            try { a = Pick(sn, null, key); }
+            catch (Exception e) { Debug.LogWarning("[ConversationMode] Archetype pick failed: " + e.Message); a = null; }
+            if (a != null) cache[key] = a;
+            return a;
+        }
+
+        static string StaticRaceKey(StaticNPC sn)
+        {
+            try { string r = AboutTalk.RaceFromNameBank((int)sn.Data.nameBank) ?? sn.Data.race.ToString(); return r != null ? r.Replace(" ", "") : null; }
+            catch { return null; }
+        }
+
+        static NpcArch Pick(TalkManager tm, string key) { return Pick(tm != null && tm.CurrentNPCType == TalkManager.NPCType.Static ? tm.StaticNPC : null, tm, key); }
+
+        // v0.76.0: also for a static NPC nobody is talking to (witness reactions); tm may be null.
+        static NpcArch Pick(StaticNPC sn, TalkManager tm, string key)
         {
             var layers = new List<string>();
             int sg = -1;
-            if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null)
+            if (sn != null)
             {
-                int id = tm.StaticNPC.Data.factionID;
+                int id = sn.Data.factionID;
                 var chain = new List<FactionFile.FactionData>();
                 for (int guard = 0; id != 0 && guard < 32; guard++)
                 {
@@ -270,8 +291,18 @@ namespace ConversationMode
                 }
             }
             if (sg >= 0 && Enum.IsDefined(typeof(FactionFile.SocialGroups), sg)) layers.Insert(0, "Social:" + Enum.GetName(typeof(FactionFile.SocialGroups), sg));
-            string race = RaceKey(tm);
+            string race = sn != null && !Web.Testing ? StaticRaceKey(sn) : RaceKey(tm);
             if (race != null) layers.Add("Race:" + race);
+            // v0.65.0 age tag: [Weights:Age:<stage>] (older lean Sage/Ruler/Caregiver, younger Innocent/Explorer/Jester)
+            try
+            {
+                if (sn != null && ConversationModeMain.Instance != null)
+                {
+                    string ag = NpcAge.StageFromTags(ConversationModeMain.Instance.NpcTagsFor(sn));
+                    if (ag != "Adult") layers.Add("Age:" + ag);
+                }
+            }
+            catch { }
 
             float[] w = new float[Count];
             for (int i = 0; i < Count; i++) w[i] = 1f;

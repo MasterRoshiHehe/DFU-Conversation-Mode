@@ -327,7 +327,7 @@ Odd jobs. Nothing worth remembering.
 I'm a courier. Of sorts.
 [About:Role:Neutral:DarkBrotherHood]
 I do what I am asked. Quietly.
-That is not a question you should ask again.
+That is not a question you should ask.
 [About:Role:Neutral:Witches]
 I tend old ways and older cures. Why do you ask?
 Herbs, charms, and the occasional favour.
@@ -554,7 +554,7 @@ Ha! A guild? You do tell a good joke.
 There is no such guild. Ask no more.
 You have not asked this question. We have not spoken.
 [About:Guild:Secretive:Angry:DarkBrotherHood]
-Ask again, and you will not ask a third time.
+Ask that once more, and it will be your last question.
 [About:Guild:Secretive:Neutral:Witches]
 I am a healer. Of a sort.
 Herbs are my trade. And my secret.
@@ -623,7 +623,7 @@ Nord, friend! Born under the northern sky!
 [About:Race:DarkElf:Angry]
 A Dunmer. Are you blind?
 Dark Elf. Take a good look.
-Dunmer. Do not make me say it twice.
+Dunmer. Is that not obvious?
 [About:Race:DarkElf:Neutral]
 I am a Dunmer, from Morrowind.
 Dark Elf, as you see. Ash and fire made me.
@@ -1238,7 +1238,7 @@ Name's %npc. Don't wear it out.
 %npc. Why do you care?
 
 [About:Who:Angry:Tone:Blunt]
-Ask like that again and you'll get nothing. %npc.
+Asking like that gets you very little. %npc.
 Barking at me? Fine. %npc.
 %npc, and mind your tone.
 Rude question, short answer. %npc.
@@ -1654,3 +1654,1445 @@ The %target? Plenty of good among them. Plenty of mischief too.
 
 [About:Opinion:Happy:Race:Ohmes]
 The %target? Delightful company, this one believes!
+
+# ===== AGE (CM 0.65.0): answers to "how old are you". [About:Age:<Number|Vague|Refuse|Lie|Tease>(:<Mood>)] =====
+# %age = bare number (race-scaled; for Lie the fake younger number). Plain lines fit any race. Speech only. Refuse deflects (Second chances apply).
+# Variants sit on the moodless reveal keys: Tone, Arch, Race (Khajiit 'this one', never Ohmes), Social, guild groups, Gender, Rep, RedLantern, PlayerRace; Children: Number only.
+[About:Question:Age:Polite]
+If it isn't too forward, may I ask your age?
+Might I ask how old you are?
+Would you mind telling me your age?
+
+[About:Question:Age:Normal]
+How old are you?
+Mind if I ask how old you are?
+So how old are you?
+
+[About:Question:Age:Blunt]
+How old are you?
+What's your age?
+How old, then?
+
+[About:Age:Number]
+I'm %age.
+%age years, give or take.
+%age, as it happens.
+I've seen %age years.
+%age. Why do you ask?
+
+[About:Age:Number:Angry]
+%age. Happy now?
+I'm %age. Not that it's your business.
+%age years. Now drop it.
+%age. Why do you care?
+%age. There. Satisfied?
+
+[About:Age:Number:Neutral]
+I'm %age.
+%age years, give or take.
+%age, as it happens.
+I've seen %age years.
+%age. Why do you ask?
+
+[About:Age:Number:Happy]
+I'm %age! Doesn't show, does it?
+%age years, and every one of them earned.
+%age, would you believe it?
+Ha, I'm %age. Feels like less.
+%age. And still going strong.
+
+[About:Age:Number:Tone:Polite]
+Since you ask so kindly, I'm %age.
+Kindly asked. %age years.
+%age, and thank you for asking so politely.
+You're very courteous. I'm %age.
+
+[About:Age:Number:Tone:Normal]
+%age.
+I'm %age.
+%age years.
+%age, if you must know.
+
+[About:Age:Number:Tone:Blunt]
+Blunt, aren't you? %age.
+%age. You could've asked nicer.
+%age. Manners, next time.
+Straight out? Fine. %age.
+
+[About:Age:Vague]
+Old enough.
+Older than I look.
+Not old, not young.
+Old enough to know better.
+More years than I like to count.
+
+[About:Age:Vague:Angry]
+Old enough.
+Old enough to know better than to answer that.
+Older than your patience, clearly.
+Too old for this question.
+Old enough. Leave it.
+
+[About:Age:Vague:Neutral]
+Old enough.
+Older than I look.
+Not old, not young.
+Old enough to know better.
+More years than I like to count.
+
+[About:Age:Vague:Happy]
+Old enough to know better, young enough not to care!
+Older than I look, I hope.
+Ha! Old enough to enjoy myself.
+Younger than you'd guess, I'd like to think.
+Somewhere between young and wise.
+
+[About:Age:Vague:Tone:Polite]
+You ask so nicely, but let's say old enough.
+Politely asked, and politely dodged: old enough.
+Kind of you to ask. Older than I look.
+Let's just say I've a few years behind me.
+
+[About:Age:Vague:Tone:Normal]
+Old enough.
+Older than I look.
+Not old, not young.
+Enough years.
+
+[About:Age:Vague:Tone:Blunt]
+Asked like that? Old enough.
+Old enough to dislike that tone.
+Old enough. Next question.
+Older than your manners.
+
+[About:Age:Refuse]
+I'd rather not say.
+That's a personal question.
+I keep that to myself.
+Let's not talk about that.
+Some things stay private.
+
+[About:Age:Refuse:Angry]
+That's none of your business.
+I'm not answering that.
+Ask someone else something else.
+That's a rude thing to ask.
+No.
+
+[About:Age:Refuse:Neutral]
+I'd rather not say.
+That's a personal question.
+I keep that to myself.
+Let's not talk about that.
+Some things stay private.
+
+[About:Age:Refuse:Happy]
+Oh, I never tell.
+Ha, I'll keep that one to myself.
+Now that would be telling.
+Some secrets I keep, friend.
+Nice try. I'm not saying.
+
+[About:Age:Refuse:Tone:Polite]
+You're very polite, but I'd rather not say.
+Courteously asked, but no.
+I appreciate the manners, but that stays private.
+Kindly asked. Still, no.
+
+[About:Age:Refuse:Tone:Normal]
+I'd rather not say.
+That's private.
+Let's skip that one.
+No, thanks.
+
+[About:Age:Refuse:Tone:Blunt]
+Not asked like that, no.
+Mind your tongue. No.
+You can ask nicer. Still no.
+No. And watch your tone.
+
+[About:Age:Lie]
+I'm %age. Truly.
+%age, as it happens. Really.
+Oh, %age. Just %age.
+%age, more or less. Less, really.
+%age. Why, do I look older?
+
+[About:Age:Lie:Angry]
+%age. Obviously.
+I'm %age. Clearly.
+%age, and that's that.
+%age. Don't look at me like that.
+%age. Anything else?
+
+[About:Age:Lie:Neutral]
+I'm %age. Truly.
+%age, as it happens. Really.
+Oh, %age. Just %age.
+%age, more or less. Less, really.
+%age. Why, do I look older?
+
+[About:Age:Lie:Happy]
+Only %age! Can you believe it?
+%age, and not a day more!
+I'm %age. Young, isn't it?
+Just %age! Ha!
+%age. I wear it well, don't I?
+
+[About:Age:Lie:Tone:Polite]
+How sweet of you to ask. I'm %age.
+Oh, only %age, since you ask so nicely.
+%age, and thank you for asking kindly.
+I'm %age. What a polite question.
+
+[About:Age:Lie:Tone:Normal]
+%age.
+I'm %age. Really.
+Oh, %age.
+%age, more or less.
+
+[About:Age:Lie:Tone:Blunt]
+%age. Happy?
+%age. Don't stare.
+%age. And mind your tone.
+I'm %age. Obviously.
+
+[About:Age:Tease]
+Guess.
+Older than some, younger than others.
+Wouldn't you like to know?
+Old enough to keep secrets.
+How old do I look?
+
+[About:Age:Tease:Angry]
+Old enough to ignore that question.
+Guess, if you're so curious.
+Older than you, younger than your manners.
+Ask me again in a hundred years.
+Wouldn't you like to know.
+
+[About:Age:Tease:Neutral]
+Guess.
+Older than some, younger than others.
+Wouldn't you like to know?
+Old enough to keep secrets.
+How old do I look?
+
+[About:Age:Tease:Happy]
+Ha! Guess! Go on!
+Younger than you think, older than I act!
+Old enough to be trouble.
+Ha, what's your guess?
+Wouldn't you love to know?
+
+[About:Age:Tease:Tone:Polite]
+So polite! Guess, then.
+Such manners. I'll let you guess.
+Kindly asked. Have a guess.
+Since you're so nice: guess.
+
+[About:Age:Tease:Tone:Normal]
+Guess.
+How old do I look?
+Wouldn't you like to know?
+Have a guess.
+
+[About:Age:Tease:Tone:Blunt]
+Ask nicer and I might tell you. Guess.
+Blunt! Guess, then.
+Rude. Guess.
+Try asking nicely. Or guess.
+
+[About:Age:Number:Arch:Innocent]
+I'm %age! Is that old?
+%age. I think that's a nice age.
+Oh, I'm %age. Why?
+%age years. Mother still worries about me.
+I'm %age. I feel younger, though.
+
+[About:Age:Vague:Arch:Innocent]
+Oh, old enough, I suppose.
+I'm not sure it matters, is it?
+Older than I feel!
+Not very old, I hope.
+Old enough to be out on my own.
+
+[About:Age:Refuse:Arch:Innocent]
+Oh, I'd rather not say, if that's all right.
+That's a bit personal, isn't it?
+I don't like to say. Sorry.
+Can we talk about something else?
+I'd be embarrassed to say.
+
+[About:Age:Lie:Arch:Innocent]
+I'm %age! Truly!
+%age. I promise.
+Um, %age. Yes. %age.
+%age! Why are you looking at me like that?
+I'm %age, honest.
+
+[About:Age:Tease:Arch:Innocent]
+Guess! Go on!
+How old do you think I am?
+Hee, it's a secret!
+You'll never guess!
+Guess, and I'll tell you if you're close.
+
+[About:Age:Number:Arch:Everyman]
+%age, for what it's worth.
+%age. Feels like more some days.
+I'm %age. Nothing special.
+%age years. Knees say more.
+%age. Same as half the folk I know.
+
+[About:Age:Vague:Arch:Everyman]
+Old enough to know better.
+Older than I'd like.
+Old enough, mate.
+More years than coin, that's for sure.
+Not young, not dead.
+
+[About:Age:Refuse:Arch:Everyman]
+Not something I share, mate.
+Rather not say.
+Let's skip that.
+That's my business.
+Pass.
+
+[About:Age:Lie:Arch:Everyman]
+%age. Honest.
+%age, give or take a year. Or five.
+I'm %age. Don't laugh.
+%age. Why, do I look older?
+%age. Swear on my mother.
+
+[About:Age:Tease:Arch:Everyman]
+Go on, guess.
+Older than my boots, younger than my jokes.
+Guess and I'll buy you an ale if you're right.
+Wouldn't you like to know?
+Old enough to know you're nosy.
+
+[About:Age:Number:Arch:Hero]
+%age years, and I've earned each one.
+I'm %age. Still fit to fight.
+%age. Long enough to see some battles.
+%age, and not slowing.
+%age years. Every one of them hard-won.
+
+[About:Age:Vague:Arch:Hero]
+Old enough to have seen real battles.
+Enough years to know my duty.
+Old enough. Young enough to fight.
+Too many battles to count the years.
+Old enough to have scars worth telling.
+
+[About:Age:Refuse:Arch:Hero]
+My years are my own.
+That's not a soldier's question.
+I don't count years. I count deeds.
+Ask about my deeds, not my age.
+That's not important.
+
+[About:Age:Lie:Arch:Hero]
+%age. Fit as ever.
+%age, and never better.
+I'm %age. The scars just make me look older.
+%age. Don't let the grey fool you.
+%age. In my prime.
+
+[About:Age:Tease:Arch:Hero]
+Old enough to beat you in a duel.
+Guess. Then spar me for the answer.
+Younger than my sword, older than your boots.
+Old enough to still win.
+Fight me and find out.
+
+[About:Age:Number:Arch:Outlaw]
+%age. Didn't expect to make it this far.
+%age. Long life, for my line of work.
+I'm %age. Lucky, really.
+%age, and still free.
+%age. Don't spread it around.
+
+[About:Age:Vague:Arch:Outlaw]
+Old enough to have dodged a few nooses.
+Old enough to know who to trust. Not you.
+Older than my bounty.
+Long enough.
+Old enough to be careful.
+
+[About:Age:Refuse:Arch:Outlaw]
+Why, you keeping records?
+That's the kind of thing guards ask.
+None of your business.
+I don't give out details.
+Pass.
+
+[About:Age:Lie:Arch:Outlaw]
+%age. Says so on no paper anywhere.
+%age. Today, anyway.
+I'm %age. Write that down, if you like.
+%age. Or so I tell the guards.
+%age. Probably.
+
+[About:Age:Tease:Arch:Outlaw]
+Old enough to lie about it.
+Guess. You'll be wrong.
+Depends who's asking.
+Older than my record.
+Wouldn't you like to know?
+
+[About:Age:Number:Arch:Explorer]
+%age, and I've spent most of it on the road.
+%age. Plenty of roads left.
+I'm %age. Feels like more in miles.
+%age years of wandering.
+%age. Not that I keep count.
+
+[About:Age:Vague:Arch:Explorer]
+Old enough to have walked half of Tamriel.
+Too busy travelling to count.
+Old enough to have stories.
+Older than my maps.
+More miles than years, anyway.
+
+[About:Age:Refuse:Arch:Explorer]
+I don't really keep track.
+Doesn't matter much, does it?
+I'd rather talk about roads.
+Let's not.
+Ask me where I've been instead.
+
+[About:Age:Lie:Arch:Explorer]
+%age. The sun just ages a traveller.
+%age, truly.
+I'm %age. The road's hard on the face.
+%age. Wind and weather, that's all.
+%age, more or less.
+
+[About:Age:Tease:Arch:Explorer]
+Guess. Count the roads on my face.
+Older than some towns, younger than the mountains.
+Old enough to have got lost a hundred times.
+Guess, and I'll tell you a story if you're close.
+How many roads have I walked? That's my age.
+
+[About:Age:Number:Arch:Creator]
+%age. And still learning.
+I'm %age. Most of it spent working.
+%age years of practice.
+%age. Never enough time.
+%age. Feels like too few, honestly.
+
+[About:Age:Vague:Arch:Creator]
+Old enough to know my craft.
+Not old enough to master everything.
+Too busy to count.
+Old enough to have made mistakes.
+Older than my best work.
+
+[About:Age:Refuse:Arch:Creator]
+I'd rather not. It's a distraction.
+Doesn't matter. The work matters.
+Let's talk about something useful.
+I don't count years.
+That's personal.
+
+[About:Age:Lie:Arch:Creator]
+%age. Truly.
+%age. The work keeps me young.
+I'm %age. Don't look so doubtful.
+%age, I'm sure.
+%age. Hard work ages a person.
+
+[About:Age:Tease:Arch:Creator]
+Old enough to be good at this.
+Guess. Look closely.
+Younger than my ideas.
+How old do I look? Be kind.
+Older than my best idea, younger than my worst.
+
+[About:Age:Number:Arch:Ruler]
+%age. Not that it is your concern.
+I am %age.
+%age years.
+%age, and in full command of my faculties.
+%age. Does that surprise you?
+
+[About:Age:Vague:Arch:Ruler]
+Old enough to command.
+Old enough to know my place, and yours.
+Of a suitable age.
+Old enough for authority.
+Sufficiently old.
+
+[About:Age:Refuse:Arch:Ruler]
+That is not your concern.
+You presume too much.
+My age is not yours to know.
+Ask something worthy of my time.
+No.
+
+[About:Age:Lie:Arch:Ruler]
+%age. Naturally.
+I am %age.
+%age. As you can see.
+%age, of course.
+%age. Do not question it.
+
+[About:Age:Tease:Arch:Ruler]
+Old enough to outlast you.
+Guess, if you dare.
+Older than your title, I expect.
+Old enough to be obeyed.
+A question for my historians.
+
+[About:Age:Number:Arch:Magician]
+%age, by the reckoning of the sun.
+%age years. Time is a curious thing.
+I am %age.
+%age. Or near enough, by the stars.
+%age. Though time bends.
+
+[About:Age:Vague:Arch:Magician]
+Older than I appear. Magic does that.
+Time and I have an understanding.
+Old enough to know secrets.
+The years are... flexible.
+Older than some spells, younger than others.
+
+[About:Age:Refuse:Arch:Magician]
+Age is a secret worth keeping.
+Names and ages have power. I keep both.
+Some things are not shared.
+That knowledge is mine.
+No.
+
+[About:Age:Lie:Arch:Magician]
+%age. Truly.
+%age. Magic keeps one fresh.
+I am %age. Do not look so sceptical.
+%age. A trick of the light.
+%age, if you believe it.
+
+[About:Age:Tease:Arch:Magician]
+Guess. I may tell you if you're close.
+Older than you think, younger than I feel.
+Time is a riddle. Solve it.
+Ha. How old do I seem?
+Old enough to keep a few secrets.
+
+[About:Age:Number:Arch:Lover]
+%age, darling. Still beautiful, aren't I?
+I'm %age. Every year a lovely one.
+%age. Age is just a number, sweet.
+%age, and better with every year.
+%age. Don't I wear it well?
+
+[About:Age:Vague:Arch:Lover]
+Old enough, darling.
+Old enough to know what I like.
+Young at heart. Always.
+Darling, I never tell.
+Old enough to have broken a few hearts.
+
+[About:Age:Refuse:Arch:Lover]
+Darling, you never ask that.
+A little mystery is attractive.
+That's not a sweet question.
+Ask me something nicer.
+No, sweet.
+
+[About:Age:Lie:Arch:Lover]
+%age, darling. Just %age.
+Only %age!
+I'm %age. Isn't that young?
+%age. And not a day more.
+%age, sweet. Truly.
+
+[About:Age:Tease:Arch:Lover]
+Guess, darling. Flatter me.
+Young enough to keep you interested.
+How old do I look? Careful.
+Old enough to know better, young enough not to.
+Guess low, darling.
+
+[About:Age:Number:Arch:Caregiver]
+%age, dear.
+I'm %age. Old enough to worry about you.
+%age years, dear.
+%age. Where did the years go?
+%age, dear. Still on my feet.
+
+[About:Age:Vague:Arch:Caregiver]
+Old enough to look after you, dear.
+Older than I feel, dear.
+Old enough to have raised a few.
+Enough years to know a thing or two.
+Old enough to worry.
+
+[About:Age:Refuse:Arch:Caregiver]
+Oh, that doesn't matter, dear.
+Let's talk about you instead.
+Never mind my age, dear.
+That's not important.
+Oh, hush.
+
+[About:Age:Lie:Arch:Caregiver]
+%age, dear.
+Oh, only %age.
+I'm %age. Truly, dear.
+%age. Don't fret about it.
+%age. Mostly.
+
+[About:Age:Tease:Arch:Caregiver]
+Guess, dear.
+Old enough to be your mother, maybe.
+Older than my patience, dear.
+How old do I look? Be nice.
+Oh, you're a cheeky one. Guess.
+
+[About:Age:Number:Arch:Jester]
+%age! And still no wiser!
+I'm %age. My jokes are older.
+%age years of comedy.
+%age. Don't laugh. Actually, do.
+%age. Still waiting to grow up.
+
+[About:Age:Vague:Arch:Jester]
+Old enough to know better, too silly to care.
+Older than my jokes, younger than my audience.
+Ancient! No. Ha.
+Somewhere between born and buried.
+Old enough to have heard every joke twice.
+
+[About:Age:Refuse:Arch:Jester]
+That's the one joke I won't tell.
+Ha. No.
+A fool's age is a fool's secret.
+Pass! Next question!
+I'll tell you when I'm dead.
+
+[About:Age:Lie:Arch:Jester]
+%age! Ha, truly!
+%age. I'd never lie. Ha.
+I'm %age! Don't laugh.
+%age. Fresh as a daisy.
+%age, and the rest is makeup.
+
+[About:Age:Tease:Arch:Jester]
+Guess! Higher! Lower! Ha!
+Older than this joke, younger than the last one.
+Ha! A hundred and twelve!
+Guess, and I'll juggle if you're right.
+Old enough to be a fool.
+
+[About:Age:Number:Arch:Sage]
+%age years, and still learning.
+I am %age.
+%age. Not that it means much.
+%age, by the calendar.
+%age years of study.
+
+[About:Age:Vague:Arch:Sage]
+Old enough to know how little I know.
+Age is measured in lessons, not years.
+Old enough.
+Older than some books, younger than most.
+Sufficient years for some wisdom.
+
+[About:Age:Refuse:Arch:Sage]
+Age is a poor measure. Let's not dwell on it.
+That is of little importance.
+Ask about something worth knowing.
+I'd rather not.
+No.
+
+[About:Age:Lie:Arch:Sage]
+%age. Truly.
+%age.
+I am %age. Study keeps the mind young.
+%age, by my count.
+%age. Do not doubt me.
+
+[About:Age:Tease:Arch:Sage]
+Guess, and learn something.
+Older than my questions, younger than my answers.
+How old do you think wisdom is?
+Old enough to be patient with that question.
+A riddle for you, then.
+
+[About:Age:Number:Race:Khajiit]
+This one has seen %age years, friend.
+%age, by this one's count.
+Khajiit is %age. Many moons.
+
+[About:Age:Vague:Race:Khajiit]
+This one has seen many moons, friend.
+Many moons. Khajiit does not count them all.
+Old enough to know the sands and the roads.
+
+[About:Age:Refuse:Race:Khajiit]
+This one keeps such things close.
+Khajiit does not share its moons with strangers.
+Ask this one something else, friend.
+
+[About:Age:Lie:Race:Khajiit]
+This one is %age. Truly.
+%age, friend. Khajiit would not lie. Much.
+Only %age. This one is young yet.
+
+[About:Age:Tease:Race:Khajiit]
+Guess, friend. Khajiit will wait.
+How many moons, you ask? More than you think.
+This one is as old as it wishes to be.
+
+[About:Age:Number:Race:Argonian]
+%age. The Hist knows better, but that's my count.
+I'm %age.
+%age years since I hatched.
+
+[About:Age:Vague:Race:Argonian]
+The Hist counts. I don't.
+Hatched in a wet year, long ago.
+Old enough to have shed a few seasons.
+
+[About:Age:Refuse:Race:Argonian]
+That's for the Hist to know.
+Not something I share, warm-blood.
+Ask something else.
+
+[About:Age:Lie:Race:Argonian]
+%age. As far as I know.
+I'm %age. Truly.
+%age. Scales hide age well.
+
+[About:Age:Tease:Race:Argonian]
+Guess. Scales won't tell you.
+Older than you'd think, younger than the swamp.
+Count my scales, if you can.
+
+[About:Age:Number:Race:Orc]
+%age. Long, for an Orc.
+%age. Still strong.
+I'm %age. Most of my kin didn't get this far.
+
+[About:Age:Vague:Race:Orc]
+Old enough to have buried more than I've fought.
+Old enough. I've outlived plenty.
+Old for an Orc.
+
+[About:Age:Refuse:Race:Orc]
+Doesn't matter.
+Not your business.
+Orcs don't count years. We count fights.
+
+[About:Age:Lie:Race:Orc]
+%age. Strong as ever.
+%age. Still in my prime.
+I'm %age. Don't argue.
+
+[About:Age:Tease:Race:Orc]
+Old enough to beat you.
+Guess. Wrong, and I laugh.
+Older than my tusks, younger than my scars.
+
+[About:Age:Number:Race:Nord]
+I've seen %age winters.
+%age winters, and every one cold.
+%age. Still hale.
+
+[About:Age:Vague:Race:Nord]
+Enough winters to know the cold.
+Old enough. Still hale.
+More winters than I can count on two hands.
+
+[About:Age:Refuse:Race:Nord]
+My winters are my own.
+Not your concern.
+Ask about something else.
+
+[About:Age:Lie:Race:Nord]
+%age winters. Truly.
+%age. Hale as ever.
+I'm %age. Don't let the grey fool you.
+
+[About:Age:Tease:Race:Nord]
+Guess. Count the winters in my eyes.
+Old enough to outdrink you.
+Older than you'd think.
+
+[About:Age:Number:Race:Redguard]
+%age years.
+I am %age.
+%age, and still sharp.
+
+[About:Age:Vague:Race:Redguard]
+Old enough to know better.
+Old enough to have learned the sword.
+Enough years.
+
+[About:Age:Refuse:Race:Redguard]
+My years are my own.
+Not your concern.
+No.
+
+[About:Age:Lie:Race:Redguard]
+%age. As you see.
+%age. Truly.
+I am %age.
+
+[About:Age:Tease:Race:Redguard]
+Old enough to beat you with a blade.
+Guess.
+Older than my sword.
+
+[About:Age:Number:Race:Breton]
+%age, I'm afraid.
+I'm %age.
+%age years, more or less.
+
+[About:Age:Vague:Race:Breton]
+More years than I like to count.
+Old enough, thank you.
+Older than I'd like.
+
+[About:Age:Refuse:Race:Breton]
+How rude. I'd rather not.
+That's a personal matter.
+I'll keep that to myself.
+
+[About:Age:Lie:Race:Breton]
+%age. Really.
+Only %age.
+I'm %age, truly.
+
+[About:Age:Tease:Race:Breton]
+Guess, if you dare.
+Older than my cousins, younger than my aunts.
+How old do I look? Be charming.
+
+[About:Age:Number:Race:DarkElf]
+%age. Young, for my people.
+%age years. A Dunmer counts differently.
+%age. More years than most humans see.
+
+[About:Age:Vague:Race:DarkElf]
+I was old when your grandfather was born, perhaps.
+A few decades yet. I don't count.
+My family keeps its years private.
+
+[About:Age:Refuse:Race:DarkElf]
+My house keeps such things private.
+That's no business of an outlander.
+No.
+
+[About:Age:Lie:Race:DarkElf]
+%age. Truly.
+%age. Young, for a Dunmer.
+I'm %age.
+
+[About:Age:Tease:Race:DarkElf]
+Older than your family tree, outlander.
+Guess. You'll guess too low.
+Old enough to have outlived a few of your kind.
+
+[About:Age:Number:Race:HighElf]
+%age. Young, by our measure.
+%age years. Barely a beginning, for an Altmer.
+%age. More than most short-lived races manage.
+
+[About:Age:Vague:Race:HighElf]
+Young, by our measure.
+Longer than your line has kept records, perhaps.
+Old enough to find the question quaint.
+
+[About:Age:Refuse:Race:HighElf]
+Such questions are beneath us.
+That is not for you to know.
+No.
+
+[About:Age:Lie:Race:HighElf]
+%age. Naturally.
+%age. Young, for an Altmer.
+I am %age.
+
+[About:Age:Tease:Race:HighElf]
+Older than your nation's records, likely.
+Guess, if you can count that high.
+Young, by Altmer standards. Ancient, by yours.
+
+[About:Age:Number:Race:WoodElf]
+%age. Young, for a Bosmer.
+I'm %age.
+%age years, give or take a season.
+
+[About:Age:Vague:Race:WoodElf]
+The forest doesn't count, and neither do I.
+Old as some trees, near enough.
+Old enough to know the woods.
+
+[About:Age:Refuse:Race:WoodElf]
+The woods keep secrets. So do I.
+Not saying.
+Ask something else.
+
+[About:Age:Lie:Race:WoodElf]
+%age. Truly.
+%age. Young as a sapling.
+I'm %age.
+
+[About:Age:Tease:Race:WoodElf]
+Older than that tree, younger than the forest.
+Guess!
+Count my rings.
+
+[About:Age:Number:Social:Nobility]
+%age, of a noble line.
+I am %age.
+%age. My family records it, of course.
+
+[About:Age:Vague:Social:Nobility]
+Of an age befitting my station.
+Old enough to have inherited.
+A suitable age.
+
+[About:Age:Refuse:Social:Nobility]
+One does not ask a noble such things.
+How impertinent.
+No.
+
+[About:Age:Lie:Social:Nobility]
+%age. As the records show.
+I am %age.
+%age, of course.
+
+[About:Age:Tease:Social:Nobility]
+Older than your title.
+Guess, peasant. Kindly.
+Old enough to have been presented at court.
+
+[About:Age:Number:Social:Merchants]
+%age, and most of it spent trading.
+I'm %age.
+%age years in business, near enough.
+
+[About:Age:Vague:Social:Merchants]
+Old enough to know a bargain.
+Old enough to have been cheated, and learned.
+Enough years in trade.
+
+[About:Age:Refuse:Social:Merchants]
+That's not for sale.
+Private matter.
+Let's talk business instead.
+
+[About:Age:Lie:Social:Merchants]
+%age. Fresh as new stock.
+%age. Truly.
+I'm %age.
+
+[About:Age:Tease:Social:Merchants]
+Guess, and I'll give you a discount if you're right. Not really.
+Older than my ledgers.
+Old enough to haggle better than you.
+
+[About:Age:Number:Social:Commoners]
+%age.
+I'm %age.
+%age years. Hard ones.
+
+[About:Age:Vague:Social:Commoners]
+Old enough.
+Older than I'd like.
+Old enough to be tired.
+
+[About:Age:Refuse:Social:Commoners]
+That's my business.
+Rather not.
+Pass.
+
+[About:Age:Lie:Social:Commoners]
+%age. Honest.
+%age.
+I'm %age.
+
+[About:Age:Tease:Social:Commoners]
+Guess.
+Older than my boots.
+Old enough.
+
+[About:Age:Number:Social:Scholars]
+%age years, by the calendar.
+I am %age.
+%age, most of it spent reading.
+
+[About:Age:Vague:Social:Scholars]
+Old enough to have read a great deal.
+Age is a poor measure of learning.
+Old enough.
+
+[About:Age:Refuse:Social:Scholars]
+An irrelevant question.
+Let us discuss something meaningful.
+No.
+
+[About:Age:Lie:Social:Scholars]
+%age. Precisely.
+%age.
+I am %age.
+
+[About:Age:Tease:Social:Scholars]
+Guess. Use reason.
+Older than my thesis.
+A question for the archives.
+
+[About:Age:Number:Social:Underworld]
+%age. Don't write it down.
+%age.
+I'm %age. Long life, in my line.
+
+[About:Age:Vague:Social:Underworld]
+Old enough to know better than to answer.
+Old enough.
+Long enough.
+
+[About:Age:Refuse:Social:Underworld]
+Who's asking?
+Not your business.
+Pass.
+
+[About:Age:Lie:Social:Underworld]
+%age.
+%age. Today.
+I'm %age. Sure.
+
+[About:Age:Tease:Social:Underworld]
+Old enough to lie about it.
+Guess.
+Depends who's asking.
+
+[About:Age:Number:FightersGuild]
+%age. Old enough for plenty of contracts.
+
+[About:Age:Vague:FightersGuild]
+Old enough to have taken a lot of hits.
+
+[About:Age:Refuse:FightersGuild]
+Not a contract question. Pass.
+
+[About:Age:Lie:FightersGuild]
+%age. Still fit.
+
+[About:Age:Tease:FightersGuild]
+Old enough to beat you.
+
+[About:Age:Number:MagesGuild]
+%age years. Spent largely in study.
+
+[About:Age:Vague:MagesGuild]
+Older than I look. Study does that.
+
+[About:Age:Refuse:MagesGuild]
+Irrelevant to the guild.
+
+[About:Age:Lie:MagesGuild]
+%age. Magic keeps one young.
+
+[About:Age:Tease:MagesGuild]
+Guess. Use your intellect.
+
+[About:Age:Number:HolyOrder]
+%age, by the gods' grace.
+
+[About:Age:Vague:HolyOrder]
+As old as the gods have allowed.
+
+[About:Age:Refuse:HolyOrder]
+The gods know. That is enough.
+
+[About:Age:Lie:HolyOrder]
+%age, by the gods' grace.
+
+[About:Age:Tease:HolyOrder]
+Old enough to have prayed a great deal.
+
+[About:Age:Number:Temple]
+%age, by the gods' grace.
+
+[About:Age:Vague:Temple]
+As old as the gods have allowed.
+
+[About:Age:Refuse:Temple]
+The gods know. That is enough.
+
+[About:Age:Lie:Temple]
+%age, by the gods' grace.
+
+[About:Age:Tease:Temple]
+Old enough to have prayed a great deal.
+
+[About:Age:Number:KnightlyOrder]
+%age years, sworn for many of them.
+
+[About:Age:Vague:KnightlyOrder]
+Old enough to have kept my oaths long.
+
+[About:Age:Refuse:KnightlyOrder]
+My oath matters, not my years.
+
+[About:Age:Lie:KnightlyOrder]
+%age. In fighting form.
+
+[About:Age:Tease:KnightlyOrder]
+Old enough to unhorse you.
+
+[About:Age:Number:DarkBrotherHood]
+%age.
+
+[About:Age:Vague:DarkBrotherHood]
+Old enough.
+
+[About:Age:Refuse:DarkBrotherHood]
+Why do you want to know?
+
+[About:Age:Lie:DarkBrotherHood]
+%age.
+
+[About:Age:Tease:DarkBrotherHood]
+Old enough to have outlived many.
+
+[About:Age:Number:Necromancers]
+%age. Alive, at least.
+
+[About:Age:Vague:Necromancers]
+Older than some of my companions. The living ones.
+
+[About:Age:Refuse:Necromancers]
+That's private.
+
+[About:Age:Lie:Necromancers]
+%age.
+
+[About:Age:Tease:Necromancers]
+Older than I look. Ask the dead.
+
+[About:Age:Number:Bards]
+%age! Old enough for a hundred songs.
+
+[About:Age:Vague:Bards]
+Older than my favourite ballad.
+
+[About:Age:Refuse:Bards]
+A bard never tells. It ruins the mystery.
+
+[About:Age:Lie:Bards]
+%age. Young as a fresh verse.
+
+[About:Age:Tease:Bards]
+Guess! I'll sing the answer if you're close.
+
+[About:Age:Number:Witches]
+%age.
+
+[About:Age:Vague:Witches]
+Older than I look.
+
+[About:Age:Refuse:Witches]
+The coven keeps such things.
+
+[About:Age:Lie:Witches]
+%age.
+
+[About:Age:Tease:Witches]
+Guess.
+
+[About:Age:Number:Sly]
+%age. Don't spread it.
+
+[About:Age:Vague:Sly]
+Old enough.
+
+[About:Age:Refuse:Sly]
+Who's asking?
+
+[About:Age:Lie:Sly]
+%age. Sure.
+
+[About:Age:Tease:Sly]
+Old enough to lie about it.
+
+[About:Age:Number:Gender:Female]
+%age. And no, I won't apologise for it.
+I'm %age.
+
+[About:Age:Vague:Gender:Female]
+Old enough, thank you.
+Older than I look, I hope.
+
+[About:Age:Refuse:Gender:Female]
+Never ask a woman that. Or anyone.
+Rude question. No.
+
+[About:Age:Lie:Gender:Female]
+%age. Really.
+Only %age.
+
+[About:Age:Tease:Gender:Female]
+Guess, and be flattering.
+Guess low.
+
+[About:Age:Number:Gender:Male]
+%age. Still got it.
+I'm %age.
+
+[About:Age:Vague:Gender:Male]
+Old enough.
+Older than I look.
+
+[About:Age:Refuse:Gender:Male]
+Rather not say.
+That's my business.
+
+[About:Age:Lie:Gender:Male]
+%age. Still in my prime.
+%age. Really.
+
+[About:Age:Tease:Gender:Male]
+Guess.
+Old enough to know better.
+
+[About:Age:Number:Rep:Low]
+%age. Not that you deserve to know.
+%age. Now go bother someone else.
+
+[About:Age:Vague:Rep:Low]
+Old enough to dislike you.
+Old enough.
+
+[About:Age:Refuse:Rep:Low]
+Not telling you anything.
+Why would I tell you?
+
+[About:Age:Lie:Rep:Low]
+%age. Believe it or don't.
+%age. Whatever.
+
+[About:Age:Tease:Rep:Low]
+Guess. I don't care.
+Older than my patience with you.
+
+[About:Age:Number:Rep:High]
+For you, friend? I'm %age.
+%age, friend. Don't tell anyone.
+
+[About:Age:Vague:Rep:High]
+Old enough, friend.
+Older than I look, I hope, friend.
+
+[About:Age:Refuse:Rep:High]
+Even for you, friend, I'd rather not.
+Not even for a friend. Sorry.
+
+[About:Age:Lie:Rep:High]
+%age, friend. Truly.
+Only %age, friend.
+
+[About:Age:Tease:Rep:High]
+Guess, friend! Go on!
+For a friend? I'll let you guess.
+
+[About:Age:Number:RedLantern]
+%age, sweetling. Still in demand.
+%age. Experience is part of the charm.
+
+[About:Age:Vague:RedLantern]
+Old enough to know what I'm doing.
+Young enough for business.
+
+[About:Age:Refuse:RedLantern]
+That's not part of the service.
+A little mystery keeps the price up.
+
+[About:Age:Lie:RedLantern]
+%age, sweetling. Truly.
+Only %age.
+
+[About:Age:Tease:RedLantern]
+Guess, and I'll tell you if you pay.
+How old do I look? Flatter me.
+
+[About:Age:Number:Children]
+I'm %age!
+%age! Almost grown up!
+%age. How old are you?
+I'm %age. Next year I'll be bigger.
+%age! I can count higher, too.
+
+[About:Age:Number:Angry:Children]
+%age. Why?
+I'm %age. Go away.
+%age. Stop asking me things.
+
+[About:Age:Number:Neutral:Children]
+I'm %age!
+%age! Almost grown up!
+%age. How old are you?
+
+[About:Age:Number:Happy:Children]
+I'm %age! Did you know?
+%age! I'm big now!
+I'm %age and I can run really fast!
+
+[About:Age:Number:PlayerRace:HighElf]
+%age. A blink, to an Altmer, I'm sure.
+%age. I know, that must sound young to your kind.
+
+[About:Age:Number:PlayerRace:DarkElf]
+%age. Your kind probably calls that young.
+%age. A Dunmer would think that nothing.
+
+[About:Age:Number:PlayerRace:WoodElf]
+%age. Probably sounds young to a Bosmer.
+%age. Your kind lives longer, I know.
+
+[About:Age:Number:PlayerRace:Orc]
+%age. Long, by Orc reckoning, maybe.
+%age. Does that sound old to an Orc?
+
+# ===== AGE variants (CM 0.65.0): :Age:<Young|Mature|Elderly> (Adult = plain lines). After Arch/Tags/Flavour, before Social/Race. =====
+[About:Who:Angry:Age:Young]
+I'm %npc. Why?
+%npc. What's it to you?
+%npc. Happy now?
+
+[About:Who:Neutral:Age:Young]
+I'm %npc.
+%npc. Nice to meet you.
+They call me %npc.
+
+[About:Who:Happy:Age:Young]
+I'm %npc! Nice to meet you!
+%npc! Who are you?
+Oh, I'm %npc! Hello!
+
+[About:Who:Angry:Age:Mature]
+%npc. Now, what do you want?
+I'm %npc. Is that all?
+%npc.
+
+[About:Who:Neutral:Age:Mature]
+I'm %npc.
+%npc, at your service.
+My name is %npc.
+
+[About:Who:Happy:Age:Mature]
+I'm %npc. Pleased to meet you.
+%npc. A pleasure.
+%npc, and glad to meet you.
+
+[About:Who:Angry:Age:Elderly]
+%npc. Not that young folk remember names.
+I'm %npc. Write it down, if you must.
+%npc. Have been for a long time.
+
+[About:Who:Neutral:Age:Elderly]
+I'm %npc. Have been for many years.
+%npc, young one.
+They've called me %npc for a long while.
+
+[About:Who:Happy:Age:Elderly]
+I'm %npc! Nice of you to ask an old one.
+%npc, young one. Lovely to meet you.
+Ah, I'm %npc. Been %npc a long time!
+
+[About:Role:Angry:Age:Young]
+Whatever they tell me to do. Happy?
+I'm still figuring that out.
+Why does everyone ask that?
+
+[About:Role:Neutral:Age:Young]
+I'm still finding my way.
+Bits and pieces. I'm young, still learning.
+Whatever comes along, for now.
+
+[About:Role:Happy:Age:Young]
+I'm learning all sorts! Someday I'll be great at something.
+Oh, a bit of everything! I'm still young.
+Whatever I like! For now, anyway.
+
+[About:Role:Angry:Age:Mature]
+Work. Same as always.
+What I've done for years.
+I keep things running.
+
+[About:Role:Neutral:Age:Mature]
+What I've done for years, mostly.
+My work. It keeps me busy.
+I know my trade by now.
+
+[About:Role:Happy:Age:Mature]
+I've found my place, and I'm good at it.
+Years of the same work. I like it.
+I do what I do well, after all these years.
+
+[About:Role:Angry:Age:Elderly]
+Less than I used to.
+At my age? Whatever I still can.
+I've done my share.
+
+[About:Role:Neutral:Age:Elderly]
+Not as much as I once did.
+I've done a lifetime of work. Now, a little less.
+Whatever these old bones allow.
+
+[About:Role:Happy:Age:Elderly]
+Oh, a lifetime of work, and still a bit more!
+I've done it all, young one. Now I take it easy.
+Less than before, but I've earned my rest.
+
+[About:Opinion:Angry:Age:Young]
+The %target? Don't care.
+I don't know any %target. Don't care to.
+Why would I think anything of the %target?
+
+[About:Opinion:Neutral:Age:Young]
+The %target? I haven't met many.
+Don't know enough %target to say.
+I'm still making up my mind about the %target.
+
+[About:Opinion:Happy:Age:Young]
+The %target? I'd like to meet more of them!
+I don't know many %target. They seem interesting!
+Ooh, the %target. Tell me about them!
+
+[About:Opinion:Angry:Age:Mature]
+I've met enough %target to have an opinion. Leave it there.
+The %target? I've my reasons.
+Ask me something else.
+
+[About:Opinion:Neutral:Age:Mature]
+I've known a few %target over the years. Like anyone.
+The %target? Good and bad, like everyone.
+Years have taught me to judge each one alone.
+
+[About:Opinion:Happy:Age:Mature]
+I've known some fine %target over the years.
+The %target? I've good memories of a few.
+Fair folk, mostly, the %target.
+
+[About:Opinion:Angry:Age:Elderly]
+The %target? I've seen enough of them in my long life.
+In my day, we kept apart from the %target.
+Don't get me started on the %target.
+
+[About:Opinion:Neutral:Age:Elderly]
+I've known %target for longer than you've been alive.
+The %target? I've seen them change over the years.
+Old as I am, I've known all kinds of %target.
+
+[About:Opinion:Happy:Age:Elderly]
+Ah, the %target! I knew some fine ones, long ago.
+The %target? Some of my oldest friends.
+Lovely folk, the %target. I've known them all my life.

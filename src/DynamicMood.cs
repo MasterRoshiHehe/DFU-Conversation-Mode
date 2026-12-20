@@ -10,12 +10,16 @@ namespace ConversationMode
     {
         public static bool Enabled = true;   // setting Mood > DialogueMood
         static bool searched;
+        static float retryAt;
         static MethodInfo setMood, playReaction;
 
         static void Find()
         {
-            if (searched) return;
+            // v0.60.9 (audit): DP's assembly may load after the first call; retry every 10 s until found
+            if (searched && (setMood != null || Time.realtimeSinceStartup < retryAt)) return;
+            bool first = !searched;
             searched = true;
+            retryAt = Time.realtimeSinceStartup + 10f;
             try
             {
                 foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
@@ -28,7 +32,7 @@ namespace ConversationMode
                 }
             }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] DP mood lookup failed: " + e.Message); }
-            Debug.Log("[ConversationMode] Dialogue mood: DP SetMood " + (setMood != null ? "found" : "not found (needs Dynamic Portraits 1.3.0+)")
+            if (first || setMood != null) Debug.Log("[ConversationMode] Dialogue mood: DP SetMood " + (setMood != null ? "found" : "not found (needs Dynamic Portraits 1.3.0+)")
                 + ", PlayReaction " + (playReaction != null ? "found" : "not found"));
         }
 
@@ -36,6 +40,7 @@ namespace ConversationMode
         public static void Mood(string mood, float seconds, string why)
         {
             if (!Enabled) return;
+            if (mood == null) mood = "";   // v0.60.9 (audit): neutral is "" for DP
             Find();
             if (setMood == null) return;
             Debug.Log("[ConversationMode] Mood " + mood + " " + seconds + "s (" + why + ")");

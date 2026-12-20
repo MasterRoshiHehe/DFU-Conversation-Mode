@@ -24,7 +24,7 @@ Blunt = it's an occupational hazard.
 Blunt = I forget most folk don't want an audience.
 
 [Excuse:Tired]
-On = Any
+On = Peek|Space|Refused|Deflect|Dismiss|Silent|Bust|Hit|Penalty
 When = Fatigue < 30
 Fit = 1
 Lie = false
@@ -42,7 +42,7 @@ Blunt = my brain's gone to bed without me.
 Blunt = I need sleep, not a lecture.
 
 [Excuse:Hurt]
-On = Any
+On = Peek|Space|Refused|Deflect|Dismiss|Silent|Bust|Hit|Penalty
 When = Health < 35
 Fit = 1
 Lie = false
@@ -560,7 +560,7 @@ Blunt = I ask too much.
 Blunt = I wanted to know.
 
 [Excuse:Thoughtless]
-On = Any
+On = Peek|Space|Refused|Deflect|Dismiss|Silent|Bust|Hit|Penalty
 When = INT < 40
 Polite = I wasn't thinking.
 Polite = I spoke before I thought.
@@ -576,7 +576,7 @@ Blunt = I was careless.
 Blunt = I wasn't thinking straight.
 
 [Excuse:Courtly]
-On = Any
+On = Peek|Space|Refused|Deflect|Dismiss|Silent|Bust|Hit|Penalty
 When = Etiquette >= 60
 Fit = 1
 Appeal = Law
@@ -850,3 +850,360 @@ Blunt = it's dark.
 Blunt = couldn't see you.
 Blunt = too dark to see from far off.
 Blunt = late hour, bad light.
+
+# ===== Punch excuses (CM 0.67.4+, writer 2026-12-19). On=Any excuses above were narrowed so their staring/speaking lines never follow a punch. =====
+
+[Excuse:PunchTemper]
+On = Punch
+Fit = 0
+Lie = false
+Polite = my temper got the better of me, and that is no excuse.
+Polite = I lost my temper, and I am ashamed of it.
+Polite = anger took hold of me for a moment.
+Polite = I let my blood rule my head.
+Normal = I lost my temper.
+Normal = I just snapped.
+Normal = my temper got away from me.
+Normal = I saw red for a moment.
+Blunt = I lost my temper.
+Blunt = I snapped.
+Blunt = temper, that's all.
+Blunt = I saw red.
+
+[Excuse:PunchReflex]
+On = Punch
+Fit = -1
+Lie = true
+Polite = it was a reflex, I swear, my hand moved before I could stop it.
+Polite = I thought you were about to strike me.
+Polite = old instincts, and I reacted before I could think.
+Polite = I flinched, and my fist went with it.
+Normal = it was a reflex.
+Normal = I thought you were going to swing at me.
+Normal = my hand moved before my head did.
+Normal = I flinched, honest.
+Blunt = reflex.
+Blunt = thought you'd swing first.
+Blunt = my hand just went.
+Blunt = I flinched.
+
+[Excuse:PunchMistaken]
+On = Punch
+Fit = -1
+Lie = true
+Polite = I took you for someone who has wronged me.
+Polite = in that moment I mistook you for an enemy of mine.
+Polite = you have the look of someone I owed a blow.
+Polite = I thought you were another, in that moment.
+Normal = I thought you were someone else.
+Normal = you look like a fellow who robbed me.
+Normal = I mistook you for an old enemy.
+Normal = wrong face, honest.
+Blunt = thought you were someone else.
+Blunt = wrong face.
+Blunt = you look like a man I owe a beating.
+Blunt = mistaken identity.
+
+[Excuse:PunchTired]
+On = Punch
+When = Fatigue < 30
+Fit = 1
+Lie = false
+Polite = I'm so exhausted I hardly know what my hands are doing.
+Polite = I've barely slept, and my temper is worn to nothing.
+Polite = weariness has stripped away my patience.
+Polite = I'm dead on my feet and not myself.
+Normal = I'm exhausted and not thinking straight.
+Normal = I've barely slept and I'm on edge.
+Normal = I'm too tired to keep my temper.
+Normal = I'm running on nothing.
+Blunt = I'm exhausted.
+Blunt = no sleep, short fuse.
+Blunt = I'm dead on my feet.
+Blunt = too tired to think.
+
+[Excuse:PunchHurt]
+On = Punch
+When = Health < 35
+Fit = 1
+Lie = false
+Polite = I'm wounded, and the pain made me lash out.
+Polite = I'm hurt, and I struck before I knew it.
+Polite = pain makes a beast of me, I'm afraid.
+Polite = I've been in a fight already today, and my blood is still up.
+Normal = I'm hurt and I lashed out.
+Normal = the pain got to me.
+Normal = I've already been in one fight today.
+Normal = my blood's still up from a fight.
+Blunt = I'm hurt.
+Blunt = pain, that's all.
+Blunt = already been in one fight today.
+Blunt = blood's still up.
+
+[Excuse:PunchFighter]
+On = Punch
+WhenAny = MemberGroup:FightersGuild, MemberGroup:KnightlyOrder
+Fit = 1
+Lie = false
+Polite = I have spent so long in the yard that my fists answer before my tongue.
+Polite = training has made my hands far too quick.
+Polite = I am used to settling things with steel, and I forgot myself.
+Polite = a fighter's reflexes are hard to unlearn.
+Normal = too much time in the training yard.
+Normal = my hands are trained to answer first.
+Normal = I'm used to settling things with fists.
+Normal = fighter's habit.
+Blunt = fighter's habit.
+Blunt = training kicked in.
+Blunt = I'm used to swinging first.
+Blunt = occupational hazard.
+
+[Excuse:PunchNight]
+On = Punch
+When = Night
+Fit = 1
+Lie = false
+Polite = it is late, and I am not myself at this hour.
+Polite = the night has worn my patience thin.
+Polite = late hours make for poor judgement.
+Polite = the dark always sets my nerves on edge.
+Normal = it's late and I'm on edge.
+Normal = I'm never myself this late.
+Normal = the night's got me jumpy.
+Normal = late hours, bad judgement.
+Blunt = it's late.
+Blunt = I'm jumpy at night.
+Blunt = bad hour.
+Blunt = late, that's all.
+
+[Excuse:PunchDim]
+On = Punch
+When = INT < 40
+Fit = 1
+Lie = false
+Polite = I did not think before I acted.
+Polite = I'm not clever with words, so my hands spoke instead.
+Polite = I acted like a fool.
+Polite = thinking has never been my strength.
+Normal = I didn't think.
+Normal = I'm better with fists than words, I suppose.
+Normal = I acted like an idiot.
+Normal = I don't think things through.
+Blunt = didn't think.
+Blunt = fists before words, that's me.
+Blunt = I'm an idiot.
+Blunt = didn't think it through.
+
+[Excuse:PunchOrc]
+On = Punch
+When = Race:Orc
+Fit = 0
+Lie = false
+Polite = my blood runs hot, as Orc blood does.
+Polite = the fire of Malacath runs in me, and it got loose.
+Polite = among my people that would be a greeting, but I know it isn't here.
+Polite = the stronghold teaches us to answer with fists.
+Normal = my Orc blood runs hot.
+Normal = back in the stronghold that's how we talk.
+Normal = it's Malacath's temper, I guess.
+Normal = I forget most folk aren't Orcs.
+Blunt = my Orc blood.
+Blunt = stronghold habit.
+Blunt = that's a hello where I'm from.
+Blunt = hot blood.
+
+[Excuse:PunchNord]
+On = Punch
+When = Race:Nord
+Fit = 0
+Lie = false
+Polite = a Nord's temper is as quick as winter.
+Polite = my blood is northern, and it boils quickly.
+Polite = in the north, a blow settles more than it starts.
+Polite = a Nord's head runs hot, I'm afraid.
+Normal = it's a Nord's temper, I'm afraid.
+Normal = back home that'd just be a friendly scrap.
+Normal = my northern blood got the better of me.
+Normal = we Nords punch first and talk later.
+Blunt = a Nord's temper.
+Blunt = back home that's friendly.
+Blunt = northern blood.
+Blunt = punch first, talk later.
+
+# ===== Raised-fists excuses (CM 0.67.19+, writer 2026-12-19). Nobody was hit; the NPC only saw raised fists. =====
+
+[Excuse:FistsMistake]
+On = Fists
+Fit = 1
+Lie = false
+Polite = I truly did not mean to, my hands went up before I knew it.
+Polite = it was a mistake, nothing more, and I lowered them at once.
+Polite = I meant something else entirely and made a fool of myself.
+Polite = it was an honest blunder, I promise you.
+Normal = it was a mistake, I didn't mean to.
+Normal = I got mixed up and my hands went up.
+Normal = it was an accident, honest.
+Normal = I didn't even realise I'd done it.
+Blunt = it was a mistake.
+Blunt = wrong move, that's all.
+Blunt = accident.
+Blunt = didn't mean it.
+
+[Excuse:FistsStartled]
+On = Fists
+Fit = 0
+Lie = false
+Polite = you startled me, and my guard went up by instinct.
+Polite = I was on edge, and I reacted before I could think.
+Polite = something made me jump, and my hands answered for me.
+Polite = I thought for a moment I was in danger.
+Normal = you startled me.
+Normal = I was jumpy, and my hands went up.
+Normal = I thought something was wrong.
+Normal = I'm on edge today.
+Blunt = you made me jump.
+Blunt = I'm jumpy.
+Blunt = nerves, that's all.
+Blunt = thought I was in trouble.
+
+[Excuse:FistsJoke]
+On = Fists
+Fit = -1
+Lie = true
+Polite = it was meant in jest, though I see now it was a poor one.
+Polite = I thought you would laugh, and I misjudged badly.
+Polite = it was a foolish attempt at humour.
+Polite = I was only playing, and I chose the wrong moment.
+Normal = it was a joke, a bad one.
+Normal = I thought you'd laugh.
+Normal = I was only messing about.
+Normal = I was just playing.
+Blunt = it was a joke.
+Blunt = just messing about.
+Blunt = thought you'd laugh.
+Blunt = joking, all right?
+
+[Excuse:FistsHabit]
+On = Fists
+Fit = 0
+Lie = false
+Polite = rough roads have taught my hands bad habits.
+Polite = I have spent too long among dangerous folk to keep my hands still.
+Polite = old habits from the road follow me everywhere.
+Polite = I am so used to trouble that my guard rises on its own.
+Normal = rough roads, bad habits.
+Normal = I'm too used to trouble.
+Normal = my guard goes up on its own these days.
+Normal = it's an old habit from the road.
+Blunt = old habit.
+Blunt = road habit.
+Blunt = used to trouble, that's all.
+Blunt = guard goes up on its own.
+
+[Excuse:FistsFighter]
+On = Fists
+WhenAny = MemberGroup:FightersGuild, MemberGroup:KnightlyOrder
+Fit = 1
+Lie = false
+Polite = my training takes over sometimes, and my stance comes before my manners.
+Polite = I spend so long sparring that my guard rises without thought.
+Polite = drills have made my hands quicker than my sense.
+Polite = years of training have left their mark on me.
+Normal = training habit, that's all.
+Normal = I spar too much, my guard just goes up.
+Normal = drills, they stick with you.
+Normal = my training kicked in.
+Blunt = training habit.
+Blunt = too much sparring.
+Blunt = drills.
+Blunt = my guard just goes up.
+
+[Excuse:FistsTired]
+On = Fists
+When = Fatigue < 30
+Fit = 1
+Lie = false
+Polite = I am so worn out that I hardly know what my hands are doing.
+Polite = exhaustion has made me careless and jumpy.
+Polite = I have not slept, and it shows in my manners.
+Polite = I am half asleep on my feet, forgive the foolishness.
+Normal = I'm exhausted and jumpy.
+Normal = I haven't slept, I'm not thinking straight.
+Normal = I'm worn out.
+Normal = I'm too tired to think.
+Blunt = I'm dead tired.
+Blunt = no sleep.
+Blunt = worn out.
+Blunt = too tired to think.
+
+[Excuse:FistsNight]
+On = Fists
+When = Night
+Fit = 1
+Lie = false
+Polite = at this hour I took you for a cutpurse in the dark.
+Polite = the night makes me wary of everyone.
+Polite = I did not see you clearly in this poor light.
+Polite = the dark hours put my guard up, I'm afraid.
+Normal = at this hour, I thought you were a cutpurse.
+Normal = it's late, everyone looks like trouble.
+Normal = I couldn't see you properly.
+Normal = nights make me jumpy.
+Blunt = it's dark, thought you were trouble.
+Blunt = late hour, jumpy.
+Blunt = couldn't see you.
+Blunt = night nerves.
+
+[Excuse:FistsDim]
+On = Fists
+When = INT < 40
+Fit = 1
+Lie = false
+Polite = I'm not always quick to think before I act.
+Polite = my head does not always keep up with my hands.
+Polite = I did not think it through, I rarely do.
+Polite = I act first and think later, I'm afraid.
+Normal = I'm not the quickest thinker.
+Normal = my hands are faster than my head.
+Normal = I didn't think.
+Normal = I do things before I think.
+Blunt = didn't think.
+Blunt = hands before head.
+Blunt = I'm not clever.
+Blunt = brain was slow.
+
+[Excuse:FistsOrc]
+On = Fists
+When = Race:Orc
+Fit = 0
+Lie = false
+Polite = among my people a raised guard is almost a greeting.
+Polite = in the strongholds, we square up to say hello.
+Polite = we are raised with fists ready in the strongholds, and I forgot where I was.
+Polite = my clan greets this way, and I forgot myself.
+Normal = it's how Orcs say hello.
+Normal = in the strongholds we square up all the time.
+Normal = it's an Orc habit.
+Normal = I forgot I'm not in the stronghold.
+Blunt = it's an Orc greeting.
+Blunt = stronghold habit.
+Blunt = that's an Orc thing.
+Blunt = it's how we say hello.
+
+[Excuse:FistsNord]
+On = Fists
+When = Race:Nord
+Fit = 0
+Lie = false
+Polite = among Nords a friendly scuffle is a common greeting.
+Polite = my people square up in jest, and I forgot you might not.
+Polite = back home a raised fist means hello as often as not.
+Polite = my people greet one another with a shove and a laugh.
+Normal = it's a Nord thing, we square up for fun.
+Normal = back home that's just how we say hello.
+Normal = we Nords spar for fun.
+Normal = I forgot not everyone brawls for sport.
+Blunt = it's a Nord thing.
+Blunt = we brawl for fun back home.
+Blunt = it's how Nords say hello.
+Blunt = we Nords spar, that's all.

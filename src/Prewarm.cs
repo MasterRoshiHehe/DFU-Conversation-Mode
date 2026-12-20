@@ -25,10 +25,15 @@ namespace ConversationMode
         float prewarmAt = -1f;
         string prewarmWhy;
         bool prewarmRunning, loadHooked;
+        // v0.77.0 stale-load guard (SSF idea): a newer transition makes a running prewarm stop at its next frame,
+        // so it never finishes work for a scene that is already gone (the new one starts right after).
+        int prewarmGen;
 
         void SchedulePrewarm(string why)
         {
             onGuiCacheAt = -1000f;   // the old scene's components are gone
+            prewarmGen++;
+            SceneCache.OnTransition(why);   // v0.77.0: scene lists rebuilt in the background
             if (!PrewarmEnabled)
                 return;
             prewarmAt = Time.realtimeSinceStartup + PrewarmDelay;
@@ -60,6 +65,29 @@ namespace ConversationMode
         IEnumerator PrewarmRoutine(string why)
         {
             prewarmRunning = true;
+            int gen = prewarmGen;
+            try
+            {
+            IEnumerator inner = PrewarmSteps(why, gen);
+            while (true)
+            {
+                bool more;
+                try { more = inner.MoveNext(); }
+                catch (System.Exception ex) { Debug.LogWarning(LogTag + "Prewarm (" + why + ") failed: " + ex.Message); break; }
+                if (!more) break;
+                yield return inner.Current;
+                if (gen != prewarmGen)
+                {
+                    if (DebugLogOn) Debug.Log(LogTag + "Prewarm (" + why + ") stopped: a newer transition came first.");
+                    break;
+                }
+            }
+            }
+            finally { prewarmRunning = false; }
+        }
+
+        IEnumerator PrewarmSteps(string why, int gen)
+        {
             System.Diagnostics.Stopwatch sw = new System.Diagnostics.Stopwatch();
             double focusMs = 0, hudMs = 0, renderMs = 0;
             try
@@ -97,10 +125,26 @@ namespace ConversationMode
                 yield return null;
             }
 
+            // v0.75.0 ripple: the region map (neighbours, region extents) is read once per session here, not mid-talk.
+            if (activeWindow == null && PlayerTags.On) { try { Ripple.EnsureMap(); } catch (System.Exception ex) { Debug.LogWarning(LogTag + "Prewarm: region map: " + ex.Message); } yield return null; }
+
+            // v0.67.8: race voice bark clips are built here, one per frame, never in the middle of a talk.
+            sw.Reset(); sw.Start();
+            int barkFrames = 0;
+            while (activeWindow == null && VoiceClick.Mode == 2)
+            {
+                bool done = true;
+                try { done = RaceBarks.PreloadStep(); } catch (System.Exception ex) { Debug.LogWarning(LogTag + "Prewarm: voice barks: " + ex.Message); }
+                if (done) break;
+                barkFrames++;
+                yield return null;
+            }
+            if (barkFrames > 0) Debug.Log(LogTag + string.Format("Prewarm: {0} voice bark clip(s) built, {1:0.0} ms.", barkFrames, sw.Elapsed.TotalMilliseconds));
+
             if (activeWindow == null && InWorldPortrait.Enabled)
             {
                 Material sample = null;
-                StaticNPC npc = FindObjectOfType<StaticNPC>();
+                StaticNPC npc = SceneCache.FirstStatic();
                 if (npc != null)
                     foreach (MeshRenderer r in npc.GetComponentsInChildren<MeshRenderer>(true))
                         if (r.sharedMaterial != null && r.sharedMaterial.mainTexture != null) { sample = r.sharedMaterial; break; }
@@ -114,7 +158,6 @@ namespace ConversationMode
             }
             Debug.Log(string.Format(LogTag + "Prewarm ({0}): portrait spots {1:0.0} ms, HUD mod scan {2:0.0} ms ({3} OnGUI components), portrait camera + warm-up render {4:0.0} ms, {5} HUD mod OnGUI gate(s) added in {6:0.0} ms.",
                 why, focusMs, hudMs, onGuiCache.Count, renderMs, gated, gateMs));
-            prewarmRunning = false;
         }
     }
 }

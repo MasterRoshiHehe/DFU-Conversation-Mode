@@ -1,0 +1,687 @@
+# AskRepeatLines.txt - repeated Ask questions on the same day (CM 0.67.13, AskRepeat.cs). Writer thread 2026-12-19.
+# Stage 1 leads into the real answer (code appends it). Stage 2 annoyed, answer follows. Stage 3 no answer, closes the topic only.
+# Lines never name the topic (person, place or guild). Khajiit third person, Argonians first person. Children gentle.
+
+[Ask:Repeat:1:Happy]
+As I said,
+Like I told you a moment ago,
+Oh, again? Happily.
+Sure, once more:
+Of course. As I said,
+No trouble. Again, then.
+
+[Ask:Repeat:1:Neutral]
+As I said,
+Like I told you,
+Again, then.
+As I mentioned earlier,
+I said this already, but fine.
+Once more, then.
+
+[Ask:Repeat:1:Angry]
+As I already said,
+I told you already.
+Again? Fine.
+Like I said,
+Pay attention this time.
+I'll say it once more.
+
+[Ask:Repeat:1]
+As I said,
+Like I told you,
+Again, then.
+As I said,
+As I already said,
+I told you already.
+
+[Ask:Repeat:1:Tone:Polite]
+Of course, since you ask so kindly. As I said,
+Happy to repeat it for you. As I said,
+
+[Ask:Repeat:1:Tone:Normal]
+As I said,
+Like I told you,
+
+[Ask:Repeat:1:Tone:Blunt]
+Again? Fine.
+Like I said.
+
+[Ask:Repeat:1:Arch:Caregiver]
+Of course, dear. As I said,
+Don't worry, I'll tell you again.
+
+[Ask:Repeat:1:Arch:Creator]
+As I said,
+Again, then. Plainly this time.
+
+[Ask:Repeat:1:Arch:Everyman]
+Like I said,
+Same as before,
+
+[Ask:Repeat:1:Arch:Explorer]
+As I said,
+Again? Sure. Like I said,
+
+[Ask:Repeat:1:Arch:Hero]
+As I said,
+I'll tell you again. As I said,
+
+[Ask:Repeat:1:Arch:Innocent]
+Oh! As I said,
+Oh, again? Sure! Like I said,
+
+[Ask:Repeat:1:Arch:Jester]
+Encore! As I said,
+Ha, a repeat performance. As I said,
+
+[Ask:Repeat:1:Arch:Lover]
+Mm, anything for you. As I said,
+Again? I don't mind. As I said,
+
+[Ask:Repeat:1:Arch:Magician]
+As I said,
+Again, then. Attend closely.
+
+[Ask:Repeat:1:Arch:Outlaw]
+Like I said,
+Again? Fine.
+
+[Ask:Repeat:1:Arch:Ruler]
+As I said,
+I shall repeat myself. Once.
+
+[Ask:Repeat:1:Arch:Sage]
+As I said,
+To repeat myself,
+
+[Ask:Repeat:1:Race:Khajiit]
+As this one said,
+Again? Khajiit will tell you.
+
+[Ask:Repeat:1:Race:Argonian]
+As I said,
+Again, then.
+
+[Ask:Repeat:1:Race:DarkElf]
+As I said,
+Again, outlander. Listen.
+
+[Ask:Repeat:1:Race:HighElf]
+As I said,
+I shall repeat myself.
+
+[Ask:Repeat:1:Race:WoodElf]
+Like I said!
+Again? Sure!
+
+[Ask:Repeat:1:Race:Nord]
+Like I said,
+Again? Ha. Fine.
+
+[Ask:Repeat:1:Race:Breton]
+As I mentioned,
+As I said,
+
+[Ask:Repeat:1:Race:Redguard]
+As I said,
+Again, then.
+
+[Ask:Repeat:1:Race:Imperial]
+As I said,
+To repeat,
+
+[Ask:Repeat:1:Race:Orc]
+Like I said,
+Again.
+
+[Ask:Repeat:1:Social:Commoners]
+Like I said,
+Same as before,
+
+[Ask:Repeat:1:Social:Merchants]
+As I said,
+Happy to repeat it,
+
+[Ask:Repeat:1:Social:Nobility]
+As I said,
+I shall repeat it once.
+
+[Ask:Repeat:1:Social:Scholars]
+As I said,
+To reiterate,
+
+[Ask:Repeat:1:Social:Underworld]
+Like I said,
+Again? Fine.
+
+[Ask:Repeat:1:FightersGuild]
+As I said,
+Again. Listen.
+
+[Ask:Repeat:1:MagesGuild]
+As I said,
+Again, then.
+
+[Ask:Repeat:1:HolyOrder]
+As I said,
+Patience is a virtue. Again,
+
+[Ask:Repeat:1:Temple]
+As I said, friend,
+Of course. Again,
+
+[Ask:Repeat:1:KnightlyOrder]
+As I said,
+I'll repeat it.
+
+[Ask:Repeat:1:DarkBrotherHood]
+As I said,
+Again.
+
+[Ask:Repeat:1:Necromancers]
+As I said,
+Again, then.
+
+[Ask:Repeat:1:Bards]
+As I sang before, so to speak,
+The chorus again, then.
+
+[Ask:Repeat:1:Witches]
+As I said,
+Again, then.
+
+[Ask:Repeat:1:Sly]
+Like I said,
+Again? Fine.
+
+[Ask:Repeat:1:Gender:Male]
+Like I said,
+Again? All right.
+
+[Ask:Repeat:1:Gender:Female]
+As I said,
+Again? All right.
+
+[Ask:Repeat:1:Rep:Low]
+As I said,
+Again? Fine.
+
+[Ask:Repeat:1:Rep:High]
+Of course. As I said,
+Happy to. As I said,
+
+[Ask:Repeat:1:RedLantern]
+As I said, love,
+Again, love? All right.
+
+[Ask:Repeat:1:Children]
+Like I said!
+Again? Okay!
+
+[Ask:Repeat:1:Age:Young]
+Like I said,
+Again? Okay.
+
+[Ask:Repeat:1:Age:Mature]
+As I said,
+Again, then.
+
+[Ask:Repeat:1:Age:Elderly]
+As I said, child,
+Again? My memory's better than yours. As I said,
+
+[Ask:Repeat:2:Happy]
+Ha, you've asked me that already! Fine.
+Forgetful, aren't you? All right.
+We've been over this. But fine.
+Again? You're lucky I like you.
+You asked me that earlier! Oh, fine.
+Still not stuck in your head? All right.
+
+[Ask:Repeat:2:Neutral]
+I just told you that. Fine.
+Were you even listening?
+You've asked me that already.
+Again? Fine. Listen this time.
+I've answered that. Once more.
+How many times? Fine.
+
+[Ask:Repeat:2:Angry]
+I just told you. Listen.
+Are you deaf? Fine.
+You've asked that already. Pay attention.
+Again? Fine, but this is the last time.
+I'm not saying it again after this.
+Were you listening at all?
+
+[Ask:Repeat:2]
+I just told you that. Fine.
+Were you even listening?
+You've asked me that already.
+Ha, you've asked me that already! Fine.
+I just told you. Listen.
+Are you deaf? Fine.
+
+[Ask:Repeat:2:Tone:Polite]
+You've asked that already, though very politely. Fine.
+Polite, but forgetful. All right.
+
+[Ask:Repeat:2:Tone:Normal]
+I just told you. Fine.
+You've asked that already.
+
+[Ask:Repeat:2:Tone:Blunt]
+You're rude and you don't listen. Fine.
+Barking the same question twice? Fine, once more.
+
+[Ask:Repeat:2:Arch:Caregiver]
+You've asked me that already, dear. It's all right.
+Are you feeling well? I told you earlier. Here.
+
+[Ask:Repeat:2:Arch:Creator]
+I just explained that. Fine.
+I told you already. Listen properly.
+
+[Ask:Repeat:2:Arch:Everyman]
+I told you that earlier. Fine.
+You asked me that already, friend.
+
+[Ask:Repeat:2:Arch:Explorer]
+You asked me that already. Lost your way?
+Again? You'd never last on the road. Fine.
+
+[Ask:Repeat:2:Arch:Hero]
+I told you already. Listen closely this time.
+Again? Very well. Pay heed.
+
+[Ask:Repeat:2:Arch:Innocent]
+Oh, didn't I tell you already? Um, all right.
+You asked me that before, didn't you? Here.
+
+[Ask:Repeat:2:Arch:Jester]
+Same question, same answer. Fine.
+Ha, again? Is this a game?
+
+[Ask:Repeat:2:Arch:Lover]
+You asked me that already, sweet. Distracted?
+Forgetful, aren't you? Fine.
+
+[Ask:Repeat:2:Arch:Magician]
+I have already explained that. Fine.
+Your memory is poor. Once more.
+
+[Ask:Repeat:2:Arch:Outlaw]
+I told you already. You wasting my time?
+Asked and answered. Fine.
+
+[Ask:Repeat:2:Arch:Ruler]
+I have already told you. Pay attention.
+Again? I don't repeat myself lightly.
+
+[Ask:Repeat:2:Arch:Sage]
+I told you earlier. Fine. Again.
+Repetition aids memory, I suppose. Once more.
+
+[Ask:Repeat:2:Race:Khajiit]
+This one told you already. Fine.
+Again? Khajiit's patience is short today.
+
+[Ask:Repeat:2:Race:Argonian]
+I told you already. Fine.
+You asked me before. Listen.
+
+[Ask:Repeat:2:Race:DarkElf]
+I just told you. Fine.
+Do your ears work? Again, then.
+
+[Ask:Repeat:2:Race:HighElf]
+I've told you. Must I explain everything twice?
+Again? How tiresome. Fine.
+
+[Ask:Repeat:2:Race:WoodElf]
+I told you that already! Fine.
+Again? Ha, fine.
+
+[Ask:Repeat:2:Race:Nord]
+I told you already! Fine.
+You asked that already. Short memory, eh?
+
+[Ask:Repeat:2:Race:Breton]
+I've told you already. Fine.
+Again? Very well.
+
+[Ask:Repeat:2:Race:Redguard]
+I told you already. Pay attention.
+Again? Fine.
+
+[Ask:Repeat:2:Race:Imperial]
+I've answered that already. Fine.
+Again? Very well.
+
+[Ask:Repeat:2:Race:Orc]
+Told you already.
+Again? Fine.
+
+[Ask:Repeat:2:Social:Commoners]
+Told you that already. Fine.
+Again? All right.
+
+[Ask:Repeat:2:Social:Merchants]
+I've told you already. Time is coin, you know.
+Again? Fine. Quickly.
+
+[Ask:Repeat:2:Social:Nobility]
+I have already told you. Do pay attention.
+Again? How tedious.
+
+[Ask:Repeat:2:Social:Scholars]
+I explained this earlier. Once more.
+Again? Do take notes.
+
+[Ask:Repeat:2:Social:Underworld]
+Told you already.
+You deaf or just slow?
+
+[Ask:Repeat:2:FightersGuild]
+I told you already. Focus.
+Again? Pay attention.
+
+[Ask:Repeat:2:MagesGuild]
+I've explained that already.
+Again? Attend this time.
+
+[Ask:Repeat:2:HolyOrder]
+I told you already. The Divines test my patience.
+Again? Very well.
+
+[Ask:Repeat:2:Temple]
+I told you already, friend. Here.
+Again? Patience. Very well.
+
+[Ask:Repeat:2:KnightlyOrder]
+I told you already. Mind your ears.
+Again? Very well.
+
+[Ask:Repeat:2:DarkBrotherHood]
+I told you already.
+You weren't listening.
+
+[Ask:Repeat:2:Necromancers]
+I told you already.
+Forgetful. Fine.
+
+[Ask:Repeat:2:Bards]
+I told you already! Was I that dull?
+Again? Fine. Encore.
+
+[Ask:Repeat:2:Witches]
+I told you already.
+Again? Listen.
+
+[Ask:Repeat:2:Sly]
+Told you already.
+You slow?
+
+[Ask:Repeat:2:Gender:Male]
+I told you already, friend.
+Again? Fine.
+
+[Ask:Repeat:2:Gender:Female]
+I told you already, dear.
+Again? Fine.
+
+[Ask:Repeat:2:Rep:Low]
+I told you already. Typical.
+Again? Of course you'd forget.
+
+[Ask:Repeat:2:Rep:High]
+You asked already, but for you, fine.
+Again? All right. Just for you.
+
+[Ask:Repeat:2:RedLantern]
+I told you already, love.
+Forgetful, love? Fine.
+
+[Ask:Repeat:2:Children]
+I told you already! Okay, again.
+You asked me that before! Okay.
+
+[Ask:Repeat:2:Age:Young]
+I just told you that.
+Again? Fine.
+
+[Ask:Repeat:2:Age:Mature]
+I told you already.
+Again? All right.
+
+[Ask:Repeat:2:Age:Elderly]
+I told you already. And I'm the old one here.
+Again? Fine. Listen this time.
+
+[Ask:Repeat:3:Happy]
+I've told you twice now. Ask someone else, friend.
+Ha, no. You've heard it already.
+You know the answer. I'm sure of it.
+Write it down next time. I'm done with that one.
+Not again! Ask someone else.
+You've had my answer. Twice.
+
+[Ask:Repeat:3:Neutral]
+I've told you already. Ask someone else.
+No. You've heard my answer.
+I'm not repeating myself again.
+Ask someone else.
+I've said all I'm going to say on that.
+Enough of that question.
+
+[Ask:Repeat:3:Angry]
+I've told you already. Ask someone else.
+No. I'm done answering that.
+Enough. You heard me the first time.
+Ask that again and I'll ignore you.
+I'm finished with that question.
+No more. You know the answer.
+
+[Ask:Repeat:3]
+I've told you already. Ask someone else.
+No. You've heard my answer.
+I'm not repeating myself again.
+I've told you twice now. Ask someone else, friend.
+I've told you already. Ask someone else.
+No. I'm done answering that.
+
+[Ask:Repeat:3:Tone:Polite]
+Good manners won't make me say it a third time.
+Kindly asked, but no. You've heard it.
+
+[Ask:Repeat:3:Tone:Normal]
+No. You've heard it.
+I've told you already.
+
+[Ask:Repeat:3:Tone:Blunt]
+No. Rude and forgetful. Ask someone else.
+Snap at me all you like. I'm done with that one.
+
+[Ask:Repeat:3:Arch:Caregiver]
+I've told you twice, dear. Ask someone else, and rest a while.
+Write it down, dear. I've said it already.
+
+[Ask:Repeat:3:Arch:Creator]
+I've explained it twice. I've work to think about.
+No. You've had it already.
+
+[Ask:Repeat:3:Arch:Everyman]
+I've told you already, friend. Ask someone else.
+Nope. Heard it twice now.
+
+[Ask:Repeat:3:Arch:Explorer]
+I've told you twice. Find it yourself, then.
+No more. You'll have to see for yourself.
+
+[Ask:Repeat:3:Arch:Hero]
+I've told you twice. I won't say it again.
+No. You've heard my answer.
+
+[Ask:Repeat:3:Arch:Innocent]
+Um, I already told you. Twice! Maybe ask someone else?
+I think you know already. Don't you?
+
+[Ask:Repeat:3:Arch:Jester]
+No more encores. Ask someone else.
+The joke's worn thin. You've heard it.
+
+[Ask:Repeat:3:Arch:Lover]
+I've told you twice, sweet. Ask someone else.
+No more on that, sweet.
+
+[Ask:Repeat:3:Arch:Magician]
+I have explained it twice. Consult someone else.
+No. You have heard it.
+
+[Ask:Repeat:3:Arch:Outlaw]
+I told you twice. Find someone else.
+No. Ask somebody who cares.
+
+[Ask:Repeat:3:Arch:Ruler]
+I have told you twice. That will be all on the matter.
+No. You have had my answer.
+
+[Ask:Repeat:3:Arch:Sage]
+I have answered that twice. Ask another.
+No. You know the answer already.
+
+[Ask:Repeat:3:Race:Khajiit]
+This one has told you twice. Ask another.
+No more. Khajiit is done with that question.
+
+[Ask:Repeat:3:Race:Argonian]
+I've told you twice. Ask another.
+No. You know it already.
+
+[Ask:Repeat:3:Race:DarkElf]
+I've said it twice. Ask someone else.
+No. I'm done with that one.
+
+[Ask:Repeat:3:Race:HighElf]
+I've explained it twice. Ask someone else.
+No. You heard me.
+
+[Ask:Repeat:3:Race:WoodElf]
+I've told you twice! Ask someone else.
+Nope. Heard it already.
+
+[Ask:Repeat:3:Race:Nord]
+Told you twice. Ask someone else.
+No. Enough of that.
+
+[Ask:Repeat:3:Race:Breton]
+I've told you twice. Ask elsewhere.
+No. Enough.
+
+[Ask:Repeat:3:Race:Redguard]
+I've told you twice. Ask another.
+No more.
+
+[Ask:Repeat:3:Race:Imperial]
+I've answered that twice. Ask someone else.
+No. You've had your answer.
+
+[Ask:Repeat:3:Race:Orc]
+Told you twice. No.
+Enough.
+
+[Ask:Repeat:3:Social:Commoners]
+Told you twice. Ask someone else.
+No. You heard me.
+
+[Ask:Repeat:3:Social:Merchants]
+I've told you twice. I've customers.
+No more. Time is money.
+
+[Ask:Repeat:3:Social:Nobility]
+I have told you twice. That is quite enough.
+No. You have had your answer.
+
+[Ask:Repeat:3:Social:Scholars]
+I've explained it twice. Consult another source.
+No. You have it already.
+
+[Ask:Repeat:3:Social:Underworld]
+Told you twice. Get it elsewhere.
+No. Done.
+
+[Ask:Repeat:3:FightersGuild]
+Told you twice. Ask someone else.
+No. Enough.
+
+[Ask:Repeat:3:MagesGuild]
+I have explained it twice. Consult another.
+No. You have it.
+
+[Ask:Repeat:3:HolyOrder]
+I've told you twice. Seek elsewhere.
+No. You have your answer.
+
+[Ask:Repeat:3:Temple]
+I've told you twice. Ask another, and go with the Divines.
+No more, friend.
+
+[Ask:Repeat:3:KnightlyOrder]
+I've told you twice. Seek another.
+No. Enough.
+
+[Ask:Repeat:3:DarkBrotherHood]
+Twice is enough.
+No.
+
+[Ask:Repeat:3:Necromancers]
+Twice. No more.
+No.
+
+[Ask:Repeat:3:Bards]
+Twice I've told you. The song's over.
+No more verses on that.
+
+[Ask:Repeat:3:Witches]
+I've told you twice. Ask elsewhere.
+No.
+
+[Ask:Repeat:3:Sly]
+Told you twice. Find it elsewhere.
+No.
+
+[Ask:Repeat:3:Gender:Male]
+Told you twice. Ask someone else.
+No. Enough.
+
+[Ask:Repeat:3:Gender:Female]
+I've told you twice. Ask someone else.
+No more on that.
+
+[Ask:Repeat:3:Rep:Low]
+I've told you twice. I'm done with you on that.
+No. Ask someone else.
+
+[Ask:Repeat:3:Rep:High]
+I've told you twice, even for you. Ask someone else.
+No more on that. Sorry.
+
+[Ask:Repeat:3:RedLantern]
+I've told you twice, love. Ask someone else.
+No more, love.
+
+[Ask:Repeat:3:Children]
+I already told you two times! Ask a grown-up.
+I told you already. Maybe ask someone else?
+
+[Ask:Repeat:3:Age:Young]
+I told you twice. Ask someone else.
+Nope. Done with that.
+
+[Ask:Repeat:3:Age:Mature]
+I've told you twice. Ask someone else.
+No more on that.
+
+[Ask:Repeat:3:Age:Elderly]
+I've told you twice. Ask someone else, child.
+No more. My voice is tired.

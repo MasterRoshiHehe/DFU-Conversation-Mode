@@ -33,9 +33,9 @@ namespace ConversationMode
             return spanVal;
         }
 
-        class Bark { public string Asset, Race, Gender, Tag; public AudioClip Clip; public bool Tried; }
+        class Bark { public string Asset, Race, Gender, Tag, Pitch; public float Comp = float.NaN; public AudioClip Clip; public bool Tried, Raw; public string StepClip, StepPlay; }
         static List<Bark> all;
-        static readonly Dictionary<string, int> lastPick = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, int> lastPick = new Dictionary<string, int>();
         static float lastGap = 0.055f;
         static float lastAt = -1f;
 
@@ -49,12 +49,66 @@ namespace ConversationMode
             {
                 int slash = path.LastIndexOf('/');
                 string file = slash >= 0 ? path.Substring(slash + 1) : path;
-                if (!file.StartsWith("CMVoice_", StringComparison.Ordinal) || !file.EndsWith(".wav", StringComparison.OrdinalIgnoreCase)) continue;
-                string[] parts = file.Substring(0, file.Length - 4).Split('_');
+                if (!file.StartsWith("CMVoice_", StringComparison.Ordinal)) continue;
+                // v0.67.8: barks ship as raw WAV bytes (.bytes TextAssets) and become clips in code (AudioClip.Create);
+                // .wav entries (bundled AudioClips) are still read for older manifests.
+                bool raw = file.EndsWith(".bytes", StringComparison.OrdinalIgnoreCase);
+                if (!raw && !file.EndsWith(".wav", StringComparison.OrdinalIgnoreCase)) continue;
+                string stem = file.Substring(0, file.LastIndexOf('.'));
+                string[] parts = stem.Split('_');
                 if (parts.Length < 4) continue;
-                all.Add(new Bark { Asset = file.Substring(0, file.Length - 4), Race = parts[1], Gender = parts[2], Tag = parts[3] });
+                // v0.67.31: optional 5th part = the file's "-High|Mid|Low" pitch suffix (balances age pitching); any other suffix is ignored
+                string suf = parts.Length > 4 ? parts[4] : null;
+                bool isPitch = suf == "High" || suf == "Mid" || suf == "Low";
+                all.Add(new Bark { Asset = stem, Race = parts[1], Gender = parts[2], Tag = parts[3], Pitch = isPitch ? suf : null, Raw = raw });
             }
             Debug.Log("[ConversationMode] Voice barks: " + all.Count + " bundled.");
+        }
+
+        // v0.67.8 (crash at a Nord blacksmith, 2026-12-19: the game died natively inside VoiceClick.Tick the first time
+        // her bark clip was loaded/played mid-talk): every bark clip is now built ahead, at prewarm (game load / door
+        // transition, outside any talk), from the WAV bytes with AudioClip.Create, so the talk never loads audio from the
+        // asset bundle. One clip per prewarm call, logged; a clip that fails stays null and that NPC gets the clicks.
+        public static bool PreloadStep()
+        {
+            Load();
+            if (all == null) return true;
+            foreach (Bark b in all)
+            {
+                if (b.Tried) continue;
+                FreezeWatch.Step("RaceBarks preload " + b.Asset);
+                ClipOf(b);
+                return false;
+            }
+            return true;
+        }
+
+        static AudioClip FromWav(string name, byte[] w)
+        {
+            if (w == null || w.Length < 44 || w[0] != 'R' || w[1] != 'I' || w[2] != 'F' || w[3] != 'F') return null;
+            int pos = 12, ch = 0, rate = 0, bits = 0, dataAt = -1, dataLen = 0;
+            while (pos + 8 <= w.Length)
+            {
+                string id = System.Text.Encoding.ASCII.GetString(w, pos, 4);
+                int size = BitConverter.ToInt32(w, pos + 4);
+                if (size < 0 || pos + 8 + size > w.Length) size = w.Length - pos - 8;
+                if (id == "fmt " && size >= 16)
+                {
+                    ch = BitConverter.ToInt16(w, pos + 10);
+                    rate = BitConverter.ToInt32(w, pos + 12);
+                    bits = BitConverter.ToInt16(w, pos + 22);
+                }
+                else if (id == "data") { dataAt = pos + 8; dataLen = size; }
+                pos += 8 + size + (size & 1);
+            }
+            if (bits != 16 || ch < 1 || ch > 2 || rate < 4000 || rate > 96000 || dataAt < 0) return null;
+            int frames = dataLen / (2 * ch);
+            if (frames < 1) return null;
+            var data = new float[frames * ch];
+            for (int i = 0; i < data.Length; i++) data[i] = BitConverter.ToInt16(w, dataAt + i * 2) / 32768f;
+            AudioClip a = AudioClip.Create(name, frames, ch, rate, false);
+            a.SetData(data, 0);
+            return a;
         }
 
         // NPC race -> folder race key.
@@ -84,7 +138,35 @@ namespace ConversationMode
         public static bool Nya;
         // Dormant: mixing vowel clips inside one NPC's speech (needs many files per voice). Off until the user asks.
         const bool SpliceClips = false;
-        static bool IsNya(Bark b) { return b.Tag.IndexOf("nya", StringComparison.OrdinalIgnoreCase) >= 0; }
+        // v0.67.31 (user): clips are recorded at High / Mid / Low pitch (file name suffix). Voice choice prefers the clip whose
+        // pitch suits the NPC's age (Web [Sum:BarkClipFit], Choice = <Stage>_<Pitch>, highest wins, name seed breaks ties), and
+        // each clip is pulled toward Mid by [Sum:BarkClipPitch] before the age shift, so High/Mid/Low clips sound alike in range.
+        static readonly Dictionary<string, Bark> fitPick = new Dictionary<string, Bark>();
+        static Bark PickFor(SocialContext c, List<Bark> pool, string who)
+        {
+            string key = who + "|" + pool.Count;
+            Bark hit;
+            if (fitPick.TryGetValue(key, out hit)) return hit;
+            string stage = NpcAge.Stage(c);
+            float best = float.NegativeInfinity;
+            var top = new List<Bark>();
+            foreach (Bark b in pool)
+            {
+                float f = Web.Sum("BarkClipFit", c, 0f, Web.NoBuiltIn, null, -1, stage + "_" + (b.Pitch ?? "None"));
+                if (f > best + 0.0001f) { best = f; top.Clear(); top.Add(b); }
+                else if (Mathf.Abs(f - best) <= 0.0001f) top.Add(b);
+            }
+            hit = top[(int)(SpeechVoice.Hash("voice|" + who) % (uint)top.Count)];
+            if (fitPick.Count > 64) fitPick.Clear();
+            fitPick[key] = hit;
+            return hit;
+        }
+        internal static void ResetPicks() { fitPick.Clear(); }
+        static float ClipComp(SocialContext c, Bark b)
+        {
+            if (float.IsNaN(b.Comp)) b.Comp = b.Pitch == null ? 1f : Mathf.Clamp(Web.Sum("BarkClipPitch", c, 0f, Web.NoBuiltIn, null, -1, b.Pitch), 0.7f, 1.4f);
+            return b.Comp;
+        }
 
         // v0.54.0 (user): Web.txt [Sum:BarkAllowed] (Choice = clip group) > 0 = this NPC may use the clip; e.g. the Nya clips
         // only for NPCs tagged Ohmes in our NPCFR JSON ("NpcTags"). Cached per NPC and group.
@@ -111,25 +193,41 @@ namespace ConversationMode
             if (race == null || all.Count == 0) return null;
             string g = c.Gender == (int)Genders.Female ? "Female" : c.Gender == (int)Genders.Male ? "Male" : null;
             var plain = new List<Bark>();
-            var nya = new List<Bark>();
-            foreach (Bark b in all)
-                if (b.Race == race && (b.Gender == "Any" || b.Gender == g) && Allowed(c, b)) (IsNya(b) ? nya : plain).Add(b);
-            List<Bark> r = Nya ? (nya.Count > 0 ? nya : plain) : (plain.Count > 0 ? plain : nya);
-            return r.Count > 0 ? r : null;
+            // v0.60.13 (user: Ohmes clips moved to their own src\Voices\Ohmes folder): Web.txt [First:VoiceRaceKey] may give
+            // an NPC another voice folder (Ohmes-style Khajiit -> Ohmes). Without clips for that folder and gender, its race's own.
+            string to = null;
+            try { to = Web.FirstWord("VoiceRaceKey", c, "Keep"); } catch { }
+            if (!string.IsNullOrEmpty(to) && to != "Keep")
+                foreach (Bark b in all)
+                    if (b.Race == to && (b.Gender == "Any" || b.Gender == g) && Allowed(c, b)) plain.Add(b);
+            if (plain.Count == 0)
+                foreach (Bark b in all)
+                    if (b.Race == race && (b.Gender == "Any" || b.Gender == g) && Allowed(c, b)) plain.Add(b);
+            return plain.Count > 0 ? plain : null;   // v0.68.13: Ohmes clips are an ordinary race voice set (no Nya special case)
         }
 
         static AudioClip ClipOf(Bark b)
         {
             if (b.Tried) return b.Clip;
             b.Tried = true;
-            try { b.Clip = VoiceClick.mod.GetAsset<AudioClip>(b.Asset); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Voice bark " + b.Asset + " not loaded: " + e.Message); }
+            try
+            {
+                if (b.Raw)
+                {
+                    TextAsset t = VoiceClick.mod.GetAsset<TextAsset>(b.Asset);
+                    b.Clip = t != null ? FromWav(b.Asset, t.bytes) : null;
+                }
+                else b.Clip = VoiceClick.mod.GetAsset<AudioClip>(b.Asset);
+                if (b.Clip != null && (b.Clip.length <= 0f || b.Clip.length > 5f)) b.Clip = null;
+                Debug.Log("[ConversationMode] Voice bark " + b.Asset + (b.Clip != null ? string.Format(": ready ({0:0.000} s).", b.Clip.length) : ": not usable, clicks instead."));
+            }
+            catch (Exception e) { b.Clip = null; Debug.LogWarning("[ConversationMode] Voice bark " + b.Asset + " not loaded: " + e.Message); }
             return b.Clip;
         }
 
         // The vocal sound a file is named after (FemO, FemAh, MaleEe2): its first vowel letter; '\0' = no vowel (a free tag).
         static char TagVowel(string tag)
         {
-            if ((tag ?? "").IndexOf("nya", StringComparison.OrdinalIgnoreCase) >= 0) return '\0';   // Nya barks are free tags
             foreach (char ch in tag ?? "")
             {
                 char u = char.ToUpperInvariant(ch);
@@ -168,7 +266,7 @@ namespace ConversationMode
             {
                 // v0.48.6 (user 2026-12-17, until further notice): every clip is ONE voice. An NPC keeps the same clip
                 // (picked from its name seed) for all its barks; clips are never mixed inside one person's speech.
-                chosen = pool[(int)(SpeechVoice.Hash("voice|" + who) % (uint)pool.Count)];
+                chosen = PickFor(c, pool, who);
             }
             else
             {
@@ -182,7 +280,9 @@ namespace ConversationMode
                 chosen = pick[i];
                 lastPick[who] = chosen.GetHashCode();
             }
-            AudioClip a = ClipOf(chosen);
+            // v0.67.8: clips are built at prewarm; one not ready yet is built now only for a raw (.bytes) bark
+            FreezeWatch.Step(chosen.StepClip ?? (chosen.StepClip = "RaceBarks clip " + chosen.Asset));
+            AudioClip a = chosen.Tried || chosen.Raw ? ClipOf(chosen) : null;
             if (a == null) return false;
             lastAt = now;
             lastGap = Mathf.Clamp(a.length * 0.6f, 0.055f, 0.12f);
@@ -195,7 +295,10 @@ namespace ConversationMode
             own = 1f + (own - 1f) * span;
             melody = 1f + (melody - 1f) * span;
             AudioSource s = VoiceClick.Source();
-            s.pitch = own * melody;
+            float pitch = own * melody * NpcAge.BarkPitch(c, who) * ClipComp(c, chosen);   // v0.65.0: Web [Sum:BarkAgePitch] (note: pitch also changes speed)
+            if (float.IsNaN(pitch) || float.IsInfinity(pitch)) pitch = 1f;
+            s.pitch = Mathf.Clamp(pitch, 0.5f, 2f);
+            FreezeWatch.Step(chosen.StepPlay ?? (chosen.StepPlay = "RaceBarks play " + chosen.Asset));
             float vol = VoiceClick.Volume;
             try { vol *= DaggerfallWorkshop.DaggerfallUnity.Settings.SoundVolume; } catch { }
             s.PlayOneShot(a, vol);

@@ -2042,3 +2042,94 @@ Khajiit has waited long enough.
 This one has no more patience for silence.
 Speak, or Khajiit will find better company.
 Enough. Khajiit is done waiting.
+
+# ===== AGE variants (CM 0.65.0): :Age:<Young|Mature|Elderly> (Adult = plain lines). After Arch/Tags/Flavour, before Social/Race. =====
+[Idle:1:Age:Young]
+Um, hello? You were saying?
+So... are you going to say something?
+Hello? I've got things to do, you know.
+Are you always this quiet?
+Did you forget what you were going to say?
+
+[Idle:Lower:1:Age:Young]
+Um, up here?
+
+[Idle:2:Age:Young]
+This is getting awkward.
+You're kind of strange, you know that?
+Seriously, are you all right?
+I'm getting bored here.
+Hello? Anyone in there?
+
+[Idle:Lower:2:Age:Young]
+Stop staring, it's weird.
+
+[Idle:3:Age:Young]
+Fine, I'll just stand here then.
+You're the weirdest person I've met today.
+I'm going to start counting my fingers.
+Wow. Riveting.
+Is this a staring contest? I'll win.
+
+[Idle:Lower:3:Age:Young]
+Hello? Eyes up?
+
+[Idle:1:Age:Mature]
+Yes? Go on.
+Something on your mind?
+I'm listening.
+Take your time. Within reason.
+Well?
+
+[Idle:Lower:1:Age:Mature]
+My face is up here, you know.
+
+[Idle:2:Age:Mature]
+I do have other things to see to.
+Are you going to say something?
+I haven't got all day.
+Still with me?
+Hm. Anything?
+
+[Idle:Lower:2:Age:Mature]
+Eyes up, if you please.
+
+[Idle:3:Age:Mature]
+I've a full day ahead of me, you know.
+This is wasting both our time.
+I'll wait. But not forever.
+Lost for words? Happens to us all.
+Right. When you're ready.
+
+[Idle:Lower:3:Age:Mature]
+Still staring?
+
+[Idle:1:Age:Elderly]
+Eh? Did you say something?
+Speak up, young one.
+Hm? I'm listening. Mostly.
+Go on, then. I'm not getting any younger.
+Well? Out with it.
+
+[Idle:Lower:1:Age:Elderly]
+Staring at an old one? Odd.
+
+[Idle:2:Age:Elderly]
+At my age, I can't wait forever.
+I might nod off, you know.
+You young ones, always dawdling.
+Hm. I've seen glaciers move faster.
+Still there? My eyes aren't what they were.
+
+[Idle:Lower:2:Age:Elderly]
+Eyes up, young one.
+
+[Idle:3:Age:Elderly]
+I could have had a nap by now.
+I've waited for less in my long life. Well, maybe not.
+I'll be dead before you speak.
+Take your time. I've only so much of it left.
+Hmph. In my day, folk spoke up.
+
+[Idle:Lower:3:Age:Elderly]
+Hmph. Still looking?

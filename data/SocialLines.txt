@@ -544,7 +544,15 @@ Do you know the hour?
 Night falls, and trouble walks. State your business.
 I should be abed. Speak, then.
 [Mood:Dawn:Social:Merchants]
+Early for business, but coin never sleeps. What do you need?
+The day's trade hasn't even begun. Still, I'm listening.
+Up early? Good. Early bargains are the best ones.
+Morning. Let's see if today turns a profit. What is it?
 [Mood:Night:Social:Merchants]
+Late for business, but I'll hear you out.
+At this hour? It had better be worth my while.
+Most honest trade sleeps by now. What do you want?
+Night already. Make it quick, and make it worth something.
 [Mood:Evening:Social:Commoners]
 A long day behind us. Speak, if you like.
 [Mood:Night:Social:Underworld]
@@ -568,6 +576,10 @@ The shadows lengthen. Good time for quiet words.
 [Mood:Night:Sly]
 Lanterns low and ears low. Speak softly.
 [Mood:Day:FightersGuild]
+Speak plainly. Daylight's wasting.
+Good day for a fight. What do you need?
+Keep it short. I've a blade to keep sharp.
+Broad daylight and all's quiet. What is it?
 [Mood:Night:KnightlyOrder]
 The watch never sleeps. Speak, but briefly.
 

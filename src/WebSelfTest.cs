@@ -24,6 +24,19 @@ namespace ConversationMode
     {
         const string PrefKey = "ConversationMode.WebSelfTest";
         static bool hooked, done;
+        static bool forced;                  // v0.74.x CM Auto Test: RunNow skips the TesterLog switch and the once-per-build stamp
+        static Action<string> onReport;
+        static WebSelfTest inst;
+
+        // v0.74.x CM Auto Test: run the whole self-test now (time-sliced as usual) and hand the final report text to `report`.
+        // False when Web.txt isn't loaded, the runner doesn't exist yet or a run is already going.
+        public static bool RunNow(Action<string> report)
+        {
+            if (inst == null || inst.running || !Web.Loaded) return false;
+            forced = true; onReport = report; done = false;
+            inst.runAt = Time.realtimeSinceStartup;
+            return true;
+        }
         float runAt = -1f;
 
         // Called from Web.Load: one hidden runner object.
@@ -38,6 +51,7 @@ namespace ConversationMode
 
         void Start()
         {
+            inst = this;
             SaveLoadManager.OnLoad += sd => { if (!done && !running) runAt = Time.realtimeSinceStartup + 4f; };
         }
 
@@ -63,20 +77,22 @@ namespace ConversationMode
             ConversationModeMain m = ConversationModeMain.Instance;
             if (!running)
             {
-                if (m == null || !m.DebugLogOn || !Web.Loaded) { done = true; return; }
+                if (m == null || (!m.DebugLogOn && !forced) || !Web.Loaded) { done = true; return; }
                 string stamp = Web.Stamp;
-                if (PlayerPrefs.GetString(PrefKey, "") == stamp) { done = true; Debug.Log("[ConversationMode] Web self-test: already ran for this build (" + stamp + ")."); return; }
-                PlayerPrefs.SetString(PrefKey, stamp); PlayerPrefs.Save();
+                if (!forced && PlayerPrefs.GetString(PrefKey, "") == stamp) { done = true; Debug.Log("[ConversationMode] Web self-test: already ran for this build (" + stamp + ")."); return; }
+                if (!forced) { PlayerPrefs.SetString(PrefKey, stamp); PlayerPrefs.Save(); }
                 Begin();
                 return;
             }
             Slice();
         }
 
+        static bool onceChecked;
+
         void Begin()
         {
-            Web.TestSeen.Clear(); Web.TestBad.Clear(); Web.TestExamples.Clear();
-            calls = 0; errors = 0; errorKinds.Clear(); errorExamples.Clear();
+            Web.TestSeen.Clear(); Web.TestBad.Clear(); Web.TestExamples.Clear(); Web.TestFallback.Clear();
+            wire.Clear(); onceChecked = false; calls = 0; errors = 0; failedChecks = 0; errorKinds.Clear(); errorExamples.Clear();
             factions = PickFactions();
             pi = 0; fi = 0; ki = 0; contexts = 0; n = 0; busyMs = 0; lastQuarter = 0;
             total = System.Diagnostics.Stopwatch.StartNew();
@@ -153,7 +169,7 @@ namespace ConversationMode
         static readonly string[] OpinionKeys = { "FriendlyAnswer", "BustedStaring", "BustedPatience", "Dismissed", "HitDodged", "HitLanded",
             "TooManyQuestions", "ResponseEnded", "BribeAskedOffended", "BribeOffended", "Intimidated", "IntimidateBrave", "IntimidateFailed", "TonePassed", "ToneFailed" };
 
-        static int calls, errors;
+        static int calls, errors, failedChecks;   // v0.77.3: failed checks counted apart from calls that threw
         static readonly string[] TownActs = { "BustedStaring", "Dismissed", "HitLanded", "HitDodged", "Intimidated", "IntimidateFailed", "IntimidateBrave", "BribeTaken", "BribeTheirPrice", "BribeOffended", "DemandRefused", "DemandIgnored", "DemandCalledOut", "RetaliationFee", "RetaliationFine", "RetaliationCurse", "RetaliationSpell", "RetaliationDrain", "RetaliationWarning", "RetaliationArrest", "ThrownOut", "FriendlyAnswer" };   // v0.53.0
         static readonly Dictionary<string, int> errorKinds = new Dictionary<string, int>();
         static readonly List<string> errorExamples = new List<string>();
@@ -196,7 +212,7 @@ namespace ConversationMode
                 LastDay = Social.Today() - n % 9, PrevDay = Social.Today() - n % 20
             };
             if (n % 6 == 0) rec.Flags.Add("threatened");
-            var c = new SocialContext { Npc = rec, Disposition = disp, NpcFaction = faction, Gender = n % 2, NpcTags = n % 3 == 0 ? new List<string> { "Ohmes" } : new List<string>() };   // v0.54.0 tags
+            var c = new SocialContext { Npc = rec, Disposition = disp, NpcFaction = faction, Gender = n % 2, NpcTags = n % 3 == 0 ? new List<string> { "Ohmes" } : n % 5 == 1 ? new List<string> { "Elderly" } : n % 7 == 2 ? new List<string> { "Young" } : new List<string>() };   // v0.54.0 tags
             c.RaceShown = Races[n % Races.Length];
             int id = faction;
             try
@@ -218,6 +234,58 @@ namespace ConversationMode
             return c;
         }
 
+        // v0.67.23 (tone audit): proves a feature's OWN call reads the live tone, not just that Web.Sum has Tone rows. The tone is
+        // forced (ConversationModeMain.ToneOverride) to Polite, Normal and Blunt; the feature "varied" for this NPC when two
+        // results differ. A feature that never varies for any NPC is reported as NO TONE EFFECT.
+        static readonly Dictionary<string, int[]> wire = new Dictionary<string, int[]>();
+        static void Wire(string feature, Func<string> f)
+        {
+            int[] w;
+            if (!wire.TryGetValue(feature, out w)) { w = new int[2]; wire[feature] = w; }
+            try
+            {
+                string[] r = new string[3];
+                for (int t = 0; t < 3; t++) { ConversationModeMain.ToneOverride = t; r[t] = f(); }
+                w[0]++;
+                if (r[0] != r[1] || r[1] != r[2]) w[1]++;
+            }
+            catch (Exception e) { errors++; if (errorExamples.Count < 40) errorExamples.Add("Wire " + feature + ": " + e.GetType().Name + " " + e.Message); }
+            finally { ConversationModeMain.ToneOverride = -1; }
+        }
+
+        static void WireAll(SocialContext c)
+        {
+            calls++;
+            Wire("AgeReveal", () => string.Join("/", new[] { AboutTalk.AgeRevealKind(c, 0.1f), AboutTalk.AgeRevealKind(c, 0.5f), AboutTalk.AgeRevealKind(c, 0.9f) }));
+            Wire("ServiceGrudge", () => ConversationModeMain.SvcGrudgeFor(c).ToString());
+            Wire("ServiceRefuseTone", () => ConversationModeMain.ToneRefusesService(c).ToString());
+            Wire("AboutGuard", () => AboutTalk.Guarded(c).ToString());
+            Wire("PryLimit", () => AboutTalk.PryLimit(c).ToString());
+            foreach (string act in new[] { "Apology", "Smooth", "Bribe", "Intimidate", "Haggle", "CallOut" })
+            { string a2 = act; Wire("ActOdds:" + a2, () => SocialActs.Odds(c, a2, 0.5f, null).ToString("0.000")); }
+            foreach (float ratio in new[] { 0.6f, 1f, 1.5f }) { float r2 = ratio; Wire("BribeAccept", () => SocialActs.BribeAccept(c, r2, 0.4f).ToString("0.000")); }
+            foreach (string ok in new[] { "BribeTaken", "Persuade", "DemandPaid", "FriendlyAnswer", "Intimidated", "IntimidateFailed", "BribeOffended", "BribeRefused", "DemandCalledOut" })
+            { string k2 = ok; Wire("OpinionChange:" + k2, () => NpcDisposition.ChangeAmount(c, k2, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Ratio", 1f }, { "Greed", 0.4f }, { "Score", 2f } }).ToString()); }
+            foreach (float roll in new[] { 0.2f, 0.6f }) { float r2 = roll; Wire("BribeOffends", () => SocialActs.BribeOffends(c, 0.3f, r2).ToString()); }
+        }
+
+        static string NameTitleProbe(SocialContext c) { string w; return NameReveal.Title(c, out w) + "|" + w; }   // v0.70.0
+
+        // v0.73.0: a store/feature self-check that returns "ok" or "FAIL ..." (Call ignored the result, so a failing
+        // Events/Names/Tags check was never reported). Counted as an error with its message.
+        static void Check(string what, Func<string> f)
+        {
+            calls++;
+            string r;
+            try { r = f(); }
+            catch (Exception e) { r = "exception " + e.GetType().Name + " " + e.Message; }
+            if (r == "ok") return;
+            failedChecks++;
+            string k = what + ": " + r;
+            int n; errorKinds.TryGetValue(k, out n); errorKinds[k] = n + 1;
+            if (n == 0 && errorExamples.Count < 40) errorExamples.Add(k + " [" + Web.TestCase + "]");
+        }
+
         static void Call(string what, Action a)
         {
             calls++;
@@ -236,6 +304,41 @@ namespace ConversationMode
             NpcArch a = Archetypes.For(c);
             Retaliation.Read r = null;
             Call("Assess", () => r = Retaliation.Assess(c));
+            WireAll(c);
+            // v0.67.22: the refusal section weights (Web.txt [Sum:RefusalWeight]) must equal the old numbers; the seeded roll
+            // must replay the same sequence after a reset (no reload fishing) and stay inside 0..1.
+            string[] rwKinds = { "Faction", "Guild", "ArchLead", "Arch", "Age", "Social", "Race", "Gender", "Generic", "PlayerGender", "PlayerRace", "PlayerClass" };
+            int[] rwOld = { 6, 4, 7, 5, 4, 3, 3, 2, 1, 2, 2, 2 };
+            for (int rk = 0; rk < rwKinds.Length; rk++) { int k2 = rk; Call("RefusalWeight", () => Web.Sum("RefusalWeight", c, 0f, rwOld[k2], null, -1, rwKinds[k2])); }
+            // v0.67.31: bark clip pitch tables (Web.txt [Sum:BarkClipFit], [Sum:BarkClipPitch]) must resolve for every stage/pitch.
+            foreach (string pt in new[] { "High", "Mid", "Low", "None" })
+            {
+                string p2 = pt;
+                Call("BarkClipPitch", () => Web.Sum("BarkClipPitch", c, 0f, Web.NoBuiltIn, null, -1, p2));
+                foreach (string st in NpcAge.Stages) { string st2 = st; Call("BarkClipFit", () => Web.Sum("BarkClipFit", c, 0f, Web.NoBuiltIn, null, -1, st2 + "_" + p2)); }
+            }
+            Call("LookClickSlop", () => Web.Sum("LookClickSlop", c, 0f, Web.NoBuiltIn));   // v0.68.9
+            Call("LookSwitchLock", () => Web.Sum("LookSwitchLock", c, 0f, Web.NoBuiltIn));
+            // v0.68.11 temple donation: tables resolve for every rank/amount, tier boundaries, tone changes the opinion
+            foreach (int amt in new[] { 10, 50, 100, 500, 1000, 5000 })
+                foreach (int rk in new[] { 0, 3, 9 })
+                {
+                    int a2 = amt, r2 = rk;
+                    Call("DonationTier", () => { string tr; ConversationModeMain.DonationVars(c, a2, r2, out tr); if (Array.IndexOf(new[] { "Token", "Fair", "Generous", "Great" }, tr) < 0) throw new Exception("tier " + tr); });
+                }
+            Call("DonationSums", () => { if (Web.ListOnly("DonationSums", c) == null) throw new Exception("no DonationSums list"); });
+            Wire("OpinionChange:Donation", () => { string tr; var dv = ConversationModeMain.DonationVars(c, 500, 0, out tr); return NpcDisposition.ChangeAmount(c, "Donation", dv).ToString(); });
+            Wire("DonationAccept", () => { string tr; var dv = ConversationModeMain.DonationVars(c, 10, 0, out tr); return Web.Sum("DonationAccept", c, 0f, Web.NoBuiltIn, dv, null, ConversationModeMain.CurTone(), "Token").ToString("0.00"); });
+            Call("SeededRoll", () =>
+            {
+                SocialActs.ResetRolls();
+                float r1 = SocialActs.Roll(c, "selftest"), r2 = SocialActs.Roll(c, "selftest");
+                SocialActs.ResetRolls();
+                float s1 = SocialActs.Roll(c, "selftest"), s2 = SocialActs.Roll(c, "selftest");
+                if (c.Npc != null && c.Npc.Key != null && (r1 != s1 || r2 != s2)) throw new Exception("roll sequence not repeatable");
+                if (r1 < 0f || r1 >= 1f || r2 < 0f || r2 >= 1f) throw new Exception("roll out of range");
+                SocialActs.ResetRolls();
+            });
             // Eyes up here
             Call("Subtlety", () => EyesUpHere.Subtlety(c));
             Call("Awareness", () => EyesUpHere.Awareness(c));
@@ -323,6 +426,11 @@ namespace ConversationMode
                 Call("BribeOffended", () => Web.Sum("BribeOffended", c, 0f, Web.NoBuiltIn, bv, null, tone));
                 Call("PryLimit", () => Web.Sum("PryLimit", c, 0f, Web.NoBuiltIn, null, null, tone));
                 Call("ServiceRefuseTone", () => Web.Sum("ServiceRefuseTone", c, 0f, Web.NoBuiltIn, null, null, tone));   // v0.52.0
+                Call("ServiceHate", () => Web.Sum("ServiceHate", c, 0f, Web.NoBuiltIn, null, null, tone));   // v0.67.11
+                Call("GuardLike", () => Web.Is("GuardLike", c));   // v0.67.15
+                foreach (string why in new[] { "NoCause", "Punch", "Bust", "Silent" }) { string w = why; Call("WhyExplainChance", () => Web.Sum("WhyExplainChance", c, 0f, Web.NoBuiltIn, null, tone, w)); }   // v0.67.16
+                Call("AskRepeatPatience", () => Web.Sum("AskRepeatPatience", c, 0f, Web.NoBuiltIn, null, tone, null));   // v0.67.13
+                Call("AskRepeatStage", () => Web.FirstWord("AskRepeatStage", c, "1", null, tone, null, new Dictionary<string, float> { { "Over", n % 4 - 1 }, { "Repeats", n % 4 } }));
                 foreach (int mood in new[] { -1, 0, 1 })
                     Call("ServiceMood", () => Web.FirstWord("ServiceMood", c, "Neutral", null, tone, null, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Mood", mood } }));
                 Call("ToneVariant", () => KhajiitSpeech.Convert("I'm sorry, may I ask about my sword?"));
@@ -330,9 +438,92 @@ namespace ConversationMode
                 Call("TownSize", () => TownTalk.Size(c));
                 Call("GossipReach", () => Web.Sum("GossipReach", c, 0f, Web.NoBuiltIn));
                 Call("TownHeard", () => TownTalk.Heard(c));
+                Check("EventStore", () => Events.TestRun());   // v0.69.0 caps, fade, interact state, save round trip, child list
+                // v0.70.0 system 2: name forms (pure form/fallback checks + every Web table the name answer reads)
+                Check("NameForms", () => NameReveal.TestRun());
+                Call("NameTitle", () => NameTitleProbe(c));
+                Call("CommonerTitleChance", () => Web.Sum("CommonerTitleChance", c, 0f, Web.NoBuiltIn).ToString("0.00"));
+                foreach (string tk in new[] { "Function", "Official", "Member", "Noble", "Honorific", "None" })
+                    foreach (float roll in new[] { 0.1f, 0.5f, 0.9f })
+                        Call("NameGive", () => NameReveal.Decide(c, tone, roll, false, tk, true));
+                Call("NameGiveForced", () => NameReveal.Decide(c, tone, 0.5f, true, "Noble", true));
+                // v0.71.0 system 3: trust score + band (and its recursion guard)
+                Call("Trust", () => NpcTrust.Score(c, tone).ToString("0.0"));
+                Call("TrustBand", () => NpcTrust.Band(c, tone));
+                foreach (float tv in new[] { -30f, 0f, 40f })
+                    Call("TrustBandOf", () => Web.First("TrustBand", c, null, tone, null, new Dictionary<string, float> { { "Trust", tv } }));
+                Call("FactionRep", () => NpcTrust.FactionRep(c).ToString("0"));
+                Check("Trust", () => NpcTrust.TestRun());   // v0.77.4 system 3 self-test
+                // v0.72.0 system 4: player tags (scratch store test + every tag table)
+                Check("TagStore", () => PlayerTags.TestRun());
+                Check("VariantSteps", () => EyesUpHere.TestVariants());   // v0.73.0 system 5
+                Check("KhajiitConvert", () => KhajiitSpeech.TestRun());   // v0.73.1
+                // v0.74.0 system 7: long-term memory (pack, bond, merge, cap, weakest, children, grudge floor/forgiveness, decay, era, absence)
+                Check("LongMemory", () => LongMemory.TestRun());
+                Check("LongMemoryMentions", () => LongMemory.TestMentions(c));
+                Check("Ripple", () => Ripple.TestRun());   // v0.75.0 (ledger cases are in TagStore)
+                Check("Witness", () => Witness.TestRun());   // v0.76.0 system 8
+                Check("AreaOpinion", () => AreaOpinion.TestRun());   // v0.76.1 system 9
+                // v0.77.1: scene / Harmony checks once per run (they read the live scene, not the synthetic NPC)
+                if (!onceChecked)
+                {
+                    onceChecked = true;
+                    Check("HarmonyGuard", () => HarmonyLoader.Guard.TestRun());   // v0.77.0
+                    Check("SceneCache", () => SceneCache.TestRun());   // v0.77.0
+                    Check("LogFile", () => LogFile.TestRun());   // v0.77.0
+                }
+                foreach (string mk in new[] { "StruckNpc", "Ejected", "Donated", "Fined" })
+                {
+                    Call("MemoryWeight", () => Web.Sum("MemoryWeight", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Severity", 2 } }, null, -1, mk));
+                    foreach (string mo in new[] { "Greet", "Again", "Decide" })
+                        Call("MemoryMentionChance", () => Web.Sum("MemoryMentionChance", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Good", 1 }, { "Grudge", 0 }, { "Severity", 2 }, { "Fresh", 1 }, { "GrudgeForgive", 0 } }, null, 1, mo));
+                }
+                Call("MemoryNumbers", () => { LongMemory.Sum(c.Npc, 1); LongMemory.Sum(c.Npc, -1); LongMemory.GrudgeFloor(c.Npc); });
+                foreach (string ek in new[] { "StruckNpc", "Threatened", "Ejected", "Fined", "BribePaid", "CaughtPeeking", "PersonalSpace", "Donated" })
+                    Call("EventTags", () => Web.ListOnly("EventTags", c, null, -1, ek));
+                foreach (string tg in PlayerTags.Names)
+                {
+                    Call("TagPoints", () => Web.Sum("TagPoints", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Sev", 2f } }, null, -1, tg).ToString("0"));
+                    Call("TagAttitude", () => Web.Sum("TagAttitude", c, 0f, Web.NoBuiltIn, null, null, -1, tg).ToString("0.0"));
+                    Call("TagHeard", () => PlayerTags.HeardBy(c, PlayerTags.Index(tg)).ToString("0"));
+                }
+                Call("TagBand", () => PlayerTags.Band(c, 45f));
+                Call("TagNudge", () => PlayerTags.Nudge(c).ToString());
+                Call("TagFactionDelay", () => Web.Sum("TagFactionDelayDays", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Roll", 0.5f }, { "Sev", 1f } }).ToString("0"));
+                Call("TagRegionDelay", () => Web.Sum("TagRegionDelayDays", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Roll", 0.5f }, { "Sev", 3f } }).ToString("0"));
+                Call("EventKind", () => Web.FirstWord("EventKind", c, "None", null, -1, "PunchAngry", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Hit", 1f }, { "EjectNow", 0f } }));
+                Call("EventKindMiss", () => Web.FirstWord("EventKind", c, "None", null, -1, "PunchAngry", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Hit", 0f }, { "EjectNow", 0f } }));
+                Call("EventSeverity", () => Web.Sum("EventSeverity", c, 0f, Web.NoBuiltIn, null, null, -1, "StruckNpc").ToString("0"));
                 Call("TypedNameMax", () => TextEntry.MaxNameLength(c));
-                Call("BarkAllowed", () => Web.Sum("BarkAllowed", c, 0f, Web.NoBuiltIn, null, -1, "Khajiit_Female_Nya"));
+                Call("BarkAllowed", () => Web.Sum("BarkAllowed", c, 0f, Web.NoBuiltIn, null, -1, "Ohmes_Female_Nya"));
                 Call("RaceLineKey", () => Web.FirstWord("RaceLineKey", c, "Keep"));
+                Call("VoiceRaceKey", () => Web.FirstWord("VoiceRaceKey", c, "Keep"));
+                Call("FistsRaised", () => Web.FirstWord("FistsRaised", c, "Wary", null, -1, "Fist"));
+                Call("PunchHit", () => Web.Sum("PunchHit", c, 0f, Web.NoBuiltIn, null, -1, "Fist").ToString("0.00"));
+                Call("PunchReactDelay", () => Web.Sum("PunchReactDelay", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Power", 0.95f }, { "Hit", 1f } }, null, -1, "Scared").ToString("0.00"));
+                Call("FistsReactDelay", () => Web.Sum("FistsReactDelay", c, 0f, Web.NoBuiltIn, null, -1, "Nervous").ToString("0.00"));
+                Call("PunchMove", () => Web.FirstWord("PunchMove", c, "JabRight", null, -1, "Fist", new Dictionary<string, float> { { "Zoom", 2f }, { "ClickX", 0.3f }, { "ClickY", 0.7f } }));
+                Call("PunchRuthless", () => Web.Sum("PunchRuthless", c, 0f, Web.NoBuiltIn, null, -1, "Hard").ToString("0"));
+                Call("AgeLook", () => Web.FirstWord("AgeLook", c, "Adult"));   // v0.65.0 age tag
+                Call("PrejudiceBase", () => Web.Sum("PrejudiceBase", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "SameRace", 0f } }, null, -1, "DarkElf_Argonian").ToString("0.00"));   // v0.66.0 race prejudice
+                Call("PrejudiceScore", () => Web.Sum("PrejudiceScore", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Base", 1f } }, null, 2).ToString("0.00"));
+                Call("PrejudiceLevel", () => Web.FirstWord("PrejudiceLevel", c, "Mild", null, -1, null, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Score", 1.2f } }));
+                Call("PrejudiceChance", () => Web.Sum("PrejudiceChance", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "LevelN", 3f } }, null, -1, "Greet").ToString("0.00"));
+                Call("PrejudiceWebTagChance", () => Web.Sum("PrejudiceWebTagChance", c, 0f, Web.NoBuiltIn, null, -1, "Greet").ToString("0.00"));
+                Call("PrejudiceTargetFirstChance", () => Web.Sum("PrejudiceTargetFirstChance", c, 0f, Web.NoBuiltIn, null, -1, "Opinion").ToString("0.00"));
+                Call("LookAgainDelay", () => Web.Sum("LookAgainDelay", c, 0f, Web.NoBuiltIn).ToString("0.0"));   // v0.67.6
+                Call("RepeatAssaultPressure", () => Web.Sum("RepeatAssaultPressure", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Assaults", 3f }, { "Ejected", 1f }, { "TownEjected", 2f } }).ToString("0.00"));   // v0.67.3
+                Call("AssaultMemoryDays", () => Web.Sum("AssaultMemoryDays", c, 7f, Web.NoBuiltIn).ToString("0"));
+                Call("RoomPriceScale", () => Web.Sum("RoomPriceScale", c, 1f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Days", 7f }, { "Prejudice", 2f } }, null, 2, "Room").ToString("0.00"));   // v0.67.0
+                Call("RoomPriceBand", () => Web.FirstWord("RoomPriceBand", c, "Fair", null, -1, null, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Scale", 1.1f } }));
+                Call("PrejudiceRefuseChance", () => Web.Sum("PrejudiceRefuseChance", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "LevelN", 3f } }).ToString("0.00"));
+                Call("AgeScale", () => Web.Sum("AgeScale", c, 0f, Web.NoBuiltIn).ToString("0.0"));
+                Call("AgeReveal", () => Web.FirstWord("AgeReveal", c, "Vague", null, -1, "Mature", new Dictionary<string, float> { { "Roll", 0.5f } }));
+                Call("AgeLie", () => Web.Sum("AgeLie", c, 0f, Web.NoBuiltIn, null, -1, "Elderly").ToString("0.00"));
+                Call("BarkAgePitch", () => Web.Sum("BarkAgePitch", c, 0f, Web.NoBuiltIn, null, -1, "Child").ToString("0.00"));
+                Call("FistAimX", () => Web.Sum("FistAimX", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Lower", 1f } }, null, -1, "Fist").ToString("0.00"));
+                Call("PunchReaction", () => Web.FirstWord("PunchReaction", c, "Angry", null, -1, "Solid", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Power", 0.6f } }));
+                Call("ServiceOutcome", () => Web.FirstWord("ServiceOutcome", c, "Done", null, -1, "Buy", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "GoldPaid", 350 }, { "GoldGot", 0 }, { "Items", 3 }, { "Spells", 0 }, { "Gold", 5000 } }));
                 Call("MenuCategories", () => Web.ListOnly("MenuCategories", c));   // v0.55.0
                 Call("PunchSoak", () => Web.Sum("PunchSoak", c, 0f, Web.NoBuiltIn));   // v0.55.2
                 Call("LookCheckEvery", () => Web.Sum("LookCheckEvery", c, 0f, Web.NoBuiltIn));   // v0.56.0
@@ -343,6 +534,7 @@ namespace ConversationMode
                 Call("LookSwitchSize", () => Web.Sum("LookSwitchSize", c, 0f, Web.NoBuiltIn));   // v0.58.4
                 Call("LookSwitchFade", () => Web.Sum("LookSwitchFade", c, 0f, Web.NoBuiltIn));   // v0.59.3
                 Call("LookOpenGrace", () => Web.Sum("LookOpenGrace", c, 0f, Web.NoBuiltIn));   // v0.60.6
+                Call("FistsApology", () => Web.Is("FistsApology", c, null));   // v0.67.19
                 Call("PlayerCause", () => Web.Is("PlayerCause", c, null));   // v0.60.6 TalkCause / EarlierSaid
                 Call("DispFeedbackTime", () => Web.Sum("DispFeedbackTime", c, 0f, Web.NoBuiltIn));   // v0.60.5
                 Call("DispFeedbackShake", () => Web.Sum("DispFeedbackShake", c, 0f, Web.NoBuiltIn));
@@ -452,6 +644,7 @@ namespace ConversationMode
                 contexts, factions, calls, seconds, wall, partial != null ? " (" + partial + ")" : "");
             sb.Append(bad == 0 ? "RESULT: CLEAN, every rule agrees with its old built-in value." : "RESULT: " + bad + " MISMATCH(ES) in " + Web.TestBad.Count + " rule(s).");
             if (errors > 0) sb.Append(" ").Append(errors).Append(" call(s) threw.");
+            if (failedChecks > 0) sb.Append(" ").Append(failedChecks).Append(" check(s) failed.");
             sb.Append("\n  Checked (comparisons per rule): ");
             var keys = new List<string>(Web.TestSeen.Keys); keys.Sort(StringComparer.OrdinalIgnoreCase);
             foreach (string k in keys) { int b; Web.TestBad.TryGetValue(k, out b); sb.Append(k).Append(' ').Append(Web.TestSeen[k]).Append(b > 0 ? " (" + b + " BAD)" : "").Append("; "); }
@@ -465,10 +658,34 @@ namespace ConversationMode
                 sb.Append("\n  Errors:");
                 foreach (string x in errorExamples) sb.Append("\n    ").Append(x);
             }
+            // v0.77.1: how often each error kind happened (the examples above show the first of each)
+            if (errorKinds.Count > 0)
+            {
+                sb.Append("\n  Error counts:");
+                var ek = new List<string>(errorKinds.Keys); ek.Sort(StringComparer.OrdinalIgnoreCase);
+                foreach (string k in ek) sb.Append("\n    ").Append(errorKinds[k]).Append(" x ").Append(k);
+            }
+            // v0.77.1: Web-only rules whose answer differs from the fallback the code passes (not errors, see Web.ParityRules)
+            if (Web.TestFallback.Count > 0)
+            {
+                sb.Append("\n  Differs from the code's fallback (Web.txt-only rules, not errors): ");
+                var fk = new List<string>(Web.TestFallback.Keys); fk.Sort(StringComparer.OrdinalIgnoreCase);
+                foreach (string k in fk) sb.Append(k).Append(' ').Append(Web.TestFallback[k]).Append("; ");
+            }
+            var wk = new List<string>(wire.Keys); wk.Sort(StringComparer.OrdinalIgnoreCase);
+            sb.Append("\n  Tone wiring (NPCs where the feature's own call changed with the tone / NPCs tested): ");
+            var dead = new List<string>();
+            foreach (string k in wk) { sb.Append(k).Append(' ').Append(wire[k][1]).Append('/').Append(wire[k][0]).Append("; "); if (wire[k][0] > 0 && wire[k][1] == 0) dead.Add(k); }
+            sb.Append(dead.Count == 0 ? "\n  Tone wiring RESULT: every checked feature reacts to the tone." : "\n  Tone wiring RESULT: NO TONE EFFECT in " + string.Join(", ", dead.ToArray()) + ".");
             var unseen = new List<string>();
             foreach (string name in Web.AllRuleNames()) if (!Web.TestSeen.ContainsKey(name)) unseen.Add(name);
             sb.Append("\n  Not compared by the self-test (Web.txt-only rules, rules read in play only, or helpers): ").Append(string.Join(", ", unseen.ToArray()));
             Debug.Log(sb.ToString());
+            if (partial == null && onReport != null)   // v0.74.x CM Auto Test
+            {
+                Action<string> cb = onReport; onReport = null; forced = false;
+                try { cb(sb.ToString()); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Web self-test report callback: " + e.Message); }
+            }
         }
     }
 }

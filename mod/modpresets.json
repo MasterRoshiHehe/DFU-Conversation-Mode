@@ -13,7 +13,8 @@
                 "AlwaysTalk": "True",
                 "CustomLines": "True",
                 "QuestsInConversation": "True",
-                "TesterLog": "False"
+                "TesterLog": "False",
+                "OwnLogFile": "False"
             },
             "Camera": {
                 "Zoom": "True",
@@ -21,7 +22,8 @@
                 "ZoomTime": "0.4",
                 "NoPortraitZoom": "0.4",
                 "PortraitFocus": "True",
-                "SkewPortraits": "True"
+                "SkewPortraits": "True",
+                "UpperLevelOnly": "True"
             },
             "NPC": {
                 "HideSprite": "True",
@@ -97,6 +99,8 @@
                 "Recognition": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
+                "EventStream": "True",
+                "PlayerTags": "True",
                 "AskAboutThem": "True",
                 "ShowKnownInfo": "True",
                 "HitStyle": "0",
@@ -111,6 +115,11 @@
                 "FactionFeelings": "True",
                 "GuildEnvy": "True",
                 "SecondChances": "True",
+                "ServiceComments": "True",
+                "InteractMode": "True",
+                "AgeTag": "True",
+                "RacePrejudice": "True",
+                "AskRepeat": "True",
                 "Bribe": "True",
                 "Intimidate": "True",
                 "IdleComments": "True",
@@ -139,7 +148,8 @@
                 "AlwaysTalk": "True",
                 "CustomLines": "True",
                 "QuestsInConversation": "True",
-                "TesterLog": "False"
+                "TesterLog": "False",
+                "OwnLogFile": "False"
             },
             "Camera": {
                 "Zoom": "True",
@@ -147,7 +157,8 @@
                 "ZoomTime": "0.4",
                 "NoPortraitZoom": "0.4",
                 "PortraitFocus": "True",
-                "SkewPortraits": "True"
+                "SkewPortraits": "True",
+                "UpperLevelOnly": "True"
             },
             "NPC": {
                 "HideSprite": "False",
@@ -223,6 +234,8 @@
                 "Recognition": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
+                "EventStream": "True",
+                "PlayerTags": "True",
                 "AskAboutThem": "True",
                 "ShowKnownInfo": "True",
                 "HitStyle": "0",
@@ -237,6 +250,11 @@
                 "FactionFeelings": "True",
                 "GuildEnvy": "True",
                 "SecondChances": "True",
+                "ServiceComments": "True",
+                "InteractMode": "True",
+                "AgeTag": "True",
+                "RacePrejudice": "True",
+                "AskRepeat": "True",
                 "Bribe": "True",
                 "Intimidate": "True",
                 "IdleComments": "True",
@@ -265,7 +283,8 @@
                 "AlwaysTalk": "False",
                 "CustomLines": "False",
                 "QuestsInConversation": "True",
-                "TesterLog": "False"
+                "TesterLog": "False",
+                "OwnLogFile": "False"
             },
             "Camera": {
                 "Zoom": "True",
@@ -273,7 +292,8 @@
                 "ZoomTime": "0.4",
                 "NoPortraitZoom": "0.4",
                 "PortraitFocus": "False",
-                "SkewPortraits": "True"
+                "SkewPortraits": "True",
+                "UpperLevelOnly": "True"
             },
             "NPC": {
                 "HideSprite": "False",
@@ -349,6 +369,8 @@
                 "Recognition": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
+                "EventStream": "True",
+                "PlayerTags": "True",
                 "AskAboutThem": "False",
                 "ShowKnownInfo": "False",
                 "HitStyle": "0",
@@ -363,6 +385,11 @@
                 "FactionFeelings": "False",
                 "GuildEnvy": "False",
                 "SecondChances": "False",
+                "ServiceComments": "True",
+                "InteractMode": "True",
+                "AgeTag": "True",
+                "RacePrejudice": "True",
+                "AskRepeat": "True",
                 "Bribe": "False",
                 "Intimidate": "False",
                 "IdleComments": "False",

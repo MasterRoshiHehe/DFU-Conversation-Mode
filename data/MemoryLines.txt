@@ -1,0 +1,3660 @@
+# MemoryLines.txt - long-term NPC memory (CM system 7). NPC writer 2, 2026-12-20.
+# Bonded NPCs only. No player names, items, places, amounts or details. Mood = Happy|Neutral|Angry.
+# 1) [Recognize:Away:<Week|Fortnight|Month|Year>(:<Mood>)] absence greetings.
+# 2) [Memory:Greet:<StruckNpc|Ejected|Donated>(:<Recent|Earlier|Long|Forgiven>)(:<Mood>)] one sentence after any greeting.
+# 3) [Memory:Again:<Kind>(:<Mood>)] after the NPC's own reaction when the act repeats.
+# 4) [Memory:Decide:<Kind|Good|Grudge>:<Yes|No>(:<Mood>)] lead-in before an answer or refusal.
+# Variants sit on the mood-less, era-less key. Children: Away, Donated, Good:Yes only.
+
+[Recognize:Away:Week]
+Hey, I was wondering where you'd gone.
+There you are. I was starting to wonder.
+Back again? I'd noticed you were gone.
+Oh, it's you. Haven't seen you about lately.
+Where have you been hiding?
+There's a face I've missed.
+
+[Recognize:Away:Week:Happy]
+Hey, there you are! I was wondering where you'd gone.
+Oh, good, you're back! I'd noticed you were missing.
+There you are! I'd started to wonder.
+Back at last! The place felt quieter without you.
+You're back! Where did you get to?
+Ah, there you are. I was hoping you'd turn up.
+
+[Recognize:Away:Week:Neutral]
+Oh. You're back. I'd wondered where you'd gone.
+There you are. Haven't seen you lately.
+Back again, then.
+Ah, it's you. You've been away.
+I'd noticed you were gone.
+Been somewhere, have you?
+
+[Recognize:Away:Week:Angry]
+So. You're back.
+Oh. You again. I'd hoped you'd stayed away.
+Back already?
+It's you. I'd enjoyed the quiet.
+Hmph. You've turned up again.
+Thought I'd seen the last of you for a while.
+
+[Recognize:Away:Fortnight]
+I thought you'd forgotten about me.
+Well, look who it is. It's been a while.
+You've been gone some time.
+I was beginning to think you'd moved on.
+It's been a good while, hasn't it?
+I'd half given up on seeing you again.
+
+[Recognize:Away:Fortnight:Happy]
+I thought you'd forgotten all about me!
+Look who it is! It's been ages!
+There you are! I was starting to worry.
+You came back! I'd begun to think you'd moved on.
+Oh, it's so good to see you again!
+It's been far too long. Welcome back!
+
+[Recognize:Away:Fortnight:Neutral]
+I thought you'd forgotten about me.
+It's been a while.
+You've been gone some time.
+Back, after all this time?
+I wondered if you'd moved on.
+Well. It's been a while.
+
+[Recognize:Away:Fortnight:Angry]
+So, you remember I exist.
+Back after all this time? What do you want?
+I'd hoped you'd forgotten the way here.
+Oh. It's you. Again. After all this time.
+You've been gone a while. Not long enough.
+Hmph. Look what turned up.
+
+[Recognize:Away:Month]
+Long time no see!
+Well, well. It's been a long while.
+I barely recognised you. It's been so long.
+Where have you been all this time?
+Gods, it's been an age.
+You've been away a long time.
+
+[Recognize:Away:Month:Happy]
+Long time no see! Welcome back!
+Gods, it's been an age! Look at you!
+There you are, after all this time!
+It's been so long! I'm glad to see you.
+Where have you been all this time? It's good to see you!
+You're back! I'd almost given up hope.
+
+[Recognize:Away:Month:Neutral]
+Long time no see.
+It's been a long while.
+You've been away a good long time.
+Back after so long?
+I barely recognised you.
+It's been an age.
+
+[Recognize:Away:Month:Angry]
+So. You're back after all this time.
+It's been a long while. Not long enough.
+I'd almost forgotten you. Almost.
+Back again, after so long? What do you want?
+Hmph. Some faces don't stay gone.
+I'd hoped I'd seen the last of you.
+
+[Recognize:Away:Year]
+Wait, is that you? It's been so long!
+By the gods, it's you! I thought you'd dropped off the face of Nirn!
+It's been ages! Truly ages!
+I thought I'd never see you again.
+Look at you! After all this time!
+Is it really you? It's been so long.
+
+[Recognize:Away:Year:Happy]
+Wait, is that you? It's been so long!
+By the gods, you're back! I thought you'd dropped off the face of Nirn!
+After all this time! Come here, let me look at you!
+I never thought I'd see you again!
+It's really you! I can hardly believe it.
+So long! So very long! Welcome back!
+
+[Recognize:Away:Year:Neutral]
+Is that you? It's been so long.
+Well. After all this time.
+I thought you'd dropped off the face of Nirn.
+It's been a very long while.
+I'd thought I'd never see you again.
+You've been gone a long, long time.
+
+[Recognize:Away:Year:Angry]
+You. After all this time.
+So you didn't drop off the face of Nirn after all. Pity.
+I'd hoped the years had taken you somewhere else.
+Back from wherever you went. What do you want?
+It's been a long time. My memory is longer.
+Oh. You. I'd nearly forgotten. Nearly.
+
+[Recognize:Away:Week:Children]
+Where did you go? I looked for you!
+You're back! I missed you!
+Hi again! You were gone ages!
+There you are! Where were you?
+
+[Recognize:Away:Fortnight:Children]
+I thought you forgot about me!
+You came back! I waited and waited!
+It's you! You were gone a long time!
+Where did you go? Did you have adventures?
+
+[Recognize:Away:Month:Children]
+It's you! It's been forever!
+You came back! I knew you would!
+Long time no see! That's what grown-ups say.
+I grew while you were gone! Did you notice?
+
+[Recognize:Away:Year:Children]
+Is that you? I remember you!
+You came back! I was littler last time!
+It's been so long! I'm bigger now!
+Wow, it's you! Where have you been all this time?
+
+[Recognize:Away:Week:Arch:Innocent]
+Oh, you're back! I hoped nothing bad had happened.
+There you are! I was a little worried.
+You came back! I'm so glad.
+I wondered where you went. I hope it was somewhere nice.
+Hello again! It felt strange not seeing you.
+
+[Recognize:Away:Fortnight:Arch:Innocent]
+I thought maybe you'd forgotten me. I'm glad you didn't.
+You've been gone so long! Is everything all right?
+Oh, it's you! I kept looking for you.
+I was starting to think you'd gone away for good.
+It's been a while! I missed seeing you.
+
+[Recognize:Away:Month:Arch:Innocent]
+It's been so long! I hope you've been well.
+You're back! I prayed you were safe.
+Oh, I hardly dared hope you'd come back.
+Long time no see! I'm so happy.
+I thought about you sometimes, you know.
+
+[Recognize:Away:Year:Arch:Innocent]
+Is it really you? Oh, how wonderful!
+After all this time! I never stopped hoping.
+I thought you might have forgotten me forever.
+It's been so long! You look like you've been through a lot.
+You came back! I knew you would. I think I knew.
+
+[Recognize:Away:Week:Arch:Everyman]
+There you are. Wondered where you'd wandered off to.
+Back again? Thought you'd got lost.
+Oh, it's you. Haven't seen you about.
+Where've you been, then?
+Look who's back. Life goes on, eh?
+
+[Recognize:Away:Fortnight:Arch:Everyman]
+Thought you'd forgotten about us little folk.
+Been a while, hasn't it?
+Well, look who it is. Where've you been?
+Thought you'd moved on to bigger things.
+Oh, it's you. Been ages, feels like.
+
+[Recognize:Away:Month:Arch:Everyman]
+Long time no see! How's things?
+Well, I'll be. Thought you'd gone for good.
+Been a long while. Prices have gone up since, I'll tell you.
+Look who it is, after all this time.
+Where've you been all this while?
+
+[Recognize:Away:Year:Arch:Everyman]
+By the gods, is that you? Thought you'd dropped off the face of Nirn!
+After all this time! Well, I never.
+Ages, it's been. Ages!
+Didn't think I'd see you again, honestly.
+Well, look at that. You came back.
+
+[Recognize:Away:Week:Arch:Hero]
+You're back. I hope your road was a worthy one.
+There you are. Off on some quest, were you?
+I wondered where you'd gone. Doing good deeds, I hope.
+Back from your travels already?
+Ah, there you are. Ready for the next challenge?
+
+[Recognize:Away:Fortnight:Arch:Hero]
+You've been gone a while. I trust it was for a worthy cause.
+I thought you'd ridden off for good.
+Back at last. I'd heard nothing of you.
+It's been some time. Did you face anything worth telling?
+There you are. I'd wondered if you'd fallen somewhere.
+
+[Recognize:Away:Month:Arch:Hero]
+Long time no see! Tell me you've been doing great deeds.
+You've been gone a long while. I hope you won glory.
+Back after so long! The road has tested you, I can see.
+It's been an age. I'd feared the worst.
+There you are. Still standing, I see.
+
+[Recognize:Away:Year:Arch:Hero]
+Is that you? I thought you'd fallen in some far-off battle!
+After all this time! You must have stories to tell.
+By the gods, you live!
+It's been so long. I hope your deeds were worthy of the time.
+You came back. Some never do.
+
+[Recognize:Away:Week:Arch:Outlaw]
+Heh. Wondered where you'd slipped off to.
+Back already? Lying low somewhere, were you?
+There you are. Thought the guard had finally got you.
+Oh, look who crawled back.
+You've been scarce. Smart.
+
+[Recognize:Away:Fortnight:Arch:Outlaw]
+Thought you'd forgotten about me. Or got caught.
+Been a while. Keeping your head down?
+Look who's back. Thought you'd skipped town.
+You've been scarce. Trouble?
+Heh. Thought you'd vanished for good.
+
+[Recognize:Away:Month:Arch:Outlaw]
+Long time no see. Where've you been hiding?
+Well, well. Thought you'd been locked up.
+Back from the dead, are you?
+It's been an age. You still owe nobody, I hope.
+Thought you'd been run out of the province.
+
+[Recognize:Away:Year:Arch:Outlaw]
+Is that you? Thought you'd been hanged somewhere!
+After all this time! Heh. Didn't think you'd last.
+You've been gone so long I'd stopped wondering.
+Well, look at that. Back from wherever they keep people like us.
+Thought you'd dropped off the face of Nirn. Or been dropped.
+
+[Recognize:Away:Week:Arch:Explorer]
+Back already? Where did the road take you?
+There you are! Been somewhere interesting?
+Oh, you're back. Tell me where you've been!
+I wondered where you'd wandered.
+You look like you've been travelling. Where to?
+
+[Recognize:Away:Fortnight:Arch:Explorer]
+You've been away a while! Where did you go?
+I thought you'd found somewhere better and stayed.
+Back at last. You must have seen a lot.
+It's been some time. New roads?
+Oh, it's you! I've been itching to hear where you went.
+
+[Recognize:Away:Month:Arch:Explorer]
+Long time no see! Where in Tamriel have you been?
+You've been gone an age. I'm jealous already.
+Back after so long! Tell me everything.
+I thought you'd gone over the mountains for good.
+There you are! The road must have been a long one.
+
+[Recognize:Away:Year:Arch:Explorer]
+Is that you? I thought you'd sailed off the edge of the world!
+After all this time! You must have been everywhere.
+You've been gone so long! What did you see?
+I'd given you up to some far province.
+Back from the far roads at last!
+
+[Recognize:Away:Week:Arch:Creator]
+There you are. I wondered where you'd gone.
+Back again. Good, I'd missed the company.
+Oh, it's you. Been busy with something?
+You've been away. Making something of yourself, I hope.
+I'd noticed you were gone.
+
+[Recognize:Away:Fortnight:Arch:Creator]
+I thought you'd forgotten about me.
+It's been a while. Plenty of time to make something.
+Back at last. I've had a lot of ideas since.
+You've been gone some time.
+Oh, there you are. I'd wondered.
+
+[Recognize:Away:Month:Arch:Creator]
+Long time no see! A lot can be made in that time.
+You've been away an age.
+Back after so long. Have you seen anything beautiful?
+It's been a long while. Good to see you.
+There you are, at last.
+
+[Recognize:Away:Year:Arch:Creator]
+Is that you? After all this time!
+It's been so long! I've made a lifetime of things since.
+I thought you'd gone for good.
+Back after all these seasons!
+Well, look at you. The years have shaped you.
+
+[Recognize:Away:Week:Arch:Ruler]
+You have returned. Your absence was noted.
+There you are. I had wondered.
+Back, then.
+You were away. I trust it was for good reason.
+Ah. You've returned.
+
+[Recognize:Away:Fortnight:Arch:Ruler]
+You have been absent some time.
+I had begun to think you'd forgotten your obligations.
+You return at last.
+It has been a while. Explain yourself, if you wish.
+Your absence was noticed.
+
+[Recognize:Away:Month:Arch:Ruler]
+A long absence. You return at last.
+It has been a long while.
+Back after so long. I had wondered.
+You were gone a considerable time.
+Long have you been away.
+
+[Recognize:Away:Year:Arch:Ruler]
+You. After all this time. I had thought you gone for good.
+Back after so long? Remarkable.
+It has been a very long while.
+I had presumed you lost.
+You return, after so many seasons.
+
+[Recognize:Away:Week:Arch:Magician]
+You return. I felt you might.
+There you are. The signs said you'd be back.
+Back again, as I foresaw.
+I wondered when the threads would bring you back.
+Ah. I dreamed of you, I think.
+
+[Recognize:Away:Fortnight:Arch:Magician]
+I thought you had forgotten me. The signs said otherwise.
+You return. The pattern bends back on itself.
+It has been a while. I felt your absence.
+There you are, as the stars hinted.
+Back at last. I wondered which road you'd taken.
+
+[Recognize:Away:Month:Arch:Magician]
+Long time no see. The wheel turns, and here you are.
+You've been gone a long while. I sensed it.
+Back after so long. Fate is patient.
+I dreamed you'd return. And so you have.
+It has been an age. The threads remembered you.
+
+[Recognize:Away:Year:Arch:Magician]
+Is that you? The stars hid you a long time.
+After so long! I knew fate wasn't finished with you.
+I thought you had passed beyond my sight.
+You return, after many turnings of the wheel.
+Long gone, now returned. The pattern holds.
+
+[Recognize:Away:Week:Arch:Lover]
+There you are! I missed you, you know.
+Back at last! It wasn't the same without you.
+Oh, I wondered where you'd gone, darling.
+You're back! I was getting lonely.
+Where did you run off to?
+
+[Recognize:Away:Fortnight:Arch:Lover]
+I thought you'd forgotten all about me!
+You've been gone so long. I was heartbroken.
+There you are, at last!
+Oh, it's you! I'd begun to pine.
+It's been a while, darling. Did you miss me?
+
+[Recognize:Away:Month:Arch:Lover]
+Long time no see, darling!
+You've been away so long. My heart ached.
+Back at last! Let me look at you.
+It's been an age! You look wonderful.
+Oh, you came back to me!
+
+[Recognize:Away:Year:Arch:Lover]
+Is that you? After all this time! Oh, come here!
+I thought you'd broken my heart and vanished forever!
+It's been so long! I never forgot you.
+You're back! I'd almost stopped hoping.
+After all these seasons, you return. How lovely.
+
+[Recognize:Away:Week:Arch:Caregiver]
+There you are! I was worried about you.
+Back again, dear. Have you been eating properly?
+I wondered where you'd gone. Are you all right?
+Oh, you're back. You look tired.
+Where did you get to? I fretted, you know.
+
+[Recognize:Away:Fortnight:Arch:Caregiver]
+I thought you'd forgotten about me, dear.
+You've been gone so long! I was so worried.
+There you are! Are you hurt?
+It's been a while. Have you been looking after yourself?
+Oh, I'm glad to see you safe.
+
+[Recognize:Away:Month:Arch:Caregiver]
+Long time no see, dear! Let me look at you.
+You've been gone an age. I worried every day.
+Back at last! You look thin.
+It's been so long! Are you well?
+Thank the gods, you're safe.
+
+[Recognize:Away:Year:Arch:Caregiver]
+Is that you? Oh, come here, let me look at you!
+After all this time! I feared something terrible had happened.
+It's been so long, dear! You must tell me everything.
+I never stopped worrying about you.
+You're back! And in one piece!
+
+[Recognize:Away:Week:Arch:Jester]
+Back already? I'd just started enjoying the quiet. Ha!
+There you are! I'd sent out search parties. Not really.
+Oh, it's you! I'd almost forgotten your face. Almost.
+Where have you been? Hiding from my jokes?
+Look who's back! Did you miss me terribly?
+
+[Recognize:Away:Fortnight:Arch:Jester]
+I thought you'd forgotten about me! The cheek!
+Back after so long? I'd composed a lament!
+There you are! I'd started laughing at my own jokes. Alone.
+Gone so long, I'd started talking to myself. Ha!
+Oh, it's you! I was beginning to miss being interrupted.
+
+[Recognize:Away:Month:Arch:Jester]
+Long time no see! Did you get lost? Ha!
+Back after an age! My jokes have aged too.
+There you are! I'd assumed you'd joined a monastery.
+It's been so long I'd forgotten my best jokes about you.
+Oh, it's you! Back from the dead!
+
+[Recognize:Away:Year:Arch:Jester]
+Is that you? I thought you'd dropped off the face of Nirn! And I laughed. A little.
+After all this time! I'd written your eulogy! It was very funny.
+It's been so long! I'm older, you're older, the jokes are older.
+Back at last! I'd given up waiting and started guessing.
+Well, well! The ghost returns!
+
+[Recognize:Away:Week:Arch:Sage]
+You return. I noted your absence.
+There you are. Your absence was curious.
+Back again. I trust the time was well spent.
+Ah, you're back. Did you learn anything?
+I wondered where you'd gone. A brief absence.
+
+[Recognize:Away:Fortnight:Arch:Sage]
+I had wondered whether you'd forgotten me.
+You've been gone some time.
+Back after a while. Time well spent, I hope.
+It has been a fair while.
+There you are. Absence, they say, teaches patience.
+
+[Recognize:Away:Month:Arch:Sage]
+A long absence. Welcome back.
+It has been a long while. I trust you return wiser.
+Back after so long. Much can change in such time.
+Long time no see, as the common saying goes.
+You've been gone an age.
+
+[Recognize:Away:Year:Arch:Sage]
+Is that you? It has been a very long time.
+After so many seasons. Remarkable.
+I had thought you gone for good.
+Back after all this time. You must have learned much.
+Time has passed. You have returned. Curious.
+
+[Recognize:Away:Week:Race:Argonian]
+You return. I wondered where the current took you.
+There you are. I noticed you were gone.
+
+[Recognize:Away:Fortnight:Race:Argonian]
+I thought you had forgotten me.
+You have been away some time. I am glad you return.
+
+[Recognize:Away:Month:Race:Argonian]
+Many days have passed. I am glad to see you.
+You return after a long while. The marsh would call that patience.
+
+[Recognize:Away:Year:Race:Argonian]
+Is that you? So many seasons have passed.
+I thought you had gone to the far waters. And yet here you are.
+
+[Recognize:Away:Week:Race:Breton]
+There you are! I'd wondered where you'd gone.
+Back so soon? How lovely.
+
+[Recognize:Away:Fortnight:Race:Breton]
+I thought you'd forgotten about me. How rude. Ha.
+It's been a while! Do tell me where you've been.
+
+[Recognize:Away:Month:Race:Breton]
+Long time no see! How delightful.
+You've been away an age. I'd missed the conversation.
+
+[Recognize:Away:Year:Race:Breton]
+Is that you? After all this time! How wonderful.
+I thought you'd left High Rock for good!
+
+[Recognize:Away:Week:Race:DarkElf]
+You're back. I'd noticed.
+Hm. You were gone. Now you're not.
+
+[Recognize:Away:Fortnight:Race:DarkElf]
+I thought you'd forgotten me. Most outlanders do.
+You've been gone a while. I wondered.
+
+[Recognize:Away:Month:Race:DarkElf]
+Long time. You're still alive, then.
+Back after so long. I'm almost surprised.
+
+[Recognize:Away:Year:Race:DarkElf]
+You. After all this time. The ancestors must favour you.
+I thought you'd dropped off the face of Nirn. Apparently not.
+
+[Recognize:Away:Week:Race:HighElf]
+You've returned. I noted your absence.
+Ah. Back already.
+
+[Recognize:Away:Fortnight:Race:HighElf]
+I had begun to think you'd forgotten me.
+It has been some time. Welcome back.
+
+[Recognize:Away:Month:Race:HighElf]
+A long absence, even by my measure.
+You return after a considerable while.
+
+[Recognize:Away:Year:Race:HighElf]
+Is that you? Even an Altmer notices so many seasons.
+After all this time. How unexpected.
+
+[Recognize:Away:Week:Race:Khajiit]
+This one wondered where you had gone.
+You are back! This one noticed.
+
+[Recognize:Away:Fortnight:Race:Khajiit]
+This one thought you had forgotten.
+Many days, and now you return. This one is glad.
+
+[Recognize:Away:Month:Race:Khajiit]
+Long time, friend! This one thought you lost.
+Many moons have passed. This one remembers you.
+
+[Recognize:Away:Year:Race:Khajiit]
+Is it you? So many moons! This one is amazed.
+This one thought you had walked off the face of Nirn!
+
+[Recognize:Away:Week:Race:Nord]
+There you are! Thought you'd gone off hunting.
+Back again! Good.
+
+[Recognize:Away:Fortnight:Race:Nord]
+Thought you'd forgotten me! Ha!
+You've been gone a while. Good to see you.
+
+[Recognize:Away:Month:Race:Nord]
+Long time no see! Ha!
+Back after so long! The cold didn't get you, then.
+
+[Recognize:Away:Year:Race:Nord]
+By the gods, is that you? Thought you'd frozen in some pass!
+After all this time! Ha! Good to see you!
+
+[Recognize:Away:Week:Race:Orc]
+You're back.
+Gone a while. Now back.
+
+[Recognize:Away:Fortnight:Race:Orc]
+Thought you forgot me.
+Long time gone. You're back.
+
+[Recognize:Away:Month:Race:Orc]
+Long time. You're alive. Good.
+Back after so long.
+
+[Recognize:Away:Year:Race:Orc]
+You. After so long. Thought you were dead.
+Many seasons. You came back. Strong.
+
+[Recognize:Away:Week:Race:Redguard]
+You return. Good.
+There you are. I had wondered.
+
+[Recognize:Away:Fortnight:Race:Redguard]
+I thought you had forgotten me.
+Some time has passed. Welcome back.
+
+[Recognize:Away:Month:Race:Redguard]
+Long time no see. Your road was long.
+Back after so long. You honour me with the visit.
+
+[Recognize:Away:Year:Race:Redguard]
+Is that you? After all these suns!
+I thought the sands had swallowed you.
+
+[Recognize:Away:Week:Race:WoodElf]
+There you are! Off in the woods, were you?
+Back already! I'd wondered.
+
+[Recognize:Away:Fortnight:Race:WoodElf]
+I thought you'd forgotten me!
+It's been a while! Good to see you.
+
+[Recognize:Away:Month:Race:WoodElf]
+Long time no see! The seasons have turned.
+Back after so long! Look at you.
+
+[Recognize:Away:Year:Race:WoodElf]
+Is that you? I thought the forest had swallowed you!
+After all this time! How wonderful!
+
+[Recognize:Away:Week:Race:Imperial]
+There you are. I'd noticed your absence.
+Back again. Welcome.
+
+[Recognize:Away:Fortnight:Race:Imperial]
+I thought you'd forgotten me.
+It's been a while. Good to see you.
+
+[Recognize:Away:Month:Race:Imperial]
+Long time no see.
+Back after a long absence. Welcome.
+
+[Recognize:Away:Year:Race:Imperial]
+Is that you? After all these years!
+I thought you'd left the Empire's borders for good.
+
+[Recognize:Away:Week:Gender:Male]
+There you are. I'd wondered where you'd got to.
+Back already? Good.
+
+[Recognize:Away:Fortnight:Gender:Male]
+I thought you'd forgotten about me.
+Been a while. Good to see you.
+
+[Recognize:Away:Month:Gender:Male]
+Long time no see.
+Back after so long. Well met.
+
+[Recognize:Away:Year:Gender:Male]
+Is that you? After all this time!
+By the gods. I'd given you up.
+
+[Recognize:Away:Week:Gender:Female]
+There you are! I'd wondered where you'd got to.
+Back already? How nice.
+
+[Recognize:Away:Fortnight:Gender:Female]
+I thought you'd forgotten about me.
+It's been a while. Lovely to see you.
+
+[Recognize:Away:Month:Gender:Female]
+Long time no see!
+Back after so long. How lovely.
+
+[Recognize:Away:Year:Gender:Female]
+Is that you? After all this time!
+By the gods. I'd given you up.
+
+[Recognize:Away:Week:Age:Young]
+Hey, there you are! Where'd you go?
+You're back! I was wondering.
+
+[Recognize:Away:Fortnight:Age:Young]
+I thought you'd forgotten me!
+You were gone ages!
+
+[Recognize:Away:Month:Age:Young]
+Long time no see! So much has happened!
+You're back! It's been forever!
+
+[Recognize:Away:Year:Age:Young]
+Is that you? I was barely grown last time!
+After all this time! You've hardly changed.
+
+[Recognize:Away:Week:Age:Mature]
+There you are. I'd noticed you were gone.
+Back again, then. Good.
+
+[Recognize:Away:Fortnight:Age:Mature]
+I thought you'd forgotten about me.
+It's been a while. Time flies.
+
+[Recognize:Away:Month:Age:Mature]
+Long time no see.
+Back after so long. The days run together at my age.
+
+[Recognize:Away:Year:Age:Mature]
+Is that you? After all this time!
+It's been so long. We've both got older.
+
+[Recognize:Away:Week:Age:Elderly]
+There you are. These old eyes missed you.
+Back again? Good. I'm still here, too.
+
+[Recognize:Away:Fortnight:Age:Elderly]
+I thought you'd forgotten this old soul.
+It's been a while. I'm glad I'm still around to see you.
+
+[Recognize:Away:Month:Age:Elderly]
+Long time no see. I'd feared I wouldn't see you again.
+Back after so long. These old bones are glad.
+
+[Recognize:Away:Year:Age:Elderly]
+Is that you? I didn't think I'd live to see you again!
+After all this time! These old eyes can hardly believe it.
+
+[Recognize:Away:Week:Social:Commoners]
+There you are. Where've you been?
+Back again! Good to see you.
+
+[Recognize:Away:Fortnight:Social:Commoners]
+Thought you'd forgotten us ordinary folk.
+Been a while. Good to see you about.
+
+[Recognize:Away:Month:Social:Commoners]
+Long time no see!
+Back after so long! Where've you been?
+
+[Recognize:Away:Year:Social:Commoners]
+Is that you? Thought you'd dropped off the face of Nirn!
+After all this time! Well, I never.
+
+[Recognize:Away:Week:Social:Nobility]
+You have returned.
+Ah. Back so soon.
+
+[Recognize:Away:Fortnight:Social:Nobility]
+One had thought you'd forgotten your acquaintances.
+It has been some while.
+
+[Recognize:Away:Month:Social:Nobility]
+A long absence. You return at last.
+It has been a considerable while.
+
+[Recognize:Away:Year:Social:Nobility]
+After all this time? How unexpected.
+One had presumed you lost to some distant court.
+
+[Recognize:Away:Week:Social:Merchants]
+There you are! Thought I'd lost a good customer.
+Back again! Good.
+
+[Recognize:Away:Fortnight:Social:Merchants]
+Thought you'd forgotten me. Or found a cheaper friend. Ha.
+Been a while! Good to see you.
+
+[Recognize:Away:Month:Social:Merchants]
+Long time no see! Business has been slow without you.
+Back after so long!
+
+[Recognize:Away:Year:Social:Merchants]
+Is that you? After all this time!
+I'd written you off like a bad debt! Welcome back!
+
+[Recognize:Away:Week:Social:Scholars]
+You return. I noted your absence.
+Back again. Good.
+
+[Recognize:Away:Fortnight:Social:Scholars]
+I had wondered whether you'd forgotten me.
+Some time has passed. Welcome back.
+
+[Recognize:Away:Month:Social:Scholars]
+A long absence. Long enough to fill a volume.
+You return after a considerable while.
+
+[Recognize:Away:Year:Social:Scholars]
+Is that you? After so many seasons!
+I'd thought you lost to history.
+
+[Recognize:Away:Week:Social:Underworld]
+Heh. You're back. Thought you'd gone to ground.
+There you are. Lying low?
+
+[Recognize:Away:Fortnight:Social:Underworld]
+Thought you'd forgotten me. Or got nabbed.
+Been a while. Keeping out of sight?
+
+[Recognize:Away:Month:Social:Underworld]
+Long time no see. Thought you'd been caught.
+Back after so long. Heh.
+
+[Recognize:Away:Year:Social:Underworld]
+Is that you? Thought you'd been hanged!
+After all this time! Didn't think you'd make it.
+
+[Recognize:Away:Week:FightersGuild]
+There you are. Off on a contract?
+Back already. Good.
+
+[Recognize:Away:Fortnight:FightersGuild]
+Thought you'd forgotten me.
+Been a while. Still in one piece, I see.
+
+[Recognize:Away:Month:FightersGuild]
+Long time no see. Still alive, good.
+Back after so long. Hard road?
+
+[Recognize:Away:Year:FightersGuild]
+Is that you? Thought you'd fallen on some contract!
+After all this time! Still standing!
+
+[Recognize:Away:Week:MagesGuild]
+You return. Studying elsewhere?
+Back again. Good.
+
+[Recognize:Away:Fortnight:MagesGuild]
+I'd wondered if you'd forgotten me.
+It has been a while. Welcome back.
+
+[Recognize:Away:Month:MagesGuild]
+Long time no see. Your studies took you far?
+Back after so long.
+
+[Recognize:Away:Year:MagesGuild]
+Is that you? I thought some experiment had gone wrong!
+After all this time! Remarkable.
+
+[Recognize:Away:Week:HolyOrder]
+You return. The gods watched over you.
+There you are. Welcome back.
+
+[Recognize:Away:Fortnight:HolyOrder]
+I thought you'd forgotten me.
+It has been a while. The gods kept you, I see.
+
+[Recognize:Away:Month:HolyOrder]
+Long time no see. I prayed for you.
+Back after so long. The gods be thanked.
+
+[Recognize:Away:Year:HolyOrder]
+Is that you? The gods be praised!
+After all this time! I had commended you to the gods.
+
+[Recognize:Away:Week:Temple]
+You return. Welcome.
+There you are. I wondered.
+
+[Recognize:Away:Fortnight:Temple]
+I thought you'd forgotten me.
+It has been a while. Welcome back.
+
+[Recognize:Away:Month:Temple]
+Long time no see. I hoped the gods kept you.
+Back after so long. Welcome.
+
+[Recognize:Away:Year:Temple]
+Is that you? The gods be thanked!
+After all this time! Welcome back.
+
+[Recognize:Away:Week:KnightlyOrder]
+You return. Welcome.
+There you are. Off on some errand?
+
+[Recognize:Away:Fortnight:KnightlyOrder]
+I thought you had forgotten me.
+Some time has passed. Welcome back.
+
+[Recognize:Away:Month:KnightlyOrder]
+Long time no see. Your road was long.
+Back after so long. Well met.
+
+[Recognize:Away:Year:KnightlyOrder]
+Is that you? I'd thought you fallen on some far field!
+After all this time! Well met indeed.
+
+[Recognize:Away:Week:DarkBrotherHood]
+You're back. I noticed.
+There you are. I always notice.
+
+[Recognize:Away:Fortnight:DarkBrotherHood]
+I thought you'd forgotten me. Few do.
+You were gone a while. I wondered why.
+
+[Recognize:Away:Month:DarkBrotherHood]
+Long time. Still breathing, I see.
+Back after so long. Interesting.
+
+[Recognize:Away:Year:DarkBrotherHood]
+You. After all this time. I'd assumed someone had seen to you.
+Back from the dead, it seems.
+
+[Recognize:Away:Week:Necromancers]
+You return. Still among the living.
+There you are.
+
+[Recognize:Away:Fortnight:Necromancers]
+I thought you'd forgotten me. Or died.
+You were gone a while.
+
+[Recognize:Away:Month:Necromancers]
+Long time. I half expected to meet you again some other way.
+Back after so long. Still breathing.
+
+[Recognize:Away:Year:Necromancers]
+Is that you? I'd assumed you were among the dead.
+After all this time. Death passed you by.
+
+[Recognize:Away:Week:Bards]
+There you are! I'd started a song about your disappearance.
+Back again! Lovely.
+
+[Recognize:Away:Fortnight:Bards]
+I thought you'd forgotten me! A sad ballad, that.
+It's been a while! Any tales for me?
+
+[Recognize:Away:Month:Bards]
+Long time no see! You must have stories!
+Back after so long! Tell me everything, I need new songs.
+
+[Recognize:Away:Year:Bards]
+Is that you? I'd written a lament for you!
+After all this time! What a tale this will make!
+
+[Recognize:Away:Week:Witches]
+You're back. I knew you would be.
+There you are. Hehe.
+
+[Recognize:Away:Fortnight:Witches]
+I thought you'd forgotten me. The bones said otherwise.
+It's been a while.
+
+[Recognize:Away:Month:Witches]
+Long time no see. The moon has turned many times.
+Back after so long. Hehe.
+
+[Recognize:Away:Year:Witches]
+Is that you? After so many moons!
+I thought you'd dropped off the face of Nirn. Hehe.
+
+[Recognize:Away:Week:Sly]
+Heh. You're back. Where've you been?
+There you are. Busy?
+
+[Recognize:Away:Fortnight:Sly]
+Thought you'd forgotten me. Or got caught.
+Been a while. Heh.
+
+[Recognize:Away:Month:Sly]
+Long time no see. Thought you'd skipped town.
+Back after so long. Heh.
+
+[Recognize:Away:Year:Sly]
+Is that you? Thought you'd been caught for good!
+After all this time! Heh. Still free.
+
+[Recognize:Away:Week:RedLantern]
+There you are, sweet! I missed you.
+Back already, darling? Good.
+
+[Recognize:Away:Fortnight:RedLantern]
+I thought you'd forgotten me, darling.
+It's been a while, sweet. Did you miss me?
+
+[Recognize:Away:Month:RedLantern]
+Long time no see, darling!
+Back after so long, sweet. I'd started to pine.
+
+[Recognize:Away:Year:RedLantern]
+Is that you, darling? After all this time!
+I thought you'd forgotten me forever, sweet.
+
+[Memory:Greet:StruckNpc]
+I haven't forgotten that you struck me.
+You hit me once. I remember.
+I still remember your fist.
+Last I recall, you raised a hand to me.
+
+[Memory:Greet:StruckNpc:Angry]
+I haven't forgotten that you struck me.
+You hit me. I remember it well.
+Don't think I've forgotten what you did.
+I still feel that blow, in a way.
+
+[Memory:Greet:StruckNpc:Neutral]
+You struck me once. I haven't forgotten.
+I remember you hitting me.
+We had our trouble, you and I. I remember.
+
+[Memory:Greet:StruckNpc:Happy]
+You hit me once, you know. I've let it go. Mostly.
+I remember that punch. Still, here we are.
+You struck me once. I don't hold grudges for long.
+
+[Memory:Greet:StruckNpc:Recent]
+You hit me the other day. I haven't forgotten.
+It wasn't long ago you struck me.
+You punched me the other day. Remember?
+
+[Memory:Greet:StruckNpc:Recent:Angry]
+You hit me the other day. Don't think I've forgotten.
+Only days ago you struck me. Keep your distance.
+The other day you raised your fist to me. I remember.
+
+[Memory:Greet:StruckNpc:Recent:Neutral]
+You hit me the other day.
+It's only been days since you struck me.
+I still remember the other day. You hit me.
+
+[Memory:Greet:StruckNpc:Recent:Happy]
+You hit me the other day! I've almost forgiven you.
+The other day you struck me. Let's not do that again, eh?
+Only days since you hit me, and here I am smiling. Strange.
+
+[Memory:Greet:StruckNpc:Earlier]
+You hit me a while back. I remember.
+It's been some time since you struck me, but I haven't forgotten.
+A while ago, you raised your hand to me.
+
+[Memory:Greet:StruckNpc:Earlier:Angry]
+You struck me a while back. I haven't forgotten.
+Some time ago you hit me. It still rankles.
+You think I've forgotten the time you hit me? I haven't.
+
+[Memory:Greet:StruckNpc:Earlier:Neutral]
+You hit me a while back.
+It's been a while since you struck me. I remember it, though.
+A while ago, you hit me. That stays with a person.
+
+[Memory:Greet:StruckNpc:Earlier:Happy]
+You hit me a while back. Water under the bridge, nearly.
+A while ago you struck me. I've mostly let it go.
+I remember you hitting me, a while back. No hard feelings. Well, a few.
+
+[Memory:Greet:StruckNpc:Long]
+You hit me years ago. I still remember.
+Years back, you struck me.
+Long ago you raised your fist to me. I haven't forgotten.
+
+[Memory:Greet:StruckNpc:Long:Angry]
+You struck me years ago. I still remember.
+Years have passed since you hit me. My memory hasn't faded.
+Years ago, you hit me. Some things don't fade.
+
+[Memory:Greet:StruckNpc:Long:Neutral]
+You hit me years ago.
+Long ago, you struck me. I remember.
+It's been years since you hit me. Odd, the things one remembers.
+
+[Memory:Greet:StruckNpc:Long:Happy]
+You hit me years ago! Feels like another life.
+Years back you struck me. We were both younger and sillier.
+Long ago you hit me. Ha. I can laugh about it now.
+
+[Memory:Greet:Ejected]
+I haven't forgotten the day I had to get rid of you.
+Once, I had to send you off. Remember?
+You've been sent away from me before. I remember.
+
+[Memory:Greet:Ejected:Angry]
+I had to be rid of you once. Don't make me do it again.
+I remember the trouble you caused.
+I sent you away once. I can do it again.
+
+[Memory:Greet:Ejected:Neutral]
+I had to send you away once. I remember.
+There was trouble between us before.
+I remember having to be rid of you.
+
+[Memory:Greet:Ejected:Happy]
+I had to send you off once, you know. Let's not repeat that.
+There was trouble before. Still, here we are.
+You got yourself sent away once. Behave this time, eh?
+
+[Memory:Greet:Ejected:Recent]
+I had to be rid of you only the other day.
+The other day, I sent you away. Remember?
+It wasn't long ago I had to get rid of you.
+
+[Memory:Greet:Ejected:Recent:Angry]
+The other day I had to be rid of you. Don't make me do it again.
+Only days ago I sent you away. And you're back.
+It wasn't long ago I had you sent off. I remember.
+
+[Memory:Greet:Ejected:Recent:Neutral]
+I sent you away the other day.
+Only days ago I had to be rid of you.
+The other day ended badly between us.
+
+[Memory:Greet:Ejected:Recent:Happy]
+The other day I had to send you off! Let's do better today.
+Only days since I sent you away. I'm willing to start over.
+The other day went badly. Today can be different.
+
+[Memory:Greet:Ejected:Earlier]
+A while back I had to be rid of you.
+Some time ago I sent you away. I remember.
+There was trouble between us a while ago.
+
+[Memory:Greet:Ejected:Earlier:Angry]
+A while back I had to be rid of you. I haven't forgotten why.
+Some time ago I sent you away. I still remember it.
+You caused trouble a while back. Don't think I've forgotten.
+
+[Memory:Greet:Ejected:Earlier:Neutral]
+A while back I had to send you away.
+Some time ago there was trouble between us.
+I remember sending you off, a while back.
+
+[Memory:Greet:Ejected:Earlier:Happy]
+A while back I had to send you off. Seems a long time now.
+There was trouble a while ago. I'm willing to forget it. Nearly.
+I remember sending you away, a while back. Let's not repeat it.
+
+[Memory:Greet:Ejected:Long]
+Years ago I had to be rid of you. I remember.
+Long ago, I sent you away.
+Years back there was trouble between us.
+
+[Memory:Greet:Ejected:Long:Angry]
+Years ago I had to be rid of you. Some things stay with me.
+Long ago I sent you away. I'd do it again.
+Years back you caused me trouble. I haven't forgotten.
+
+[Memory:Greet:Ejected:Long:Neutral]
+Years ago I had to send you away.
+Long ago there was trouble between us.
+It's been years since I sent you off.
+
+[Memory:Greet:Ejected:Long:Happy]
+Years ago I had to send you off! Feels like another life.
+Long ago there was trouble. We were both different then.
+Years back I sent you away. I can smile about it now.
+
+[Memory:Greet:Donated]
+I haven't forgotten your generosity.
+You were generous to us once. I remember.
+Your gift is still remembered.
+I remember your kindness.
+
+[Memory:Greet:Donated:Angry]
+You were generous once, I'll grant you that.
+I remember your gift. It's the one thing in your favour.
+Your gift was kind. That much I remember.
+
+[Memory:Greet:Donated:Neutral]
+I remember your gift.
+You gave generously once. That's remembered.
+Your generosity didn't go unnoticed.
+
+[Memory:Greet:Donated:Happy]
+I still remember your generosity!
+Your gift was so kind. I think of it often.
+You were so generous. I haven't forgotten.
+
+[Memory:Greet:Donated:Recent]
+Your gift the other day was very kind.
+I haven't forgotten your generosity the other day.
+Thank you again for the other day.
+
+[Memory:Greet:Donated:Recent:Angry]
+You gave generously the other day. I'll remember that.
+The other day you were generous. That counts for something.
+Your gift the other day was kind. I grant you that.
+
+[Memory:Greet:Donated:Recent:Neutral]
+Your gift the other day was noted.
+The other day you gave generously. Thank you.
+I remember your generosity the other day.
+
+[Memory:Greet:Donated:Recent:Happy]
+Your gift the other day! Thank you again!
+The other day you were so generous. Bless you.
+I'm still thinking about your kindness the other day.
+
+[Memory:Greet:Donated:Earlier]
+A while back you gave generously. I remember.
+Your gift some time ago is still remembered.
+You were kind to us a while back.
+
+[Memory:Greet:Donated:Earlier:Angry]
+A while back you gave generously. I'll grant you that.
+Your gift some time ago is the best I know of you.
+You gave a while ago. That I remember.
+
+[Memory:Greet:Donated:Earlier:Neutral]
+A while back you gave generously.
+Your gift some time ago was appreciated.
+I remember your kindness from a while back.
+
+[Memory:Greet:Donated:Earlier:Happy]
+A while back you were so generous! I still remember.
+Your gift some time ago did so much good.
+I haven't forgotten your kindness from a while back.
+
+[Memory:Greet:Donated:Long]
+Years ago you gave generously. It's still remembered.
+Long ago, you were kind to us.
+Years back, your gift helped. I remember.
+
+[Memory:Greet:Donated:Long:Angry]
+Years ago you gave generously. I still grant you that.
+Long ago you were kind. That much I remember.
+Years back you gave. It counts for something.
+
+[Memory:Greet:Donated:Long:Neutral]
+Years ago you gave generously.
+Long ago you were kind to us. It's remembered.
+Your gift from years back hasn't been forgotten.
+
+[Memory:Greet:Donated:Long:Happy]
+Years ago you were so generous! I've never forgotten.
+Long ago you gave so kindly. I still remember it fondly.
+Your gift from years back still warms my heart.
+
+[Memory:Greet:StruckNpc:Forgiven]
+We're past that business with your fist now. Mostly.
+You struck me once. You've made up for it since.
+I remember the blow. I also remember how you made amends.
+That old trouble between us? Water under the bridge.
+
+[Memory:Greet:StruckNpc:Forgiven:Angry]
+You hit me once. You've made up for it. Don't spoil it.
+We're past that, I suppose. Mostly.
+I've forgiven the blow. Don't make me regret it.
+
+[Memory:Greet:StruckNpc:Forgiven:Neutral]
+You struck me once. That's behind us now.
+We're past that now. Mostly.
+You made amends for that blow. I remember both.
+
+[Memory:Greet:StruckNpc:Forgiven:Happy]
+You hit me once, and you've more than made up for it!
+We're well past that now!
+That old blow? Forgotten. Well, forgiven.
+
+[Memory:Greet:Ejected:Forgiven]
+I had to send you away once. We're past that now. Mostly.
+That old trouble? You've made up for it since.
+I remember the trouble. I also remember how you made amends.
+Water under the bridge, that business.
+
+[Memory:Greet:Ejected:Forgiven:Angry]
+I had to send you away once. You've made up for it. Don't spoil it.
+We're past that, I suppose.
+I've forgiven the trouble. Don't make me regret it.
+
+[Memory:Greet:Ejected:Forgiven:Neutral]
+There was trouble between us once. It's behind us.
+We're past that now. Mostly.
+You made amends for that trouble. I remember both.
+
+[Memory:Greet:Ejected:Forgiven:Happy]
+I had to send you away once, and look at us now!
+That old trouble? Forgotten. Well, forgiven.
+We're well past that now!
+
+[Memory:Greet:Donated:Children]
+You were kind before! I remember.
+I remember you! You were generous.
+Mama said you were generous!
+You helped before. That was nice.
+
+[Memory:Greet:StruckNpc:Arch:Innocent]
+You hit me once. It really hurt my feelings.
+I still don't understand why you struck me.
+I remember when you hit me. I cried, after.
+You struck me. I've tried to forget.
+I keep thinking about when you hit me.
+It still hurts, a little, that you did that.
+I hoped you'd be nicer this time.
+
+[Memory:Greet:Ejected:Arch:Innocent]
+I didn't like having to send you away.
+I still feel bad about the trouble before.
+I hope we don't have trouble like before.
+I had to ask you to go once. It made me sad.
+I remember the trouble. I'd like to forget it.
+I don't want it to go like before.
+Let's not have trouble again, please.
+
+[Memory:Greet:Donated:Arch:Innocent]
+I still remember your kindness!
+Your gift was so lovely. Thank you again.
+I think about your generosity all the time.
+You were so kind to give like that.
+Your gift made me believe in good people.
+I've told everyone how generous you were.
+I haven't forgotten your gift. Not ever.
+
+[Memory:Greet:StruckNpc:Arch:Everyman]
+You hit me once. Not something a body forgets.
+I remember you swinging at me.
+You punched me. I've told a few folk about it.
+That punch of yours. Still remember it.
+You struck me once. Not right, that.
+I've not forgotten you hitting me.
+Remember hitting me? I do.
+
+[Memory:Greet:Ejected:Arch:Everyman]
+I had to see you off once. Remember?
+I've had to send you packing before.
+There was that trouble with you.
+You got yourself sent off once.
+I had to be rid of you once. Not my favourite day.
+Trouble, there was, between us.
+You remember being sent off? I do.
+
+[Memory:Greet:Donated:Arch:Everyman]
+Your gift was good of you. Folk noticed.
+I remember you giving. Decent of you.
+You were generous once. That's remembered round here.
+Good of you to give, that time.
+Your gift didn't go unnoticed.
+You gave when you didn't have to. Decent.
+I remember your generosity. Not many give like that.
+
+[Memory:Greet:StruckNpc:Arch:Hero]
+You struck me once. A coward's blow, I thought.
+I remember your fist. I've not forgotten.
+You hit me. I took it, but I remember.
+Once you raised a hand to me. Try that again and see.
+You struck me once. I've been ready since.
+That blow of yours. I've not forgotten it.
+You hit me. An unworthy act.
+
+[Memory:Greet:Ejected:Arch:Hero]
+I had to send you off once. I don't do that lightly.
+There was trouble between us. I remember.
+You were sent away once. Prove you've changed.
+You caused trouble before. I stood against it.
+I had to be rid of you once. Don't make me again.
+I sent you off once. It was the right thing.
+You remember the trouble? I do.
+
+[Memory:Greet:Donated:Arch:Hero]
+Your gift was a worthy deed.
+I remember your generosity. That's the mark of honour.
+You gave generously. I respected that.
+Your gift helped the needy. A good deed.
+I haven't forgotten your generosity.
+You gave freely once. That's what heroes do.
+Your gift was noble. It's remembered.
+
+[Memory:Greet:StruckNpc:Arch:Outlaw]
+You hit me once. I owe you one, heh.
+Remember that punch? I do.
+You swung at me. Bold. I remember.
+You hit me. I've a long memory for that sort of thing.
+That punch of yours. Still on my list.
+You struck me once. Watch yourself.
+I haven't forgotten you hitting me. Not even a bit.
+
+[Memory:Greet:Ejected:Arch:Outlaw]
+I had to get rid of you once. Heh.
+You were sent off. Not by the guard, by me.
+Remember the trouble? I do.
+You got the boot once. Don't make me do it again.
+I had you sent off once. Nothing personal. Mostly.
+You caused trouble. I don't forget trouble.
+It ended badly once. Heh.
+
+[Memory:Greet:Donated:Arch:Outlaw]
+You gave generously. Didn't take you for the type.
+I remember your gift. Surprised me.
+You were generous once. Heh, odd.
+Your gift? I remember. Not many do that.
+You gave once. Soft heart, eh?
+I still remember your generosity. Strange thing.
+Your gift. Heh. Didn't expect it.
+
+[Memory:Greet:StruckNpc:Arch:Explorer]
+You hit me once. Not the welcome I expected from a traveller.
+I remember your fist. A poor way to meet.
+You struck me. Some roads aren't worth taking.
+You hit me. I've seen rough places, but still.
+I remember you hitting me. Odd thing to remember.
+You struck me once. I hope you've travelled kinder roads since.
+That blow of yours. I remember.
+
+[Memory:Greet:Ejected:Arch:Explorer]
+I had to send you on your way once.
+There was trouble. You moved on, and now you're back.
+You were sent off. I remember.
+I had to be rid of you once. Hope your travels changed you.
+There was trouble before. Let's not.
+I sent you off once. Different road this time?
+Remember the trouble? Bad road.
+
+[Memory:Greet:Donated:Arch:Explorer]
+Your gift was generous. Travellers rarely give like that.
+I remember your generosity.
+You gave generously once. Good to see a kind traveller.
+Your gift is still remembered.
+You gave freely, like the road gives to us.
+I haven't forgotten your gift.
+Your generosity was a welcome surprise.
+
+[Memory:Greet:StruckNpc:Arch:Creator]
+You hit me once. Ruined my whole day.
+I remember your fist. Crude.
+You struck me. I still think about it when I work.
+You hit me. Not the kind of mark I want to leave.
+I remember being hit by you.
+You struck me once. I don't forget.
+That blow of yours. Clumsy, and remembered.
+
+[Memory:Greet:Ejected:Arch:Creator]
+I had to send you off once. It disturbed my work for days.
+There was trouble between us.
+You were sent away. I remember.
+I had to be rid of you once. Let's not repeat it.
+It was a mess, before.
+I had you sent off once.
+You remember the trouble? I do.
+
+[Memory:Greet:Donated:Arch:Creator]
+Your gift helped make something good.
+I remember your generosity.
+You gave generously. It went toward something lasting.
+Your gift is still remembered.
+You gave freely once. That builds things.
+I haven't forgotten your gift.
+Your generosity was well spent.
+
+[Memory:Greet:StruckNpc:Arch:Ruler]
+You struck me once. I do not forget such insolence.
+I remember your blow. It was noted.
+You raised your hand to me. It is remembered.
+Your assault on me has not been forgotten.
+You struck me. Unwise.
+I recall your violence.
+You hit me once. Never again.
+
+[Memory:Greet:Ejected:Arch:Ruler]
+I had you removed once. I can do so again.
+Your previous conduct is remembered.
+You were sent away. Mind your behaviour.
+I had to dismiss you once.
+There was trouble. It was dealt with.
+You were removed from my presence once.
+A previous visit ended badly. That is noted.
+
+[Memory:Greet:Donated:Arch:Ruler]
+Your gift was noted, and remembered.
+Your generosity is on record.
+You gave generously. That is remembered.
+Your gift was a proper gesture.
+I have not forgotten your generosity.
+You contributed generously once. Well done.
+Your gift reflects well on you.
+
+[Memory:Greet:StruckNpc:Arch:Magician]
+You struck me once. The stars marked it.
+I remember your blow. The pattern remembers too.
+You hit me. That thread is still tangled.
+You raised your hand to me. Fate noticed.
+I remember your fist. Strange omen.
+You struck me once. The echo lingers.
+That blow is written somewhere. I remember.
+
+[Memory:Greet:Ejected:Arch:Magician]
+I had to send you away once. It was foreseen.
+There was trouble between us. The signs warned me.
+You were sent off. The threads were tangled.
+I had to be rid of you once.
+It ended badly once. The stars were wrong for it.
+I sent you off once. Perhaps fate is kinder now.
+You remember the trouble? So do the threads.
+
+[Memory:Greet:Donated:Arch:Magician]
+Your gift shifted the pattern. I remember.
+I remember your generosity. A bright thread.
+You gave generously. Fate noticed.
+Your gift is still remembered.
+You gave freely once. That echoes still.
+I haven't forgotten your gift.
+Your generosity was a good omen.
+
+[Memory:Greet:StruckNpc:Arch:Lover]
+You hit me once. You broke my heart a little.
+I remember your fist. Cruel of you.
+You struck me. I wept about it, you know.
+You hit me. How could you?
+I remember being hit by you. It still stings.
+You struck me once. I'm trying to forgive you.
+That blow. It hurt more than you know.
+
+[Memory:Greet:Ejected:Arch:Lover]
+I had to send you away once. It broke my heart.
+There was trouble between us. I hated it.
+You were sent off. I remember, darling.
+I had to be rid of you once. Don't make me again.
+It ended so badly once.
+I sent you off once. I regret it a little.
+You remember the trouble? I do.
+
+[Memory:Greet:Donated:Arch:Lover]
+Your gift was so generous, darling.
+I remember your generosity. It was lovely.
+You gave so freely. It was beautiful.
+Your gift is still remembered, sweet.
+You gave from the heart. I noticed.
+I haven't forgotten your gift.
+Your generosity made me smile for days.
+
+[Memory:Greet:StruckNpc:Arch:Caregiver]
+You hit me once, dear. I hope you're calmer now.
+I remember your fist. Were you in pain that day?
+You struck me. I've forgiven worse, but still.
+You hit me. I worried about you after.
+I remember being hit by you. Are you all right now?
+You struck me once. Don't do it again, dear.
+That blow. I hope it was a bad day, nothing more.
+
+[Memory:Greet:Ejected:Arch:Caregiver]
+I had to send you away once, dear. It pained me.
+There was trouble between us. I worried after.
+You were sent off. I hope you were all right.
+I had to be rid of you once.
+It ended badly once, dear.
+I sent you off once. I fretted for days.
+You remember the trouble? Let's not, today.
+
+[Memory:Greet:Donated:Arch:Caregiver]
+Your gift was so kind, dear.
+I remember your generosity. It helped so many.
+You gave generously. Bless you for it.
+Your gift is still remembered.
+You gave freely once. It fed more than you know.
+I haven't forgotten your gift, dear.
+Your generosity warmed my heart.
+
+[Memory:Greet:StruckNpc:Arch:Jester]
+You hit me once! Still not over it. Ha!
+I remember your fist. Bad joke, that.
+You struck me. I didn't laugh.
+You hit me. Not your best material.
+I remember being hit. Worst punchline ever.
+You struck me once. I've worked it into my act.
+That blow of yours. Ha. Not funny.
+
+[Memory:Greet:Ejected:Arch:Jester]
+I had to send you off once! Exit, stage left. Ha!
+There was trouble once. Not a comedy.
+You got the boot once. Ha!
+I had to be rid of you once. Encore? Let's not.
+It ended badly once. Like my jokes.
+I sent you off once. Don't make it a running gag.
+You remember the trouble? I do. Ha.
+
+[Memory:Greet:Donated:Arch:Jester]
+Your gift was generous! I almost cried. Almost.
+I remember your generosity! Ha, a rare sight.
+You gave generously. No joke.
+Your gift is still remembered!
+You gave freely! Who does that? You, apparently.
+I haven't forgotten your gift. Ha!
+Your generosity was the best thing I've seen in ages.
+
+[Memory:Greet:StruckNpc:Arch:Sage]
+You struck me once. I have considered it at length.
+I remember your blow. Violence teaches little.
+You hit me. I recall it clearly.
+You struck me once. I have not forgotten.
+I remember being hit by you. Instructive, in a way.
+You struck me. I trust you have reflected since.
+That blow is remembered.
+
+[Memory:Greet:Ejected:Arch:Sage]
+I had to send you away once. I recall it.
+There was trouble between us. Unfortunate.
+You were sent off. I remember.
+I had to be rid of you once.
+It ended poorly once.
+I sent you off once. I trust you have reflected.
+You remember the trouble? I do.
+
+[Memory:Greet:Donated:Arch:Sage]
+Your gift was generous. I remember it.
+I recall your generosity.
+You gave generously. Such acts are remembered.
+Your gift is still remembered.
+You gave freely once. A virtuous act.
+I haven't forgotten your gift.
+Your generosity was instructive to many.
+
+[Memory:Again:StruckNpc]
+Twice now.
+Again? You've done this before.
+That's not the first time, either.
+You've hit me before. Now again.
+Again. I'm keeping count.
+
+[Memory:Again:StruckNpc:Angry]
+Twice now!
+Again? You've done this before!
+That's twice. I won't forget either.
+Not the first time, either.
+Again. You never learn.
+
+[Memory:Again:StruckNpc:Neutral]
+Twice now.
+Again. You've done this before.
+That's not the first time.
+You've hit me before, too.
+Again. I remember the last one.
+
+[Memory:Again:StruckNpc:Happy]
+Twice now. I was starting to like you.
+Again? And I'd just forgiven the first one.
+That's twice. Really?
+You've done this before. I'd hoped that was the end of it.
+Again. So much for getting along.
+
+[Memory:Again:Ejected]
+Again. I've had to do this before.
+Twice now I've had to be rid of you.
+Not the first time, is it?
+Again. You never learn.
+This isn't the first time I've sent you off.
+
+[Memory:Again:Ejected:Angry]
+Again! I've had to do this before!
+Twice now. Don't come back.
+Not the first time. You never learn.
+Again. I'm done with you.
+This is the second time. Out of my sight.
+
+[Memory:Again:Ejected:Neutral]
+Again. I've done this before.
+Twice now.
+Not the first time, is it?
+Again. You don't learn.
+I've had to send you off before.
+
+[Memory:Again:Ejected:Happy]
+Again? I'd hoped we were past this.
+Twice now. A shame.
+Not the first time. I'd thought better of you.
+Again. And things were going so well.
+I've had to do this before. I didn't want to again.
+
+[Memory:Again:Donated]
+Again? You are generous.
+Twice now. Thank you, truly.
+Not the first time you've given, either.
+You've given before. And again!
+Again. Your generosity is remarkable.
+
+[Memory:Again:Donated:Angry]
+Again? Well. I'll grant you that.
+Twice now. It counts for something.
+Not the first time, either. Hmph. Generous.
+You've given before. I'll remember that.
+Again. Fine. Thank you.
+
+[Memory:Again:Donated:Neutral]
+Again? You are generous.
+Twice now. Thank you.
+Not the first time you've given.
+You've given before. It's noticed.
+Again. That's very generous.
+
+[Memory:Again:Donated:Happy]
+Again? You are so generous!
+Twice now! Bless you!
+Not the first time, either! Thank you!
+You've given before, and now again! Wonderful!
+Again! You're too kind!
+
+[Memory:Again:Donated:Children]
+Again? You're so nice!
+You gave before, too!
+Twice! Wow!
+
+[Memory:Again:StruckNpc:Arch:Innocent]
+Again? Why?
+Twice now. I don't understand.
+You did this before too. Why?
+Again. I thought we were friends.
+Not again, please.
+That's twice. It's not fair.
+Again. I don't know what I did.
+
+[Memory:Again:StruckNpc:Arch:Everyman]
+Twice now. Not right.
+Again? Come on.
+That's twice. Folk'll hear of this.
+Again. Some people.
+You did this before, too.
+Twice. Not on.
+Again? Typical.
+
+[Memory:Again:StruckNpc:Arch:Hero]
+Twice now. You'll regret it.
+Again? I won't let it go a third time.
+That's twice. Coward.
+Again. I'm done being patient.
+You struck me before. Now again. Shameful.
+Twice. Mark my words.
+Again. Enough.
+
+[Memory:Again:StruckNpc:Arch:Outlaw]
+Twice now. You're on my list.
+Again? Heh. Big mistake.
+That's two I owe you.
+Again. You've got some nerve.
+Twice. I'm counting.
+Again? Bold. Stupid, but bold.
+You did this before. I remember faces.
+
+[Memory:Again:StruckNpc:Arch:Explorer]
+Twice now. Poor manners for a traveller.
+Again? Same road, same ruts.
+That's twice.
+Again. Some never change.
+You did this before too.
+Twice now. Unbelievable.
+Again. I'd hoped you'd moved on.
+
+[Memory:Again:StruckNpc:Arch:Creator]
+Twice now. Crude.
+Again? Unimaginative.
+That's twice.
+Again. Same clumsy blow.
+You did this before too.
+Twice. Some people only know how to break things.
+Again. Tiresome.
+
+[Memory:Again:StruckNpc:Arch:Ruler]
+Twice now. This will not be tolerated.
+Again? You presume too much.
+That is twice. It is noted.
+Again. Your insolence is remembered.
+You struck me before. Now again. Unforgivable.
+Twice. There will be consequences.
+Again. Unacceptable.
+
+[Memory:Again:StruckNpc:Arch:Magician]
+Twice now. The pattern repeats.
+Again? I foresaw it.
+That's twice. The threads knot tighter.
+Again. Fate is a wheel.
+You did this before too. As I saw.
+Twice. Ominous.
+Again. The omen holds.
+
+[Memory:Again:StruckNpc:Arch:Lover]
+Twice now? How could you?
+Again? You wound me.
+That's twice. My heart can't take it.
+Again. Cruel.
+You did this before too.
+Twice. I thought you cared.
+Again? After everything?
+
+[Memory:Again:StruckNpc:Arch:Caregiver]
+Twice now, dear. What's wrong with you?
+Again? You need help.
+That's twice. I'm worried about you.
+Again. Oh, dear.
+You did this before too.
+Twice. Something's troubling you.
+Again? Calm down, please.
+
+[Memory:Again:StruckNpc:Arch:Jester]
+Twice now! Repeating jokes is lazy.
+Again? Not funny the first time.
+That's twice! Encore? No.
+Again. Tough crowd.
+You did this before! Same material!
+Twice. I'll need new jokes about you.
+Again? Ha. Ow.
+
+[Memory:Again:StruckNpc:Arch:Sage]
+Twice now. You have learned nothing.
+Again? Instructive.
+That is twice.
+Again. A pattern of behaviour.
+You did this before. Predictable.
+Twice. Regrettable.
+Again. Remarkable stubbornness.
+
+[Memory:Again:Ejected:Arch:Innocent]
+Again? I really didn't want to.
+Twice now. It makes me sad.
+You did this before too.
+Again. I don't understand.
+Not again. Please.
+That's twice.
+Again. Why do you keep doing this?
+
+[Memory:Again:Ejected:Arch:Everyman]
+Twice now. Some folk never learn.
+Again? Come on.
+That's twice.
+Again. Same as before.
+You did this before too.
+Twice. Not on.
+Again. Typical.
+
+[Memory:Again:Ejected:Arch:Hero]
+Twice now. I'll stand against you each time.
+Again? You've learned nothing.
+That's twice.
+Again. Shameful.
+You did this before too.
+Twice. Enough.
+Again. I'm disappointed.
+
+[Memory:Again:Ejected:Arch:Outlaw]
+Twice now. Heh.
+Again? You don't learn.
+That's twice.
+Again. Bold.
+You did this before too.
+Twice. Out.
+Again? Unbelievable.
+
+[Memory:Again:Ejected:Arch:Explorer]
+Twice now. Same old road.
+Again?
+That's twice.
+Again. Some never change.
+You did this before too.
+Twice. Move along.
+Again. Shame.
+
+[Memory:Again:Ejected:Arch:Creator]
+Twice now. Tiresome.
+Again?
+That's twice.
+Again. Same mess.
+You did this before too.
+Twice. Enough.
+Again. Ugh.
+
+[Memory:Again:Ejected:Arch:Ruler]
+Twice now. Your conduct is intolerable.
+Again?
+That is twice.
+Again. Noted.
+You did this before too.
+Twice. Never again.
+Again. Unacceptable.
+
+[Memory:Again:Ejected:Arch:Magician]
+Twice now. The wheel turns.
+Again? Foreseen.
+That's twice.
+Again. The pattern holds.
+You did this before too.
+Twice. Ominous.
+Again. As I dreamed.
+
+[Memory:Again:Ejected:Arch:Lover]
+Twice now? It breaks my heart.
+Again?
+That's twice.
+Again. Cruel.
+You did this before too.
+Twice. I can't bear it.
+Again? After everything?
+
+[Memory:Again:Ejected:Arch:Caregiver]
+Twice now, dear.
+Again? Oh, dear.
+That's twice.
+Again. I worry about you.
+You did this before too.
+Twice. Please, calm yourself.
+Again. Oh, my.
+
+[Memory:Again:Ejected:Arch:Jester]
+Twice now! Repeat performance!
+Again? Same act!
+That's twice!
+Again. Exit, stage left, again.
+You did this before too!
+Twice. Tough crowd.
+Again? Ha. No.
+
+[Memory:Again:Ejected:Arch:Sage]
+Twice now. Predictable.
+Again?
+That is twice.
+Again. A pattern.
+You did this before.
+Twice. Regrettable.
+Again. Remarkable.
+
+[Memory:Again:Donated:Arch:Innocent]
+Again? You're so kind!
+Twice now! I can't believe it.
+You gave before too!
+Again! You're wonderful.
+Oh, again? Thank you so much!
+That's twice! How lovely.
+Again! You're the nicest person I know.
+
+[Memory:Again:Donated:Arch:Everyman]
+Again? Decent of you.
+Twice now. Good on you.
+You gave before too.
+Again! Generous.
+That's twice. Folk'll notice.
+Twice. Not many do that.
+Again? Good on you.
+
+[Memory:Again:Donated:Arch:Hero]
+Again? A worthy deed.
+Twice now. Honourable.
+You gave before too. Well done.
+Again! Generous.
+That's twice.
+Twice. A true heart.
+Again. Admirable.
+
+[Memory:Again:Donated:Arch:Outlaw]
+Again? Soft touch, eh?
+Twice now. Heh.
+You gave before too. Odd.
+Again! Huh.
+That's twice. Didn't expect it.
+Twice. Generous.
+Again? Heh. Thanks.
+
+[Memory:Again:Donated:Arch:Explorer]
+Again? Generous traveller.
+Twice now.
+You gave before too.
+Again! Kind.
+That's twice.
+Twice. Rare.
+Again? Thank you.
+
+[Memory:Again:Donated:Arch:Creator]
+Again? It'll build something good.
+Twice now.
+You gave before too.
+Again! Generous.
+That's twice.
+Twice. Well spent.
+Again? Thank you.
+
+[Memory:Again:Donated:Arch:Ruler]
+Again? Your generosity is noted.
+Twice now. Commendable.
+You gave before too.
+Again. Well done.
+That is twice.
+Twice. Proper.
+Again. Noted, with thanks.
+
+[Memory:Again:Donated:Arch:Magician]
+Again? The pattern brightens.
+Twice now. Fate smiles.
+You gave before too.
+Again! An omen.
+That's twice.
+Twice. Foreseen.
+Again? Thank you.
+
+[Memory:Again:Donated:Arch:Lover]
+Again? You're lovely.
+Twice now, darling.
+You gave before too.
+Again! You're too kind.
+That's twice.
+Twice. My heart.
+Again? You charmer.
+
+[Memory:Again:Donated:Arch:Caregiver]
+Again, dear? Bless you.
+Twice now. So kind.
+You gave before too.
+Again! You're a dear.
+That's twice.
+Twice. Bless you.
+Again? Thank you, dear.
+
+[Memory:Again:Donated:Arch:Jester]
+Again? Are you sure? Ha!
+Twice now! Generous fool. Kindly meant.
+You gave before too!
+Again! Encore!
+That's twice!
+Twice. Ha! Wonderful.
+Again? You're spoiling us.
+
+[Memory:Again:Donated:Arch:Sage]
+Again? Generous.
+Twice now. Virtuous.
+You gave before too.
+Again. Commendable.
+That is twice.
+Twice. Admirable.
+Again. Thank you.
+
+[Memory:Decide:Donated:Yes]
+After your generosity, how could I refuse?
+You've been generous to us. Very well.
+For someone who gave so freely, yes.
+Your kindness earns you this.
+After what you gave, I'll gladly oblige.
+
+[Memory:Decide:Donated:Yes:Angry]
+You were generous once. That buys you this much.
+Fine. Your gift earned you that.
+I'd refuse anyone else. Your generosity says otherwise.
+For the gift you gave, very well.
+
+[Memory:Decide:Donated:Yes:Neutral]
+After your generosity, very well.
+You gave freely. I'll do the same.
+Your gift earned you that much.
+For someone so generous, yes.
+
+[Memory:Decide:Donated:Yes:Happy]
+After your kindness? Of course!
+For you, after what you gave? Gladly!
+Your generosity deserves it!
+You were so generous. How could I say no?
+
+[Memory:Decide:StruckNpc:No]
+Not after you struck me.
+You hit me. Why should I?
+After you raised your fist to me? No.
+I remember that blow. The answer is no.
+You struck me once. That's my answer.
+
+[Memory:Decide:StruckNpc:No:Angry]
+Not after you struck me.
+You hit me! Why would I do anything for you?
+After that blow? Never.
+I remember your fist. No.
+
+[Memory:Decide:StruckNpc:No:Neutral]
+Not after you struck me.
+You hit me once. That stays with me.
+I remember that blow. No.
+After what you did? I think not.
+
+[Memory:Decide:StruckNpc:No:Happy]
+I'd like to, but you did hit me.
+You struck me once. I haven't quite got past it.
+Sorry. That blow still stings, a little.
+I'm in a good mood, but not that good. You hit me.
+
+[Memory:Decide:Ejected:No]
+Not after the trouble you caused.
+I had to be rid of you once. No.
+After what happened before? No.
+I remember the trouble. That's my answer.
+I sent you away once for good reason. No.
+
+[Memory:Decide:Ejected:No:Angry]
+Not after the trouble you caused.
+I had to be rid of you once! Why would I?
+After that? No.
+I remember what you did. No.
+
+[Memory:Decide:Ejected:No:Neutral]
+Not after the trouble before.
+I had to send you away once. That counts against you.
+I remember the trouble. No.
+After what happened? I think not.
+
+[Memory:Decide:Ejected:No:Happy]
+I'd like to, but I remember the trouble.
+We had our trouble before. I can't, sorry.
+Sorry. I haven't forgotten what happened.
+I'm in a good mood, but I remember why I sent you off.
+
+[Memory:Decide:Good:Yes]
+For you? Of course.
+You've been good to me. Very well.
+After all you've done, yes.
+I remember your kindness. Very well.
+You've earned it.
+
+[Memory:Decide:Good:Yes:Angry]
+You've done right by me before. Fine.
+I'm in no mood, but for you, very well.
+You've earned that much.
+Fine. I remember the good you did.
+
+[Memory:Decide:Good:Yes:Neutral]
+You've been good to me. Very well.
+I remember your kindness. Yes.
+You've earned that.
+For you, yes.
+
+[Memory:Decide:Good:Yes:Happy]
+For you? Of course!
+You've been so good to me! Gladly!
+After all you've done? Of course!
+I remember your kindness. How could I refuse?
+
+[Memory:Decide:Good:Yes:Children]
+You were nice to me! Okay!
+For you? Yes!
+You're my friend. Okay!
+
+[Memory:Decide:Grudge:No]
+Not after what you did.
+I remember what you did. No.
+You've done me wrong before. No.
+After everything? No.
+I haven't forgotten. No.
+
+[Memory:Decide:Grudge:No:Angry]
+Not after what you did!
+You've wronged me. Why should I?
+After everything? No!
+I remember. No.
+
+[Memory:Decide:Grudge:No:Neutral]
+Not after what you did.
+I remember. No.
+You've wronged me before. No.
+After everything? I think not.
+
+[Memory:Decide:Grudge:No:Happy]
+I'd like to, but I remember what you did.
+Sorry. I haven't forgotten.
+Not today. I remember too much.
+I'm in a good mood, but my memory's better.
+
+[Memory:Decide:Donated:Yes:Children]
+You gave before! Okay!
+You were kind! Yes!
+Mama said you were generous. Okay!
+
+[Memory:Decide:Donated:Yes:Tone:Polite]
+Said so kindly, by someone so generous? Of course.
+Your manners match your generosity. Yes.
+After your gift and such courtesy, gladly.
+
+[Memory:Decide:Donated:Yes:Tone:Normal]
+After your generosity, sure.
+You gave freely. Fine.
+Your gift earned it.
+
+[Memory:Decide:Donated:Yes:Tone:Blunt]
+You could say it nicer, but you were generous. Fine.
+Gruff, but generous. Very well.
+Your gift speaks louder than your tone. Yes.
+
+[Memory:Decide:StruckNpc:No:Tone:Polite]
+Polite words don't undo a blow. No.
+Kindly said. But you struck me. No.
+Manners now? After you hit me? No.
+
+[Memory:Decide:StruckNpc:No:Tone:Normal]
+Not after you struck me.
+You hit me. No.
+I remember that blow. No.
+
+[Memory:Decide:StruckNpc:No:Tone:Blunt]
+You hit me, and now you bark at me? No.
+Rude and violent. No.
+First your fist, now your tongue. No.
+
+[Memory:Decide:Ejected:No:Tone:Polite]
+Polite now? You weren't then. No.
+Kindly said. But I remember the trouble. No.
+Manners don't erase what happened. No.
+
+[Memory:Decide:Ejected:No:Tone:Normal]
+Not after the trouble before.
+I remember. No.
+After what happened? No.
+
+[Memory:Decide:Ejected:No:Tone:Blunt]
+Still rude, I see. No.
+You caused trouble, and now you bark. No.
+Same manners as before. No.
+
+[Memory:Decide:Good:Yes:Tone:Polite]
+Said so kindly, by a friend? Of course.
+Your manners and your kindness. Yes.
+For you, and said so nicely? Gladly.
+
+[Memory:Decide:Good:Yes:Tone:Blunt]
+Rough words, but you've been good to me. Fine.
+Blunt as ever. Very well.
+You've earned it, even speaking like that.
+
+[Memory:Decide:Grudge:No:Tone:Polite]
+Polite words don't undo what you did. No.
+Kindly said, but no.
+Manners now? No.
+
+[Memory:Decide:Grudge:No:Tone:Blunt]
+Rude, and you've wronged me. No.
+Bark all you like. No.
+Same as ever. No.
+
+[Memory:Decide:Donated:Yes:Arch:Innocent]
+You were so kind before. Of course!
+After your gift? Yes, gladly.
+You were generous to us. I'd love to.
+How could I say no to someone so kind?
+Your kindness deserves kindness back.
+Yes! You've been so good to us.
+You gave so freely. Of course I will.
+
+[Memory:Decide:StruckNpc:No:Arch:Innocent]
+You hit me. I don't think I can.
+I'm sorry, but you hurt me before.
+After you struck me? I can't.
+You were cruel to me. No.
+I still remember you hitting me. No.
+I want to, but you hit me.
+No. You hurt me.
+
+[Memory:Decide:Ejected:No:Arch:Innocent]
+I had to send you away before. I can't.
+After the trouble? I'm sorry, no.
+I remember what happened. No.
+I don't think I should.
+You caused trouble before. No.
+I'm sorry. I can't forget.
+No. Not after before.
+
+[Memory:Decide:Donated:Yes:Arch:Everyman]
+You did right by us before. Fine.
+After your gift? Course.
+You were decent to us. Sure.
+Generous folk get a fair hearing.
+Good of you before. Good of me now.
+You gave when you didn't have to. Fine.
+Sure. You've earned it.
+
+[Memory:Decide:StruckNpc:No:Arch:Everyman]
+You hit me. Not likely.
+After you swung at me? No.
+You punched me. Why would I?
+Not after that.
+You hit me once. No.
+Nah. I remember.
+No. Not after you hit me.
+
+[Memory:Decide:Ejected:No:Arch:Everyman]
+After the trouble you caused? No.
+I had to see you off once. Not likely.
+Not after before.
+No. I remember.
+You caused trouble. No.
+Nah.
+No. Not after that.
+
+[Memory:Decide:Donated:Yes:Arch:Hero]
+Your generosity was honourable. Very well.
+A worthy deed deserves another. Yes.
+After your gift? Gladly.
+You gave freely. I'll do the same.
+Honour answers honour. Yes.
+You've proven yourself. Very well.
+For one so generous, yes.
+
+[Memory:Decide:StruckNpc:No:Arch:Hero]
+You struck me. I don't aid cowards.
+After that blow? No.
+You hit me. I have honour, if you don't.
+No. Not after your attack.
+I remember your fist. No.
+A coward's blow earns nothing. No.
+Never. Not after that.
+
+[Memory:Decide:Ejected:No:Arch:Hero]
+I sent you away for good reason. No.
+After the trouble? No.
+You've shown your colours. No.
+No. Not after before.
+I stood against you once. I stand now. No.
+You caused trouble. No.
+No. Prove yourself first.
+
+[Memory:Decide:Donated:Yes:Arch:Outlaw]
+You were generous. Heh. Fine.
+After your gift? Sure.
+You gave. I'll give. Fair.
+Generous types get a pass.
+Fine. You were decent once.
+Heh. You've earned it.
+Sure. Don't spread it around.
+
+[Memory:Decide:StruckNpc:No:Arch:Outlaw]
+You hit me. Heh. No.
+After that punch? Not a chance.
+You swung at me. Why would I?
+No. I owe you, but not like that.
+You hit me once. Forget it.
+Not a chance.
+No. Remember your fist?
+
+[Memory:Decide:Ejected:No:Arch:Outlaw]
+I booted you once. No.
+After the trouble? Not a chance.
+Heh. No.
+You caused trouble. Forget it.
+Not after before.
+No chance.
+No. You know why.
+
+[Memory:Decide:Donated:Yes:Arch:Explorer]
+You were generous. Very well.
+After your gift? Sure.
+Kind travellers get kindness back.
+You gave freely. Yes.
+Fine. You've earned it.
+Of course.
+Yes. Your generosity earns it.
+
+[Memory:Decide:StruckNpc:No:Arch:Explorer]
+You hit me. No.
+After that blow? No.
+Rough road between us. No.
+No. Not after you struck me.
+You hit me once. No.
+No.
+Not after that.
+
+[Memory:Decide:Ejected:No:Arch:Explorer]
+After the trouble? No.
+I sent you on your way once. No.
+No.
+Not after before.
+You caused trouble. No.
+No. Bad road.
+No. Not after that.
+
+[Memory:Decide:Donated:Yes:Arch:Creator]
+Your gift built something good. Very well.
+After your generosity? Yes.
+You gave freely. I'll do the same.
+Yes. You've earned it.
+Of course.
+Fine. Your gift deserves it.
+Yes. Generous hands earn goodwill.
+
+[Memory:Decide:StruckNpc:No:Arch:Creator]
+You hit me. No.
+After that blow? No.
+Crude, and now you want something? No.
+No. Not after you struck me.
+You hit me once. No.
+No.
+Not after that.
+
+[Memory:Decide:Ejected:No:Arch:Creator]
+After the trouble? No.
+I had to send you off once. No.
+No.
+Not after before.
+You made a mess before. No.
+No.
+Not after that.
+
+[Memory:Decide:Donated:Yes:Arch:Ruler]
+Your generosity is remembered. Granted.
+After your gift, very well.
+You have earned this consideration.
+Granted, in light of your gift.
+Your contribution earns you this.
+Very well. You have earned it.
+Granted.
+
+[Memory:Decide:StruckNpc:No:Arch:Ruler]
+You struck me. Denied.
+After your assault? No.
+Your violence is remembered. Denied.
+No. You forfeited that.
+You raised your hand to me. No.
+Denied.
+No. Unthinkable.
+
+[Memory:Decide:Ejected:No:Arch:Ruler]
+Your conduct is remembered. Denied.
+After your previous behaviour? No.
+No.
+Denied.
+You were removed once. No.
+No. You forfeited that.
+Denied.
+
+[Memory:Decide:Donated:Yes:Arch:Magician]
+Your gift shifted the pattern. Very well.
+After your generosity? The signs say yes.
+You gave freely. Fate answers. Yes.
+Yes. It was foreseen.
+Of course.
+Very well. The threads agree.
+Yes. A good omen.
+
+[Memory:Decide:StruckNpc:No:Arch:Magician]
+You struck me. The signs say no.
+After that blow? No.
+The pattern forbids it. No.
+No. Not after you struck me.
+You hit me once. Fate remembers. No.
+No.
+Not after that. The stars agree.
+
+[Memory:Decide:Ejected:No:Arch:Magician]
+After the trouble? No.
+The signs are against it. No.
+No.
+Not after before.
+You caused trouble. The threads remember. No.
+No.
+Not after that.
+
+[Memory:Decide:Donated:Yes:Arch:Lover]
+For you, darling? After your gift? Of course.
+You were so generous. Yes.
+How could I refuse you?
+Yes, sweet. You've earned it.
+Of course.
+For a generous heart, yes.
+Gladly, darling.
+
+[Memory:Decide:StruckNpc:No:Arch:Lover]
+You hit me. How could you? No.
+After that blow? No, darling.
+You broke my heart. No.
+No. Not after you struck me.
+You hurt me. No.
+No.
+Not after that.
+
+[Memory:Decide:Ejected:No:Arch:Lover]
+After the trouble? No, darling.
+I had to send you away once. No.
+No.
+Not after before.
+You hurt me before. No.
+No, sweet.
+Not after that.
+
+[Memory:Decide:Donated:Yes:Arch:Caregiver]
+After your kindness, dear? Of course.
+You were so generous. Yes.
+How could I refuse?
+Yes, dear. You've earned it.
+Of course.
+For a generous soul, yes.
+Gladly, dear.
+
+[Memory:Decide:StruckNpc:No:Arch:Caregiver]
+You hit me, dear. I can't.
+After that blow? No.
+I'm sorry, but you hurt me. No.
+No. Not after you struck me.
+You hit me once. No, dear.
+No.
+Not after that.
+
+[Memory:Decide:Ejected:No:Arch:Caregiver]
+After the trouble, dear? No.
+I had to send you away once. No.
+No, dear.
+Not after before.
+You caused trouble. No.
+No.
+Not after that.
+
+[Memory:Decide:Donated:Yes:Arch:Jester]
+After your gift? Of course! Ha!
+You were generous. Yes!
+How could I refuse? I can't! Ha.
+Yes! You've earned it.
+Of course!
+For a generous soul? Yes!
+Gladly! Ha!
+
+[Memory:Decide:StruckNpc:No:Arch:Jester]
+You hit me. No. Not funny.
+After that blow? Ha. No.
+You punched me. Punchline: no.
+No.
+You hit me once. No.
+No. Ha.
+Not after that.
+
+[Memory:Decide:Ejected:No:Arch:Jester]
+After the trouble? Ha. No.
+I booted you once. No.
+No!
+Not after before.
+You caused trouble. No. Ha.
+No.
+Not after that.
+
+[Memory:Decide:Donated:Yes:Arch:Sage]
+Your generosity is remembered. Very well.
+After your gift? Yes.
+You gave freely. I'll reciprocate.
+Yes. You've earned it.
+Of course.
+Very well.
+Yes. A reasonable exchange.
+
+[Memory:Decide:StruckNpc:No:Arch:Sage]
+You struck me. No.
+After that blow? No.
+Violence earns no favours. No.
+No. Not after you struck me.
+You hit me once. No.
+No.
+Not after that.
+
+[Memory:Decide:Ejected:No:Arch:Sage]
+After the trouble? No.
+I had to send you away once. No.
+No.
+Not after before.
+You caused trouble. No.
+No.
+Not after that.
+
+[Memory:Greet:StruckNpc:Race:Argonian]
+You struck me once. I have not forgotten.
+I remember your blow. Scales heal; memory does not.
+
+[Memory:Greet:Ejected:Race:Argonian]
+I had to send you away once. I remember.
+There was trouble between us. I keep it in mind.
+
+[Memory:Greet:Donated:Race:Argonian]
+Your gift is remembered. I am grateful still.
+You were generous once. I have not forgotten.
+
+[Memory:Again:StruckNpc:Race:Argonian]
+Twice now. I remember the first.
+Again. You have not changed.
+
+[Memory:Again:Ejected:Race:Argonian]
+Again. I have done this before.
+Twice. You do not learn.
+
+[Memory:Again:Donated:Race:Argonian]
+Again? You are generous. I am grateful.
+Twice now. I thank you.
+
+[Memory:Decide:Donated:Yes:Race:Argonian]
+After your gift, yes.
+You were generous. I will do the same.
+
+[Memory:Decide:StruckNpc:No:Race:Argonian]
+You struck me. No.
+I remember your blow. No.
+
+[Memory:Decide:Ejected:No:Race:Argonian]
+After the trouble? No.
+I sent you away once. No.
+
+[Memory:Greet:StruckNpc:Race:Breton]
+You struck me once. Hardly the act of a civilised person.
+I remember your blow. Most uncouth.
+
+[Memory:Greet:Ejected:Race:Breton]
+I had to be rid of you once. Rather unpleasant.
+There was trouble before. I remember it.
+
+[Memory:Greet:Donated:Race:Breton]
+Your gift was most gracious. I remember.
+You were generous once. How lovely that was.
+
+[Memory:Again:StruckNpc:Race:Breton]
+Twice now. How uncouth.
+Again? Really?
+
+[Memory:Again:Ejected:Race:Breton]
+Again. How tiresome.
+Twice now. Really.
+
+[Memory:Again:Donated:Race:Breton]
+Again? How gracious!
+Twice now. Most generous.
+
+[Memory:Decide:Donated:Yes:Race:Breton]
+After your gift? Of course.
+You were so gracious. Certainly.
+
+[Memory:Decide:StruckNpc:No:Race:Breton]
+You struck me. Certainly not.
+After that blow? I think not.
+
+[Memory:Decide:Ejected:No:Race:Breton]
+After the trouble? Certainly not.
+I remember. No.
+
+[Memory:Greet:StruckNpc:Race:DarkElf]
+You struck me once. A Dunmer doesn't forget.
+I remember your fist. Outlanders.
+
+[Memory:Greet:Ejected:Race:DarkElf]
+I had you sent off once. Remember that.
+There was trouble. I remember it.
+
+[Memory:Greet:Donated:Race:DarkElf]
+You gave generously once. Rare, for an outlander.
+Your gift is remembered.
+
+[Memory:Again:StruckNpc:Race:DarkElf]
+Twice now. Outlanders never learn.
+Again. Of course.
+
+[Memory:Again:Ejected:Race:DarkElf]
+Again. Predictable.
+Twice. Outlanders.
+
+[Memory:Again:Donated:Race:DarkElf]
+Again? Generous. For an outlander.
+Twice now. Hm. Thank you.
+
+[Memory:Decide:Donated:Yes:Race:DarkElf]
+You were generous. Fine.
+After your gift, yes.
+
+[Memory:Decide:StruckNpc:No:Race:DarkElf]
+You struck me. No.
+After that? No.
+
+[Memory:Decide:Ejected:No:Race:DarkElf]
+After the trouble? No.
+No. I remember.
+
+[Memory:Greet:StruckNpc:Race:HighElf]
+You struck me once. Barbaric. I remember.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:Race:HighElf]
+I had to dismiss you once.
+Your conduct before is remembered.
+
+[Memory:Greet:Donated:Race:HighElf]
+Your gift was noted, and remembered.
+You were generous once. Commendable.
+
+[Memory:Again:StruckNpc:Race:HighElf]
+Twice now. Barbaric.
+Again. Predictable.
+
+[Memory:Again:Ejected:Race:HighElf]
+Again. Tiresome.
+Twice. Remembered.
+
+[Memory:Again:Donated:Race:HighElf]
+Again? Commendable.
+Twice now. Noted.
+
+[Memory:Decide:Donated:Yes:Race:HighElf]
+Your generosity earns this. Very well.
+After your gift, granted.
+
+[Memory:Decide:StruckNpc:No:Race:HighElf]
+You struck me. Certainly not.
+Barbarism earns nothing. No.
+
+[Memory:Decide:Ejected:No:Race:HighElf]
+Your conduct is remembered. No.
+No.
+
+[Memory:Greet:StruckNpc:Race:Khajiit]
+You struck this one once. This one remembers.
+This one has not forgotten your fist.
+
+[Memory:Greet:Ejected:Race:Khajiit]
+This one had to send you away once.
+There was trouble. This one remembers.
+
+[Memory:Greet:Donated:Race:Khajiit]
+This one remembers your gift.
+Your generosity is remembered by this one.
+
+[Memory:Again:StruckNpc:Race:Khajiit]
+Twice now. This one counts.
+Again? This one remembers the first.
+
+[Memory:Again:Ejected:Race:Khajiit]
+Again. This one has done this before.
+Twice now. This one is tired of it.
+
+[Memory:Again:Donated:Race:Khajiit]
+Again? This one is grateful!
+Twice now. This one thanks you.
+
+[Memory:Decide:Donated:Yes:Race:Khajiit]
+After your gift? This one agrees.
+You were generous to this one. Yes.
+
+[Memory:Decide:StruckNpc:No:Race:Khajiit]
+You struck this one. No.
+This one remembers your fist. No.
+
+[Memory:Decide:Ejected:No:Race:Khajiit]
+This one remembers the trouble. No.
+No. This one has not forgotten.
+
+[Memory:Greet:StruckNpc:Race:Nord]
+You hit me once. I remember.
+You struck me. A Nord doesn't forget.
+
+[Memory:Greet:Ejected:Race:Nord]
+I had to be rid of you once.
+There was trouble. I remember.
+
+[Memory:Greet:Donated:Race:Nord]
+Your gift was generous. I remember.
+You gave freely once. Good.
+
+[Memory:Again:StruckNpc:Race:Nord]
+Twice now! You'll regret it.
+Again? Ha! Bad idea.
+
+[Memory:Again:Ejected:Race:Nord]
+Again! Out.
+Twice now.
+
+[Memory:Again:Donated:Race:Nord]
+Again? Generous! Ha!
+Twice now. Good.
+
+[Memory:Decide:Donated:Yes:Race:Nord]
+After your gift? Sure.
+You were generous. Fine.
+
+[Memory:Decide:StruckNpc:No:Race:Nord]
+You hit me. No.
+After that blow? Ha. No.
+
+[Memory:Decide:Ejected:No:Race:Nord]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Race:Orc]
+You struck me. I remember.
+Your fist. I remember.
+
+[Memory:Greet:Ejected:Race:Orc]
+I sent you off once.
+Trouble before. I remember.
+
+[Memory:Greet:Donated:Race:Orc]
+Your gift. I remember.
+You gave. Good.
+
+[Memory:Again:StruckNpc:Race:Orc]
+Twice.
+Again. Big mistake.
+
+[Memory:Again:Ejected:Race:Orc]
+Again.
+Twice. Out.
+
+[Memory:Again:Donated:Race:Orc]
+Again? Generous.
+Twice. Good.
+
+[Memory:Decide:Donated:Yes:Race:Orc]
+You gave. Yes.
+Your gift. Fine.
+
+[Memory:Decide:StruckNpc:No:Race:Orc]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Race:Orc]
+Trouble before. No.
+No.
+
+[Memory:Greet:StruckNpc:Race:Redguard]
+You struck me once. Dishonourable. I remember.
+I remember your blow.
+
+[Memory:Greet:Ejected:Race:Redguard]
+I had to send you away once.
+There was trouble. I remember.
+
+[Memory:Greet:Donated:Race:Redguard]
+Your gift was honourable. I remember.
+You gave generously once.
+
+[Memory:Again:StruckNpc:Race:Redguard]
+Twice now. Dishonourable.
+Again.
+
+[Memory:Again:Ejected:Race:Redguard]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Race:Redguard]
+Again? Honourable.
+Twice now. Generous.
+
+[Memory:Decide:Donated:Yes:Race:Redguard]
+After your gift, yes.
+Your generosity earns it.
+
+[Memory:Decide:StruckNpc:No:Race:Redguard]
+You struck me. No.
+Dishonourable. No.
+
+[Memory:Decide:Ejected:No:Race:Redguard]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Race:WoodElf]
+You hit me once. I remember.
+I haven't forgotten your fist.
+
+[Memory:Greet:Ejected:Race:WoodElf]
+I had to send you off once.
+There was trouble before.
+
+[Memory:Greet:Donated:Race:WoodElf]
+Your gift was kind. I remember.
+You were generous once.
+
+[Memory:Again:StruckNpc:Race:WoodElf]
+Twice now.
+Again?
+
+[Memory:Again:Ejected:Race:WoodElf]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Race:WoodElf]
+Again? So kind!
+Twice now. Thank you.
+
+[Memory:Decide:Donated:Yes:Race:WoodElf]
+After your gift? Sure.
+You were kind. Yes.
+
+[Memory:Decide:StruckNpc:No:Race:WoodElf]
+You hit me. No.
+No.
+
+[Memory:Decide:Ejected:No:Race:WoodElf]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Race:Imperial]
+You struck me once. Unlawful, and remembered.
+I remember your blow.
+
+[Memory:Greet:Ejected:Race:Imperial]
+I had to be rid of you once.
+Your conduct before is remembered.
+
+[Memory:Greet:Donated:Race:Imperial]
+Your gift was generous. I remember.
+Your contribution is remembered.
+
+[Memory:Again:StruckNpc:Race:Imperial]
+Twice now. Unlawful.
+Again.
+
+[Memory:Again:Ejected:Race:Imperial]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Race:Imperial]
+Again? Most generous.
+Twice now. Commendable.
+
+[Memory:Decide:Donated:Yes:Race:Imperial]
+After your gift, certainly.
+Your generosity earns it.
+
+[Memory:Decide:StruckNpc:No:Race:Imperial]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Race:Imperial]
+Your conduct before? No.
+No.
+
+[Memory:Greet:StruckNpc:Gender:Male]
+You struck me once. A man remembers.
+I remember your blow.
+
+[Memory:Greet:Ejected:Gender:Male]
+I had to send you off once.
+There was trouble.
+
+[Memory:Greet:Donated:Gender:Male]
+Your gift was generous. I remember.
+You gave freely once.
+
+[Memory:Again:StruckNpc:Gender:Male]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Gender:Male]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Gender:Male]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Gender:Male]
+After your gift, yes.
+You were generous. Fine.
+
+[Memory:Decide:StruckNpc:No:Gender:Male]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Gender:Male]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Gender:Female]
+You struck me once. A woman remembers.
+I remember your blow.
+
+[Memory:Greet:Ejected:Gender:Female]
+I had to send you off once.
+There was trouble.
+
+[Memory:Greet:Donated:Gender:Female]
+Your gift was generous. I remember.
+You gave freely once.
+
+[Memory:Again:StruckNpc:Gender:Female]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Gender:Female]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Gender:Female]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Gender:Female]
+After your gift, yes.
+You were generous. Fine.
+
+[Memory:Decide:StruckNpc:No:Gender:Female]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Gender:Female]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Age:Young]
+You hit me once. I haven't forgotten.
+I still remember you hitting me.
+
+[Memory:Greet:Ejected:Age:Young]
+I had to get rid of you once.
+There was trouble before.
+
+[Memory:Greet:Donated:Age:Young]
+Your gift was so generous! I remember.
+You gave so freely before.
+
+[Memory:Again:StruckNpc:Age:Young]
+Twice now!
+Again? Really?
+
+[Memory:Again:Ejected:Age:Young]
+Again!
+Twice now!
+
+[Memory:Again:Donated:Age:Young]
+Again? Wow, thank you!
+Twice now! Generous!
+
+[Memory:Decide:Donated:Yes:Age:Young]
+After your gift? Sure!
+You were generous. Yes!
+
+[Memory:Decide:StruckNpc:No:Age:Young]
+You hit me. No way.
+No.
+
+[Memory:Decide:Ejected:No:Age:Young]
+After the trouble? No way.
+No.
+
+[Memory:Greet:StruckNpc:Age:Mature]
+You struck me once. I remember.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:Age:Mature]
+I had to send you off once.
+There was trouble before.
+
+[Memory:Greet:Donated:Age:Mature]
+Your gift is remembered.
+You were generous once.
+
+[Memory:Again:StruckNpc:Age:Mature]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Age:Mature]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Age:Mature]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Age:Mature]
+After your gift, yes.
+You were generous. Fine.
+
+[Memory:Decide:StruckNpc:No:Age:Mature]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Age:Mature]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Age:Elderly]
+You struck an old soul once. I remember.
+These old bones remember your fist.
+
+[Memory:Greet:Ejected:Age:Elderly]
+I had to send you off once.
+There was trouble. My memory is long.
+
+[Memory:Greet:Donated:Age:Elderly]
+Your gift warms this old heart still.
+You were generous once. I remember.
+
+[Memory:Again:StruckNpc:Age:Elderly]
+Twice now. Striking an old soul.
+Again. Shameful.
+
+[Memory:Again:Ejected:Age:Elderly]
+Again. At my age.
+Twice now.
+
+[Memory:Again:Donated:Age:Elderly]
+Again? Bless you.
+Twice now. My old heart.
+
+[Memory:Decide:Donated:Yes:Age:Elderly]
+After your gift, yes.
+You were generous to an old soul. Yes.
+
+[Memory:Decide:StruckNpc:No:Age:Elderly]
+You struck an old soul. No.
+No.
+
+[Memory:Decide:Ejected:No:Age:Elderly]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Social:Commoners]
+You hit me once. I remember.
+You struck me. Folk remember.
+
+[Memory:Greet:Ejected:Social:Commoners]
+I had to be rid of you once.
+There was trouble.
+
+[Memory:Greet:Donated:Social:Commoners]
+Your gift was good of you. I remember.
+You gave freely once.
+
+[Memory:Again:StruckNpc:Social:Commoners]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Social:Commoners]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Social:Commoners]
+Again? Good of you.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Social:Commoners]
+After your gift? Sure.
+You were decent. Fine.
+
+[Memory:Decide:StruckNpc:No:Social:Commoners]
+You hit me. No.
+No.
+
+[Memory:Decide:Ejected:No:Social:Commoners]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Social:Nobility]
+You struck me once. Such insolence is remembered.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:Social:Nobility]
+I had you removed once.
+Your conduct before is remembered.
+
+[Memory:Greet:Donated:Social:Nobility]
+Your gift was noted.
+Your generosity is remembered.
+
+[Memory:Again:StruckNpc:Social:Nobility]
+Twice now. Insolent.
+Again. Unacceptable.
+
+[Memory:Again:Ejected:Social:Nobility]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Social:Nobility]
+Again? Noted.
+Twice now. Commendable.
+
+[Memory:Decide:Donated:Yes:Social:Nobility]
+Your gift earns this. Very well.
+Granted.
+
+[Memory:Decide:StruckNpc:No:Social:Nobility]
+You struck me. Denied.
+No.
+
+[Memory:Decide:Ejected:No:Social:Nobility]
+Your conduct before? Denied.
+No.
+
+[Memory:Greet:StruckNpc:Social:Merchants]
+You struck me once. Bad for business. I remember.
+I remember your blow.
+
+[Memory:Greet:Ejected:Social:Merchants]
+I had to be rid of you once.
+There was trouble.
+
+[Memory:Greet:Donated:Social:Merchants]
+Your gift was generous. I remember.
+You gave freely once. Good.
+
+[Memory:Again:StruckNpc:Social:Merchants]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Social:Merchants]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Social:Merchants]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Social:Merchants]
+After your gift? Fair's fair. Yes.
+You were generous. Fine.
+
+[Memory:Decide:StruckNpc:No:Social:Merchants]
+You struck me. No deal.
+No.
+
+[Memory:Decide:Ejected:No:Social:Merchants]
+After the trouble? No deal.
+No.
+
+[Memory:Greet:StruckNpc:Social:Scholars]
+You struck me once. I recall it.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:Social:Scholars]
+I had to send you off once.
+There was trouble.
+
+[Memory:Greet:Donated:Social:Scholars]
+Your gift was generous. I recall it.
+Your generosity is remembered.
+
+[Memory:Again:StruckNpc:Social:Scholars]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Social:Scholars]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Social:Scholars]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Social:Scholars]
+After your gift, yes.
+Very well.
+
+[Memory:Decide:StruckNpc:No:Social:Scholars]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Social:Scholars]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Social:Underworld]
+You hit me once. I owe you.
+I remember your fist.
+
+[Memory:Greet:Ejected:Social:Underworld]
+I had to get rid of you once.
+There was trouble.
+
+[Memory:Greet:Donated:Social:Underworld]
+Your gift? I remember. Odd.
+You gave once.
+
+[Memory:Again:StruckNpc:Social:Underworld]
+Twice now. I'm counting.
+Again.
+
+[Memory:Again:Ejected:Social:Underworld]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Social:Underworld]
+Again? Heh. Thanks.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Social:Underworld]
+You gave. Fine.
+Sure.
+
+[Memory:Decide:StruckNpc:No:Social:Underworld]
+You hit me. No.
+No.
+
+[Memory:Decide:Ejected:No:Social:Underworld]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:FightersGuild]
+You hit me once. I remember.
+Your fist. I remember.
+
+[Memory:Greet:Ejected:FightersGuild]
+I had to be rid of you once.
+There was trouble.
+
+[Memory:Greet:Donated:FightersGuild]
+Your gift was generous. I remember.
+You gave once.
+
+[Memory:Again:StruckNpc:FightersGuild]
+Twice now.
+Again. Bad idea.
+
+[Memory:Again:Ejected:FightersGuild]
+Again.
+Twice now.
+
+[Memory:Again:Donated:FightersGuild]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:FightersGuild]
+After your gift, sure.
+Fine.
+
+[Memory:Decide:StruckNpc:No:FightersGuild]
+You hit me. No.
+No.
+
+[Memory:Decide:Ejected:No:FightersGuild]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:MagesGuild]
+You struck me once. I recall it.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:MagesGuild]
+I had to send you off once.
+There was trouble.
+
+[Memory:Greet:Donated:MagesGuild]
+Your gift was generous. I recall it.
+Your generosity is remembered.
+
+[Memory:Again:StruckNpc:MagesGuild]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:MagesGuild]
+Again.
+Twice now.
+
+[Memory:Again:Donated:MagesGuild]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:MagesGuild]
+After your gift, yes.
+Very well.
+
+[Memory:Decide:StruckNpc:No:MagesGuild]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:MagesGuild]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:HolyOrder]
+You struck me once. I forgive, but I remember.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:HolyOrder]
+I had to send you away once.
+There was trouble.
+
+[Memory:Greet:Donated:HolyOrder]
+Your gift is remembered in our prayers.
+Your generosity is remembered.
+
+[Memory:Again:StruckNpc:HolyOrder]
+Twice now. May the gods forgive you.
+Again.
+
+[Memory:Again:Ejected:HolyOrder]
+Again.
+Twice now.
+
+[Memory:Again:Donated:HolyOrder]
+Again? The gods see your generosity.
+Twice now. Bless you.
+
+[Memory:Decide:Donated:Yes:HolyOrder]
+After your gift, yes.
+Your generosity earns it.
+
+[Memory:Decide:StruckNpc:No:HolyOrder]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:HolyOrder]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Temple]
+You struck me once. I remember.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:Temple]
+I had to send you away once.
+There was trouble.
+
+[Memory:Greet:Donated:Temple]
+Your gift to the temple is remembered.
+Your generosity is remembered.
+
+[Memory:Again:StruckNpc:Temple]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Temple]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Temple]
+Again? The temple thanks you.
+Twice now. Generous.
+
+[Memory:Decide:Donated:Yes:Temple]
+After your gift, yes.
+Your generosity earns it.
+
+[Memory:Decide:StruckNpc:No:Temple]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Temple]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:KnightlyOrder]
+You struck me once. Dishonourable. I remember.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:KnightlyOrder]
+I had to send you away once.
+There was trouble.
+
+[Memory:Greet:Donated:KnightlyOrder]
+Your gift was honourable. I remember.
+Your generosity is remembered.
+
+[Memory:Again:StruckNpc:KnightlyOrder]
+Twice now. Dishonourable.
+Again.
+
+[Memory:Again:Ejected:KnightlyOrder]
+Again.
+Twice now.
+
+[Memory:Again:Donated:KnightlyOrder]
+Again? Honourable.
+Twice now.
+
+[Memory:Decide:Donated:Yes:KnightlyOrder]
+After your gift, yes.
+Honour answers honour.
+
+[Memory:Decide:StruckNpc:No:KnightlyOrder]
+You struck me. No.
+Dishonourable. No.
+
+[Memory:Decide:Ejected:No:KnightlyOrder]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:DarkBrotherHood]
+You struck me once. I remember. Always.
+Your fist. I remember.
+
+[Memory:Greet:Ejected:DarkBrotherHood]
+I had to be rid of you once.
+There was trouble.
+
+[Memory:Greet:Donated:DarkBrotherHood]
+Your gift. Remembered.
+You gave once.
+
+[Memory:Again:StruckNpc:DarkBrotherHood]
+Twice now. Unwise.
+Again. Very unwise.
+
+[Memory:Again:Ejected:DarkBrotherHood]
+Again.
+Twice now.
+
+[Memory:Again:Donated:DarkBrotherHood]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:DarkBrotherHood]
+You gave. Very well.
+Fine.
+
+[Memory:Decide:StruckNpc:No:DarkBrotherHood]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:DarkBrotherHood]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Necromancers]
+You struck me once. The dead remember too.
+Your blow is remembered.
+
+[Memory:Greet:Ejected:Necromancers]
+I had to send you away once.
+There was trouble.
+
+[Memory:Greet:Donated:Necromancers]
+Your gift is remembered.
+You gave once.
+
+[Memory:Again:StruckNpc:Necromancers]
+Twice now.
+Again.
+
+[Memory:Again:Ejected:Necromancers]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Necromancers]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Necromancers]
+After your gift, yes.
+Very well.
+
+[Memory:Decide:StruckNpc:No:Necromancers]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Necromancers]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Bards]
+You hit me once. There's a sad ballad in that.
+I remember your fist.
+
+[Memory:Greet:Ejected:Bards]
+I had to send you off once. A sorry verse.
+There was trouble.
+
+[Memory:Greet:Donated:Bards]
+Your gift was generous. Worth a song.
+I remember your generosity.
+
+[Memory:Again:StruckNpc:Bards]
+Twice now. A dreadful refrain.
+Again.
+
+[Memory:Again:Ejected:Bards]
+Again. The same sad chorus.
+Twice now.
+
+[Memory:Again:Donated:Bards]
+Again? I'll write you a song!
+Twice now. Generous.
+
+[Memory:Decide:Donated:Yes:Bards]
+After your gift? Of course!
+Gladly.
+
+[Memory:Decide:StruckNpc:No:Bards]
+You hit me. No.
+No.
+
+[Memory:Decide:Ejected:No:Bards]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Witches]
+You struck me once. I remember. Hehe.
+Your fist is remembered.
+
+[Memory:Greet:Ejected:Witches]
+I had to send you away once.
+There was trouble.
+
+[Memory:Greet:Donated:Witches]
+Your gift is remembered.
+You gave once. Hehe.
+
+[Memory:Again:StruckNpc:Witches]
+Twice now. Unwise.
+Again. Hehe. Unwise.
+
+[Memory:Again:Ejected:Witches]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Witches]
+Again? Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Witches]
+After your gift, yes.
+Very well.
+
+[Memory:Decide:StruckNpc:No:Witches]
+You struck me. No.
+No.
+
+[Memory:Decide:Ejected:No:Witches]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:Sly]
+You hit me once. I owe you. Heh.
+I remember your fist.
+
+[Memory:Greet:Ejected:Sly]
+I had to get rid of you once.
+There was trouble.
+
+[Memory:Greet:Donated:Sly]
+Your gift? Remembered. Heh.
+You gave once.
+
+[Memory:Again:StruckNpc:Sly]
+Twice now.
+Again. Heh.
+
+[Memory:Again:Ejected:Sly]
+Again.
+Twice now.
+
+[Memory:Again:Donated:Sly]
+Again? Heh. Generous.
+Twice now.
+
+[Memory:Decide:Donated:Yes:Sly]
+You gave. Fine.
+Sure.
+
+[Memory:Decide:StruckNpc:No:Sly]
+You hit me. No.
+No.
+
+[Memory:Decide:Ejected:No:Sly]
+After the trouble? No.
+No.
+
+[Memory:Greet:StruckNpc:RedLantern]
+You struck me once, darling. I remember.
+I remember your fist.
+
+[Memory:Greet:Ejected:RedLantern]
+I had to send you away once, sweet.
+There was trouble.
+
+[Memory:Greet:Donated:RedLantern]
+Your gift was generous, darling. I remember.
+You gave once, sweet.
+
+[Memory:Again:StruckNpc:RedLantern]
+Twice now. Cruel.
+Again, darling?
+
+[Memory:Again:Ejected:RedLantern]
+Again, sweet.
+Twice now.
+
+[Memory:Again:Donated:RedLantern]
+Again? Generous, darling.
+Twice now, sweet.
+
+[Memory:Decide:Donated:Yes:RedLantern]
+After your gift, darling? Yes.
+Of course, sweet.
+
+[Memory:Decide:StruckNpc:No:RedLantern]
+You struck me. No.
+No, darling.
+
+[Memory:Decide:Ejected:No:RedLantern]
+After the trouble? No, sweet.
+No.
+

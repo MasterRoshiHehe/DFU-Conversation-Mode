@@ -103,11 +103,13 @@ namespace ConversationMode
             MouthOverlay.mod = mod;
             VoiceClick.mod = mod;
             mod.SaveDataInterface = new ImmersiveNames();
+            DaggerfallWorkshop.Game.Utility.StartGameBehaviour.OnNewGame += ImmersiveNames.OnNewGame;   // v0.67.19
             EyesUpHere.LoadLines(initParams.Mod);
             AboutTalk.LoadLines(initParams.Mod);
             ToneFeedback.LoadLines(initParams.Mod);
             GlanceChecks.LoadLines(initParams.Mod);
             IdleTalk.LoadLines(initParams.Mod);
+            Prejudice.LoadLines(initParams.Mod);   // v0.66.0
             Web.Load(initParams.Mod);          // v0.41.0 Web.txt (groups and tables every feature reads)
             Archetypes.Load(initParams.Mod);   // v0.33.0
             Tastes.Load(initParams.Mod);       // v0.34.1
@@ -148,9 +150,11 @@ namespace ConversationMode
             mode = Get(() => settings.GetInt("General", "Mode"), mode);
             hideHud = Get(() => settings.GetBool("General", "HideHUD"), hideHud);
             debugLog = Get(() => settings.GetBool("General", "TesterLog"), debugLog);
+            LogFile.SetEnabled(Get(() => settings.GetBool("General", "OwnLogFile"), LogFile.Enabled));   // v0.77.0, live
             zoomEnabled = Get(() => settings.GetBool("Camera", "Zoom"), zoomEnabled);
             focusEnabled = Get(() => settings.GetBool("Camera", "PortraitFocus"), focusEnabled);
             SkewEnabled = Get(() => settings.GetBool("Camera", "SkewPortraits"), SkewEnabled);
+            UpperLevelOnly = Get(() => settings.GetBool("Camera", "UpperLevelOnly"), UpperLevelOnly);   // v0.68.10
             zoomFactor = Mathf.Clamp(Get(() => settings.GetFloat("Camera", "ZoomFactor"), zoomFactor), 0.2f, 1f);
             zoomTime = Mathf.Max(0f, Get(() => settings.GetFloat("Camera", "ZoomTime"), zoomTime));
             noPortraitZoom = Mathf.Clamp(Get(() => settings.GetFloat("Camera", "NoPortraitZoom"), noPortraitZoom), 0.2f, 1f);
@@ -202,6 +206,11 @@ namespace ConversationMode
             Retaliation.SilentEnabled = Get(() => settings.GetBool("Immersive", "SilentTreatment"), Retaliation.SilentEnabled);
             Retaliation.DemandEnabled = Get(() => settings.GetBool("Immersive", "DemandChoice"), Retaliation.DemandEnabled);
             Recognition.Enabled = Get(() => settings.GetBool("Immersive", "Recognition"), Recognition.Enabled);
+            Events.Enabled = Get(() => settings.GetBool("Immersive", "EventStream"), Events.Enabled);   // v0.69.0
+            PlayerTags.On = Get(() => settings.GetBool("Immersive", "PlayerTags"), PlayerTags.On);   // v0.72.0
+            LongMemory.Enabled = Get(() => settings.GetBool("Immersive", "LongMemory"), LongMemory.Enabled);   // v0.74.0 system 7
+            Witness.Enabled = Get(() => settings.GetBool("Immersive", "WitnessReactions"), Witness.Enabled);   // v0.76.0 system 8
+            AreaOpinion.Enabled = Get(() => settings.GetBool("Immersive", "AreaOpinion"), AreaOpinion.Enabled);   // v0.76.1 system 9
             TownTalk.Enabled = Get(() => settings.GetBool("Immersive", "TownGossip"), TownTalk.Enabled);   // v0.53.0
             ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
             PortraitLookOn = Get(() => settings.GetBool("Immersive", "PortraitLook"), PortraitLookOn);   // v0.56.0
@@ -215,6 +224,9 @@ namespace ConversationMode
             ConversationLayout.BoxBackAlpha = Get(() => settings.GetFloat("Window", "BoxBackgroundStrength"), ConversationLayout.BoxBackAlpha);
             ConversationLayout.ModeStripOn = Get(() => settings.GetBool("Window", "InteractionButtons"), ConversationLayout.ModeStripOn);   // v0.57.0
             AboutTalk.Enabled = Get(() => settings.GetBool("Immersive", "AskAboutThem"), AboutTalk.Enabled);
+            NpcAge.Enabled = Get(() => settings.GetBool("Immersive", "AgeTag"), NpcAge.Enabled);   // v0.65.0
+            Prejudice.Enabled = Get(() => settings.GetBool("Immersive", "RacePrejudice"), Prejudice.Enabled);   // v0.66.0
+            AskRepeat.Enabled = Get(() => settings.GetBool("Immersive", "AskRepeat"), AskRepeat.Enabled);   // v0.67.13
             NpcDisposition.SharedEnabled = Get(() => settings.GetBool("Immersive", "SharedDisposition"), NpcDisposition.SharedEnabled);
             NpcDisposition.ShakeOnLoss = Get(() => settings.GetBool("Immersive", "OpinionShake"), NpcDisposition.ShakeOnLoss);
             Retaliation.DodgePulseEnabled = Get(() => settings.GetBool("Immersive", "DodgePulse"), Retaliation.DodgePulseEnabled);
@@ -231,6 +243,8 @@ namespace ConversationMode
             EyesUpHere.Enabled = Get(() => settings.GetBool("Immersive", "EyesUpHere"), EyesUpHere.Enabled);
             ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "ContextualResponses"), ContextualResponses.Enabled);
             ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "SecondChances"), ContextualResponses.Enabled);   // v0.50.4 (user): the feature is called "Second chances"; old key still read
+            InteractEnabled = Get(() => settings.GetBool("Immersive", "InteractMode"), InteractEnabled);   // v0.63.0
+            ServiceComments = Get(() => settings.GetBool("Immersive", "ServiceComments"), ServiceComments);   // v0.62.0
             Retaliation.Enabled = Get(() => settings.GetBool("Immersive", "Retaliation"), Retaliation.Enabled);
             Retaliation.DismissEnabled = Get(() => settings.GetBool("Immersive", "Dismiss"), Retaliation.DismissEnabled);
             Retaliation.MaxRuthless = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "MaxRuthlessness"), Retaliation.MaxRuthless), 0, 3);
@@ -247,7 +261,6 @@ namespace ConversationMode
             GuildKnowledge.Enabled = Get(() => settings.GetBool("Immersive", "GuildSecrecy"), GuildKnowledge.Enabled);
             FactionFeelings.Enabled = Get(() => settings.GetBool("Immersive", "FactionFeelings"), FactionFeelings.Enabled);
             GuildEnvy.Enabled = Get(() => settings.GetBool("Immersive", "GuildEnvy"), GuildEnvy.Enabled);
-            // v0.39.12: Persuade setting removed with the minigame (SocialActs.PersuadeMenu keeps the code dormant).
             SocialActs.BribeOn = Get(() => settings.GetBool("Immersive", "Bribe"), SocialActs.BribeOn);
             SocialActs.IntimidateOn = Get(() => settings.GetBool("Immersive", "Intimidate"), SocialActs.IntimidateOn);
             IdleTalk.Delay = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "IdleDelay"), IdleTalk.Delay), 5f, 120f);
@@ -280,8 +293,20 @@ namespace ConversationMode
             }
             catch (Exception e)
             {
-                Debug.LogError(LogTag + "Error, restoring everything: " + e);
-                EndConversation();
+                // v0.60.9 (audit): an error while a talk opens used to end it, push the quest box back and reopen it the
+                // next frame, every frame (looks like a freeze). Now: log (rate-limited), end only a real conversation,
+                // and never reopen the window that failed while it stays on the stack.
+                tickErrors++;
+                // v0.60.14: tester freeze #5 ended right after an exception left the layout refresh; name it in the trace first.
+                try { FreezeWatch.Step("ERROR caught: " + e.GetType().Name + ": " + e.Message + " | " + (e.StackTrace ?? "").Replace("\n", " | ")); } catch { }
+                if (tickErrors <= 3 || tickErrors % 200 == 0)
+                    Debug.LogError(LogTag + "Error, restoring everything (#" + tickErrors + "): " + e);
+                FreezeWatch.Step("error logged, ending the talk");
+                if (activeWindow != null)
+                {
+                    failedWindow = activeWindow;
+                    try { EndConversation(); } catch (Exception e2) { Debug.LogError(LogTag + "Error while restoring: " + e2.Message); activeWindow = null; }
+                }
             }
         }
 
@@ -368,8 +393,12 @@ namespace ConversationMode
                 if (!HarmonyLoader.Applied && (alwaysTalk || RefusalLines.Enabled || RefusalLines.GreetingsEnabled || Social.Enabled))
                     HarmonyLoader.ApplyPatches();   // Harmony may only become available after another mod loads it
                 DaggerfallTalkWindow top = ui.TopWindow as DaggerfallTalkWindow;
-                if (top != null && mode == 0)
+                if (failedWindow != null && !ui.ContainsWindow(failedWindow)) failedWindow = null;
+                if (top != null && mode == 0 && top != failedWindow)
+                {
+                    FreezeWatch.Arm("BeginConversation");
                     BeginConversation(top);
+                }
             }
             else if (!ui.ContainsWindow(activeWindow) || mode != 0)
             {
@@ -387,8 +416,10 @@ namespace ConversationMode
                     Social.TalkStart(this);
                     TesterTalkStart();
                 }
+                FreezeWatch.Step("TrySkin");   // v0.60.11
                 if (skinEnabled)
                     TrySkin(activeWindow);
+                FreezeWatch.Step("portrait swap / zoom fade");
                 // Cross-fade while zooming: sprite out, portrait in.
                 if (npcSwapPending)
                 {
@@ -483,15 +514,18 @@ namespace ConversationMode
                 TickLowerCheck();
                 FreezeWatch.Step("TickPortraitLook");
                 TickPortraitLook();   // v0.56.0
+                FreezeWatch.Step("TickInteract");
+                TickInteract();   // v0.63.0
             }
             FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
-            FreezeWatch.Step("Vignette.Tick");
-            Vignette.Tick(activeWindow != null);   // v0.56.2
             FreezeWatch.Step("HookTransitions");
             HookTransitions();
             FreezeWatch.Step("TickPrewarm");
             TickPrewarm();
+            FreezeWatch.Step("SceneCache.Tick");
+            SceneCache.Tick(activeWindow != null);   // v0.77.0
+            HarmonyLoader.Guard.Tick();   // v0.77.0: our patches still in place?
             if (diagAt > 0f && Time.unscaledTime >= diagAt)
             {
                 diagAt = -1f;
@@ -551,28 +585,6 @@ namespace ConversationMode
             {
                 swapStage = 2;
                 yield break;
-            }
-            try
-            {
-                if (portraitLighting && !InWorldPortrait.Ready)   // in-world portraits are lit by the scene itself
-                {
-                    Color m = Color.white;
-                    GameObject target = NpcObject();
-                    Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
-                    bool posed = PushLevelPose(cam);   // read with the view that was rendered
-                    bool ok = target != null && cam != null && PortraitLighting.MeasureSprite(target, cam, out m);
-                    if (posed)
-                        PopLevelPose(cam);
-                    if (ok)
-                    {
-                        PortraitLighting.SetMeasured(m);
-                        Debug.Log(string.Format(LogTag + "Portrait light read from the sprite: {0:0.00} {1:0.00} {2:0.00}", m.r, m.g, m.b));
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.LogWarning(LogTag + "Sprite light reading failed: " + ex.Message);
             }
             swapStage = 2;
         }
@@ -734,6 +746,7 @@ namespace ConversationMode
 
         void BeginConversation(DaggerfallTalkWindow window)
         {
+            talkSerial++;   // v0.60.9: one gather of posed flats per conversation
             WatchHitches("open");
             System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
             string steps = null;
@@ -743,6 +756,8 @@ namespace ConversationMode
             SkinRecord existing;
             if (skins.TryGetValue(window, out existing) && existing.layout != null)
                 existing.layout.OnConversationStart();
+            else
+                ConversationLayout.ResetModeFlags();   // v0.63.5: a new talk window (other window type) must not inherit View/Interact
             if (servicePopup != null)
                 OnTalkOpenedOverService();
 
@@ -842,26 +857,37 @@ namespace ConversationMode
 
         bool socialStarted;
 
+        int tickErrors;
+        DaggerfallTalkWindow failedWindow;
+
+        static void Safe(Action a, string what)
+        {
+            FreezeWatch.Step("end of talk: " + what);   // v0.60.14
+            try { a(); } catch (Exception e) { Debug.LogError(LogTag + "End of talk, " + what + " failed: " + e.Message); }
+        }
+
         void EndConversation()
         {
             WatchHitches("close");
             System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
             string steps = null;
-            TesterTalkEnd();
-            Social.TalkEnd();
+            Safe(TesterTalkEnd, "tester log");
+            Safe(Social.TalkEnd, "social");
             Step(sw, ref steps, "social");
             socialStarted = false;
             lastLowerTags = null;
             walkOutAt = -1f;
-            FlushBustSequence();
-            ClearSpeechQueue();
-            EndDodgePulse();
-            ResetEyesUp();
-            StartSlideOut(CurrentLayout());
+            Safe(FlushBustSequence, "bust sequence");
+            Safe(ClearSpeechQueue, "speech queue");
+            Safe(() => EndDodgePulse(true), "dodge pulse");
+            Safe(ResetEyesUp, "eyes up");
+            Safe(EndInteractReaction, "interact reaction");   // v0.63.7: a pending punch/fist reaction still counts
+            Safe(() => { ConversationLayout l = CurrentLayout(); if (l != null) l.SetMode(0); ConversationLayout.ResetModeFlags(); }, "mode strip");   // v0.63.5 (user): always back to Talk
+            Safe(() => StartSlideOut(CurrentLayout()), "slide out");
             LitPanel.SkewMap = null;
             InWorldPortrait.SkewWorld = null;
             ConversationLayout.SlideFraction = 0f;
-            ResolveOfferOnEnd();
+            if (failedWindow == null) Safe(ResolveOfferOnEnd, "quest offer");   // never push windows from the error path
             foreach (BaseScreenComponent c in hiddenBackdrops)
                 if (c != null) c.Enabled = true;
             hiddenBackdrops.Clear();
@@ -871,7 +897,7 @@ namespace ConversationMode
             EndSpriteFade();
             LitPanel.Alpha = 1f;
             Step(sw, ref steps, "misc");
-            RestoreHudMods();
+            Safe(() => RestoreHudMods(), "HUD mods");
             Step(sw, ref steps, "restore HUD");
             // Sliding portraits: the sprite comes back only once the portrait has slid out (v0.11.20).
             if (slideOutT < 1f && slideOutTex.Count > 0)
@@ -908,7 +934,7 @@ namespace ConversationMode
             // Rescan a few times a second in case a mod re-enables or creates its UI.
             if (!log && Time.unscaledTime < nextHudScan)
                 return;
-            nextHudScan = Time.unscaledTime + 0.5f;
+            nextHudScan = Time.unscaledTime + 1f;   // v0.60.9 (audit): was 0.5 s (scene scans)
             HideOnGuiMods(log);
 
             if (canvasType == null)

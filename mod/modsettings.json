@@ -66,6 +66,13 @@
                     "Value": false,
                     "Name": "TesterLog",
                     "Description": "Tester log: writes the mod list, settings and a short report of every conversation to Player.log (lines start with [ConversationMode]), so testers can send the log with their bug report."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": false,
+                    "Name": "OwnLogFile",
+                    "Description": "Own log file: while on, Conversation Mode's log lines go to CM-log.txt (next to Player.log) instead of Player.log; warnings and errors stay in both. Can be turned on and off while playing. The last session is kept as CM-log-prev.txt."
                 }
             ]
         },
@@ -122,6 +129,13 @@
                     "Value": true,
                     "Name": "SkewPortraits",
                     "Description": "On: Skew portrait spots keep your own eye height (the room is seen from where you stand, the view only turns to face the NPC); the portrait itself is never stretched. Off: they are shown Level (the view moves to the portrait's height)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "UpperLevelOnly",
+                    "Description": "On: Upper portraits are always shown Level (the view moves to the portrait's height and looks straight at it), whatever angle, skew or viewpoint the spot asks for, so they are never warped. Lower portraits are unchanged. Off: Upper portraits use the angle set in the editor."
                 }
             ]
         },
@@ -683,6 +697,20 @@
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
+                    "Name": "EventStream",
+                    "Description": "The game keeps a short record of notable acts (punches, fines, bribes, peeking, threats, crowding) per NPC and town, fading after weeks. Groundwork for later features, nothing visible yet."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "PlayerTags",
+                    "Description": "NPCs slowly hear what you are known for (brawling, bullying, bribing, peeking, crowding, generosity...) through their factions and region, and it shifts how they feel about you a little. Hidden: never shown on screen."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
                     "Name": "AskAboutThem",
                     "Description": "Extra Talk rows: who are you, what do you do here, which guild, what are you, what do you think of my race. Each NPC always gives the same answers; touchy questions need good disposition."
                 },
@@ -786,6 +814,41 @@
                     "Value": true,
                     "Name": "SecondChances",
                     "Description": "Second chances: when something goes wrong in a conversation (a question brushed off, a refusal, caught staring, a slap, a fee or fine to pay or refuse, the silent treatment, being sent away), a few answers appear right after: apologise with an excuse that fits you, offer gold, make a threat, or talk your way out, depending on your skills, standing and ties. How the NPC takes it depends on its personality, opinion of you and how bad it was."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "ServiceComments",
+                    "Description": "After a service window you opened from the conversation closes (trading, selling, repairs, spell or item making, banking...), the NPC remarks on how it went: you only looked, you spent a fortune, you sold them a pile of goods. How they say it depends on who they are and how they feel about you."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "InteractMode",
+                    "Description": "The hand button on the conversation's mode strip: raise your fists (the NPC reacts to that alone) and click the portrait to throw a punch. Who laughs it off, respects a good hit, hits back, calls the guards or throws you out depends on who they are. Never with children."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "AgeTag",
+                    "Description": "NPCs tagged with an age (Child, Young, Adult, Mature, Elderly in the NPC's NpcTags) speak and act their age, scaled to their race's lifespan, and you can ask how old they are. Untagged NPCs are adults."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "RacePrejudice",
+                    "Description": "NPCs remark on your race the way Elder Scrolls folk do: lore slurs, old grudges, kinship with their own kind. Some refuse to talk to races they despise. Children never do."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "AskRepeat",
+                    "Description": "Ask the same NPC the same thing again on the same day and they notice: a patient reminder first, then annoyance, then they stop answering. How patient depends on their personality, mood, how they feel about you and your tone."
                 },
                 {
                     "$version": "v1",

@@ -2,6 +2,20 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.77.6 (2026-12-20)
+- CMTest API 2: `PickedKeys`, `State()`, `RaiseFists()`, `Zoom()`, `Moment()` for the optional CM Auto Test (CMTest.cs is now part of the mod; CM Auto Test 0.4.x walks menus and presses each service).
+- Last of the 0.77 series: Harmony guard (0.77.0: uses Daggerfall.Harmony's copy, lists every 0Harmony copy in Player.log, re-checks that CM's patches are still in place), own log file (General > OwnLogFile, off by default: CM-log.txt next to Player.log), scene cache (0.77.0: lights, statics and billboards scanned in slices after door transitions, then slowly, so no per-frame world scans).
+
+## 0.69.0 - 0.76.1 (2026-12-20): the foundation systems
+- Notable-act event stream (0.69.0). NPCs never state a number for their age, only a vague, evasive or teasing answer (0.69.2); being fined by Red Lantern workers counts for less (0.69.3).
+- What name an NPC gives: revealed-name record (0.70.0). Trust score (0.71.0). Invisible player tags and a persistent news queue (0.72.0).
+- Long-term NPC memory: key memories sway second chances, grudges and absence (0.74.0). The ripple: how news of the player spreads, plus child-warning marks (0.75.0). Witness reactions (0.76.0). Area opinion, so good deeds are talked about too (0.76.1).
+
+## 0.61.0 - 0.68.x (2026-12-19)
+- Services: after a service that opened the inventory or a window, the talk returns cleanly (0.62.0). Interact mode, step 1: raised fists, punches, guards escalate (0.63.0 - 0.67.15), with InteractLines.txt (5,373 lines).
+- Age tag: NPCFR `NpcTags` Child/Young/Adult/Mature/Elderly, age stretched per race (0.65.0). Race prejudice remarks (0.66.0). Voice age ranges per voice pack (0.68.x).
+- 0.67.x: crash fix for the first voice bark (raw WAV `.bytes`, clips made at prewarm); repeat-question system (AskRepeat, `[Sum:AskRepeatPatience]`; stage 3 answers "..."); "What did I do?" second-chances row; services close only on hatred; one opinion gain per tone per NPC per day; opinion drops show an angry mood and the Dynamic Portraits reaction; per-save game memory (GameMemory.cs); raised-fists apology.
+- Data: new line files AgeLines, AreaLines, AskRepeatLines, ChildWarnLines, DonationLines, InnLines, InteractLines, MemoryLines, NameLines, PrejudiceLines, ServiceDoneLines, WhyLines, WitnessLines; Vignette.cs removed (vignette was scrapped in 0.60.x).
 ## 0.60.8 (2026-12-18)
 - Freeze watchdog (always on, memory only): if no frame finishes for 4 s during a conversation, Player.log gets "FREEZE WATCH ... Stuck in: <step>" with the last breadcrumbs, to find a tester's hard freeze.
 

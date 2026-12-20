@@ -104,8 +104,9 @@ namespace ConversationMode
 
         // ---------------- Recording ----------------
         // Offered every notable act. The Web decides whether the town hears it and how loudly.
-        public static void Record(SocialContext c, string act)
+        public static void Record(SocialContext c, string act, Dictionary<string, float> vars = null)
         {
+            Events.Record(c, act, vars);   // v0.69.0 foundation system 1: the same moments feed the event stream
             if (!On || string.IsNullOrEmpty(act) || c == null || Web.IsChild(c)) return;
             try
             {
@@ -188,6 +189,25 @@ namespace ConversationMode
                 if (a != null) sum += a.Weight;
             }
             return sum;
+        }
+
+        // v0.76.1 system 9 (area opinion): the talk here split by [Sum:GossipValence] (Choice = act; +1 good, -1 bad): summed
+        // weights of good and of bad acts (town + region-wide record) and the loudest act on each side.
+        public static void Signed(SocialContext c, out float good, out float bad, out string topGood, out string topBad)
+        {
+            good = 0f; bad = 0f; topGood = null; topBad = null;
+            float bestG = 0f, bestB = 0f;
+            foreach (string loc in new[] { TownKey(), RegionKey() })
+            {
+                TownRecord t = Find(loc, false, c);
+                if (t == null) continue;
+                foreach (TownAct a in t.Acts)
+                {
+                    float v = Web.Sum("GossipValence", c, 0f, Web.NoBuiltIn, null, -1, a.Kind);
+                    if (v > 0f) { good += a.Weight; if (a.Weight > bestG) { bestG = a.Weight; topGood = a.Kind; } }
+                    else if (v < 0f) { bad += a.Weight; if (a.Weight > bestB) { bestB = a.Weight; topBad = a.Kind; } }
+                }
+            }
         }
 
         public static float Heard(SocialContext c)

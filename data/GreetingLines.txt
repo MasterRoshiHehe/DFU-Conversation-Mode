@@ -3497,3 +3497,112 @@ Ha! Eyes up, charmer.
 Khajiit likes this one. What is it?
 Cheeky walker! Speak.
 This one is flattered. What do you need?
+
+# ===== AGE variants (CM 0.65.0): :Age:<Young|Mature|Elderly> (Adult = plain lines). After Arch/Tags/Flavour, before Social/Race. =====
+[Greet:Angry:Age:Young]
+What? I'm busy being young, you know.
+Ugh. What do you want?
+Don't talk down to me. What is it?
+What? Make it quick.
+Oh, great. Another stranger with questions.
+
+[Greet:Angry:Lower:Age:Young]
+Hey! Eyes up!
+Ugh, stop looking at me like that.
+Gross. Up here.
+
+[Greet:Neutral:Age:Young]
+Oh, hello. Need something?
+Hi. What's going on?
+Hey. Can I help?
+Hello there. What is it?
+Hi! Don't see many new faces.
+
+[Greet:Neutral:Lower:Age:Young]
+Um. Up here?
+Uh, hello? My face is up here.
+Oh. You're looking. Hi?
+
+[Greet:Happy:Age:Young]
+Hi! Oh, a new face! What do you want?
+Hey there! Need anything?
+Oh, hello! You look like you've been places!
+Hi! Talk to me, I'm bored.
+Hello! Ask me anything!
+
+[Greet:Happy:Lower:Age:Young]
+Ha! Like what you see?
+Hey, eyes up, flirt!
+Hee, caught you looking.
+
+[Greet:Angry:Age:Mature]
+What is it? Some of us have responsibilities.
+Make it quick. I've a full day.
+What do you want?
+I've no time for nonsense. What is it?
+Yes? Out with it.
+
+[Greet:Angry:Lower:Age:Mature]
+Eyes up. I'm not a statue.
+My face is up here.
+Do you mind?
+
+[Greet:Neutral:Age:Mature]
+Good day. What can I do for you?
+Hello. What is it?
+Yes? How can I help?
+Greetings. What brings you over?
+Good day to you.
+
+[Greet:Neutral:Lower:Age:Mature]
+Up here, if you please.
+Hello. Up here.
+Lost something down there?
+
+[Greet:Happy:Age:Mature]
+Ah, good day! What can I do for you?
+Hello there! Always nice to see a new face.
+Well met! What brings you here?
+Good day, friend. How can I help?
+Ah, hello! What can I do for you today?
+
+[Greet:Happy:Lower:Age:Mature]
+Ha, still got it, apparently.
+Up here, charmer.
+Flattering, but up here.
+
+[Greet:Angry:Age:Elderly]
+Eh? What now? Speak up.
+Bothering an old one, are you?
+What do you want? I haven't got all day. Or many days.
+Hmph. Young folk, always pestering.
+Speak, then. Slowly.
+
+[Greet:Angry:Lower:Age:Elderly]
+Looking at an old one like that? Shameless.
+Eyes up, you rascal.
+Hmph. At my age? Really?
+
+[Greet:Neutral:Age:Elderly]
+Eh? Hello there.
+Good day, young one.
+Hello. What brings you to an old one like me?
+Ah. A visitor. What is it?
+Hello. Speak up, my ears aren't what they were.
+
+[Greet:Neutral:Lower:Age:Elderly]
+Up here, young one.
+Eh? My face is up here.
+Looking at an old one? Odd.
+
+[Greet:Happy:Age:Elderly]
+Ah, a young face! Come, come, what is it?
+Hello, young one! Nice of you to talk to an old one.
+Well, hello! Doesn't happen often, someone stopping to chat.
+Ah, good day to you! What can an old one do for you?
+Hello, hello! Stay a while.
+
+[Greet:Happy:Lower:Age:Elderly]
+Ha! Still turning heads at my age!
+Oh my, flattering an old one!
+Ha, I've still got it!

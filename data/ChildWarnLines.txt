@@ -1,0 +1,928 @@
+# ChildWarnLines.txt - children warned by their parents about the player (CM ripple, spec research/foundations/07-ripple.md sect. 4). NPC writer 2, 2026-12-20.
+# Keys: [Child:Warned:<Greet|Refuse|Deflect|Idle>(:<Brawler|Bully|Menace|Creep|Peeper|Severe>)]; variants on the plain Part key: Gender, Race, Arch, Social; Tone on Deflect/Idle only.
+# Gentle only: no violence, no lewdness, no threats from the child, no names, items or places. Idle never claims the child leaves.
+
+[Child:Warned:Greet]
+Mama says I shouldn't talk to you.
+Papa told me about you.
+I'm not supposed to talk to you.
+They say I should stay away from you.
+My mum said to be careful around you.
+Um. Hello. I'm not meant to talk to you.
+Papa said you're trouble.
+You're the one they talk about, aren't you?
+I'm meant to keep away from you.
+Mama warned me about you.
+My da says to watch out for you.
+I'm not allowed to be near you.
+Everybody says to stay away from you.
+Oh. It's you. Mama told me.
+I heard about you.
+
+[Child:Warned:Greet:Brawler]
+Mama says you hit people.
+Papa says you get in fights.
+You fight people, don't you? Mama said.
+My da says you punch folk.
+They say you start fights.
+I heard you hit someone. Mama told me.
+Mama said you're always fighting.
+Papa says you've got fast fists. I'm not supposed to stand close.
+
+[Child:Warned:Greet:Bully]
+Mama says you push people around.
+Papa says you're a bully.
+They say you're mean to people.
+My mum says you threaten folk.
+I heard you're mean.
+Mama said you scare people on purpose.
+Papa said you push people about.
+They say you're not nice to anyone.
+
+[Child:Warned:Greet:Menace]
+Mama says you're dangerous.
+Papa says you make trouble everywhere.
+They say trouble follows you.
+My da says you're bad news.
+I heard you're dangerous.
+Mama said to keep away because you're trouble.
+Papa says wherever you go, something bad happens.
+They say you're a menace. That's the word Papa used.
+
+[Child:Warned:Greet:Creep]
+Mama says you stand too close to people.
+Papa says you're strange.
+They say you're weird around people.
+My mum said you get too close.
+I heard you're odd.
+Mama says I should keep my distance from you.
+Papa said you don't know how to keep away from people.
+They say you're creepy. Sorry. That's what they said.
+
+[Child:Warned:Greet:Peeper]
+Mama says you stare at people.
+Papa says you look at folk too much.
+They say you stare.
+My mum says you gawk at people.
+I heard you stare a lot.
+Mama said not to let you stare at me.
+Papa said you've got wandering eyes.
+They say you look at people funny.
+
+[Child:Warned:Greet:Severe]
+Mama says you did something awful.
+Papa won't say what you did. Just that it was bad.
+They say you did something terrible.
+My da went all quiet when he talked about you.
+I heard grown-ups whispering about you.
+Mama cried when she told me to stay away from you.
+Nobody will tell me what you did. Just that it was really bad.
+They say something terrible happened, because of you.
+
+[Child:Warned:Refuse]
+No! Papa said to run if I see you!
+I'm not talking to you!
+Go away! Mama said not to!
+No. I'm not allowed.
+I'm going home!
+Leave me alone!
+No! I'll tell Mama!
+I don't want to talk to you!
+Mama said not to talk to you, so I won't!
+No, no, no!
+I have to go. Now.
+Papa says I can't.
+Stay away!
+I'm not supposed to! Bye!
+No! Mama's waiting for me!
+
+[Child:Warned:Refuse:Brawler]
+No! You hit people!
+Mama said you fight. I'm going!
+I don't want to get hit! Go away!
+No! Papa said you punch folk!
+I'm not talking to someone who fights!
+Stay away! You hit people!
+No! I'm scared of you!
+My da said to run from fighters. Bye!
+
+[Child:Warned:Refuse:Bully]
+No! You're mean!
+Mama said you push people! Go away!
+I'm not talking to a bully!
+No! You scare people!
+Leave me alone! You're mean!
+Papa said not to talk to bullies!
+No! I don't like mean people!
+Go away! You're a bully!
+
+[Child:Warned:Refuse:Menace]
+No! You're dangerous!
+Mama said you're trouble! Go away!
+I'm not talking to you! You're bad news!
+No! Papa said trouble follows you!
+Stay away!
+No! Something bad will happen!
+Leave me alone! Mama said so!
+No! You're a menace! Papa said!
+
+[Child:Warned:Refuse:Creep]
+No! You're too close!
+Mama said keep away from you!
+You're weird! Go away!
+No! Papa said you're strange!
+Stay back!
+No! I'm not supposed to!
+Leave me alone! You're creepy!
+Go away! Mama said!
+
+[Child:Warned:Refuse:Peeper]
+No! You stare at people!
+Stop looking at me! Go away!
+Mama said you stare! I'm going!
+No! Papa said you look at folk funny!
+Don't look at me!
+No! I'm not supposed to!
+Stop staring! Bye!
+Leave me alone! You stare!
+
+[Child:Warned:Refuse:Severe]
+No! You did something awful!
+Mama said you're bad! Go away!
+No! I'm scared!
+I'm not talking to you! Papa said!
+No! Go away, please!
+Leave me alone! They said what you did!
+No! I want my mama!
+Stay away from me!
+
+[Child:Warned:Deflect]
+I'm not supposed to tell you things.
+Mama said not to answer you.
+I can't tell you.
+Papa said don't tell you anything.
+I'm not allowed.
+Um. I don't know. Even if I do.
+I'm not telling. Mama said.
+You'd better ask someone else.
+That's a secret. From you.
+Papa said not to talk to you, so I can't tell you.
+I don't want to say.
+I'm not supposed to. Sorry.
+Mama said you might use it for something bad.
+No. Not you.
+I'll get in trouble if I tell you.
+
+[Child:Warned:Deflect:Brawler]
+I'm not telling. You might hit me.
+Mama said you fight. I can't tell you.
+Papa said not to tell people who fight.
+No. You hit people.
+I'm not supposed to tell fighters anything.
+You're the one who fights. I'm not saying.
+Ask someone bigger than me.
+I'm scared to tell you.
+
+[Child:Warned:Deflect:Bully]
+I'm not telling. You're mean.
+Mama said not to tell bullies anything.
+No. You push people around.
+Papa said don't tell you.
+You'll just be mean about it.
+I'm not saying.
+Ask someone else. Someone you won't push.
+I don't tell mean people things.
+
+[Child:Warned:Deflect:Menace]
+I'm not telling. Mama said you're trouble.
+No. Papa said you're dangerous.
+I can't tell you. You'll make trouble.
+I'm not supposed to. You're bad news.
+Ask someone else.
+I don't tell dangerous people things.
+No. Something bad might happen.
+Papa said trouble follows you.
+
+[Child:Warned:Deflect:Creep]
+I'm not telling. You're too close.
+Mama said keep away from you.
+No. You're weird.
+Papa said don't tell strange people things.
+Step back first. And still no.
+I'm not supposed to.
+Ask someone else.
+I don't want to.
+
+[Child:Warned:Deflect:Peeper]
+I'm not telling. Stop staring.
+Mama said you stare. I can't tell you.
+No. You look at people funny.
+Papa said don't tell you.
+Stop looking at me. I'm not saying.
+I'm not supposed to.
+Ask someone else.
+I don't want to tell you.
+
+[Child:Warned:Deflect:Severe]
+I'm not telling. They said you did something awful.
+Mama said never tell you anything.
+No. I'm scared.
+Papa said don't tell you. Not ever.
+I can't.
+I'm not supposed to.
+Please ask someone else.
+I don't want to.
+
+[Child:Warned:Idle]
+...Can I go now?
+Um. I have to go home.
+Mama's waiting for me.
+Can I go? Please?
+I'm not supposed to be here.
+...Are you done?
+I should go.
+Papa will be cross if he sees me.
+I really have to go.
+...Hello? Can I leave?
+I don't like this.
+Mama will wonder where I am.
+Is that all?
+...I want to go home now.
+Please can I go?
+
+[Child:Warned:Idle:Brawler]
+...Are you going to hit me?
+Can I go before you start a fight?
+I don't want to be here if you fight.
+...Please don't hit me.
+Can I go now? You fight people.
+Mama said you fight. Can I go?
+I want to go. Before anything happens.
+...You won't hit me, will you?
+
+[Child:Warned:Idle:Bully]
+...Are you going to be mean?
+Can I go? Please?
+I don't want you to push me.
+...Please don't be mean.
+Can I go now?
+Mama said you're a bully. Can I go?
+I want to go home.
+...You're not going to shout, are you?
+
+[Child:Warned:Idle:Menace]
+...Is something bad going to happen?
+Can I go? Please?
+I don't feel safe.
+...Mama said you're trouble.
+Can I go now?
+I want to go before something happens.
+...Please let me go.
+Papa said to stay away. Can I go?
+
+[Child:Warned:Idle:Creep]
+...Can you step back?
+Can I go?
+You're really close.
+...I want to go now.
+Can I go now? Please?
+Mama said keep away. Can I go?
+I want to go home.
+...This is weird.
+
+[Child:Warned:Idle:Peeper]
+...Why are you staring?
+Can I go?
+Stop looking at me.
+...I want to go now.
+Can I go now? Please?
+Mama said you stare. Can I go?
+I want to go home.
+...You're staring again.
+
+[Child:Warned:Idle:Severe]
+...Please let me go.
+Can I go? I'm scared.
+I want my mama.
+...Please?
+Can I go now?
+I'm not supposed to be here.
+I want to go home.
+...Please don't do anything awful.
+
+[Child:Warned:Greet:Gender:Male]
+Papa says a boy should keep away from you.
+My da told me about you. I'm not scared. Much.
+Mama says even big boys should stay away from you.
+
+[Child:Warned:Refuse:Gender:Male]
+No! Papa said a boy should run from you!
+I'm not scared! I'm just going!
+No! My da said not to!
+
+[Child:Warned:Deflect:Gender:Male]
+Papa said a boy shouldn't tell you things.
+I'm not telling. I'm not a baby, I know what Mama said.
+No. My da said.
+
+[Child:Warned:Idle:Gender:Male]
+...Papa says I should go home now.
+Can I go? I'm not scared. I just want to go.
+...My da will be looking for me.
+
+[Child:Warned:Greet:Gender:Female]
+Mama says a girl should keep away from you.
+My mum told me about you.
+Mama said I'm not to talk to you, not ever.
+
+[Child:Warned:Refuse:Gender:Female]
+No! Mama said a girl should run from you!
+I'm telling my mum!
+No! Mama said not to!
+
+[Child:Warned:Deflect:Gender:Female]
+Mama said a girl shouldn't tell you things.
+I'm not telling. Mama made me promise.
+No. My mum said.
+
+[Child:Warned:Idle:Gender:Female]
+...Mama says I should go home now.
+Can I go? Please?
+...My mum will be looking for me.
+
+[Child:Warned:Greet:Race:Argonian]
+My mother says I should not speak with you.
+The elders warned me about you.
+I was told to keep away from you.
+
+[Child:Warned:Refuse:Race:Argonian]
+No! I was told to swim away from you!
+I will not speak with you!
+No! My mother said!
+
+[Child:Warned:Deflect:Race:Argonian]
+I am not to tell you things.
+My mother said no.
+I will not say.
+
+[Child:Warned:Idle:Race:Argonian]
+...May I go now?
+I should go home.
+...My mother will be looking for me.
+
+[Child:Warned:Greet:Race:Breton]
+Mama says I mustn't talk to you.
+Papa told me all about you.
+I'm terribly sorry, but I'm not allowed to talk to you.
+
+[Child:Warned:Refuse:Race:Breton]
+No! Mama says I mustn't!
+I'm not allowed! Goodbye!
+No! Papa forbade it!
+
+[Child:Warned:Deflect:Race:Breton]
+I mustn't tell you.
+Mama says it's not proper to tell you things.
+No, thank you.
+
+[Child:Warned:Idle:Race:Breton]
+...May I go now, please?
+Mama will be cross if I'm late.
+...Is that all?
+
+[Child:Warned:Greet:Race:DarkElf]
+My mother says outlanders like you are trouble.
+My father warned me about you.
+I'm not supposed to talk to you. I'll say it anyway: go away.
+
+[Child:Warned:Refuse:Race:DarkElf]
+No. Go away.
+Father said not to.
+I'm not talking to you.
+
+[Child:Warned:Deflect:Race:DarkElf]
+I'm not telling you.
+Mother said no.
+Why would I tell you?
+
+[Child:Warned:Idle:Race:DarkElf]
+...Are we done?
+Can I go?
+...I'm bored. And I'm not allowed here.
+
+[Child:Warned:Greet:Race:HighElf]
+Mother says I am not to speak with you.
+Father has warned me about you.
+I am not permitted to talk to you.
+
+[Child:Warned:Refuse:Race:HighElf]
+No. I am not permitted.
+Mother forbade it.
+I shall not speak with you.
+
+[Child:Warned:Deflect:Race:HighElf]
+I am not permitted to tell you.
+Mother said no.
+That is not for you to know.
+
+[Child:Warned:Idle:Race:HighElf]
+...May I be excused?
+Mother is expecting me.
+...Is that all?
+
+[Child:Warned:Greet:Race:Khajiit]
+Mother says this one must not talk to you.
+This one was warned about you.
+This one is not supposed to talk to you.
+
+[Child:Warned:Refuse:Race:Khajiit]
+No! This one will run!
+This one is not allowed!
+No! Mother said!
+
+[Child:Warned:Deflect:Race:Khajiit]
+This one will not tell you.
+Mother said this one must not.
+This one does not know. Even if this one does.
+
+[Child:Warned:Idle:Race:Khajiit]
+...Can this one go now?
+This one should go home.
+...Mother will look for this one.
+
+[Child:Warned:Greet:Race:Nord]
+My da says you're trouble.
+Ma told me about you.
+I'm not scared of you. But Da said to stay away.
+
+[Child:Warned:Refuse:Race:Nord]
+No! Da said to run!
+I'm not talking to you!
+No! Ma said!
+
+[Child:Warned:Deflect:Race:Nord]
+I'm not telling.
+Da said no.
+Not to you.
+
+[Child:Warned:Idle:Race:Nord]
+...Can I go?
+Da will be looking for me.
+...Are you done?
+
+[Child:Warned:Greet:Race:Orc]
+Father says you're trouble.
+Mother said stay away from you.
+I'm not scared. But I'm not supposed to talk to you.
+
+[Child:Warned:Refuse:Race:Orc]
+No.
+Father said no.
+Go away.
+
+[Child:Warned:Deflect:Race:Orc]
+Not telling.
+Mother said no.
+No.
+
+[Child:Warned:Idle:Race:Orc]
+...Done?
+I go now?
+...Father is waiting.
+
+[Child:Warned:Greet:Race:Redguard]
+My father warned me about you.
+Mother says you have no honour.
+I'm not supposed to talk to you.
+
+[Child:Warned:Refuse:Race:Redguard]
+No! Father said!
+I won't talk to you!
+No!
+
+[Child:Warned:Deflect:Race:Redguard]
+I'm not telling.
+Father said no.
+Not to you.
+
+[Child:Warned:Idle:Race:Redguard]
+...May I go?
+Father is waiting.
+...Are you finished?
+
+[Child:Warned:Greet:Race:WoodElf]
+Mama says to keep away from you.
+Papa told me about you.
+I'm not supposed to talk to you.
+
+[Child:Warned:Refuse:Race:WoodElf]
+No! I'm going to climb away!
+Mama said no!
+Go away!
+
+[Child:Warned:Deflect:Race:WoodElf]
+I'm not telling.
+Mama said no.
+Nope.
+
+[Child:Warned:Idle:Race:WoodElf]
+...Can I go now?
+Mama's waiting.
+...Done yet?
+
+[Child:Warned:Greet:Race:Imperial]
+Mother says I'm not to talk to you.
+Father warned me about you.
+I'm not permitted to speak with you.
+
+[Child:Warned:Refuse:Race:Imperial]
+No! Mother said!
+I'm not allowed!
+No!
+
+[Child:Warned:Deflect:Race:Imperial]
+I'm not allowed to tell you.
+Father said no.
+No.
+
+[Child:Warned:Idle:Race:Imperial]
+...May I go now?
+Mother is expecting me.
+...Is that all?
+
+[Child:Warned:Greet:Arch:Innocent]
+Mama says you're bad. Are you really?
+I was told to stay away. But you don't look bad.
+Papa says I shouldn't talk to you. I'm sorry.
+
+[Child:Warned:Refuse:Arch:Innocent]
+I'm sorry! Mama said not to!
+I'm not allowed. Sorry!
+I have to go! I'm sorry!
+
+[Child:Warned:Deflect:Arch:Innocent]
+I'm sorry, I'm not allowed to tell you.
+Mama said no. Sorry.
+I can't. I promised.
+
+[Child:Warned:Idle:Arch:Innocent]
+...Am I in trouble?
+Can I go now, please?
+...I'm sorry. I just want to go home.
+
+[Child:Warned:Greet:Arch:Everyman]
+My mum says you're trouble.
+Everyone's talking about you.
+Da says keep clear of you.
+
+[Child:Warned:Refuse:Arch:Everyman]
+Nope. Not allowed.
+My mum would be so cross. Bye!
+No. Everyone says not to.
+
+[Child:Warned:Deflect:Arch:Everyman]
+Not allowed to tell you.
+My mum said no.
+Ask someone else.
+
+[Child:Warned:Idle:Arch:Everyman]
+...Can I go?
+Mum'll be wondering.
+...Done yet?
+
+[Child:Warned:Greet:Arch:Hero]
+Papa says you're bad. I'm not scared of you!
+I know about you. I'll be watching.
+Mama says stay away. But I'm brave.
+
+[Child:Warned:Refuse:Arch:Hero]
+No! I won't talk to a bad person!
+I'm not scared, but no!
+No! When I'm big I'll stop people like you!
+
+[Child:Warned:Deflect:Arch:Hero]
+I won't tell a bad person!
+No. Papa said.
+You can't make me!
+
+[Child:Warned:Idle:Arch:Hero]
+...I'm not scared, you know.
+Can I go? Not because I'm scared.
+...I'm being very brave right now.
+
+[Child:Warned:Greet:Arch:Outlaw]
+Mama says you're bad. So?
+I'm not supposed to talk to you. Don't tell.
+Papa says keep away. I don't always listen.
+
+[Child:Warned:Refuse:Arch:Outlaw]
+Nah. I'd get in trouble.
+No! Not today!
+Not with Mama watching.
+
+[Child:Warned:Deflect:Arch:Outlaw]
+Not telling.
+What's in it for me? No. Not allowed.
+Nope.
+
+[Child:Warned:Idle:Arch:Outlaw]
+...Is this taking long?
+Can I go?
+...Mama's going to see us.
+
+[Child:Warned:Greet:Arch:Explorer]
+Mama says you're dangerous. Have you been everywhere?
+Papa says stay away. Where are you from?
+I'm not supposed to talk to you. But where have you been?
+
+[Child:Warned:Refuse:Arch:Explorer]
+No! Mama said!
+I'm not allowed! Bye!
+No! I'm off!
+
+[Child:Warned:Deflect:Arch:Explorer]
+Not allowed to tell you.
+Mama said no.
+Can't. Sorry.
+
+[Child:Warned:Idle:Arch:Explorer]
+...Can I go explore now?
+I want to go.
+...This is boring. And scary.
+
+[Child:Warned:Greet:Arch:Creator]
+Mama says to stay away from you.
+Papa says you're bad. I'll draw you as a monster.
+I'm not supposed to talk to you.
+
+[Child:Warned:Refuse:Arch:Creator]
+No! Mama said!
+I'm not allowed!
+No! I'm busy!
+
+[Child:Warned:Deflect:Arch:Creator]
+Not telling.
+Mama said no.
+No.
+
+[Child:Warned:Idle:Arch:Creator]
+...Can I go?
+I want to go home.
+...Are you done?
+
+[Child:Warned:Greet:Arch:Ruler]
+Papa says you're a bad person. I'll remember.
+Mother says you're not to be trusted.
+You're not allowed to talk to me. Papa says.
+
+[Child:Warned:Refuse:Arch:Ruler]
+No! I forbid it!
+Go away! I said so!
+No! You're not allowed!
+
+[Child:Warned:Deflect:Arch:Ruler]
+I won't tell you. You don't deserve it.
+No. I decide.
+That's not for you.
+
+[Child:Warned:Idle:Arch:Ruler]
+...I wish to leave now.
+Can I go? I mean, I want to go.
+...You may let me go now.
+
+[Child:Warned:Greet:Arch:Magician]
+Mama says you're bad. I dreamed about you.
+I knew I'd see you. Papa told me to stay away.
+The grown-ups say you're trouble. I had a feeling.
+
+[Child:Warned:Refuse:Arch:Magician]
+No! I had a bad feeling!
+Mama said! Bye!
+No! The stars said no!
+
+[Child:Warned:Deflect:Arch:Magician]
+The stars say don't tell you.
+Mama said no.
+I can't. I just know I can't.
+
+[Child:Warned:Idle:Arch:Magician]
+...I have a funny feeling. Can I go?
+Can I go?
+...Something feels wrong.
+
+[Child:Warned:Greet:Arch:Lover]
+Mama says you're bad. That's sad.
+I'm not supposed to talk to you. That's a pity.
+Papa says stay away. I wish you were nice.
+
+[Child:Warned:Refuse:Arch:Lover]
+No! Mama said! I'm sorry!
+I'm not allowed!
+No! Bye!
+
+[Child:Warned:Deflect:Arch:Lover]
+I'm not allowed to tell you. Sorry.
+Mama said no.
+I can't. That's sad.
+
+[Child:Warned:Idle:Arch:Lover]
+...This is sad. Can I go?
+Can I go now?
+...I wish you were nice.
+
+[Child:Warned:Greet:Arch:Caregiver]
+Mama says to stay away from you. Are you all right, though?
+Papa says you're bad. You look tired.
+I'm not supposed to talk to you. Have you eaten?
+
+[Child:Warned:Refuse:Arch:Caregiver]
+No! Mama said! But be careful!
+I'm not allowed! Bye!
+No! Sorry!
+
+[Child:Warned:Deflect:Arch:Caregiver]
+I'm not allowed to tell you. Sorry.
+Mama said no.
+I can't. Are you all right, though?
+
+[Child:Warned:Idle:Arch:Caregiver]
+...Can I go? Mama will worry.
+Can I go now?
+...You should rest, you know.
+
+[Child:Warned:Greet:Arch:Jester]
+Mama says you're bad. Are you? You don't look scary.
+Papa says stay away. Boo! Hehe.
+I'm not supposed to talk to you. Oops.
+
+[Child:Warned:Refuse:Arch:Jester]
+No! Bye-bye!
+Not allowed! Hehe! Bye!
+Nope! Running away!
+
+[Child:Warned:Deflect:Arch:Jester]
+Not telling! Hehe.
+Mama said no!
+It's a secret!
+
+[Child:Warned:Idle:Arch:Jester]
+...Can I go now? This isn't funny.
+Can I go?
+...Hehe. No, really, can I go?
+
+[Child:Warned:Greet:Arch:Sage]
+Mama says you're bad. I want to know why.
+Papa says stay away. Why do people say that?
+I'm not supposed to talk to you. Why?
+
+[Child:Warned:Refuse:Arch:Sage]
+No. Mama said.
+I'm not allowed.
+No. It's not safe.
+
+[Child:Warned:Deflect:Arch:Sage]
+I'm not allowed to tell you.
+Mama said no.
+Why do you want to know?
+
+[Child:Warned:Idle:Arch:Sage]
+...Can I go now?
+Can I go? I have things to think about.
+...Why are you waiting?
+
+[Child:Warned:Greet:Social:Commoners]
+My mum says you're trouble.
+Da says stay away from you.
+Everyone on our street knows about you.
+
+[Child:Warned:Refuse:Social:Commoners]
+No! Mum said!
+Not allowed! Bye!
+No!
+
+[Child:Warned:Deflect:Social:Commoners]
+Not allowed.
+Mum said no.
+Ask someone else.
+
+[Child:Warned:Idle:Social:Commoners]
+...Can I go?
+Mum's waiting.
+...Done?
+
+[Child:Warned:Greet:Social:Nobility]
+Father says you are not fit company.
+Mother forbade me to speak with you.
+I am not permitted to talk to you.
+
+[Child:Warned:Refuse:Social:Nobility]
+No. I am not permitted.
+Mother forbade it.
+Go away.
+
+[Child:Warned:Deflect:Social:Nobility]
+I am not permitted to tell you.
+Father said no.
+That is not for you.
+
+[Child:Warned:Idle:Social:Nobility]
+...May I be excused?
+Mother is expecting me.
+...Is that all?
+
+[Child:Warned:Greet:Social:Merchants]
+Mama says you're bad for business.
+Papa says stay away from you.
+I'm not supposed to talk to you.
+
+[Child:Warned:Refuse:Social:Merchants]
+No! Papa said!
+Not allowed!
+No deal! Hehe. Bye!
+
+[Child:Warned:Deflect:Social:Merchants]
+Not telling.
+Papa said no.
+That's not for free. Or for you.
+
+[Child:Warned:Idle:Social:Merchants]
+...Can I go?
+Papa's waiting.
+...Done?
+
+[Child:Warned:Greet:Social:Scholars]
+Mother says you're a bad influence.
+Father says stay away from you.
+I'm not supposed to talk to you.
+
+[Child:Warned:Refuse:Social:Scholars]
+No. Mother said.
+I'm not allowed.
+No.
+
+[Child:Warned:Deflect:Social:Scholars]
+I'm not allowed to tell you.
+Father said no.
+That's private.
+
+[Child:Warned:Idle:Social:Scholars]
+...May I go now?
+I have lessons.
+...Is that all?
+
+[Child:Warned:Greet:Social:Underworld]
+My ma says you're bad news. Even she says it.
+Da says keep clear of you.
+Everyone says stay away from you.
+
+[Child:Warned:Refuse:Social:Underworld]
+No! Ma said!
+Nah. Bye!
+No.
+
+[Child:Warned:Deflect:Social:Underworld]
+Not telling.
+Ma said no.
+Nope.
+
+[Child:Warned:Idle:Social:Underworld]
+...Can I go?
+Ma's waiting.
+...Done?
+
+[Child:Warned:Deflect:Tone:Polite]
+You asked nicely. But I'm still not allowed.
+That was polite. Still no. Sorry.
+You're nice to ask. But Mama said no.
+I'm sorry. You asked so nicely.
+
+[Child:Warned:Deflect:Tone:Normal]
+I'm not allowed to tell you.
+No. Mama said.
+Not telling.
+I can't.
+
+[Child:Warned:Deflect:Tone:Blunt]
+You're grumpy. I'm not telling.
+No! Don't be mean!
+Mama said you're mean, and you are. No.
+I'm not telling a grump.
+
+[Child:Warned:Idle:Tone:Polite]
+...You seem nice. But can I go?
+Can I go now, please?
+...You're polite. I still have to go.
+Thank you. Can I go?
+
+[Child:Warned:Idle:Tone:Normal]
+...Can I go?
+I have to go home.
+...Are you done?
+Can I go now?
+
+[Child:Warned:Idle:Tone:Blunt]
+...You're scary. Can I go?
+Can I go? You're being mean.
+...I don't like how you talk.
+Please can I go?
+

@@ -19,6 +19,7 @@ namespace ConversationMode
     {
         public static bool Enabled = true;   // Immersive > Recognition
         static Dictionary<string, List<string>> lines;
+        static bool Log { get { return ConversationModeMain.Instance != null && ConversationModeMain.Instance.DebugLogOn; } }   // v0.74.0: hidden values, tester log only
 
         // Fallbacks until the writer's file is bundled (one per band, neutral, event-free, no name).
         static readonly Dictionary<string, string> Fallback = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -64,25 +65,35 @@ namespace ConversationMode
                 int m2;
                 c.Disposition = ConversationModeMain.Disposition(out m2);
                 int today = Social.Today();
-                int days = r.LastDay > 0 ? Mathf.Clamp(today - r.LastDay, 0, 60) : 60;
-                var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "MetBefore", r.TimesMet }, { "DaysAway", days } };
+                // v0.74.0: the time away as it was when this talk opened (the opinion decay had already moved LastDay to
+                // today, so DaysAway was always 0 and the time-away lines never fired)
+                int away = NpcDisposition.AwayDays(r, today);
+                int days = r.LastDay > 0 ? Mathf.Clamp(away, 0, 60) : 60;
+                var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "MetBefore", r.TimesMet }, { "DaysAway", days }, { "AwayDays", away } };
+                // v0.74.0 system 7: a bonded NPC back after a week or more greets the player as someone it missed
+                string tier = LongMemory.AbsenceTier(c, away);
+                if (tier != "None")
+                {
+                    string al = LongMemory.AwayLine(c, tier, mood, away);
+                    if (al != null) { if (Log) Debug.Log("[ConversationMode] Recognition: " + r.Key + " absence " + tier + " (" + away + " days)."); return al; }
+                }
                 string band = Web.FirstWord("Recognition", c, "Stranger", null, -1, null, v) ?? "Stranger";
                 if (band.Equals("Stranger", StringComparison.OrdinalIgnoreCase))
                 {
-                    Debug.Log("[ConversationMode] Recognition: " + r.Key + " met " + r.TimesMet + "x, " + days + " day(s) away -> stranger.");
+                    if (Log) Debug.Log("[ConversationMode] Recognition: " + r.Key + " met " + r.TimesMet + "x, " + days + " day(s) away -> stranger.");
                     return null;
                 }
                 float chance = Web.Sum("RecognitionChance", c, 0f, Web.NoBuiltIn, v);
                 float roll = SocialActs.Seeded(r.Key, today, r.TimesMet + 7);
                 if (roll >= chance)
                 {
-                    Debug.Log(string.Format("[ConversationMode] Recognition: {0} {1} (met {2}x, {3} day(s) away), not voiced (roll {4:0.00} >= {5:0.00}).", r.Key, band, r.TimesMet, days, roll, chance));
+                    if (Log) Debug.Log(string.Format("[ConversationMode] Recognition: {0} {1} (met {2}x, {3} day(s) away), not voiced (roll {4:0.00} >= {5:0.00}).", r.Key, band, r.TimesMet, days, roll, chance));
                     return null;
                 }
                 string when = Web.FirstWord("RecognitionWhen", c, null, null, -1, null, v);
                 // The time-away lines are one flavour among others: [Sum:RecognitionWhenChance] (else Band:Mood with its
                 // race / social / children variants).
-                if (when != null && UnityEngine.Random.value >= Web.Sum("RecognitionWhenChance", c, 0f, Web.NoBuiltIn, v)) when = null;
+                if (when != null && SocialActs.Roll(c, "recogwhen") >= Web.Sum("RecognitionWhenChance", c, 0f, Web.NoBuiltIn, v)) when = null;
                 string m = mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
                 var kinds = new List<string>();
                 if (!string.IsNullOrEmpty(when)) { kinds.Add("Recognize:" + band + ":" + when + ":" + m); kinds.Add("Recognize:" + band + ":" + when); }
@@ -100,7 +111,7 @@ namespace ConversationMode
                     if (!Fallback.TryGetValue(band, out fb)) return null;
                     line = RefusalLines.PlayerTokens(fb);
                 }
-                Debug.Log(string.Format("[ConversationMode] Recognition: {0} {1}{2}, {3} (met {4}x, {5} day(s) away, roll {6:0.00} < {7:0.00}).", r.Key, band, when != null ? "/" + when : "", m, r.TimesMet, days, roll, chance));
+                if (Log) Debug.Log(string.Format("[ConversationMode] Recognition: {0} {1}{2}, {3} (met {4}x, {5} day(s) away, roll {6:0.00} < {7:0.00}).", r.Key, band, when != null ? "/" + when : "", m, r.TimesMet, days, roll, chance));
                 return line;
             }
             catch (Exception e) { Debug.Log("[ConversationMode] Recognition: " + e.Message); return null; }

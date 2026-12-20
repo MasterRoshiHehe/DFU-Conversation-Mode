@@ -214,7 +214,8 @@ namespace ConversationMode
                         string yes = lay.OfferLabel(0) ?? JoinAnswers[1][0];
                         lay.EndOffer();
                         lay.AddPlayerLine(yes);
-                        gm.AddMembership(group, guild);
+                        if (!CMTest.Block("GuildJoin", group.ToString()))   // v0.75.1 CM Auto Test sandbox
+                            gm.AddMembership(group, guild);
                         if (guildF != null) { try { guildF.SetValue(gp, guild); } catch { } }
                         Log("Join guild {0}: joined.", group);
                         CurrentServices.RemoveAll(e => e.Button == entry.Button);   // nothing left to join

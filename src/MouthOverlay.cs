@@ -128,7 +128,7 @@ namespace ConversationMode
         static int lastFrame;
         static string lastWhy;
 
-        static string FrameName(Texture tex)
+        internal static string FrameName(Texture tex)
         {
             if (!dpSearched)
             {

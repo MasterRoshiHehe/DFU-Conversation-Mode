@@ -1,0 +1,2661 @@
+# WhyLines.txt - "What did I do?" (CM 0.67.16+)
+# [Row:Why:<Tone>] player rows: complete one-sentence questions.
+# [Why:Explain:<Cause>(:<Mood>)] NPC explains; variants on the mood-less key [Why:Explain:<Cause>:<variant>].
+# Causes: NoCause Earlier Punch Fists Space Peek Bust Penalty Dismiss Silent Hit Refused Deflect.
+# [Why:Deflect:<Mood>] / [Why:Deflect:<Cause>:<Mood>] "you know what you did"; variants on [Why:Deflect:<variant>].
+# Children variants only on NoCause, Earlier, Space, Dismiss, Silent, Refused, Deflect.
+
+[Row:Why:Polite]
+Forgive me, but what have I done?
+Pardon me, have I offended you somehow?
+If I've wronged you, would you tell me how?
+I beg your pardon, but what did I do?
+Might I ask what I've done to upset you?
+Please, tell me what I did wrong.
+I'm afraid I don't understand. What have I done?
+Have I given offence without knowing it?
+
+[Row:Why:Normal]
+Wait, what did I do?
+What did I do?
+Hang on, what's this about?
+Did I do something wrong?
+What's wrong? What did I do?
+Have I upset you somehow?
+Sorry, what are we talking about?
+Why are you angry with me?
+
+[Row:Why:Blunt]
+What's your problem?
+What did I even do?
+What's this about?
+What, what did I do?
+Why the attitude?
+What's got into you?
+What have I done now?
+Out with it. What did I do?
+
+[Why:Explain:NoCause:Angry]
+Nothing. It's not you. I'm just in a foul mood today.
+You? Nothing. Everything else, though.
+It isn't about you. Leave it at that.
+Nothing. It's been a rotten day, that's all.
+
+[Why:Explain:NoCause:Neutral]
+Nothing, honestly. I'm just not in the mood to talk.
+You didn't do anything. My mind's elsewhere.
+Nothing. I've a lot on my plate today.
+It's not you. I'm just tired.
+
+[Why:Explain:NoCause:Happy]
+Oh, nothing! I'm just distracted, sorry.
+Nothing at all! I'm only busy today.
+You? Nothing. I'm just in a strange mood.
+Nothing, truly. Don't take it to heart.
+
+[Why:Explain:NoCause]
+Nothing. It's not about you.
+You didn't do anything. I'm just not in the mood.
+Nothing. Some days are like that.
+It's nothing you did. Really.
+
+[Why:Explain:Earlier:Angry]
+You know full well what happened earlier.
+Earlier today. Remember? I do.
+After earlier? You have to ask?
+What you did earlier hasn't been forgotten.
+
+[Why:Explain:Earlier:Neutral]
+It's about earlier. You were out of line.
+Earlier today. It still bothers me.
+What happened earlier. I haven't let it go.
+You crossed a line earlier.
+
+[Why:Explain:Earlier:Happy]
+Oh, it's just earlier. It stung a bit.
+Earlier, that's all. I'm mostly over it.
+It's about earlier. I'll get over it.
+Just earlier. Nothing serious.
+
+[Why:Explain:Earlier]
+It's about earlier today.
+You did something earlier. I remember.
+Earlier. That's what.
+What happened earlier, of course.
+
+[Why:Explain:Punch:Angry]
+You struck me! That's what you did!
+You punched me. Did you forget already?
+You hit me. Remember?
+You laid your fist on me!
+
+[Why:Explain:Punch:Neutral]
+You punched me. That's what.
+You hit me. That's generally frowned upon.
+You struck me, remember?
+There was the matter of your fist.
+
+[Why:Explain:Punch:Happy]
+You punched me. I thought we were friends.
+Well, you did hit me.
+You struck me. It's hard to laugh that off.
+There was a punch. Yours.
+
+[Why:Explain:Punch]
+You punched me.
+You struck me.
+You hit me. That's what.
+Your fist. Me. Remember?
+
+[Why:Explain:Fists:Angry]
+You raised your fists at me!
+You squared up to me like a brawler.
+Fists up, at me. That's what.
+You threatened me with your fists.
+
+[Why:Explain:Fists:Neutral]
+You put your fists up at me.
+You looked ready to hit me.
+You raised your hands to me.
+Your fists, a moment ago.
+
+[Why:Explain:Fists:Happy]
+You put your fists up. It was a bit alarming.
+Well, you did raise your fists.
+The fists. They weren't friendly.
+You looked ready to brawl, that's all.
+
+[Why:Explain:Fists]
+You raised your fists at me.
+You squared up to me.
+Fists. At me.
+You looked ready to hit me.
+
+[Why:Explain:Space:Angry]
+You're right on top of me! Back off!
+You crowded me. Personal space, ever heard of it?
+You got too close. Far too close.
+You were breathing down my neck.
+
+[Why:Explain:Space:Neutral]
+You were standing far too close.
+You crowded me.
+You got a bit close for comfort.
+You didn't give me any room.
+
+[Why:Explain:Space:Happy]
+You were just a little too close, that's all.
+Oh, you crowded me a bit.
+I need a little room, that's all.
+You were rather close.
+
+[Why:Explain:Space]
+You were standing too close.
+You crowded me.
+Too close. That's all.
+You didn't give me any room.
+
+[Why:Explain:Peek:Angry]
+Your eyes were where they shouldn't be.
+You were staring at me. Don't pretend otherwise.
+You were ogling me.
+I saw where you were looking.
+
+[Why:Explain:Peek:Neutral]
+You were staring.
+Your eyes wandered. I noticed.
+You were looking at me. Not my face.
+I could feel you staring.
+
+[Why:Explain:Peek:Happy]
+You were staring a little. I noticed.
+Your eyes were wandering, that's all.
+You were looking. I'm flattered, but still.
+You were staring, you know.
+
+[Why:Explain:Peek]
+You were staring.
+I saw where your eyes went.
+Your eyes wandered.
+You were looking where you shouldn't.
+
+[Why:Explain:Bust:Angry]
+I caught you staring. Don't play innocent.
+I caught you looking. Red-handed.
+You were caught. Staring.
+I saw you. Plain as day.
+
+[Why:Explain:Bust:Neutral]
+I caught you staring.
+I saw you looking. Remember?
+You got caught looking.
+I caught your eyes wandering.
+
+[Why:Explain:Bust:Happy]
+I caught you looking! Ha. Don't deny it.
+You got caught staring. It happens.
+I saw you looking, that's all.
+Caught you peeking.
+
+[Why:Explain:Bust]
+I caught you staring.
+You got caught looking.
+I saw where your eyes were.
+Caught you peeking. That's what.
+
+[Why:Explain:Penalty:Angry]
+You owe me. Did you forget?
+There's a debt between us. Pay it.
+You haven't paid what's owed.
+Money. You owe it.
+
+[Why:Explain:Penalty:Neutral]
+There's the matter of what you owe me.
+You owe a fee for earlier.
+You've a debt to settle with me.
+There's coin owed.
+
+[Why:Explain:Penalty:Happy]
+Just the money you owe me, that's all.
+You've a small debt with me, remember?
+There's a fee you haven't paid.
+Only the coin, friend.
+
+[Why:Explain:Penalty]
+You owe me.
+There's a debt to settle.
+The fee. You haven't paid.
+Coin. You owe it.
+
+[Why:Explain:Dismiss:Angry]
+You pushed my patience until it broke.
+You wouldn't stop. That's what.
+You wore me out. Completely.
+You kept pushing. I'd had enough.
+
+[Why:Explain:Dismiss:Neutral]
+You pushed my patience too far.
+You wouldn't let it go.
+You kept at me until I'd had enough.
+You wore out my patience.
+
+[Why:Explain:Dismiss:Happy]
+You pushed a little too far, that's all.
+You tried my patience a bit.
+You kept on and on. I needed a break.
+Just a bit too much, earlier.
+
+[Why:Explain:Dismiss]
+You pushed my patience too far.
+You wouldn't let it go.
+You wore me out.
+You kept pushing.
+
+[Why:Explain:Silent:Angry]
+I'm not speaking to you. You know why.
+After what you did? Silence is kind.
+You've earned my silence.
+I'd rather say nothing to you.
+
+[Why:Explain:Silent:Neutral]
+I'm not talking to you. You upset me.
+You've earned the silent treatment.
+I've nothing to say to you after that.
+You hurt me. So, silence.
+
+[Why:Explain:Silent:Happy]
+I'm sulking. You upset me.
+I'm giving you the silent treatment. Badly.
+I was trying not to talk to you. You upset me.
+You hurt my feelings, that's all.
+
+[Why:Explain:Silent]
+You upset me. So I'm not talking.
+You know why I'm quiet.
+You hurt me. Hence the silence.
+I'm not speaking to you. That's why.
+
+[Why:Explain:Hit:Angry]
+I hit you because you deserved it.
+You earned that blow, and you know it.
+I struck you. You gave me reason.
+You pushed me until I hit you.
+
+[Why:Explain:Hit:Neutral]
+You gave me reason to hit you.
+I struck you for a reason.
+You earned that.
+You pushed me too far, so I hit you.
+
+[Why:Explain:Hit:Happy]
+I'm sorry I hit you, but you did push me.
+You earned that one, friend.
+I hit you. You know why.
+You had that coming. A little.
+
+[Why:Explain:Hit]
+I hit you because you earned it.
+You gave me cause to strike you.
+You know why I hit you.
+You pushed me too far.
+
+[Why:Explain:Refused:Angry]
+I don't like you. Simple as that.
+I don't want to talk to you. That's all.
+You're not welcome company to me.
+Your sort aren't my sort.
+
+[Why:Explain:Refused:Neutral]
+I just don't care to talk to you.
+You don't sit well with me.
+I don't know you, and I don't care to.
+I've no reason to trust you.
+
+[Why:Explain:Refused:Happy]
+Oh, it's not personal. I'm just not chatty.
+Nothing really. I keep to myself.
+I just don't talk to strangers much.
+It's not you. I'm just shy.
+
+[Why:Explain:Refused]
+I just don't want to talk to you.
+I don't know you. That's all.
+You don't sit well with me.
+I've no reason to talk to you.
+
+[Why:Explain:Deflect:Angry]
+You asked something that's none of your business.
+You pried. Don't.
+Your questions. They're too much.
+You stuck your nose where it doesn't belong.
+
+[Why:Explain:Deflect:Neutral]
+You asked something I won't answer.
+That question was too personal.
+You were prying.
+Some things aren't yours to ask.
+
+[Why:Explain:Deflect:Happy]
+You asked a nosy question, that's all.
+That one was a little personal.
+Some things I keep to myself.
+You were prying a bit.
+
+[Why:Explain:Deflect]
+You asked something that's none of your business.
+You pried.
+That was too personal a question.
+Some things aren't yours to know.
+
+[Why:Explain:NoCause:Arch:Innocent]
+Oh! Nothing, nothing at all. I'm only a little low today.
+You? No, you've been lovely. It's just one of those days.
+
+[Why:Explain:Earlier:Arch:Innocent]
+I tried to forget about earlier. I really did.
+Earlier hurt my feelings. I'm still a bit sore over it.
+
+[Why:Explain:Punch:Arch:Innocent]
+You hit me! I never thought anyone would just hit me.
+You struck me, and I'd done nothing to you.
+
+[Why:Explain:Fists:Arch:Innocent]
+You put your fists up at me. It frightened me.
+You looked like you'd hit me. I didn't know what to do.
+
+[Why:Explain:Space:Arch:Innocent]
+You were so close. It made me nervous.
+You came right up close. I didn't know where to look.
+
+[Why:Explain:Peek:Arch:Innocent]
+You were looking at me in a way that made me blush.
+Your eyes went places they oughtn't. I noticed.
+
+[Why:Explain:Bust:Arch:Innocent]
+I saw you staring. I pretended not to, but I did.
+I caught you looking, and it made me feel funny.
+
+[Why:Explain:Penalty:Arch:Innocent]
+There was the matter of the coin. I'm sorry, but there was.
+You had to pay. That's how it goes, isn't it?
+
+[Why:Explain:Dismiss:Arch:Innocent]
+You kept on and on. I just couldn't anymore.
+I asked you nicely to stop, and you didn't.
+
+[Why:Explain:Silent:Arch:Innocent]
+You hurt me. I don't know what to say to you.
+I went quiet because you upset me. That's all.
+
+[Why:Explain:Hit:Arch:Innocent]
+I hit you because I was scared. I'm sorry it came to that.
+I didn't want to hit you. You made me feel I had to.
+
+[Why:Explain:Refused:Arch:Innocent]
+Mother always said not to talk to strangers.
+I don't know you, and you make me a little nervous.
+
+[Why:Explain:Deflect:Arch:Innocent]
+You asked about things I keep close. I'm shy about them.
+That was a personal question. I didn't know how to answer.
+
+[Why:Explain:NoCause:Arch:Everyman]
+Nothing, friend. Long day, that's all.
+You're fine. Everybody's got their off days.
+
+[Why:Explain:Earlier:Arch:Everyman]
+Earlier. You know. Folk talk about that sort of thing.
+What you did earlier. I'm not one to forget that quick.
+
+[Why:Explain:Punch:Arch:Everyman]
+You hit me. Plain and simple.
+You threw a punch at a regular person minding their business.
+
+[Why:Explain:Fists:Arch:Everyman]
+You squared up like I'd done you wrong. I hadn't.
+Fists up at an ordinary soul. Not on, is it?
+
+[Why:Explain:Space:Arch:Everyman]
+You stood a bit close. Folk like a bit of room.
+You were right on top of me. Nobody likes that.
+
+[Why:Explain:Peek:Arch:Everyman]
+You were gawping. Everyone could see it.
+Eyes wandering. Not exactly subtle, were you?
+
+[Why:Explain:Bust:Arch:Everyman]
+Caught you staring. Anyone would've.
+You got caught looking. Happens to the best of us, but still.
+
+[Why:Explain:Penalty:Arch:Everyman]
+There was coin owed. Fair's fair.
+You had a debt. We all pay ours.
+
+[Why:Explain:Dismiss:Arch:Everyman]
+You wore me down. I've only got so much in me.
+You just kept going. I had to call it.
+
+[Why:Explain:Silent:Arch:Everyman]
+You upset me, so I clammed up. Normal enough.
+Didn't feel like talking after that. Can you blame me?
+
+[Why:Explain:Hit:Arch:Everyman]
+You had it coming, friend. Anyone would've done the same.
+I'm no brawler. You pushed me to it.
+
+[Why:Explain:Refused:Arch:Everyman]
+I just don't know you, that's all.
+Nothing personal. I keep to my own.
+
+[Why:Explain:Deflect:Arch:Everyman]
+You asked something folk don't ask. That's all.
+Bit nosy, that question. I kept it to myself.
+
+[Why:Explain:NoCause:Arch:Hero]
+Nothing. I carry my own burdens, that's all.
+You've done nothing. I've a weight on my mind.
+
+[Why:Explain:Earlier:Arch:Hero]
+Earlier, you showed me what you are. I took note.
+I saw what you did earlier. I don't let that slide.
+
+[Why:Explain:Punch:Arch:Hero]
+You struck me without honour. That's what.
+You hit me when I wasn't ready. A coward's blow.
+
+[Why:Explain:Fists:Arch:Hero]
+You raised your fists at me. I don't back down, but I remember.
+You challenged me. I won't pretend you didn't.
+
+[Why:Explain:Space:Arch:Hero]
+You pressed in close like a threat. I stood my ground.
+You crowded me. I don't take kindly to that.
+
+[Why:Explain:Peek:Arch:Hero]
+You were ogling. Have some dignity.
+Your eyes strayed. Not the mark of a decent soul.
+
+[Why:Explain:Bust:Arch:Hero]
+I caught you staring. Own it.
+You were caught looking. Face it like an adult.
+
+[Why:Explain:Penalty:Arch:Hero]
+You owed a price. Debts are paid. That's honour.
+The fee was fair. You paid what you owed.
+
+[Why:Explain:Dismiss:Arch:Hero]
+You wouldn't let it rest. I've better battles to fight.
+You pushed and pushed. I ended it.
+
+[Why:Explain:Silent:Arch:Hero]
+You shamed yourself. I'd rather say nothing.
+After what you did, silence was the kinder answer.
+
+[Why:Explain:Hit:Arch:Hero]
+I struck you because you deserved it. I'd do it again.
+You gave me no choice. I stand by it.
+
+[Why:Explain:Refused:Arch:Hero]
+You haven't earned my time.
+I don't know your deeds. Until I do, nothing.
+
+[Why:Explain:Deflect:Arch:Hero]
+You asked what isn't yours to ask.
+Some questions are a step too far. That was one.
+
+[Why:Explain:NoCause:Arch:Caregiver]
+Nothing, dear. I'm just tired from looking after everyone.
+You've done nothing wrong. Don't fret.
+
+[Why:Explain:Earlier:Arch:Caregiver]
+I'd hoped you'd be sorry about earlier on your own.
+Earlier, love. It hurt more than I let on.
+
+[Why:Explain:Punch:Arch:Caregiver]
+You hit me. Me, of all people.
+You struck someone who only ever meant you well.
+
+[Why:Explain:Fists:Arch:Caregiver]
+You raised your fists at me. Whatever is troubling you?
+You were ready to fight me. That isn't like a good person.
+
+[Why:Explain:Space:Arch:Caregiver]
+You were very close, dear. A bit too close.
+You crowded in. I like a little room, you see.
+
+[Why:Explain:Peek:Arch:Caregiver]
+Your eyes were wandering, dear. I noticed.
+You were staring. I thought you were better than that.
+
+[Why:Explain:Bust:Arch:Caregiver]
+I caught you looking, love. Don't think I didn't.
+I saw you staring. Shame on you.
+
+[Why:Explain:Penalty:Arch:Caregiver]
+There was coin to pay. I'm sorry, it had to be.
+You owed it, dear. I don't like it either.
+
+[Why:Explain:Dismiss:Arch:Caregiver]
+I have so much patience, love. You used it all.
+You kept pushing. Even I have limits.
+
+[Why:Explain:Silent:Arch:Caregiver]
+You hurt me. I needed a moment.
+I went quiet because I was upset. I'm only mortal.
+
+[Why:Explain:Hit:Arch:Caregiver]
+I hit you to stop you. I hated doing it.
+Sometimes care means a firm hand. You needed one.
+
+[Why:Explain:Refused:Arch:Caregiver]
+I've too many to look after. I can't take on another.
+Not today, dear. I've nothing left to give.
+
+[Why:Explain:Deflect:Arch:Caregiver]
+You asked about things I keep to myself, dear.
+That question touched a sore spot. That's all.
+
+[Why:Explain:NoCause:Arch:Explorer]
+Nothing. My head's somewhere far off today.
+Not you. I'm restless, that's all.
+
+[Why:Explain:Earlier:Arch:Explorer]
+Earlier. I don't forget a thing, roads or faces.
+What happened earlier stuck with me. Odd, isn't it?
+
+[Why:Explain:Punch:Arch:Explorer]
+You hit me. Of all the things I've seen, that was new.
+You struck me. Out of nowhere.
+
+[Why:Explain:Fists:Arch:Explorer]
+You came at me with your fists up. Wild.
+You looked ready to brawl. I'd rather be somewhere else.
+
+[Why:Explain:Space:Arch:Explorer]
+You hemmed me in. I need open air.
+You were right up close. I like room to move.
+
+[Why:Explain:Peek:Arch:Explorer]
+You were staring. I'm not a landmark.
+Your eyes went roaming. I noticed.
+
+[Why:Explain:Bust:Arch:Explorer]
+I caught you looking. Not your best discovery.
+You got caught staring. Lesson learned, I hope.
+
+[Why:Explain:Penalty:Arch:Explorer]
+There was a toll. Every road has one.
+Coin owed. That's the price of the trip.
+
+[Why:Explain:Dismiss:Arch:Explorer]
+You wouldn't let me go. I hate being held.
+You kept me there too long. I had to break off.
+
+[Why:Explain:Silent:Arch:Explorer]
+You upset me. I went somewhere else in my head.
+I'd rather say nothing than keep that going.
+
+[Why:Explain:Hit:Arch:Explorer]
+You cornered me. I hit my way out.
+I hit you because you wouldn't give me room.
+
+[Why:Explain:Refused:Arch:Explorer]
+My mind's on the road. Not on you.
+I don't know you, and I'm not in the mood to.
+
+[Why:Explain:Deflect:Arch:Explorer]
+You asked about my past. I've left that behind.
+Where I've been is my business. That's all.
+
+[Why:Explain:NoCause:Arch:Outlaw]
+Nothing. The world just grates on me.
+Not you. Everything else, maybe.
+
+[Why:Explain:Earlier:Arch:Outlaw]
+Earlier. I keep a tally. You're on it.
+You know what you did earlier. I don't forgive easy.
+
+[Why:Explain:Punch:Arch:Outlaw]
+You hit me. Bold. Stupid, but bold.
+You threw a punch. I remember who does that.
+
+[Why:Explain:Fists:Arch:Outlaw]
+You put your fists up at me. Big mistake.
+You wanted a fight. I noticed.
+
+[Why:Explain:Space:Arch:Outlaw]
+You got in my face. Nobody does that.
+You came too close. I don't like being boxed in.
+
+[Why:Explain:Peek:Arch:Outlaw]
+You were staring. Pay for a look next time.
+Your eyes wandered. You think I'm blind?
+
+[Why:Explain:Bust:Arch:Outlaw]
+Caught you looking. Sloppy.
+You got caught staring. Amateur.
+
+[Why:Explain:Penalty:Arch:Outlaw]
+You owed coin. I collect.
+Debt. Nobody walks off without paying me.
+
+[Why:Explain:Dismiss:Arch:Outlaw]
+You kept pushing. I don't take that.
+You got on my nerves. Simple as that.
+
+[Why:Explain:Silent:Arch:Outlaw]
+You crossed me. I'm done talking.
+You know why. I'm not spelling it out.
+
+[Why:Explain:Hit:Arch:Outlaw]
+You had it coming. That's how it works out here.
+I hit you because you asked for it.
+
+[Why:Explain:Refused:Arch:Outlaw]
+I don't talk to people I don't trust. That's you.
+You look like trouble. The wrong sort.
+
+[Why:Explain:Deflect:Arch:Outlaw]
+You were digging. I don't like diggers.
+You asked too much. People who ask too much get hurt.
+
+[Why:Explain:NoCause:Arch:Lover]
+Nothing, sweet. My heart's just heavy today.
+You? Never. I'm only feeling a little blue.
+
+[Why:Explain:Earlier:Arch:Lover]
+Earlier, you broke a little of my heart.
+I thought better of you before earlier.
+
+[Why:Explain:Punch:Arch:Lover]
+You struck me. I'd hoped for a kinder touch.
+You hit me. That's not how I like to be handled.
+
+[Why:Explain:Fists:Arch:Lover]
+You raised your fists to me. How unromantic.
+Fists, at me? I expected something warmer.
+
+[Why:Explain:Space:Arch:Lover]
+You came close without asking. Ask first, darling.
+You crowded me. Closeness has to be invited.
+
+[Why:Explain:Peek:Arch:Lover]
+You were staring. At least be charming about it.
+Your eyes wandered. I don't mind looks, just not rude ones.
+
+[Why:Explain:Bust:Arch:Lover]
+I caught you looking. Clumsy, darling.
+Caught you staring. Subtlety is an art.
+
+[Why:Explain:Penalty:Arch:Lover]
+There was coin owed. Even love has its price.
+A fee, sweet. Nothing personal.
+
+[Why:Explain:Dismiss:Arch:Lover]
+You smothered me. I need air to feel anything.
+You kept pressing. It killed the mood.
+
+[Why:Explain:Silent:Arch:Lover]
+You hurt me. A sulk is all I had left.
+You wounded me. I went quiet to heal.
+
+[Why:Explain:Hit:Arch:Lover]
+I hit you because you hurt me first.
+You crossed me. Passion cuts both ways.
+
+[Why:Explain:Refused:Arch:Lover]
+You don't move me. Not yet.
+There's no spark here. That's all.
+
+[Why:Explain:Deflect:Arch:Lover]
+You asked about my heart. That's not freely given.
+Too intimate, darling. You haven't earned that.
+
+[Why:Explain:NoCause:Arch:Creator]
+Nothing. I'm stuck on an idea, that's all.
+Not you. My mind's in a knot today.
+
+[Why:Explain:Earlier:Arch:Creator]
+Earlier. It soured my mood for the whole day.
+What you did earlier broke my train of thought. It's still broken.
+
+[Why:Explain:Punch:Arch:Creator]
+You hit me. These hands are how I live.
+You struck me. I still can't think straight.
+
+[Why:Explain:Fists:Arch:Creator]
+You raised your fists. I make things. I don't break them.
+You looked ready to smash something. Me, apparently.
+
+[Why:Explain:Space:Arch:Creator]
+You stood over me. Nobody can think like that.
+You crowded me. I need room to think.
+
+[Why:Explain:Peek:Arch:Creator]
+You were staring like I was a piece on display.
+Your eyes were all over me. I'm no statue.
+
+[Why:Explain:Bust:Arch:Creator]
+I caught you staring. Studying the form, were you?
+You got caught looking. Not much of an admirer.
+
+[Why:Explain:Penalty:Arch:Creator]
+Coin was owed. Nothing comes from nothing.
+You owed a fee. Things have a cost.
+
+[Why:Explain:Dismiss:Arch:Creator]
+You broke my focus once too often.
+You kept interrupting. I had to stop it.
+
+[Why:Explain:Silent:Arch:Creator]
+You upset me. Words wouldn't come out right.
+I went quiet. Better than saying something ugly.
+
+[Why:Explain:Hit:Arch:Creator]
+You pushed me to it. I'm not proud of it.
+You wouldn't stop. I lost my temper.
+
+[Why:Explain:Refused:Arch:Creator]
+My head's full. There's no room for you right now.
+I don't know you, and I've too much on my mind.
+
+[Why:Explain:Deflect:Arch:Creator]
+You asked about what I'm working on. That's not shared.
+Some things aren't ready to be seen. Or asked about.
+
+[Why:Explain:NoCause:Arch:Jester]
+Nothing! I just woke up on the wrong side of the world.
+You? No. The gods are telling bad jokes today, that's all.
+
+[Why:Explain:Earlier:Arch:Jester]
+Earlier. Funny thing is, it wasn't funny.
+Earlier. Even I couldn't laugh that one off.
+
+[Why:Explain:Punch:Arch:Jester]
+You hit me. Good joke. I'm not laughing.
+You punched me. The punchline, I suppose.
+
+[Why:Explain:Fists:Arch:Jester]
+You squared up to me. Very theatrical.
+Fists up! Thought I was in a farce for a moment.
+
+[Why:Explain:Space:Arch:Jester]
+You were close enough to share a shirt.
+You crowded me. I prefer an audience at a distance.
+
+[Why:Explain:Peek:Arch:Jester]
+You were staring. Should I charge admission?
+Your eyes wandered. They're not that sneaky.
+
+[Why:Explain:Bust:Arch:Jester]
+Caught you looking. Bad timing. Very bad timing.
+You got caught. The worst kind of comedy.
+
+[Why:Explain:Penalty:Arch:Jester]
+Coin, friend. Jokes are free. That wasn't.
+You owed money. Not a joke, sadly.
+
+[Why:Explain:Dismiss:Arch:Jester]
+You kept going. Even a fool knows when the act's over.
+You overstayed the bit. I closed the curtain.
+
+[Why:Explain:Silent:Arch:Jester]
+You upset me. Even I ran out of words.
+I went quiet. Rare, I know. That's how bad it was.
+
+[Why:Explain:Hit:Arch:Jester]
+I hit you. Slapstick, but you earned it.
+You asked for it. I delivered.
+
+[Why:Explain:Refused:Arch:Jester]
+I'm not doing a show for strangers today.
+You don't amuse me. Not yet anyway.
+
+[Why:Explain:Deflect:Arch:Jester]
+You asked something serious. I don't do serious.
+Too nosy. Even for my taste.
+
+[Why:Explain:NoCause:Arch:Sage]
+Nothing. My thoughts are elsewhere.
+You've done nothing. A mood is not always a message.
+
+[Why:Explain:Earlier:Arch:Sage]
+Earlier. Actions have consequences. This is one.
+I remember what happened earlier. Memory is long.
+
+[Why:Explain:Punch:Arch:Sage]
+You struck me. Violence is the last refuge of a weak argument.
+You hit me. That ended any reasoned discussion.
+
+[Why:Explain:Fists:Arch:Sage]
+You raised your fists. Hardly a sign of reason.
+You meant to fight. I noted it.
+
+[Why:Explain:Space:Arch:Sage]
+You stood too close. Proximity is not intimacy.
+You crowded me. A courtesy was forgotten.
+
+[Why:Explain:Peek:Arch:Sage]
+You were staring. Observation should be discreet.
+Your gaze wandered. It was observed.
+
+[Why:Explain:Bust:Arch:Sage]
+You were caught looking. Cause, effect.
+I caught you staring. Simple enough.
+
+[Why:Explain:Penalty:Arch:Sage]
+A debt was owed. It is settled or it isn't.
+Coin was due. That is all there is to it.
+
+[Why:Explain:Dismiss:Arch:Sage]
+You persisted past reason.
+You would not yield. I ended the discussion.
+
+[Why:Explain:Silent:Arch:Sage]
+You upset me. Silence was wiser than speech.
+I chose silence. It seemed the better answer.
+
+[Why:Explain:Hit:Arch:Sage]
+I struck you. Regrettable, but you gave cause.
+You provoked me. I am not proud of it.
+
+[Why:Explain:Refused:Arch:Sage]
+I have no reason to speak with you. Yet.
+You haven't given me a reason to talk.
+
+[Why:Explain:Deflect:Arch:Sage]
+You asked what is not yours to know.
+Knowledge is given, not taken. You tried to take.
+
+[Why:Explain:NoCause:Arch:Magician]
+Nothing. The currents are strange today.
+Not you. Something else is off. I can feel it.
+
+[Why:Explain:Earlier:Arch:Magician]
+Earlier. It left a mark. These things linger.
+What you did earlier still clings to you.
+
+[Why:Explain:Punch:Arch:Magician]
+You hit me. Crude, but effective, I suppose.
+You struck me. I'll not forget it.
+
+[Why:Explain:Fists:Arch:Magician]
+You raised your fists. Do you know who you raised them at?
+You squared up to me. Unwise.
+
+[Why:Explain:Space:Arch:Magician]
+You stepped into my space. That's not done.
+You were too close. I like a certain distance.
+
+[Why:Explain:Peek:Arch:Magician]
+You were staring. I felt it.
+Your eyes wandered. Nothing escapes me.
+
+[Why:Explain:Bust:Arch:Magician]
+I caught you looking. Of course I did.
+You thought I wouldn't see you staring?
+
+[Why:Explain:Penalty:Arch:Magician]
+A price was due. There is always a price.
+Coin was owed. Everything has its cost.
+
+[Why:Explain:Dismiss:Arch:Magician]
+You tested my patience. Patience is finite.
+You pushed. I ended it.
+
+[Why:Explain:Silent:Arch:Magician]
+You upset me. Silence has its own power.
+I chose silence. You know why.
+
+[Why:Explain:Hit:Arch:Magician]
+I struck you. Be glad it was only my hand.
+You provoked me. You got off lightly.
+
+[Why:Explain:Refused:Arch:Magician]
+You aren't ready for a conversation with me.
+Something about you doesn't sit right.
+
+[Why:Explain:Deflect:Arch:Magician]
+You asked about secrets. Secrets stay secret.
+That knowledge isn't for you.
+
+[Why:Explain:NoCause:Arch:Ruler]
+Nothing that concerns you.
+You've done nothing. I have weightier things on my mind.
+
+[Why:Explain:Earlier:Arch:Ruler]
+Earlier. I don't overlook insolence.
+I recall earlier. So should you.
+
+[Why:Explain:Punch:Arch:Ruler]
+You struck me. Do you have any notion who I am?
+You laid hands on me. That's not forgotten.
+
+[Why:Explain:Fists:Arch:Ruler]
+You raised your fists at me. Remarkable gall.
+You threatened me. I took note.
+
+[Why:Explain:Space:Arch:Ruler]
+You came too close. One keeps a distance.
+You crowded me. Mind your place.
+
+[Why:Explain:Peek:Arch:Ruler]
+You were staring. Insolent.
+Your eyes wandered. Know your station.
+
+[Why:Explain:Bust:Arch:Ruler]
+I caught you staring. Did you think I wouldn't?
+You were caught. That's an end to it.
+
+[Why:Explain:Penalty:Arch:Ruler]
+You owed. I collect what is owed.
+A fee was due. Order must be kept.
+
+[Why:Explain:Dismiss:Arch:Ruler]
+You wasted my time. I don't allow that.
+You overstepped. I ended the audience.
+
+[Why:Explain:Silent:Arch:Ruler]
+You displeased me. I owe you no words.
+I chose not to speak. That's my right.
+
+[Why:Explain:Hit:Arch:Ruler]
+I struck you to remind you of your place.
+You forgot yourself. I corrected you.
+
+[Why:Explain:Refused:Arch:Ruler]
+You haven't been granted an audience.
+I don't speak with just anyone.
+
+[Why:Explain:Deflect:Arch:Ruler]
+You asked above your station.
+My affairs aren't yours to question.
+
+[Why:Explain:NoCause:Race:Argonian]
+Nothing. My scales itch with the weather, that is all.
+
+[Why:Explain:Earlier:Race:Argonian]
+Earlier. I remember. The marsh teaches you to remember.
+
+[Why:Explain:Punch:Race:Argonian]
+You struck me. I do not forget a blow.
+
+[Why:Explain:Fists:Race:Argonian]
+You raised your fists. In the marsh, that means a fight to the end.
+
+[Why:Explain:Space:Race:Argonian]
+You came close like a hunter. I do not like being hunted.
+
+[Why:Explain:Peek:Race:Argonian]
+You stared at my scales like a curiosity. I am not one.
+
+[Why:Explain:Bust:Race:Argonian]
+I caught you looking. Our eyes are quick.
+
+[Why:Explain:Penalty:Race:Argonian]
+You owed coin. I have paid enough debts myself to know.
+
+[Why:Explain:Dismiss:Race:Argonian]
+You would not stop. Even the river runs out of patience.
+
+[Why:Explain:Silent:Race:Argonian]
+You hurt me. I sank into silence, as we do.
+
+[Why:Explain:Hit:Race:Argonian]
+I struck you because you pressed me. A cornered thing bites.
+
+[Why:Explain:Refused:Race:Argonian]
+Your kind has given me little reason to talk.
+
+[Why:Explain:Deflect:Race:Argonian]
+You asked about the marsh and my hatching. That is mine.
+
+[Why:Explain:NoCause:Race:Breton]
+Nothing, really. My mood is my own affair.
+
+[Why:Explain:Earlier:Race:Breton]
+Earlier. I'm not one to let a slight pass unnoted.
+
+[Why:Explain:Punch:Race:Breton]
+You struck me. In High Rock that would mean a duel.
+
+[Why:Explain:Fists:Race:Breton]
+You raised your fists. Hardly civil.
+
+[Why:Explain:Space:Race:Breton]
+You stood too close. We keep a proper distance here.
+
+[Why:Explain:Peek:Race:Breton]
+You were staring. Manners, please.
+
+[Why:Explain:Bust:Race:Breton]
+I caught you looking. How very common.
+
+[Why:Explain:Penalty:Race:Breton]
+There was coin owed. Accounts must balance.
+
+[Why:Explain:Dismiss:Race:Breton]
+You were tiresome. I ended it.
+
+[Why:Explain:Silent:Race:Breton]
+You upset me. I'd rather keep my composure than speak.
+
+[Why:Explain:Hit:Race:Breton]
+I struck you. You were insufferable.
+
+[Why:Explain:Refused:Race:Breton]
+We haven't been introduced. That matters to some of us.
+
+[Why:Explain:Deflect:Race:Breton]
+You asked about my family. One doesn't, here.
+
+[Why:Explain:NoCause:Race:DarkElf]
+Nothing. Ash on the wind, that's all.
+
+[Why:Explain:Earlier:Race:DarkElf]
+Earlier, outlander. My people don't forget.
+
+[Why:Explain:Punch:Race:DarkElf]
+You struck me, s'wit. My house remembers such things.
+
+[Why:Explain:Fists:Race:DarkElf]
+You raised your fists at a Dunmer. Unwise.
+
+[Why:Explain:Space:Race:DarkElf]
+You crowded me, outlander. Keep your distance.
+
+[Why:Explain:Peek:Race:DarkElf]
+You stared. Have you never seen a Dunmer before?
+
+[Why:Explain:Bust:Race:DarkElf]
+I caught you looking. Do you think we are blind?
+
+[Why:Explain:Penalty:Race:DarkElf]
+You owed. Debts are sacred to my people.
+
+[Why:Explain:Dismiss:Race:DarkElf]
+You tried my patience. It is not boundless.
+
+[Why:Explain:Silent:Race:DarkElf]
+You insulted me. I give no words to those who do.
+
+[Why:Explain:Hit:Race:DarkElf]
+I struck you because you shamed me. Simple.
+
+[Why:Explain:Refused:Race:DarkElf]
+You're an outlander. That's reason enough.
+
+[Why:Explain:Deflect:Race:DarkElf]
+You asked about my house. That is not your business, outlander.
+
+[Why:Explain:NoCause:Race:HighElf]
+Nothing that a lesser mind would grasp.
+
+[Why:Explain:Earlier:Race:HighElf]
+Earlier. I don't expect you to understand, but I remember.
+
+[Why:Explain:Punch:Race:HighElf]
+You struck me. Barbaric, even for your kind.
+
+[Why:Explain:Fists:Race:HighElf]
+You raised your fists. How very primitive.
+
+[Why:Explain:Space:Race:HighElf]
+You came too near. Mind the distance between us.
+
+[Why:Explain:Peek:Race:HighElf]
+You stared. I understand. Few have seen true refinement.
+
+[Why:Explain:Bust:Race:HighElf]
+I caught you staring. Hardly surprising.
+
+[Why:Explain:Penalty:Race:HighElf]
+There was a debt. Even you can follow that.
+
+[Why:Explain:Dismiss:Race:HighElf]
+You tired me. Your kind does, quickly.
+
+[Why:Explain:Silent:Race:HighElf]
+You offended me. I don't waste words on offence.
+
+[Why:Explain:Hit:Race:HighElf]
+I struck you to correct you. Someone had to.
+
+[Why:Explain:Refused:Race:HighElf]
+I don't converse with just anyone.
+
+[Why:Explain:Deflect:Race:HighElf]
+My lineage is not for idle questions.
+
+[Why:Explain:NoCause:Race:Khajiit]
+Nothing. This one is only in a strange mood.
+
+[Why:Explain:Earlier:Race:Khajiit]
+Earlier. Khajiit has a long memory, friend.
+
+[Why:Explain:Punch:Race:Khajiit]
+You struck this one. Khajiit does not forget.
+
+[Why:Explain:Fists:Race:Khajiit]
+You raised your fists at this one. Very foolish.
+
+[Why:Explain:Space:Race:Khajiit]
+You came too close to this one. Whiskers notice such things.
+
+[Why:Explain:Peek:Race:Khajiit]
+You stared at this one. Khajiit noticed.
+
+[Why:Explain:Bust:Race:Khajiit]
+This one caught you looking. Khajiit sees much.
+
+[Why:Explain:Penalty:Race:Khajiit]
+Coin was owed to this one. Khajiit always counts.
+
+[Why:Explain:Dismiss:Race:Khajiit]
+You would not stop. This one ran out of patience.
+
+[Why:Explain:Silent:Race:Khajiit]
+You hurt this one. So this one was quiet.
+
+[Why:Explain:Hit:Race:Khajiit]
+This one struck you because you deserved it.
+
+[Why:Explain:Refused:Race:Khajiit]
+This one does not know you. That is all.
+
+[Why:Explain:Deflect:Race:Khajiit]
+You asked about this one's past. That is for this one alone.
+
+[Why:Explain:NoCause:Race:Nord]
+Nothing. Just a foul mood. Pass it on the wind.
+
+[Why:Explain:Earlier:Race:Nord]
+Earlier. A Nord doesn't forget an insult.
+
+[Why:Explain:Punch:Race:Nord]
+You hit me. Next time, be ready for one back.
+
+[Why:Explain:Fists:Race:Nord]
+You put your fists up. I'll remember that.
+
+[Why:Explain:Space:Race:Nord]
+You were in my face. Step back next time.
+
+[Why:Explain:Peek:Race:Nord]
+You were staring. Be honest about it, at least.
+
+[Why:Explain:Bust:Race:Nord]
+I caught you looking. Ha. You're no sneak.
+
+[Why:Explain:Penalty:Race:Nord]
+You owed coin. A Nord pays debts. So do you.
+
+[Why:Explain:Dismiss:Race:Nord]
+You kept at it. I had enough.
+
+[Why:Explain:Silent:Race:Nord]
+You made me angry. I kept my mouth shut before I said worse.
+
+[Why:Explain:Hit:Race:Nord]
+I hit you because you had it coming. That's all.
+
+[Why:Explain:Refused:Race:Nord]
+I don't know you. Earn a word first.
+
+[Why:Explain:Deflect:Race:Nord]
+You asked too much. Some things aren't yours.
+
+[Why:Explain:NoCause:Race:Orc]
+Nothing. Just a bad day.
+
+[Why:Explain:Earlier:Race:Orc]
+Earlier. Orcs don't forget a slight.
+
+[Why:Explain:Punch:Race:Orc]
+You struck an Orc. Brave. Stupid.
+
+[Why:Explain:Fists:Race:Orc]
+You raised your fists at me. I nearly took you up on it.
+
+[Why:Explain:Space:Race:Orc]
+You came close. Too close. Watch that.
+
+[Why:Explain:Peek:Race:Orc]
+You stared. Never seen an Orc, outsider?
+
+[Why:Explain:Bust:Race:Orc]
+I caught you looking. Not hard.
+
+[Why:Explain:Penalty:Race:Orc]
+You owed. Blood or gold. Gold was kinder.
+
+[Why:Explain:Dismiss:Race:Orc]
+You wouldn't quit. I quit for you.
+
+[Why:Explain:Silent:Race:Orc]
+You made me angry. Silence kept you in one piece.
+
+[Why:Explain:Hit:Race:Orc]
+I hit you. You'd have done the same.
+
+[Why:Explain:Refused:Race:Orc]
+Your sort and mine don't talk.
+
+[Why:Explain:Deflect:Race:Orc]
+You asked about my stronghold. That's not for outsiders.
+
+[Why:Explain:NoCause:Race:Redguard]
+Nothing. My mood is my own.
+
+[Why:Explain:Earlier:Race:Redguard]
+Earlier. I don't forget, and I rarely forgive.
+
+[Why:Explain:Punch:Race:Redguard]
+You struck me without honour. A warrior notices.
+
+[Why:Explain:Fists:Race:Redguard]
+You raised your fists. Do you know whose blood I carry?
+
+[Why:Explain:Space:Race:Redguard]
+You stepped too close. Mind the reach.
+
+[Why:Explain:Peek:Race:Redguard]
+You were staring. Look someone in the eye instead.
+
+[Why:Explain:Bust:Race:Redguard]
+I caught you looking. Your eyes gave you away.
+
+[Why:Explain:Penalty:Race:Redguard]
+You owed. Debts are honoured where I'm from.
+
+[Why:Explain:Dismiss:Race:Redguard]
+You pressed too far. I ended it.
+
+[Why:Explain:Silent:Race:Redguard]
+You insulted me. I give nothing more.
+
+[Why:Explain:Hit:Race:Redguard]
+I struck you. Honour demanded it.
+
+[Why:Explain:Refused:Race:Redguard]
+I don't know you, and you haven't earned that.
+
+[Why:Explain:Deflect:Race:Redguard]
+You asked about my family. That's sacred.
+
+[Why:Explain:NoCause:Race:WoodElf]
+Nothing. The trees are quiet today, that's all.
+
+[Why:Explain:Earlier:Race:WoodElf]
+Earlier. I don't forget, outsider.
+
+[Why:Explain:Punch:Race:WoodElf]
+You struck me. The Green remembers such things.
+
+[Why:Explain:Fists:Race:WoodElf]
+You raised your fists. I nearly ran.
+
+[Why:Explain:Space:Race:WoodElf]
+You came too close. I like room to move.
+
+[Why:Explain:Peek:Race:WoodElf]
+You were staring. Have you never seen a Bosmer up close?
+
+[Why:Explain:Bust:Race:WoodElf]
+I caught you looking. Hunter's eyes.
+
+[Why:Explain:Penalty:Race:WoodElf]
+You owed coin. That's fair.
+
+[Why:Explain:Dismiss:Race:WoodElf]
+You wouldn't stop. I stopped it.
+
+[Why:Explain:Silent:Race:WoodElf]
+You hurt me. I went quiet, like the forest.
+
+[Why:Explain:Hit:Race:WoodElf]
+I struck you. You cornered me.
+
+[Why:Explain:Refused:Race:WoodElf]
+I don't know you. Strangers make me wary.
+
+[Why:Explain:Deflect:Race:WoodElf]
+You asked about Valenwood. That's mine to share.
+
+[Why:Explain:NoCause:Social:Commoners]
+Nothing. Just tired from the day.
+
+[Why:Explain:Earlier:Social:Commoners]
+Earlier. Folk like me don't forget easy.
+
+[Why:Explain:Punch:Social:Commoners]
+You hit me. Like I'm nobody.
+
+[Why:Explain:Fists:Social:Commoners]
+You raised your fists at a working person. Shameful.
+
+[Why:Explain:Space:Social:Commoners]
+You were right on top of me. Give a body room.
+
+[Why:Explain:Peek:Social:Commoners]
+You were gawking. I noticed.
+
+[Why:Explain:Bust:Social:Commoners]
+Caught you staring. Not much gets past me.
+
+[Why:Explain:Penalty:Social:Commoners]
+You owed coin. I need every bit of it.
+
+[Why:Explain:Dismiss:Social:Commoners]
+You wouldn't leave off. I've enough troubles.
+
+[Why:Explain:Silent:Social:Commoners]
+You upset me. So I said nothing.
+
+[Why:Explain:Hit:Social:Commoners]
+You had it coming. Even folk like me have limits.
+
+[Why:Explain:Refused:Social:Commoners]
+I don't talk to strangers much.
+
+[Why:Explain:Deflect:Social:Commoners]
+You asked about my business. It's mine.
+
+[Why:Explain:NoCause:Social:Merchants]
+Nothing. Trade's slow, that's all.
+
+[Why:Explain:Earlier:Social:Merchants]
+Earlier. I keep books on more than coin.
+
+[Why:Explain:Punch:Social:Merchants]
+You struck me. Bad for business, that.
+
+[Why:Explain:Fists:Social:Merchants]
+You raised your fists. I deal with words, not fights.
+
+[Why:Explain:Space:Social:Merchants]
+You crowded me. A trader needs room to breathe.
+
+[Why:Explain:Peek:Social:Merchants]
+You were staring. I'm not the merchandise.
+
+[Why:Explain:Bust:Social:Merchants]
+I caught you looking. Hard to miss.
+
+[Why:Explain:Penalty:Social:Merchants]
+You owed coin. Ledgers don't lie.
+
+[Why:Explain:Dismiss:Social:Merchants]
+You wasted my time. Time is coin.
+
+[Why:Explain:Silent:Social:Merchants]
+You upset me. Silence costs nothing.
+
+[Why:Explain:Hit:Social:Merchants]
+I hit you. Protecting what's mine.
+
+[Why:Explain:Refused:Social:Merchants]
+You're not a customer. Not yet, anyway.
+
+[Why:Explain:Deflect:Social:Merchants]
+You asked about my dealings. Trade secrets.
+
+[Why:Explain:NoCause:Social:Nobility]
+Nothing you would understand.
+
+[Why:Explain:Earlier:Social:Nobility]
+Earlier. Such things are not forgotten in my circles.
+
+[Why:Explain:Punch:Social:Nobility]
+You struck me. Do you know my family?
+
+[Why:Explain:Fists:Social:Nobility]
+You raised your fists at me. Have you lost your senses?
+
+[Why:Explain:Space:Social:Nobility]
+You came too close. A commoner keeps their distance.
+
+[Why:Explain:Peek:Social:Nobility]
+You stared. How vulgar.
+
+[Why:Explain:Bust:Social:Nobility]
+I caught you looking. Utterly tasteless.
+
+[Why:Explain:Penalty:Social:Nobility]
+There was a debt. It was settled, as is proper.
+
+[Why:Explain:Dismiss:Social:Nobility]
+You were tedious. I dismissed you.
+
+[Why:Explain:Silent:Social:Nobility]
+You offended me. I owe you nothing, words least of all.
+
+[Why:Explain:Hit:Social:Nobility]
+I struck you. You forgot your place.
+
+[Why:Explain:Refused:Social:Nobility]
+One doesn't speak to just anyone.
+
+[Why:Explain:Deflect:Social:Nobility]
+My house's affairs are not your concern.
+
+[Why:Explain:NoCause:Social:Scholars]
+Nothing. My mind is buried in a problem.
+
+[Why:Explain:Earlier:Social:Scholars]
+Earlier. My memory is quite precise.
+
+[Why:Explain:Punch:Social:Scholars]
+You struck me. Brute force over reason.
+
+[Why:Explain:Fists:Social:Scholars]
+You raised your fists. The argument of the ignorant.
+
+[Why:Explain:Space:Social:Scholars]
+You crowded me. I can't think with someone looming.
+
+[Why:Explain:Peek:Social:Scholars]
+You were staring. I noticed, as I notice most things.
+
+[Why:Explain:Bust:Social:Scholars]
+I caught you looking. An elementary observation.
+
+[Why:Explain:Penalty:Social:Scholars]
+A fee was due. It is recorded.
+
+[Why:Explain:Dismiss:Social:Scholars]
+You interrupted me too many times.
+
+[Why:Explain:Silent:Social:Scholars]
+You upset me. I chose silence over a poor argument.
+
+[Why:Explain:Hit:Social:Scholars]
+I struck you. Not my finest reasoning.
+
+[Why:Explain:Refused:Social:Scholars]
+My studies take precedence over strangers.
+
+[Why:Explain:Deflect:Social:Scholars]
+You asked about my research. It's not yet ready to share.
+
+[Why:Explain:NoCause:Social:Underworld]
+Nothing. Keep your nose out.
+
+[Why:Explain:Earlier:Social:Underworld]
+Earlier. People like me keep track.
+
+[Why:Explain:Punch:Social:Underworld]
+You hit me. That gets around.
+
+[Why:Explain:Fists:Social:Underworld]
+You squared up. I know people who'd take that badly.
+
+[Why:Explain:Space:Social:Underworld]
+You got in close. Hands where I can see them next time.
+
+[Why:Explain:Peek:Social:Underworld]
+You were staring. Eyes like that get noticed.
+
+[Why:Explain:Bust:Social:Underworld]
+Caught you looking. Sloppy work.
+
+[Why:Explain:Penalty:Social:Underworld]
+You owed. Debts get paid, one way or another.
+
+[Why:Explain:Dismiss:Social:Underworld]
+You were bothering me. That's dangerous.
+
+[Why:Explain:Silent:Social:Underworld]
+You crossed me. Silence is the polite option.
+
+[Why:Explain:Hit:Social:Underworld]
+I hit you. A reminder.
+
+[Why:Explain:Refused:Social:Underworld]
+I don't talk to faces I don't know.
+
+[Why:Explain:Deflect:Social:Underworld]
+You asked too many questions. People who do that disappear.
+
+[Why:Explain:NoCause:FightersGuild]
+Nothing. Sore from training, that's all.
+
+[Why:Explain:Earlier:FightersGuild]
+Earlier. A fighter remembers every slight.
+
+[Why:Explain:Punch:FightersGuild]
+You hit me. Without even a proper bout.
+
+[Why:Explain:Fists:FightersGuild]
+You squared up to a guild fighter. Bold.
+
+[Why:Explain:Space:FightersGuild]
+You stepped inside my guard. Bad habit.
+
+[Why:Explain:Peek:FightersGuild]
+You were staring. Sizing me up, or something else?
+
+[Why:Explain:Bust:FightersGuild]
+I caught you looking. Watch your eyes in a fight too.
+
+[Why:Explain:Penalty:FightersGuild]
+You owed coin. Guild work isn't free.
+
+[Why:Explain:Dismiss:FightersGuild]
+You kept pushing. I end fights. That one too.
+
+[Why:Explain:Silent:FightersGuild]
+You made me angry. Better quiet than swinging.
+
+[Why:Explain:Hit:FightersGuild]
+I hit you. You'd have had worse in the ring.
+
+[Why:Explain:Refused:FightersGuild]
+You're no guild member. No time for you.
+
+[Why:Explain:Deflect:FightersGuild]
+You asked about guild contracts. Not for outsiders.
+
+[Why:Explain:NoCause:MagesGuild]
+Nothing. A spell went wrong this morning.
+
+[Why:Explain:Earlier:MagesGuild]
+Earlier. A mage forgets nothing important.
+
+[Why:Explain:Punch:MagesGuild]
+You struck me. Physical violence. How quaint.
+
+[Why:Explain:Fists:MagesGuild]
+You raised your fists at a mage. Ill-advised.
+
+[Why:Explain:Space:MagesGuild]
+You came too close. I need room to cast.
+
+[Why:Explain:Peek:MagesGuild]
+You were staring. Studying something, were you?
+
+[Why:Explain:Bust:MagesGuild]
+I caught you looking. Detect Life works on rudeness too.
+
+[Why:Explain:Penalty:MagesGuild]
+There was a fee. The Guild charges for everything.
+
+[Why:Explain:Dismiss:MagesGuild]
+You disrupted my concentration too often.
+
+[Why:Explain:Silent:MagesGuild]
+You upset me. Silence is a discipline.
+
+[Why:Explain:Hit:MagesGuild]
+I struck you. Be grateful it wasn't a spell.
+
+[Why:Explain:Refused:MagesGuild]
+You're not a guild member. Come back when you are.
+
+[Why:Explain:Deflect:MagesGuild]
+You asked about my research. Guild secrets.
+
+[Why:Explain:NoCause:HolyOrder]
+Nothing. My prayers weigh heavy today.
+
+[Why:Explain:Earlier:HolyOrder]
+Earlier. The gods see all. So do I.
+
+[Why:Explain:Punch:HolyOrder]
+You struck a servant of the gods.
+
+[Why:Explain:Fists:HolyOrder]
+You raised your fists at a holy servant. Shameful.
+
+[Why:Explain:Space:HolyOrder]
+You crowded me. Even the faithful need space.
+
+[Why:Explain:Peek:HolyOrder]
+You were staring. Lustful eyes are a sin.
+
+[Why:Explain:Bust:HolyOrder]
+I caught you looking. The gods saw it too.
+
+[Why:Explain:Penalty:HolyOrder]
+There was a tithe owed. Duty is duty.
+
+[Why:Explain:Dismiss:HolyOrder]
+You tried my patience. Even devotion has limits.
+
+[Why:Explain:Silent:HolyOrder]
+You upset me. I prayed instead of speaking.
+
+[Why:Explain:Hit:HolyOrder]
+I struck you. Penance can wait.
+
+[Why:Explain:Refused:HolyOrder]
+You're not of the faith. Seek your own temple.
+
+[Why:Explain:Deflect:HolyOrder]
+You asked about sacred matters. Those aren't shared.
+
+[Why:Explain:NoCause:Temple]
+Nothing, child. A long day of prayer.
+
+[Why:Explain:Earlier:Temple]
+Earlier. Forgiveness is mine to give. Not yet, though.
+
+[Why:Explain:Punch:Temple]
+You struck me. Under the eyes of the Divines.
+
+[Why:Explain:Fists:Temple]
+You raised your fists to a priest. Think on that.
+
+[Why:Explain:Space:Temple]
+You came too close. Reverence keeps a distance.
+
+[Why:Explain:Peek:Temple]
+You were staring. Lift your eyes to the gods instead.
+
+[Why:Explain:Bust:Temple]
+I caught you looking. Confession is open to all.
+
+[Why:Explain:Penalty:Temple]
+There was an offering owed. It was given.
+
+[Why:Explain:Dismiss:Temple]
+You tested my patience. I have little left today.
+
+[Why:Explain:Silent:Temple]
+You upset me. I sought quiet to pray.
+
+[Why:Explain:Hit:Temple]
+I struck you. I'll do penance. You should as well.
+
+[Why:Explain:Refused:Temple]
+Come back with an open heart, child.
+
+[Why:Explain:Deflect:Temple]
+You asked about the inner rites. Those aren't spoken of.
+
+[Why:Explain:NoCause:KnightlyOrder]
+Nothing. My oath weighs on me today.
+
+[Why:Explain:Earlier:KnightlyOrder]
+Earlier. A knight does not forget dishonour.
+
+[Why:Explain:Punch:KnightlyOrder]
+You struck a knight of the order. Dishonourable.
+
+[Why:Explain:Fists:KnightlyOrder]
+You raised your fists at a sworn knight. Unwise.
+
+[Why:Explain:Space:KnightlyOrder]
+You came too close. Keep a sword's length.
+
+[Why:Explain:Peek:KnightlyOrder]
+You were staring. Unchivalrous.
+
+[Why:Explain:Bust:KnightlyOrder]
+I caught you looking. Hardly honourable.
+
+[Why:Explain:Penalty:KnightlyOrder]
+There was a fine. The law is the law.
+
+[Why:Explain:Dismiss:KnightlyOrder]
+You tried my patience. A knight knows when to stop.
+
+[Why:Explain:Silent:KnightlyOrder]
+You offended me. My oath kept me silent.
+
+[Why:Explain:Hit:KnightlyOrder]
+I struck you. My honour demanded it.
+
+[Why:Explain:Refused:KnightlyOrder]
+You're no ally of the order.
+
+[Why:Explain:Deflect:KnightlyOrder]
+You asked about order business. That's sworn secret.
+
+[Why:Explain:NoCause:DarkBrotherHood]
+Nothing. Yet.
+
+[Why:Explain:Earlier:DarkBrotherHood]
+Earlier. I keep a list. You know that, don't you?
+
+[Why:Explain:Punch:DarkBrotherHood]
+You struck me. People have died for less.
+
+[Why:Explain:Fists:DarkBrotherHood]
+You raised your fists at me. How very brave.
+
+[Why:Explain:Space:DarkBrotherHood]
+You came close. Close enough for a knife.
+
+[Why:Explain:Peek:DarkBrotherHood]
+You were staring. Some eyes see too much.
+
+[Why:Explain:Bust:DarkBrotherHood]
+I caught you looking. I always catch them.
+
+[Why:Explain:Penalty:DarkBrotherHood]
+You owed. Debts get collected. Always.
+
+[Why:Explain:Dismiss:DarkBrotherHood]
+You annoyed me. Be glad that's all I did.
+
+[Why:Explain:Silent:DarkBrotherHood]
+You crossed me. Silence is a warning.
+
+[Why:Explain:Hit:DarkBrotherHood]
+I hit you. Consider it a mercy.
+
+[Why:Explain:Refused:DarkBrotherHood]
+I don't talk to the living much.
+
+[Why:Explain:Deflect:DarkBrotherHood]
+You asked questions that get people killed.
+
+[Why:Explain:NoCause:Necromancers]
+Nothing. The dead are restless today.
+
+[Why:Explain:Earlier:Necromancers]
+Earlier. The dead remember. So do I.
+
+[Why:Explain:Punch:Necromancers]
+You struck me. Living flesh is so impulsive.
+
+[Why:Explain:Fists:Necromancers]
+You raised your fists at me. Unwise, with what I know.
+
+[Why:Explain:Space:Necromancers]
+You came close. I prefer my company quieter.
+
+[Why:Explain:Peek:Necromancers]
+You were staring. Curious about mortality?
+
+[Why:Explain:Bust:Necromancers]
+I caught you looking. Nothing escapes me.
+
+[Why:Explain:Penalty:Necromancers]
+There was a price. There always is.
+
+[Why:Explain:Dismiss:Necromancers]
+You bored me. I've better company in the crypt.
+
+[Why:Explain:Silent:Necromancers]
+You upset me. Silence is the language of the dead.
+
+[Why:Explain:Hit:Necromancers]
+I struck you. A taste of what waits.
+
+[Why:Explain:Refused:Necromancers]
+The living tire me.
+
+[Why:Explain:Deflect:Necromancers]
+You asked about my studies. Forbidden for good reason.
+
+[Why:Explain:NoCause:Bards]
+Nothing. A sad song stuck in my head.
+
+[Why:Explain:Earlier:Bards]
+Earlier. It'd make a bitter verse.
+
+[Why:Explain:Punch:Bards]
+You struck me. Not the kind of applause I want.
+
+[Why:Explain:Fists:Bards]
+You raised your fists. Very dramatic.
+
+[Why:Explain:Space:Bards]
+You crowded me. Even a bard needs a stage.
+
+[Why:Explain:Peek:Bards]
+You were staring. Do I need to sell tickets?
+
+[Why:Explain:Bust:Bards]
+I caught you looking. Every bard knows an audience.
+
+[Why:Explain:Penalty:Bards]
+There was coin owed. Songs aren't free.
+
+[Why:Explain:Dismiss:Bards]
+You kept going. Every tale needs an ending.
+
+[Why:Explain:Silent:Bards]
+You upset me. Even bards run out of words.
+
+[Why:Explain:Hit:Bards]
+I struck you. A dramatic finale.
+
+[Why:Explain:Refused:Bards]
+I'm not performing for strangers today.
+
+[Why:Explain:Deflect:Bards]
+You asked about my old verses. Some songs aren't sung.
+
+[Why:Explain:NoCause:Witches]
+Nothing. The moons are wrong tonight.
+
+[Why:Explain:Earlier:Witches]
+Earlier. The coven remembers.
+
+[Why:Explain:Punch:Witches]
+You struck me. Curses have been laid for less.
+
+[Why:Explain:Fists:Witches]
+You raised your fists at a witch. Brave.
+
+[Why:Explain:Space:Witches]
+You came close. My circle is mine.
+
+[Why:Explain:Peek:Witches]
+You were staring. Careful where your eyes go.
+
+[Why:Explain:Bust:Witches]
+I caught you looking. Witches see more than most.
+
+[Why:Explain:Penalty:Witches]
+There was a price. Magic always demands one.
+
+[Why:Explain:Dismiss:Witches]
+You pestered me. I sent you off.
+
+[Why:Explain:Silent:Witches]
+You upset me. Silence is a spell too.
+
+[Why:Explain:Hit:Witches]
+I struck you. Better a hand than a hex.
+
+[Why:Explain:Refused:Witches]
+You're not of the coven.
+
+[Why:Explain:Deflect:Witches]
+You asked about coven matters. Those aren't spoken.
+
+[Why:Explain:NoCause:Sly]
+Nothing. Keep your voice down.
+
+[Why:Explain:Earlier:Sly]
+Earlier. Word travels. I heard. I saw.
+
+[Why:Explain:Punch:Sly]
+You hit me. I've friends who won't like that.
+
+[Why:Explain:Fists:Sly]
+You squared up. Quiet folk don't like a scene.
+
+[Why:Explain:Space:Sly]
+You got close. Close enough to lift a purse.
+
+[Why:Explain:Peek:Sly]
+You were staring. Eyes like that draw attention.
+
+[Why:Explain:Bust:Sly]
+I caught you looking. You're no sneak.
+
+[Why:Explain:Penalty:Sly]
+You owed. I collect. Quietly.
+
+[Why:Explain:Dismiss:Sly]
+You were drawing eyes. Couldn't have that.
+
+[Why:Explain:Silent:Sly]
+You crossed me. I go quiet. You should worry.
+
+[Why:Explain:Hit:Sly]
+I hit you. Keep it to yourself.
+
+[Why:Explain:Refused:Sly]
+I don't know you. That's how I stay free.
+
+[Why:Explain:Deflect:Sly]
+You asked about my business. Not a smart question.
+
+[Why:Explain:NoCause:Gender:Male]
+Nothing. A man's allowed a sour day.
+
+[Why:Explain:Earlier:Gender:Male]
+Earlier. I'm not the sort of man who forgets.
+
+[Why:Explain:Punch:Gender:Male]
+You hit me. I'm man enough to say it stung my pride.
+
+[Why:Explain:Fists:Gender:Male]
+You squared up to me like I'd back down. I'm not that kind of man.
+
+[Why:Explain:Space:Gender:Male]
+You got in my face. A man notices that.
+
+[Why:Explain:Peek:Gender:Male]
+You were looking me over. I'm not some prize bull.
+
+[Why:Explain:Bust:Gender:Male]
+I caught you looking. Flattered, but no.
+
+[Why:Explain:Penalty:Gender:Male]
+You owed. A man settles his debts.
+
+[Why:Explain:Dismiss:Gender:Male]
+You wore me out. Even a patient man has an end.
+
+[Why:Explain:Silent:Gender:Male]
+You upset me. A man keeps his mouth shut sometimes.
+
+[Why:Explain:Hit:Gender:Male]
+I hit you. Man to man, you had it coming.
+
+[Why:Explain:Refused:Gender:Male]
+I don't know you, and a man's careful who he talks to.
+
+[Why:Explain:Deflect:Gender:Male]
+You asked what a man keeps to himself.
+
+[Why:Explain:NoCause:Gender:Female]
+Nothing. A woman's allowed her moods.
+
+[Why:Explain:Earlier:Gender:Female]
+Earlier. A woman remembers these things.
+
+[Why:Explain:Punch:Gender:Female]
+You struck a woman. Think on that.
+
+[Why:Explain:Fists:Gender:Female]
+You raised your fists at a woman. Brave of you.
+
+[Why:Explain:Space:Gender:Female]
+You crowded me. A woman learns to notice that.
+
+[Why:Explain:Peek:Gender:Female]
+You were ogling. Women always notice.
+
+[Why:Explain:Bust:Gender:Female]
+I caught you staring. Every woman would have.
+
+[Why:Explain:Penalty:Gender:Female]
+You owed. A woman doesn't work for free.
+
+[Why:Explain:Dismiss:Gender:Female]
+You wouldn't let a woman be.
+
+[Why:Explain:Silent:Gender:Female]
+You hurt me. A woman's silence speaks.
+
+[Why:Explain:Hit:Gender:Female]
+I hit you. A woman protects herself.
+
+[Why:Explain:Refused:Gender:Female]
+A woman can't be too careful with strangers.
+
+[Why:Explain:Deflect:Gender:Female]
+You asked what a woman keeps to herself.
+
+[Why:Explain:NoCause:Rep:Low]
+Nothing. But don't push your luck.
+
+[Why:Explain:Earlier:Rep:Low]
+Earlier. You've got a reputation, you know.
+
+[Why:Explain:Punch:Rep:Low]
+You hit me. Not surprised, given your name around here.
+
+[Why:Explain:Fists:Rep:Low]
+You raised your fists. As people say you do.
+
+[Why:Explain:Space:Rep:Low]
+You got close. Your reputation made me nervous.
+
+[Why:Explain:Peek:Rep:Low]
+You were staring. People warned me about you.
+
+[Why:Explain:Bust:Rep:Low]
+I caught you looking. Just as everyone said.
+
+[Why:Explain:Penalty:Rep:Low]
+You owed. Your kind usually does.
+
+[Why:Explain:Dismiss:Rep:Low]
+You annoyed me. Your name doesn't help.
+
+[Why:Explain:Silent:Rep:Low]
+You upset me. I've no wish to talk to the likes of you.
+
+[Why:Explain:Hit:Rep:Low]
+I hit you. Nobody here would blame me.
+
+[Why:Explain:Refused:Rep:Low]
+I know your name. That's enough.
+
+[Why:Explain:Deflect:Rep:Low]
+You asked too much. Someone like you doesn't get that.
+
+[Why:Explain:NoCause:Rep:High]
+Nothing, really. You're always welcome. I'm just off today.
+
+[Why:Explain:Earlier:Rep:High]
+Earlier. I expected better from someone like you.
+
+[Why:Explain:Punch:Rep:High]
+You hit me. From you, of all people.
+
+[Why:Explain:Fists:Rep:High]
+You raised your fists. That's not who I thought you were.
+
+[Why:Explain:Space:Rep:High]
+You were close. I know you meant no harm, but still.
+
+[Why:Explain:Peek:Rep:High]
+You were staring. Not like you at all.
+
+[Why:Explain:Bust:Rep:High]
+I caught you looking. Your good name won't cover that.
+
+[Why:Explain:Penalty:Rep:High]
+There was a fee. Even friends pay.
+
+[Why:Explain:Dismiss:Rep:High]
+You kept pushing. I like you, but I needed rest.
+
+[Why:Explain:Silent:Rep:High]
+You upset me. From you, it stung more.
+
+[Why:Explain:Hit:Rep:High]
+I hit you. I'm sorry, but you crossed a line.
+
+[Why:Explain:Refused:Rep:High]
+I know you're well thought of. I'm just not up to it.
+
+[Why:Explain:Deflect:Rep:High]
+You asked something private. Even friends have limits.
+
+[Why:Explain:NoCause:RedLantern]
+Nothing, sweetheart. Long night, that's all.
+
+[Why:Explain:Earlier:RedLantern]
+Earlier. Even in my trade there are lines.
+
+[Why:Explain:Punch:RedLantern]
+You hit me. Nobody hits the girls and boys of the Lantern.
+
+[Why:Explain:Fists:RedLantern]
+You raised your fists. The Lantern protects its own.
+
+[Why:Explain:Space:RedLantern]
+You came close without paying. That's how it works.
+
+[Why:Explain:Peek:RedLantern]
+You were staring. Looking costs, love.
+
+[Why:Explain:Bust:RedLantern]
+I caught you looking. First one's free. That wasn't the first.
+
+[Why:Explain:Penalty:RedLantern]
+You owed. Nothing's free in this line of work.
+
+[Why:Explain:Dismiss:RedLantern]
+You got pushy. That's the end of the session.
+
+[Why:Explain:Silent:RedLantern]
+You upset me. Silence is all you get for free.
+
+[Why:Explain:Hit:RedLantern]
+I hit you. You didn't pay for rough.
+
+[Why:Explain:Refused:RedLantern]
+Not tonight, love. Not for you.
+
+[Why:Explain:Deflect:RedLantern]
+You asked about my real name. Nobody gets that.
+
+[Why:Explain:NoCause:Age:Young]
+Nothing! I'm just in a mood. It happens.
+
+[Why:Explain:Earlier:Age:Young]
+Earlier. I'm not that young, I remember things.
+
+[Why:Explain:Punch:Age:Young]
+You hit me. I can't believe you actually hit me.
+
+[Why:Explain:Fists:Age:Young]
+You put your fists up. I nearly ran.
+
+[Why:Explain:Space:Age:Young]
+You came too close. It made me feel weird.
+
+[Why:Explain:Peek:Age:Young]
+You were staring. I'm not used to that.
+
+[Why:Explain:Bust:Age:Young]
+I caught you looking. It's not subtle, you know.
+
+[Why:Explain:Penalty:Age:Young]
+You owed. Those are the rules, aren't they?
+
+[Why:Explain:Dismiss:Age:Young]
+You wouldn't stop. I'm not that patient.
+
+[Why:Explain:Silent:Age:Young]
+You upset me. I didn't know what to say.
+
+[Why:Explain:Hit:Age:Young]
+I hit you. I didn't know what else to do.
+
+[Why:Explain:Refused:Age:Young]
+I don't know you. I'm told to be careful.
+
+[Why:Explain:Deflect:Age:Young]
+You asked about my family. That's private.
+
+[Why:Explain:NoCause:Age:Mature]
+Nothing. Years catch up with you, that's all.
+
+[Why:Explain:Earlier:Age:Mature]
+Earlier. At my age, you don't let things slide.
+
+[Why:Explain:Punch:Age:Mature]
+You hit me. At my age, that's no small thing.
+
+[Why:Explain:Fists:Age:Mature]
+You raised your fists. I've seen enough brawls in my years.
+
+[Why:Explain:Space:Age:Mature]
+You crowded me. I've earned some room by now.
+
+[Why:Explain:Peek:Age:Mature]
+You were staring. I've been stared at before. Still rude.
+
+[Why:Explain:Bust:Age:Mature]
+I caught you looking. I've seen it all, you know.
+
+[Why:Explain:Penalty:Age:Mature]
+You owed. I've lived long enough to collect.
+
+[Why:Explain:Dismiss:Age:Mature]
+You wore me out. I've less patience than I used to.
+
+[Why:Explain:Silent:Age:Mature]
+You upset me. I've learned when to keep quiet.
+
+[Why:Explain:Hit:Age:Mature]
+I hit you. You'd learn the same at my age.
+
+[Why:Explain:Refused:Age:Mature]
+I've no time for new acquaintances.
+
+[Why:Explain:Deflect:Age:Mature]
+You asked about my past. It's long and it's mine.
+
+[Why:Explain:NoCause:Age:Elderly]
+Nothing, youngster. My old bones ache.
+
+[Why:Explain:Earlier:Age:Elderly]
+Earlier. My memory's not gone yet.
+
+[Why:Explain:Punch:Age:Elderly]
+You hit an old soul. Shame on you.
+
+[Why:Explain:Fists:Age:Elderly]
+You raised your fists at someone my age? Disgraceful.
+
+[Why:Explain:Space:Age:Elderly]
+You came too close, youngster. My eyes aren't that bad.
+
+[Why:Explain:Peek:Age:Elderly]
+You were staring. At my age! Ha.
+
+[Why:Explain:Bust:Age:Elderly]
+I caught you looking. Old doesn't mean blind.
+
+[Why:Explain:Penalty:Age:Elderly]
+You owed. Old folk need their coin too.
+
+[Why:Explain:Dismiss:Age:Elderly]
+You tired me out. I need my rest.
+
+[Why:Explain:Silent:Age:Elderly]
+You upset me. Old folk sulk too.
+
+[Why:Explain:Hit:Age:Elderly]
+I hit you. Still got some strength left.
+
+[Why:Explain:Refused:Age:Elderly]
+I'm too old to make new friends.
+
+[Why:Explain:Deflect:Age:Elderly]
+You asked about my youth. Those days are gone.
+
+[Why:Explain:NoCause:Tone:Polite]
+It's kind of you to ask. Truly, it's nothing you did.
+
+[Why:Explain:Earlier:Tone:Polite]
+You ask so nicely. It was earlier, I'm afraid.
+
+[Why:Explain:Punch:Tone:Polite]
+You ask politely now, but you struck me.
+
+[Why:Explain:Fists:Tone:Polite]
+Such manners now. Earlier you raised your fists.
+
+[Why:Explain:Space:Tone:Polite]
+Since you ask so kindly, you stood rather close.
+
+[Why:Explain:Peek:Tone:Polite]
+Since you ask nicely, your eyes were wandering.
+
+[Why:Explain:Bust:Tone:Polite]
+You're polite enough now. I caught you staring.
+
+[Why:Explain:Penalty:Tone:Polite]
+Kind of you to ask. You owed a fee, that's all.
+
+[Why:Explain:Dismiss:Tone:Polite]
+You ask gracefully. Earlier you just wouldn't stop.
+
+[Why:Explain:Silent:Tone:Polite]
+Thank you for asking. You hurt me, so I went quiet.
+
+[Why:Explain:Hit:Tone:Polite]
+You're civil now. Before, you pushed me to strike.
+
+[Why:Explain:Refused:Tone:Polite]
+You're polite. It's still no, I'm afraid.
+
+[Why:Explain:Deflect:Tone:Polite]
+You ask nicely. Still, that question went too far.
+
+[Why:Explain:NoCause:Tone:Normal]
+Nothing you did. Don't worry about it.
+
+[Why:Explain:Earlier:Tone:Normal]
+Earlier. You know what happened.
+
+[Why:Explain:Punch:Tone:Normal]
+You hit me. Simple as that.
+
+[Why:Explain:Fists:Tone:Normal]
+You raised your fists. That's what.
+
+[Why:Explain:Space:Tone:Normal]
+You were too close. That's it.
+
+[Why:Explain:Peek:Tone:Normal]
+You were staring. That's it.
+
+[Why:Explain:Bust:Tone:Normal]
+I caught you looking. That's what.
+
+[Why:Explain:Penalty:Tone:Normal]
+You owed coin. That's all.
+
+[Why:Explain:Dismiss:Tone:Normal]
+You kept going. I'd had enough.
+
+[Why:Explain:Silent:Tone:Normal]
+You upset me. So I stopped talking.
+
+[Why:Explain:Hit:Tone:Normal]
+You pushed me. So I hit you.
+
+[Why:Explain:Refused:Tone:Normal]
+I just don't want to talk.
+
+[Why:Explain:Deflect:Tone:Normal]
+You asked something private. That's all.
+
+[Why:Explain:NoCause:Tone:Blunt]
+Nothing. Don't take that tone, though.
+
+[Why:Explain:Earlier:Tone:Blunt]
+Watch the tone. It's about earlier.
+
+[Why:Explain:Punch:Tone:Blunt]
+Don't snap at me. You hit me.
+
+[Why:Explain:Fists:Tone:Blunt]
+Mind your mouth. You raised your fists first.
+
+[Why:Explain:Space:Tone:Blunt]
+Ease off the tone. You were in my face.
+
+[Why:Explain:Peek:Tone:Blunt]
+Mind that tone. You were gawking.
+
+[Why:Explain:Bust:Tone:Blunt]
+Don't snap. You got caught looking.
+
+[Why:Explain:Penalty:Tone:Blunt]
+Less attitude. You owed coin.
+
+[Why:Explain:Dismiss:Tone:Blunt]
+That tone is exactly why I shut you down.
+
+[Why:Explain:Silent:Tone:Blunt]
+With a tone like that? You know why I went quiet.
+
+[Why:Explain:Hit:Tone:Blunt]
+Talk like that and you'll see why I hit you.
+
+[Why:Explain:Refused:Tone:Blunt]
+That tone isn't helping.
+
+[Why:Explain:Deflect:Tone:Blunt]
+Rude now, nosy before. Same problem.
+
+[Why:Explain:NoCause:Children]
+Nothing! I'm just a bit grumpy today.
+
+[Why:Explain:Earlier:Children]
+You were mean earlier.
+
+[Why:Explain:Space:Children]
+You were too close. It made me nervous.
+
+[Why:Explain:Dismiss:Children]
+You kept asking and asking. I got tired.
+
+[Why:Explain:Silent:Children]
+You made me sad, so I didn't want to talk.
+
+[Why:Explain:Refused:Children]
+I'm not allowed to talk to strangers.
+
+[Why:Explain:Deflect:Children]
+That's a secret. I'm not telling.
+
+[Why:Deflect:Angry]
+Don't be stupid.
+You know what you did.
+Think about it. Hard.
+Don't play the fool with me.
+As if you don't know.
+Oh, you know perfectly well.
+Don't make me say it.
+Really? You're asking me that?
+
+[Why:Deflect:Neutral]
+You know what you did.
+I think you know.
+Think on it a while.
+If you don't know, I'm not telling you.
+Work it out yourself.
+You'll figure it out.
+Ask yourself, not me.
+I'd rather not spell it out.
+
+[Why:Deflect:Happy]
+Oh, you know. Don't you?
+Hah. Think about it a little.
+You'll work it out, I'm sure.
+Come now. You know.
+Not telling. Guess.
+I think you can puzzle that one out.
+You really don't know? Hm.
+I'll let you think on that.
+
+[Why:Deflect:Earlier:Angry]
+You remember earlier. Don't pretend.
+
+[Why:Deflect:Earlier:Neutral]
+Think back to earlier.
+
+[Why:Deflect:Earlier:Happy]
+Earlier. Ring any bells?
+
+[Why:Deflect:Punch:Angry]
+Don't be stupid. You know what your hands did.
+
+[Why:Deflect:Punch:Neutral]
+You know what you did. I still feel it.
+
+[Why:Deflect:Punch:Happy]
+Hah. You really forgot hitting someone?
+
+[Why:Deflect:Fists:Angry]
+Don't be stupid. Those fists were up a moment ago.
+
+[Why:Deflect:Fists:Neutral]
+You know. Look at your hands.
+
+[Why:Deflect:Fists:Happy]
+Hm. What were your hands doing a moment ago?
+
+[Why:Deflect:Space:Angry]
+Don't play dumb. Where were you standing?
+
+[Why:Deflect:Space:Neutral]
+Think about where you were standing.
+
+[Why:Deflect:Space:Happy]
+Ask yourself how close you were.
+
+[Why:Deflect:Peek:Angry]
+Don't be stupid. Where were your eyes?
+
+[Why:Deflect:Peek:Neutral]
+You know where you were looking.
+
+[Why:Deflect:Peek:Happy]
+Your eyes know. Ask them.
+
+[Why:Deflect:Bust:Angry]
+Don't play innocent. I caught you.
+
+[Why:Deflect:Bust:Neutral]
+You know what I caught you at.
+
+[Why:Deflect:Bust:Happy]
+Hah. Caught is caught.
+
+[Why:Deflect:Penalty:Angry]
+Don't be stupid. Count your coin.
+
+[Why:Deflect:Penalty:Neutral]
+Check your purse. You'll see.
+
+[Why:Deflect:Penalty:Happy]
+Your purse remembers, I'm sure.
+
+[Why:Deflect:Dismiss:Angry]
+You know what you did. Again and again.
+
+[Why:Deflect:Dismiss:Neutral]
+Think about how long you kept at it.
+
+[Why:Deflect:Dismiss:Happy]
+Hm. Maybe count how many times you asked.
+
+[Why:Deflect:Silent:Angry]
+You know exactly why I'm not talking.
+
+[Why:Deflect:Silent:Neutral]
+You know why I went quiet.
+
+[Why:Deflect:Silent:Happy]
+Think on it. You'll know why.
+
+[Why:Deflect:Hit:Angry]
+Don't be stupid. You know why I hit you.
+
+[Why:Deflect:Hit:Neutral]
+You know what you did to earn that.
+
+[Why:Deflect:Hit:Happy]
+Think. You earned that one.
+
+[Why:Deflect:Refused:Angry]
+Don't be stupid. I don't owe you reasons.
+
+[Why:Deflect:Refused:Neutral]
+I don't owe you an explanation.
+
+[Why:Deflect:Refused:Happy]
+Hm. Maybe you'll figure it out.
+
+[Why:Deflect:Deflect:Angry]
+You know what you asked. Don't play dumb.
+
+[Why:Deflect:Deflect:Neutral]
+Think about what you asked me.
+
+[Why:Deflect:Deflect:Happy]
+Remember your question? That's why.
+
+[Why:Deflect:NoCause:Angry]
+Don't be stupid. Leave it.
+
+[Why:Deflect:NoCause:Neutral]
+Never mind. Let it be.
+
+[Why:Deflect:NoCause:Happy]
+Oh, never you mind.
+
+[Why:Deflect:Arch:Innocent]
+I'd rather not say it out loud. You know, don't you?
+Please don't make me say it.
+
+[Why:Deflect:Arch:Everyman]
+Come on. You know what you did.
+Don't act daft, friend.
+
+[Why:Deflect:Arch:Hero]
+Own your deeds. You know what you did.
+A brave soul would admit it without asking.
+
+[Why:Deflect:Arch:Caregiver]
+Oh, dear. You know. Think on it.
+I think you know, love. Be honest with yourself.
+
+[Why:Deflect:Arch:Explorer]
+Retrace your steps. You'll find it.
+Go back over the trail. It's there.
+
+[Why:Deflect:Arch:Outlaw]
+Don't play dumb with me.
+You know. Don't waste my time.
+
+[Why:Deflect:Arch:Lover]
+Oh, darling. You know exactly what.
+Don't make me spell out heartbreak.
+
+[Why:Deflect:Arch:Creator]
+You've the pieces. Put them together.
+Think it through. It's not complicated.
+
+[Why:Deflect:Arch:Jester]
+Guess! Three tries. Go.
+If you don't know, that's the funniest part.
+
+[Why:Deflect:Arch:Sage]
+Reflect. The answer is already in you.
+Ask yourself. You'll find it quicker.
+
+[Why:Deflect:Arch:Magician]
+You know. Somewhere inside, you know.
+The answer is plain to anyone who looks.
+
+[Why:Deflect:Arch:Ruler]
+I don't explain myself.
+You know. I'll not repeat it.
+
+[Why:Deflect:Race:Argonian]
+You know. The marsh does not explain itself either.
+
+[Why:Deflect:Race:Breton]
+Really. You needn't play the innocent.
+
+[Why:Deflect:Race:DarkElf]
+Don't be stupid, n'wah. You know.
+
+[Why:Deflect:Race:HighElf]
+Even you can work that out.
+
+[Why:Deflect:Race:Khajiit]
+You know. This one will not say it again.
+
+[Why:Deflect:Race:Nord]
+Don't be daft. You know.
+
+[Why:Deflect:Race:Orc]
+Think. Or don't. You know.
+
+[Why:Deflect:Race:Redguard]
+You know. A coward asks.
+
+[Why:Deflect:Race:WoodElf]
+You know. Don't act like you don't.
+
+[Why:Deflect:Social:Commoners]
+Don't play daft. You know.
+
+[Why:Deflect:Social:Merchants]
+You know. Don't make me itemise it.
+
+[Why:Deflect:Social:Nobility]
+I'll not dignify that with an answer.
+
+[Why:Deflect:Social:Scholars]
+Use your head. It's obvious.
+
+[Why:Deflect:Social:Underworld]
+You know. Don't make me remind you.
+
+[Why:Deflect:FightersGuild]
+You know. Don't make me show you.
+
+[Why:Deflect:MagesGuild]
+Think it through. Logically.
+
+[Why:Deflect:HolyOrder]
+Search your conscience.
+
+[Why:Deflect:Temple]
+Pray on it, child. You'll know.
+
+[Why:Deflect:KnightlyOrder]
+Your honour knows. Ask it.
+
+[Why:Deflect:DarkBrotherHood]
+You know. Pray I don't remind you.
+
+[Why:Deflect:Necromancers]
+You know. The dead know too.
+
+[Why:Deflect:Bards]
+You know the tune. Sing it yourself.
+
+[Why:Deflect:Witches]
+You know. The moons whisper it.
+
+[Why:Deflect:Sly]
+Don't be stupid. Keep your voice down.
+
+[Why:Deflect:Gender:Male]
+A man does not repeat himself. You know.
+
+[Why:Deflect:Gender:Female]
+A woman does not repeat herself. You know.
+
+[Why:Deflect:Rep:Low]
+Someone like you knows exactly.
+
+[Why:Deflect:Rep:High]
+You're smarter than that. You know.
+
+[Why:Deflect:RedLantern]
+You know, love. Don't make me spell it out.
+
+[Why:Deflect:Age:Young]
+Ugh. You know!
+
+[Why:Deflect:Age:Mature]
+I'm too old to explain the obvious.
+
+[Why:Deflect:Age:Elderly]
+Think, youngster. You'll get there.
+
+[Why:Deflect:Tone:Polite]
+Polite as you are, I think you know.
+
+[Why:Deflect:Tone:Normal]
+You know what you did.
+
+[Why:Deflect:Tone:Blunt]
+Don't take that tone. You know.
+
+[Why:Deflect:Children]
+You know! You're being silly.

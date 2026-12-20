@@ -44,6 +44,7 @@ namespace ConversationMode
             public string Action;      // the NPC's act (Hit, Fee, Fine, Curse...) or the source ("About", "Tier")
             public int Severity;       // 1 light .. 5 heavy
             public bool Peek;          // came from staring (Eyes up here)
+            public string Cause;       // v0.67.4: the player's own act behind it (Punch, Fists, Space), first in the line chain
             public bool ThrowOut;      // Dismiss: the NPC would throw the player out
             public SocialContext C;
             public int Serial;
@@ -82,8 +83,8 @@ namespace ConversationMode
         public static bool EarlierSaid;   // v0.60.6: the brush-off said it is about something the player did earlier today
         public static bool RefusedAtGreeting;           // set by the TalkToNpc patch, raised when the context exists
         public static Ev Pending, Active;
-        static readonly Dictionary<string, int> lookAllowed = new Dictionary<string, int>();
-        static readonly Dictionary<string, int> refusedTried = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, int> lookAllowed = new Dictionary<string, int>();
+        internal static readonly Dictionary<string, int> refusedTried = new Dictionary<string, int>();
 
         internal static int Severity(Kind k, SocialContext c)
         {
@@ -93,8 +94,10 @@ namespace ConversationMode
         }
 
         // ---------------- Events ----------------
-        public static void Raise(SocialContext c, Kind k, string action = null, bool peek = false, bool throwOut = false)
+        internal static int DeflectsRaised;   // v0.74.0: lets AboutTalk.Answer tell an answer from a refusal (memory lead-in)
+        public static void Raise(SocialContext c, Kind k, string action = null, bool peek = false, bool throwOut = false, string cause = null)
         {
+            if (k == Kind.Deflect) DeflectsRaised++;
             // v0.50.1: a demand the player gets no moment to answer (the NPC ends the talk with it, or the moment can't
             // show) is settled the old way, paid at once, instead of counting as ignored at the end of the talk.
             Retaliation.Demand dm = Retaliation.OpenDemand;
@@ -110,11 +113,13 @@ namespace ConversationMode
                 if (shownThisTalk.Contains(k)) return;
                 demandHere = false;
             }
-            Ev e = new Ev { K = k, Action = action, Peek = peek, ThrowOut = throwOut, C = c, Serial = ++serial, At = Time.realtimeSinceStartup };
+            if (cause == null && action == "Space") cause = "Space";
+            if (cause == "Punch") c.Punched = true;
+            Ev e = new Ev { K = k, Action = action, Peek = peek, ThrowOut = throwOut, Cause = cause, C = c, Serial = ++serial, At = Time.realtimeSinceStartup };
             if (demandHere) e.Demand = dm;
             e.Severity = Severity(k, c);
             Pending = e;
-            Debug.Log("[ConversationMode] Second chances: event " + k + (action != null ? " (" + action + ")" : "") + (peek ? ", staring" : "") + ", severity " + e.Severity + ".");
+            Debug.Log("[ConversationMode] Second chances: event " + k + (action != null ? " (" + action + ")" : "") + (peek ? ", staring" : "") + (cause != null ? ", cause " + cause : "") + ", severity " + e.Severity + ".");
         }
 
         // v0.50.1: a demand left open because the NPC itself ended the talk (an escalation, a dismissal) lapses into a
@@ -178,6 +183,8 @@ namespace ConversationMode
             public string Appeal;            // INT STR PER Wealth Law Guild Fame Piety Race: the NPC's archetype Value that weighs it
             public bool Lie;                 // an NPC that Fears Lies takes it worse
             public List<string>[] Lines = { new List<string>(), new List<string>(), new List<string>() };
+            // v0.73.1: "Polite:Khajiit = ..." lines for a Khajiit player (Immersive > KhajiitSpeech); else Lines auto-converted.
+            public List<string>[] KLines = { new List<string>(), new List<string>(), new List<string>() };
         }
         internal static List<Excuse> excuses = new List<Excuse>();
 
@@ -212,6 +219,9 @@ namespace ConversationMode
                     case "polite": cur.Lines[0].Add(val); break;
                     case "normal": cur.Lines[1].Add(val); break;
                     case "blunt": cur.Lines[2].Add(val); break;
+                    case "polite:khajiit": cur.KLines[0].Add(val); break;
+                    case "normal:khajiit": cur.KLines[1].Add(val); break;
+                    case "blunt:khajiit": cur.KLines[2].Add(val); break;
                 }
             }
             excuses.RemoveAll(x => x.Lines[0].Count + x.Lines[1].Count + x.Lines[2].Count == 0);
@@ -231,6 +241,7 @@ namespace ConversationMode
                 if (o.Equals("Talk", StringComparison.OrdinalIgnoreCase) && !e.Peek) return true;
                 if (o.Equals(e.K.ToString(), StringComparison.OrdinalIgnoreCase)) return true;
                 if (o.Equals("Space", StringComparison.OrdinalIgnoreCase) && e.Action == "Space") return true;   // v0.58.0 personal space
+                if (e.Cause != null && o.Equals(e.Cause, StringComparison.OrdinalIgnoreCase)) return true;   // v0.67.4 Punch, Fists
             }
             return false;
         }
@@ -614,7 +625,7 @@ namespace ConversationMode
         public static void LoadLines(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
             ctxLines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-            string text = RefusalLines.ReadLines(mod, "ContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ContextPathLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ServiceLines.txt");   // v0.44.0: + services   // v0.43.0: + sentence paths
+            string text = RefusalLines.ReadLines(mod, "ContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ContextPathLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ServiceLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ServiceDoneLines.txt") + "\n" + RefusalLines.ReadLines(mod, "InteractLines.txt") + "\n" + RefusalLines.ReadLines(mod, "InnLines.txt") + "\n" + RefusalLines.ReadLines(mod, "AskRepeatLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WhyLines.txt") + "\n" + RefusalLines.ReadLines(mod, "DonationLines.txt") + "\n" + RefusalLines.ReadLines(mod, "MemoryLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ChildWarnLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WitnessLines.txt") + "\n" + RefusalLines.ReadLines(mod, "AreaLines.txt");   // v0.76.0: + witness reactions   // v0.74.0: + long-term memory   // v0.67.19: + what did I do?   // v0.67.13: + ask repeat   // v0.67.1: + innkeeper quote   // v0.63.1: + interact   // v0.62.2: + service comments   // v0.44.0: + services   // v0.43.0: + sentence paths
             List<string> cur = null;
             foreach (string raw in (text ?? "").Split('\n'))
             {
@@ -632,9 +643,20 @@ namespace ConversationMode
         }
 
         // The event's lookup chain (most specific first). Dismiss never falls back to Peek (no "look, then" there).
+        // v0.67.19: true when the line files have sections for this cause (e.g. "Apology:Accept:Fists"), so a new cause
+        // only shows once its lines exist (no borrowed staring or punch wording).
+        public static bool HasCauseLines(string cause)
+        {
+            if (ctxLines == null || string.IsNullOrEmpty(cause)) return false;
+            string a = "Apology:Accept:" + cause, l = "Path:Apology:Lead:" + cause;
+            foreach (string k in ctxLines.Keys) if (k.StartsWith(a, StringComparison.OrdinalIgnoreCase) || k.StartsWith(l, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
         public static List<string> Chain(Ev e)
         {
             var r = new List<string> { e.K.ToString() };
+            if (!string.IsNullOrEmpty(e.Cause) && e.Cause != e.K.ToString()) r.Insert(0, e.Cause);   // v0.67.4 cause first
             if (e.K == Kind.Silent) r.Add("Dismiss");
             else if (e.Peek && e.K != Kind.Dismiss) r.Add("Peek");
             return r;
@@ -665,6 +687,9 @@ namespace ConversationMode
                 // over a plain event section. Last: the old SocialLines pools.
                 int always;
                 List<string> variants = EyesUpHere.Variants(e.C, out always);
+                // v0.64.4 (user: apology wording on a first meeting): with no cause the player knows about (a random
+                // brush-off), no row or reply may sound like a sorry or a forgiving
+                noSorry = NoCause(e);
                 string hit = Pick(first, variants, always) ?? Pick(chain, variants, always);
                 if (hit != null) return hit;
                 var keys = new List<string>(first);
@@ -672,11 +697,20 @@ namespace ConversationMode
                 foreach (string k in keys)
                 {
                     string l = SocialActs.Line(e.C, k);
-                    if (!string.IsNullOrEmpty(l)) return l;
+                    if (!string.IsNullOrEmpty(l) && !(noSorry && SoundsSorry(l))) return l;
                 }
                 return fallback;
             }
-            finally { if (seed >= 0) UnityEngine.Random.state = st; }
+            finally { noSorry = false; if (seed >= 0) UnityEngine.Random.state = st; }
+        }
+
+        // v0.63.1: several keys in order; every key's variant sections before any plain section (as Find does).
+        public static string FindKeys(SocialContext c, List<string> keys, string fallback)
+        {
+            if (c == null || keys == null) return fallback;
+            int always;
+            List<string> variants = EyesUpHere.Variants(c, out always);
+            return Pick(keys, variants, always) ?? fallback;
         }
 
         static string Pick(List<string> keys, List<string> variants, int always)
@@ -685,15 +719,38 @@ namespace ConversationMode
                 for (int i = 0; i < variants.Count; i++)
                 {
                     List<string> pool;
-                    if (!ctxLines.TryGetValue(k + ":" + variants[i], out pool) || pool.Count == 0) continue;
-                    if (i < always || UnityEngine.Random.value < Web.VariantChance()) return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]);
+                    if (!ctxLines.TryGetValue(k + ":" + variants[i], out pool) || (pool = NoSorryPool(pool)).Count == 0) continue;
+                    if (i < always || UnityEngine.Random.value < Web.VariantChance()) { CMTest.Picked(k + ":" + variants[i]); return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]); }
                 }
             foreach (string k in keys)
             {
                 List<string> pool;
-                if (ctxLines.TryGetValue(k, out pool) && pool.Count > 0) return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]);
+                if (ctxLines.TryGetValue(k, out pool) && (pool = NoSorryPool(pool)).Count > 0) { CMTest.Picked(k); return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]); }
             }
             return null;
+        }
+
+        // v0.64.4: lines that apologise or forgive, dropped while the event has no player cause ([Group:PlayerCause]).
+        [ThreadStatic] static bool noSorry;
+        static readonly System.Text.RegularExpressions.Regex SorryWords = new System.Text.RegularExpressions.Regex(
+            @"\b(sorry|forgiv\w*|forgave|apolog\w*|beg your pardon|no harm meant|meant no harm|my mistake|my fault|didn'?t mean|did not mean|my lapse|amends|grudges?|out of line|unbecoming|my bad|cross|sore|stay (angry|mad|cross)|angry at|hard feelings|make (it|this|that) up|my aim|than this|start (over|again)|fresh start|let (it|this|that) (go|pass|slide)|bygones|smooth (this|it|things) over|sour us|drop it|in my defen[cs]e|worse things have happened|better than that|call it even|my manners|stay angry|than my aim)\b",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
+        internal static bool SoundsSorry(string line) { return !string.IsNullOrEmpty(line) && SorryWords.IsMatch(line); }
+        static List<string> NoSorryPool(List<string> pool)
+        {
+            if (!noSorry || pool == null) return pool;
+            List<string> keep = null;
+            for (int i = 0; i < pool.Count; i++)
+            {
+                bool bad = SoundsSorry(pool[i]);
+                if (bad && keep == null) { keep = new List<string>(pool.Count); for (int j = 0; j < i; j++) keep.Add(pool[j]); }
+                else if (!bad && keep != null) keep.Add(pool[i]);
+            }
+            return keep ?? pool;
+        }
+        internal static bool NoCause(Ev e)
+        {
+            try { return e != null && e.C != null && !Web.Is("PlayerCause", e.C, e); } catch { return false; }
         }
 
         // NPC reply "<what>:<Ev>", then "<what>" (old SocialLines pools), then the built-in line.
@@ -729,8 +786,64 @@ namespace ConversationMode
         public static string Say(Ev e, string what, int tone, string[] fallback)
         {
             string t = ToneName(tone);
-            return Find(e, ev => ev == null ? what + ":" + t : what + ":" + ev + ":" + t, (what.GetHashCode() & 0xFFF) * 4 + tone,
-                fallback[Mathf.Clamp(tone, 0, fallback.Length - 1)]);
+            // v0.67.9 (user, angry: "the option to apologize for no reason"): with no cause the player knows about (a random
+            // brush-off), "<key>:NoCause:<Tone>" sections are tried first, and the built-in wording is a fresh attempt
+            // to win the NPC over, never a patch-up ("don't stay cross", "better company than this").
+            bool none = NoCause(e);
+            string[] fb = fallback;
+            if (none) { string[] nf = NoCauseFallback(what); if (nf != null) fb = nf; }
+            // v0.73.0 system 5: a Khajiit player tries "<key>:Khajiit" right before each normal key (Immersive > KhajiitSpeech)
+            List<string> firsts = PlayerKeyOrder(what, t, Chain(e), none, ConversationLayout.KhajiitPlayer());
+            string r = Find(e, ev => ev == null ? what + ":" + t : what + ":" + ev + ":" + t, (what.GetHashCode() & 0xFFF) * 4 + tone,
+                fb[Mathf.Clamp(tone, 0, fb.Length - 1)], firsts != null ? firsts.ToArray() : null);
+            // a smooth-talk lead that opens like an excuse ("Honestly,...", "Don't be like that,...") reads as an apology
+            if (none && r != null && what.StartsWith("Path:Smooth:Lead:", StringComparison.Ordinal) && ExcuseLead.IsMatch(r))
+            {
+                string[] nl = NoCauseLeads[Mathf.Clamp(tone, 0, 2)];
+                r = nl[(int)(Roll(e, "noCauseLead:" + what, e.Serial) * nl.Length) % nl.Length];
+            }
+            return r;
+        }
+
+        // v0.73.0 system 5 (player-side variants): the first keys of a player row. Without a player variant this is just the
+        // NoCause key (as before). A Khajiit player gets every key in the normal order with its ":Khajiit" form tried first:
+        // [what:NoCause:T:Khajiit, what:NoCause:T,] what:<ev>:T:Khajiit, what:<ev>:T, ..., what:T:Khajiit, what:T.
+        internal static List<string> PlayerKeyOrder(string what, string t, List<string> chain, bool none, bool khajiit)
+        {
+            if (!khajiit) return none ? new List<string> { what + ":NoCause:" + t } : null;
+            var ks = new List<string>();
+            if (none) { ks.Add(what + ":NoCause:" + t + ":Khajiit"); ks.Add(what + ":NoCause:" + t); }
+            if (chain != null) foreach (string ev in chain) { ks.Add(what + ":" + ev + ":" + t + ":Khajiit"); ks.Add(what + ":" + ev + ":" + t); }
+            ks.Add(what + ":" + t + ":Khajiit"); ks.Add(what + ":" + t);
+            return ks;
+        }
+
+        static readonly System.Text.RegularExpressions.Regex ExcuseLead = new System.Text.RegularExpressions.Regex(
+            @"\b(honest(ly)?|truth|don'?t be|look here|listen,? I|I swear|believe me|to be fair|in fairness)\b",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
+        static readonly string[][] NoCauseLeads =
+        {
+            new[] { "If you could spare me a moment, %address,...", "Perhaps you'd humour me, %address,...", "If I may, %address,..." },
+            new[] { "Come on,...", "Just a moment,...", "Hear me out,..." },
+            new[] { "Come on,...", "One minute,...", "Hear me out,..." },
+        };
+
+        // v0.67.9: built-in no-cause wording [Polite, Normal, Blunt] for the smooth-talk path.
+        static string[] NoCauseFallback(string what)
+        {
+            if (what == null) return null;
+            if (what.StartsWith("Path:Smooth:Lead:", StringComparison.Ordinal))
+                return new[] { "If I may, %address,...", "Look,...", "Look,..." };
+            if (what.StartsWith("Path:Smooth:Way:", StringComparison.Ordinal))
+            {
+                if (what.EndsWith(":Compliment", StringComparison.Ordinal))
+                    return new[] { "you strike me as someone worth a moment of my time.", "you look like someone who knows what's what.", "you look like you know things." };
+                if (what.EndsWith(":Common", StringComparison.Ordinal))
+                    return new[] { "we're not so different, you and I.", "we're the same sort, you and me.", "we're the same sort." };
+                if (what.EndsWith(":Jest", StringComparison.Ordinal))
+                    return new[] { "I promise I'm better company than I look.", "I'm more fun than I look.", "I'm good company, promise." };
+            }
+            return null;
         }
 
         public static float RollPublic(Ev e, string what, int n) { return Roll(e, what, n); }
@@ -782,7 +895,7 @@ namespace ConversationMode
         {
             { "Lantern", new[] { "Surely, among people like us,...", "Come on, between people like us,...", "You and I both know that..." } },
             { "Kin",     new[] { "We are of the same fold, you and I, so...", "Come on, we're on the same side, so...", "We're the same kind, so..." } },
-            { "Charm",   new[] { "Forgive me, but...", "Come now,...", "Look,..." } },
+            { "Charm",   new[] { "If I may,...", "Come now,...", "Look,..." } },   // v0.64.4: no "Forgive me" (no cause needed)
             { "Courtly", new[] { "If you would permit me to say so,...", "If you'll allow me,...", "Let me put it properly:..." } },
             { "Street",  new[] { "We both know how this goes, so...", "Come on, we both know how these things go, so...", "Spare me the act, because..." } },
         };
@@ -808,7 +921,8 @@ namespace ConversationMode
                 return;
             }
             ConversationLayout lay = CurrentLayout();
-            if (lay == null || e.C != Social.Current) { ContextualResponses.Pending = null; return; }
+            if (e.C != Social.Current) { ContextualResponses.Pending = null; return; }
+            if (lay == null) return;   // v0.60.9 (audit): first talk of a session, the layout is built next frame
             if (lay.IsTalking || SpeechQueuePending || BustSequenceActive || EyesUpBusy || lay.OfferActive) return;
             if (e.K != ContextualResponses.Kind.Dismiss && WalkOutPending) { ContextualResponses.Pending = null; return; }
             ContextualResponses.Pending = null;
@@ -849,8 +963,10 @@ namespace ConversationMode
         static string Said(ContextualResponses.Ev e, List<string> frags, bool clause = false) { return ContextualResponses.Fill(e, ContextualResponses.JoinSentence(frags, clause), CurTone()); }
         // v0.51.2: the tone the player speaks in now (0 Polite, 1 Normal, 2 Blunt); every act passes it to Web.txt (TONE RULE).
         // v0.52.0: -1 when no conversation layout is open (no tone spoken).
-        internal static int SpokenTone() { ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : -1; }
-        internal static int CurTone() { ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : 1; }
+        // v0.67.23: the self-test forces a tone to prove each feature really reads it (-1 = off, always off in play).
+        internal static int ToneOverride = -1;
+        internal static int SpokenTone() { if (ToneOverride >= 0) return ToneOverride; ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : -1; }
+        internal static int CurTone() { if (ToneOverride >= 0) return ToneOverride; ConversationLayout lay = Instance != null ? Instance.CurrentLayout() : null; return lay != null ? lay.ToneIndex() : 1; }
 
         int Tone() { ConversationLayout lay = CurrentLayout(); return lay != null ? lay.ToneIndex() : 1; }
 
@@ -861,6 +977,7 @@ namespace ConversationMode
         // ---- What may be offered now (plan section 4) ----
         // v0.46.0: which responses a moment offers comes from Web.txt [Group:CanApologize|CanBribe|CanIntimidate|CanSmooth].
         // The Children guard and the player's Bribe/Intimidate settings stay in code on purpose.
+        static bool dmRowShown(ContextualResponses.Ev e) { return e.Demand != null && !e.Demand.Done; }
         internal static bool CanApologize(ContextualResponses.Ev e) { return Web.Is("CanApologize", e.C, e); }
         internal static bool CanBribe(ContextualResponses.Ev e)
         {
@@ -907,6 +1024,13 @@ namespace ConversationMode
                 string[] w = Worded(e, dm.Fine ? "Path:Demand:Lead:Fine" : "Path:Demand:Lead", Worded(e, "Path:Demand:Lead", RowDemandLead), dm.Amount);
                 list.Add(new ConversationLayout.ResponseRow { Labels = w, Opens = true, Act = () => DemandMenu(e, new List<string> { w[Tone()] }) });
             }
+            // v0.67.16 (user: "an option ... along the lines of 'what did I do?' so I can get an explanation"): offered
+            // with Apologize, once per moment. The NPC explains the cause or deflects (Web [Sum:WhyExplainChance]).
+            if ((CanApologize(e) || e.K == ContextualResponses.Kind.Refused) && !e.Used.Contains("Why") && e.Cause != "Fists")
+            {
+                string[] w = Worded(e, "Row:Why", RowWhy);
+                list.Add(new ConversationLayout.ResponseRow { Labels = w, Act = () => WhyAsk(e, w[Tone()]) });
+            }
             if (CanApologize(e))
             {
                 string[] w = e.ApologyTries == 0
@@ -951,7 +1075,23 @@ namespace ConversationMode
                 if (rr.Labels != null) { var f = new string[rr.Labels.Length]; for (int t = 0; t < f.Length; t++) f[t] = ContextualResponses.HeaderText(ContextualResponses.Fill(e, rr.Labels[t], t)); rr.Labels = f; }
             lay.SetResponseRows(list, false);
             lay.OnOtherChoice = () => { Debug.Log("[ConversationMode] Second chances: the player moved on (" + e.K + ")."); CloseResponses(e, true, false); };
-            Debug.Log("[ConversationMode] Second chances: " + list.Count + " rows for " + e.K + ".");
+            // v0.64.4: why each row is there (user report: apology options on a first meeting)
+            var kinds = new List<string>();
+            if (dmRowShown(e)) kinds.Add("Demand");
+            if (e.K != ContextualResponses.Kind.Deflect)
+            {
+                if ((CanApologize(e) || e.K == ContextualResponses.Kind.Refused) && e.Cause != "Fists") kinds.Add("Why");
+                if (CanApologize(e)) kinds.Add("Apology");
+                if (CanBribe(e)) kinds.Add("Bribe");
+                if (CanIntimidate(e)) kinds.Add("Intimidate");
+                if (CanSmooth(e)) kinds.Add("Smooth:" + string.Join("/", SmoothKinds(e).ToArray()));
+            }
+            else kinds.Add("Retry");
+            SocialContext dc = e.C;
+            Debug.Log("[ConversationMode] Second chances: " + list.Count + " rows for " + e.K + " [" + string.Join(", ", kinds.ToArray()) + "]; player cause " + (ContextualResponses.NoCause(e) ? "NO" : "yes")
+                + " (busted " + (dc != null && dc.Npc != null ? dc.Npc.Busted + " from " + dc.BustedAtOpen : "?") + ", dismissed " + (dc != null && dc.Npc != null ? dc.Npc.Dismissed + " from " + dc.DismissedAtOpen : "?")
+                + ", opinion today " + (dc != null && dc.Npc != null ? NpcDisposition.NetToday(dc.Npc.Key) + " from " + dc.NetAtOpen : "?") + ", earlier said " + ContextualResponses.EarlierSaid
+                + ", met " + (dc != null && dc.Npc != null ? dc.Npc.TimesMet.ToString() : "?") + ", npc " + (dc != null && dc.Npc != null ? dc.Npc.Key : "?") + ").");
         }
 
         internal static List<string> SmoothKinds(ContextualResponses.Ev e)
@@ -988,6 +1128,52 @@ namespace ConversationMode
         }
 
         // ---- Common ----
+        static readonly string[] RowWhy = { "Forgive me, but what have I done?", "Wait, what did I do?", "What did I do?" };
+
+        // v0.67.16: "What did I do?". Cause = the event's own cause (Punch, Space, Peek...) then its kind (Bust, Penalty,
+        // Dismiss, Silent, Hit...), "Earlier" when the brush-off is about earlier today. Lines [Why:Explain:<Cause>:<Mood>]
+        // (event chain, variants incl. Tone) or [Why:Deflect:<Mood>]; built-in wording otherwise.
+        void WhyAsk(ContextualResponses.Ev e, string said)
+        {
+            e.Used.Add("Why");
+            int tone = Tone();
+            int mood;
+            Disposition(out mood);
+            string m = mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
+            string cause = ContextualResponses.NoCause(e) ? "NoCause" : ContextualResponses.EarlierSaid && e.K == ContextualResponses.Kind.Refused ? "Earlier" : (e.Cause ?? e.K.ToString());
+            float chance = Web.Sum("WhyExplainChance", e.C, 0f, Web.NoBuiltIn, e, tone, cause);
+            bool explain = ContextualResponses.RollPublic(e, "why", e.Serial) < chance;
+            string fb;
+            if (!explain) fb = m == "Angry" ? "You know exactly what you did." : "Don't play the fool with me.";
+            else if (!WhyBuiltIn.TryGetValue(cause, out fb)) fb = "You know what you did. Think about it.";
+            // v0.67.19: FindKeys tries the web-tag variants of every key before any plain section, so the writer's
+            // spread on the mood-less [Why:Explain:<Cause>:<variant>] and [Why:Deflect:<variant>] keys is reached.
+            string k = e.K.ToString();
+            var keys = explain
+                ? new List<string> { "Why:Explain:" + cause + ":" + m, "Why:Explain:" + cause }
+                : new List<string> { "Why:Deflect:" + cause + ":" + m, "Why:Deflect:" + m, "Why:Deflect" };
+            if (explain && cause != k) { keys.Add("Why:Explain:" + k + ":" + m); keys.Add("Why:Explain:" + k); }
+            string reply = ContextualResponses.FindKeys(e.C, keys, fb);
+            reply = ContextualResponses.Fill(e, reply, tone);
+            Debug.Log("[ConversationMode] Second chances: 'what did I do?' on " + e.K + " (cause " + cause + "), explain chance " + chance.ToString("0.00") + " -> " + (explain ? "explains" : "deflects") + ".");
+            Speak(said, reply, () => ShowResponses(e));
+        }
+        static readonly Dictionary<string, string> WhyBuiltIn = new Dictionary<string, string>
+        {
+            { "Bust", "You were staring at me. Don't pretend you weren't." },
+            { "Peek", "Your eyes were all over me. I noticed." },
+            { "Space", "You were standing far too close." },
+            { "Punch", "You struck me. Did you think I'd forget already?" },
+            { "Fists", "You just raised your fists at me." },
+            { "Hit", "You laid hands on me." },
+            { "Penalty", "You know the rules, and you broke them." },
+            { "Dismiss", "You'd worn out my patience." },
+            { "Silent", "I've nothing more to say to you after that." },
+            { "Earlier", "After what happened earlier today? You need to ask?" },
+            { "Refused", "Nothing. I simply don't want to talk today." },
+            { "NoCause", "Nothing, nothing at all. I'm just not in the mood today." },
+        };
+
         void Speak(string playerLine, string npcLine, Action next)
         {
             ConversationLayout lay = CurrentLayout();
@@ -996,6 +1182,7 @@ namespace ConversationMode
             Busy(lay);
             lay.OfferToneLock = false;
             lay.AddPlayerLine(playerLine);
+            npcLine = LongMemory.TakeDecision(npcLine);   // v0.74.0 system 7 (moment C): a Second chances outcome may recall a key memory
             if (string.IsNullOrEmpty(npcLine)) { if (next != null) next(); return; }
             SayLines(new List<string> { npcLine }, next, true);
         }
@@ -1325,6 +1512,7 @@ namespace ConversationMode
             foreach (ContextualResponses.Excuse x in fits)
             {
                 List<string> pool = x.Lines[tone].Count > 0 ? x.Lines[tone] : x.Lines[1].Count > 0 ? x.Lines[1] : x.Lines[0].Count > 0 ? x.Lines[0] : x.Lines[2];
+                if (ConversationLayout.KhajiitPlayer() && x.KLines[tone].Count > 0) pool = x.KLines[tone];   // v0.73.1 own Khajiit form
                 pool = pool.Where(l => ContextualResponses.Valid(l, true)).ToList();   // v0.43.3: only lines that continue the lead
                 if (pool.Count == 0) continue;
                 string line = ContextualResponses.Fill(e, RefusalLines.PlayerTokens(pool[Mathf.Min(pool.Count - 1, (int)(SocialActs.Seeded(e.C.Npc.Key + x.Id, Social.Today(), tone) * pool.Count))]), tone);

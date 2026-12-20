@@ -27,21 +27,24 @@ namespace ConversationMode
             { "Dismiss", new[] { "That's enough. We're done.", "I've had my fill of this.", "No more. This talk is over." } },
         };
 
+        SocialContext spaceCtx; float spaceStart;
+
         // Called from TickPortraitLook every frame while the look controls run.
         void TickPersonalSpace(SocialContext c, float now)
         {
             if (!PersonalSpaceOn || c == null || c.Npc == null || c.Silent || c.Npc.WalkedOut || WalkOutPending) { closeSeconds = 0f; nextSpaceCheck = -1f; return; }
-            float start = Web.Sum("SpaceZoomStart", c, 0f, 1.5f);
+            // v0.60.9 (audit): read once per conversation instead of every frame
+            if (!ReferenceEquals(spaceCtx, c)) { spaceCtx = c; spaceStart = Web.Sum("SpaceZoomStart", c, 0f, 1.5f); }
+            float start = spaceStart;
             if (lookZ < start) { closeSeconds = Mathf.Max(0f, closeSeconds - 2f * Time.unscaledDeltaTime); nextSpaceCheck = -1f; return; }
             closeSeconds += Time.unscaledDeltaTime;
-            float every = Mathf.Max(1f, Web.Sum("SpaceCheckEvery", c, 0f, 4f));
-            if (nextSpaceCheck < 0f) nextSpaceCheck = now + every;
+            if (nextSpaceCheck < 0f) { nextSpaceCheck = now + Mathf.Max(1f, Web.Sum("SpaceCheckEvery", c, 0f, 4f)); return; }
             if (now < nextSpaceCheck) return;
-            nextSpaceCheck = now + every;
+            nextSpaceCheck = now + Mathf.Max(1f, Web.Sum("SpaceCheckEvery", c, 0f, 4f));
             int tone = CurTone();
             var vars = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Zoom", lookZ }, { "CloseSeconds", closeSeconds }, { "Strikes", c.SpaceStrikes } };
             float p = Web.Sum("SpaceCatch", c, 0f, 0.1f, vars, null, tone);
-            float roll = UnityEngine.Random.value;
+            float roll = SocialActs.Roll(c, "spacecatch");
             if (roll >= p)
             {
                 Debug.Log(string.Format(LogTag + "Personal space: unnoticed (zoom {0:0.0}x, close {1:0}s, chance {2:0%}).", lookZ, closeSeconds, p));

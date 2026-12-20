@@ -1,0 +1,267 @@
+// v0.74.x CM Auto Test hooks (written by the CM Auto Test thread, reviewed and included by the CM builder).
+// The companion mod "CM Auto Test" (separate .dfmod, reaches CM by reflection) uses this file to drive the talk window
+// without player input and to run CM's own self-tests on demand. Nothing here runs unless the companion calls it.
+//   Sandbox: while the companion runs, consequences that can't be put back (arrest, guards, spells, damage, walk-outs,
+//            teleports, guild joins, quest accepts, time passing) are recorded with Block() instead of applied.
+//            Gold, faction/legal reputation and CM's own save data DO apply: the companion restores them and reports the diff.
+//   Driver:  Rows / Press / Back / SetTone / LastNpcLines / Close on the open conversation.
+// Bump ApiVersion whenever a member here changes meaning; the companion reports which API it found.
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using DaggerfallWorkshop.Game.UserInterface;
+using DaggerfallWorkshop.Game.UserInterfaceWindows;
+
+namespace ConversationMode
+{
+    public static class CMTest
+    {
+        public const int ApiVersion = 2;   // v0.77.6: + PickedKeys, State, RaiseFists, Zoom, Moment
+
+        // ---------------- Sandbox ----------------
+        public static bool Sandbox;                                   // set by the companion for the length of its run
+        public static readonly List<string> Notes = new List<string>(); // "kind: detail" of every blocked consequence (companion reads and clears)
+
+        // Guard line for consequence sites:  if (CMTest.Block("Arrest", detail)) return;
+        // Returns true (= skip the real effect) only while the sandbox is on; the effect is recorded for the report.
+        public static bool Block(string kind, string detail = null)
+        {
+            if (!Sandbox) return false;
+            if (Notes.Count < 2000) Notes.Add(kind + (string.IsNullOrEmpty(detail) ? "" : ": " + detail));
+            return true;
+        }
+
+        // ---------------- Driver ----------------
+        public class RowView
+        {
+            public string Text, Key;
+            public int Kind;        // ConversationLayout Row.kind: 0 topic, 1 about, 2 organisation, 3 back, 4 social act, 5 org kind, 6 contextual response, 7 menu entry
+            public bool Grey, Opens;  // Opens = leads to a step (the "..." rule)
+        }
+
+        static ConversationLayout Layout()
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            return m != null ? m.CurrentLayout() : null;   // needs CurrentLayout() internal (ConversationQuests.cs)
+        }
+
+        public static bool IsOpen { get { return Layout() != null; } }
+
+        // The rows the conversation shows right now (menu entries, topics, steps, contextual responses), in screen order.
+        public static List<RowView> Rows()
+        {
+            ConversationLayout l = Layout();
+            return l != null ? l.TestRows() : new List<RowView>();
+        }
+
+        // Same as clicking row i. False when there is no such row or it is grey.
+        public static bool Press(int i)
+        {
+            ConversationLayout l = Layout();
+            return l != null && l.TestPress(i);
+        }
+
+        // Same as the "< ..." back step / back button. False when there is nothing to step back from.
+        public static bool Back()
+        {
+            ConversationLayout l = Layout();
+            return l != null && l.TestBack();
+        }
+
+        // 0 Polite, 1 Normal, 2 Blunt; same as clicking the tone. False when the tone is locked or there is no window.
+        public static bool SetTone(int t)
+        {
+            ConversationLayout l = Layout();
+            return l != null && l.TestSetTone(t);
+        }
+
+        public static int Tone()
+        {
+            ConversationLayout l = Layout();
+            return l != null ? l.ToneIndex() : -1;
+        }
+
+        // The last n lines of the conversation list (NPC answers and mod lines), oldest first.
+        public static List<string> LastNpcLines(int n = 3)
+        {
+            ConversationLayout l = Layout();
+            return l != null ? l.TestLines(n) : new List<string>();
+        }
+
+        // ---------------- Services (v0.77.3, Auto Test run 2: service buttons were never pressed) ----------------
+        // The open NPC's services (the stone icon squares / text rows, or the Services category rows), in the order
+        // CM read them from the service popup. Follow-up steps (amount pages, item pickers) are not listed: they appear
+        // as normal Rows() after a press. Quest = the guild's "get quest" (accepting is sandbox-blocked).
+        public class ServiceView
+        {
+            public string Label, Kind;
+            public bool Quest;
+        }
+
+        static List<ServiceEntry> ServiceList()
+        {
+            var l = new List<ServiceEntry>();
+            foreach (ServiceEntry e in ConversationModeMain.CurrentServices)
+                if (e != null && !e.FollowUp) l.Add(e);
+            return l;
+        }
+
+        public static List<ServiceView> Services()
+        {
+            var r = new List<ServiceView>();
+            if (!IsOpen) return r;
+            foreach (ServiceEntry e in ServiceList()) r.Add(new ServiceView { Label = e.Label, Kind = e.Kind, Quest = e.Quest });
+            return r;
+        }
+
+        // Same as clicking service i. Shops and other full windows may open over the talk; the companion closes them.
+        public static bool PressService(int i)
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            List<ServiceEntry> l = ServiceList();
+            if (m == null || !IsOpen || i < 0 || i >= l.Count) return false;
+            m.UseService(l[i]);
+            return true;
+        }
+
+        // ---------------- Clock + punch (v0.77.5, live foundation scenarios) ----------------
+        // Days added to CM's own day (Social.Today) while Sandbox is on: memory decay, absence greetings, grudge floor,
+        // tag drift, ripple arrival, child-warn fade, mention cooldowns. The game's clock is never touched. The
+        // companion sets it back to 0 before the sandbox goes off. Not used: the vanilla room-rental expiry (engine time).
+        public static int DayOffset;
+
+        // The real portrait punch on the open talk (same as a short click on the portrait in Interact mode).
+        // False for children, with Interact off, with no talk, or while a punch / bust / line is still playing.
+        public static bool Punch()
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            return m != null && m.TestPunch();
+        }
+
+
+        // ---------------- Observers + more drivers (v0.77.6, ApiVersion 2; CODEBASE-HANDOFF-for-autotest.md) ----------------
+        // Every line SECTION the line pickers took while the sandbox is on, oldest first: "Witness:StruckNpc:Disapprove:Angry",
+        // "About:Who:First:Arch:Sage", ... (the exact section name that supplied the line, variant suffix included). The
+        // companion clears it before a step and reads it after. Nothing is recorded outside the sandbox.
+        public static readonly List<string> PickedKeys = new List<string>();
+        public static void Picked(string section)
+        {
+            if (!Sandbox || string.IsNullOrEmpty(section)) return;
+            if (PickedKeys.Count >= 500) PickedKeys.RemoveAt(0);
+            PickedKeys.Add(section);
+        }
+
+        // The hidden state of the NPC whose talk is open (never shown in the UI; for the companion's asserts only).
+        // tone -1 = the talk's current tone. Keys are listed in CODEBASE-HANDOFF-for-autotest.md section "State()".
+        public static Dictionary<string, string> State(int tone = -1)
+        {
+            var d = new Dictionary<string, string>();
+            SocialContext c = Social.Current;
+            if (c == null || c.Npc == null) { d["Open"] = "0"; return d; }
+            System.Func<float, string> f = x => x.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+            System.Action<string, System.Func<string>> put = (k, get) => { try { d[k] = get(); } catch (Exception e) { d[k] = "ERR " + e.Message; } };
+            if (tone < 0) tone = ConversationModeMain.CurTone();
+            SocialNpcRecord r = c.Npc;
+            d["Open"] = "1";
+            put("Key", () => r.Key);
+            put("Id", () => Events.Id(r.Key));
+            put("Mobile", () => r.Key != null && r.Key.StartsWith("M|") ? "1" : "0");
+            put("Child", () => Web.IsChild(c) ? "1" : "0");
+            put("Opinion", () => r.Opinion.ToString());
+            put("Disposition", () => { int m; return ConversationModeMain.Disposition(out m).ToString(); });
+            put("Mood", () => { int m; ConversationModeMain.Disposition(out m); return m.ToString(); });
+            put("TimesMet", () => r.TimesMet.ToString());
+            put("LastDay", () => r.LastDay.ToString());
+            put("PrevDay", () => r.PrevDay.ToString());
+            put("Today", () => Social.Today().ToString());
+            put("Busted", () => r.Busted.ToString());
+            put("Dismissed", () => r.Dismissed.ToString());
+            put("Bond", () => r.Bond.ToString());
+            put("Wit", () => r.Wit.ToString());
+            put("Mem", () =>
+            {
+                var l = new List<string>();
+                if (r.Mem != null) foreach (long p in r.Mem) { LongMemory.Mem m = LongMemory.Unpack(p); l.Add(LongMemory.KindWord(m.Kind) + "/d" + m.Day + "/x" + m.Count + "/w" + m.Weight + "/s" + m.Sev + "/t" + m.Tone + "/m" + m.Mention); }
+                return string.Join(";", l.ToArray());
+            });
+            put("MemGood", () => f(LongMemory.Sum(r, 1)));
+            put("MemGrudge", () => f(LongMemory.Sum(r, -1)));
+            put("GrudgeForgive", () => f(LongMemory.Forgive(r)));
+            put("GrudgeFloor", () => LongMemory.GrudgeFloor(r).ToString());
+            put("Trust", () => f(NpcTrust.Score(c, tone)));
+            put("TrustBand", () => NpcTrust.Band(c, tone));
+            for (int t = 0; t < PlayerTags.Names.Length; t++)
+            {
+                int ti = t; string n = PlayerTags.Names[t];
+                put("Tag:" + n, () => f(PlayerTags.HeardBy(c, ti)));
+                put("TagTrue:" + n, () => f(PlayerTags.True(ti)));
+                put("TagBand:" + n, () => PlayerTags.Band(c, PlayerTags.HeardBy(c, ti)));
+            }
+            put("TagNudge", () => PlayerTags.Nudge(c).ToString());
+            put("Events", () => Events.Count.ToString());
+            put("EventsNpc", () => Events.CountNpc(r.Key, "", 0).ToString());
+            put("Town", () => TownTalk.TownKey() ?? "");
+            put("TownHeat", () => f(TownTalk.Heat(c)));
+            put("AreaGossip", () => { AreaOpinion.Read a = AreaOpinion.Get(c); return f(a.Gossip) + "|" + a.GossipMood + "|" + (a.GossipAct ?? ""); });
+            put("AreaRep", () => { AreaOpinion.Read a = AreaOpinion.Get(c); return f(a.Rep) + "|" + a.RepMood + "|" + (a.RepTag ?? ""); });
+            put("ChildWarned", () => Ripple.Warned(c) ? "1" : "0");
+            put("AgeStage", () => NpcAge.Stage(c));
+            put("Facts", () =>
+            {
+                Dictionary<string, string> fx = AboutTalk.FactsByKey(r.Key, false);
+                if (fx == null) return "";
+                var l = new List<string>();
+                foreach (var kv in fx) l.Add(kv.Key + "=" + kv.Value);
+                return string.Join(";", l.ToArray());
+            });
+            put("Arch", () => { NpcArch a = Archetypes.For(c); return a != null ? a.Primary + "/" + a.Secondary : ""; });
+            return d;
+        }
+
+        // Raise the fists in Interact mode (same as picking "Fist" on the hand row): the NPC's [First:FistsRaised] reaction,
+        // opinion FistsRaised / FistsRaisedGuards. False for children, with Interact off or no talk.
+        public static bool RaiseFists()
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            if (m == null || !IsOpen || !ConversationModeMain.FistAllowed(Social.Current)) return false;
+            m.OnFistsRaised();
+            return true;
+        }
+
+        // Lean in: the portrait zoom the personal-space check reads (1 = fit; from [Sum:SpaceZoomStart] 1.5 the NPC may notice,
+        // checked every [Sum:SpaceCheckEvery] s while held). False with no talk.
+        public static bool Zoom(float z)
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            return m != null && IsOpen && m.TestZoom(z);
+        }
+
+        // Start a Second chances moment on the open talk as if it had just happened: "Deflect" (a brushed-off question),
+        // "Bust" (caught staring, no hit), "Refused" (a brush-off). The response rows (Apologize, Bribe, Intimidate, Smooth
+        // talk, Let it go) then show as Rows() kind 6. False for other kinds or with no talk.
+        public static bool Moment(string kind)
+        {
+            SocialContext c = Social.Current;
+            if (!IsOpen || c == null) return false;
+            ContextualResponses.Kind k;
+            switch (kind)
+            {
+                case "Deflect": k = ContextualResponses.Kind.Deflect; break;
+                case "Bust": k = ContextualResponses.Kind.Bust; break;
+                case "Refused": k = ContextualResponses.Kind.Refused; break;
+                default: return false;
+            }
+            ContextualResponses.Raise(c, k, "Test", k == ContextualResponses.Kind.Bust);
+            return true;
+        }
+
+        public static bool Close()
+        {
+            ConversationModeMain m = ConversationModeMain.Instance;
+            DaggerfallTalkWindow w = m != null ? m.ActiveTalkWindow : null;
+            if (w == null) return false;
+            w.CloseWindow();
+            return true;
+        }
+    }
+}

@@ -1,0 +1,5575 @@
+# PrejudiceLines.txt - racial prejudice remarks (CM 0.66.0+). Writer thread, 2026-12-19.
+# Keys: [Prejudice:<Greet|Brush|Idle|Service|Opinion>:<NpcRace>:<TargetRace>:<Warm|Mild|Cool|Hostile>](:variant)
+# Lookup: exact, <NpcRace>:Any, Any:<Target>, Any:Any; same race = exact + <NpcRace>:Any only. No Children lines.
+# Greet = remark said before the normal greeting (no greeting words). Opinion replaces the answer (%target = race asked about).
+# Tokens: %prace / %aprace / %praces = player race (singular / with article / plural). Slang used only where attested in TES lore.
+
+# ===== Greet: race pairs =====
+
+[Prejudice:Greet:DarkElf:DarkElf:Warm]
+Ah, one of our own. Good. These outlanders wear on me.
+A Dunmer face. Ashes and fire, it's good to see.
+
+[Prejudice:Greet:DarkElf:DarkElf:Mild]
+Another Dunmer this far from home. Strange times.
+A kinsman. Which House, I wonder?
+
+[Prejudice:Greet:DarkElf:DarkElf:Cool]
+A Dunmer who walks with outlanders. Hm.
+You've been in the West too long, kinsman.
+
+[Prejudice:Greet:DarkElf:DarkElf:Hostile]
+A Dunmer, and still you shame us.
+Kin or not, keep your distance.
+
+[Prejudice:Greet:DarkElf:Argonian:Warm]
+An Argonian with some bearing. Rare.
+Hm. You're cleaner than most of your kind.
+
+[Prejudice:Greet:DarkElf:Argonian:Mild]
+A lizard, out of the marsh. Lost?
+Argonian. Keep your tail to yourself.
+
+[Prejudice:Greet:DarkElf:Argonian:Cool]
+Back home, your kind were good for hauling and little else.
+A lizard playing at freedom. How quaint.
+
+[Prejudice:Greet:DarkElf:Argonian:Hostile]
+N'wah. Lizard. I'll suffer you briefly.
+Your kind belong in chains, or back in the swamp.
+
+[Prejudice:Greet:DarkElf:Khajiit:Warm]
+A Khajiit with manners. Will wonders never cease.
+Hm. You don't smell of sugar. Good.
+
+[Prejudice:Greet:DarkElf:Khajiit:Mild]
+Cat. Keep your paws where I can see them.
+A Khajiit. Count my purse, will I?
+
+[Prejudice:Greet:DarkElf:Khajiit:Cool]
+Back home, cats like you fetched a fair price.
+Mind yourself, cat. I know your kind.
+
+[Prejudice:Greet:DarkElf:Khajiit:Hostile]
+N'wah. Mangy cat. Make it quick.
+Your kind belong on a slaver's leash.
+
+[Prejudice:Greet:DarkElf:Nord:Warm]
+A Nord with sense. I've met fewer than you'd think.
+Hm. You fought well somewhere, by the look of you.
+
+[Prejudice:Greet:DarkElf:Nord:Mild]
+A snowman. Far from your ice.
+Nord. Try not to drink everything in sight.
+
+[Prejudice:Greet:DarkElf:Nord:Cool]
+Snowback. Your kind burned our lands once.
+A Nord. Savages with a thin veneer of civilisation.
+
+[Prejudice:Greet:DarkElf:Nord:Hostile]
+N'wah snowman. You're a long way from your ice.
+Your people's axes still stain our history, Nord.
+
+[Prejudice:Greet:DarkElf:Redguard:Warm]
+A Redguard. At least your kind can fight.
+Hm. Hardy folk, Redguards. I respect that.
+
+[Prejudice:Greet:DarkElf:Redguard:Mild]
+Goblin-meat. Far from your sands.
+A Redguard. Keep your sword sheathed.
+
+[Prejudice:Greet:DarkElf:Redguard:Cool]
+Redguards are outlanders. Foreigners.
+Goblin-meat. Far from home, and not missed here.
+
+[Prejudice:Greet:DarkElf:Redguard:Hostile]
+N'wah. Goblin-meat. Don't waste my time.
+Your kind are fit for the arena and nothing else.
+
+[Prejudice:Greet:DarkElf:HighElf:Warm]
+An Altmer who isn't looking down at me. Remarkable.
+Cousin from the Isles. Sit with your betters, for once.
+
+[Prejudice:Greet:DarkElf:HighElf:Mild]
+Goldenrod. Lost your way to some tower?
+An Altmer. Your nose is rather high.
+
+[Prejudice:Greet:DarkElf:HighElf:Cool]
+Altmer. Your faith in big buildings won't help you here.
+Hm. A goldenrod among the apes. Fitting.
+
+[Prejudice:Greet:DarkElf:HighElf:Hostile]
+N'wah, golden or not.
+Spare me your Summerset airs, Altmer.
+
+[Prejudice:Greet:DarkElf:WoodElf:Warm]
+A Bosmer. Quick hands, quick eyes. I like that.
+Hm. Your people at least know a good bow.
+
+[Prejudice:Greet:DarkElf:WoodElf:Mild]
+Treehugger. Eaten any of your guests lately?
+A Bosmer. Small, and loud.
+
+[Prejudice:Greet:DarkElf:WoodElf:Cool]
+Bosmer. Your clans can't even agree on supper.
+A treehugger. Don't touch anything.
+
+[Prejudice:Greet:DarkElf:WoodElf:Hostile]
+N'wah treehugger. Be brief.
+Cannibal. Keep your teeth to yourself.
+
+[Prejudice:Greet:DarkElf:Breton:Warm]
+A Breton with some magic in you. Good.
+Half an elf, at least. It shows.
+
+[Prejudice:Greet:DarkElf:Breton:Mild]
+A Breton. Half an elf, half an ape.
+Mongrel. Still, you smell of magic.
+
+[Prejudice:Greet:DarkElf:Breton:Cool]
+Mongrel. Don't pretend you're one of us.
+Blunt-eared ape with a drop of elf. How sad.
+
+[Prejudice:Greet:DarkElf:Breton:Hostile]
+N'wah mongrel. I'll suffer you briefly.
+Half-breed ape. Keep walking.
+
+[Prejudice:Greet:HighElf:HighElf:Warm]
+Ah, a cousin from the Isles. How refreshing.
+Finally, someone with breeding.
+
+[Prejudice:Greet:HighElf:HighElf:Mild]
+An Altmer, this far from Summerset. Curious.
+Cousin. Do try not to go native.
+
+[Prejudice:Greet:HighElf:HighElf:Cool]
+An Altmer keeping such common company. Hm.
+You've been among the young races too long.
+
+[Prejudice:Greet:HighElf:HighElf:Hostile]
+An Altmer, and yet so crude. Shameful.
+You disgrace the Isles.
+
+[Prejudice:Greet:HighElf:Breton:Warm]
+A Breton with talent. The elf in you, no doubt.
+Hm. Your magic is almost respectable.
+
+[Prejudice:Greet:HighElf:Breton:Mild]
+A Breton. Half a cousin, I suppose.
+Mongrel blood, but magic in it.
+
+[Prejudice:Greet:HighElf:Breton:Cool]
+Ape with a little elf in you. Don't let it go to your head.
+A mongrel. How do you bear it?
+
+[Prejudice:Greet:HighElf:Breton:Hostile]
+Half-breed. Don't presume kinship.
+Mongrel. Keep your distance.
+
+[Prejudice:Greet:HighElf:Redguard:Warm]
+A Redguard. Skilled with a blade, I'm told. Admirable.
+Hm. Your kind fight well. For a young race.
+
+[Prejudice:Greet:HighElf:Redguard:Mild]
+A Redguard. Do keep that sword sheathed.
+Ah, one of the young races. Hello, I suppose.
+
+[Prejudice:Greet:HighElf:Redguard:Cool]
+Ape. A well-armed one, but an ape.
+A Redguard. The martial deficiencies of mainlanders, on display.
+
+[Prejudice:Greet:HighElf:Redguard:Hostile]
+Blunt-eared ape. Be brief.
+Spare me your sword-waving, Redguard.
+
+[Prejudice:Greet:HighElf:Nord:Warm]
+A Nord. Loud, but honest. I suppose that counts for something.
+Hm. Brave. Your people are, at least.
+
+[Prejudice:Greet:HighElf:Nord:Mild]
+A Nord. Please don't shout.
+Ah. A snowman. How rustic.
+
+[Prejudice:Greet:HighElf:Nord:Cool]
+An ape from the ice. Charming.
+Nord. Your resentment of elves is tiresome.
+
+[Prejudice:Greet:HighElf:Nord:Hostile]
+Blunt-eared ape. Speak, then.
+A Nord. Foul-smelling, as expected.
+
+[Prejudice:Greet:HighElf:WoodElf:Warm]
+A Bosmer. Lively. And such fine archers.
+Hm. Cousin from the woods. Well met, for once.
+
+[Prejudice:Greet:HighElf:WoodElf:Mild]
+A Bosmer. Do wipe your feet.
+Cousin of the forest. Unruly as ever, I see.
+
+[Prejudice:Greet:HighElf:WoodElf:Cool]
+Treehugger. Your clans are an embarrassment to the Aldmer.
+A Bosmer. Must you be so loud?
+
+[Prejudice:Greet:HighElf:WoodElf:Hostile]
+Little meat-eater. Not one step closer.
+Treehugger. Far from your trees, aren't you?
+
+[Prejudice:Greet:HighElf:DarkElf:Warm]
+A Dunmer with manners. One of the better ones.
+Hm. Cousin. Despite everything.
+
+[Prejudice:Greet:HighElf:DarkElf:Mild]
+A Dunmer. Ash on your boots, I expect.
+Gray-skin. Still sulking about the Chimer?
+
+[Prejudice:Greet:HighElf:DarkElf:Cool]
+Gray-skin. Your kind chose your path. Live with it.
+A Dunmer. Must you glower so?
+
+[Prejudice:Greet:HighElf:DarkElf:Hostile]
+Gray-skin. Be brief.
+Your Tribunal are mortals playing gods, Dunmer.
+
+[Prejudice:Greet:HighElf:Khajiit:Warm]
+A Khajiit. Graceful, I'll grant you.
+Hm. Your kind are quick. Admirable, in its way.
+
+[Prejudice:Greet:HighElf:Khajiit:Mild]
+A Khajiit. Mind the furniture.
+Cat. Do try not to steal anything.
+
+[Prejudice:Greet:HighElf:Khajiit:Cool]
+Cat. Keep your claws to yourself.
+A Khajiit. I'll watch my purse.
+
+[Prejudice:Greet:HighElf:Khajiit:Hostile]
+Mangy cat. Not one step closer.
+Furlicker. How dare you approach.
+
+[Prejudice:Greet:HighElf:Argonian:Warm]
+An Argonian. You speak well. Surprising.
+Hm. Your people are resilient. I'll grant that.
+
+[Prejudice:Greet:HighElf:Argonian:Mild]
+An Argonian. How exotic.
+Lizard. You're dripping.
+
+[Prejudice:Greet:HighElf:Argonian:Cool]
+Pondscum. Keep your distance.
+Lizard. The marsh misses you, I'm sure.
+
+[Prejudice:Greet:HighElf:Argonian:Hostile]
+Pondscum. Not one step closer.
+A lizard dares speak to me?
+
+[Prejudice:Greet:WoodElf:WoodElf:Warm]
+A fellow Bosmer! The Green be with you!
+Ha! Another child of Valenwood! Well met!
+
+[Prejudice:Greet:WoodElf:WoodElf:Mild]
+A Bosmer, far from the trees. Me too.
+Cousin! Eat anything good lately?
+
+[Prejudice:Greet:WoodElf:WoodElf:Cool]
+A Bosmer acting like a city stiff. Hm.
+Forgotten the Green Pact out here, cousin?
+
+[Prejudice:Greet:WoodElf:WoodElf:Hostile]
+A Bosmer, and you shame the Green.
+Kin or not, keep your distance.
+
+[Prejudice:Greet:WoodElf:HighElf:Warm]
+An Altmer who smiles! I'll tell everyone.
+Hm. You're less stiff than most goldenrods.
+
+[Prejudice:Greet:WoodElf:HighElf:Mild]
+Goldenrod. Lost?
+An Altmer. Mind you don't trip on your nose.
+
+[Prejudice:Greet:WoodElf:HighElf:Cool]
+Goldenrod. Lording it over us, as always.
+Altmer. Valenwood doesn't need your guidance.
+
+[Prejudice:Greet:WoodElf:HighElf:Hostile]
+Goldenrod. Lost your way to some tower?
+Altmer. Keep your contempt to yourself.
+
+[Prejudice:Greet:WoodElf:Khajiit:Warm]
+A Khajiit! Fancy a drink and a prank?
+Ha! Cat! Old rivals, good friends.
+
+[Prejudice:Greet:WoodElf:Khajiit:Mild]
+Cat. Don't eat my supper.
+A Khajiit. Watch my purse, will I?
+
+[Prejudice:Greet:WoodElf:Khajiit:Cool]
+Cat. Our peoples never got on.
+Khajiit. I'll keep my distance.
+
+[Prejudice:Greet:WoodElf:Khajiit:Hostile]
+Mangy cat. Get on with it.
+Khajiit. Keep your claws off my things.
+
+[Prejudice:Greet:WoodElf:Argonian:Warm]
+An Argonian! Welcome, friend.
+Ha, a friend from the marshes! Good to see you.
+
+[Prejudice:Greet:WoodElf:Argonian:Mild]
+An Argonian. Long way from home.
+Hello, scales.
+
+[Prejudice:Greet:WoodElf:Argonian:Cool]
+Lizard. Keep your distance.
+An Argonian. Hm.
+
+[Prejudice:Greet:WoodElf:Argonian:Hostile]
+Lizard. Make it short.
+Pondscum. Not here.
+
+[Prejudice:Greet:Nord:Nord:Warm]
+A Nord! Good. Someone who speaks plain.
+Ha! Kin from the north! Well met!
+
+[Prejudice:Greet:Nord:Nord:Mild]
+A Nord, far from the snow. Like me.
+Northern blood. I can always tell.
+
+[Prejudice:Greet:Nord:Nord:Cool]
+A Nord who's gone soft in the south. Hm.
+You've forgotten the cold, kinsman.
+
+[Prejudice:Greet:Nord:Nord:Hostile]
+A Nord, and still a coward. Shameful.
+Kin or not, you shame the north.
+
+[Prejudice:Greet:Nord:DarkElf:Warm]
+A Dunmer who doesn't sneer. Well, well.
+Gray-skin, but a decent sort, I'd wager.
+
+[Prejudice:Greet:Nord:DarkElf:Mild]
+Gray-skin. Keep your sorcery to yourself.
+A Dunmer. Always glaring.
+
+[Prejudice:Greet:Nord:DarkElf:Cool]
+Gray-skin. My people have no love for yours.
+Dunmer. I'll keep an eye on you.
+
+[Prejudice:Greet:Nord:DarkElf:Hostile]
+Gray-skin. I'll suffer you briefly.
+Ash-born. Far from your volcano.
+
+[Prejudice:Greet:Nord:HighElf:Warm]
+An Altmer who's not stuck up. That's a first.
+Hm. You're all right, for an elf.
+
+[Prejudice:Greet:Nord:HighElf:Mild]
+Goldenrod. Mind your nose on the ceiling.
+An Altmer. Here to look down on us?
+
+[Prejudice:Greet:Nord:HighElf:Cool]
+Elf. My people remember what yours are like.
+Goldenrod. Keep your airs.
+
+[Prejudice:Greet:Nord:HighElf:Hostile]
+Knife-ear. Not one step closer.
+Goldenrod. Hmph. Go on.
+
+[Prejudice:Greet:Nord:Khajiit:Warm]
+A Khajiit! Good fighter, I'd wager.
+Hm. You've got claws and spine. I respect that.
+
+[Prejudice:Greet:Nord:Khajiit:Mild]
+Cat. Keep your paws off my things.
+A Khajiit. Light fingers, I bet.
+
+[Prejudice:Greet:Nord:Khajiit:Cool]
+Cat. I'll watch my purse.
+Khajiit. I don't trust your kind.
+
+[Prejudice:Greet:Nord:Khajiit:Hostile]
+Mangy cat. Make it quick.
+Furlicker. Be brief.
+
+[Prejudice:Greet:Nord:Argonian:Warm]
+An Argonian. Tough hide. I like it.
+Hm. You look like you can take a hit.
+
+[Prejudice:Greet:Nord:Argonian:Mild]
+Lizard. Far from your swamp.
+An Argonian. Dripping on the floor.
+
+[Prejudice:Greet:Nord:Argonian:Cool]
+Lizard. Keep your distance.
+Scaleback. I don't trust what I can't read.
+
+[Prejudice:Greet:Nord:Argonian:Hostile]
+Lizard. Still dripping swamp, I see.
+Scaleskin. Speak, then.
+
+[Prejudice:Greet:Nord:Breton:Warm]
+A Breton. Allies, our peoples. Good.
+Ha! A Breton with a firm handshake. Rare.
+
+[Prejudice:Greet:Nord:Breton:Mild]
+A Breton. All magic and manners.
+Breton. Soft hands, I bet.
+
+[Prejudice:Greet:Nord:Breton:Cool]
+A Breton. My people have grown suspicious of yours.
+Breton. Too much elf in you.
+
+[Prejudice:Greet:Nord:Breton:Hostile]
+Mongrel. Get on with it.
+Breton. Half an elf, all trouble.
+
+[Prejudice:Greet:Nord:Redguard:Warm]
+A Redguard! Now there's a fighter.
+Ha! Redguard. I'd share an ale with you.
+
+[Prejudice:Greet:Nord:Redguard:Mild]
+A Redguard. Sword arm looks sound.
+Redguard. Long way from the desert.
+
+[Prejudice:Greet:Nord:Redguard:Cool]
+Redguard. Keep your sword in its sheath.
+A Redguard. Hm. Proud folk.
+
+[Prejudice:Greet:Nord:Redguard:Hostile]
+Redguard. Be brief.
+Desert dog. Make it short.
+
+[Prejudice:Greet:Breton:Breton:Warm]
+A fellow Breton! Good to see a civilised face.
+Ah, one of us. How lovely.
+
+[Prejudice:Greet:Breton:Breton:Mild]
+A Breton. From which kingdom, I wonder?
+Ah, a Breton. Daggerfall or Wayrest?
+
+[Prejudice:Greet:Breton:Breton:Cool]
+A Breton who keeps poor company. Hm.
+Another Breton. Not from a good family, I'd say.
+
+[Prejudice:Greet:Breton:Breton:Hostile]
+A Breton, and a disgrace to the Bay.
+Kin? Not with manners like that.
+
+[Prejudice:Greet:Breton:Redguard:Warm]
+A Redguard. Rivals, but honourable ones.
+Hm. Sentinel's finest, are you?
+
+[Prejudice:Greet:Breton:Redguard:Mild]
+A Redguard. Sentinel's sent another, I see.
+Redguard. Keep that scimitar sheathed.
+
+[Prejudice:Greet:Breton:Redguard:Cool]
+A Redguard. We've repelled your kind before.
+Redguard. Hammerfell's that way.
+
+[Prejudice:Greet:Breton:Redguard:Hostile]
+Redguard. Back across the Bay with you.
+Desert dog. Hmph. Go on.
+
+[Prejudice:Greet:Breton:HighElf:Warm]
+An Altmer. Our ancestors had much in common.
+Hm. Cousin, of a sort. Well met.
+
+[Prejudice:Greet:Breton:HighElf:Mild]
+An Altmer. Looking down at us again?
+Goldenrod. How tall you are.
+
+[Prejudice:Greet:Breton:HighElf:Cool]
+Elf. We threw off the Direnni once.
+An Altmer. We've no need of your guidance.
+
+[Prejudice:Greet:Breton:HighElf:Hostile]
+Knife-ear. Make it quick.
+Goldenrod. Be brief.
+
+[Prejudice:Greet:Breton:Khajiit:Warm]
+A Khajiit. Charming, actually.
+Hm. Graceful. Your people are, at least.
+
+[Prejudice:Greet:Breton:Khajiit:Mild]
+Cat. I'll watch my purse.
+A Khajiit. How exotic.
+
+[Prejudice:Greet:Breton:Khajiit:Cool]
+Cat. I don't trust your kind.
+A Khajiit. Keep your paws to yourself.
+
+[Prejudice:Greet:Breton:Khajiit:Hostile]
+Mangy cat. Speak, then.
+Furlicker. Get on with it.
+
+[Prejudice:Greet:Breton:Argonian:Warm]
+An Argonian. Polite, too. Lovely.
+Hm. Your people are hardy, I'll say.
+
+[Prejudice:Greet:Breton:Argonian:Mild]
+An Argonian. How strange.
+Lizard. Dripping again.
+
+[Prejudice:Greet:Breton:Argonian:Cool]
+Lizard. Keep your distance.
+Pondscum. Not here.
+
+[Prejudice:Greet:Breton:Argonian:Hostile]
+Lizard. Make it short.
+Pondscum. Hmph. Go on.
+
+[Prejudice:Greet:Redguard:Redguard:Warm]
+A fellow Redguard. Well met, cousin of the sands.
+Ha! Hammerfell blood. Good to see.
+
+[Prejudice:Greet:Redguard:Redguard:Mild]
+A Redguard. Crown or Forebear, I wonder?
+Another child of Hammerfell.
+
+[Prejudice:Greet:Redguard:Redguard:Cool]
+A Redguard who has forgotten the sword. Hm.
+You've grown soft, cousin.
+
+[Prejudice:Greet:Redguard:Redguard:Hostile]
+A Redguard, and a coward. Shameful.
+Kin or not, keep your distance.
+
+[Prejudice:Greet:Redguard:Breton:Warm]
+A Breton. Rivals, but honest ones.
+Hm. A Breton who can hold a blade. Rare.
+
+[Prejudice:Greet:Redguard:Breton:Mild]
+A Breton. Daggerfall sent you, did it?
+Breton. All magic, no muscle.
+
+[Prejudice:Greet:Redguard:Breton:Cool]
+Breton. Your kind never stop scheming.
+A Breton. Keep your spells to yourself.
+
+[Prejudice:Greet:Redguard:Breton:Hostile]
+Breton. Back across the Bay.
+Mongrel. Make it quick.
+
+[Prejudice:Greet:Redguard:DarkElf:Warm]
+A Dunmer. Hardy folk. Respect.
+Hm. You look like you've survived a lot.
+
+[Prejudice:Greet:Redguard:DarkElf:Mild]
+A Dunmer. Glowering, as always.
+Gray-skin. Long way from your ash.
+
+[Prejudice:Greet:Redguard:DarkElf:Cool]
+Gray-skin. I know what your kind call mine.
+Dunmer. Keep your insults behind your teeth.
+
+[Prejudice:Greet:Redguard:DarkElf:Hostile]
+Gray-skin. Be brief.
+Ash-born. Speak, then.
+
+[Prejudice:Greet:Redguard:Nord:Warm]
+A Nord! A real fighter. Good.
+Ha. You look like you can swing an axe.
+
+[Prejudice:Greet:Redguard:Nord:Mild]
+A Nord. Long way from the cold.
+Nord. Try not to break anything.
+
+[Prejudice:Greet:Redguard:Nord:Cool]
+A Nord. Keep your axe sheathed.
+Nord. Loud folk.
+
+[Prejudice:Greet:Redguard:Nord:Hostile]
+Snowback. Get on with it.
+Nord. Far from your ice.
+
+[Prejudice:Greet:Imperial:Khajiit:Warm]
+A Khajiit. A loyal subject of the Empire, I trust?
+Hm. Elsweyr sends fine folk, sometimes.
+
+[Prejudice:Greet:Imperial:Khajiit:Mild]
+A Khajiit. I'll keep a hand on my purse.
+Cat. The Empire is watching, you know.
+
+[Prejudice:Greet:Imperial:Khajiit:Cool]
+Cat. The law applies to you, too.
+A Khajiit. Papers in order, I hope?
+
+[Prejudice:Greet:Imperial:Khajiit:Hostile]
+Mangy cat. Move along.
+Furlicker. I'll suffer you briefly.
+
+[Prejudice:Greet:Imperial:Argonian:Warm]
+An Argonian. Black Marsh sends hardy folk.
+Hm. A loyal subject, are you?
+
+[Prejudice:Greet:Imperial:Argonian:Mild]
+An Argonian. How exotic.
+Lizard. Mind the floor.
+
+[Prejudice:Greet:Imperial:Argonian:Cool]
+Lizard. The Empire has prisons in your marsh, you know.
+An Argonian. Papers, please. Joking. Mostly.
+
+[Prejudice:Greet:Imperial:Argonian:Hostile]
+Lizard. Move along.
+Pondscum. Make it short.
+
+[Prejudice:Greet:Imperial:DarkElf:Warm]
+A Dunmer. Morrowind's a proud province.
+Hm. Loyal to the Empire, I hope?
+
+[Prejudice:Greet:Imperial:DarkElf:Mild]
+A Dunmer. Still keeping slaves, are we?
+Gray-skin. The Empire tolerates your customs. Barely.
+
+[Prejudice:Greet:Imperial:DarkElf:Cool]
+Gray-skin. The Empire is watching your Houses.
+A Dunmer. Mind the Emperor's law.
+
+[Prejudice:Greet:Imperial:DarkElf:Hostile]
+Gray-skin. Move along.
+Ash-born. Hmph. Go on.
+
+[Prejudice:Greet:Imperial:Nord:Warm]
+A Nord! Many of your kind serve the Legion with honour.
+Ha. Good Legion stock, by the look of you.
+
+[Prejudice:Greet:Imperial:Nord:Mild]
+A Nord. Loud, but loyal.
+Nord. Try not to start a brawl.
+
+[Prejudice:Greet:Imperial:Nord:Cool]
+A Nord. Keep that temper in check.
+Nord. The Empire expects order.
+
+[Prejudice:Greet:Imperial:Nord:Hostile]
+Snowback. Move along.
+Nord brute. Make it quick.
+
+[Prejudice:Greet:Imperial:Breton:Warm]
+A Breton. A fine province, High Rock.
+Hm. Breton manners. Good.
+
+[Prejudice:Greet:Imperial:Breton:Mild]
+A Breton. Which petty kingdom this time?
+Breton. Always squabbling, your kings.
+
+[Prejudice:Greet:Imperial:Breton:Cool]
+Breton. Your kings cause the Empire endless trouble.
+A Breton. Keep your schemes small.
+
+[Prejudice:Greet:Imperial:Breton:Hostile]
+Mongrel. Move along.
+Breton. Be brief.
+
+[Prejudice:Greet:Imperial:Redguard:Warm]
+A Redguard. Hammerfell's warriors are the Empire's pride.
+Hm. A fine sword arm, I'd wager.
+
+[Prejudice:Greet:Imperial:Redguard:Mild]
+A Redguard. Still sore about the Empire?
+Redguard. Proud folk.
+
+[Prejudice:Greet:Imperial:Redguard:Cool]
+A Redguard. The Empire remembers Hammerfell's stubbornness.
+Redguard. Mind the law.
+
+[Prejudice:Greet:Imperial:Redguard:Hostile]
+Redguard. Move along.
+Desert dog. Speak, then.
+
+[Prejudice:Greet:Orc:Breton:Warm]
+A Breton who looks an Orc in the eye. Good.
+Hm. You've got spine, Breton.
+
+[Prejudice:Greet:Orc:Breton:Mild]
+A Breton. Soft hands, like the rest.
+Breton. Seen your kind sack Orsinium.
+
+[Prejudice:Greet:Orc:Breton:Cool]
+Breton. Your kings burned Orsinium.
+A Breton. I'll watch you.
+
+[Prejudice:Greet:Orc:Breton:Hostile]
+Breton. I'll suffer you briefly.
+Your kind murdered Orcs. Get on with it.
+
+[Prejudice:Greet:Orc:HighElf:Warm]
+An Altmer who doesn't sneer. Surprising.
+Hm. You're all right, elf.
+
+[Prejudice:Greet:Orc:HighElf:Mild]
+Goldenrod. Sneer at me, will you?
+An Altmer. Looking down your nose?
+
+[Prejudice:Greet:Orc:HighElf:Cool]
+Elf. Your kind call mine the feculence of Boethiah.
+Goldenrod. Keep your contempt.
+
+[Prejudice:Greet:Orc:HighElf:Hostile]
+Goldenrod. Speak carefully, or I'll break you.
+Knife-ear. Make it short.
+
+[Prejudice:Greet:Khajiit:Khajiit:Warm]
+Ah, a kinsman! This one is glad. Sugar and moonlight, friend.
+Khajiit! Walk with warm sands, friend.
+
+[Prejudice:Greet:Khajiit:Khajiit:Mild]
+Another Khajiit, far from the sands. Like this one.
+Kin. This one sees you.
+
+[Prejudice:Greet:Khajiit:Khajiit:Cool]
+A Khajiit who forgets the moons. Hm.
+Kin, but this one does not trust you.
+
+[Prejudice:Greet:Khajiit:Khajiit:Hostile]
+Kin or not, keep away from this one.
+You shame the moons.
+
+[Prejudice:Greet:Khajiit:WoodElf:Warm]
+A Bosmer! This one has missed the old rivalry. And the festivals.
+Ha, tree-friend! Drinks and pranks, yes?
+
+[Prejudice:Greet:Khajiit:WoodElf:Mild]
+A Bosmer. This one watches its supper.
+Tree-folk. Hm.
+
+[Prejudice:Greet:Khajiit:WoodElf:Cool]
+Bosmer. Our peoples never got on.
+A Bosmer. This one keeps its distance.
+
+[Prejudice:Greet:Khajiit:WoodElf:Hostile]
+Bosmer. Not one step closer to this one.
+Tree-eater. Hmph. Go on.
+
+[Prejudice:Greet:Khajiit:DarkElf:Warm]
+A Dunmer who does not hunt Khajiit. Good.
+This one hopes you are kinder than your kin.
+
+[Prejudice:Greet:Khajiit:DarkElf:Mild]
+A Dunmer. This one keeps its distance.
+Dark elf. This one is watching.
+
+[Prejudice:Greet:Khajiit:DarkElf:Cool]
+Dunmer. This one has heard what your kind do to Khajiit.
+A Dunmer. This one sees no chains on you. Yet.
+
+[Prejudice:Greet:Khajiit:DarkElf:Hostile]
+Slaver. Not one step closer to this one.
+Dunmer. This one will not be your chattel.
+
+[Prejudice:Greet:Argonian:Argonian:Warm]
+Ah, one of our own. Good. The Hist is with us.
+A fellow Argonian. Welcome, friend.
+
+[Prejudice:Greet:Argonian:Argonian:Mild]
+Another Argonian, far from the marsh.
+Kin. I see you.
+
+[Prejudice:Greet:Argonian:Argonian:Cool]
+An Argonian who forgets the Hist. Hm.
+Kin, but I don't trust you.
+
+[Prejudice:Greet:Argonian:Argonian:Hostile]
+You shame the Hist.
+Kin or not, keep your distance.
+
+[Prejudice:Greet:Argonian:DarkElf:Warm]
+A Dunmer who does not sneer. Strange.
+I hope you're kinder than your kin.
+
+[Prejudice:Greet:Argonian:DarkElf:Mild]
+A Dunmer. I'll watch you.
+Dark elf. Keep your chains to yourself.
+
+[Prejudice:Greet:Argonian:DarkElf:Cool]
+Dunmer. Your people raided my people for slaves.
+A slaver's kin. Hm.
+
+[Prejudice:Greet:Argonian:DarkElf:Hostile]
+Slaver. Not one step closer.
+Dunmer. I'll never kneel to your kind.
+
+# ===== Greet: speaker race, any target =====
+
+[Prejudice:Greet:DarkElf:Any:Warm]
+An outlander with manners. Rare.
+Hm. You're less of a n'wah than most.
+
+[Prejudice:Greet:DarkElf:Any:Mild]
+Outlander.
+Another foreigner. Wonderful.
+
+[Prejudice:Greet:DarkElf:Any:Cool]
+N'wah.
+Outlander. Watch yourself.
+
+[Prejudice:Greet:DarkElf:Any:Hostile]
+N'wah. I'll suffer you briefly.
+Filthy outlander. Make it quick.
+
+[Prejudice:Greet:HighElf:Any:Warm]
+You're refined, for one of the lesser races.
+Hm. Almost civilised.
+
+[Prejudice:Greet:HighElf:Any:Mild]
+One of the lesser races. Hello.
+Ah. A young race.
+
+[Prejudice:Greet:HighElf:Any:Cool]
+Lesser blood. Keep your distance.
+Hm. How common.
+
+[Prejudice:Greet:HighElf:Any:Hostile]
+Inferior creature. Be brief.
+You're beneath my notice.
+
+[Prejudice:Greet:WoodElf:Any:Warm]
+An outsider! Welcome, welcome!
+Hello, stranger! Valenwood says welcome.
+
+[Prejudice:Greet:WoodElf:Any:Mild]
+An outsider. Hm.
+Stranger. Not from the woods, then.
+
+[Prejudice:Greet:WoodElf:Any:Cool]
+Outsider. Keep to the roads.
+Not one of the Green, are you?
+
+[Prejudice:Greet:WoodElf:Any:Hostile]
+Outsider. Not one step closer.
+You don't belong here.
+
+[Prejudice:Greet:Nord:Any:Warm]
+Not a Nord, but you'll do!
+Ha. You look sturdy, for a southerner.
+
+[Prejudice:Greet:Nord:Any:Mild]
+A southerner. Soft, I'd guess.
+Not a Nord. Pity.
+
+[Prejudice:Greet:Nord:Any:Cool]
+Southerner. Prove you're worth my time.
+Not a Nord. Hm.
+
+[Prejudice:Greet:Nord:Any:Hostile]
+Weakling. Speak, then.
+Southern softling. Get on with it.
+
+[Prejudice:Greet:Breton:Any:Warm]
+Not from the Bay, but welcome.
+A foreigner! How interesting.
+
+[Prejudice:Greet:Breton:Any:Mild]
+A foreigner. How quaint.
+Not from High Rock, are you?
+
+[Prejudice:Greet:Breton:Any:Cool]
+A foreigner. Mind your manners here.
+Hm. Not one of us.
+
+[Prejudice:Greet:Breton:Any:Hostile]
+Foreigner. Make it short.
+You're not welcome.
+
+[Prejudice:Greet:Redguard:Any:Warm]
+Not of Hammerfell, but you carry yourself well.
+Ha. A traveller. Welcome.
+
+[Prejudice:Greet:Redguard:Any:Mild]
+A foreigner. Hm.
+Not of the sands.
+
+[Prejudice:Greet:Redguard:Any:Cool]
+Foreigner. Prove your worth.
+Not of Hammerfell. Hm.
+
+[Prejudice:Greet:Redguard:Any:Hostile]
+Foreigner. Hmph. Go on.
+You're not welcome.
+
+[Prejudice:Greet:Imperial:Any:Warm]
+A loyal subject of the Empire. Good.
+Welcome, citizen.
+
+[Prejudice:Greet:Imperial:Any:Mild]
+A provincial. Hm.
+Not Cyrodiilic, are you?
+
+[Prejudice:Greet:Imperial:Any:Cool]
+Provincial. Mind the Emperor's law.
+Hm. Not one of us.
+
+[Prejudice:Greet:Imperial:Any:Hostile]
+Provincial rabble. Move along.
+Make it brief.
+
+[Prejudice:Greet:Orc:Any:Warm]
+You look strong. Good.
+Hm. You've got spine, outsider.
+
+[Prejudice:Greet:Orc:Any:Mild]
+Outsider.
+Soft outsider.
+
+[Prejudice:Greet:Orc:Any:Cool]
+Outsider. Your kind call us beasts.
+Hm. Soft.
+
+[Prejudice:Greet:Orc:Any:Hostile]
+Outsider. Watch your tongue, or I'll break you.
+Soft. Weak. Make it quick.
+
+[Prejudice:Greet:Khajiit:Any:Warm]
+Ah, a friend for this one. Walk with warm sands.
+A smoothskin with a kind face. Good.
+
+[Prejudice:Greet:Khajiit:Any:Mild]
+A smoothskin. This one sees you.
+Hm. Not Khajiit.
+
+[Prejudice:Greet:Khajiit:Any:Cool]
+Clawless. This one keeps its distance.
+Smoothskin. This one does not trust you.
+
+[Prejudice:Greet:Khajiit:Any:Hostile]
+Clawless. Not one step closer to this one.
+This one does not like you.
+
+[Prejudice:Greet:Argonian:Any:Warm]
+A warm-blood with a kind face. Good.
+Hm. Welcome, dryskin.
+
+[Prejudice:Greet:Argonian:Any:Mild]
+A warm-blood.
+Dryskin. Hm.
+
+[Prejudice:Greet:Argonian:Any:Cool]
+Dryskin. I don't trust your kind.
+Warm-blood. Keep your distance.
+
+[Prejudice:Greet:Argonian:Any:Hostile]
+Dryskin. Not one step closer.
+Warm-blood. Be brief.
+
+# ===== Greet: any speaker, target race =====
+
+[Prejudice:Greet:Any:Argonian:Warm]
+An Argonian. Tough as old leather, your kind.
+Hm. Your people endure. I'll give you that.
+
+[Prejudice:Greet:Any:Argonian:Mild]
+Lizard.
+An Argonian. Dripping, as usual.
+
+[Prejudice:Greet:Any:Argonian:Cool]
+Lizard. Keep your distance.
+Pondscum. Not here.
+
+[Prejudice:Greet:Any:Argonian:Hostile]
+Lizard. Good for hauling and little else.
+Pondscum. Still smelling of the marsh.
+
+[Prejudice:Greet:Any:Khajiit:Warm]
+A Khajiit. Graceful folk.
+Hm. Quick, your kind.
+
+[Prejudice:Greet:Any:Khajiit:Mild]
+Cat.
+A Khajiit. I'll watch my purse.
+
+[Prejudice:Greet:Any:Khajiit:Cool]
+Cat. Keep your claws to yourself.
+Khajiit. Sugar on your breath?
+
+[Prejudice:Greet:Any:Khajiit:Hostile]
+Mangy cat. Speak, then.
+Furlicker. Get on with it.
+
+[Prejudice:Greet:Any:DarkElf:Warm]
+A Dunmer. Hardy folk.
+Hm. Proud, your people. Rightly.
+
+[Prejudice:Greet:Any:DarkElf:Mild]
+Gray-skin.
+A Dunmer. Glowering, as usual.
+
+[Prejudice:Greet:Any:DarkElf:Cool]
+Gray-skin. I'll watch you.
+Dunmer. Keep your ash to yourself.
+
+[Prejudice:Greet:Any:DarkElf:Hostile]
+Gray-skin. Make it short.
+Ash-born. Hmph. Go on.
+
+[Prejudice:Greet:Any:HighElf:Warm]
+An Altmer. Clever folk.
+Hm. Learned, your people.
+
+[Prejudice:Greet:Any:HighElf:Mild]
+Goldenrod.
+An Altmer. Mind the ceiling.
+
+[Prejudice:Greet:Any:HighElf:Cool]
+Goldenrod. Keep your airs.
+Altmer. Looking down at me?
+
+[Prejudice:Greet:Any:HighElf:Hostile]
+Knife-ear. Make it quick.
+Goldenrod. Be brief.
+
+[Prejudice:Greet:Any:WoodElf:Warm]
+A Bosmer. Fine archers, your kind.
+Hm. Quick eyes, I'd wager.
+
+[Prejudice:Greet:Any:WoodElf:Mild]
+Treehugger.
+A Bosmer. Small and loud.
+
+[Prejudice:Greet:Any:WoodElf:Cool]
+Treehugger. Eaten anyone lately?
+Bosmer. Keep your teeth to yourself.
+
+[Prejudice:Greet:Any:WoodElf:Hostile]
+Cannibal. Speak, then.
+Treehugger. Get on with it.
+
+[Prejudice:Greet:Any:Breton:Warm]
+A Breton. Clever with magic.
+Hm. A Breton with talent, I'd guess.
+
+[Prejudice:Greet:Any:Breton:Mild]
+A Breton.
+Breton. Always scheming.
+
+[Prejudice:Greet:Any:Breton:Cool]
+Mongrel.
+A Breton. Half an elf.
+
+[Prejudice:Greet:Any:Breton:Hostile]
+Half-breed. Make it short.
+Mongrel. Hmph. Go on.
+
+[Prejudice:Greet:Any:Redguard:Warm]
+A Redguard. Born to the sword, your kind.
+Hm. A real warrior, I'd wager.
+
+[Prejudice:Greet:Any:Redguard:Mild]
+A Redguard.
+Redguard. Keep that sword sheathed.
+
+[Prejudice:Greet:Any:Redguard:Cool]
+Redguard. Proud, aren't you?
+A Redguard. Hm.
+
+[Prejudice:Greet:Any:Redguard:Hostile]
+Redguard. Make it quick.
+Desert dog. Be brief.
+
+[Prejudice:Greet:Any:Nord:Warm]
+A Nord. Brave folk.
+Ha. A Nord. Fearless, I'd bet.
+
+[Prejudice:Greet:Any:Nord:Mild]
+A Nord.
+Nord. Loud, aren't you?
+
+[Prejudice:Greet:Any:Nord:Cool]
+Snowman. Keep your temper.
+A Nord. Hm. Brute.
+
+[Prejudice:Greet:Any:Nord:Hostile]
+Snowback. Speak, then.
+Nord brute. Get on with it.
+
+# ===== Greet: any speaker, any target, web-tag variants =====
+
+[Prejudice:Greet:Any:Any:Warm]
+%aprace. Good. I've always got on with your people.
+Ah, %aprace. Your kind are welcome with me.
+
+[Prejudice:Greet:Any:Any:Mild]
+%aprace. Hm.
+Not often I see %aprace about.
+
+[Prejudice:Greet:Any:Any:Cool]
+%aprace. I'll keep an eye on you.
+Hm. %aprace. Your kind tend to bring trouble.
+
+[Prejudice:Greet:Any:Any:Hostile]
+%aprace. Of course it is.
+Your kind again. Wonderful.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Caregiver]
+%aprace, and a long way from your own people, I'd guess. You're welcome here.
+Oh, %aprace. Don't let anyone tell you that you don't belong.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Caregiver]
+%aprace. Well, you look like you could use a kind word.
+Hm, %aprace. I won't hold it against you.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Caregiver]
+%aprace. I'll be civil. I'll also be careful.
+I've seen %praces cause grief. Don't be one of them.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Caregiver]
+%aprace. I'll be kind to anyone, but you're testing that.
+Your people hurt someone I cared for. Remember that.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Creator]
+%aprace! Your people make such fine things.
+Ah, %aprace. Your folk have a good eye.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Creator]
+%aprace. Hm. Your people's work is odd, but it holds.
+%aprace. Different hands, different work.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Creator]
+%aprace. Your folk build nothing worth keeping.
+Hm. %aprace. Clumsy hands, your kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Creator]
+%aprace. Your people only ever break what others make.
+Your kind ruin everything they touch.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Everyman]
+%aprace. Good. Your kind are honest folk, in my experience.
+Ah, %aprace. Plain dealing, your people.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Everyman]
+%aprace. Well, we all bleed the same.
+%aprace. Fine, fine. Nothing against you.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Everyman]
+%aprace. Folk round here don't much like your kind.
+Hm. %aprace. Mind how you go.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Everyman]
+%aprace. Your sort aren't wanted round here.
+Everyone knows what your kind are like.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Explorer]
+%aprace! I've walked your people's lands. Beautiful places.
+Ah, %aprace. Your homeland is on my list. Fine folk.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Explorer]
+%aprace. I've met a few on the road.
+Hm, %aprace. Far from home, like me.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Explorer]
+%aprace. I was robbed on the road by your kind once.
+Hm. %aprace. I've learned to sleep light near your people.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Explorer]
+%aprace. I've seen your homeland, and that was enough.
+Your people chased me out of their lands. I remember.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Hero]
+%aprace. Your people have stood their ground before. I respect that.
+Ah, %aprace. Brave folk, yours.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Hero]
+%aprace. Courage comes in every shape.
+Hm, %aprace. Prove yourself, like anyone.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Hero]
+%aprace. Your kind have run from too many fights.
+Hm. %aprace. I'll judge you by what you do.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Hero]
+%aprace. Your people have blood on their hands.
+Your kind are what I swore to stand against.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Innocent]
+Oh, %aprace! I've always wanted to meet one of your people.
+%aprace! Your folk are lovely, everyone says so.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Innocent]
+Oh. %aprace. I've only heard stories.
+%aprace? Are the stories about your people true?
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Innocent]
+Oh. %aprace. Mother warned me about your people.
+%aprace. I'm told I should be careful.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Innocent]
+%aprace. Please, just stay over there.
+Everyone says your people are wicked.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Jester]
+Ha! %aprace! Finally, someone with a sense of humour.
+%aprace! Your people tell the best jokes.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Jester]
+%aprace. Heard a joke about your people once. Wasn't bad.
+Hm, %aprace. Walked in looking like the start of a joke.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Jester]
+%aprace. Ha. Are you the joke, or is it me?
+%aprace. Every tavern jest starts with your kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Jester]
+%aprace. Ha. No, wait. That wasn't funny at all.
+Your kind. Even I can't find the humour.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Lover]
+%aprace. Mm. Your people are lovely to look at.
+Ah, %aprace. I've always had a weakness for your kind.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Lover]
+%aprace. Hm. Not usually my sort.
+%aprace. I could get used to your kind.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Lover]
+%aprace. Hm. Your kind never did much for me.
+%aprace. Plain, aren't you? All your people are.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Lover]
+%aprace. I'd sooner kiss a slaughterfish.
+Your kind are ugly inside and out.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Magician]
+%aprace. Your people have a fine feel for the arcane.
+Ah, %aprace. Your blood carries old gifts.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Magician]
+%aprace. Your kind's talents lie elsewhere, I expect.
+Hm, %aprace. Gifted? We'll see.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Magician]
+%aprace. Your people meddle with forces beyond them.
+Hm. %aprace. Dull to the arcane, your kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Magician]
+%aprace. Your blood is as thin as your wits.
+Your kind waste every gift the Aedra gave them.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Outlaw]
+%aprace. Ha. Your kind know how to get by.
+%aprace. Good. Your people don't bow to anyone.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Outlaw]
+%aprace. Hm. As long as you're not a lawman.
+%aprace. I don't care what you are.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Outlaw]
+%aprace. Your kind always run to the guard.
+Hm. %aprace. Snitches, your people.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Outlaw]
+%aprace. Your kind bend the knee and call it honour.
+Your people are the boot on everyone's neck.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Ruler]
+%aprace. Your people have always kept good order.
+Ah, %aprace. Loyal stock, yours.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Ruler]
+%aprace. Know your place, and we'll get on.
+Hm, %aprace. Useful, perhaps.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Ruler]
+%aprace. Your people need governing.
+Hm. %aprace. Unruly folk, your kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Ruler]
+%aprace. Your kind should be kept under heel.
+Your people are a blight on any realm.
+
+[Prejudice:Greet:Any:Any:Warm:Arch:Sage]
+%aprace. Your people's histories are rich.
+Ah, %aprace. I've read much of your people. Admirable.
+
+[Prejudice:Greet:Any:Any:Mild:Arch:Sage]
+%aprace. The books say a great deal about your people. Not all of it fair.
+Hm, %aprace. Fascinating, in an academic sense.
+
+[Prejudice:Greet:Any:Any:Cool:Arch:Sage]
+%aprace. The histories don't flatter your people.
+Hm. %aprace. I've read what your kind have done.
+
+[Prejudice:Greet:Any:Any:Hostile:Arch:Sage]
+%aprace. Every chronicle of your people is a list of crimes.
+Your kind have earned their reputation.
+
+[Prejudice:Greet:Any:Any:Warm:Social:Commoners]
+%aprace! Your lot are good to us common folk.
+Ah, %aprace. Your people work hard, same as us.
+
+[Prejudice:Greet:Any:Any:Mild:Social:Commoners]
+%aprace. Don't see many of your sort round here.
+%aprace. Hm. Long as you pay your way.
+
+[Prejudice:Greet:Any:Any:Cool:Social:Commoners]
+%aprace. Folk round here won't like that.
+Hm. %aprace. Keep your head down.
+
+[Prejudice:Greet:Any:Any:Hostile:Social:Commoners]
+%aprace. Your kind aren't welcome on our streets.
+Folk round here know what your sort are.
+
+[Prejudice:Greet:Any:Any:Warm:Social:Merchants]
+%aprace! Your people pay fairly. Always glad to see one.
+Ah, %aprace. Your kind have good taste.
+
+[Prejudice:Greet:Any:Any:Mild:Social:Merchants]
+%aprace. Coin's coin.
+%aprace. Hm. As long as you're buying.
+
+[Prejudice:Greet:Any:Any:Cool:Social:Merchants]
+%aprace. I'll watch my stock, then.
+Hm. %aprace. Your kind haggle like thieves.
+
+[Prejudice:Greet:Any:Any:Hostile:Social:Merchants]
+%aprace. Your kind steal more than they buy.
+I've lost enough to your sort.
+
+[Prejudice:Greet:Any:Any:Warm:Social:Nobility]
+%aprace. Your people have produced some fine houses.
+Ah, %aprace. Your kind have an old dignity.
+
+[Prejudice:Greet:Any:Any:Mild:Social:Nobility]
+%aprace. How novel.
+%aprace. Hm. One does meet all sorts.
+
+[Prejudice:Greet:Any:Any:Cool:Social:Nobility]
+%aprace. One hopes you know your station.
+Hm. %aprace. How common.
+
+[Prejudice:Greet:Any:Any:Hostile:Social:Nobility]
+%aprace. Be brief, and do not embarrass me.
+Your kind should not be allowed near decent folk.
+
+[Prejudice:Greet:Any:Any:Warm:Social:Scholars]
+%aprace! Your culture fascinates me.
+Ah, %aprace. Your people have contributed much.
+
+[Prejudice:Greet:Any:Any:Mild:Social:Scholars]
+%aprace. An interesting people, academically.
+%aprace. Hm. I've read about you.
+
+[Prejudice:Greet:Any:Any:Cool:Social:Scholars]
+%aprace. Your people have been unkind to learning.
+Hm. %aprace. Not known for scholarship, your kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Social:Scholars]
+%aprace. Your kind have burned more books than they've written.
+Your people are the enemies of learning.
+
+[Prejudice:Greet:Any:Any:Warm:Social:Underworld]
+%aprace. Your kind know the streets. I like that.
+%aprace. Good. Your sort keep their mouths shut.
+
+[Prejudice:Greet:Any:Any:Mild:Social:Underworld]
+%aprace. Whatever. Coin's coin.
+%aprace. Hm. Don't care, long as you're quiet.
+
+[Prejudice:Greet:Any:Any:Cool:Social:Underworld]
+%aprace. Your kind talk too much.
+Hm. %aprace. Your sort sell people out.
+
+[Prejudice:Greet:Any:Any:Hostile:Social:Underworld]
+%aprace. Your kind are marks, nothing more.
+I'd sooner work with the guard than your sort.
+
+[Prejudice:Greet:Any:Any:Warm:FightersGuild]
+%aprace. Your people make solid fighters.
+Ah, %aprace. Good stock for a sword arm.
+
+[Prejudice:Greet:Any:Any:Mild:FightersGuild]
+%aprace. Can you fight? That's what matters.
+%aprace. Hm. Show me your sword arm.
+
+[Prejudice:Greet:Any:Any:Cool:FightersGuild]
+%aprace. Your kind fold at the first blow.
+Hm. %aprace. Soft, I'd bet.
+
+[Prejudice:Greet:Any:Any:Hostile:FightersGuild]
+%aprace. Your kind are cowards, through and through.
+I've buried friends your people killed.
+
+[Prejudice:Greet:Any:Any:Warm:MagesGuild]
+%aprace. Your people have a fine affinity for the arts.
+Ah, %aprace. The Guild could use more of your kind.
+
+[Prejudice:Greet:Any:Any:Mild:MagesGuild]
+%aprace. The Guild takes all sorts.
+%aprace. Hm. Talent is talent.
+
+[Prejudice:Greet:Any:Any:Cool:MagesGuild]
+%aprace. Your kind rarely pass the first trials.
+Hm. %aprace. Thin magicka, your people.
+
+[Prejudice:Greet:Any:Any:Hostile:MagesGuild]
+%aprace. Your kind are a danger to themselves and the Guild.
+Your people have no place in these halls.
+
+[Prejudice:Greet:Any:Any:Warm:HolyOrder]
+%aprace. All are children of the Divines.
+Ah, %aprace. The Gods smile on your people.
+
+[Prejudice:Greet:Any:Any:Mild:HolyOrder]
+%aprace. The Gods see all of us.
+%aprace. Hm. May the Divines guide you.
+
+[Prejudice:Greet:Any:Any:Cool:HolyOrder]
+%aprace. Your people stray from the Divines.
+Hm. %aprace. I'll pray for you.
+
+[Prejudice:Greet:Any:Any:Hostile:HolyOrder]
+%aprace. Your people worship darkness.
+The Divines turn from your kind.
+
+[Prejudice:Greet:Any:Any:Warm:Temple]
+%aprace. Blessings on you and your people.
+Ah, %aprace. The Divines love your kind as any other.
+
+[Prejudice:Greet:Any:Any:Mild:Temple]
+%aprace. All are welcome before the Divines.
+%aprace. Hm. Peace be with you.
+
+[Prejudice:Greet:Any:Any:Cool:Temple]
+%aprace. Your people have strange gods.
+Hm. %aprace. I'll pray you find the true path.
+
+[Prejudice:Greet:Any:Any:Hostile:Temple]
+%aprace. Your people's gods are Daedra in disguise.
+The Divines will judge your kind.
+
+[Prejudice:Greet:Any:Any:Warm:KnightlyOrder]
+%aprace. Your people know honour.
+Ah, %aprace. Your kind have fought with distinction.
+
+[Prejudice:Greet:Any:Any:Mild:KnightlyOrder]
+%aprace. Honour is earned, not born.
+%aprace. Hm. Show me your honour.
+
+[Prejudice:Greet:Any:Any:Cool:KnightlyOrder]
+%aprace. Your kind have little honour.
+Hm. %aprace. Dishonourable folk, your people.
+
+[Prejudice:Greet:Any:Any:Hostile:KnightlyOrder]
+%aprace. Your people are oathbreakers.
+Your kind have no honour at all.
+
+[Prejudice:Greet:Any:Any:Warm:DarkBrotherHood]
+%aprace. Hm. Your people make quiet killers.
+%aprace. Good. Your kind keep their nerve.
+
+[Prejudice:Greet:Any:Any:Mild:DarkBrotherHood]
+%aprace. Death doesn't care what you are.
+%aprace. Hm. We all bleed the same.
+
+[Prejudice:Greet:Any:Any:Cool:DarkBrotherHood]
+%aprace. Your kind make noise. Noise gets people killed.
+Hm. %aprace. Clumsy, your people.
+
+[Prejudice:Greet:Any:Any:Hostile:DarkBrotherHood]
+%aprace. Your kind make easy targets.
+Your people die so easily.
+
+[Prejudice:Greet:Any:Any:Warm:Necromancers]
+%aprace. Your people's bones are strong.
+Ah, %aprace. Your kind have an interest in the dark arts.
+
+[Prejudice:Greet:Any:Any:Mild:Necromancers]
+%aprace. All of us are bones in the end.
+%aprace. Hm. Interesting.
+
+[Prejudice:Greet:Any:Any:Cool:Necromancers]
+%aprace. Your kind fear what they don't understand.
+Hm. %aprace. Your people hunt my kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Necromancers]
+%aprace. Your people would see me burned.
+Your kind are only useful dead.
+
+[Prejudice:Greet:Any:Any:Warm:Bards]
+%aprace! Your people have the best songs.
+Ah, %aprace. Your kind tell fine stories.
+
+[Prejudice:Greet:Any:Any:Mild:Bards]
+%aprace. There are songs about your people.
+%aprace. Hm. Inspiring, perhaps.
+
+[Prejudice:Greet:Any:Any:Cool:Bards]
+%aprace. The songs about your people aren't kind.
+Hm. %aprace. Tone-deaf, your kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Bards]
+%aprace. Your people are the villains of every ballad.
+Your kind have earned every cruel verse.
+
+[Prejudice:Greet:Any:Any:Warm:Witches]
+%aprace. The old powers favour your people.
+Ah, %aprace. Your kind have the touch.
+
+[Prejudice:Greet:Any:Any:Mild:Witches]
+%aprace. The coven takes all sorts.
+%aprace. The old powers care little for blood.
+
+[Prejudice:Greet:Any:Any:Cool:Witches]
+%aprace. Your people burn our sisters.
+Hm. %aprace. Your kind hunt the covens.
+
+[Prejudice:Greet:Any:Any:Hostile:Witches]
+%aprace. Your kind would see us all burned.
+Your people are our enemies.
+
+[Prejudice:Greet:Any:Any:Warm:Sly]
+%aprace. Your kind have light fingers. Good.
+%aprace. Hm. Your people know how to stay hidden.
+
+[Prejudice:Greet:Any:Any:Mild:Sly]
+%aprace. Long as you're not a mark.
+%aprace. Hm. Whatever.
+
+[Prejudice:Greet:Any:Any:Cool:Sly]
+%aprace. Your kind run to the guard.
+Hm. %aprace. Can't trust your sort.
+
+[Prejudice:Greet:Any:Any:Hostile:Sly]
+%aprace. I'd sell you out before you could sell me.
+Your sort squeal the moment the guard looks at them.
+
+[Prejudice:Greet:Any:Any:Warm:Gender:Male]
+%aprace. Good. Your folk drink hard and fight fair. My sort of people.
+Ah, %aprace. I've stood a round or two with your kind.
+
+[Prejudice:Greet:Any:Any:Mild:Gender:Male]
+%aprace. Hm. Seen one or two of your kind.
+%aprace. No quarrel with you yet.
+
+[Prejudice:Greet:Any:Any:Cool:Gender:Male]
+%aprace. I've traded blows with a few of your kind before.
+Hm. %aprace. I'll watch myself.
+
+[Prejudice:Greet:Any:Any:Hostile:Gender:Male]
+%aprace. I'll break the first of your kind who crosses me.
+Your kind have caused me enough grief.
+
+[Prejudice:Greet:Any:Any:Warm:Gender:Female]
+%aprace. Good. Your people have always been kind to me.
+Ah, %aprace. I've had dear friends among your kind.
+
+[Prejudice:Greet:Any:Any:Mild:Gender:Female]
+%aprace. Hm. I've met a few.
+%aprace. Well. We'll see what sort you are.
+
+[Prejudice:Greet:Any:Any:Cool:Gender:Female]
+%aprace. I'll keep my distance, if it's all the same.
+Hm. %aprace. Your kind have been unkind to me.
+
+[Prejudice:Greet:Any:Any:Hostile:Gender:Female]
+%aprace. Your kind have given me no reason to like them.
+I've learned to keep clear of your sort.
+
+[Prejudice:Greet:Any:Any:Warm:Rep:Low]
+%aprace. Your people may be fine. You, I'm less sure about.
+%aprace. I like your kind. Not you, but your kind.
+
+[Prejudice:Greet:Any:Any:Mild:Rep:Low]
+%aprace. And not a well-liked one.
+%aprace. Hm. I've heard of you.
+
+[Prejudice:Greet:Any:Any:Cool:Rep:Low]
+%aprace, and a troublemaker. Of course.
+Hm. %aprace. You're proving everything said about your kind.
+
+[Prejudice:Greet:Any:Any:Hostile:Rep:Low]
+%aprace. And the worst of them, too.
+Your kind, and you the worst of it.
+
+[Prejudice:Greet:Any:Any:Warm:Rep:High]
+%aprace, and a good one at that.
+Ah, %aprace. You do your people proud.
+
+[Prejudice:Greet:Any:Any:Mild:Rep:High]
+%aprace. And a decent one, I hear.
+%aprace. You've a good name, I'll give you that.
+
+[Prejudice:Greet:Any:Any:Cool:Rep:High]
+%aprace. You're better than your kind, I'll grant.
+Hm. %aprace. Your name's good, your people less so.
+
+[Prejudice:Greet:Any:Any:Hostile:Rep:High]
+%aprace. I've heard good things of you, and it still stings.
+Your kind. Even with your name, I can't help it.
+
+[Prejudice:Greet:Any:Any:Warm:RedLantern]
+Mm, %aprace. Your kind are always welcome here.
+Ah, %aprace. My favourite sort of customer.
+
+[Prejudice:Greet:Any:Any:Mild:RedLantern]
+%aprace. Hm. All coin's the same colour, love.
+%aprace. Hm. I don't mind.
+
+[Prejudice:Greet:Any:Any:Cool:RedLantern]
+%aprace. Your kind tip poorly, love.
+Hm. %aprace. Mind your hands.
+
+[Prejudice:Greet:Any:Any:Hostile:RedLantern]
+%aprace. I don't entertain your kind.
+Your sort aren't welcome under the lantern.
+
+[Prejudice:Greet:Any:Any:Warm:Age:Young]
+%aprace! Your people are amazing.
+Oh, %aprace. I've always liked your kind.
+
+[Prejudice:Greet:Any:Any:Mild:Age:Young]
+%aprace. Huh. Don't see many of you.
+%aprace. Fair enough, I suppose.
+
+[Prejudice:Greet:Any:Any:Cool:Age:Young]
+%aprace. I grew up hearing all about your kind.
+Hm. %aprace. Weird.
+
+[Prejudice:Greet:Any:Any:Hostile:Age:Young]
+%aprace. Ugh. What?
+Your kind are trouble.
+
+[Prejudice:Greet:Any:Any:Warm:Age:Mature]
+%aprace. Your people have treated me well over the years.
+Ah, %aprace. I've known good folk of your kind.
+
+[Prejudice:Greet:Any:Any:Mild:Age:Mature]
+%aprace. I've known a few of your kind.
+%aprace. Hm. Seen it all before.
+
+[Prejudice:Greet:Any:Any:Cool:Age:Mature]
+%aprace. I've had my share of trouble with your kind.
+Hm. %aprace. Experience tells me to be careful.
+
+[Prejudice:Greet:Any:Any:Hostile:Age:Mature]
+%aprace. I've seen enough of your kind to last a lifetime.
+Your kind. I've no patience left for them.
+
+[Prejudice:Greet:Any:Any:Warm:Age:Elderly]
+%aprace. Ah, your people. Fine folk, in my day.
+%aprace. I remember your kind fondly.
+
+[Prejudice:Greet:Any:Any:Mild:Age:Elderly]
+%aprace. Back in my day we hardly saw your kind.
+%aprace. Hm. My eyes aren't what they were.
+
+[Prejudice:Greet:Any:Any:Cool:Age:Elderly]
+%aprace. Your kind were trouble in my day too.
+Hm. %aprace. Nothing changes.
+
+[Prejudice:Greet:Any:Any:Hostile:Age:Elderly]
+%aprace. I've hated your kind longer than you've been alive.
+Your kind. Still about, are you.
+
+# ===== Opinion: race pairs =====
+
+[Prejudice:Opinion:DarkElf:DarkElf:Warm]
+The %target? My own people. Proud, hard, and right more often than not.
+
+[Prejudice:Opinion:DarkElf:DarkElf:Mild]
+The %target? We're a hard people. We have to be.
+
+[Prejudice:Opinion:DarkElf:DarkElf:Cool]
+The %target? Too many of us forget where we come from.
+
+[Prejudice:Opinion:DarkElf:DarkElf:Hostile]
+The %target? Some of us have gone soft among the n'wah.
+
+[Prejudice:Opinion:DarkElf:Argonian:Warm]
+The %target? Some are tolerable. Few, but some.
+
+[Prejudice:Opinion:DarkElf:Argonian:Mild]
+The %target? Our people kept them as slaves. They were useless at it.
+
+[Prejudice:Opinion:DarkElf:Argonian:Cool]
+The %target? Savage half-men from the southern marshes.
+
+[Prejudice:Opinion:DarkElf:Argonian:Hostile]
+The %target? Dirty and wicked. Drive them all back into the swamps.
+
+[Prejudice:Opinion:DarkElf:Khajiit:Warm]
+The %target? Clever, I'll grant. Clever and quick.
+
+[Prejudice:Opinion:DarkElf:Khajiit:Mild]
+The %target? Thieves and sugar-eaters, most of them.
+
+[Prejudice:Opinion:DarkElf:Khajiit:Cool]
+The %target? Dependable chattel, my grandmother said.
+
+[Prejudice:Opinion:DarkElf:Khajiit:Hostile]
+The %target? Vermin with whiskers.
+
+[Prejudice:Opinion:DarkElf:Nord:Warm]
+The %target? Strong, honest, and stubborn as rock.
+
+[Prejudice:Opinion:DarkElf:Nord:Mild]
+The %target? Brave, I'll say. Brave and thick.
+
+[Prejudice:Opinion:DarkElf:Nord:Cool]
+The %target? Treacherous, violent and greedy.
+
+[Prejudice:Opinion:DarkElf:Nord:Hostile]
+The %target? Brutes, every one, and easily cowed by real sorcery.
+
+[Prejudice:Opinion:DarkElf:Redguard:Warm]
+The %target? Resilient and hardy. I'll grant them that.
+
+[Prejudice:Opinion:DarkElf:Redguard:Mild]
+The %target? Outlanders, but sturdy ones.
+
+[Prejudice:Opinion:DarkElf:Redguard:Cool]
+The %target? They should go back where they came from.
+
+[Prejudice:Opinion:DarkElf:Redguard:Hostile]
+The %target? Goblin-meat with swords.
+
+[Prejudice:Opinion:DarkElf:HighElf:Warm]
+The %target? Once like us. I'll admit some keep their wits.
+
+[Prejudice:Opinion:DarkElf:HighElf:Mild]
+The %target? They were once like us, but they went soft.
+
+[Prejudice:Opinion:DarkElf:HighElf:Cool]
+The %target? Soft and foolish, and proud of it.
+
+[Prejudice:Opinion:DarkElf:HighElf:Hostile]
+The %target? Soft, foolish, and in love with their own reflection.
+
+[Prejudice:Opinion:DarkElf:WoodElf:Warm]
+The %target? Finest archers in Tamriel, they say. Fair enough.
+
+[Prejudice:Opinion:DarkElf:WoodElf:Mild]
+The %target? Anarchy in a forest, and they call it a society.
+
+[Prejudice:Opinion:DarkElf:WoodElf:Cool]
+The %target? An unstable people, and they like it that way.
+
+[Prejudice:Opinion:DarkElf:WoodElf:Hostile]
+The %target? Barbaric little meat-eaters.
+
+[Prejudice:Opinion:DarkElf:Breton:Warm]
+The %target? Some decent mages among them, I'll say.
+
+[Prejudice:Opinion:DarkElf:Breton:Mild]
+The %target? Mixed blood. It shows, for better and worse.
+
+[Prejudice:Opinion:DarkElf:Breton:Cool]
+The %target? Mongrels playing at being Mer.
+
+[Prejudice:Opinion:DarkElf:Breton:Hostile]
+The %target? Neither Men nor Mer, and good at neither.
+
+[Prejudice:Opinion:HighElf:HighElf:Warm]
+The %target? The eldest and finest of the Aldmer's children. Naturally.
+
+[Prejudice:Opinion:HighElf:HighElf:Mild]
+The %target? We have our flaws. Very few.
+
+[Prejudice:Opinion:HighElf:HighElf:Cool]
+The %target? Some of us forget our lineage.
+
+[Prejudice:Opinion:HighElf:HighElf:Hostile]
+The %target? Even the eldest blood can spoil.
+
+[Prejudice:Opinion:HighElf:Breton:Warm]
+The %target? Gifted, for Men. The elven blood helps.
+
+[Prejudice:Opinion:HighElf:Breton:Mild]
+The %target? A young race, with a borrowed gift.
+
+[Prejudice:Opinion:HighElf:Breton:Cool]
+The %target? Mongrels. Neither one thing nor the other.
+
+[Prejudice:Opinion:HighElf:Breton:Hostile]
+The %target? A stain on the Direnni name.
+
+[Prejudice:Opinion:HighElf:Redguard:Warm]
+The %target? Fine warriors. Little else, but fine warriors.
+
+[Prejudice:Opinion:HighElf:Redguard:Mild]
+The %target? Martial, and little else.
+
+[Prejudice:Opinion:HighElf:Redguard:Cool]
+The %target? Young, and lacking the wisdom that comes with age.
+
+[Prejudice:Opinion:HighElf:Redguard:Hostile]
+The %target? Apes with swords.
+
+[Prejudice:Opinion:HighElf:Nord:Warm]
+The %target? Brave and simple. Not the worst combination.
+
+[Prejudice:Opinion:HighElf:Nord:Mild]
+The %target? Not a very bright people, but sturdy.
+
+[Prejudice:Opinion:HighElf:Nord:Cool]
+The %target? Brutes who resent their betters.
+
+[Prejudice:Opinion:HighElf:Nord:Hostile]
+The %target? Foul-smelling apes who think volume is wisdom.
+
+[Prejudice:Opinion:HighElf:WoodElf:Warm]
+The %target? Naive, but charming. And their archery is superb.
+
+[Prejudice:Opinion:HighElf:WoodElf:Mild]
+The %target? Unruly and naive.
+
+[Prejudice:Opinion:HighElf:WoodElf:Cool]
+The %target? Unruly, naive, and in sore need of guidance.
+
+[Prejudice:Opinion:HighElf:WoodElf:Hostile]
+The %target? Barbarians who happen to have pointed ears.
+
+[Prejudice:Opinion:HighElf:DarkElf:Warm]
+The %target? Proud. I'll grant they have reason to be.
+
+[Prejudice:Opinion:HighElf:DarkElf:Mild]
+The %target? Our wayward cousins.
+
+[Prejudice:Opinion:HighElf:DarkElf:Cool]
+The %target? Bitter cousins who worship mortals.
+
+[Prejudice:Opinion:HighElf:DarkElf:Hostile]
+The %target? Ash-covered heretics.
+
+[Prejudice:Opinion:HighElf:Khajiit:Warm]
+The %target? Tolerable cousins, in their way.
+
+[Prejudice:Opinion:HighElf:Khajiit:Mild]
+The %target? Lesser cousins, but useful.
+
+[Prejudice:Opinion:HighElf:Khajiit:Cool]
+The %target? Thieves and sugar-addicts, I'm told.
+
+[Prejudice:Opinion:HighElf:Khajiit:Hostile]
+The %target? Beasts that learned to talk.
+
+[Prejudice:Opinion:HighElf:Argonian:Warm]
+The %target? Resilient. And very hard to read.
+
+[Prejudice:Opinion:HighElf:Argonian:Mild]
+The %target? Strange and reserved. Slow to trust.
+
+[Prejudice:Opinion:HighElf:Argonian:Cool]
+The %target? Primitive creatures of the swamp.
+
+[Prejudice:Opinion:HighElf:Argonian:Hostile]
+The %target? Swamp vermin.
+
+[Prejudice:Opinion:WoodElf:WoodElf:Warm]
+The %target? Best folk in Tamriel, of course!
+
+[Prejudice:Opinion:WoodElf:WoodElf:Mild]
+The %target? Loud, quick, and fond of meat. Like me.
+
+[Prejudice:Opinion:WoodElf:WoodElf:Cool]
+The %target? Some of us forget the forest.
+
+[Prejudice:Opinion:WoodElf:WoodElf:Hostile]
+The %target? Some of us don't deserve the forest.
+
+[Prejudice:Opinion:WoodElf:HighElf:Warm]
+The %target? A few are kind. Very few.
+
+[Prejudice:Opinion:WoodElf:HighElf:Mild]
+The %target? Our overlords, they think.
+
+[Prejudice:Opinion:WoodElf:HighElf:Cool]
+The %target? Arrogant overseers.
+
+[Prejudice:Opinion:WoodElf:HighElf:Hostile]
+The %target? Arrogant, golden, and unwelcome.
+
+[Prejudice:Opinion:WoodElf:Khajiit:Warm]
+The %target? Rivals, sure. Good fun at a festival.
+
+[Prejudice:Opinion:WoodElf:Khajiit:Mild]
+The %target? Old rivals. Always will be.
+
+[Prejudice:Opinion:WoodElf:Khajiit:Cool]
+The %target? Bound in animosity, since forever.
+
+[Prejudice:Opinion:WoodElf:Khajiit:Hostile]
+The %target? Thieving furballs.
+
+[Prejudice:Opinion:WoodElf:Argonian:Warm]
+The %target? Good folk. They live in the moment, like us.
+
+[Prejudice:Opinion:WoodElf:Argonian:Mild]
+The %target? Quiet, mostly. I don't mind them.
+
+[Prejudice:Opinion:WoodElf:Argonian:Cool]
+The %target? Hard to read.
+
+[Prejudice:Opinion:WoodElf:Argonian:Hostile]
+The %target? Swamp folk. Not my sort.
+
+[Prejudice:Opinion:Nord:Nord:Warm]
+The %target? Best folk there are. Honest and hard.
+
+[Prejudice:Opinion:Nord:Nord:Mild]
+The %target? We fight, we drink, we fear nothing.
+
+[Prejudice:Opinion:Nord:Nord:Cool]
+The %target? Some of us forget what we are.
+
+[Prejudice:Opinion:Nord:Nord:Hostile]
+The %target? Some of us aren't worth the name.
+
+[Prejudice:Opinion:Nord:DarkElf:Warm]
+The %target? Some are all right. Some.
+
+[Prejudice:Opinion:Nord:DarkElf:Mild]
+The %target? Elves. Need I say more?
+
+[Prejudice:Opinion:Nord:DarkElf:Cool]
+The %target? Scheming elves with ash in their hearts.
+
+[Prejudice:Opinion:Nord:DarkElf:Hostile]
+The %target? I've a bitter grudge against every elf alive.
+
+[Prejudice:Opinion:Nord:HighElf:Warm]
+The %target? Clever, I'll grant. Too clever.
+
+[Prejudice:Opinion:Nord:HighElf:Mild]
+The %target? Elves. Arrogant ones.
+
+[Prejudice:Opinion:Nord:HighElf:Cool]
+The %target? Arrogant elves who think they're gods.
+
+[Prejudice:Opinion:Nord:HighElf:Hostile]
+The %target? Elves. I'll never trust one.
+
+[Prejudice:Opinion:Nord:Khajiit:Warm]
+The %target? Quick. Tough, some of them.
+
+[Prejudice:Opinion:Nord:Khajiit:Mild]
+The %target? Thieves, mostly.
+
+[Prejudice:Opinion:Nord:Khajiit:Cool]
+The %target? Sneaking cats.
+
+[Prejudice:Opinion:Nord:Khajiit:Hostile]
+The %target? Thieving vermin.
+
+[Prejudice:Opinion:Nord:Argonian:Warm]
+The %target? Tough. Hard to read, but tough.
+
+[Prejudice:Opinion:Nord:Argonian:Mild]
+The %target? Odd folk. Cold-blooded.
+
+[Prejudice:Opinion:Nord:Argonian:Cool]
+The %target? Cold, strange lizards.
+
+[Prejudice:Opinion:Nord:Argonian:Hostile]
+The %target? Swamp vermin.
+
+[Prejudice:Opinion:Nord:Breton:Warm]
+The %target? Old allies. Clever with magic.
+
+[Prejudice:Opinion:Nord:Breton:Mild]
+The %target? Allies, mostly. Mostly.
+
+[Prejudice:Opinion:Nord:Breton:Cool]
+The %target? Half-elves with sly tongues.
+
+[Prejudice:Opinion:Nord:Breton:Hostile]
+The %target? Not to be trusted.
+
+[Prejudice:Opinion:Nord:Redguard:Warm]
+The %target? Fine warriors. Best there is, nearly.
+
+[Prejudice:Opinion:Nord:Redguard:Mild]
+The %target? Good fighters. Bit proud.
+
+[Prejudice:Opinion:Nord:Redguard:Cool]
+The %target? Too proud for their own good.
+
+[Prejudice:Opinion:Nord:Redguard:Hostile]
+The %target? Arrogant sword-wavers.
+
+[Prejudice:Opinion:Breton:Breton:Warm]
+The %target? Finest folk in the Bay, naturally.
+
+[Prejudice:Opinion:Breton:Breton:Mild]
+The %target? Clever, proud, and always scheming.
+
+[Prejudice:Opinion:Breton:Breton:Cool]
+The %target? Some of us forget our manners.
+
+[Prejudice:Opinion:Breton:Breton:Hostile]
+The %target? Some of us are an embarrassment.
+
+[Prejudice:Opinion:Breton:Redguard:Warm]
+The %target? Rivals across the Bay. Brave ones.
+
+[Prejudice:Opinion:Breton:Redguard:Mild]
+The %target? Our rivals across the Bay.
+
+[Prejudice:Opinion:Breton:Redguard:Cool]
+The %target? Old rivals. Never to be trusted.
+
+[Prejudice:Opinion:Breton:Redguard:Hostile]
+The %target? Sentinel's sword-swinging thugs.
+
+[Prejudice:Opinion:Breton:HighElf:Warm]
+The %target? Distant cousins. Brilliant, in their way.
+
+[Prejudice:Opinion:Breton:HighElf:Mild]
+The %target? Arrogant cousins.
+
+[Prejudice:Opinion:Breton:HighElf:Cool]
+The %target? We remember the Direnni.
+
+[Prejudice:Opinion:Breton:HighElf:Hostile]
+The %target? Arrogant elves.
+
+[Prejudice:Opinion:Breton:Khajiit:Warm]
+The %target? Graceful folk. Light-fingered, but graceful.
+
+[Prejudice:Opinion:Breton:Khajiit:Mild]
+The %target? Thieves and acrobats, they say.
+
+[Prejudice:Opinion:Breton:Khajiit:Cool]
+The %target? Sugar-addled thieves.
+
+[Prejudice:Opinion:Breton:Khajiit:Hostile]
+The %target? Vermin.
+
+[Prejudice:Opinion:Breton:Argonian:Warm]
+The %target? Hardy folk. Very hard to read.
+
+[Prejudice:Opinion:Breton:Argonian:Mild]
+The %target? Odd, quiet folk.
+
+[Prejudice:Opinion:Breton:Argonian:Cool]
+The %target? Primitive swamp folk.
+
+[Prejudice:Opinion:Breton:Argonian:Hostile]
+The %target? Vermin from the marsh.
+
+[Prejudice:Opinion:Redguard:Redguard:Warm]
+The %target? The finest warriors in Tamriel.
+
+[Prejudice:Opinion:Redguard:Redguard:Mild]
+The %target? Proud, and rightly so.
+
+[Prejudice:Opinion:Redguard:Redguard:Cool]
+The %target? Some of us forget the old ways.
+
+[Prejudice:Opinion:Redguard:Redguard:Hostile]
+The %target? Some of us dishonour the Ansei.
+
+[Prejudice:Opinion:Redguard:Breton:Warm]
+The %target? Rivals across the Bay. Clever ones.
+
+[Prejudice:Opinion:Redguard:Breton:Mild]
+The %target? Old rivals. Scheming ones.
+
+[Prejudice:Opinion:Redguard:Breton:Cool]
+The %target? Schemers in fine clothes.
+
+[Prejudice:Opinion:Redguard:Breton:Hostile]
+The %target? Sly half-elves.
+
+[Prejudice:Opinion:Redguard:DarkElf:Warm]
+The %target? Hardy, I'll give them that.
+
+[Prejudice:Opinion:Redguard:DarkElf:Mild]
+The %target? Proud and prickly.
+
+[Prejudice:Opinion:Redguard:DarkElf:Cool]
+The %target? They call us goblin-meat. I call them gray-skins.
+
+[Prejudice:Opinion:Redguard:DarkElf:Hostile]
+The %target? Arrogant slavers.
+
+[Prejudice:Opinion:Redguard:Nord:Warm]
+The %target? Good fighters. Loud, but good.
+
+[Prejudice:Opinion:Redguard:Nord:Mild]
+The %target? Brave and loud.
+
+[Prejudice:Opinion:Redguard:Nord:Cool]
+The %target? Rivals. Rough ones.
+
+[Prejudice:Opinion:Redguard:Nord:Hostile]
+The %target? Brutes.
+
+[Prejudice:Opinion:Imperial:Khajiit:Warm]
+The %target? Subjects of the Empire like any other. Mostly.
+
+[Prejudice:Opinion:Imperial:Khajiit:Mild]
+The %target? Thieves and acrobats, the reports say.
+
+[Prejudice:Opinion:Imperial:Khajiit:Cool]
+The %target? A problem for the magistrates.
+
+[Prejudice:Opinion:Imperial:Khajiit:Hostile]
+The %target? Vermin, mostly.
+
+[Prejudice:Opinion:Imperial:Argonian:Warm]
+The %target? Hardy subjects of the Empire.
+
+[Prejudice:Opinion:Imperial:Argonian:Mild]
+The %target? Primitive, the reports say.
+
+[Prejudice:Opinion:Imperial:Argonian:Cool]
+The %target? Reserved, slow to trust. Troublesome.
+
+[Prejudice:Opinion:Imperial:Argonian:Hostile]
+The %target? Swamp vermin.
+
+[Prejudice:Opinion:Imperial:DarkElf:Warm]
+The %target? Proud. Useful allies, when they want to be.
+
+[Prejudice:Opinion:Imperial:DarkElf:Mild]
+The %target? Odd customs. Odd gods.
+
+[Prejudice:Opinion:Imperial:DarkElf:Cool]
+The %target? Slavers the Empire puts up with.
+
+[Prejudice:Opinion:Imperial:DarkElf:Hostile]
+The %target? Slavers and heretics.
+
+[Prejudice:Opinion:Imperial:Nord:Warm]
+The %target? Loyal sons and daughters of the Empire.
+
+[Prejudice:Opinion:Imperial:Nord:Mild]
+The %target? Good soldiers. Bad tempers.
+
+[Prejudice:Opinion:Imperial:Nord:Cool]
+The %target? Brutes, if you don't lead them.
+
+[Prejudice:Opinion:Imperial:Nord:Hostile]
+The %target? Brutes.
+
+[Prejudice:Opinion:Imperial:Breton:Warm]
+The %target? Civilised subjects. Mostly.
+
+[Prejudice:Opinion:Imperial:Breton:Mild]
+The %target? Clever, and forever squabbling.
+
+[Prejudice:Opinion:Imperial:Breton:Cool]
+The %target? Petty kings and plots.
+
+[Prejudice:Opinion:Imperial:Breton:Hostile]
+The %target? Schemers.
+
+[Prejudice:Opinion:Imperial:Redguard:Warm]
+The %target? Superb warriors. Stubborn subjects.
+
+[Prejudice:Opinion:Imperial:Redguard:Mild]
+The %target? Proud, and slow to bend the knee.
+
+[Prejudice:Opinion:Imperial:Redguard:Cool]
+The %target? Stubborn subjects.
+
+[Prejudice:Opinion:Imperial:Redguard:Hostile]
+The %target? Rebels at heart.
+
+[Prejudice:Opinion:Orc:Breton:Warm]
+The %target? Some have honour. Few.
+
+[Prejudice:Opinion:Orc:Breton:Mild]
+The %target? Soft outsiders.
+
+[Prejudice:Opinion:Orc:Breton:Cool]
+The %target? They call us pig-faces and burn our homes.
+
+[Prejudice:Opinion:Orc:Breton:Hostile]
+The %target? Murderers of Orsinium.
+
+[Prejudice:Opinion:Orc:HighElf:Warm]
+The %target? Some aren't as bad as the rest.
+
+[Prejudice:Opinion:Orc:HighElf:Mild]
+The %target? Arrogant elves.
+
+[Prejudice:Opinion:Orc:HighElf:Cool]
+The %target? They think we're filth.
+
+[Prejudice:Opinion:Orc:HighElf:Hostile]
+The %target? Arrogant knife-ears.
+
+[Prejudice:Opinion:Khajiit:Khajiit:Warm]
+The %target? Clever, graceful, and honest. Mostly.
+
+[Prejudice:Opinion:Khajiit:Khajiit:Mild]
+The %target? We do what we must. As do all.
+
+[Prejudice:Opinion:Khajiit:Khajiit:Cool]
+The %target? Some of us forget ourselves.
+
+[Prejudice:Opinion:Khajiit:Khajiit:Hostile]
+The %target? Some of us are no better than the others say.
+
+[Prejudice:Opinion:Khajiit:WoodElf:Warm]
+The %target? Old rivals. Good fun, though.
+
+[Prejudice:Opinion:Khajiit:WoodElf:Mild]
+The %target? Old rivals of Khajiit.
+
+[Prejudice:Opinion:Khajiit:WoodElf:Cool]
+The %target? Bound in old animosity.
+
+[Prejudice:Opinion:Khajiit:WoodElf:Hostile]
+The %target? Meat-eating rivals.
+
+[Prejudice:Opinion:Khajiit:DarkElf:Warm]
+The %target? Some are kind. This one has heard.
+
+[Prejudice:Opinion:Khajiit:DarkElf:Mild]
+The %target? Slavers. Khajiit remembers.
+
+[Prejudice:Opinion:Khajiit:DarkElf:Cool]
+The %target? They sell Khajiit like goods.
+
+[Prejudice:Opinion:Khajiit:DarkElf:Hostile]
+The %target? Slavers, all of them.
+
+[Prejudice:Opinion:Argonian:Argonian:Warm]
+The %target? We endure. That is enough.
+
+[Prejudice:Opinion:Argonian:Argonian:Mild]
+The %target? Slow to trust, as we should be.
+
+[Prejudice:Opinion:Argonian:Argonian:Cool]
+The %target? Some of us forget the root.
+
+[Prejudice:Opinion:Argonian:Argonian:Hostile]
+The %target? Some of us are lost.
+
+[Prejudice:Opinion:Argonian:DarkElf:Warm]
+The %target? Some may be decent. I haven't met them.
+
+[Prejudice:Opinion:Argonian:DarkElf:Mild]
+The %target? Our so-called masters.
+
+[Prejudice:Opinion:Argonian:DarkElf:Cool]
+The %target? We detest them, and we always will.
+
+[Prejudice:Opinion:Argonian:DarkElf:Hostile]
+The %target? Slavers. Every one.
+
+# ===== Opinion: speaker race, any target =====
+
+[Prejudice:Opinion:DarkElf:Any:Warm]
+The %target? Outlanders. A few are tolerable.
+
+[Prejudice:Opinion:DarkElf:Any:Mild]
+The %target? Outlanders, like the rest.
+
+[Prejudice:Opinion:DarkElf:Any:Cool]
+The %target? Foreigners. Racially and culturally beneath us.
+
+[Prejudice:Opinion:DarkElf:Any:Hostile]
+The %target? N'wah, every one.
+
+[Prejudice:Opinion:HighElf:Any:Warm]
+The %target? Promising, for a lesser people.
+
+[Prejudice:Opinion:HighElf:Any:Mild]
+The %target? Young, and lacking the wisdom of age.
+
+[Prejudice:Opinion:HighElf:Any:Cool]
+The %target? Lesser. Clearly.
+
+[Prejudice:Opinion:HighElf:Any:Hostile]
+The %target? Barely above beasts.
+
+[Prejudice:Opinion:WoodElf:Any:Warm]
+The %target? Good folk, mostly!
+
+[Prejudice:Opinion:WoodElf:Any:Mild]
+The %target? Outsiders. Fine in the cities.
+
+[Prejudice:Opinion:WoodElf:Any:Cool]
+The %target? Outsiders. Best kept at arm's length.
+
+[Prejudice:Opinion:WoodElf:Any:Hostile]
+The %target? Unwelcome.
+
+[Prejudice:Opinion:Nord:Any:Warm]
+The %target? Decent enough. For southerners.
+
+[Prejudice:Opinion:Nord:Any:Mild]
+The %target? Soft southerners.
+
+[Prejudice:Opinion:Nord:Any:Cool]
+The %target? Weaklings, mostly.
+
+[Prejudice:Opinion:Nord:Any:Hostile]
+The %target? Weak, the lot of them.
+
+[Prejudice:Opinion:Breton:Any:Warm]
+The %target? Interesting folk. Foreign, but interesting.
+
+[Prejudice:Opinion:Breton:Any:Mild]
+The %target? Foreigners.
+
+[Prejudice:Opinion:Breton:Any:Cool]
+The %target? Foreigners, and uncultured.
+
+[Prejudice:Opinion:Breton:Any:Hostile]
+The %target? Unwelcome foreigners.
+
+[Prejudice:Opinion:Redguard:Any:Warm]
+The %target? Worthy, if they fight well.
+
+[Prejudice:Opinion:Redguard:Any:Mild]
+The %target? Foreigners. Soft, some.
+
+[Prejudice:Opinion:Redguard:Any:Cool]
+The %target? Most cannot hold a sword.
+
+[Prejudice:Opinion:Redguard:Any:Hostile]
+The %target? Weak.
+
+[Prejudice:Opinion:Imperial:Any:Warm]
+The %target? Fine subjects of the Empire.
+
+[Prejudice:Opinion:Imperial:Any:Mild]
+The %target? Provincials.
+
+[Prejudice:Opinion:Imperial:Any:Cool]
+The %target? Provincials who need governing.
+
+[Prejudice:Opinion:Imperial:Any:Hostile]
+The %target? Rabble.
+
+[Prejudice:Opinion:Orc:Any:Warm]
+The %target? Some are strong. Few.
+
+[Prejudice:Opinion:Orc:Any:Mild]
+The %target? Soft outsiders.
+
+[Prejudice:Opinion:Orc:Any:Cool]
+The %target? They call us savages.
+
+[Prejudice:Opinion:Orc:Any:Hostile]
+The %target? Weaklings who fear Orcs.
+
+[Prejudice:Opinion:Khajiit:Any:Warm]
+The %target? Some are kind to Khajiit.
+
+[Prejudice:Opinion:Khajiit:Any:Mild]
+The %target? Smoothskins. Hard to read.
+
+[Prejudice:Opinion:Khajiit:Any:Cool]
+The %target? Clawless folk. Not to be trusted.
+
+[Prejudice:Opinion:Khajiit:Any:Hostile]
+The %target? Unkind to Khajiit.
+
+[Prejudice:Opinion:Argonian:Any:Warm]
+The %target? Some are kind.
+
+[Prejudice:Opinion:Argonian:Any:Mild]
+The %target? Warm-bloods. Hard to trust.
+
+[Prejudice:Opinion:Argonian:Any:Cool]
+The %target? Slow to earn trust.
+
+[Prejudice:Opinion:Argonian:Any:Hostile]
+The %target? Unkind to my people.
+
+# ===== Opinion: any speaker, target race =====
+
+[Prejudice:Opinion:Any:Argonian:Warm]
+The %target? Tough folk. Hard to read.
+
+[Prejudice:Opinion:Any:Argonian:Mild]
+The %target? Odd, quiet swamp folk.
+
+[Prejudice:Opinion:Any:Argonian:Cool]
+The %target? Primitive, they say.
+
+[Prejudice:Opinion:Any:Argonian:Hostile]
+The %target? Swamp vermin.
+
+[Prejudice:Opinion:Any:Khajiit:Warm]
+The %target? Graceful and quick.
+
+[Prejudice:Opinion:Any:Khajiit:Mild]
+The %target? Thieves and acrobats.
+
+[Prejudice:Opinion:Any:Khajiit:Cool]
+The %target? Sugar-addled thieves.
+
+[Prejudice:Opinion:Any:Khajiit:Hostile]
+The %target? Vermin.
+
+[Prejudice:Opinion:Any:DarkElf:Warm]
+The %target? Hardy and proud.
+
+[Prejudice:Opinion:Any:DarkElf:Mild]
+The %target? Prickly elves.
+
+[Prejudice:Opinion:Any:DarkElf:Cool]
+The %target? Slavers and schemers.
+
+[Prejudice:Opinion:Any:DarkElf:Hostile]
+The %target? Ash-hearted slavers.
+
+[Prejudice:Opinion:Any:HighElf:Warm]
+The %target? Brilliant. And they know it.
+
+[Prejudice:Opinion:Any:HighElf:Mild]
+The %target? Arrogant, but clever.
+
+[Prejudice:Opinion:Any:HighElf:Cool]
+The %target? Arrogant elves.
+
+[Prejudice:Opinion:Any:HighElf:Hostile]
+The %target? Arrogant knife-ears.
+
+[Prejudice:Opinion:Any:WoodElf:Warm]
+The %target? Finest archers in Tamriel.
+
+[Prejudice:Opinion:Any:WoodElf:Mild]
+The %target? Loud little meat-eaters.
+
+[Prejudice:Opinion:Any:WoodElf:Cool]
+The %target? Barbaric, they say.
+
+[Prejudice:Opinion:Any:WoodElf:Hostile]
+The %target? Cannibals.
+
+[Prejudice:Opinion:Any:Breton:Warm]
+The %target? Gifted mages.
+
+[Prejudice:Opinion:Any:Breton:Mild]
+The %target? Clever schemers.
+
+[Prejudice:Opinion:Any:Breton:Cool]
+The %target? Mongrels, some say.
+
+[Prejudice:Opinion:Any:Breton:Hostile]
+The %target? Sly half-breeds.
+
+[Prejudice:Opinion:Any:Redguard:Warm]
+The %target? The finest warriors there are.
+
+[Prejudice:Opinion:Any:Redguard:Mild]
+The %target? Proud sword-swingers.
+
+[Prejudice:Opinion:Any:Redguard:Cool]
+The %target? Too proud.
+
+[Prejudice:Opinion:Any:Redguard:Hostile]
+The %target? Arrogant thugs.
+
+[Prejudice:Opinion:Any:Nord:Warm]
+The %target? Brave and honest.
+
+[Prejudice:Opinion:Any:Nord:Mild]
+The %target? Brave, and not very bright.
+
+[Prejudice:Opinion:Any:Nord:Cool]
+The %target? Brutes.
+
+[Prejudice:Opinion:Any:Nord:Hostile]
+The %target? Brutes and drunks.
+
+# ===== Opinion: any speaker, any target, web-tag variants =====
+
+[Prejudice:Opinion:Any:Any:Warm]
+%praces? Good people, by my reckoning.
+
+[Prejudice:Opinion:Any:Any:Mild]
+%praces? Much like anyone else, I suppose.
+
+[Prejudice:Opinion:Any:Any:Cool]
+%praces? I've had my fill of them, frankly.
+
+[Prejudice:Opinion:Any:Any:Hostile]
+%praces? I'd sooner not have them about at all.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Caregiver]
+%praces? Folk are folk. Yours have been nothing but kind to me.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Caregiver]
+%praces? I try not to judge a whole people by a few.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Caregiver]
+%praces? I've tended too many wounds their sort gave out.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Caregiver]
+%praces? I've patched up enough of their victims to know.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Creator]
+%praces? Their craft is worth studying.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Creator]
+%praces? Their style is not to my taste. Still, it's honest work.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Creator]
+%praces? They copy and call it their own.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Creator]
+%praces? Wreckers. Nothing more.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Everyman]
+%praces? Decent, hardworking folk. Same as mine.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Everyman]
+%praces? Same as anyone. Some good, some rotten.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Everyman]
+%praces? Folk say they're trouble. I'm inclined to agree.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Everyman]
+%praces? Ask anyone. They'll tell you the same.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Explorer]
+%praces? I've travelled among them. Generous hosts.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Explorer]
+%praces? I've passed through their lands. Strange customs.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Explorer]
+%praces? I've travelled among them. Never again.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Explorer]
+%praces? The worst hosts in all Tamriel.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Hero]
+%praces? I've fought beside them. Good company in a bad spot.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Hero]
+%praces? Deeds matter more than blood. Mostly.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Hero]
+%praces? I've seen too many of them turn tail.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Hero]
+%praces? I've fought them. I'd do it again.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Innocent]
+%praces? Oh, I think they're wonderful.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Innocent]
+%praces? I don't know any, really.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Innocent]
+%praces? People say they aren't to be trusted. I'm sure it's true.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Innocent]
+%praces? They frighten me.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Jester]
+%praces? Funny lot. I like them.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Jester]
+%praces? Plenty to laugh at. Same as anyone.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Jester]
+%praces? The punchline of half the jokes I know.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Jester]
+%praces? A bad joke with legs.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Lover]
+%praces? Beautiful folk. Every one I've met.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Lover]
+%praces? Charming enough. Some of them.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Lover]
+%praces? Cold, every one. No warmth to them.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Lover]
+%praces? Nothing lovely about them at all.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Magician]
+%praces? Their magic has much to teach.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Magician]
+%praces? Middling in the arts, on the whole.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Magician]
+%praces? Their magic is crude and dangerous.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Magician]
+%praces? Magically barren, and proud of it.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Outlaw]
+%praces? Free spirits. I like them.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Outlaw]
+%praces? Same as me. Out for themselves.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Outlaw]
+%praces? Too fond of rules and chains.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Outlaw]
+%praces? Lapdogs of whoever holds the whip.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Ruler]
+%praces? Dependable subjects. A credit to any realm.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Ruler]
+%praces? Manageable, with a firm hand.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Ruler]
+%praces? Unfit to rule even themselves.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Ruler]
+%praces? A problem to be managed. Firmly.
+
+[Prejudice:Opinion:Any:Any:Warm:Arch:Sage]
+%praces? Their scholars are among the best.
+
+[Prejudice:Opinion:Any:Any:Mild:Arch:Sage]
+%praces? The sources disagree. I reserve judgement.
+
+[Prejudice:Opinion:Any:Any:Cool:Arch:Sage]
+%praces? Their history speaks for itself.
+
+[Prejudice:Opinion:Any:Any:Hostile:Arch:Sage]
+%praces? History has judged them. So have I.
+
+[Prejudice:Opinion:Any:Any:Warm:Social:Commoners]
+%praces? Honest working folk, mostly.
+
+[Prejudice:Opinion:Any:Any:Mild:Social:Commoners]
+%praces? Folk like anyone. Some good, some bad.
+
+[Prejudice:Opinion:Any:Any:Cool:Social:Commoners]
+%praces? Taking honest work from honest folk.
+
+[Prejudice:Opinion:Any:Any:Hostile:Social:Commoners]
+%praces? Nothing but trouble for working folk.
+
+[Prejudice:Opinion:Any:Any:Warm:Social:Merchants]
+%praces? Good customers, honest dealers.
+
+[Prejudice:Opinion:Any:Any:Mild:Social:Merchants]
+%praces? Their coin spends like anyone's.
+
+[Prejudice:Opinion:Any:Any:Cool:Social:Merchants]
+%praces? Slippery to deal with.
+
+[Prejudice:Opinion:Any:Any:Hostile:Social:Merchants]
+%praces? Bad for business.
+
+[Prejudice:Opinion:Any:Any:Warm:Social:Nobility]
+%praces? Good breeding, some of them.
+
+[Prejudice:Opinion:Any:Any:Mild:Social:Nobility]
+%praces? Acceptable company, at a distance.
+
+[Prejudice:Opinion:Any:Any:Cool:Social:Nobility]
+%praces? Rather lacking in breeding.
+
+[Prejudice:Opinion:Any:Any:Hostile:Social:Nobility]
+%praces? Vulgar, every last one.
+
+[Prejudice:Opinion:Any:Any:Warm:Social:Scholars]
+%praces? Their traditions are a treasure.
+
+[Prejudice:Opinion:Any:Any:Mild:Social:Scholars]
+%praces? A subject of some debate.
+
+[Prejudice:Opinion:Any:Any:Cool:Social:Scholars]
+%praces? They contribute little to knowledge.
+
+[Prejudice:Opinion:Any:Any:Hostile:Social:Scholars]
+%praces? Barbarians, by every account.
+
+[Prejudice:Opinion:Any:Any:Warm:Social:Underworld]
+%praces? Useful folk. Reliable.
+
+[Prejudice:Opinion:Any:Any:Mild:Social:Underworld]
+%praces? Some are useful. Some aren't.
+
+[Prejudice:Opinion:Any:Any:Cool:Social:Underworld]
+%praces? Can't trust them with a secret.
+
+[Prejudice:Opinion:Any:Any:Hostile:Social:Underworld]
+%praces? Easy marks and loose lips.
+
+[Prejudice:Opinion:Any:Any:Warm:FightersGuild]
+%praces? Reliable in a fight. I'd take them on a contract.
+
+[Prejudice:Opinion:Any:Any:Mild:FightersGuild]
+%praces? Some fight well. Some don't.
+
+[Prejudice:Opinion:Any:Any:Cool:FightersGuild]
+%praces? I wouldn't trust them to watch my back.
+
+[Prejudice:Opinion:Any:Any:Hostile:FightersGuild]
+%praces? I'd fight them before I'd fight beside them.
+
+[Prejudice:Opinion:Any:Any:Warm:MagesGuild]
+%praces? Gifted students. Some brilliant ones.
+
+[Prejudice:Opinion:Any:Any:Mild:MagesGuild]
+%praces? Middling students, on the whole.
+
+[Prejudice:Opinion:Any:Any:Cool:MagesGuild]
+%praces? Poor students of the arts.
+
+[Prejudice:Opinion:Any:Any:Hostile:MagesGuild]
+%praces? Hopeless at the arts.
+
+[Prejudice:Opinion:Any:Any:Warm:HolyOrder]
+%praces? Devout folk, many of them.
+
+[Prejudice:Opinion:Any:Any:Mild:HolyOrder]
+%praces? Their faith is their own.
+
+[Prejudice:Opinion:Any:Any:Cool:HolyOrder]
+%praces? Faithless, too many of them.
+
+[Prejudice:Opinion:Any:Any:Hostile:HolyOrder]
+%praces? Heretics.
+
+[Prejudice:Opinion:Any:Any:Warm:Temple]
+%praces? Faithful folk, in my experience.
+
+[Prejudice:Opinion:Any:Any:Mild:Temple]
+%praces? The Gods judge, not I.
+
+[Prejudice:Opinion:Any:Any:Cool:Temple]
+%praces? Too fond of their own idols.
+
+[Prejudice:Opinion:Any:Any:Hostile:Temple]
+%praces? Blasphemers, mostly.
+
+[Prejudice:Opinion:Any:Any:Warm:KnightlyOrder]
+%praces? Honourable folk, by and large.
+
+[Prejudice:Opinion:Any:Any:Mild:KnightlyOrder]
+%praces? Some are honourable. Some aren't.
+
+[Prejudice:Opinion:Any:Any:Cool:KnightlyOrder]
+%praces? They fight without honour.
+
+[Prejudice:Opinion:Any:Any:Hostile:KnightlyOrder]
+%praces? Cowards and oathbreakers.
+
+[Prejudice:Opinion:Any:Any:Warm:DarkBrotherHood]
+%praces? Useful. Quiet. Good at what matters.
+
+[Prejudice:Opinion:Any:Any:Mild:DarkBrotherHood]
+%praces? All the same in the end.
+
+[Prejudice:Opinion:Any:Any:Cool:DarkBrotherHood]
+%praces? Loud and careless.
+
+[Prejudice:Opinion:Any:Any:Hostile:DarkBrotherHood]
+%praces? Contracts, mostly.
+
+[Prejudice:Opinion:Any:Any:Warm:Necromancers]
+%praces? Fine material.
+
+[Prejudice:Opinion:Any:Any:Mild:Necromancers]
+%praces? Flesh like any other.
+
+[Prejudice:Opinion:Any:Any:Cool:Necromancers]
+%praces? Superstitious fools.
+
+[Prejudice:Opinion:Any:Any:Hostile:Necromancers]
+%praces? Better as thralls.
+
+[Prejudice:Opinion:Any:Any:Warm:Bards]
+%praces? Their ballads are beautiful.
+
+[Prejudice:Opinion:Any:Any:Mild:Bards]
+%praces? Some good songs, some dull ones.
+
+[Prejudice:Opinion:Any:Any:Cool:Bards]
+%praces? They ruin every tune.
+
+[Prejudice:Opinion:Any:Any:Hostile:Bards]
+%praces? Bad songs and worse people.
+
+[Prejudice:Opinion:Any:Any:Warm:Witches]
+%praces? Gifted in the old ways.
+
+[Prejudice:Opinion:Any:Any:Mild:Witches]
+%praces? Some have power. Some don't.
+
+[Prejudice:Opinion:Any:Any:Cool:Witches]
+%praces? Witch-hunters, too many of them.
+
+[Prejudice:Opinion:Any:Any:Hostile:Witches]
+%praces? Our enemies.
+
+[Prejudice:Opinion:Any:Any:Warm:Sly]
+%praces? Good in the shadows.
+
+[Prejudice:Opinion:Any:Any:Mild:Sly]
+%praces? Some marks, some partners.
+
+[Prejudice:Opinion:Any:Any:Cool:Sly]
+%praces? Too honest for their own good. Or too loud.
+
+[Prejudice:Opinion:Any:Any:Hostile:Sly]
+%praces? Easy marks.
+
+[Prejudice:Opinion:Any:Any:Warm:Gender:Male]
+%praces? Good folk. I've shared a jug with plenty.
+
+[Prejudice:Opinion:Any:Any:Mild:Gender:Male]
+%praces? Man for man, no better or worse than mine.
+
+[Prejudice:Opinion:Any:Any:Cool:Gender:Male]
+%praces? Never trusted them.
+
+[Prejudice:Opinion:Any:Any:Hostile:Gender:Male]
+%praces? I'd fight any of them.
+
+[Prejudice:Opinion:Any:Any:Warm:Gender:Female]
+%praces? Lovely folk. Gentle, mostly.
+
+[Prejudice:Opinion:Any:Any:Mild:Gender:Female]
+%praces? Their women were kind to me once. Their men less so.
+
+[Prejudice:Opinion:Any:Any:Cool:Gender:Female]
+%praces? I don't trust them.
+
+[Prejudice:Opinion:Any:Any:Hostile:Gender:Female]
+%praces? Cruel, the lot of them.
+
+[Prejudice:Opinion:Any:Any:Warm:Rep:Low]
+%praces? Fine folk. You're the exception.
+
+[Prejudice:Opinion:Any:Any:Mild:Rep:Low]
+%praces? Fine. You, though, I don't care for.
+
+[Prejudice:Opinion:Any:Any:Cool:Rep:Low]
+%praces? You're doing them no favours.
+
+[Prejudice:Opinion:Any:Any:Hostile:Rep:Low]
+%praces? I hate them. You most of all.
+
+[Prejudice:Opinion:Any:Any:Warm:Rep:High]
+%praces? Good folk. You prove it.
+
+[Prejudice:Opinion:Any:Any:Mild:Rep:High]
+%praces? Fine. You're better than most.
+
+[Prejudice:Opinion:Any:Any:Cool:Rep:High]
+%praces? Not fond of them. You're the exception.
+
+[Prejudice:Opinion:Any:Any:Hostile:Rep:High]
+%praces? I hate them. Even you.
+
+[Prejudice:Opinion:Any:Any:Warm:RedLantern]
+%praces? Lovely, generous company.
+
+[Prejudice:Opinion:Any:Any:Mild:RedLantern]
+%praces? Customers like any other.
+
+[Prejudice:Opinion:Any:Any:Cool:RedLantern]
+%praces? Rough customers.
+
+[Prejudice:Opinion:Any:Any:Hostile:RedLantern]
+%praces? Not my customers. Ever.
+
+[Prejudice:Opinion:Any:Any:Warm:Age:Young]
+%praces? Great folk. My best mates are.
+
+[Prejudice:Opinion:Any:Any:Mild:Age:Young]
+%praces? Don't really know any.
+
+[Prejudice:Opinion:Any:Any:Cool:Age:Young]
+%praces? Everyone I know says they're bad news.
+
+[Prejudice:Opinion:Any:Any:Hostile:Age:Young]
+%praces? Hate them.
+
+[Prejudice:Opinion:Any:Any:Warm:Age:Mature]
+%praces? Good folk, by and large. I've lived long enough to know.
+
+[Prejudice:Opinion:Any:Any:Mild:Age:Mature]
+%praces? Seen good and bad in them.
+
+[Prejudice:Opinion:Any:Any:Cool:Age:Mature]
+%praces? Years of trouble taught me.
+
+[Prejudice:Opinion:Any:Any:Hostile:Age:Mature]
+%praces? I've lived long enough to hate them.
+
+[Prejudice:Opinion:Any:Any:Warm:Age:Elderly]
+%praces? Good folk. Always were.
+
+[Prejudice:Opinion:Any:Any:Mild:Age:Elderly]
+%praces? They've changed since I was young.
+
+[Prejudice:Opinion:Any:Any:Cool:Age:Elderly]
+%praces? Trouble, always were.
+
+[Prejudice:Opinion:Any:Any:Hostile:Age:Elderly]
+%praces? I've outlived plenty of them. I hope to outlive more.
+
+[Prejudice:Opinion:Any:Any:Warm:Tone:Polite]
+Kindly asked. %praces? Good people, I'd say.
+Since you ask so nicely, I've always thought well of %praces.
+
+[Prejudice:Opinion:Any:Any:Warm:Tone:Normal]
+%praces? I like them. Always have.
+%praces? Good folk. Can't say a bad word.
+
+[Prejudice:Opinion:Any:Any:Warm:Tone:Blunt]
+Straight out with it, eh? Fine. %praces are good people.
+Ha, no dancing round it. I like %praces. There.
+
+[Prejudice:Opinion:Any:Any:Mild:Tone:Polite]
+A fair question, fairly asked. %praces are like anyone, I suppose.
+You ask politely, so I'll be honest. I've no strong feelings about %praces.
+
+[Prejudice:Opinion:Any:Any:Mild:Tone:Normal]
+%praces? Neither here nor there to me.
+%praces? Some good, some bad. Like everyone.
+
+[Prejudice:Opinion:Any:Any:Mild:Tone:Blunt]
+You want it plain? I don't think much about %praces at all.
+Blunt, aren't you? %praces don't matter much to me either way.
+
+[Prejudice:Opinion:Any:Any:Cool:Tone:Polite]
+You're polite, I'll grant. Still, I don't much care for %praces.
+Manners won't change my mind. %praces aren't my favourite folk.
+
+[Prejudice:Opinion:Any:Any:Cool:Tone:Normal]
+%praces? I'm not fond of them, if I'm honest.
+%praces? I keep my distance.
+
+[Prejudice:Opinion:Any:Any:Cool:Tone:Blunt]
+Plain question, plain answer. I don't like %praces.
+You asked bluntly, so here it is. %praces get on my nerves.
+
+[Prejudice:Opinion:Any:Any:Hostile:Tone:Polite]
+Fine manners for %aprace. Doesn't change what I think of %praces.
+Ask as sweetly as you like. I despise %praces.
+
+[Prejudice:Opinion:Any:Any:Hostile:Tone:Normal]
+%praces? I can't stand them.
+%praces? The less said, the better.
+
+[Prejudice:Opinion:Any:Any:Hostile:Tone:Blunt]
+You want it straight? I'd be glad never to see %aprace again.
+Since you're so blunt, I'll match it. %praces disgust me.
+
+# ===== Idle =====
+
+[Prejudice:Idle:DarkElf:DarkElf:Warm]
+Take your time, kinsman. The outlanders rush enough for all of us.
+Hm? Lost in thought? So was my grandfather, before every duel.
+
+[Prejudice:Idle:DarkElf:DarkElf:Mild]
+Well, kinsman? Speak up.
+Thinking of home? Don't. It doesn't help.
+
+[Prejudice:Idle:DarkElf:DarkElf:Cool]
+You've picked up the outlanders' slowness, kinsman.
+Well? Or have the n'wah taught you to stammer too?
+
+[Prejudice:Idle:DarkElf:DarkElf:Hostile]
+Still standing there? You shame the ash you came from.
+Silence suits you. Keep it.
+
+[Prejudice:Idle:HighElf:HighElf:Warm]
+Take a moment, cousin. Thought becomes us.
+Hm. Choosing words with care. Good.
+
+[Prejudice:Idle:HighElf:HighElf:Mild]
+Well, cousin? Speak.
+Your silence is very nearly elegant.
+
+[Prejudice:Idle:HighElf:HighElf:Cool]
+Mm. Slow wits. The provinces have dulled you.
+Speak, cousin, or has the company dazzled you?
+
+[Prejudice:Idle:HighElf:HighElf:Hostile]
+Your silence is the first sensible thing you've offered.
+Hm. Even your pauses lack refinement.
+
+[Prejudice:Idle:WoodElf:WoodElf:Warm]
+Take your time, cousin! The forest isn't going anywhere.
+Hm? Daydreaming of the green? Me too.
+
+[Prejudice:Idle:WoodElf:WoodElf:Mild]
+Well, cousin?
+Still deciding? Ha.
+
+[Prejudice:Idle:WoodElf:WoodElf:Cool]
+Slow as a city elf, you are.
+Hm. Forgotten how to talk to your own?
+
+[Prejudice:Idle:WoodElf:WoodElf:Hostile]
+You've no business standing here silent, oath-breaker.
+Hm. The Green Pact would weep at you.
+
+[Prejudice:Idle:Nord:Nord:Warm]
+Take your time, friend. Good words are worth waiting for.
+Ha! Thinking hard, eh? Me too, sometimes.
+
+[Prejudice:Idle:Nord:Nord:Mild]
+Well, Nord? Out with it.
+Still thinking? Ha.
+
+[Prejudice:Idle:Nord:Nord:Cool]
+Slow, aren't you? The south's softened you.
+Speak, or have you gone mute?
+
+[Prejudice:Idle:Nord:Nord:Hostile]
+Standing there silent. Like a frightened goat.
+Hm. Shame on your fathers.
+
+[Prejudice:Idle:Breton:Breton:Warm]
+Take your time, friend. Good conversation needs thought.
+Hm. Choosing your words. How civilised.
+
+[Prejudice:Idle:Breton:Breton:Mild]
+Well? Out with it.
+Still deciding?
+
+[Prejudice:Idle:Breton:Breton:Cool]
+You're as slow as a peasant from the hills.
+Well? Has the cat got your tongue?
+
+[Prejudice:Idle:Breton:Breton:Hostile]
+Your silence is the best thing about you.
+Hm. You're a disgrace to the Bay.
+
+[Prejudice:Idle:Redguard:Redguard:Warm]
+Take your time. Patience is a warrior's virtue.
+Hm. A thinker. Good.
+
+[Prejudice:Idle:Redguard:Redguard:Mild]
+Well? Speak.
+Still thinking?
+
+[Prejudice:Idle:Redguard:Redguard:Cool]
+Slow. You've gone soft among the foreigners.
+Speak, or are you afraid?
+
+[Prejudice:Idle:Redguard:Redguard:Hostile]
+Your silence shames your ancestors.
+Hm. A coward, standing there.
+
+[Prejudice:Idle:Khajiit:Khajiit:Warm]
+Take your time, friend. This one is patient.
+Ah, you are thinking. This one likes a thinker.
+
+[Prejudice:Idle:Khajiit:Khajiit:Mild]
+Well? This one is waiting.
+Still thinking? Hm.
+
+[Prejudice:Idle:Khajiit:Khajiit:Cool]
+Slow, like a smoothskin. Hm.
+This one waits. And waits.
+
+[Prejudice:Idle:Khajiit:Khajiit:Hostile]
+This one has seen statues with more to say.
+Hm. You shame the sands.
+
+[Prejudice:Idle:Argonian:Argonian:Warm]
+Take your time. The Hist is patient.
+Hm. I wait. It's no burden.
+
+[Prejudice:Idle:Argonian:Argonian:Mild]
+Well? I'm waiting.
+Still thinking? Hm.
+
+[Prejudice:Idle:Argonian:Argonian:Cool]
+Slow. Like a warm-blood.
+I wait. And I wait.
+
+[Prejudice:Idle:Argonian:Argonian:Hostile]
+You shame the Hist, standing there.
+Hm. A rotten root.
+
+[Prejudice:Idle:DarkElf:Any:Warm]
+Take your time, outlander. I've learned patience with your kind.
+Hm. Outlanders always need a moment.
+
+[Prejudice:Idle:DarkElf:Any:Mild]
+Well, outlander?
+Outlanders. Always so slow.
+
+[Prejudice:Idle:DarkElf:Any:Cool]
+Speak, n'wah, or stop wasting my time.
+Hm. Outlanders. Slow as netch.
+
+[Prejudice:Idle:DarkElf:Any:Hostile]
+Standing there gawping. Typical n'wah.
+Silence. Good. Keep it, n'wah.
+
+[Prejudice:Idle:HighElf:Any:Warm]
+Take your time. The young races need it.
+Hm. Thinking? Admirable, for one of your kind.
+
+[Prejudice:Idle:HighElf:Any:Mild]
+Well? Speak.
+Your kind are always slow.
+
+[Prejudice:Idle:HighElf:Any:Cool]
+Your kind's minds work so slowly.
+Well? Or is speech beyond you?
+
+[Prejudice:Idle:HighElf:Any:Hostile]
+Your silence is the only refinement you have.
+Hm. Even your pauses are crude.
+
+[Prejudice:Idle:WoodElf:Any:Warm]
+Take your time, stranger! No rush.
+Hm? Thinking? Me too!
+
+[Prejudice:Idle:WoodElf:Any:Mild]
+Well, stranger?
+Outsiders. Slow.
+
+[Prejudice:Idle:WoodElf:Any:Cool]
+Slow as a tree, you are. And not in a good way.
+Hm. Outsiders.
+
+[Prejudice:Idle:WoodElf:Any:Hostile]
+Standing there like a stump.
+Silence. Good.
+
+[Prejudice:Idle:Nord:Any:Warm]
+Take your time, southerner. Good words take time.
+Ha! Thinking hard, eh?
+
+[Prejudice:Idle:Nord:Any:Mild]
+Well, southerner?
+Southerners. Slow, like their blood.
+
+[Prejudice:Idle:Nord:Any:Cool]
+Speak up, softling, or stop wasting my time.
+Hm. Southerners. Weak and slow.
+
+[Prejudice:Idle:Nord:Any:Hostile]
+Standing there shivering. Typical southerner.
+Silence. Good.
+
+[Prejudice:Idle:Breton:Any:Warm]
+Take your time, friend. Good conversation needs thought.
+Hm. Choosing your words. How civilised.
+
+[Prejudice:Idle:Breton:Any:Mild]
+Well? Out with it.
+Foreigners are always slow.
+
+[Prejudice:Idle:Breton:Any:Cool]
+Foreigners. So slow.
+Well? Or don't you speak the language?
+
+[Prejudice:Idle:Breton:Any:Hostile]
+Your silence is the only cultured thing about you.
+Hm. Crude.
+
+[Prejudice:Idle:Redguard:Any:Warm]
+Take your time. Patience is a warrior's virtue.
+Hm. A thinker. Good.
+
+[Prejudice:Idle:Redguard:Any:Mild]
+Well? Speak.
+Foreigners. Slow.
+
+[Prejudice:Idle:Redguard:Any:Cool]
+Speak, or are you afraid?
+Hm. Foreigners. Timid.
+
+[Prejudice:Idle:Redguard:Any:Hostile]
+Standing there trembling. Coward.
+Silence. Good.
+
+[Prejudice:Idle:Imperial:Any:Warm]
+Take your time, citizen. The Empire wasn't built in a day.
+Hm. Considered words. Good.
+
+[Prejudice:Idle:Imperial:Any:Mild]
+Well, provincial?
+Provincials. Always slow.
+
+[Prejudice:Idle:Imperial:Any:Cool]
+Speak, provincial. In Tamrielic, if you can.
+Hm. Provincials. Slow.
+
+[Prejudice:Idle:Imperial:Any:Hostile]
+Standing there like a rustic. Typical.
+Silence. Good.
+
+[Prejudice:Idle:Orc:Any:Warm]
+Take your time. Orcs know patience.
+Hm. Thinking. Good.
+
+[Prejudice:Idle:Orc:Any:Mild]
+Well, outsider?
+Outsiders. Slow.
+
+[Prejudice:Idle:Orc:Any:Cool]
+Speak, softling.
+Hm. Weak and slow.
+
+[Prejudice:Idle:Orc:Any:Hostile]
+Standing there shaking. Weak.
+Silence. Good.
+
+[Prejudice:Idle:Khajiit:Any:Warm]
+Take your time, friend. This one is patient.
+Ah, you are thinking. This one likes a thinker.
+
+[Prejudice:Idle:Khajiit:Any:Mild]
+Well? This one is waiting.
+Smoothskins. Always slow.
+
+[Prejudice:Idle:Khajiit:Any:Cool]
+Clawless are so slow. Hm.
+This one waits. And waits.
+
+[Prejudice:Idle:Khajiit:Any:Hostile]
+This one has seen rocks with more to say.
+Silence. Good.
+
+[Prejudice:Idle:Argonian:Any:Warm]
+Take your time. I'm patient.
+Hm. Thinking? Good.
+
+[Prejudice:Idle:Argonian:Any:Mild]
+Well? I'm waiting.
+Warm-bloods. Always slow.
+
+[Prejudice:Idle:Argonian:Any:Cool]
+Dryskins are so slow.
+I wait. And wait.
+
+[Prejudice:Idle:Argonian:Any:Hostile]
+Standing there silent. Like a dead root.
+Silence. Good.
+
+[Prejudice:Idle:Any:Argonian:Warm]
+Take your time. Your kind are patient, I hear.
+Hm. Thinking? Like a lizard on a warm rock.
+
+[Prejudice:Idle:Any:Argonian:Mild]
+Well, lizard?
+Argonians. Always so quiet.
+
+[Prejudice:Idle:Any:Argonian:Cool]
+Speak, lizard. Or are you just sunning yourself?
+Hm. Lizards. Slow and cold.
+
+[Prejudice:Idle:Any:Argonian:Hostile]
+Standing there dripping. Typical lizard.
+Silence. Good.
+
+[Prejudice:Idle:Any:Khajiit:Warm]
+Take your time, friend. Your kind are graceful in everything.
+Hm. Thinking? Like a cat watching a bird.
+
+[Prejudice:Idle:Any:Khajiit:Mild]
+Well, cat?
+Cats. Always staring.
+
+[Prejudice:Idle:Any:Khajiit:Cool]
+Speak, cat, or stop staring.
+Hm. Cats. Always watching my purse.
+
+[Prejudice:Idle:Any:Khajiit:Hostile]
+Standing there licking your whiskers. Typical cat.
+Silence. Good.
+
+[Prejudice:Idle:Any:DarkElf:Warm]
+Take your time. Your kind are proud thinkers.
+Hm. Brooding? Very Dunmer of you.
+
+[Prejudice:Idle:Any:DarkElf:Mild]
+Well, gray-skin?
+Dunmer. Always brooding.
+
+[Prejudice:Idle:Any:DarkElf:Cool]
+Speak, gray-skin, or stop glowering.
+Hm. Dunmer. Always plotting.
+
+[Prejudice:Idle:Any:DarkElf:Hostile]
+Standing there glowering. Typical gray-skin.
+Silence. Good.
+
+[Prejudice:Idle:Any:HighElf:Warm]
+Take your time. Your kind think before you speak. I respect that.
+Hm. Weighing your words. Very Altmer.
+
+[Prejudice:Idle:Any:HighElf:Mild]
+Well, goldenrod?
+Altmer. Always weighing every word.
+
+[Prejudice:Idle:Any:HighElf:Cool]
+Speak, goldenrod, or stop looking down your nose.
+Hm. Altmer. Too proud to speak first.
+
+[Prejudice:Idle:Any:HighElf:Hostile]
+Standing there sneering. Typical goldenrod.
+Silence. Good.
+
+[Prejudice:Idle:Any:WoodElf:Warm]
+Take your time. Your kind are quick, so it's no bother.
+Hm. Daydreaming of the forest?
+
+[Prejudice:Idle:Any:WoodElf:Mild]
+Well, treehugger?
+Bosmer. Small and fidgety.
+
+[Prejudice:Idle:Any:WoodElf:Cool]
+Speak, treehugger. Or are you thinking about your next meal?
+Hm. Bosmer. Always hungry, I hear.
+
+[Prejudice:Idle:Any:WoodElf:Hostile]
+Standing there drooling. Typical cannibal.
+Silence. Good.
+
+[Prejudice:Idle:Any:Breton:Warm]
+Take your time. Your kind are clever with words.
+Hm. Scheming? Very Breton of you.
+
+[Prejudice:Idle:Any:Breton:Mild]
+Well, Breton?
+Bretons. Always scheming.
+
+[Prejudice:Idle:Any:Breton:Cool]
+Speak, mongrel, or stop scheming.
+Hm. Bretons. Half an elf, half a thought.
+
+[Prejudice:Idle:Any:Breton:Hostile]
+Standing there plotting. Typical half-breed.
+Silence. Good.
+
+[Prejudice:Idle:Any:Redguard:Warm]
+Take your time. Your kind are patient warriors.
+Hm. Thinking? Like a swordsman sizing up a duel.
+
+[Prejudice:Idle:Any:Redguard:Mild]
+Well, Redguard?
+Redguards. Proud and quiet.
+
+[Prejudice:Idle:Any:Redguard:Cool]
+Speak, Redguard, or stop glaring.
+Hm. Redguards. Too proud to speak first.
+
+[Prejudice:Idle:Any:Redguard:Hostile]
+Standing there glaring. Typical desert dog.
+Silence. Good.
+
+[Prejudice:Idle:Any:Nord:Warm]
+Take your time. Your kind are honest, I'll wait.
+Ha! Thinking hard, eh? Very Nord.
+
+[Prejudice:Idle:Any:Nord:Mild]
+Well, Nord?
+Nords. Loud, then silent.
+
+[Prejudice:Idle:Any:Nord:Cool]
+Speak, snowman. Or has the mead got your tongue?
+Hm. Nords. Slow-witted.
+
+[Prejudice:Idle:Any:Nord:Hostile]
+Standing there gawping. Typical brute.
+Silence. Good.
+
+[Prejudice:Idle:Any:Any:Warm]
+Well? Your kind always take this long?
+Well? I'm waiting.
+Still with me?
+
+[Prejudice:Idle:Any:Any:Mild]
+Hm? Well? Speak up.
+Well? I'm waiting.
+Still with me?
+
+[Prejudice:Idle:Any:Any:Cool]
+Speak, or stop staring. Your kind always stare.
+Well? I'm waiting.
+Still with me?
+
+[Prejudice:Idle:Any:Any:Hostile]
+Standing there silent. Typical of %praces.
+Well? I'm waiting.
+Still with me?
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Caregiver]
+Take all the time you need, dear. Your people have been through enough.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Caregiver]
+Take your time. I'll wait.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Caregiver]
+Well? I'll be kind, but I'll be quick about it.
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Caregiver]
+I've no kindness to spare for %aprace. Speak, or don't.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Creator]
+Thinking? Your people always think before they make. I like that.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Creator]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Creator]
+Your kind can't even finish a sentence.
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Creator]
+Standing there, useless. Like all %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Everyman]
+Take your time. No rush.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Everyman]
+Well? I haven't got all day.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Everyman]
+Speak up. Folk are watching.
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Everyman]
+Standing there like %aprace always does.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Explorer]
+Thinking of home? Your lands are worth missing.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Explorer]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Explorer]
+Speak, or are you plotting how to rob me? Your kind did once.
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Explorer]
+Silent. Like your people on the road before they struck.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Hero]
+Take your time. Courage doesn't need haste.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Hero]
+Well? Speak up.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Hero]
+Speak up. Or are your people always this timid?
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Hero]
+Standing there like a coward. Typical %prace.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Innocent]
+Oh, take your time! I'm just happy to meet %aprace.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Innocent]
+Um. Hello? Are you all right?
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Innocent]
+Um. You're scaring me a little.
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Innocent]
+Please say something. You're frightening me.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Jester]
+Take your time. I'm still laughing at the last joke.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Jester]
+Well? Did you forget the punchline?
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Jester]
+Speak, or are you the joke today?
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Jester]
+Silent. The only funny thing about %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Lover]
+Mm. Take your time. I like looking at %aprace.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Lover]
+Well? Speak, then.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Lover]
+Speak, or stop staring. Your kind always stare.
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Lover]
+Standing there. As unlovely as all %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Magician]
+Take your time. Your people's minds are worth the wait.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Magician]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Magician]
+Speak, or is speech beyond %praces?
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Magician]
+Your silence matches your wits. Typical %prace.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Outlaw]
+Take your time. Nobody's chasing you here.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Outlaw]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Outlaw]
+Speak up, or are you going to run to the guard?
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Outlaw]
+Silent. Like a lapdog waiting for orders.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Ruler]
+Take your time. Your people know good order.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Ruler]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Ruler]
+Speak, or know your place.
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Ruler]
+Standing there unbidden. Typical %prace.
+
+[Prejudice:Idle:Any:Any:Warm:Arch:Sage]
+Take your time. Your people's histories reward patience.
+
+[Prejudice:Idle:Any:Any:Mild:Arch:Sage]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Arch:Sage]
+Speak, or are you thinking of some crime from your people's history?
+
+[Prejudice:Idle:Any:Any:Hostile:Arch:Sage]
+Silent. As history is silent on any virtue of %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Social:Commoners]
+Take your time. Your lot work hard, same as us.
+
+[Prejudice:Idle:Any:Any:Mild:Social:Commoners]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Social:Commoners]
+Speak up. Folk round here don't like your kind.
+
+[Prejudice:Idle:Any:Any:Hostile:Social:Commoners]
+Standing there. Folk know what %praces are.
+
+[Prejudice:Idle:Any:Any:Warm:Social:Merchants]
+Take your time. Your kind are good customers.
+
+[Prejudice:Idle:Any:Any:Mild:Social:Merchants]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Social:Merchants]
+Speak, or are you thinking of what to pocket?
+
+[Prejudice:Idle:Any:Any:Hostile:Social:Merchants]
+Standing there eyeing my purse. Typical %prace.
+
+[Prejudice:Idle:Any:Any:Warm:Social:Nobility]
+Take your time. Your people have an old dignity.
+
+[Prejudice:Idle:Any:Any:Mild:Social:Nobility]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Social:Nobility]
+Speak, or know your station.
+
+[Prejudice:Idle:Any:Any:Hostile:Social:Nobility]
+Standing there. How vulgar. Typical %prace.
+
+[Prejudice:Idle:Any:Any:Warm:Social:Scholars]
+Take your time. Your culture fascinates me.
+
+[Prejudice:Idle:Any:Any:Mild:Social:Scholars]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Social:Scholars]
+Speak, or are your people not known for speech either?
+
+[Prejudice:Idle:Any:Any:Hostile:Social:Scholars]
+Silent. Like the empty pages of your people's learning.
+
+[Prejudice:Idle:Any:Any:Warm:Social:Underworld]
+Take your time. Your kind keep their mouths shut. Good.
+
+[Prejudice:Idle:Any:Any:Mild:Social:Underworld]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Social:Underworld]
+Speak, or are you wondering who to sell me to?
+
+[Prejudice:Idle:Any:Any:Hostile:Social:Underworld]
+Silent. Good. Stay that way, %prace.
+
+[Prejudice:Idle:Any:Any:Warm:FightersGuild]
+Take your time. Your kind make solid fighters.
+
+[Prejudice:Idle:Any:Any:Mild:FightersGuild]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:FightersGuild]
+Speak, or are you afraid? Your kind usually are.
+
+[Prejudice:Idle:Any:Any:Hostile:FightersGuild]
+Standing there like a coward. Typical %prace.
+
+[Prejudice:Idle:Any:Any:Warm:MagesGuild]
+Take your time. Your people's minds are sharp.
+
+[Prejudice:Idle:Any:Any:Mild:MagesGuild]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:MagesGuild]
+Speak, or is magicka not the only thing your kind lack?
+
+[Prejudice:Idle:Any:Any:Hostile:MagesGuild]
+Your silence is the wisest thing about you, %prace.
+
+[Prejudice:Idle:Any:Any:Warm:HolyOrder]
+Take your time. The Gods are patient.
+
+[Prejudice:Idle:Any:Any:Mild:HolyOrder]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:HolyOrder]
+Speak, or are you praying to some strange god?
+
+[Prejudice:Idle:Any:Any:Hostile:HolyOrder]
+Silent. As the Divines are silent toward %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Temple]
+Take your time. The Divines are patient.
+
+[Prejudice:Idle:Any:Any:Mild:Temple]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Temple]
+Speak, or are you praying to your strange gods?
+
+[Prejudice:Idle:Any:Any:Hostile:Temple]
+Silent. As the Divines are toward %praces.
+
+[Prejudice:Idle:Any:Any:Warm:KnightlyOrder]
+Take your time. Honour needs no haste.
+
+[Prejudice:Idle:Any:Any:Mild:KnightlyOrder]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:KnightlyOrder]
+Speak, or have %praces no honour in their words either?
+
+[Prejudice:Idle:Any:Any:Hostile:KnightlyOrder]
+Standing there dishonoured. Typical %prace.
+
+[Prejudice:Idle:Any:Any:Warm:DarkBrotherHood]
+Take your time. Patience makes quiet work.
+
+[Prejudice:Idle:Any:Any:Mild:DarkBrotherHood]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:DarkBrotherHood]
+Speak, or are you thinking too loudly?
+
+[Prejudice:Idle:Any:Any:Hostile:DarkBrotherHood]
+Silent. Like the dead. Fitting, for %aprace.
+
+[Prejudice:Idle:Any:Any:Warm:Necromancers]
+Take your time. Bones are patient.
+
+[Prejudice:Idle:Any:Any:Mild:Necromancers]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Necromancers]
+Speak, or are you afraid of what I do?
+
+[Prejudice:Idle:Any:Any:Hostile:Necromancers]
+Silent. As you'll be one day, %prace.
+
+[Prejudice:Idle:Any:Any:Warm:Bards]
+Take your time. Silence makes the song sweeter.
+
+[Prejudice:Idle:Any:Any:Mild:Bards]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Bards]
+Speak, or are you composing a dirge?
+
+[Prejudice:Idle:Any:Any:Hostile:Bards]
+Silent. The only tuneful thing about %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Witches]
+Take your time. The old powers are patient.
+
+[Prejudice:Idle:Any:Any:Mild:Witches]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Witches]
+Speak, or are you thinking of a pyre for me?
+
+[Prejudice:Idle:Any:Any:Hostile:Witches]
+Silent. Like the ash of my sisters your kind burned.
+
+[Prejudice:Idle:Any:Any:Warm:Sly]
+Take your time. Your kind have light fingers and patient hands.
+
+[Prejudice:Idle:Any:Any:Mild:Sly]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Sly]
+Speak, or are you thinking of the guard?
+
+[Prejudice:Idle:Any:Any:Hostile:Sly]
+Silent. Like a mark who knows it.
+
+[Prejudice:Idle:Any:Any:Warm:Gender:Male]
+Take your time, friend. I've shared a jug with plenty of your kind.
+
+[Prejudice:Idle:Any:Any:Mild:Gender:Male]
+Well? Speak, man.
+
+[Prejudice:Idle:Any:Any:Cool:Gender:Male]
+Speak up, or I'll lose my patience.
+
+[Prejudice:Idle:Any:Any:Hostile:Gender:Male]
+Standing there. I'd sooner fight you than wait.
+
+[Prejudice:Idle:Any:Any:Warm:Gender:Female]
+Take your time, dear. Your people have always been kind to me.
+
+[Prejudice:Idle:Any:Any:Mild:Gender:Female]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Gender:Female]
+Speak, or stop staring. I've learned to watch your kind.
+
+[Prejudice:Idle:Any:Any:Hostile:Gender:Female]
+Standing there. Cruel eyes, all %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Rep:Low]
+Take your time. I like your people. You, I'm less sure about.
+
+[Prejudice:Idle:Any:Any:Mild:Rep:Low]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Rep:Low]
+Speak, troublemaker. Proving everything said about %praces?
+
+[Prejudice:Idle:Any:Any:Hostile:Rep:Low]
+Standing there. The worst of a bad lot.
+
+[Prejudice:Idle:Any:Any:Warm:Rep:High]
+Take your time. You do your people proud.
+
+[Prejudice:Idle:Any:Any:Mild:Rep:High]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Rep:High]
+Take your time. You're better than most %praces.
+
+[Prejudice:Idle:Any:Any:Hostile:Rep:High]
+Even you. Standing there. Still %aprace.
+
+[Prejudice:Idle:Any:Any:Warm:RedLantern]
+Take your time, love. Your kind are always welcome here.
+
+[Prejudice:Idle:Any:Any:Mild:RedLantern]
+Well, love? Speak up.
+
+[Prejudice:Idle:Any:Any:Cool:RedLantern]
+Speak, love, or stop staring. Your kind always stare.
+
+[Prejudice:Idle:Any:Any:Hostile:RedLantern]
+Standing there. Your kind never tip.
+
+[Prejudice:Idle:Any:Any:Warm:Age:Young]
+Take your time! I don't mind.
+
+[Prejudice:Idle:Any:Any:Mild:Age:Young]
+Um. Well?
+
+[Prejudice:Idle:Any:Any:Cool:Age:Young]
+Um. You're being weird.
+
+[Prejudice:Idle:Any:Any:Hostile:Age:Young]
+Ugh. Say something already.
+
+[Prejudice:Idle:Any:Any:Warm:Age:Mature]
+Take your time. I've learned patience over the years.
+
+[Prejudice:Idle:Any:Any:Mild:Age:Mature]
+Well? Speak.
+
+[Prejudice:Idle:Any:Any:Cool:Age:Mature]
+Speak. I've waited on your kind long enough over the years.
+
+[Prejudice:Idle:Any:Any:Hostile:Age:Mature]
+Standing there. I've seen enough of %praces.
+
+[Prejudice:Idle:Any:Any:Warm:Age:Elderly]
+Take your time, child. I've plenty of it.
+
+[Prejudice:Idle:Any:Any:Mild:Age:Elderly]
+Well? Speak up, my ears aren't what they were.
+
+[Prejudice:Idle:Any:Any:Cool:Age:Elderly]
+Speak up. Your kind mumbled in my day too.
+
+[Prejudice:Idle:Any:Any:Hostile:Age:Elderly]
+Standing there. I've outlived plenty like you.
+
+# ===== Brush =====
+
+[Prejudice:Brush:DarkElf:DarkElf:Warm]
+Not now, kinsman. Another day, and I'll make time for you.
+Forgive me, kinsman. Not today.
+
+[Prejudice:Brush:DarkElf:DarkElf:Mild]
+Not today, kinsman.
+I've no time, even for a Dunmer.
+
+[Prejudice:Brush:DarkElf:DarkElf:Cool]
+No. You've spent too long among the n'wah.
+Go find an outlander to talk to. You seem to prefer them.
+
+[Prejudice:Brush:DarkElf:DarkElf:Hostile]
+No. Not to a Dunmer who's forgotten what that means.
+You disgrace our blood. I've nothing to say to you.
+
+[Prejudice:Brush:HighElf:HighElf:Warm]
+Not today, cousin. My apologies.
+Another time, cousin. I'm otherwise engaged.
+
+[Prejudice:Brush:HighElf:HighElf:Mild]
+I've no time today, cousin.
+Not now. Even for one of ours.
+
+[Prejudice:Brush:HighElf:HighElf:Cool]
+No. You've grown too fond of the lesser races.
+I've nothing to say to an Altmer who mixes with beastfolk.
+
+[Prejudice:Brush:HighElf:HighElf:Hostile]
+No. You are an embarrassment to the Isles.
+I don't speak to Altmer who forget themselves.
+
+[Prejudice:Brush:WoodElf:WoodElf:Warm]
+Ah, not today, cousin! Tomorrow, I promise.
+Sorry, cousin. Busy, busy.
+
+[Prejudice:Brush:WoodElf:WoodElf:Mild]
+Not today, cousin.
+I'm busy, even for a Bosmer.
+
+[Prejudice:Brush:WoodElf:WoodElf:Cool]
+No. You've gone city soft.
+Not today. Not with you.
+
+[Prejudice:Brush:WoodElf:WoodElf:Hostile]
+No. You've broken with your own.
+Talk to someone who'll put up with you. Not me.
+
+[Prejudice:Brush:Nord:Nord:Warm]
+Not today, friend. Another time, over a drink.
+Ah, sorry, friend. Not now.
+
+[Prejudice:Brush:Nord:Nord:Mild]
+Not now, Nord.
+I've no time today.
+
+[Prejudice:Brush:Nord:Nord:Cool]
+No. You've gone soft down here.
+Not today. Not with you.
+
+[Prejudice:Brush:Nord:Nord:Hostile]
+No. You shame our blood.
+I've nothing to say to a Nord like you.
+
+[Prejudice:Brush:Breton:Breton:Warm]
+Not today, I'm afraid. Another time.
+My apologies. I'm otherwise engaged.
+
+[Prejudice:Brush:Breton:Breton:Mild]
+Not today.
+I'm engaged, I'm afraid.
+
+[Prejudice:Brush:Breton:Breton:Cool]
+No. I've no time for you.
+Not today. Not for you.
+
+[Prejudice:Brush:Breton:Breton:Hostile]
+No. Not for you.
+I've nothing to say to you.
+
+[Prejudice:Brush:Redguard:Redguard:Warm]
+Not today, friend. Another time.
+Forgive me. I'm occupied.
+
+[Prejudice:Brush:Redguard:Redguard:Mild]
+Not today.
+I've no time.
+
+[Prejudice:Brush:Redguard:Redguard:Cool]
+No. Not with you.
+Not today. Not with you.
+
+[Prejudice:Brush:Redguard:Redguard:Hostile]
+No. You shame Hammerfell.
+I've nothing to say to you.
+
+[Prejudice:Brush:Khajiit:Khajiit:Warm]
+Not today, friend. Another time, yes?
+This one is sorry. Not now.
+
+[Prejudice:Brush:Khajiit:Khajiit:Mild]
+Not today. This one is busy.
+This one has no time.
+
+[Prejudice:Brush:Khajiit:Khajiit:Cool]
+No. This one does not talk to you.
+Not today. This one is not in the mood.
+
+[Prejudice:Brush:Khajiit:Khajiit:Hostile]
+No. This one has nothing for you.
+This one does not speak to you.
+
+[Prejudice:Brush:Argonian:Argonian:Warm]
+Not today, friend. Another time.
+I'm sorry. Not now.
+
+[Prejudice:Brush:Argonian:Argonian:Mild]
+Not today.
+I've no time.
+
+[Prejudice:Brush:Argonian:Argonian:Cool]
+No. Not with you.
+Not today.
+
+[Prejudice:Brush:Argonian:Argonian:Hostile]
+No. Not with you.
+I have nothing to say to you.
+
+[Prejudice:Brush:DarkElf:Any:Warm]
+Not today, outlander. Another time.
+Forgive me, outlander. I'm occupied.
+
+[Prejudice:Brush:DarkElf:Any:Mild]
+Not today, outlander.
+I've no time for outlanders today.
+
+[Prejudice:Brush:DarkElf:Any:Cool]
+No. I don't talk to n'wah.
+Find another to pester, outlander.
+
+[Prejudice:Brush:DarkElf:Any:Hostile]
+No. I've nothing for n'wah.
+I don't speak to your kind. Ever.
+
+[Prejudice:Brush:HighElf:Any:Warm]
+Not today, I'm afraid. Another time.
+Forgive me. I'm otherwise engaged.
+
+[Prejudice:Brush:HighElf:Any:Mild]
+Not today.
+I've no time today.
+
+[Prejudice:Brush:HighElf:Any:Cool]
+No. I don't speak to lesser races.
+I've nothing to say to you.
+
+[Prejudice:Brush:HighElf:Any:Hostile]
+No. You're beneath me.
+I don't speak to creatures like you.
+
+[Prejudice:Brush:WoodElf:Any:Warm]
+Ah, not today, stranger! Sorry!
+Busy, busy. Another time!
+
+[Prejudice:Brush:WoodElf:Any:Mild]
+Not today, outsider.
+I'm busy.
+
+[Prejudice:Brush:WoodElf:Any:Cool]
+No. Not with outsiders.
+Not with you.
+
+[Prejudice:Brush:WoodElf:Any:Hostile]
+No. Never.
+Not to your kind.
+
+[Prejudice:Brush:Nord:Any:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Nord:Any:Mild]
+Not today, southerner.
+No time today.
+
+[Prejudice:Brush:Nord:Any:Cool]
+No. Not with southerners.
+I've no time for your kind.
+
+[Prejudice:Brush:Nord:Any:Hostile]
+No. I don't talk to weaklings.
+I've nothing to say to you.
+
+[Prejudice:Brush:Breton:Any:Warm]
+Not today, I'm afraid. Another time.
+My apologies. I'm otherwise engaged.
+
+[Prejudice:Brush:Breton:Any:Mild]
+Not today.
+I'm engaged.
+
+[Prejudice:Brush:Breton:Any:Cool]
+No. Not with foreigners.
+Not today. Not for you.
+
+[Prejudice:Brush:Breton:Any:Hostile]
+No. Not for you.
+I've nothing to say to you.
+
+[Prejudice:Brush:Redguard:Any:Warm]
+Not today, traveller. Another time.
+Forgive me. I'm occupied.
+
+[Prejudice:Brush:Redguard:Any:Mild]
+Not today.
+I've no time.
+
+[Prejudice:Brush:Redguard:Any:Cool]
+No. Not with you.
+Not today.
+
+[Prejudice:Brush:Redguard:Any:Hostile]
+No. I don't talk to weaklings.
+I have nothing to say to you.
+
+[Prejudice:Brush:Imperial:Any:Warm]
+Not today, citizen. Another time.
+My apologies. Imperial business.
+
+[Prejudice:Brush:Imperial:Any:Mild]
+Not today.
+I'm occupied.
+
+[Prejudice:Brush:Imperial:Any:Cool]
+No. I've no time for provincials.
+Find someone else.
+
+[Prejudice:Brush:Imperial:Any:Hostile]
+No. Not with provincial rabble.
+I've nothing to say to you.
+
+[Prejudice:Brush:Orc:Any:Warm]
+Not today. Another time.
+No time now, friend.
+
+[Prejudice:Brush:Orc:Any:Mild]
+Not today.
+No time.
+
+[Prejudice:Brush:Orc:Any:Cool]
+No. Not for you.
+Not today.
+
+[Prejudice:Brush:Orc:Any:Hostile]
+No. Never.
+Nothing for you.
+
+[Prejudice:Brush:Khajiit:Any:Warm]
+Not today, friend. Another time, yes?
+This one is sorry. Not now.
+
+[Prejudice:Brush:Khajiit:Any:Mild]
+Not today. This one is busy.
+This one has no time.
+
+[Prejudice:Brush:Khajiit:Any:Cool]
+No. This one does not trust you.
+This one has nothing for you.
+
+[Prejudice:Brush:Khajiit:Any:Hostile]
+No. This one does not speak to you.
+This one has nothing for you.
+
+[Prejudice:Brush:Argonian:Any:Warm]
+Not today, friend. Another time.
+I'm sorry. Not now.
+
+[Prejudice:Brush:Argonian:Any:Mild]
+Not today.
+I've no time.
+
+[Prejudice:Brush:Argonian:Any:Cool]
+No. I don't trust you.
+I've nothing for you.
+
+[Prejudice:Brush:Argonian:Any:Hostile]
+No. I don't speak to you.
+I have nothing for you.
+
+[Prejudice:Brush:Any:Argonian:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:Argonian:Mild]
+Not today, lizard.
+No time for lizards today.
+
+[Prejudice:Brush:Any:Argonian:Cool]
+No. I don't talk to lizards.
+Not for pondscum.
+
+[Prejudice:Brush:Any:Argonian:Hostile]
+No. I don't speak to pondscum.
+Nothing for lizards.
+
+[Prejudice:Brush:Any:Khajiit:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:Khajiit:Mild]
+Not today, cat.
+No time for cats today.
+
+[Prejudice:Brush:Any:Khajiit:Cool]
+No. I don't talk to cats.
+Not for furlickers.
+
+[Prejudice:Brush:Any:Khajiit:Hostile]
+No. I don't speak to furlickers.
+Nothing for cats.
+
+[Prejudice:Brush:Any:DarkElf:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:DarkElf:Mild]
+Not today.
+No time for Dunmer today.
+
+[Prejudice:Brush:Any:DarkElf:Cool]
+No. I don't talk to gray-skins.
+Not for ash-born.
+
+[Prejudice:Brush:Any:DarkElf:Hostile]
+No. I don't speak to ash-born.
+Nothing for gray-skins.
+
+[Prejudice:Brush:Any:HighElf:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:HighElf:Mild]
+Not today.
+No time today.
+
+[Prejudice:Brush:Any:HighElf:Cool]
+No. I don't talk to goldenrods.
+Not for knife-ears.
+
+[Prejudice:Brush:Any:HighElf:Hostile]
+No. I don't speak to knife-ears.
+Nothing for goldenrods.
+
+[Prejudice:Brush:Any:WoodElf:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:WoodElf:Mild]
+Not today.
+No time today.
+
+[Prejudice:Brush:Any:WoodElf:Cool]
+No. I don't talk to treehuggers.
+Not for meat-eaters.
+
+[Prejudice:Brush:Any:WoodElf:Hostile]
+No. I don't speak to cannibals.
+Nothing for treehuggers.
+
+[Prejudice:Brush:Any:Breton:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:Breton:Mild]
+Not today.
+No time today.
+
+[Prejudice:Brush:Any:Breton:Cool]
+No. I don't talk to mongrels.
+Not for half-breeds.
+
+[Prejudice:Brush:Any:Breton:Hostile]
+No. I don't speak to mongrels.
+Nothing for half-breeds.
+
+[Prejudice:Brush:Any:Redguard:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:Redguard:Mild]
+Not today.
+No time today.
+
+[Prejudice:Brush:Any:Redguard:Cool]
+No. I don't talk to Redguards.
+Not for desert dogs.
+
+[Prejudice:Brush:Any:Redguard:Hostile]
+No. I don't speak to desert dogs.
+Nothing for Redguards.
+
+[Prejudice:Brush:Any:Nord:Warm]
+Not today, friend. Another time.
+Sorry. Not now.
+
+[Prejudice:Brush:Any:Nord:Mild]
+Not today.
+No time today.
+
+[Prejudice:Brush:Any:Nord:Cool]
+No. I don't talk to snowmen.
+Not for brutes.
+
+[Prejudice:Brush:Any:Nord:Hostile]
+No. I don't speak to snowbacks.
+Nothing for brutes.
+
+[Prejudice:Brush:Any:Any:Warm]
+Not today. I'm sorry.
+No.
+Not with you.
+
+[Prejudice:Brush:Any:Any:Mild]
+Not today.
+No.
+Not with you.
+
+[Prejudice:Brush:Any:Any:Cool]
+No. Not with %aprace.
+No.
+Not with you.
+
+[Prejudice:Brush:Any:Any:Hostile]
+No. I don't talk to %praces.
+No.
+Not with you.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Caregiver]
+I'm sorry, not today. Come back when I can give you proper attention.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Caregiver]
+Not today, I'm afraid.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Caregiver]
+No. I'm sorry. I can't bring myself to, with %aprace.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Caregiver]
+No. Not even I can stomach %praces.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Creator]
+Not today. My mind's elsewhere. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Creator]
+Not today. I'm busy.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Creator]
+No. I don't work with %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Creator]
+No. %praces ruin everything.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Everyman]
+Not today, sorry. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Everyman]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Everyman]
+No. Folk won't like me talking to %aprace.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Everyman]
+No. Not with %praces.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Explorer]
+Not today. Another time, and tell me about your homeland.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Explorer]
+Not today. Busy.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Explorer]
+No. I learned my lesson about %praces on the road.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Explorer]
+No. I've seen what %praces do.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Hero]
+Not today, friend. Another time, I promise.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Hero]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Hero]
+No. %praces don't earn my time.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Hero]
+No. I don't talk to %praces.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Innocent]
+Oh, not today. I'm sorry! Another time?
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Innocent]
+Not today, sorry.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Innocent]
+No. Mother said not to talk to %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Innocent]
+No. Please. %praces frighten me.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Jester]
+Not today, friend. I'm saving my wit for later.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Jester]
+Not today. No jokes left.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Jester]
+No. %praces never laugh at my jokes.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Jester]
+No. %praces are a joke I've stopped telling.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Lover]
+Not today, sweet. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Lover]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Lover]
+No. %praces never did much for me.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Lover]
+No. I'd sooner kiss a slaughterfish.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Magician]
+Not today. My studies call. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Magician]
+Not today. I'm busy.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Magician]
+No. I don't waste my time on %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Magician]
+No. %praces are magically barren.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Outlaw]
+Not today. Got business. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Outlaw]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Outlaw]
+No. %praces snitch.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Outlaw]
+No. %praces are lapdogs.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Ruler]
+Not today. I'm occupied.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Ruler]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Ruler]
+No. I don't deal with %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Ruler]
+No. %praces should be kept under heel.
+
+[Prejudice:Brush:Any:Any:Warm:Arch:Sage]
+Not today. My research calls.
+
+[Prejudice:Brush:Any:Any:Mild:Arch:Sage]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Arch:Sage]
+No. I've read what %praces did.
+
+[Prejudice:Brush:Any:Any:Hostile:Arch:Sage]
+No. History has judged %praces.
+
+[Prejudice:Brush:Any:Any:Warm:Social:Commoners]
+Not today, friend. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Social:Commoners]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Social:Commoners]
+No. Folk round here won't like it.
+
+[Prejudice:Brush:Any:Any:Hostile:Social:Commoners]
+No. Not with %praces.
+
+[Prejudice:Brush:Any:Any:Warm:Social:Merchants]
+Not today, I'm afraid. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Social:Merchants]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Social:Merchants]
+No. I've lost enough to %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Social:Merchants]
+No. %praces are bad for business.
+
+[Prejudice:Brush:Any:Any:Warm:Social:Nobility]
+Not today. I'm otherwise engaged.
+
+[Prejudice:Brush:Any:Any:Mild:Social:Nobility]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Social:Nobility]
+No. I don't speak with %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Social:Nobility]
+No. %praces are beneath me.
+
+[Prejudice:Brush:Any:Any:Warm:Social:Scholars]
+Not today. My studies.
+
+[Prejudice:Brush:Any:Any:Mild:Social:Scholars]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Social:Scholars]
+No. %praces have little to teach me.
+
+[Prejudice:Brush:Any:Any:Hostile:Social:Scholars]
+No. %praces are enemies of learning.
+
+[Prejudice:Brush:Any:Any:Warm:Social:Underworld]
+Not today. Got business.
+
+[Prejudice:Brush:Any:Any:Mild:Social:Underworld]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Social:Underworld]
+No. %praces talk too much.
+
+[Prejudice:Brush:Any:Any:Hostile:Social:Underworld]
+No. %praces are marks, not partners.
+
+[Prejudice:Brush:Any:Any:Warm:FightersGuild]
+Not today. Contract to see to.
+
+[Prejudice:Brush:Any:Any:Mild:FightersGuild]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:FightersGuild]
+No. %praces fold at the first blow.
+
+[Prejudice:Brush:Any:Any:Hostile:FightersGuild]
+No. I've buried friends %praces killed.
+
+[Prejudice:Brush:Any:Any:Warm:MagesGuild]
+Not today. Guild business.
+
+[Prejudice:Brush:Any:Any:Mild:MagesGuild]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:MagesGuild]
+No. %praces are poor students.
+
+[Prejudice:Brush:Any:Any:Hostile:MagesGuild]
+No. %praces have no place here.
+
+[Prejudice:Brush:Any:Any:Warm:HolyOrder]
+Not today. Duty calls. May the Divines guide you.
+
+[Prejudice:Brush:Any:Any:Mild:HolyOrder]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:HolyOrder]
+No. %praces stray from the Divines.
+
+[Prejudice:Brush:Any:Any:Hostile:HolyOrder]
+No. %praces are heretics.
+
+[Prejudice:Brush:Any:Any:Warm:Temple]
+Not today, friend. Blessings on you.
+
+[Prejudice:Brush:Any:Any:Mild:Temple]
+Not today. Peace be with you.
+
+[Prejudice:Brush:Any:Any:Cool:Temple]
+No. Not with %aprace. Forgive me.
+
+[Prejudice:Brush:Any:Any:Hostile:Temple]
+No. The Divines turn from %praces.
+
+[Prejudice:Brush:Any:Any:Warm:KnightlyOrder]
+Not today. My oath calls.
+
+[Prejudice:Brush:Any:Any:Mild:KnightlyOrder]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:KnightlyOrder]
+No. %praces have little honour.
+
+[Prejudice:Brush:Any:Any:Hostile:KnightlyOrder]
+No. %praces are oathbreakers.
+
+[Prejudice:Brush:Any:Any:Warm:DarkBrotherHood]
+Not today. Other business.
+
+[Prejudice:Brush:Any:Any:Mild:DarkBrotherHood]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:DarkBrotherHood]
+No. %praces make noise.
+
+[Prejudice:Brush:Any:Any:Hostile:DarkBrotherHood]
+No. %praces are contracts, not company.
+
+[Prejudice:Brush:Any:Any:Warm:Necromancers]
+Not today. My work calls.
+
+[Prejudice:Brush:Any:Any:Mild:Necromancers]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Necromancers]
+No. %praces hunt my kind.
+
+[Prejudice:Brush:Any:Any:Hostile:Necromancers]
+No. %praces are only useful dead.
+
+[Prejudice:Brush:Any:Any:Warm:Bards]
+Not today. My muse calls.
+
+[Prejudice:Brush:Any:Any:Mild:Bards]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Bards]
+No. %praces ruin every tune.
+
+[Prejudice:Brush:Any:Any:Hostile:Bards]
+No. %praces are the villains of every ballad.
+
+[Prejudice:Brush:Any:Any:Warm:Witches]
+Not today. The coven calls.
+
+[Prejudice:Brush:Any:Any:Mild:Witches]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Witches]
+No. %praces burn our sisters.
+
+[Prejudice:Brush:Any:Any:Hostile:Witches]
+No. %praces are our enemies.
+
+[Prejudice:Brush:Any:Any:Warm:Sly]
+Not today. Business elsewhere.
+
+[Prejudice:Brush:Any:Any:Mild:Sly]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Sly]
+No. %praces run to the guard.
+
+[Prejudice:Brush:Any:Any:Hostile:Sly]
+No. %praces are marks.
+
+[Prejudice:Brush:Any:Any:Warm:Gender:Male]
+Not today, friend. Another time, over a jug.
+
+[Prejudice:Brush:Any:Any:Mild:Gender:Male]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Gender:Male]
+No. I've traded blows with %praces before.
+
+[Prejudice:Brush:Any:Any:Hostile:Gender:Male]
+No. I'd fight %praces before I'd talk to one.
+
+[Prejudice:Brush:Any:Any:Warm:Gender:Female]
+Not today, dear. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Gender:Female]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Gender:Female]
+No. %praces have been unkind to me.
+
+[Prejudice:Brush:Any:Any:Hostile:Gender:Female]
+No. %praces have given me no reason.
+
+[Prejudice:Brush:Any:Any:Warm:Rep:Low]
+Not today. Not with your name.
+
+[Prejudice:Brush:Any:Any:Mild:Rep:Low]
+Not today. I've heard about you.
+
+[Prejudice:Brush:Any:Any:Cool:Rep:Low]
+No. You're the worst of %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Rep:Low]
+No. Not with you. Never.
+
+[Prejudice:Brush:Any:Any:Warm:Rep:High]
+Not today, friend. Another time, gladly.
+
+[Prejudice:Brush:Any:Any:Mild:Rep:High]
+Not today, sorry.
+
+[Prejudice:Brush:Any:Any:Cool:Rep:High]
+No. Even with your name, I can't.
+
+[Prejudice:Brush:Any:Any:Hostile:Rep:High]
+No. Even your name can't change it.
+
+[Prejudice:Brush:Any:Any:Warm:RedLantern]
+Not today, love. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:RedLantern]
+Not today, love.
+
+[Prejudice:Brush:Any:Any:Cool:RedLantern]
+No. Not now, love. Not with %aprace.
+
+[Prejudice:Brush:Any:Any:Hostile:RedLantern]
+No. I don't entertain %praces.
+
+[Prejudice:Brush:Any:Any:Warm:Age:Young]
+Not today, sorry. Another time?
+
+[Prejudice:Brush:Any:Any:Mild:Age:Young]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Age:Young]
+No. I don't talk to %praces. Never have.
+
+[Prejudice:Brush:Any:Any:Hostile:Age:Young]
+No. %praces are trouble.
+
+[Prejudice:Brush:Any:Any:Warm:Age:Mature]
+Not today. Another time.
+
+[Prejudice:Brush:Any:Any:Mild:Age:Mature]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Age:Mature]
+No. I've had my share of trouble with %praces.
+
+[Prejudice:Brush:Any:Any:Hostile:Age:Mature]
+No. I've no patience left for %praces.
+
+[Prejudice:Brush:Any:Any:Warm:Age:Elderly]
+Not today, child. My bones ache.
+
+[Prejudice:Brush:Any:Any:Mild:Age:Elderly]
+Not today.
+
+[Prejudice:Brush:Any:Any:Cool:Age:Elderly]
+No. %praces were trouble in my day too.
+
+[Prejudice:Brush:Any:Any:Hostile:Age:Elderly]
+No. I've hated %praces longer than you've been alive.
+
+# ===== Service =====
+
+[Prejudice:Service:DarkElf:DarkElf:Warm]
+For one of our own, a fair price.
+For a Dunmer, I'll take extra care.
+
+[Prejudice:Service:DarkElf:DarkElf:Mild]
+Kin, so I'll be fair. Not generous. Fair.
+Another Dunmer. Fine, let's see it done.
+
+[Prejudice:Service:DarkElf:DarkElf:Cool]
+Kin, I suppose. Still, I'll count every coin.
+You've gone soft out here. Let's get on with it.
+
+[Prejudice:Service:DarkElf:DarkElf:Hostile]
+I'll serve you. Our ancestors would want it. Nothing more.
+Kin or not, your coin is the only thing I want from you.
+
+[Prejudice:Service:HighElf:HighElf:Warm]
+For one of the Aldmeri blood, gladly.
+A fellow Altmer. I'll take proper care.
+
+[Prejudice:Service:HighElf:HighElf:Mild]
+An Altmer. Very well.
+For a cousin, adequately.
+
+[Prejudice:Service:HighElf:HighElf:Cool]
+Blood is blood, I suppose. Proceed.
+For an Altmer gone provincial, the usual rate.
+
+[Prejudice:Service:HighElf:HighElf:Hostile]
+I'll serve you for the sake of the blood. Barely.
+An Altmer who's lost the way. Very well.
+
+[Prejudice:Service:WoodElf:WoodElf:Warm]
+For a fellow Bosmer? Happily!
+Kin from the green! Let's see what you need.
+
+[Prejudice:Service:WoodElf:WoodElf:Mild]
+A Bosmer. Fine.
+For kin, fair.
+
+[Prejudice:Service:WoodElf:WoodElf:Cool]
+Kin, I suppose. Fine.
+You're a Bosmer, still. Barely.
+
+[Prejudice:Service:WoodElf:WoodElf:Hostile]
+Coin's coin, even from you.
+Kin or not, I'll take your coin and no more.
+
+[Prejudice:Service:Nord:Nord:Warm]
+For a Nord? Happily!
+A fellow Nord! Let's get it done right.
+
+[Prejudice:Service:Nord:Nord:Mild]
+A Nord. Good.
+For one of ours, fair.
+
+[Prejudice:Service:Nord:Nord:Cool]
+One of ours, I suppose. Let's get on with it.
+A soft Nord, but still a Nord.
+
+[Prejudice:Service:Nord:Nord:Hostile]
+I'll serve you. Barely.
+Nord or not, your coin's all I want.
+
+[Prejudice:Service:Breton:Breton:Warm]
+For a fellow Breton? Gladly.
+Ah, one of us. I'll do it right.
+
+[Prejudice:Service:Breton:Breton:Mild]
+A Breton. Fine.
+For one of ours, fair.
+
+[Prejudice:Service:Breton:Breton:Cool]
+One of ours. I suppose.
+A Breton. Proceed.
+
+[Prejudice:Service:Breton:Breton:Hostile]
+I'll serve you. Barely.
+A Breton. More's the pity.
+
+[Prejudice:Service:Redguard:Redguard:Warm]
+For one of the Yokudan blood? Gladly.
+A fellow Redguard. I'll do it right.
+
+[Prejudice:Service:Redguard:Redguard:Mild]
+A Redguard. Fine.
+For one of ours, fair.
+
+[Prejudice:Service:Redguard:Redguard:Cool]
+One of ours. Proceed.
+A soft Redguard. Still.
+
+[Prejudice:Service:Redguard:Redguard:Hostile]
+I'll serve you. Barely.
+Redguard or not, your coin is all I want.
+
+[Prejudice:Service:Khajiit:Khajiit:Warm]
+For Khajiit? This one is happy to help.
+Ah, one of the people. This one will do it well.
+
+[Prejudice:Service:Khajiit:Khajiit:Mild]
+Khajiit. Fine.
+For one of the people, fair.
+
+[Prejudice:Service:Khajiit:Khajiit:Cool]
+Khajiit, this one supposes. Fine.
+One of the people. Even so, this one counts the coin.
+
+[Prejudice:Service:Khajiit:Khajiit:Hostile]
+This one serves you. Barely.
+Khajiit or not, this one wants only your coin.
+
+[Prejudice:Service:Argonian:Argonian:Warm]
+For one of my people? Gladly.
+Ah, one of the root. I'll do it right.
+
+[Prejudice:Service:Argonian:Argonian:Mild]
+An Argonian. Fine.
+For one of ours, fair.
+
+[Prejudice:Service:Argonian:Argonian:Cool]
+An Argonian. Fine. Proceed.
+One of ours. I suppose.
+
+[Prejudice:Service:Argonian:Argonian:Hostile]
+I'll serve you. Barely.
+One of ours or not, your coin's all I want.
+
+[Prejudice:Service:DarkElf:Any:Warm]
+For a polite outlander, a fair price.
+An outlander with manners. I'll take care.
+
+[Prejudice:Service:DarkElf:Any:Mild]
+Outlander coin. Fine.
+An outlander. Let's be done with it.
+
+[Prejudice:Service:DarkElf:Any:Cool]
+Outlander coin spends. Barely.
+N'wah. Fine. Let's get it done.
+
+[Prejudice:Service:DarkElf:Any:Hostile]
+Your coin. Nothing else.
+N'wah. I'll take your coin and nothing more.
+
+[Prejudice:Service:HighElf:Any:Warm]
+For one so well-mannered, gladly.
+Ah, a civilised one. I'll take care.
+
+[Prejudice:Service:HighElf:Any:Mild]
+Very well.
+Your coin. Fine.
+
+[Prejudice:Service:HighElf:Any:Cool]
+Lesser coin spends the same. Barely.
+Very well. Lesser race or not.
+
+[Prejudice:Service:HighElf:Any:Hostile]
+Your coin. Nothing more.
+I'll take your coin. Not your company.
+
+[Prejudice:Service:WoodElf:Any:Warm]
+For a friendly stranger? Happily!
+Ah, a nice outsider! Let's see.
+
+[Prejudice:Service:WoodElf:Any:Mild]
+Outsider coin. Fine.
+An outsider. Let's be quick.
+
+[Prejudice:Service:WoodElf:Any:Cool]
+Coin's coin, I suppose.
+Outsider. Let's be done.
+
+[Prejudice:Service:WoodElf:Any:Hostile]
+Your coin. That's all.
+Coin from an outsider. Fine.
+
+[Prejudice:Service:Nord:Any:Warm]
+For a sturdy southerner? Gladly!
+Ha! A southerner with spine. Let's see.
+
+[Prejudice:Service:Nord:Any:Mild]
+Southern coin. Fine.
+A southerner. Let's get it done.
+
+[Prejudice:Service:Nord:Any:Cool]
+Southern coin spends. Barely.
+Southerner. Fine.
+
+[Prejudice:Service:Nord:Any:Hostile]
+Your coin. Nothing else.
+I'll take your coin, softling.
+
+[Prejudice:Service:Breton:Any:Warm]
+For a cultured foreigner? Gladly.
+Ah, a well-mannered foreigner. I'll take care.
+
+[Prejudice:Service:Breton:Any:Mild]
+Foreign coin. Fine.
+A foreigner. Very well.
+
+[Prejudice:Service:Breton:Any:Cool]
+Foreign coin spends. Barely.
+A foreigner. Proceed.
+
+[Prejudice:Service:Breton:Any:Hostile]
+Your coin. Nothing more.
+I'll take your coin.
+
+[Prejudice:Service:Redguard:Any:Warm]
+For an honourable traveller? Gladly.
+A foreigner with spine. Good.
+
+[Prejudice:Service:Redguard:Any:Mild]
+Foreign coin. Fine.
+A foreigner. Proceed.
+
+[Prejudice:Service:Redguard:Any:Cool]
+Foreign coin spends. Barely.
+Fine. Let's be done.
+
+[Prejudice:Service:Redguard:Any:Hostile]
+Your coin. Nothing more.
+Your coin, and quickly.
+
+[Prejudice:Service:Imperial:Any:Warm]
+For a loyal citizen? Gladly.
+A good subject of the Empire. I'll see to it.
+
+[Prejudice:Service:Imperial:Any:Mild]
+Provincial coin. Fine.
+A provincial. Very well.
+
+[Prejudice:Service:Imperial:Any:Cool]
+Provincial coin spends. Barely.
+A provincial. Fine.
+
+[Prejudice:Service:Imperial:Any:Hostile]
+Your coin. Nothing more.
+I'll take your coin.
+
+[Prejudice:Service:Orc:Any:Warm]
+For a strong one? Fine.
+Strong outsider. Good. Let's see.
+
+[Prejudice:Service:Orc:Any:Mild]
+Outsider coin. Fine.
+An outsider. Fine.
+
+[Prejudice:Service:Orc:Any:Cool]
+Coin. Fine.
+Outsider. Let's be done.
+
+[Prejudice:Service:Orc:Any:Hostile]
+Your coin. That's all.
+Coin. Then we're done.
+
+[Prejudice:Service:Khajiit:Any:Warm]
+For a kind smoothskin? This one is happy.
+A friend of Khajiit. This one will do it well.
+
+[Prejudice:Service:Khajiit:Any:Mild]
+Smoothskin coin. Fine.
+A smoothskin. Very well.
+
+[Prejudice:Service:Khajiit:Any:Cool]
+Clawless coin spends. Barely.
+Smoothskin. Fine.
+
+[Prejudice:Service:Khajiit:Any:Hostile]
+Your coin. Nothing more.
+This one takes your coin. That is all.
+
+[Prejudice:Service:Argonian:Any:Warm]
+For a kind warm-blood? Gladly.
+A warm-blood with a kind face. I'll take care.
+
+[Prejudice:Service:Argonian:Any:Mild]
+Warm-blood coin. Fine.
+A warm-blood. Very well.
+
+[Prejudice:Service:Argonian:Any:Cool]
+Dryskin coin spends. Barely.
+Dryskin. Fine.
+
+[Prejudice:Service:Argonian:Any:Hostile]
+Your coin. Nothing more.
+I'll take your coin. That's all.
+
+[Prejudice:Service:Any:Argonian:Warm]
+For an Argonian with manners? Gladly.
+Ah, a well-spoken Argonian. I'll take care.
+
+[Prejudice:Service:Any:Argonian:Mild]
+Lizard coin. Fine.
+An Argonian. Very well.
+
+[Prejudice:Service:Any:Argonian:Cool]
+Lizard coin spends. Barely.
+Pondscum. Fine. Let's be done.
+
+[Prejudice:Service:Any:Argonian:Hostile]
+Your coin. Wiped clean, mind.
+I'll take your coin. Not your company.
+
+[Prejudice:Service:Any:Khajiit:Warm]
+For a gracious Khajiit? Gladly.
+A Khajiit with manners. I'll take care.
+
+[Prejudice:Service:Any:Khajiit:Mild]
+Cat coin. Fine. I'll count it twice.
+A Khajiit. Very well.
+
+[Prejudice:Service:Any:Khajiit:Cool]
+Cat coin spends. Barely.
+Furlicker. Fine. Hands where I can see them.
+
+[Prejudice:Service:Any:Khajiit:Hostile]
+Your coin. Counted twice.
+I'll take your coin, cat. Then I'll check my purse.
+
+[Prejudice:Service:Any:DarkElf:Warm]
+For a gracious Dunmer? Gladly.
+A Dunmer with manners. I'll take care.
+
+[Prejudice:Service:Any:DarkElf:Mild]
+Dunmer coin. Fine.
+A Dunmer. Very well.
+
+[Prejudice:Service:Any:DarkElf:Cool]
+Gray-skin coin spends. Barely.
+Dunmer. Fine.
+
+[Prejudice:Service:Any:DarkElf:Hostile]
+Your coin. Nothing more.
+I'll take your coin, slaver.
+
+[Prejudice:Service:Any:HighElf:Warm]
+For a gracious Altmer? Gladly.
+An Altmer who isn't looking down at me. I'll take care.
+
+[Prejudice:Service:Any:HighElf:Mild]
+Altmer coin. Fine.
+An Altmer. Very well.
+
+[Prejudice:Service:Any:HighElf:Cool]
+Goldenrod coin spends. Barely.
+Altmer. Fine.
+
+[Prejudice:Service:Any:HighElf:Hostile]
+Your coin. Nothing more.
+I'll take your coin, knife-ear.
+
+[Prejudice:Service:Any:WoodElf:Warm]
+For a cheerful Bosmer? Gladly.
+A Bosmer with good manners. I'll take care.
+
+[Prejudice:Service:Any:WoodElf:Mild]
+Bosmer coin. Fine.
+A Bosmer. Very well.
+
+[Prejudice:Service:Any:WoodElf:Cool]
+Bosmer coin spends. Barely.
+Treehugger. Fine.
+
+[Prejudice:Service:Any:WoodElf:Hostile]
+Your coin. Nothing more.
+I'll take your coin, cannibal.
+
+[Prejudice:Service:Any:Breton:Warm]
+For a clever Breton? Gladly.
+A Breton with manners. I'll take care.
+
+[Prejudice:Service:Any:Breton:Mild]
+Breton coin. Fine.
+A Breton. Very well.
+
+[Prejudice:Service:Any:Breton:Cool]
+Mongrel coin spends. Barely.
+Breton. Fine.
+
+[Prejudice:Service:Any:Breton:Hostile]
+Your coin. Nothing more.
+I'll take your coin, mongrel.
+
+[Prejudice:Service:Any:Redguard:Warm]
+For an honourable Redguard? Gladly.
+A Redguard with manners. I'll take care.
+
+[Prejudice:Service:Any:Redguard:Mild]
+Redguard coin. Fine.
+A Redguard. Very well.
+
+[Prejudice:Service:Any:Redguard:Cool]
+Redguard coin spends. Barely.
+Redguard. Fine.
+
+[Prejudice:Service:Any:Redguard:Hostile]
+Your coin. Nothing more.
+I'll take your coin, desert dog.
+
+[Prejudice:Service:Any:Nord:Warm]
+For a brave Nord? Gladly.
+A Nord with manners. I'll take care.
+
+[Prejudice:Service:Any:Nord:Mild]
+Nord coin. Fine.
+A Nord. Very well.
+
+[Prejudice:Service:Any:Nord:Cool]
+Nord coin spends. Barely.
+Snowman. Fine.
+
+[Prejudice:Service:Any:Nord:Hostile]
+Your coin. Nothing more.
+I'll take your coin, brute.
+
+[Prejudice:Service:Any:Any:Warm]
+For %aprace, gladly.
+Fine.
+Very well.
+
+[Prejudice:Service:Any:Any:Mild]
+%aprace. Fine.
+Fine.
+Very well.
+
+[Prejudice:Service:Any:Any:Cool]
+%aprace. Your coin spends, I suppose.
+Fine.
+Very well.
+
+[Prejudice:Service:Any:Any:Hostile]
+Your coin, %prace. Nothing more.
+Fine.
+Very well.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Caregiver]
+For %aprace far from home? I'll take extra care.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Caregiver]
+%aprace. I'll do right by you.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Caregiver]
+%aprace. I'll do my duty. Nothing more.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Caregiver]
+I'll serve %aprace. Duty demands it.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Creator]
+For %aprace with a good eye? Gladly.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Creator]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Creator]
+%aprace. I'll do it. Don't expect my best.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Creator]
+Your coin. Don't touch anything.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Everyman]
+For %aprace? Sure, why not.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Everyman]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Everyman]
+%aprace. Fine. Pay up front.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Everyman]
+Your coin. Then we're done.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Explorer]
+For %aprace? Gladly. I owe your people a kindness.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Explorer]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Explorer]
+%aprace. Fine. Coin first.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Explorer]
+Your coin. I'll count it twice.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Hero]
+For %aprace? Gladly. Your people have earned it.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Hero]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Hero]
+%aprace. Fine. Prove me wrong.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Hero]
+Your coin. That's all.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Innocent]
+For %aprace? Oh, gladly!
+
+[Prejudice:Service:Any:Any:Mild:Arch:Innocent]
+%aprace. Oh. All right.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Innocent]
+%aprace. I'll do it. Please be nice.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Innocent]
+I'll help. Please don't come any closer.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Jester]
+For %aprace? Ha. Gladly.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Jester]
+%aprace. Fine. No funny business.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Jester]
+%aprace. Fine. Don't expect jokes.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Jester]
+Your coin. That's the joke.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Lover]
+For %aprace? Mm, gladly.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Lover]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Lover]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Lover]
+Your coin. Nothing else.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Magician]
+For %aprace? Gladly. Your blood has gifts.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Magician]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Magician]
+%aprace. Fine. Don't expect anything subtle.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Magician]
+Your coin. Nothing more.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Outlaw]
+For %aprace? Sure. Your kind don't bow.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Outlaw]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Outlaw]
+%aprace. Fine. Keep your mouth shut.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Outlaw]
+Your coin. Then we never met.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Ruler]
+For %aprace? Gladly. Loyal stock.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Ruler]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Ruler]
+%aprace. Very well. Know your place.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Ruler]
+Your coin. Know your place while I work.
+
+[Prejudice:Service:Any:Any:Warm:Arch:Sage]
+For %aprace? Gladly. I've read much of your people.
+
+[Prejudice:Service:Any:Any:Mild:Arch:Sage]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Cool:Arch:Sage]
+%aprace. Very well. The histories warn me.
+
+[Prejudice:Service:Any:Any:Hostile:Arch:Sage]
+Your coin. Nothing more.
+
+[Prejudice:Service:Any:Any:Warm:Social:Commoners]
+For %aprace? Sure, why not.
+
+[Prejudice:Service:Any:Any:Mild:Social:Commoners]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Social:Commoners]
+%aprace. Fine. Coin first.
+
+[Prejudice:Service:Any:Any:Hostile:Social:Commoners]
+Your coin. Then we're done.
+
+[Prejudice:Service:Any:Any:Warm:Social:Merchants]
+For %aprace? Gladly. Your kind pay fair.
+
+[Prejudice:Service:Any:Any:Mild:Social:Merchants]
+%aprace. Coin's coin.
+
+[Prejudice:Service:Any:Any:Cool:Social:Merchants]
+%aprace. Fine. I'll watch my stock.
+
+[Prejudice:Service:Any:Any:Hostile:Social:Merchants]
+Your coin. I'll count it twice.
+
+[Prejudice:Service:Any:Any:Warm:Social:Nobility]
+For %aprace? Gladly.
+
+[Prejudice:Service:Any:Any:Mild:Social:Nobility]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Cool:Social:Nobility]
+%aprace. Very well. Know your station.
+
+[Prejudice:Service:Any:Any:Hostile:Social:Nobility]
+Your coin. Then we are finished.
+
+[Prejudice:Service:Any:Any:Warm:Social:Scholars]
+For %aprace? Gladly.
+
+[Prejudice:Service:Any:Any:Mild:Social:Scholars]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Cool:Social:Scholars]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Hostile:Social:Scholars]
+Your coin. Nothing more.
+
+[Prejudice:Service:Any:Any:Warm:Social:Underworld]
+For %aprace? Sure. Your kind are useful.
+
+[Prejudice:Service:Any:Any:Mild:Social:Underworld]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Social:Underworld]
+%aprace. Fine. Keep it quiet.
+
+[Prejudice:Service:Any:Any:Hostile:Social:Underworld]
+Your coin. Then we never met.
+
+[Prejudice:Service:Any:Any:Warm:FightersGuild]
+For %aprace? Gladly. Good stock.
+
+[Prejudice:Service:Any:Any:Mild:FightersGuild]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:FightersGuild]
+%aprace. Fine. Don't expect a discount.
+
+[Prejudice:Service:Any:Any:Hostile:FightersGuild]
+Your coin. Nothing else.
+
+[Prejudice:Service:Any:Any:Warm:MagesGuild]
+For %aprace? Gladly.
+
+[Prejudice:Service:Any:Any:Mild:MagesGuild]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:MagesGuild]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Hostile:MagesGuild]
+Your coin. Nothing more.
+
+[Prejudice:Service:Any:Any:Warm:HolyOrder]
+For %aprace? Gladly. All are children of the Divines.
+
+[Prejudice:Service:Any:Any:Mild:HolyOrder]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Cool:HolyOrder]
+%aprace. Very well. I'll pray for you.
+
+[Prejudice:Service:Any:Any:Hostile:HolyOrder]
+Your coin. The Gods will judge you.
+
+[Prejudice:Service:Any:Any:Warm:Temple]
+For %aprace? Gladly. Blessings on you.
+
+[Prejudice:Service:Any:Any:Mild:Temple]
+%aprace. Peace be with you.
+
+[Prejudice:Service:Any:Any:Cool:Temple]
+%aprace. I'll pray you find the true path.
+
+[Prejudice:Service:Any:Any:Hostile:Temple]
+Your coin. The Divines will judge you.
+
+[Prejudice:Service:Any:Any:Warm:KnightlyOrder]
+For %aprace? Gladly. Your people know honour.
+
+[Prejudice:Service:Any:Any:Mild:KnightlyOrder]
+%aprace. Very well.
+
+[Prejudice:Service:Any:Any:Cool:KnightlyOrder]
+%aprace. Very well. Show me some honour.
+
+[Prejudice:Service:Any:Any:Hostile:KnightlyOrder]
+Your coin. Nothing more.
+
+[Prejudice:Service:Any:Any:Warm:DarkBrotherHood]
+For %aprace? Gladly. Your kind keep their nerve.
+
+[Prejudice:Service:Any:Any:Mild:DarkBrotherHood]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:DarkBrotherHood]
+%aprace. Fine. Quietly.
+
+[Prejudice:Service:Any:Any:Hostile:DarkBrotherHood]
+Your coin. Nothing else.
+
+[Prejudice:Service:Any:Any:Warm:Necromancers]
+For %aprace? Gladly. Fine bones, your kind.
+
+[Prejudice:Service:Any:Any:Mild:Necromancers]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Necromancers]
+%aprace. Fine. Don't ask questions.
+
+[Prejudice:Service:Any:Any:Hostile:Necromancers]
+Your coin. Nothing else.
+
+[Prejudice:Service:Any:Any:Warm:Bards]
+For %aprace? Gladly. Your people have the best songs.
+
+[Prejudice:Service:Any:Any:Mild:Bards]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Bards]
+%aprace. Fine. Don't sing.
+
+[Prejudice:Service:Any:Any:Hostile:Bards]
+Your coin. Nothing else.
+
+[Prejudice:Service:Any:Any:Warm:Witches]
+For %aprace? Gladly. Your kind have the touch.
+
+[Prejudice:Service:Any:Any:Mild:Witches]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Witches]
+%aprace. Fine. Mind yourself.
+
+[Prejudice:Service:Any:Any:Hostile:Witches]
+Your coin. Nothing else.
+
+[Prejudice:Service:Any:Any:Warm:Sly]
+For %aprace? Sure. Your kind know the shadows.
+
+[Prejudice:Service:Any:Any:Mild:Sly]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Sly]
+%aprace. Fine. Keep quiet about it.
+
+[Prejudice:Service:Any:Any:Hostile:Sly]
+Your coin. Then we never met.
+
+[Prejudice:Service:Any:Any:Warm:Gender:Male]
+For %aprace? Gladly.
+
+[Prejudice:Service:Any:Any:Mild:Gender:Male]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Gender:Male]
+%aprace. Fine. No trouble.
+
+[Prejudice:Service:Any:Any:Hostile:Gender:Male]
+Your coin. Then mind your step.
+
+[Prejudice:Service:Any:Any:Warm:Gender:Female]
+For %aprace? Gladly.
+
+[Prejudice:Service:Any:Any:Mild:Gender:Female]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Gender:Female]
+%aprace. Fine. Keep your distance.
+
+[Prejudice:Service:Any:Any:Hostile:Gender:Female]
+Your coin. Nothing else.
+
+[Prejudice:Service:Any:Any:Warm:Rep:Low]
+For %aprace? Fine. Your people deserve better than you.
+
+[Prejudice:Service:Any:Any:Mild:Rep:Low]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Rep:Low]
+%aprace. Fine. Coin first, troublemaker.
+
+[Prejudice:Service:Any:Any:Hostile:Rep:Low]
+Your coin, troublemaker. Then we're done.
+
+[Prejudice:Service:Any:Any:Warm:Rep:High]
+For %aprace with your name? Gladly.
+
+[Prejudice:Service:Any:Any:Mild:Rep:High]
+%aprace. Fine. You've a good name.
+
+[Prejudice:Service:Any:Any:Cool:Rep:High]
+%aprace. Fine. Your name helps.
+
+[Prejudice:Service:Any:Any:Hostile:Rep:High]
+Your coin. Your name's good. Your people aren't.
+
+[Prejudice:Service:Any:Any:Warm:RedLantern]
+For %aprace? Mm, gladly.
+
+[Prejudice:Service:Any:Any:Mild:RedLantern]
+%aprace. Coin's coin, love.
+
+[Prejudice:Service:Any:Any:Cool:RedLantern]
+%aprace. Fine. Coin first, love.
+
+[Prejudice:Service:Any:Any:Hostile:RedLantern]
+Your coin, love. Nothing more.
+
+[Prejudice:Service:Any:Any:Warm:Age:Young]
+For %aprace? Sure!
+
+[Prejudice:Service:Any:Any:Mild:Age:Young]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Age:Young]
+%aprace. Fine. I guess.
+
+[Prejudice:Service:Any:Any:Hostile:Age:Young]
+Your coin. Whatever.
+
+[Prejudice:Service:Any:Any:Warm:Age:Mature]
+For %aprace? Gladly. Your kind have treated me well.
+
+[Prejudice:Service:Any:Any:Mild:Age:Mature]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Age:Mature]
+%aprace. Fine. Experience tells me to count it.
+
+[Prejudice:Service:Any:Any:Hostile:Age:Mature]
+Your coin. Nothing more.
+
+[Prejudice:Service:Any:Any:Warm:Age:Elderly]
+For %aprace? Gladly. Fine folk, in my day.
+
+[Prejudice:Service:Any:Any:Mild:Age:Elderly]
+%aprace. Fine.
+
+[Prejudice:Service:Any:Any:Cool:Age:Elderly]
+%aprace. Fine. Nothing changes.
+
+[Prejudice:Service:Any:Any:Hostile:Age:Elderly]
+Your coin. Quickly, now.
+
+[Prejudice:Service:Any:Any:Warm:Tone:Polite]
+Such manners. %praces always were gracious.
+Kindly asked. For %aprace, I'm happy to.
+
+[Prejudice:Service:Any:Any:Warm:Tone:Normal]
+For %aprace? Gladly.
+Sure. I like your kind.
+
+[Prejudice:Service:Any:Any:Warm:Tone:Blunt]
+Ha, straight to it. Very well, %prace.
+Blunt, eh? Fine. I like %praces anyway.
+
+[Prejudice:Service:Any:Any:Mild:Tone:Polite]
+Polite. Good. %aprace, then.
+Nicely asked. Fine.
+
+[Prejudice:Service:Any:Any:Mild:Tone:Normal]
+%aprace. Fine.
+Coin's coin.
+
+[Prejudice:Service:Any:Any:Mild:Tone:Blunt]
+Blunt. Fine. Coin's coin.
+Straight to it. Fine, %prace.
+
+[Prejudice:Service:Any:Any:Cool:Tone:Polite]
+Fine manners for %aprace. I'll still count every coin.
+Polite. Doesn't change much, %prace.
+
+[Prejudice:Service:Any:Any:Cool:Tone:Normal]
+%aprace. Fine. Coin first.
+I'll do it. Don't push me.
+
+[Prejudice:Service:Any:Any:Cool:Tone:Blunt]
+Rude as well as %aprace. Fine. Coin first.
+Blunt. Typical %prace. Fine.
+
+[Prejudice:Service:Any:Any:Hostile:Tone:Polite]
+Sweet words from %aprace. Your coin, then. Nothing more.
+Polite. Still %aprace. Fine.
+
+[Prejudice:Service:Any:Any:Hostile:Tone:Normal]
+Your coin. Then we're done.
+Fine. Your coin, %prace.
+
+[Prejudice:Service:Any:Any:Hostile:Tone:Blunt]
+Rude %prace. Your coin, then we're done.
+Blunt. Like every %prace. Coin.
