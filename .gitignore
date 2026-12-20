@@ -1,6 +1,8 @@
 # build output
 dist/
+dist-autotest/
 stage/
+stage-autotest/
 *.dfmod
 *.bak
 # code knowledge graph, local logs

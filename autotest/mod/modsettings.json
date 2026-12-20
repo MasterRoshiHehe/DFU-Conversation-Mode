@@ -1,0 +1,104 @@
+{
+    "Version": "1.0",
+    "Sections": [
+        {
+            "$version": "v1",
+            "Name": "Test",
+            "Description": "",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": false,
+                    "Name": "RunTest",
+                    "Description": "Tick and close the settings: 10 seconds after you're back in the game (inside a building) the Conversation Mode test runs by itself. Unticks itself. Report: CM-AutoTest-latest.txt next to Player.log. Press End to stop it."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "LiveTalk",
+                    "Description": "Open real talk windows (room NPCs and test NPCs placed in front of you) and press through the dialogue choices."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "RoomNpcs",
+                    "Description": "Talk to the NPCs in the room (quest NPCs are skipped)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "FactionNpcs",
+                    "Description": "Talk to test NPCs of every kind CM treats differently (social groups, Children, Red Lantern, nobles, courts...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "ServiceNpcs",
+                    "Description": "Talk to a test NPC of every service type (guilds, temples, knightly orders, shops, bank, tavern, covens, other mods' services)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "WebSelfTest",
+                    "Description": "Run CM's Web self-test (all Web.txt rules on synthetic NPCs) as part of the test."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey",
+                    "Min": 5,
+                    "Max": 200,
+                    "Value": 25,
+                    "Name": "MaxChoicesPerNpc",
+                    "Description": "How many dialogue choices are pressed per NPC at most."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey",
+                    "Min": 2,
+                    "Max": 120,
+                    "Value": 20,
+                    "Name": "MaxMinutes",
+                    "Description": "The live talk part stops after this many minutes of test time (the report lists what was not reached)."
+                }
+            ]
+        },
+        {
+            "$version": "v1",
+            "Name": "Safety",
+            "Description": "",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "RequireInside",
+                    "Description": "Only start inside a building."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "GodMode",
+                    "Description": "God mode on during the test (put back to what it was afterwards)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey",
+                    "Min": 2,
+                    "Max": 14,
+                    "Value": 6,
+                    "Name": "MsPerFrame",
+                    "Description": "Test work per frame in milliseconds (lower = smoother, slower test)."
+                }
+            ]
+        }
+    ]
+}

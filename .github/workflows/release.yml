@@ -42,8 +42,17 @@ jobs:
           cp "dist/StandaloneOSX/conversation mode.dfmod" "release/conversation mode (osx).dfmod"
           cp "dist/StandaloneLinux64/conversation mode.dfmod" "release/conversation mode (linux).dfmod"
 
+      - name: Pack the optional CM Auto Test
+        run: |
+          python tools/build_autotest.py --packer packer/dfmod_pack.py
+          cp "dist-autotest/StandaloneWindows/cm auto test.dfmod" "release/cm auto test (optional).dfmod"
+          cp "dist-autotest/StandaloneOSX/cm auto test.dfmod" "release/cm auto test (optional, osx).dfmod"
+          cp "dist-autotest/StandaloneLinux64/cm auto test.dfmod" "release/cm auto test (optional, linux).dfmod"
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           files: release/*
           generate_release_notes: true
+          body: |
+            **Optional:** `cm auto test (optional).dfmod` is a developer test for Conversation Mode (not needed to play). See [autotest/README.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/autotest/README.md).

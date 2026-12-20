@@ -1,0 +1,602 @@
+// CM Auto Test: real talk windows. Each test NPC is clicked through the game's own click path, the window must open
+// and be taken over by CM, then (when the CM build has the CMTest driver) every row is pressed in all three tones,
+// steps are walked and backed out of, and any window a row opens (trade, spells, rooms...) is checked and closed.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
+using UnityEngine;
+using DaggerfallWorkshop.Game;
+using DaggerfallWorkshop.Game.UserInterface;
+using DaggerfallWorkshop.Game.UserInterfaceWindows;
+
+namespace CMAutoTest
+{
+    public partial class Runner
+    {
+        const float OpenTimeout = 6f, StepTimeout = 2.5f;
+        readonly StringBuilder tree = new StringBuilder();
+
+        IEnumerator LiveTalk()
+        {
+            var gm = GameManager.Instance;
+            if (!gm.IsPlayerInsideBuilding) { Report.Add(R.SKIP, "live talk", "the player is not inside a building (synthetic NPCs need an interior)"); yield break; }
+            var npcs = new List<TestNpc>();
+            var skipped = new List<string>();
+            if (AutoTestMain.RoomNpcs) npcs.AddRange(Npcs.RoomNpcs(skipped)); else Report.NotCovered.Add("Room NPCs (Test > RoomNpcs off).");
+            if (AutoTestMain.FactionNpcs) npcs.AddRange(Npcs.FactionSamples()); else Report.NotCovered.Add("Faction sample NPCs (Test > FactionNpcs off).");
+            if (AutoTestMain.ServiceNpcs) npcs.AddRange(Npcs.ServiceNpcs()); else Report.NotCovered.Add("Service NPCs (Test > ServiceNpcs off).");
+            if (skipped.Count > 0) Report.Add(R.INFO, "room NPCs skipped on purpose", string.Join("; ", skipped.ToArray()));
+            int api = Cm.ApiVersion;
+            Report.Add(R.INFO, "talk plan", npcs.Count + " NPCs; " + (api > 0 ? "rows walked in 3 tones, up to " + AutoTestMain.MaxPressesPerNpc + " choices each" : "open/close checks only (no CMTest driver in this CM build)"));
+            if (api == 0) Report.NotCovered.Add("Pressing dialogue rows (Ask, Services, Second chances, name/age questions, donations...): needs the CMTest driver in CM.");
+            tree.Length = 0; Blocked.Clear(); infraDone = false;
+            if (Cm.T("Witness") != null)
+            {
+                IEnumerator ws = WitnessScenario();
+                while (abortWhy == null)
+                {
+                    bool more;
+                    try { more = ws.MoveNext(); }
+                    catch (Exception e) { Report.Add(R.FAIL, "witness scenario crashed", e.GetType().Name + " " + e.Message + " @ " + Report.FirstFrames(e.StackTrace, 3)); more = false; }
+                    if (!more) break;
+                    yield return ws.Current;
+                }
+                CloseTalkWindows(); Npcs.DespawnAll(); Npcs.RealBuilding(snap);
+                yield return null;
+            }
+            else Report.NotCovered.Add("Witness reactions (CM build has no Witness system).");
+            if (Cm.T("AreaOpinion") != null)
+            {
+                IEnumerator ar = AreaScenario();
+                while (abortWhy == null)
+                {
+                    bool more;
+                    try { more = ar.MoveNext(); }
+                    catch (Exception e) { Report.Add(R.FAIL, "area opinion scenario crashed", e.GetType().Name + " " + e.Message + " @ " + Report.FirstFrames(e.StackTrace, 3)); more = false; }
+                    if (!more) break;
+                    yield return ar.Current;
+                }
+                CloseTalkWindows(); Npcs.DespawnAll(); Npcs.RealBuilding(snap);
+                yield return null;
+            }
+            else Report.NotCovered.Add("Area opinion / town gossip (CM build has no AreaOpinion system).");
+            Report.Section = "Live talk";
+            int i = 0;
+            foreach (var t in npcs)
+            {
+                if (abortWhy != null) yield break;
+                if (wall.Elapsed.TotalMinutes >= AutoTestMain.MaxMinutes)
+                {
+                    Report.Add(R.WARN, "live talk stopped at the time limit", (npcs.Count - i) + " NPC(s) not reached (Test > MaxMinutes = " + AutoTestMain.MaxMinutes + ")");
+                    for (int k = i; k < npcs.Count; k++) Report.NotCovered.Add("Talk with " + npcs[k].Label + " (time limit).");
+                    break;
+                }
+                i++;
+                Report.Step = "Live talk / " + t.Label;
+                AutoTestMain.Progress("talk " + i + "/" + npcs.Count + ": " + t.Label, true);
+                // wait out enemies (god mode is on, but a fight would spoil the talk)
+                float waitEnemies = Time.realtimeSinceStartup + 30f;
+                while (gm.AreEnemiesNearby() && Time.realtimeSinceStartup < waitEnemies) yield return null;
+                IEnumerator one = TalkTo(t, api, i, npcs.Count);
+                while (abortWhy == null)
+                {
+                    bool more;
+                    try { more = one.MoveNext(); }
+                    catch (Exception e) { Report.Add(R.FAIL, t.Label, "test crashed: " + e.GetType().Name + " " + e.Message + " @ " + Report.FirstFrames(e.StackTrace, 3)); more = false; }
+                    if (!more) break;
+                    yield return one.Current;
+                }
+                CloseTalkWindows();
+                if (t.Synthetic) { Npcs.Despawn(t); Npcs.RealBuilding(snap); }
+                yield return null;
+            }
+            if (Blocked.Count > 0) { var bl = new List<string>(); foreach (var kv in Blocked) bl.Add(kv.Key + " x" + kv.Value); Report.Add(R.INFO, "consequences the sandbox blocked (would have happened in play)", string.Join(", ", bl.ToArray())); }
+            if (tree.Length > 0) { Report.Extra.AppendLine("==== DIALOGUE ROWS WALKED ===="); Report.Extra.Append(tree); }
+        }
+
+        IEnumerator TalkTo(TestNpc t, int api, int index, int total)
+        {
+            if (t.Synthetic)
+            {
+                if (t.BType >= 0 || t.BFaction >= 0) Npcs.FakeBuilding(t, snap);
+                string err = Npcs.Spawn(t);
+                if (err != null) { Report.Add(R.SKIP, t.Label, "could not spawn: " + err); yield break; }
+                yield return null; yield return null;   // let NPC Flat Replacer / DP see the new NPC
+            }
+            int eventsBefore = Cm.TryGet<int>("Events", "Count", -1);
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            string clickNote = Npcs.Click(t.Npc);
+            // wait for the talk window (a service popup absorbed by CM opens the talk window too)
+            DaggerfallTalkWindow win = null;
+            IUserInterfaceWindow other = null;
+            float until = Time.realtimeSinceStartup + OpenTimeout;
+            while (Time.realtimeSinceStartup < until)
+            {
+                yield return null;
+                var top = DaggerfallUI.UIManager.TopWindow;
+                win = top as DaggerfallTalkWindow;
+                if (win != null) break;
+                if (!(top is DaggerfallHUD)) other = top;
+            }
+            double openMs = sw.Elapsed.TotalMilliseconds;
+            if (win == null)
+            {
+                string what = other != null ? other.GetType().Name : "nothing";
+                bool svc = t.Group.StartsWith("Service");
+                bool absorb = Cm.Main != null && Convert.ToBoolean(Cm.GetOn(Cm.Main, "absorbServices"));
+                Report.Add(svc && absorb ? R.FAIL : R.WARN, t.Label, "no talk window after the click; top window: " + what + (svc && absorb ? " (ServicesInDialogue is on: the service popup should open the conversation)" : "") + (clickNote != null ? "; " + clickNote : ""));
+                yield break;
+            }
+            yield return null; yield return null; yield return null;   // CM restyles on the next frames
+            var checks = new List<string>(); var fails = new List<string>(); var warns = new List<string>();
+            checks.Add("opened in " + openMs.ToString("0") + " ms (" + win.GetType().Name + ")");
+            // CM took the window over
+            try
+            {
+                object active = Cm.GetOn(Cm.Main, "ActiveTalkWindow");
+                if (!ReferenceEquals(active, win)) fails.Add("CM's ActiveTalkWindow is not this window");
+                var skins = Cm.GetOn(Cm.Main, "skins") as IDictionary;
+                object rec = skins != null && skins.Contains(win) ? skins[win] : null;
+                if (rec == null) fails.Add("CM has no skin record for the window");
+                else
+                {
+                    if (Convert.ToBoolean(Cm.GetOn(rec, "failed"))) fails.Add("CM's restyle failed");
+                    if (Cm.GetOn(rec, "layout") == null) fails.Add("CM layout not built");
+                }
+            }
+            catch (Exception e) { warns.Add("could not read CM window state: " + e.Message); }
+            // the NPC context
+            try
+            {
+                object ctx = Cm.Get("Social", "Current");
+                if (ctx == null) fails.Add("Social.Current is null during talk");
+                else
+                {
+                    object npcRec = Cm.GetOn(ctx, "Npc");
+                    checks.Add("context: faction " + Cm.GetOn(ctx, "NpcFaction") + ", " + Cm.GetOn(ctx, "RaceShown") + ", disposition " + Cm.GetOn(ctx, "Disposition")
+                        + (npcRec != null ? ", opinion " + Cm.GetOn(npcRec, "Opinion") + ", met " + Cm.GetOn(npcRec, "TimesMet") + "x" : ", NO NPC RECORD"));
+                    if (npcRec == null) fails.Add("no NPC record in the context");
+                    try { object arch = Cm.Call("Archetypes", "For", ctx); checks.Add("archetype " + (arch != null ? Convert.ToString(Cm.GetOn(arch, "Primary")) : "none")); } catch { }
+                    try { checks.Add("trust " + Cm.Call("NpcTrust", "Band", ctx)); } catch { }
+                }
+            }
+            catch (Exception e) { warns.Add("context: " + e.Message); }
+            // portrait
+            try
+            {
+                var pp = MostDerivedField(win, "panelPortrait") as Panel;
+                Texture tex = pp != null ? pp.BackgroundTexture : null;
+                if (tex == null) warns.Add("vanilla portrait panel has no texture");
+                else
+                {
+                    string frame = null;
+                    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+                    {
+                        Type dp = null; try { dp = asm.GetType("DynamicPortraits.DynamicPortraitsMain", false); } catch { }
+                        if (dp == null) continue;
+                        var fm = dp.GetMethod("FrameName", BindingFlags.Static | BindingFlags.Public);
+                        if (fm != null) frame = fm.Invoke(null, new object[] { tex }) as string;
+                    }
+                    checks.Add("portrait " + tex.name + " " + tex.width + "x" + tex.height + (frame != null ? " (DP frame " + frame + ")" : ""));
+                }
+            }
+            catch (Exception e) { warns.Add("portrait: " + e.Message); }
+            // services lead for service NPCs
+            if (t.Group.StartsWith("Service"))
+                try { bool lead = Convert.ToBoolean(Cm.Call("ConversationModeMain", "ServiceLeadShown")); if (!lead) fails.Add("no Services entry in the menu for a service NPC"); else checks.Add("services entry shown"); }
+                catch (Exception e) { warns.Add("services check: " + e.Message); }
+
+            if (!infraDone) { infraDone = true; InfraChecks(); }
+            if (api > 0)
+            {
+                var walk = Walk(t, win, checks, fails, warns);
+                while (walk.MoveNext()) { yield return walk.Current; if (abortWhy != null) yield break; }
+            }
+            int eventsAfter = Cm.TryGet<int>("Events", "Count", -1);
+            if (eventsBefore >= 0 && eventsAfter >= 0) checks.Add("events stored +" + (eventsAfter - eventsBefore));
+            // close it again
+            CloseTalkWindows();
+            yield return null; yield return null;
+            if (Cm.Main != null && Cm.GetOn(Cm.Main, "ActiveTalkWindow") != null) fails.Add("CM still holds the talk window after it closed");
+            if (Cm.Get("Social", "Current") != null) warns.Add("Social.Current still set after the window closed");
+            var cam = GameManager.Instance.MainCamera;
+            string detail = "(" + index + "/" + total + ") " + string.Join("; ", checks.ToArray());
+            if (fails.Count > 0) Report.Add(R.FAIL, t.Label, string.Join("; ", fails.ToArray()) + " || " + detail);
+            else if (warns.Count > 0) Report.Add(R.WARN, t.Label, string.Join("; ", warns.ToArray()) + " || " + detail);
+            else Report.Add(R.PASS, t.Label, detail);
+        }
+
+        // ---------------- Infrastructure (CM 0.77.0 / DP 1.8.0): Harmony guard and scene cache, with a talk open ----------------
+        bool infraDone;
+        void InfraChecks()
+        {
+            string keep = Report.Section;
+            Report.Section = "Infrastructure (talk open)";
+            foreach (var pair in new[] { new[] { "ConversationMode.HarmonyLoader", "CM" }, new[] { "DynamicPortraits.HarmonyLoader", "DP" } })
+            {
+                string typeName = pair[0], who = pair[1];
+                Report.Check(who + " Harmony guard", () =>
+                {
+                    Type t = null;
+                    foreach (var asm in AppDomain.CurrentDomain.GetAssemblies()) { try { t = asm.GetType(typeName, false); } catch { } if (t != null) break; }
+                    if (t == null) return "SKIP " + typeName + " not loaded";
+                    var gf = t.GetField("Guard", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+                    if (gf == null) return "SKIP no Harmony guard in this " + who + " build";
+                    object g = gf.GetValue(null);
+                    int count = Convert.ToInt32(Cm.GetOn(g, "Count")), missing = Convert.ToInt32(Cm.GetOn(g, "Missing"));
+                    string tr = null; try { tr = Cm.CallOn(g, "TestRun") as string; } catch (Exception e) { tr = "TestRun threw " + e.Message; }
+                    if (count == 0) return "WARN no patches registered (Harmony missing?); TestRun: " + tr;
+                    if (missing > 0) return "FAIL " + missing + " of " + count + " patches missing; TestRun: " + tr;
+                    string u = (tr ?? "").ToUpperInvariant();
+                    if (u.Contains("BAD") || u.Contains("FAIL") || u.Contains("ERROR")) return "FAIL " + count + " patches, TestRun: " + tr;
+                    return count + " patches, 0 missing; TestRun: " + tr;
+                });
+            }
+            Report.Check("SceneCache.Statics not empty", () =>
+            {
+                if (Cm.T("SceneCache") == null) return "SKIP no SceneCache in this CM build";
+                var a = Cm.Call("SceneCache", "Statics") as Array;
+                int live = UnityEngine.Object.FindObjectsOfType<StaticNPC>().Length;
+                if (a == null || a.Length == 0) return live > 0 ? "FAIL empty while " + live + " StaticNPCs are in the scene" : "INFO empty (no NPCs here)";
+                return a.Length + " cached, " + live + " in a live search";
+            });
+            Report.Section = keep;
+        }
+
+        static object MostDerivedField(object o, string name)
+        {
+            for (Type t = o.GetType(); t != null; t = t.BaseType)
+            {
+                var f = t.GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+                if (f != null) return f.GetValue(o);
+            }
+            return null;
+        }
+
+        // Pops every window above the HUD (talk window, service windows, message boxes the test caused).
+        void CloseTalkWindows()
+        {
+            var ui = DaggerfallUI.UIManager;
+            for (int guard = 0; guard < 8 && ui.TopWindow != null && !(ui.TopWindow is DaggerfallHUD); guard++)
+            {
+                var top = ui.TopWindow;
+                try { var w = top as DaggerfallPopupWindow; if (w != null) w.CloseWindow(); else ui.PopWindow(); } catch { ui.PopWindow(); }
+                if (ui.TopWindow == top) ui.PopWindow();
+            }
+        }
+
+        // ---------------- Row walk (needs CM's CMTest driver) ----------------
+        int walkPresses;
+
+        class RowInfo { public string Text, Key; public int Kind; public bool Grey, Opens; }
+
+        static List<RowInfo> Rows()
+        {
+            var l = new List<RowInfo>();
+            var raw = Cm.Call("CMTest", "Rows") as IList;
+            if (raw == null) return l;
+            foreach (var o in raw)
+            {
+                var r = new RowInfo();
+                try { r.Text = Convert.ToString(Cm.GetOn(o, "Text")); } catch { r.Text = Convert.ToString(o); }
+                try { r.Kind = Convert.ToInt32(Cm.GetOn(o, "Kind")); } catch { }
+                try { r.Grey = Convert.ToBoolean(Cm.GetOn(o, "Grey")); } catch { }
+                try { r.Opens = Convert.ToBoolean(Cm.GetOn(o, "Opens")); } catch { }
+                try { r.Key = Convert.ToString(Cm.GetOn(o, "Key")); } catch { }
+                l.Add(r);
+            }
+            return l;
+        }
+
+        static string NpcLine()
+        {
+            try { object o = Cm.Call("CMTest", "LastNpcLines", 3); var l = o as IList; if (l != null) { var s = new List<string>(); foreach (var x in l) s.Add(Convert.ToString(x)); return string.Join(" / ", s.ToArray()); } return Convert.ToString(o); }
+            catch { return null; }
+        }
+
+        static string Sig(List<RowInfo> rows) { var sb = new StringBuilder(); foreach (var r in rows) sb.Append(r.Text).Append('|'); return sb.ToString(); }
+
+        IEnumerator Walk(TestNpc t, DaggerfallTalkWindow win, List<string> checks, List<string> fails, List<string> warns)
+        {
+            walkPresses = 0;
+            tree.AppendLine(t.Label + ":");
+            var windowsOpened = new List<string>();
+            int emptyAnswers = 0, deadRows = 0;
+            for (int tone = 0; tone < 3 && walkPresses < AutoTestMain.MaxPressesPerNpc; tone++)
+            {
+                try { Cm.Call("CMTest", "SetTone", tone); } catch (Exception e) { warns.Add("SetTone: " + e.Message); }
+                yield return null;
+                List<RowInfo> top = Rows();
+                if (top.Count == 0) { fails.Add("no rows in tone " + tone); continue; }
+                string topSig = Sig(top);
+                tree.AppendLine("  tone " + tone + ": " + top.Count + " rows");
+                for (int r = 0; r < top.Count && walkPresses < AutoTestMain.MaxPressesPerNpc; r++)
+                {
+                    if (abortWhy != null) yield break;
+                    // back to the top level (the rows of this tone) before each top-level row
+                    for (int b = 0; b < 4 && Sig(Rows()) != topSig; b++) { try { Cm.Call("CMTest", "Back"); } catch { } yield return null; }
+                    var now = Rows();
+                    if (r >= now.Count) break;
+                    var row = now[r];
+                    if (row.Grey) { tree.AppendLine("    - " + row.Text + "  (grey)"); continue; }
+                    IEnumerator press = PressAndWatch(t, r, row, 1, windowsOpened);
+                    while (press.MoveNext()) yield return press.Current;
+                    if (lastPress == "dead") deadRows++;
+                    if (lastPress == "silent") emptyAnswers++;
+                    if (lastPress == "closed") { if (!Reopen(t)) { warns.Add("talk ended after \"" + row.Text + "\" and could not be reopened"); yield break; } yield return null; yield return null; continue; }
+                    // one level into a step ("..." rows): press each row of the step once
+                    if (row.Opens)
+                    {
+                        var step = Rows();
+                        for (int s = 0; s < step.Count && s < 6 && walkPresses < AutoTestMain.MaxPressesPerNpc; s++)
+                        {
+                            if (step[s].Grey) continue;
+                            IEnumerator p2 = PressAndWatch(t, s, step[s], 2, windowsOpened);
+                            while (p2.MoveNext()) yield return p2.Current;
+                            if (lastPress == "closed") { if (!Reopen(t)) yield break; yield return null; break; }
+                            try { Cm.Call("CMTest", "Back"); } catch { }
+                            yield return null;
+                            step = Rows();
+                        }
+                    }
+                }
+            }
+            checks.Add(walkPresses + " choices pressed");
+            if (windowsOpened.Count > 0) checks.Add("windows opened by rows: " + string.Join(", ", windowsOpened.ToArray()));
+            if (deadRows > 0) warns.Add(deadRows + " row(s) did nothing when pressed (no line, no rows change, no window)");
+            if (emptyAnswers > 0) checks.Add(emptyAnswers + " row(s) changed rows without an NPC line");
+        }
+
+        string lastPress;
+
+        IEnumerator PressAndWatch(TestNpc t, int index, RowInfo row, int depth, List<string> windowsOpened)
+        {
+            lastPress = "ok";
+            walkPresses++;
+            string beforeRows = Sig(Rows()), beforeLine = NpcLine();
+            int errorsBefore = Report.ErrorCount;
+            Report.Step = "Live talk / " + t.Label + " / " + row.Text;
+            AutoTestMain.Progress(t.Label + ": \"" + Report.OneLine(row.Text, 50) + "\"");
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            object ok = null;
+            string pressErr = null;
+            try { ok = Cm.Call("CMTest", "Press", index); }
+            catch (Exception e) { pressErr = e.GetType().Name + ": " + e.Message; }
+            string result = null;
+            float until = Time.realtimeSinceStartup + StepTimeout;
+            while (Time.realtimeSinceStartup < until)
+            {
+                yield return null;
+                var top = DaggerfallUI.UIManager.TopWindow;
+                if (top is DaggerfallHUD) { result = "talk closed"; lastPress = "closed"; break; }
+                if (!(top is DaggerfallTalkWindow))
+                {
+                    result = "opened " + top.GetType().Name;
+                    if (!windowsOpened.Contains(top.GetType().Name)) windowsOpened.Add(top.GetType().Name);
+                    yield return null;
+                    // close only the window the row opened, back to the talk window
+                    for (int g = 0; g < 4 && !(DaggerfallUI.UIManager.TopWindow is DaggerfallTalkWindow) && !(DaggerfallUI.UIManager.TopWindow is DaggerfallHUD); g++)
+                    {
+                        var w = DaggerfallUI.UIManager.TopWindow as DaggerfallPopupWindow;
+                        if (w != null) w.CloseWindow(); else DaggerfallUI.UIManager.PopWindow();
+                        yield return null;
+                    }
+                    if (DaggerfallUI.UIManager.TopWindow is DaggerfallHUD) lastPress = "closed";
+                    break;
+                }
+                string line = NpcLine(), rows = Sig(Rows());
+                if (line != beforeLine && !string.IsNullOrEmpty(line)) { result = "NPC: " + Report.OneLine(line, 160); break; }
+                if (rows != beforeRows) { result = "rows changed"; lastPress = "silent"; }
+            }
+            if (result == null) { result = "nothing happened"; lastPress = "dead"; }
+            int newErrors = Report.ErrorCount - errorsBefore;
+            string blocked = TakeNotes();
+            if (blocked != null) result += " [sandbox blocked: " + blocked + "]";
+            tree.Append(new string(' ', 2 + depth * 2)).Append("- ").Append(row.Text).Append(" -> ").Append(result)
+                .Append(" (").Append(sw.Elapsed.TotalMilliseconds.ToString("0")).Append(" ms)");
+            if (pressErr != null) tree.Append(" PRESS FAILED: ").Append(pressErr);
+            if (ok is bool && !(bool)ok) tree.Append(" (Press returned false)");
+            if (newErrors > 0) tree.Append("  <<< ").Append(newErrors).Append(" error(s) logged");
+            tree.AppendLine();
+            if (pressErr != null || newErrors > 0)
+                Report.Add(R.FAIL, t.Label + " / \"" + row.Text + "\"", (pressErr ?? "") + (newErrors > 0 ? " " + newErrors + " error/exception log line(s) while handling this choice (see the log section)" : ""));
+        }
+
+        // Consequences CM's sandbox recorded instead of applying (CMTest.Notes), counted per kind for the report.
+        public static readonly Dictionary<string, int> Blocked = new Dictionary<string, int>();
+        static string TakeNotes()
+        {
+            IList notes = null;
+            try { notes = Cm.Get("CMTest", "Notes") as IList; } catch { }
+            if (notes == null || notes.Count == 0) return null;
+            var l = new List<string>();
+            foreach (var n in notes)
+            {
+                string x = Convert.ToString(n); l.Add(x);
+                string k = x.Split(':')[0]; int c; Blocked.TryGetValue(k, out c); Blocked[k] = c + 1;
+            }
+            notes.Clear();
+            return string.Join("; ", l.ToArray());
+        }
+
+        // ---------------- Witness reactions (CM 0.76.0 system 8), interior case ----------------
+        // A struck in the building -> B reacts once on the next talk (opinion change, Wit = the event's Seq), not again on the
+        // second talk, A (the target) gets no witness reaction, a child witness gets its seen-mark.
+        DaggerfallTalkWindow openWin;
+        IEnumerator Open(TestNpc t)
+        {
+            openWin = null;
+            CloseTalkWindows();
+            yield return null;
+            Npcs.Click(t.Npc);
+            float until = Time.realtimeSinceStartup + OpenTimeout;
+            while (Time.realtimeSinceStartup < until)
+            {
+                yield return null;
+                openWin = DaggerfallUI.UIManager.TopWindow as DaggerfallTalkWindow;
+                if (openWin != null) break;
+            }
+            yield return null; yield return null;
+        }
+
+        static object CurNpcRec() { object c = Cm.Get("Social", "Current"); return c != null ? Cm.GetOn(c, "Npc") : null; }
+        static int RecInt(object rec, string f) { return rec != null ? Convert.ToInt32(Cm.GetOn(rec, f)) : int.MinValue; }
+
+        IEnumerator WitnessScenario()
+        {
+            Report.Section = "Witness reactions";
+            Report.Step = "Witness reactions";
+            AutoTestMain.Progress("witness reactions (punch, bystander, child)...", true);
+            if (!GameManager.Instance.IsPlayerInsideBuilding) { Report.Add(R.SKIP, "interior witness case", "not inside a building"); yield break; }
+            try { if (!Convert.ToBoolean(Cm.Get("Witness", "Enabled"))) { Report.Add(R.SKIP, "witness reactions", "Immersive > WitnessReactions is off in CM"); yield break; } } catch { }
+            Report.NotCovered.Add("Witness reactions outside (city-block cells, chances by distance/night): needs the player outdoors in a town; covered only by Witness.TestRun.");
+            var a = new TestNpc { Label = "witness victim A", Group = "Witness", Synthetic = true, Faction = 0, Gender = 0 };
+            var b = new TestNpc { Label = "witness B", Group = "Witness", Synthetic = true, Faction = 0, Gender = 1 };
+            var ch = new TestNpc { Label = "child witness C", Group = "Witness", Synthetic = true, Faction = 514, Gender = 0 };
+            foreach (var t in new[] { a, b, ch }) { string err = Npcs.Spawn(t); if (err != null) { Report.Add(R.SKIP, "interior witness case", "spawn failed: " + err); yield break; } }
+            yield return null; yield return null;
+
+            // 1. the act: open A, record a landed punch against A (sandbox blocks the damage, the event is stored)
+            IEnumerator o = Open(a); while (o.MoveNext()) yield return o.Current;
+            if (openWin == null) { Report.Add(R.FAIL, "open talk with A", "no talk window"); yield break; }
+            int before = Cm.TryGet<int>("Events", "Count", -1);
+            object ctxA = Cm.Get("Social", "Current");
+            int seq = -1; string evInfo = "";
+            Report.Check("record a punch on A (Events.Record PunchLaugh, Hit 1)", () =>
+            {
+                var vars = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Hit", 1f } };
+                Cm.Call("Events", "Record", ctxA, "PunchLaugh", vars);
+                var live = Cm.Get("Events", "Live") as IList;
+                int after = Cm.TryGet<int>("Events", "Count", -1);
+                if (live == null || live.Count == 0 || after <= before) return "FAIL no event stored (kind map [First:EventKind] PunchLaugh & Hit >= 1 = StruckNpc)";
+                object ev = live[live.Count - 1];
+                seq = Convert.ToInt32(Cm.Call("Events", "Seq", ev));
+                evInfo = "kind " + Cm.GetOn(ev, "K") + ", sev " + Cm.GetOn(ev, "S") + ", building " + Cm.GetOn(ev, "B") + ", seq " + seq;
+                return Convert.ToString(Cm.GetOn(ev, "K")) == "StruckNpc" ? evInfo : "FAIL stored as " + evInfo;
+            });
+            int aWitBefore = RecInt(CurNpcRec(), "Wit");
+            CloseTalkWindows(); yield return null; yield return null;
+            if (seq < 0) yield break;
+
+            // 2. B's first talk: one reaction
+            o = Open(b); while (o.MoveNext()) yield return o.Current;
+            if (openWin == null) { Report.Add(R.FAIL, "open talk with B", "no talk window"); yield break; }
+            object rb = CurNpcRec();
+            int bOp1 = RecInt(rb, "Opinion"), bWit1 = RecInt(rb, "Wit");
+            string line = null; try { line = Convert.ToString(Cm.Get("Witness", "curKey")); } catch { }
+            Report.Add(bWit1 == seq ? R.PASS : R.FAIL, "B reacts on the first talk", "Wit " + bWit1 + " (event seq " + seq + "), opinion " + bOp1 + " (new NPC, was 0)" + (string.IsNullOrEmpty(line) ? ", no witness line key" : ", line key " + line));
+            if (bWit1 == seq && bOp1 == 0) Report.Add(R.WARN, "B's opinion did not move", "Wit was set but the opinion change was 0 (WitnessDailyCap or personality rows?)");
+            CloseTalkWindows(); yield return null; yield return null;
+
+            // 3. B's second talk: no second change
+            o = Open(b); while (o.MoveNext()) yield return o.Current;
+            object rb2 = CurNpcRec();
+            int bOp2 = RecInt(rb2, "Opinion"), bWit2 = RecInt(rb2, "Wit");
+            Report.Add(bOp2 == bOp1 && bWit2 == bWit1 ? R.PASS : R.FAIL, "B does not react twice", "opinion " + bOp1 + " -> " + bOp2 + ", Wit " + bWit1 + " -> " + bWit2);
+            CloseTalkWindows(); yield return null; yield return null;
+
+            // 4. A (the target) gets no witness reaction
+            o = Open(a); while (o.MoveNext()) yield return o.Current;
+            int aWit = RecInt(CurNpcRec(), "Wit");
+            Report.Add(aWit == aWitBefore && aWit != seq ? R.PASS : R.FAIL, "the target A gets no witness reaction", "A's Wit " + aWitBefore + " -> " + aWit);
+            CloseTalkWindows(); yield return null; yield return null;
+
+            // 5. child witness C
+            o = Open(ch); while (o.MoveNext()) yield return o.Current;
+            if (openWin == null) Report.Add(R.WARN, "child witness C", "no talk window");
+            else
+            {
+                object rc = CurNpcRec();
+                Report.Add(RecInt(rc, "Wit") == seq ? R.PASS : R.WARN, "child witness C", "Wit " + RecInt(rc, "Wit") + ", opinion " + RecInt(rc, "Opinion") + " (child clamp and seen-mark detail: Witness.TestRun / Ripple.TestMarkSeen)");
+            }
+            CloseTalkWindows(); yield return null;
+        }
+
+        // ---------------- Area opinion / town gossip (CM 0.76.1 system 9), interior case ----------------
+        // Bad acts heard in town push the gossip read down (mood Wary/Hostile), good deeds (donations) push it up; the street
+        // nudge stays within +-5 and is 0 for children; a static NPC's disposition gets no area points (only lines); an area
+        // line is said at most once per talk and once per NPC per day.
+        static float Gossip(object ctx) { return Convert.ToSingle(Cm.Call("AreaOpinion", "Number", ctx, true)); }
+        static string GossipMood(object ctx) { object r = Cm.Call("AreaOpinion", "Get", ctx); return Convert.ToString(Cm.GetOn(r, "GossipMood")) + "/" + Convert.ToString(Cm.GetOn(r, "RepMood")); }
+
+        IEnumerator AreaScenario()
+        {
+            Report.Section = "Area opinion (town gossip)";
+            Report.Step = Report.Section;
+            AutoTestMain.Progress("town gossip / area opinion...", true);
+            try { if (!Convert.ToBoolean(Cm.Get("AreaOpinion", "Enabled"))) { Report.Add(R.SKIP, "area opinion", "Immersive > AreaOpinion is off in CM"); yield break; } } catch { }
+            string town = null; try { town = Convert.ToString(Cm.Call("TownTalk", "TownKey")); } catch { }
+            if (string.IsNullOrEmpty(town)) { Report.Add(R.SKIP, "area opinion", "not in a town (TownTalk.TownKey is empty): gossip needs a town"); yield break; }
+            Report.NotCovered.Add("Area opinion on street NPCs in play (Disposition adds MobileNudge only for mobile NPCs): needs the player outdoors; the nudge function itself is checked here.");
+            var d = new TestNpc { Label = "area listener D", Group = "Area", Synthetic = true, Faction = 0, Gender = 1 };
+            var ch = new TestNpc { Label = "area child E", Group = "Area", Synthetic = true, Faction = 514, Gender = 0 };
+            foreach (var t in new[] { d, ch }) { string err = Npcs.Spawn(t); if (err != null) { Report.Add(R.SKIP, "area opinion", "spawn failed: " + err); yield break; } }
+            yield return null; yield return null;
+
+            // child first: its nudge must be 0 whatever the gossip
+            IEnumerator o = Open(ch); while (o.MoveNext()) yield return o.Current;
+            object childCtx = openWin != null ? Cm.Get("Social", "Current") : null;
+            CloseTalkWindows(); yield return null;
+
+            o = Open(d); while (o.MoveNext()) yield return o.Current;
+            if (openWin == null) { Report.Add(R.FAIL, "open talk with D", "no talk window"); yield break; }
+            object ctx = Cm.Get("Social", "Current");
+            float g0 = 0; string m0 = "";
+            Report.Check("gossip read before", () => { g0 = Gossip(ctx); m0 = GossipMood(ctx); return "gossip " + g0.ToString("0.0") + ", moods (gossip/region) " + m0 + ", town " + town; });
+            // bad acts heard in town
+            Report.Check("8 bad acts (Intimidated) heard in town lower the gossip read", () =>
+            {
+                for (int k = 0; k < 8; k++) Cm.Call("TownTalk", "Record", ctx, "Intimidated", null);
+                float g1 = Gossip(ctx); string m1 = GossipMood(ctx);
+                gAfterBad = g1;
+                if (g1 >= g0) return "FAIL gossip " + g0.ToString("0.0") + " -> " + g1.ToString("0.0") + " (should drop)";
+                return (m1.StartsWith("Neutral") ? "WARN gossip mood still Neutral: " : "") + "gossip " + g0.ToString("0.0") + " -> " + g1.ToString("0.0") + ", moods " + m0 + " -> " + m1;
+            });
+            Report.Check("street NPC nudge stays within -5..0 after bad gossip", () =>
+            {
+                int n = Convert.ToInt32(Cm.Call("AreaOpinion", "MobileNudge", ctx));
+                return n < -5 || n > 0 ? "FAIL MobileNudge " + n : (n == 0 ? "WARN MobileNudge 0 despite bad gossip" : "MobileNudge " + n);
+            });
+            if (childCtx != null) Report.Check("child gets no street nudge", () => { int n = Convert.ToInt32(Cm.Call("AreaOpinion", "MobileNudge", childCtx)); return n == 0 ? "0" : "FAIL child nudge " + n; });
+            Report.Check("static NPC disposition gets no area points", () =>
+            {
+                var mi = Cm.M("ConversationModeMain", "Disposition", 1);
+                if (mi == null) return "SKIP ConversationModeMain.Disposition(out mood) not found";
+                object[] a1 = { 0 }; int withArea = Convert.ToInt32(mi.Invoke(null, a1));
+                Cm.Set("AreaOpinion", "Enabled", false);
+                object[] a2 = { 0 }; int without;
+                try { without = Convert.ToInt32(mi.Invoke(null, a2)); } finally { Cm.Set("AreaOpinion", "Enabled", true); }
+                return withArea == without ? "disposition " + withArea + " with and without area opinion" : "FAIL static disposition " + without + " -> " + withArea + " when area opinion is on";
+            });
+            // good deeds: donations
+            Report.Check("20 donations heard in town raise the gossip read", () =>
+            {
+                for (int k = 0; k < 20; k++) Cm.Call("TownTalk", "Record", ctx, "Donation", null);
+                float g2 = Gossip(ctx);
+                return g2 > gAfterBad ? "gossip " + gAfterBad.ToString("0.0") + " -> " + g2.ToString("0.0") + ", moods " + GossipMood(ctx) : "FAIL gossip " + gAfterBad.ToString("0.0") + " -> " + g2.ToString("0.0") + " (donations should count as good)";
+            });
+            // one area line per talk / per NPC per day
+            Report.Check("area line at most once per talk and per day", () =>
+            {
+                string first = null; int at = -1;
+                for (int k = 0; k < 40 && first == null; k++) { first = Cm.Call("AreaOpinion", "Line", ctx, "Idle") as string; if (first != null) at = k; }
+                if (first == null) return "SKIP no area line came in 40 tries (lines pending from the NPC writer, or the chance/mood gave none)";
+                for (int k = 0; k < 20; k++) if (Cm.Call("AreaOpinion", "Line", ctx, "Idle") != null) return "FAIL a second area line in the same talk";
+                if (childCtx != null) Cm.Call("AreaOpinion", "Line", childCtx, "Greet");   // another talk in between resets the per-talk flag
+                for (int k = 0; k < 20; k++) if (Cm.Call("AreaOpinion", "Line", ctx, "Greet") != null) return "FAIL a second area line for the same NPC on the same day";
+                return "one line (\"" + Report.OneLine(first, 80) + "\" after " + (at + 1) + " tries), then none in this talk or later today";
+            });
+            CloseTalkWindows(); yield return null;
+        }
+        float gAfterBad;
+
+        bool Reopen(TestNpc t)
+        {
+            if (t.Npc == null) return false;
+            try { Npcs.Click(t.Npc); } catch { return false; }
+            return true;
+        }
+    }
+}

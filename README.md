@@ -28,6 +28,8 @@ Status: in active development (current manifest version 0.51.0). Most recent bui
 2. Copy it into `DaggerfallUnity_Data/StreamingAssets/Mods` and enable it in the mod list.
 3. Adjust settings in the in-game Mod Settings.
 
+Optional: `cm auto test (optional).dfmod` from the same release is a developer test that runs Conversation Mode's systems by itself and writes a report; see [autotest/README.md](autotest/README.md).
+
 Release builds leave out the audio files listed in [assets/audio/README.md](assets/audio/README.md); the mod falls back to the game's sounds and generic voice clicks.
 
 ## Layout
@@ -39,6 +41,7 @@ Release builds leave out the audio files listed in [assets/audio/README.md](asse
 | `assets/` | Service icons, lip-sync mouth shapes, audio notes |
 | `mod/` | Manifest, settings, presets, prebuilt DLL |
 | `docs/` | Rules, design notes, research, development log |
+| `autotest/` | Optional CM Auto Test companion mod (source, manifest, prebuilt DLL) |
 | `tools/` | `build_dfmod.py`, `sync_voices.py`, `check_sentences.py` |
 
 ## Building

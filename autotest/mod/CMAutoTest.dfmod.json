@@ -1,0 +1,26 @@
+{
+    "ModTitle": "CM Auto Test",
+    "ModVersion": "0.3.3",
+    "ModAuthor": "MasterRoshiHehe",
+    "ContactInfo": "",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "Developer test for Conversation Mode: tick Test > RunTest and it opens talk windows, checks CM's assets, systems and save data by itself, restores everything and writes CM-AutoTest-latest.txt next to Player.log. Never saves the game.",
+    "GUID": "6c1f2a7e-3b8d-4e51-9a0c-4d2f8a1c9e07",
+    "Files": [
+        "Assets/Game/Mods/CMAutoTest/CMAutoTest.dll.bytes",
+        "Assets/Game/Mods/CMAutoTest/CMAutoTest.dfmod.json",
+        "Assets/Game/Mods/CMAutoTest/modsettings.json"
+    ],
+    "Dependencies": [
+        {
+            "Name": "conversation mode",
+            "IsOptional": false,
+            "IsPeer": false
+        },
+        {
+            "Name": "daggerfall.harmony",
+            "IsOptional": true,
+            "IsPeer": false
+        }
+    ]
+}
