@@ -50,6 +50,7 @@ namespace ConversationMode
         public List<string> Flags = new List<string>();   // notable flags: favour, insult... (permanent)
         public int Bond;               // v0.74.0 system 7: 1 = bonded (latched; LongMemory, Web [First:Bond]); never pruned
         public int Wit;                // v0.76.0 system 8: the last witnessed event (Events.Seq) this NPC has reacted to
+        public int WitH;               // v0.80.0: the last event it only HEARD (not linked to the player yet) and reacted to; a later link (victim told them) still reacts
         public List<long> Mem = new List<long>();   // v0.74.0 system 7: packed key memories (LongMemory.Pack), bonded NPCs only
         public bool HasMemory { get { return Met || (Facts != null && Facts.Count > 0) || (Flags != null && Flags.Count > 0) || Opinion != 0 || Bond > 0 || (Mem != null && Mem.Count > 0); } }
     }
@@ -95,6 +96,9 @@ namespace ConversationMode
                 catch { NpcTags = new List<string>(); }
             }
             foreach (string t in NpcTags) if (string.Equals(t, tag, StringComparison.OrdinalIgnoreCase)) return true;
+            // v0.81.2: a tag-only creature race ("Race:Vampire" from the editor's Monster list) also counts as its plain tag
+            if (CreatureRace.IsHidden(tag))
+                foreach (string t in NpcTags) if (string.Equals(t, CreatureRace.TagPrefix + tag, StringComparison.OrdinalIgnoreCase)) return true;
             return false;
         }
     }
@@ -223,6 +227,7 @@ namespace ConversationMode
             if (ContextualResponses.RefusedAtGreeting && ConversationModeMain.Refused)   // v0.40.0
                 ContextualResponses.Raise(ctx, ContextualResponses.Kind.Refused, "Greeting");
             ContextualResponses.RefusedAtGreeting = false;
+            try { Witness.TalkStart(ctx); } catch (Exception e) { Debug.Log("[ConversationMode] Witness avenge: " + e.Message); }   // v0.81.0
         }
 
         // The portrait is fully shown (end of the zoom / swap).
@@ -287,6 +292,10 @@ namespace ConversationMode
             ContextualResponses.TalkEnd();   // v0.40.0
             NpcDisposition.TalkEnd();
             LongMemory.Reset();   // v0.74.0: one memory mention per talk
+            try { Moments.Reset(); } catch { }
+            try { if (!ConversationModeMain.TrainSessionRunning) ScreenFade.Clear(); } catch { }   // v0.85.0: no black screen outlives a talk   // v0.84.0: an interaction moment never outlives its talk
+            try { CreatureVoice.Clear(); } catch { }   // v0.82.0: creature voice filters off when the talk ends
+            try { SubtitleStyle.ResetNow(); } catch { }   // v0.83.0: next talk starts plain
             Current = null;
             try { AboutTalk.TalkEnd(); } catch { }
             if (ctx != null)
@@ -466,8 +475,10 @@ namespace ConversationMode
         {
             lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
             string text = RefusalLines.ReadLines(mod, "EyesUpLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ExposedLewdLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ExposedWarmLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ExposedLewdFactionLines.txt") + "\n" + RefusalLines.ReadLines(mod, "LewdFactionLookLines.txt") + "\n" + RefusalLines.ReadLines(mod, "RoyalLines.txt")
-                + "\n" + RefusalLines.ReadLines(mod, "ArchEyesUpLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchLewdLines.txt") + "\n" + RefusalLines.ReadLines(mod, "UniqueLines.txt")   // v0.33.0
-                + "\n" + RefusalLines.ReadLines(mod, "SpaceLines.txt");   // v0.58.0 personal space
+                + "\n" + RefusalLines.ReadLines(mod, "ArchEyesUpLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchLewdLines.txt") + "\n" + RefusalLines.ReadLines(mod, "UniqueLines.txt") + "\n" + RefusalLines.ReadLines(mod, "PeekLines.txt")   // v0.84.0: <Kind>:PeekRefused stare lines
+                  // v0.33.0
+                + "\n" + RefusalLines.ReadLines(mod, "SpaceLines.txt")   // v0.58.0 personal space
+                + "\n" + RefusalLines.ReadLines(mod, "SkimpyLines.txt");   // v0.78.3 Skimpy Lower tag (NPC Writer 2)
             if (string.IsNullOrEmpty(text)) return;
             List<string> cur = null;
             foreach (string raw in text.Split('\n'))
@@ -493,7 +504,7 @@ namespace ConversationMode
         // fallback and the parity check. Khajiit and Argonians try Race:<R> right after Arch:<A>:Race:<R>
         // (their voice changes the grammar: "this one"), before the plain Arch:<A> lines (user lore rule).
         static readonly string[] StepOrder = { "Unique!", "Royal!", "Deity!", "Temple!", "GuildGroup!", "Vampire", "Children!", "ArchLewd", "ArchRace", "Arch",
-            "Age", "TagsLewd", "Tags", "Flavour", "Social", "Race", "Gender", "Rep", "Night", "Tired", "PlayerRace", "Player", "PlayerClass" };
+            "Age", "DayMood", "TagsLewd", "TagsWeb", "Tags", "Flavour", "Social", "Race", "Gender", "Rep", "Night", "Tired", "PlayerRace", "Player", "PlayerClass" };
 
         // v0.54.0 (user): Web.txt [First:RaceLineKey] may give an NPC another race key for its race line variants, e.g.
         // Ohmes-style Khajiit (NpcTags in our NPCFR JSON) read [..:Race:Ohmes] lines (Khajiit speech, no full-cat looks)
@@ -543,6 +554,8 @@ namespace ConversationMode
                 int tone = ConversationModeMain.SpokenTone();
                 if (tone >= 0) st["Tone"] = new List<string> { "Tone:" + ContextualResponses.ToneName(tone) };
             }
+            // v0.79.0 day mood: "<kind>:DayMood:<Grumpy|Cheerful|Hurried|Tired>" (Web.txt [List:LineVariants]); never children.
+            if (!child) { try { string dw = DayMood.Word(c); if (dw != null) st["DayMood"].Add("DayMood:" + dw); } catch { } }
             // v0.33.0: a lore NPC's own lines come first, always.
             string uniqueKey = Archetypes.UniqueKey(c.Tm);
             if (uniqueKey != null) st["Unique"].Add(uniqueKey);
@@ -553,7 +566,7 @@ namespace ConversationMode
             bool exposed = false;
             if (tagsV != null)
                 foreach (string t in tagsV)
-                    if (t.StartsWith("Cloth:", StringComparison.OrdinalIgnoreCase) && (t.EndsWith(":Exposed", StringComparison.OrdinalIgnoreCase) || t.EndsWith(":Bare", StringComparison.OrdinalIgnoreCase))) exposed = true;
+                    if (ConversationModeMain.IsLewdCloth(t, c)) exposed = true;   // v0.78.2: Web.txt [List:LewdCloth] (Exposed, Bare, Skimpy)
             try
             {
                 List<string> archKeys = Archetypes.LineKeys(c.Tm);
@@ -589,8 +602,7 @@ namespace ConversationMode
                         if (c.InChain(ThievesGuild) || c.InChain(DarkBrotherhood) || c.SocialGroup == (int)FactionFile.SocialGroups.Underworld) lewdFlavours.Add("Sly");
                         lewdFlavours = Web.List("LewdFlavour", c, lewdFlavours);   // v0.41.0: Web.txt [List:LewdFlavour]
                         foreach (string t in tagsV)
-                            if (t.StartsWith("Cloth:", StringComparison.OrdinalIgnoreCase)
-                                && (t.EndsWith(":Exposed", StringComparison.OrdinalIgnoreCase) || t.EndsWith(":Bare", StringComparison.OrdinalIgnoreCase)))
+                            if (ConversationModeMain.IsLewdCloth(t, c))   // v0.78.2: Web.txt [List:LewdCloth]
                             {
                                 // v0.23.9: a fond NPC (disposition >= 40, = Rep:High) takes it warmly (ExposedWarmLines.txt)
                                 if (Web.Is("Warm", c, c.Disposition >= 40)) st["TagsLewd"].Add(t + ":Lewd:Warm");
@@ -638,6 +650,31 @@ namespace ConversationMode
                     st["PlayerRace"].Add("PlayerRace:" + p.Race.ToString());
                 st["Player"].Add("Player:" + p.Gender.ToString());
                 if (p.Career != null && !string.IsNullOrEmpty(p.Career.Name)) st["PlayerClass"].Add("PlayerClass:" + p.Career.Name.Replace(" ", ""));
+            }
+            catch { }
+            // v0.78.2 (user: Skimpy lines for the whole web-tags net): the whole-portrait clothing tag combined with one
+            // other web tag, "<kind>:Cloth:<State>:<tag>", e.g. Cloth:Skimpy:Arch:Lover, Cloth:Skimpy:Race:Nord,
+            // Cloth:Skimpy:Bards, Cloth:Skimpy:Tone:Blunt. Shuffled so every tag gets the same chance at the step's 70%
+            // rolls. Never for children.
+            try
+            {
+                if (!child && tagsV != null)
+                {
+                    var combos = new List<string>();
+                    string[] from = { "Arch", "Deity", "Temple", "GuildGroup", "Age", "Tone", "Flavour", "Social", "Race", "Gender", "Rep" };
+                    foreach (string t in tagsV)
+                    {
+                        if (!t.StartsWith("Cloth:", StringComparison.OrdinalIgnoreCase) || t.Split(':').Length != 2) continue;
+                        foreach (string step in from)
+                        {
+                            List<string> ks;
+                            if (!st.TryGetValue(step, out ks)) continue;
+                            foreach (string k in ks) if (!string.IsNullOrEmpty(k)) combos.Add(t + ":" + k);
+                        }
+                    }
+                    for (int i = combos.Count - 1; i > 0; i--) { int j = UnityEngine.Random.Range(0, i + 1); string x = combos[i]; combos[i] = combos[j]; combos[j] = x; }
+                    st["TagsWeb"].AddRange(combos);
+                }
             }
             catch { }
             return st;
@@ -708,6 +745,12 @@ namespace ConversationMode
 
         internal static string Line(SocialContext c, string kind)
         {
+            // v0.84.0 (user addition 04:26): refused a peek, then looking anyway: "<Kind>:PeekRefused" lines first
+            if ((kind == "Busted" || kind == "Again" || kind == "EyesUp" || kind == "Tolerated") && Peek.RefusedActive(c))
+            {
+                string pr = PickLine(lines, c, kind + ":PeekRefused");
+                if (pr != null) return pr;
+            }
             // v0.50.0: a fee/fine that is only demanded uses the [Demand:Fee|Fine] lines (amount in %gold).
             if ((kind == "Fee" || kind == "Fine") && Retaliation.OpenDemand != null && !Retaliation.OpenDemand.Done && c != null && c.Npc != null && Retaliation.OpenDemand.Key == c.Npc.Key)
             {
@@ -986,6 +1029,7 @@ namespace ConversationMode
         public string LookCheck(SocialContext c, float scale, string when)
         {
             if (!Active || !Watching(c) || c.Npc.EyesUp || InOpenGrace(c)) return null;
+            { string pr = PeekRelookCheck(c); if (pr != null) return pr; }   // v0.84.0
             return Check(c, when, Mathf.Clamp(scale, 0f, 1f));
         }
 
@@ -1010,6 +1054,7 @@ namespace ConversationMode
         public string IdleCheck(SocialContext c)
         {
             if (!Active || !Watching(c) || c.Npc.EyesUp || InOpenGrace(c)) return null;
+            { string pr = PeekRelookCheck(c); if (pr != null) return pr; }   // v0.84.0
             return Check(c, "idle", IdleCatchScale);
         }
 
@@ -1192,11 +1237,35 @@ namespace ConversationMode
             return a + " " + b;
         }
 
+        // v0.84.0 peek request: a hard no at the ask (key PeekBusted), or looking again right after the NPC took the view back
+        // (PeekRelook) = the usual bust path: Busted++, the opinion key (-> CaughtPeeking event: witnesses, Peeper, memory),
+        // Retaliate (profile/archetype words, hit, fee, silent treatment, dismissal). At the ask the view is on the Upper
+        // portrait, so no eyes-up pan. Children never (code guard). Returns the retaliation's words (or null).
+        internal static bool NoPan;
+        internal string PeekBust(SocialContext c, string key)
+        {
+            if (c == null || c.Npc == null || c.Main == null || Web.IsChild(c)) return null;
+            c.Npc.Busted++;
+            NpcDisposition.Change(c, key, 1, "busted (" + key + ")");
+            bool np = NoPan;
+            NoPan = !c.Lower;
+            try { return Retaliate(c, "Busted", -1, key == "PeekRelook" ? "Busted" : key); }
+            finally { NoPan = np; }
+        }
+
+        // v0.84.0: after an overstayed peek the NPC took the view back; looking down again inside [Sum:PeekRelookWindow] = busted.
+        string PeekRelookCheck(SocialContext c)
+        {
+            if (ContextualResponses.LookAllowed(c) || !Moments.TakeRelook(c, "Peek")) return null;
+            Debug.Log("[ConversationMode] Peek: looked down again right after the NPC took the view back: busted.");
+            return PeekBust(c, "PeekRelook");
+        }
+
         string Bust(SocialContext c, string kind, int disposition, string lineKind)
         {
             if (disposition != 0)
                 Social.ChangeDisposition(c, disposition);
-            c.Main.QueueEyesUp(kind != "Again");   // v0.24.5: played by the bust sequence, after the line by default
+            if (!NoPan) c.Main.QueueEyesUp(kind != "Again");   // v0.24.5: played by the bust sequence, after the line by default
             string line = Line(c, lineKind ?? kind);
             if (lineKind == null && line != null)
                 c.Main.AddSocialLine(line);

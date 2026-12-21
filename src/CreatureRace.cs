@@ -6,6 +6,10 @@
 // speech, refusal same-race, race check). Behaviour lives in Web rows: condition NpcRace:<Key>, Is:CreatureRace,
 // Is:Ageless; no prejudice by default; voice = the name bank race's folder until the user picks folders.
 // Orcs and Argonians are NOT here: NPC Flat Replacer is adding their name banks (map the new ids in RaceFromNameBank).
+// v0.81.2 (user 2026-12-21 00:21: "add the Vampire tag to the Monster list"): "Race:Vampire" is on the same list (the editor's one
+// dropdown), but a vampire looks like its own race, so a HIDDEN race (Web [List:CreatureRacesHidden]) never changes the shown race:
+// RaceOf falls back to the name bank, and it only works as the old "Vampire" tag (SocialContext.HasTag("Vampire")). The old plain
+// "Vampire" tag keeps working.
 using System;
 using System.Collections.Generic;
 using DaggerfallWorkshop;
@@ -21,8 +25,10 @@ namespace ConversationMode
         {
             "FlameAtronach|Flame Atronach", "FrostAtronach|Frost Atronach", "StormAtronach|Storm Atronach",
             "DaedraSeductress|Daedra Seductress", "Dremora|Dremora", "Spriggan|Spriggan", "Centaur|Centaur", "Giant|Giant",
-            "Ghost|Ghost", "Goblin|Goblin", "Harpy|Harpy", "Nymph|Nymph", "Lamia|Lamia",
+            "Ghost|Ghost", "Goblin|Goblin", "Harpy|Harpy", "Nymph|Nymph", "Lamia|Lamia", "Vampire|Vampire",
         };
+        internal static readonly string[] HiddenBuiltIn = { "Vampire" };   // = Web.txt [List:CreatureRacesHidden]
+        static HashSet<string> hidden;
 
         static Dictionary<string, string> display;   // key -> display name
         static Dictionary<string, string> keyOfDisplay;   // display name (no spaces, any case) -> key
@@ -43,11 +49,23 @@ namespace ConversationMode
                 if (k.Length > 0 && !d.ContainsKey(k)) d[k] = n.Length > 0 ? n : k;
             }
             display = d;
+            var h = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            List<string> hr = null;
+            try { if (Web.Loaded) hr = Web.List("CreatureRacesHidden", null, null); } catch { hr = null; }
+            foreach (string k in hr != null && hr.Count > 0 ? (IEnumerable<string>)hr : HiddenBuiltIn) if (!string.IsNullOrEmpty(k)) h.Add(k.Trim());
+            hidden = h;
             keyOfDisplay = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var kv in d) keyOfDisplay[kv.Value.Replace(" ", "")] = kv.Key;
+            foreach (var kv in d) if (!h.Contains(kv.Key)) keyOfDisplay[kv.Value.Replace(" ", "")] = kv.Key;
         }
 
-        public static IEnumerable<KeyValuePair<string, string>> All { get { Ensure(); return display; } }
+        // A tag-only race (Vampire): on the list, never shown as the NPC's race.
+        public static bool IsHidden(string key) { Ensure(); return key != null && hidden.Contains(key); }
+
+        // The races that change what an NPC shows (hidden ones left out).
+        public static IEnumerable<KeyValuePair<string, string>> All
+        {
+            get { Ensure(); foreach (var kv in display) if (!hidden.Contains(kv.Key)) yield return kv; }
+        }
 
         // "Race:Dremora" in the tags -> "Dremora" (only keys on the list; anything else is ignored).
         public static string KeyFromTags(List<string> tags)
@@ -71,7 +89,7 @@ namespace ConversationMode
             if (string.IsNullOrEmpty(race)) return null;
             Ensure();
             string k;
-            return keyOfDisplay.TryGetValue(race.Replace(" ", ""), out k) ? k : (display.ContainsKey(race) ? race : null);
+            return keyOfDisplay.TryGetValue(race.Replace(" ", ""), out k) ? k : (display.ContainsKey(race) && !hidden.Contains(race) ? race : null);
         }
 
         public static bool IsCreature(string race) { return KeyOf(race) != null; }
@@ -88,7 +106,7 @@ namespace ConversationMode
             {
                 if (tags == null && ConversationModeMain.Instance != null) tags = ConversationModeMain.Instance.NpcTagsFor(sn);
                 string ck = KeyFromTags(tags);
-                if (ck != null) race = Display(ck);
+                if (ck != null && !IsHidden(ck)) race = Display(ck);   // v0.81.2: a vampire shows its own race
             }
             catch { }
             if (race == null) race = AboutTalk.RaceFromNameBank((int)sn.Data.nameBank);
@@ -115,6 +133,13 @@ namespace ConversationMode
             if (KeyFromTags(new List<string> { "Race:Orc" }) != null) fails.Add("Race:Orc must be ignored (not a creature race)");
             if (KeyOf("Flame Atronach") != "FlameAtronach" || KeyOf("DaedraSeductress") != "DaedraSeductress") fails.Add("KeyOf");
             if (IsCreature("Dark Elf") || IsCreature("Nord")) fails.Add("a playable race counted as a creature");
+            // v0.81.2: Vampire is on the list but hidden (tag only)
+            if (KeyFromTags(new List<string> { "Race:Vampire" }) != "Vampire" || !IsHidden("Vampire") || IsCreature("Vampire") || IsHidden("Dremora")) fails.Add("Vampire hidden race");
+            foreach (var kv in All) if (kv.Key == "Vampire") fails.Add("Vampire listed as a shown race");
+            var vc = new SocialContext { NpcTags = new List<string> { "Race:Vampire" } };
+            var old = new SocialContext { NpcTags = new List<string> { "Vampire" } };
+            var none = new SocialContext { NpcTags = new List<string> { "Race:Dremora" } };
+            if (!vc.HasTag("Vampire") || !old.HasTag("Vampire") || none.HasTag("Vampire")) fails.Add("HasTag Vampire (new key, old key, other race)");
             return fails.Count == 0 ? "ok" : "FAIL " + string.Join("; ", fails.ToArray());
         }
     }

@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.78.1 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.86.3 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -112,6 +112,7 @@ namespace ConversationMode
             GlanceChecks.LoadLines(initParams.Mod);
             IdleTalk.LoadLines(initParams.Mod);
             Prejudice.LoadLines(initParams.Mod);   // v0.66.0
+            DayMood.LoadLines(initParams.Mod);     // v0.79.0 day mood asides
             Web.Load(initParams.Mod);          // v0.41.0 Web.txt (groups and tables every feature reads)
             Archetypes.Load(initParams.Mod);   // v0.33.0
             Tastes.Load(initParams.Mod);       // v0.34.1
@@ -213,6 +214,10 @@ namespace ConversationMode
             LongMemory.Enabled = Get(() => settings.GetBool("Immersive", "LongMemory"), LongMemory.Enabled);   // v0.74.0 system 7
             Witness.Enabled = Get(() => settings.GetBool("Immersive", "WitnessReactions"), Witness.Enabled);   // v0.76.0 system 8
             AreaOpinion.Enabled = Get(() => settings.GetBool("Immersive", "AreaOpinion"), AreaOpinion.Enabled);   // v0.76.1 system 9
+            DayMood.Enabled = Get(() => settings.GetBool("Immersive", "DayMood"), DayMood.Enabled);   // v0.79.0 day mood
+            CreatureVoice.Enabled = Get(() => settings.GetBool("Immersive", "CreatureVoices"), CreatureVoice.Enabled);   // v0.82.0 creature voice profiles
+            Peek.Enabled = Get(() => settings.GetBool("Immersive", "PeekRequest"), Peek.Enabled);
+            Training.Enabled = Get(() => settings.GetBool("Immersive", "TrainingInTalk"), Training.Enabled);   // v0.85.0 training in the sentence path   // v0.84.0 peek request + interaction moment
             TownTalk.Enabled = Get(() => settings.GetBool("Immersive", "TownGossip"), TownTalk.Enabled);   // v0.53.0
             ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
             PortraitLookOn = Get(() => settings.GetBool("Immersive", "PortraitLook"), PortraitLookOn);   // v0.56.0
@@ -225,6 +230,17 @@ namespace ConversationMode
             ConversationLayout.BoxBacks = Get(() => settings.GetBool("Window", "BoxBackgrounds"), ConversationLayout.BoxBacks);   // v0.58.9
             ConversationLayout.BoxBackAlpha = Get(() => settings.GetFloat("Window", "BoxBackgroundStrength"), ConversationLayout.BoxBackAlpha);
             ConversationLayout.ModeStripOn = Get(() => settings.GetBool("Window", "InteractionButtons"), ConversationLayout.ModeStripOn);   // v0.57.0
+            // v0.85.3 (user 05:30) keyboard hotkeys
+            ConversationLayout.HotkeysOn = Get(() => settings.GetBool("Hotkeys", "Enabled"), ConversationLayout.HotkeysOn);
+            ConversationLayout.MenuWasd = Get(() => settings.GetBool("Hotkeys", "MenuWASD"), ConversationLayout.MenuWasd);
+            ConversationLayout.MenuArrows = Get(() => settings.GetBool("Hotkeys", "MenuArrows"), ConversationLayout.MenuArrows);
+            ConversationLayout.KeyTalk = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Talk"), "F1"), KeyCode.F1);
+            ConversationLayout.KeyView = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "View"), "F2"), KeyCode.F2);
+            ConversationLayout.KeyInteract = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Interact"), "F3"), KeyCode.F3);
+            ConversationLayout.KeyPolite = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Polite"), "1"), KeyCode.Alpha1);
+            ConversationLayout.KeyNormal = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Normal"), "2"), KeyCode.Alpha2);
+            ConversationLayout.KeyBlunt = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Blunt"), "3"), KeyCode.Alpha3);
+            ConversationLayout.KeyConfirm = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Confirm"), "Return"), KeyCode.Return);
             AboutTalk.Enabled = Get(() => settings.GetBool("Immersive", "AskAboutThem"), AboutTalk.Enabled);
             NpcAge.Enabled = Get(() => settings.GetBool("Immersive", "AgeTag"), NpcAge.Enabled);   // v0.65.0
             Prejudice.Enabled = Get(() => settings.GetBool("Immersive", "RacePrejudice"), Prejudice.Enabled);   // v0.66.0
@@ -234,6 +250,14 @@ namespace ConversationMode
             Retaliation.DodgePulseEnabled = Get(() => settings.GetBool("Immersive", "DodgePulse"), Retaliation.DodgePulseEnabled);
             AboutTalk.ShowKnown = Get(() => settings.GetBool("Immersive", "ShowKnownInfo"), AboutTalk.ShowKnown);
             TypedLabel.TypingOn = Get(() => settings.GetBool("Text", "TypedSpeech"), TypedLabel.TypingOn);
+            // v0.83.0 tone-styled subtitles
+            SubtitleStyle.On = Get(() => settings.GetBool("Text", "SubtitleStyles"), SubtitleStyle.On);
+            SubtitleStyle.CapsOn = Get(() => settings.GetBool("Text", "SubtitleCaps"), SubtitleStyle.CapsOn);
+            SubtitleStyle.SizeOn = Get(() => settings.GetBool("Text", "SubtitleSize"), SubtitleStyle.SizeOn);
+            SubtitleStyle.GreyOn = Get(() => settings.GetBool("Text", "SubtitleWhisperGrey"), SubtitleStyle.GreyOn);
+            SubtitleStyle.ShakeOn = Get(() => settings.GetBool("Text", "SubtitleShake"), SubtitleStyle.ShakeOn);
+            SubtitleStyle.VoiceOn = Get(() => settings.GetBool("Text", "SubtitleVoice"), SubtitleStyle.VoiceOn);
+            SubtitleStyle.LeanOn = Get(() => settings.GetBool("Text", "SubtitleWhisperLean"), SubtitleStyle.LeanOn);
             MouthOverlay.Enabled = Get(() => settings.GetBool("Text", "LipSync"), MouthOverlay.Enabled);
             VoiceClick.Mode = Mathf.Clamp(Get(() => settings.GetInt("Text", "Voice"), VoiceClick.Mode), 0, 2);   // v0.45.0: Off / Generic / Race specific
             VoiceClick.Enabled = VoiceClick.Mode > 0;
@@ -518,7 +542,11 @@ namespace ConversationMode
                 TickPortraitLook();   // v0.56.0
                 FreezeWatch.Step("TickInteract");
                 TickInteract();   // v0.63.0
+                FreezeWatch.Step("Peek.TickLower");
+                try { Peek.TickLower(this); } catch (Exception pe) { Debug.LogWarning("[ConversationMode] Peek lower tick: " + pe.Message); }   // v0.84.0
             }
+            FreezeWatch.Step("Moments.Tick");
+            try { Moments.Tick(this); } catch (Exception me) { Debug.LogWarning("[ConversationMode] Moment tick: " + me.Message); }   // v0.84.0 interaction moments
             FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
             FreezeWatch.Step("HookTransitions");

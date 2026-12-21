@@ -35,7 +35,7 @@ namespace ConversationMode
         public static void LoadLines(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
             lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-            string text = RefusalLines.ReadLines(mod, "ToneFeedbackLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchToneFeedbackLines.txt");
+            string text = RefusalLines.ReadLines(mod, "ToneFeedbackLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchToneFeedbackLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ToneFeedbackWebLines.txt");   // v0.82.2: per web tag
             List<string> cur = null;
             foreach (string raw in (text ?? "").Split('\n'))
             {

@@ -241,7 +241,7 @@ namespace ConversationMode
             return ((h % 1000) / 1000f - 0.5f) * 0.24f;
         }
 
-        static int Witnesses()
+        internal static int Witnesses()   // v0.84.0: internal (peek request odds)
         {
             int n = 0;
             try
@@ -623,6 +623,34 @@ namespace ConversationMode
             PendingHit = h;
             Debug.Log(string.Format("[ConversationMode] Consequences: {0} rolled ({1}), played in sequence.", h.Punch ? "punch" : "slap", h.Dodged ? "dodge" : h.Amount + " HP"));
             return h.Dodged ? "Dodged" : h.Punch ? "Punch" : "Slap";
+        }
+
+        // v0.81.0: can an NPC strike the player right now (health floor, shared cooldown)?
+        public static bool StrikeAllowed(SocialContext c)
+        {
+            try { return PlayerHurtable(GameManager.Instance.PlayerEntity, HurtFloor(c)) && Time.realtimeSinceStartup - lastHitTime >= Cooldown; }
+            catch { return false; }
+        }
+
+        // v0.81.0: a witness avenging the victim (Witness.TalkStart). Slap or punch is the witness's choice ([First:WitnessAvenge]);
+        // dodge, damage share and the CMTest Damage guard are the same as every other NPC hit. Never a child.
+        public static HitPlan WitnessHit(SocialContext c, bool punch)
+        {
+            if (c == null || c.InChain(Children) || !StrikeAllowed(c)) return null;
+            lastHitTime = Time.realtimeSinceStartup;
+            Read r = null;
+            try { r = Assess(c); } catch { }
+            if (r == null) r = new Read();
+            PlayerEntity p = GameManager.Instance.PlayerEntity;
+            HitPlan h = new HitPlan { Punch = punch, DodgeChance = DodgeChance(c) };
+            h.Dodged = SocialActs.Roll(c, "dodge") < h.DodgeChance;
+            if (!h.Dodged)
+            {
+                h.Pct = HitShare(c, r, punch, SocialActs.Roll(c, "hitshare"));
+                h.Amount = Mathf.Max(1, Mathf.RoundToInt(p.MaxHealth * h.Pct));
+            }
+            Debug.Log(string.Format("[ConversationMode] Consequences: witness {0} rolled ({1}), played in sequence.", punch ? "punch" : "slap", h.Dodged ? "dodge" : h.Amount + " HP"));
+            return h;
         }
 
         // v0.46.0: Web.txt [Sum:HurtFloor] (the player's health share below which nobody strikes), [Sum:DodgeChance],

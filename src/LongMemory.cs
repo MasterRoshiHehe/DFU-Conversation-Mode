@@ -89,7 +89,8 @@ namespace ConversationMode
         // ---------------- Kinds ----------------
         static readonly string[] AllKinds = { "StruckNpc", "StruckByNpc", "Ejected", "Fined", "BribePaid", "DemandRefused", "CaughtPeeking",
             "Threatened", "Donated", "PersonalSpace", "GiftGiven", "Helped", "Apologised", "BribeRefused",
-            "SawViolence", "SawKindness" };   // v0.76.0 system 8: a bonded witness's memories
+            "SawViolence", "SawKindness",
+            "SawPeekPaid", "PeekShown", "PeekPaid" };   // v0.84.0 peek request (ids 17-19, valence 0: never mentioned)   // v0.76.0 system 8: a bonded witness's memories
 
         static void Kinds()
         {
@@ -280,7 +281,7 @@ namespace ConversationMode
         }
 
         // The candidates for a moment, best first. sign 0 = any, 1 = good only, -1 = grudges only; kind = only that kind.
-        static List<Cand> Candidates(SocialContext c, int sign, string onlyKind, bool ignoreLimits)
+        static List<Cand> Candidates(SocialContext c, int sign, string onlyKind, bool ignoreLimits, bool idle = false)
         {
             var o = new List<Cand>();
             SocialNpcRecord r = c != null ? c.Npc : null;
@@ -318,7 +319,7 @@ namespace ConversationMode
                 {
                     { "Weight", cd.M.Weight }, { "Count", cd.M.Count }, { "Days", today - cd.M.Day }, { "Severity", cd.M.Sev },
                     { "Good", cd.Val > 0 ? 1 : 0 }, { "Grudge", cd.Val < 0 ? 1 : 0 }, { "Fresh", today - cd.M.Day <= fresh ? 1 : 0 },
-                    { "FreshGrudge", freshGrudge ? 1 : 0 }, { "GrudgeForgive", forgive },
+                    { "FreshGrudge", freshGrudge ? 1 : 0 }, { "GrudgeForgive", forgive }, { "Idle", idle ? 1 : 0 },
                 };
                 cd.Score = Web.Sum("MemoryPick", c, 0f, Web.NoBuiltIn, v, null, ConversationModeMain.CurTone(), cd.Kind);
                 if (cd.Score > 0f) o.Add(cd);
@@ -393,6 +394,37 @@ namespace ConversationMode
                 return GreetLine(c, mood);
             }
             catch (Exception e) { Debug.Log("[ConversationMode] Memory: greet failed: " + e.Message); return null; }
+        }
+
+        // D (v0.79.1, user go 2026-12-20 21:21): a light mention while the player is slow to answer (IdleTalk.Pick). Same
+        // candidates, cooldown and children rules as A; never a second mention in the talk (a fresh severe act does not
+        // override that here); [Sum:MemoryMentionChance] Choice:Idle keeps it light (rarer, no severity-3 memories).
+        // Keys [Memory:Idle:<Kind>(:Forgiven)(:<Era>)(:<Mood>)] in MemoryIdleLines.txt, with the usual web-tag variants.
+        public static string IdleLine(SocialContext c, int mood)
+        {
+            if (!On || c == null || c.Npc == null) return null;
+            try
+            {
+                TalkCheck(c);
+                if (mentionsThisTalk >= 1) return null;
+                List<Cand> cands = Candidates(c, 0, null, false, true);
+                if (cands.Count == 0 || !Voiced(c, cands[0], "Idle")) return null;
+                Cand cd = cands[0];
+                string m = MoodWord(mood), era = Era(Social.Today() - cd.M.Day), b = "Memory:Idle:" + cd.Kind;
+                var keys = new List<string>();
+                if (cd.Val < 0 && Forgive(c.Npc) >= 1f) { keys.Add(b + ":Forgiven:" + m); keys.Add(b + ":Forgiven"); }
+                keys.Add(b + ":" + era + ":" + m); keys.Add(b + ":" + era); keys.Add(b + ":" + m); keys.Add(b);
+                // generic fallback by valence (writer 21:22)
+                string g = "Memory:Idle:" + (cd.Val > 0 ? "Good" : "Grudge");
+                keys.Add(g + ":" + m); keys.Add(g);
+                // children: only their own ":Children" sections, never an adult line as fallback
+                if (Web.IsChild(c)) for (int i = 0; i < keys.Count; i++) keys[i] = keys[i] + ":Children";
+                string line = Find(c, keys);
+                if (line == null) return null;
+                Mark(c, cd);
+                return line;
+            }
+            catch (Exception e) { Debug.Log("[ConversationMode] Memory: idle failed: " + e.Message); return null; }
         }
 
         // B: the player does the same thing again. Call BEFORE the act is recorded (an existing memory of the kind).
@@ -524,6 +556,13 @@ namespace ConversationMode
                 sb.Append(" pushAside ").Append(child || Candidates(c, 1, null, false).Count == 0 ? "ok" : "FAIL");
                 // children never get violent memories in lines
                 if (child) sb.Append(" child ").Append(Candidates(c, -1, null, true).Count == 0 ? "ok" : "FAIL");
+                // v0.79.1 moment D: idle mentions stay light (no severity-3 memory) and never make a second mention in a talk
+                mentionsThisTalk = 0;
+                r.Mem.Clear();
+                r.Mem.Add(Pack(new Mem { Day = today - 40, Mention = 255, Kind = KindId("StruckNpc"), Count = 1, Weight = 60, Sev = 3, Tone = 2 }));
+                sb.Append(" idleLight ").Append(child || (Candidates(c, 0, null, false, true).Count == 0 && Candidates(c, 0, null, false).Count == 1) ? "ok" : "FAIL");
+                mentionsThisTalk = 1;
+                sb.Append(" idlePerTalk ").Append(IdleLine(c, 0) == null ? "ok" : "FAIL");
             }
             catch (Exception e) { sb.Append(" FAIL error ").Append(e.Message); }
             finally { c.Npc = live; mentionsThisTalk = savedTalk; talkKey = savedKey; }

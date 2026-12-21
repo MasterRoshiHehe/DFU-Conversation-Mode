@@ -125,7 +125,9 @@ namespace ConversationMode
             if (servicePopup != null && !ui.ContainsWindow(servicePopup))
             {
                 // v0.48.1: a follow-up window answered in place is never on the stack; the NPC's own popup still is.
-                if (basePopup != null && basePopup != servicePopup && ui.ContainsWindow(basePopup)) BackToBaseServices();
+                // v0.79.2: while that follow-up still waits for the player's pick (inPlaceFollowUp), nothing is over yet.
+                if (servicePopup == inPlaceFollowUp && activeWindow != null && ui.ContainsWindow(activeWindow)) { }
+                else if (basePopup != null && basePopup != servicePopup && ui.ContainsWindow(basePopup)) BackToBaseServices();
                 else ClearService(false);
             }
 
@@ -431,6 +433,7 @@ namespace ConversationMode
             if (restore && serviceTalkOpened)
                 ShowServicePopup(true);
             servicePopup = null;
+            inPlaceFollowUp = null;
             serviceTalkOpened = false;
             menuPrompt = null;
             CurrentServices.Clear();
@@ -925,6 +928,12 @@ namespace ConversationMode
                 // v0.66.0 race prejudice: a remark on the player's race before the greeting (Web [Sum:PrejudiceChance] Greet)
                 string pre = Prejudice.Maybe(tm, "Greet");
                 if (!string.IsNullOrEmpty(pre)) return pre + " " + (string.IsNullOrEmpty(g) ? vanilla : g);
+                // v0.79.0 day mood: otherwise a short aside about the NPC's day before the greeting (once per NPC per day)
+                if (string.IsNullOrEmpty(cw) && string.IsNullOrEmpty(wl))
+                {
+                    string dm = DayMood.GreetAside(tm);
+                    if (!string.IsNullOrEmpty(dm)) return dm + " " + (string.IsNullOrEmpty(g) ? vanilla : g);
+                }
                 return string.IsNullOrEmpty(g) ? vanilla : g;
             }
             catch { return vanilla; }
@@ -1304,12 +1313,14 @@ namespace ConversationMode
             try
             {
                 string loose = Path.Combine(Path.Combine(Path.Combine(Application.streamingAssetsPath, "Mods"), "ConversationMode"), file);
+                // v0.83.0: an optional writer tag "{Shout}" at a line's start is stripped here (never shown) and kept for the subtitle style
+                bool web = file.EndsWith("Web.txt", StringComparison.OrdinalIgnoreCase);
                 if (File.Exists(loose))
-                    return NameGate(file, File.ReadAllText(loose));
+                    return web ? NameGate(file, File.ReadAllText(loose)) : SubtitleStyle.StripTags(NameGate(file, File.ReadAllText(loose)));
                 if (mod != null)
                 {
                     TextAsset ta = mod.GetAsset<TextAsset>(file);
-                    if (ta != null) return NameGate(file, ta.text);
+                    if (ta != null) return web ? NameGate(file, ta.text) : SubtitleStyle.StripTags(NameGate(file, ta.text));
                 }
             }
             catch (Exception ex) { Debug.LogWarning("[ConversationMode] " + file + " not loaded: " + ex.Message); }

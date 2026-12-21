@@ -146,6 +146,7 @@ namespace ConversationMode
         public static readonly List<string> PickedKeys = new List<string>();
         public static void Picked(string section)
         {
+            SubtitleStyle.NotePick(section);   // v0.83.0: always-on, memory only (last 16): the subtitle style reads the line's section
             if (!Sandbox || string.IsNullOrEmpty(section)) return;
             if (PickedKeys.Count >= 500) PickedKeys.RemoveAt(0);
             PickedKeys.Add(section);
@@ -178,6 +179,9 @@ namespace ConversationMode
             put("Dismissed", () => r.Dismissed.ToString());
             put("Bond", () => r.Bond.ToString());
             put("Wit", () => r.Wit.ToString());
+            put("WitH", () => r.WitH.ToString());   // v0.80.0: last event it only heard (unlinked) and reacted to
+            put("WitnessInside", () => Witness.LastInside ?? "");
+            put("WitnessAvenge", () => Witness.LastAvenge ?? "");   // v0.81.0: "<id> <kind> rel=<Relation> -> <None|Scold|Slap|Punch|Hurt>"   // v0.80.0: the last inside act's senses per NPC id (Saw/Clear/Muffled/Faint/None, walls, doors, metres)
             put("Mem", () =>
             {
                 var l = new List<string>();
@@ -365,7 +369,7 @@ namespace ConversationMode
 
         // ---------------- v0.77.13 (ApiVersion 6): fake Lower portrait, portrait + mouth readers ----------------
         // Sandbox only. ShowLower(true) makes CM's rules see the Lower portrait (SocialContext.Lower) for the open talk;
-        // SetLowerTags gives LowerTagVariants() its variants, as PortraitFocus builds them: "Cloth:<Clothed|Bare|Covering|
+        // SetLowerTags gives LowerTagVariants() its variants, as PortraitFocus builds them: "Cloth:<Clothed|Bare|Covering|Skimpy|
         // Exposed>", "Cloth:<Part>:<State>", "Look:<Breasts|Butt|Crotch|Multi>". ClearLower() (and Sandbox off) ends both.
         // Nothing is drawn: DP and the shown texture stay as they are (PortraitState()["DpLower"/"LowerShown"] say so).
         internal static int FakeLower = -1;
@@ -402,6 +406,7 @@ namespace ConversationMode
                 d["Dismissed"] = r.Dismissed.ToString();
                 d["Bond"] = r.Bond.ToString();
                 d["Wit"] = r.Wit.ToString();
+                d["WitH"] = r.WitH.ToString();
                 d["MemCount"] = r.Mem != null ? r.Mem.Count.ToString() : "0";
                 d["Facts"] = r.Facts != null ? string.Join("|", r.Facts.ToArray()) : "";
                 break;

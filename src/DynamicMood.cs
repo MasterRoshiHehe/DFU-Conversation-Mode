@@ -42,8 +42,12 @@ namespace ConversationMode
         static object lastingTalk;
         static string lastingMood;
 
+        // v0.84.0: the lasting mood set in this talk (null = none), so a feature can put its own face on and take it off again
+        internal static string Lasting { get { return ReferenceEquals(Social.Current, lastingTalk) ? lastingMood : null; } }
+
         public static void Mood(string mood, float seconds, string why)
         {
+            SubtitleStyle.NoteFace(mood);   // v0.83.0: the line's face mood for the subtitle style (works without DP too)
             if (!Enabled) return;
             if (mood == null) mood = "";   // v0.60.9 (audit): neutral is "" for DP
             Find();

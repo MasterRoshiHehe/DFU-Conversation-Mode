@@ -291,7 +291,9 @@ namespace ConversationMode
             AudioClip a = chosen.Tried || chosen.Raw ? ClipOf(chosen) : null;
             if (a == null) return false;
             lastAt = now;
-            lastGap = Mathf.Clamp(a.length * 0.6f, 0.055f, 0.12f);
+            AudioSource s = VoiceClick.Source();
+            CreatureVoice.Profile prof = CreatureVoice.For(c, s);   // v0.82.0 creature voice profile (null = plain voice)
+            lastGap = Mathf.Clamp(a.length * 0.6f, 0.055f, 0.12f) * (prof != null ? prof.Cadence : 1f);
             uint h = SpeechVoice.Hash("bark|" + who);
             float own = 0.92f + (h % 1000) / 1000f * 0.16f;                       // 0.92 .. 1.08 per NPC
             float melody = 1f + (VoiceClick.Intonation(text, at, who) - 1f) * 0.5f;
@@ -300,12 +302,12 @@ namespace ConversationMode
             float span = PitchSpan(c, chosen);
             own = 1f + (own - 1f) * span;
             melody = 1f + (melody - 1f) * span;
-            AudioSource s = VoiceClick.Source();
             float pitch = own * melody * NpcAge.BarkPitch(c, who) * ClipComp(c, chosen);   // v0.65.0: Web [Sum:BarkAgePitch] (note: pitch also changes speed)
+            pitch = CreatureVoice.BarkPitch(prof, pitch, melody);   // v0.82.0: multiplier, or absolute (Giant) ignoring race/gender/age
             if (float.IsNaN(pitch) || float.IsInfinity(pitch)) pitch = 1f;
             s.pitch = Mathf.Clamp(pitch, 0.5f, 2f);
             FreezeWatch.Step(chosen.StepPlay ?? (chosen.StepPlay = "RaceBarks play " + chosen.Asset));
-            float vol = VoiceClick.Volume;
+            float vol = VoiceClick.Volume * (prof != null ? prof.Volume : 1f) * SubtitleStyle.Volume;   // v0.83.0 line style volume
             try { vol *= DaggerfallWorkshop.DaggerfallUnity.Settings.SoundVolume; } catch { }
             s.PlayOneShot(a, vol);
             return true;

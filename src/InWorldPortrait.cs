@@ -1469,6 +1469,7 @@ namespace ConversationMode
 
                 PruneSlots();
                 float a = 0f;
+                LeanPrepare();   // v0.83.0 whisper lean-in
                 foreach (Slot s in slots.Values)
                 {
                     bool live = Ready && s.tex != null && (s.pinned || (!SuppressLive && s.frame >= Time.frameCount - 1));
@@ -1631,8 +1632,36 @@ namespace ConversationMode
 
         static readonly Vector2[] rectCorners = new Vector2[4];
 
+        // v0.83.0 (user idea): a whispering NPC's Upper portrait comes closer. All live slots scale around one point (upper
+        // centre of their joint rect) so the layers stay aligned; no FOV or world zoom. SubtitleStyle.LeanScale eases it.
+        static float leanS = 1f;
+        static Vector2 leanPivot;
+        static void LeanPrepare()
+        {
+            leanS = 1f;
+            try { leanS = SubtitleStyle.LeanScale(); } catch { leanS = 1f; }
+            if (Mathf.Abs(leanS - 1f) < 0.0005f) { leanS = 1f; return; }
+            bool any = false;
+            Rect u = new Rect();
+            foreach (Slot s in slots.Values)
+            {
+                if (s.tex == null || s.frame < Time.frameCount - 1 || s.mouth) continue;
+                if (!any) { u = s.rect; any = true; }
+                else u = Rect.MinMaxRect(Mathf.Min(u.xMin, s.rect.xMin), Mathf.Min(u.yMin, s.rect.yMin), Mathf.Max(u.xMax, s.rect.xMax), Mathf.Max(u.yMax, s.rect.yMax));
+            }
+            if (!any) { leanS = 1f; return; }
+            leanPivot = new Vector2(u.center.x, u.yMin + u.height * 0.3f);
+        }
+        static Rect Leaned(Rect r)
+        {
+            if (leanS == 1f) return r;
+            Vector2 min = leanPivot + (r.min - leanPivot) * leanS, max = leanPivot + (r.max - leanPivot) * leanS;
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
         static bool PlaceOnScreenRect(Slot s, Camera cam)
         {
+            Rect sr = Leaned(s.rect);
             Rect view = ConversationModeMain.ViewRect();
             if (view.width < 1f || view.height < 1f)
                 return false;
@@ -1651,13 +1680,13 @@ namespace ConversationMode
 
             Vector3 planePoint = eye - n * depth;
             Vector2[] corners = rectCorners;
-            corners[0] = new Vector2(s.rect.xMin, s.rect.yMin); corners[1] = new Vector2(s.rect.xMax, s.rect.yMin);
-            corners[2] = new Vector2(s.rect.xMin, s.rect.yMax); corners[3] = new Vector2(s.rect.xMax, s.rect.yMax);
+            corners[0] = new Vector2(sr.xMin, sr.yMin); corners[1] = new Vector2(sr.xMax, sr.yMin);
+            corners[2] = new Vector2(sr.xMin, sr.yMax); corners[3] = new Vector2(sr.xMax, sr.yMax);
             if (s.rot != 0f)
             {
                 // GUI space has y down, so a positive angle turns clockwise on screen
                 float a = s.rot * Mathf.Deg2Rad, ca = Mathf.Cos(a), sa = Mathf.Sin(a);
-                Vector2 c = s.rect.center;
+                Vector2 c = sr.center;
                 for (int i = 0; i < 4; i++)
                 {
                     Vector2 d = corners[i] - c;

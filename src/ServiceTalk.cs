@@ -118,7 +118,8 @@ namespace ConversationMode
         // ---- Shown in the main menu? ----
         public static bool ServiceLeadShown()
         {
-            if (Instance == null || Instance.servicePopup == null || !Instance.serviceTalkOpened) return false;
+            if (Instance == null) return false;
+            if (Instance.servicePopup == null || !Instance.serviceTalkOpened) return Peek.RowWanted();   // v0.84.0: the peek request alone
             bool? member = null;
             foreach (ServiceEntry e in CurrentServices)
             {
@@ -130,7 +131,7 @@ namespace ConversationMode
                 }
                 return true;
             }
-            return false;
+            return Peek.RowWanted();   // v0.84.0
         }
 
         // v0.48.6: wording for menu rows/headers built in code: [Menu:<Name>:<Tone>] lines, else the built-in sentence.
@@ -212,6 +213,7 @@ namespace ConversationMode
         static bool SvcGrudge() { return SvcGrudgeFor(Social.Current); }
         internal static bool SvcGrudgeFor(SocialContext c)
         {
+            if (GrudgeLifted(c)) return false;   // v0.86.3: raised fists made them give in this talk
             bool b = Refused || (c != null && (c.Silent || (c.Npc != null && c.Npc.Dismissed > 0)));
             return c != null ? Web.IsTone("ServiceGrudge", c, CurTone()) || ToneRefusesService(c) : b;
         }
@@ -277,12 +279,13 @@ namespace ConversationMode
         {
             donationFrags = null;
             ConversationLayout lay = CurrentLayout();
-            if (lay == null || servicePopup == null) return;
+            bool peek = Peek.RowWanted();   // v0.84.0: the peek request row (also with no service popup)
+            if (lay == null || (servicePopup == null && !peek)) return;
             int tone = lay.ToneIndex();
             var frags = new List<string> { SvcSay("Service:Lead", tone, SvcLead, true) };
             var rows = new List<ConversationLayout.ResponseRow>();
-            bool member = PopupGuildMember(servicePopup);   // v0.60.10 (user): checked live, so joining/leaving in this talk counts
-            foreach (ServiceEntry e in CurrentServices)
+            bool member = servicePopup != null && PopupGuildMember(servicePopup);   // v0.60.10 (user): checked live, so joining/leaving in this talk counts
+            foreach (ServiceEntry e in (servicePopup != null ? CurrentServices : new List<ServiceEntry>()))
             {
                 if (e.Quest) continue;
                 if (e.Kind == "Join" && member) continue;
@@ -294,6 +297,13 @@ namespace ConversationMode
                     string mid = RoomMid(tone);
                     rows.Add(Row(SvcFill(ContextualResponses.RowText(mid), tone, -1, entry), true, () => OpenRoomStep(entry, With(frags, mid))));
                     continue;
+                }
+                if (kind == "Training")
+                {
+                    // v0.85.0: the skill is the last part of the sentence; quote, hidden vanilla run, fade (Training.cs)
+                    ConversationLayout.ResponseRow tr = null;
+                    try { tr = TrainRow(entry, frags, tone); } catch (Exception te) { Debug.LogWarning("[ConversationMode] Training row: " + te.Message); }
+                    if (tr != null) { rows.Add(tr); continue; }
                 }
                 string[] fb;
                 if (!SvcRows.TryGetValue(kind, out fb)) fb = SvcRows["Custom"];
@@ -311,6 +321,8 @@ namespace ConversationMode
                 string frag = SvcSay("Service:" + kind, tone, fb, false);
                 rows.Add(Row(SvcFill(ContextualResponses.RowText(frag), tone, -1, entry), false, () => SpeakService(entry, With(frags, frag), -1, 0)));
             }
+            peekRowShown = null;
+            if (peek) { try { var pr = PeekRow(frags, tone); rows.Add(pr); peekRowShown = pr; } catch (Exception pe) { Debug.LogWarning("[ConversationMode] Peek row: " + pe.Message); } }
             if (rows.Count == 0) return;
             ServiceStep(lay, rows, frags, null, () => { lay.ClearResponseRows(); });
         }
@@ -397,6 +409,8 @@ namespace ConversationMode
                 rows.Add(Row(SvcFill(frag, tone, price, entry), false, () => { roomNights = nights; SpeakService(entry, With(frags, frag), days, price); }));
             }
             ServiceStep(lay, rows, frags, entry, () => OpenServices());
+            ConversationLayout.GoldHud = true;   // v0.84.4 user rule: gold shown on every transaction
+            MarkFistsDeal("Room", rows, 0, null, null, () => OpenRoomStep(entry, frags));   // v0.86.0: fists here = a threat
         }
 
         // The player says the whole sentence; the NPC answers; the service runs after the answer.
@@ -413,15 +427,9 @@ namespace ConversationMode
             if (SvcGrudge())
             {
                 lay.AddPlayerLine(said);
-                Log("Service '{0}' refused: the NPC holds a grudge today.", entry.Label);
                 // v0.48.4 (user: "heh. fine. not for you" - what does that mean?): the refusal names its reason first
-                // ([Service:Refuse:<Busted|Dismissed|Refused|Silent>:<Mood>]), then the plain mood lines.
-                string why = GrudgeReason();
-                string line = why != null ? SvcReply(null, "Service:Refuse:" + why + ":" + mood, null) : null;
-                if (string.IsNullOrEmpty(line) && why != null) { string b; if (SvcRefuseWhy.TryGetValue(why + ":" + mood, out b)) line = b; }
-                if (string.IsNullOrEmpty(line)) line = SvcReply(null, "Service:Refuse:" + mood, SvcRefuseBuiltIn[mood]);
-                Log("Service '{0}' refused: reason {1}.", entry.Label, why ?? "-");
-                SayLines(SplitSpeech(SvcFill(line, tone, -1, entry)), null);
+                // ([Service:Refuse:<Busted|Dismissed|Refused|Silent>:<Mood>]), then the plain mood lines. (v0.85.0: shared, Training.cs)
+                SayGrudgeRefusal(entry, tone, mood);
                 return;
             }
             if (kind == "Room")
@@ -472,7 +480,7 @@ namespace ConversationMode
         {
             ConversationLayout lay = CurrentLayout();
             SocialContext c = Social.Current;
-            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Days", days }, { "Prejudice", 1 } };
+            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Days", days }, { "Prejudice", 1 }, { "Cowed", Cowed(c) ? 1 : 0 } };
             try { if (c != null) v["Prejudice"] = Prejudice.Enabled ? Prejudice.Level(c, tone) : 1; } catch { }
             float scale = c != null ? Web.Sum("RoomPriceScale", c, 1f, Web.NoBuiltIn, v, null, tone, "Room") : 1f;
             int price = Mathf.Max(1, Mathf.RoundToInt(basePrice * Mathf.Clamp(scale, 0.3f, 3f)));
@@ -483,7 +491,12 @@ namespace ConversationMode
             quote = System.Text.RegularExpressions.Regex.Replace(quote, @"(^|[.!?]\s+)%nights", mm => mm.Groups[1].Value + (string.IsNullOrEmpty(roomNights) ? "" : char.ToUpperInvariant(roomNights[0]) + roomNights.Substring(1)));
             quote = SvcFill(quote.Replace("%nights", roomNights ?? ""), tone, price, entry);
             Log("Room quote: {0} day(s), game price {1}, scale {2:0.00} -> {3} gold ({4}, {5}).", days, basePrice, scale, price, band, mood);
-            SayLines(SplitSpeech(quote), () =>
+            SayLines(SplitSpeech(quote), () => RoomQuoteRows(entry, days, price));
+        }
+
+        // The quote's Accept / Decline rows (v0.86.0: also after raised fists knocked the price down).
+        void RoomQuoteRows(ServiceEntry entry, int days, int price)
+        {
             {
                 ConversationLayout l2 = CurrentLayout();
                 if (l2 == null) return;
@@ -511,7 +524,9 @@ namespace ConversationMode
                 };
                 l2.SetResponseRows(rows, true, null, null);
                 l2.ServiceRows = true;
-            });
+                ConversationLayout.GoldHud = true;   // v0.84.4 user rule: gold shown on every transaction
+                MarkFistsDeal("Room", rows, price, () => RentInConversation(entry, days, 0, SvcMood(), CurTone()), p => RoomQuoteRows(entry, days, p));   // v0.86.0
+            }
         }
 
         void RentInConversation(ServiceEntry entry, int days, int price, string mood, int tone)

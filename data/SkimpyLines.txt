@@ -1,0 +1,2875 @@
+# SkimpyLines.txt - Lower portrait Clothing state Skimpy (CM 0.78.2+). NPC writer 2, 2026-12-20.
+# Skimpy = a deliberately provocative outfit that shows a little by design (Exposed = deliberately exposing).
+# 1) Plain: [<Kind>:Cloth:(<Breasts|Butt|Crotch>:)Skimpy] for Tolerated/Busted/EyesUp/Again/Slap/Punch/Fee/Fine/Dismiss/ThrowOut/Dodged/Idle:Lower:<1-3>;
+#    Notice via [Notice:<RedLantern|Dibella>:Cloth:(<Part>:)Skimpy(:Warm)].
+# 2) Lewd (Immersive > LewdLines, never children): :Lewd, :Lewd:Warm, whole-portrait :Lewd:<RedLantern|Dibella|Bards|Noble|Sly>.
+# 3) TagsWeb (not lewd-gated, kept non-bawdy): [<Kind>:Cloth:Skimpy:<Arch:A|deity|guild group|Age|Tone|RedLantern|Sly|Noble|Social|Race|Gender|Rep>].
+# Only Tolerated and Notice let the look go on; every other kind ends it. Dismiss never sends the player away; ThrowOut uses {eject}.
+
+[Tolerated:Cloth:Skimpy]
+It's cut to be noticed, and you noticed. Fine.
+A daring outfit draws eyes. I'll allow it this once.
+I chose this to turn heads. Yours turned.
+Yes, it shows a little. That's rather the point.
+I dress to be seen, not to be gawked at. A glance is fine.
+Bold, isn't it? I won't scold you for noticing.
+
+[Tolerated:Cloth:Breasts:Skimpy]
+Yes, it's daring on purpose.
+It shows a little. I know. I chose it.
+A daring cut catches eyes. I'm used to it.
+This outfit is meant to tease a little. You're forgiven.
+
+[Tolerated:Cloth:Butt:Skimpy]
+It shows a little on purpose. I'll let that glance pass.
+Yes, it shows a little. I know.
+A daring cut turns heads. Yours included, it seems.
+I like this outfit. I'll forgive you for liking it too.
+
+[Tolerated:Cloth:Crotch:Skimpy]
+It's daring on purpose. I won't fuss over a glance.
+Daring, I know. I'll let it pass.
+Yes, it's a bold cut. You're not the first to notice.
+I wear it to be noticed. Just don't make a habit of it.
+
+[Busted:Cloth:Skimpy]
+It's a little daring, I know. That doesn't make it an invitation. Eyes up.
+Dressing to tease doesn't mean you may stare. Up here.
+I chose this outfit. I didn't choose your gawking. Eyes up.
+A little skin, and your manners vanish? Eyes up.
+Caught you. It's meant to tease, not to be stared at.
+I wear this for me, not for your eyes. Up here.
+
+[Busted:Cloth:Breasts:Skimpy]
+It's daring, but not for you. Eyes up.
+A peek of skin, and you're staring. Up here.
+My outfit is daring. Your stare is rude. Eyes up.
+Yes, it shows a little. Now look at my face.
+
+[Busted:Cloth:Butt:Skimpy]
+A daring cut is no reason to stare. Up here.
+Caught you. My face is up here, not down there.
+It's daring on purpose. Not for you. Eyes up.
+Staring at my backside? Eyes up.
+
+[Busted:Cloth:Crotch:Skimpy]
+It's daring, I know. Eyes on my face, now.
+That's a bold place to stare. Up here.
+Caught you looking low. Eyes up.
+A daring cut isn't an invitation. Look at my face.
+
+[EyesUp:Cloth:Skimpy]
+Enough. A little skin is still my skin. Eyes up.
+I've let you look long enough. Up here, now.
+I dress to tease, not to be studied. Eyes on mine.
+That's quite enough. My face, please.
+My patience ends where your staring starts. Eyes up.
+Daring clothes, yes. Endless staring, no. Up here.
+
+[EyesUp:Cloth:Breasts:Skimpy]
+My chest has had enough attention. Eyes up.
+That's enough staring at my chest. Look at me.
+The peek is over. Up here.
+A daring cut doesn't need a long look. Eyes up.
+
+[EyesUp:Cloth:Butt:Skimpy]
+My backside has had enough of your eyes. Up here.
+Enough staring at my backside. My face, please.
+That's enough looking low. Eyes up.
+Bold cut, short patience. Up here.
+
+[EyesUp:Cloth:Crotch:Skimpy]
+Enough staring down there. Eyes up.
+That's quite enough looking at my cut. My face, please.
+You've stared at that daring cut long enough. Up here.
+My patience has run out. Eyes up.
+
+[Again:Cloth:Skimpy]
+Again? It's the same outfit as before. Eyes up.
+Back to staring at my clothes? Up here.
+You've seen this outfit already. Eyes up.
+Again with the staring. It hasn't got any less daring.
+I warned you once. Eyes up.
+Still fascinated by what I wear? Up here.
+
+[Again:Cloth:Breasts:Skimpy]
+My chest again? Eyes up.
+Still staring at my chest? Up here.
+The same daring cut, the same rude stare. Eyes up.
+Again with my chest. Up here.
+
+[Again:Cloth:Butt:Skimpy]
+My backside again? Eyes up.
+Back to my backside? Up here.
+Again you stare low. Look at my face.
+Still on my backside? Eyes up.
+
+[Again:Cloth:Crotch:Skimpy]
+Down there again? Eyes up.
+Again with my daring cut. Up here.
+You keep looking low. My face, please.
+Once more and I'll lose my temper. Eyes up.
+
+[Slap:Cloth:Skimpy]
+A little skin is not a licence to gawk!
+I dress as I please, and you keep your eyes to yourself!
+This outfit is for me, not for your leering!
+Tease is not consent to stare!
+You think a bold cut means I won't slap you?
+That's for staring at what I wear!
+
+[Slap:Cloth:Breasts:Skimpy]
+That's for staring at my chest!
+My chest is not your business!
+Daring cut, not low standards!
+Eyes off my chest!
+
+[Slap:Cloth:Butt:Skimpy]
+That's for staring at my backside!
+A daring outfit doesn't mean you may gawk!
+Eyes off my behind!
+Stare at that, then!
+
+[Slap:Cloth:Crotch:Skimpy]
+That's for looking where you shouldn't!
+Eyes off, you lout!
+A daring cut is not an invitation!
+That's what staring down there earns you!
+
+[Punch:Cloth:Skimpy]
+Daring clothes, harder fists!
+Stare at this instead!
+I dress bold, and I hit bolder!
+That's for gawking at my outfit!
+You thought I'd only blush?
+Skin and bruises, both on show now!
+
+[Punch:Cloth:Breasts:Skimpy]
+Stare at my chest, take my fist!
+That's for staring at my chest!
+My chest, my fist!
+Daring cut, hard punch!
+
+[Punch:Cloth:Butt:Skimpy]
+Stare at my behind, get my fist!
+That's for staring at my backside!
+Look at this instead!
+Bold cut, short temper!
+
+[Punch:Cloth:Crotch:Skimpy]
+Look down there, take a fist!
+That's for the staring!
+You looked low. I hit high!
+Eyes there? Fist here!
+
+[Fee:Cloth:Skimpy]
+Staring at this outfit costs, %sir. Pay up.
+It's meant to tease, not to be studied for free. That costs.
+Daring clothes, expensive stares. Pay.
+You've looked enough to owe me. Hand it over.
+Lingering looks have a price. Pay up.
+A little skin isn't free to stare at. Coin, now.
+
+[Fee:Cloth:Breasts:Skimpy]
+Staring at my chest costs extra. Pay up.
+My chest isn't a free show. Pay.
+That long look at my chest will cost you.
+You stared at my chest. Now you pay.
+
+[Fee:Cloth:Butt:Skimpy]
+Staring at my backside costs, %sir. Pay up.
+My backside isn't a free show. Pay.
+That look at my behind has a price.
+You stared low. Now you pay.
+
+[Fee:Cloth:Crotch:Skimpy]
+Looking down there costs. Pay up.
+That daring cut isn't a free show. Pay.
+You stared where you shouldn't. Hand over the coin.
+That look will cost you, %sir.
+
+[Fine:Cloth:Skimpy]
+Guards! This %man won't stop staring at my outfit!
+Guards! Fine this %class for gawking!
+Guard! This one stares like I'm for sale!
+Guards! A rude stare, and no shame at all!
+Guards! This %man can't keep their eyes to themselves!
+Guards! Fine this lout for leering!
+
+[Fine:Cloth:Breasts:Skimpy]
+Guards! This %man is staring at my chest!
+Guards! Fine this %class for leering at my chest!
+Guard! Eyes on my chest and no manners!
+Guards! This one gawks at my chest!
+
+[Fine:Cloth:Butt:Skimpy]
+Guards! This %man is staring at my backside!
+Guards! Fine this %class for leering!
+Guard! Eyes on my behind, no shame!
+Guards! This one won't stop gawking!
+
+[Fine:Cloth:Crotch:Skimpy]
+Guards! This %man stares where they shouldn't!
+Guards! Fine this %class for leering!
+Guard! Eyes down there, and no shame!
+Guards! This lout won't stop gawking!
+
+[Dismiss:Cloth:Skimpy]
+I dress to tease, not to be ogled. We're done talking.
+You've stared enough for one day. This talk is over.
+My outfit isn't a conversation. Neither are you, now.
+That's the end of it. Learn some manners.
+I've nothing more to say to someone who only stares.
+We're finished. Find better manners.
+
+[Dismiss:Cloth:Breasts:Skimpy]
+You talked to my chest more than to me. We're done.
+Enough. My chest and I are finished with you.
+We're done talking. Your eyes made that choice.
+This talk is over. Manners, next time.
+
+[Dismiss:Cloth:Butt:Skimpy]
+You spent this talk staring at my behind. We're done.
+Enough. This talk is over.
+We're finished. Your eyes did the talking.
+That's the end of our talk.
+
+[Dismiss:Cloth:Crotch:Skimpy]
+You stared low the whole time. We're done.
+This talk is over.
+Enough. We're finished.
+I'm done speaking with you. Manners, next time.
+
+[ThrowOut:Cloth:Skimpy]
+{eject}Out! I dress to tease, not to be leered at!
+{eject}Out! Take your wandering eyes with you!
+{eject}Out! You stare at me like I'm on a market stall!
+{eject}Out! My outfit is not your entertainment!
+{eject}Out! And don't come back gawking!
+{eject}Out! Enough of your eyes!
+
+[ThrowOut:Cloth:Breasts:Skimpy]
+{eject}Out! Stare at someone else's chest!
+{eject}Out! My chest is not your business!
+{eject}Out, with your eyes and all!
+{eject}Out! The staring ends here!
+
+[ThrowOut:Cloth:Butt:Skimpy]
+{eject}Out! Stare at someone else's behind!
+{eject}Out! My backside is done with you!
+{eject}Out! Take your stare with you!
+{eject}Out! Now!
+
+[ThrowOut:Cloth:Crotch:Skimpy]
+{eject}Out! You looked where you shouldn't!
+{eject}Out! Gawk somewhere else!
+{eject}Out, lout!
+{eject}Out! Your eyes have done enough!
+
+[Dodged:Cloth:Skimpy]
+Missed! You stare like a lecher and dodge like a coward.
+Hold still! You earned that slap!
+Quick to stare, quicker to run?
+Missed! Own your staring and take the hit.
+Dodging won't undo the staring!
+Coward! You looked, now take it!
+
+[Dodged:Cloth:Breasts:Skimpy]
+Missed! You stared at my chest and you dodge too?
+Hold still, you leering coward!
+Quick eyes, quick feet. No shame at all.
+Missed! Take what you earned!
+
+[Dodged:Cloth:Butt:Skimpy]
+Missed! Staring at my behind and dodging? Coward!
+Hold still!
+Quick feet for a lecher.
+Missed! You'd better be sorry.
+
+[Dodged:Cloth:Crotch:Skimpy]
+Missed! You looked low and now you run?
+Coward! Hold still!
+Quick feet, no shame.
+Missed! Own it!
+
+[Idle:Lower:1:Cloth:Skimpy]
+You're staring at my outfit. Say something.
+Yes, it's daring. Are you going to talk?
+My clothes can't answer you. I can.
+Still admiring the cut? Speak up.
+This outfit doesn't talk. What do you want?
+Your eyes are busy. Your mouth isn't.
+
+[Idle:Lower:1:Cloth:Breasts:Skimpy]
+This outfit only gives a peek, and you've had it. Say something.
+My chest isn't the one you're talking to.
+Still on my chest? Speak.
+Eyes up, and tell me what you want.
+
+[Idle:Lower:1:Cloth:Butt:Skimpy]
+My backside isn't much of a talker. Say something.
+Still on my backside? Speak up.
+Eyes up, and talk.
+You're staring low. What do you want?
+
+[Idle:Lower:1:Cloth:Crotch:Skimpy]
+You're staring low. Say something.
+Eyes up, if you please, and speak.
+That cut won't answer you. I will.
+What do you want? Eyes up.
+
+[Idle:Lower:2:Cloth:Skimpy]
+Still staring at my outfit? I'm up here.
+My clothes haven't changed. Eyes up and talk.
+Are you going to say anything, or just stare?
+I'm waiting. My face is up here.
+Daring, I know. Now speak.
+Hello? Up here.
+
+[Idle:Lower:2:Cloth:Breasts:Skimpy]
+Still on my chest? I'm up here.
+My chest has had your attention long enough. Speak.
+Eyes up. I'm waiting.
+Still at my chest? Say something.
+
+[Idle:Lower:2:Cloth:Butt:Skimpy]
+Still on my backside? I'm up here.
+My backside has had your attention. Speak.
+Eyes up. I'm waiting.
+Still looking low? Say something.
+
+[Idle:Lower:2:Cloth:Crotch:Skimpy]
+Still staring down there? I'm up here.
+Eyes up. I'm waiting.
+You've had a long look. Speak.
+Still looking low? Talk to me.
+
+[Idle:Lower:3:Cloth:Skimpy]
+If you're waiting for something to slip, it won't. Talk to me.
+Enough staring at my outfit. Speak.
+I'm losing patience. Eyes up and talk.
+This silence and that stare. Say something.
+You've seen all this outfit shows. Speak.
+My patience is thin. Eyes up.
+
+[Idle:Lower:3:Cloth:Breasts:Skimpy]
+If you're waiting for something to slip, it won't. Talk to me.
+Enough staring at my chest. Speak.
+My patience is wearing thin. Eyes up.
+You've seen all the peek there is. Speak.
+
+[Idle:Lower:3:Cloth:Butt:Skimpy]
+Enough staring at my backside. Speak.
+My patience is wearing thin. Eyes up.
+You've seen all there is to see. Talk.
+Still nothing but staring? Speak.
+
+[Idle:Lower:3:Cloth:Crotch:Skimpy]
+Enough staring down there. Speak.
+My patience is wearing thin. Eyes up.
+You've looked plenty. Talk.
+Still staring low? Say something.
+
+[Notice:RedLantern:Cloth:Skimpy]
+Like the outfit, %sir? It's made to tease.
+Caught your eye, did I? That's what it's for.
+A little peek, free of charge.
+Mm, you noticed. Good taste.
+
+[Notice:RedLantern:Cloth:Skimpy:Warm]
+For you, love, I wore the daring one.
+You like it? I hoped you would.
+A little show just for you, sweet.
+Notice all you like, love.
+
+[Notice:RedLantern:Cloth:Breasts:Skimpy]
+It shows just enough, doesn't it?
+Like what's on show, %sir? It's working, then.
+A peek is free. More costs.
+Caught you looking at my chest. Good.
+
+[Notice:RedLantern:Cloth:Breasts:Skimpy:Warm]
+I wore something daring for you, love.
+You like the peek? I hoped you would.
+Look as long as you like, sweet.
+A little extra for you today.
+
+[Notice:RedLantern:Cloth:Butt:Skimpy]
+Like the view, %sir? It's on show for a reason.
+My backside caught your eye? Good.
+A peek is free. More costs.
+Mm, you noticed.
+
+[Notice:RedLantern:Cloth:Butt:Skimpy:Warm]
+For you, love, a little extra on show.
+You like it? I hoped you would.
+Look all you like, sweet.
+A little show just for you.
+
+[Notice:RedLantern:Cloth:Crotch:Skimpy]
+Daring cut, isn't it? Made to tease.
+Caught your eye? Good.
+A peek is free. More costs.
+Mm, you noticed.
+
+[Notice:RedLantern:Cloth:Crotch:Skimpy:Warm]
+A bold cut, just for you, love.
+You like it? Good.
+Look all you like, sweet.
+For you, I don't mind at all.
+
+[Notice:Dibella:Cloth:Skimpy]
+Dibella blesses beauty. A little shown honours her.
+You admire the goddess's work, I see.
+Beauty is meant to be noticed, friend.
+Dibella would smile at your eye.
+
+[Notice:Dibella:Cloth:Skimpy:Warm]
+For a friend, I'm glad you noticed. Dibella would be too.
+Admire away. It's a gift.
+You see beauty. The goddess approves.
+I'm glad it pleases you.
+
+[Notice:Dibella:Cloth:Breasts:Skimpy]
+A little shown is a little worship.
+Beauty peeks out, as Dibella likes.
+You admire the goddess's gifts.
+Dibella teaches that beauty is no shame.
+
+[Notice:Dibella:Cloth:Breasts:Skimpy:Warm]
+Admire, friend. Dibella would want you to.
+I'm glad you see the beauty in it.
+A gift from the goddess. Enjoy it.
+For you, I'm pleased.
+
+[Notice:Dibella:Cloth:Butt:Skimpy]
+Dibella shaped us to be admired.
+You see the goddess's work.
+Beauty is no shame.
+Admire, friend.
+
+[Notice:Dibella:Cloth:Butt:Skimpy:Warm]
+For a friend, admire away.
+I'm glad it pleases you.
+The goddess would smile.
+Enjoy the gift.
+
+[Notice:Dibella:Cloth:Crotch:Skimpy]
+Dibella makes no shame of beauty.
+You admire boldly. The goddess approves.
+Beauty is meant to be seen.
+Admire, friend.
+
+[Notice:Dibella:Cloth:Crotch:Skimpy:Warm]
+For a friend, I don't mind.
+The goddess would smile on us.
+I'm glad it pleases you.
+Admire away.
+
+[Tolerated:Cloth:Skimpy:Lewd]
+It's meant to tease. Seems it's working.
+Mm, you like it? I picked it to be liked.
+A little skin, a lot of attention. I'll allow it.
+Go on, admire the cut. I know it's a good one.
+You noticed exactly what I wanted noticed.
+
+[Tolerated:Cloth:Skimpy:Lewd:Warm]
+I wore it hoping someone would notice. Glad it was you.
+For you, I don't mind a lingering eye.
+You like it? Good. So do I.
+Mm, I was hoping you'd look.
+
+[Tolerated:Cloth:Skimpy:Lewd:RedLantern]
+A taste of the goods, free of charge. The rest costs, love.
+Like the outfit? It's only a hint of the gift.
+Window shopping's free, %sir.
+
+[Tolerated:Cloth:Skimpy:Lewd:Dibella]
+The goddess smiles on a little skin. So do I.
+Dibella would call that worship. Carry on.
+A blessed view, isn't it?
+
+[Tolerated:Cloth:Skimpy:Lewd:Bards]
+Every good show needs a costume. Enjoy the performance.
+I dress for an audience. Thank you for watching.
+A little skin sells the song.
+
+[Tolerated:Cloth:Skimpy:Lewd:Noble]
+The fashion is daring this season. You've clearly noticed.
+A lady may tease a little. You may admire a little.
+Discreetly, darling. But yes, admire.
+
+[Tolerated:Cloth:Skimpy:Lewd:Sly]
+Distracting, isn't it? That's half the trick.
+Keep looking. Your purse is safer than you think. Maybe.
+Eyes busy, hands still. Good.
+
+[Tolerated:Cloth:Breasts:Skimpy:Lewd]
+My outfit's doing its job, I see.
+A little peek? That's all it gives, darling.
+Like the cut? I do.
+
+[Tolerated:Cloth:Breasts:Skimpy:Lewd:Warm]
+For you, I'd have worn it lower.
+Mm, glad my chest caught your eye.
+Enjoy the peek, sweet.
+
+[Tolerated:Cloth:Butt:Skimpy:Lewd]
+Bold cut, long look. I'll allow it.
+My backside does draw a crowd.
+Like the view from there?
+
+[Tolerated:Cloth:Butt:Skimpy:Lewd:Warm]
+For you, I picked the short one.
+Mm, glad you like it.
+Enjoy, sweet.
+
+[Tolerated:Cloth:Crotch:Skimpy:Lewd]
+Daring cut, isn't it? I thought so.
+Mm, bold of you to look. Bold of me to wear it.
+You've got an eye for a good cut.
+
+[Tolerated:Cloth:Crotch:Skimpy:Lewd:Warm]
+I wore it hoping you'd look.
+Mm, glad it pleases you.
+For you, I don't mind.
+
+[Busted:Cloth:Skimpy:Lewd]
+It's meant to tease. Seems it's working. Eyes up anyway.
+Caught you. Flattering, but my face is up here.
+Mm, naughty. Now look me in the eye.
+A little skin made you forget yourself? Eyes up, darling.
+I'll take the compliment. Now eyes up.
+
+[Busted:Cloth:Skimpy:Lewd:Warm]
+Caught you, and I don't even mind. Still, eyes up, sweet.
+Mm, you like it. Up here, though.
+For you I'd almost let it go. Almost. Eyes up.
+Flattered. Truly. Eyes up anyway.
+
+[Busted:Cloth:Skimpy:Lewd:RedLantern]
+Ah ah, you haven't paid for that view yet. Eyes up.
+Peeking's free, darling. Staring isn't. Up here.
+Like what you see? Eyes up and we'll talk price.
+
+[Busted:Cloth:Skimpy:Lewd:Dibella]
+The goddess forgives looking. I prefer eyes up.
+Dibella smiles, but I'd still have your eyes up here.
+Admiration is fine. Up here, though.
+
+[Busted:Cloth:Skimpy:Lewd:Bards]
+The show's up here, darling.
+Applause is lovely. Eyes up for the encore.
+I'm the performer, not the scenery. Up here.
+
+[Busted:Cloth:Skimpy:Lewd:Noble]
+Darling, one is flattered, but eyes up.
+Discretion, please. Up here.
+The fashion invites a glance, not a gape. Eyes up.
+
+[Busted:Cloth:Skimpy:Lewd:Sly]
+Distracted, are we? Eyes up before you lose your purse.
+Caught you. Up here, sweet.
+Staring's how you get robbed. Eyes up.
+
+[Busted:Cloth:Breasts:Skimpy:Lewd]
+My chest caught you, didn't it? Eyes up.
+Mm, a peek is all you get. Up here.
+Flattering. Now look at my face.
+
+[Busted:Cloth:Breasts:Skimpy:Lewd:Warm]
+Caught you at my chest, and I'm not even cross. Eyes up, though.
+For you, a peek. Now up here.
+Mm, flattered. Eyes up.
+
+[Busted:Cloth:Butt:Skimpy:Lewd]
+My backside thanks you. Eyes up.
+Caught you looking low, naughty. Up here.
+Enjoying the view? Eyes up.
+
+[Busted:Cloth:Butt:Skimpy:Lewd:Warm]
+Caught you, sweet. I don't mind. Eyes up anyway.
+Mm, flattered. Up here.
+You like it. I can tell. Eyes up.
+
+[Busted:Cloth:Crotch:Skimpy:Lewd]
+Bold place to look, darling. Up here.
+Caught you, naughty. Eyes up.
+Mm, I'll take that as praise. Now eyes up.
+
+[Busted:Cloth:Crotch:Skimpy:Lewd:Warm]
+Caught you, and I'm flattered. Eyes up, though.
+For you I'd blush. Up here.
+Mm, sweet. Eyes up.
+
+[EyesUp:Cloth:Skimpy:Lewd]
+That's enough admiring, darling. Up here.
+The tease is over. Eyes up.
+You've had your fill. My face, please.
+Flattering as it is, enough. Eyes up.
+Even a tease has limits. Up here.
+
+[EyesUp:Cloth:Skimpy:Lewd:Warm]
+I like you, but that's enough. Eyes up.
+Mm, enough now, sweet. Up here.
+Even for you, enough. Eyes up.
+You've had a long look, love. Up here.
+
+[EyesUp:Cloth:Skimpy:Lewd:RedLantern]
+That's all you get for free, darling. Eyes up.
+The free show's over. Up here.
+Pay or look up, %sir.
+
+[EyesUp:Cloth:Skimpy:Lewd:Dibella]
+The goddess is generous, but I have limits. Eyes up.
+Enough worship for today. Up here.
+Admired enough. Eyes up.
+
+[EyesUp:Cloth:Skimpy:Lewd:Bards]
+Curtain's down, darling. Eyes up.
+Show's over. Up here.
+Enough of the costume. Look at the performer.
+
+[EyesUp:Cloth:Skimpy:Lewd:Noble]
+That will do, darling. Eyes up.
+Enough. Discretion, please.
+One has limits. Up here.
+
+[EyesUp:Cloth:Skimpy:Lewd:Sly]
+Enough gawking. Eyes up, or I'll think you're the mark.
+Up here, sweet.
+That's enough distraction.
+
+[EyesUp:Cloth:Breasts:Skimpy:Lewd]
+My chest has had its fill of you. Eyes up.
+Enough peeking, darling. Up here.
+The peek is over. Eyes up.
+
+[EyesUp:Cloth:Breasts:Skimpy:Lewd:Warm]
+Enough now, sweet. Up here.
+Mm, that's plenty. Eyes up.
+Even for you, enough.
+
+[EyesUp:Cloth:Butt:Skimpy:Lewd]
+My backside's had enough admirers today. Eyes up.
+Enough, darling. Up here.
+That's plenty of backside. Eyes up.
+
+[EyesUp:Cloth:Butt:Skimpy:Lewd:Warm]
+Enough now, sweet. Up here.
+That's plenty, love. Eyes up.
+Even for you. Eyes up.
+
+[EyesUp:Cloth:Crotch:Skimpy:Lewd]
+That's enough down there, darling. Up here.
+Plenty. Eyes up.
+You've admired enough. Up here.
+
+[EyesUp:Cloth:Crotch:Skimpy:Lewd:Warm]
+Enough, sweet. Eyes up.
+That's plenty, love. Up here.
+Mm, enough now.
+
+[Again:Cloth:Skimpy:Lewd]
+Back for another look? Eyes up, naughty.
+Again? It's the same outfit, darling. Up here.
+You can't get enough, can you? Eyes up.
+Twice now. Flattering. Eyes up.
+Still hungry for the view? Up here.
+
+[Again:Cloth:Skimpy:Lewd:Warm]
+Again, sweet? Mm. Eyes up, though.
+You keep coming back. I don't mind. Up here.
+Again? Flattered. Eyes up.
+Can't stay away, can you? Eyes up.
+
+[Again:Cloth:Skimpy:Lewd:RedLantern]
+Twice now, %sir. You'll owe me soon. Eyes up.
+Another free look? Not for long. Up here.
+Back again? Pay or look up.
+
+[Again:Cloth:Skimpy:Lewd:Dibella]
+Again? The goddess is patient. I'm less so. Eyes up.
+More worship? Up here.
+Again, friend. Eyes up.
+
+[Again:Cloth:Skimpy:Lewd:Bards]
+Back for the second act? Eyes up.
+An encore already? Up here.
+Again? The show's up here.
+
+[Again:Cloth:Skimpy:Lewd:Noble]
+Again, darling? Discretion. Eyes up.
+Twice. Hardly subtle. Up here.
+Once more? Eyes up.
+
+[Again:Cloth:Skimpy:Lewd:Sly]
+Again? You're the easiest mark in town. Eyes up.
+Back for more? Up here.
+Twice. Careful, sweet.
+
+[Again:Cloth:Breasts:Skimpy:Lewd]
+My chest again? Naughty. Eyes up.
+Back for another peek? Up here.
+Again, darling. Eyes up.
+
+[Again:Cloth:Breasts:Skimpy:Lewd:Warm]
+Again, sweet? I don't mind. Eyes up, though.
+Mm, back again. Up here.
+Can't stay away. Eyes up.
+
+[Again:Cloth:Butt:Skimpy:Lewd]
+My backside again? Naughty. Eyes up.
+Back for more? Up here.
+Again, darling. Eyes up.
+
+[Again:Cloth:Butt:Skimpy:Lewd:Warm]
+Again, sweet? Eyes up.
+Back again, love. Up here.
+Mm. Eyes up.
+
+[Again:Cloth:Crotch:Skimpy:Lewd]
+Down there again? Naughty. Eyes up.
+Back for more? Up here.
+Again, darling. Eyes up.
+
+[Again:Cloth:Crotch:Skimpy:Lewd:Warm]
+Again, sweet? Eyes up.
+Mm, back again. Up here.
+Flattered. Eyes up.
+
+[Slap:Cloth:Skimpy:Lewd]
+Tease, yes. Gawk, no!
+You wanted a reaction? There's one!
+Teasing works both ways, darling!
+That's for enjoying it too much!
+Stare like that, and you get slapped!
+
+[Slap:Cloth:Skimpy:Lewd:Warm]
+That's for being so obvious, sweet!
+Even you get slapped for that!
+Mm, you earned that, love!
+Naughty! Take that!
+
+[Slap:Cloth:Skimpy:Lewd:RedLantern]
+That's for looking without paying!
+Free views cost a slap!
+Pay next time, darling!
+
+[Slap:Cloth:Skimpy:Lewd:Dibella]
+The goddess allows looking. I allow slapping!
+Admiration has manners!
+That's Dibella's love, the firm kind!
+
+[Slap:Cloth:Skimpy:Lewd:Bards]
+Hecklers get slapped!
+That's for treating me like scenery!
+A slap, as a finale!
+
+[Slap:Cloth:Skimpy:Lewd:Noble]
+Unseemly, darling!
+That is for your lack of discretion!
+Manners!
+
+[Slap:Cloth:Skimpy:Lewd:Sly]
+That's for staring at my wares!
+Eyes cost, sweet!
+Caught you, and slapped you!
+
+[Slap:Cloth:Breasts:Skimpy:Lewd]
+That's for my chest, naughty!
+Peek over!
+That's for enjoying it!
+
+[Slap:Cloth:Breasts:Skimpy:Lewd:Warm]
+Naughty, sweet! Take that!
+Even you!
+Mm, earned that!
+
+[Slap:Cloth:Butt:Skimpy:Lewd]
+That's for my backside, naughty!
+Staring at my backside earns this!
+Take that!
+
+[Slap:Cloth:Butt:Skimpy:Lewd:Warm]
+Naughty, love!
+Even you, sweet!
+Earned it!
+
+[Slap:Cloth:Crotch:Skimpy:Lewd]
+That's for looking down there!
+Naughty!
+Take that, darling!
+
+[Slap:Cloth:Crotch:Skimpy:Lewd:Warm]
+Naughty, sweet!
+Even you!
+Earned that, love!
+
+[Fee:Cloth:Skimpy:Lewd]
+A tease is free. A long look isn't. Pay up, darling.
+You've had your eyeful. Now the bill.
+Looking costs a little. More costs a lot.
+Flattering stare. Expensive, too. Pay.
+Nothing this pretty comes free. Coin.
+
+[Fee:Cloth:Skimpy:Lewd:Warm]
+Even for you, sweet, looking costs. A little.
+Mm, a fee. A small one, for you.
+Pay up, love. A small price.
+A friend's price. Still a price.
+
+[Fee:Cloth:Skimpy:Lewd:RedLantern]
+Window shopping's over, %sir. Pay.
+That much looking is a purchase. Coin, love.
+You've had the free sample. Now pay.
+
+[Fee:Cloth:Skimpy:Lewd:Dibella]
+An offering for the goddess, for the view.
+Dibella's temple takes a gift for such admiring. Pay.
+Beauty is free. Staring isn't.
+
+[Fee:Cloth:Skimpy:Lewd:Bards]
+You watched the show. Now pay the performer.
+A coin for the costume, darling.
+Applause is nice. Coin is nicer.
+
+[Fee:Cloth:Skimpy:Lewd:Noble]
+Such a long look has a price, darling.
+Pay for your indiscretion.
+One does not stare for free.
+
+[Fee:Cloth:Skimpy:Lewd:Sly]
+Staring's a service, sweet. Pay.
+That view cost you. Hand it over.
+Your eyes owe me.
+
+[Fee:Cloth:Breasts:Skimpy:Lewd]
+A peek at my chest costs extra, darling.
+That long look at my chest? Pay up.
+The peek has a price.
+
+[Fee:Cloth:Breasts:Skimpy:Lewd:Warm]
+A small fee, sweet. For the peek.
+Even you pay, love. A little.
+Mm, pay up.
+
+[Fee:Cloth:Butt:Skimpy:Lewd]
+My backside's not a free show, darling. Pay.
+That view of my backside costs.
+Pay up for the look.
+
+[Fee:Cloth:Butt:Skimpy:Lewd:Warm]
+A small fee, sweet.
+Even you pay, love.
+Mm, coin.
+
+[Fee:Cloth:Crotch:Skimpy:Lewd]
+That bold look costs extra. Pay up.
+Down there is never free, darling.
+Pay for the view.
+
+[Fee:Cloth:Crotch:Skimpy:Lewd:Warm]
+A small fee, sweet.
+Even you pay, love.
+Coin, please.
+
+[Dismiss:Cloth:Skimpy:Lewd]
+You can't think past my outfit. We're done, darling.
+Tease over. This talk is too.
+You've stared enough to last you. We're finished.
+My clothes did all your thinking. Enough.
+That's all, naughty. We're done talking.
+
+[Dismiss:Cloth:Skimpy:Lewd:Warm]
+I like you, but we're done for now.
+Enough for today, sweet.
+That's all, love. This talk is over.
+Even for you, that's the end of it.
+
+[Dismiss:Cloth:Skimpy:Lewd:RedLantern]
+You looked and didn't pay. We're done, darling.
+Time's up, %sir.
+Free shows end. This one has.
+
+[Dismiss:Cloth:Skimpy:Lewd:Dibella]
+The goddess asks for more than staring. We're done.
+Enough worship for today.
+That's all, friend.
+
+[Dismiss:Cloth:Skimpy:Lewd:Bards]
+Show's over. So is this talk.
+Curtain down, darling.
+That's the final act.
+
+[Dismiss:Cloth:Skimpy:Lewd:Noble]
+One has had quite enough, darling.
+We are finished.
+That will be all.
+
+[Dismiss:Cloth:Skimpy:Lewd:Sly]
+Too distracted to be useful. We're done.
+That's all, sweet.
+Enough.
+
+[Dismiss:Cloth:Breasts:Skimpy:Lewd]
+My chest is done with you, and so am I.
+That's enough, darling. We're finished.
+Tease over.
+
+[Dismiss:Cloth:Breasts:Skimpy:Lewd:Warm]
+That's all for now, sweet.
+Enough, love.
+We're done, for today.
+
+[Dismiss:Cloth:Butt:Skimpy:Lewd]
+My backside's done with you, and so am I.
+Enough, darling.
+We're finished.
+
+[Dismiss:Cloth:Butt:Skimpy:Lewd:Warm]
+That's all, sweet.
+Enough for today, love.
+We're done.
+
+[Dismiss:Cloth:Crotch:Skimpy:Lewd]
+You're done looking, and I'm done talking.
+Enough, darling.
+We're finished.
+
+[Dismiss:Cloth:Crotch:Skimpy:Lewd:Warm]
+That's all, sweet.
+Enough, love.
+Done, for today.
+
+[ThrowOut:Cloth:Skimpy:Lewd]
+{eject}Out! Tease is for those with manners!
+{eject}Out, naughty! Take your eyes with you!
+{eject}Out! You enjoyed that far too much!
+{eject}Out! The show's closed!
+{eject}Out, darling! Cool off!
+
+[ThrowOut:Cloth:Skimpy:Lewd:RedLantern]
+{eject}Out! Lookers who don't pay don't stay!
+{eject}Out, %sir! Come back with coin!
+{eject}Out! Free show's over!
+
+[ThrowOut:Cloth:Skimpy:Lewd:Dibella]
+{eject}Out! The goddess wants respect, not gaping!
+{eject}Out, until you learn to admire properly!
+{eject}Out!
+
+[ThrowOut:Cloth:Skimpy:Lewd:Bards]
+{eject}Out! Hecklers get thrown out!
+{eject}Out! Show's over!
+{eject}Out, darling!
+
+[ThrowOut:Cloth:Skimpy:Lewd:Noble]
+{eject}Out! Such indiscretion!
+{eject}Out, this instant!
+{eject}Out!
+
+[ThrowOut:Cloth:Skimpy:Lewd:Sly]
+{eject}Out, mark!
+{eject}Out before I lift your purse!
+{eject}Out!
+
+[ThrowOut:Cloth:Breasts:Skimpy:Lewd]
+{eject}Out! My chest's had enough of you!
+{eject}Out, naughty!
+{eject}Out!
+
+[ThrowOut:Cloth:Butt:Skimpy:Lewd]
+{eject}Out! My backside's had enough of you!
+{eject}Out, naughty!
+{eject}Out!
+
+[ThrowOut:Cloth:Crotch:Skimpy:Lewd]
+{eject}Out! You looked too low for too long!
+{eject}Out, naughty!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Lewd]
+Missed! Quick on your feet, for someone so shameless.
+Missed! And I'd have enjoyed it.
+Coward! You stared like a hungry wolf and ran like a rabbit.
+Missed! Own your staring, darling.
+Hold still, naughty!
+
+[Dodged:Cloth:Skimpy:Lewd:Warm]
+Missed! Dodging me, sweet?
+Hold still, love!
+Missed! You'll have to be quicker than that next time. Or slower.
+Coward! Cute, but coward.
+
+[Dodged:Cloth:Skimpy:Lewd:RedLantern]
+Missed! Running from the bill, %sir?
+Quick feet, empty purse.
+Hold still, darling!
+
+[Dodged:Cloth:Skimpy:Lewd:Dibella]
+Missed! The goddess saw that dodge. Coward.
+Hold still, friend!
+Quick, but shameful.
+
+[Dodged:Cloth:Skimpy:Lewd:Bards]
+Missed! Fancy footwork for a heckler.
+Hold still for your cue!
+Coward!
+
+[Dodged:Cloth:Skimpy:Lewd:Noble]
+Missed! How undignified.
+Hold still!
+Coward!
+
+[Dodged:Cloth:Skimpy:Lewd:Sly]
+Missed! Slippery, aren't you?
+Quick. I'll give you that. Coward.
+Hold still!
+
+[Dodged:Cloth:Breasts:Skimpy:Lewd]
+Missed! Stared at my chest and dodged too? Coward!
+Hold still, naughty!
+Quick feet!
+
+[Dodged:Cloth:Breasts:Skimpy:Lewd:Warm]
+Missed, sweet!
+Hold still, love!
+Coward!
+
+[Dodged:Cloth:Butt:Skimpy:Lewd]
+Missed! Stared at my backside and ran! Coward!
+Hold still, naughty!
+Quick!
+
+[Dodged:Cloth:Butt:Skimpy:Lewd:Warm]
+Missed, sweet!
+Hold still!
+Coward!
+
+[Dodged:Cloth:Crotch:Skimpy:Lewd]
+Missed! You looked low and dodged high! Coward!
+Hold still, naughty!
+Quick!
+
+[Dodged:Cloth:Crotch:Skimpy:Lewd:Warm]
+Missed, love!
+Hold still!
+Coward!
+
+[Idle:Lower:1:Cloth:Skimpy:Lewd]
+Enjoying the outfit? It doesn't talk, darling.
+Lost for words? It has that effect.
+Mm, staring and silent. Say something, naughty.
+You'll have to talk eventually, sweet.
+The tease is working, I see. Speak.
+
+[Idle:Lower:1:Cloth:Skimpy:Lewd:Warm]
+Lost for words, sweet? I don't mind. Say something.
+Mm, you like it. Talk to me.
+Staring at me, love? Speak up.
+Cat got your tongue, sweet?
+
+[Idle:Lower:1:Cloth:Skimpy:Lewd:RedLantern]
+Looking is free, darling. Talking too. Try it.
+Shy, %sir? Say something.
+Mm, silent and staring. Speak.
+
+[Idle:Lower:1:Cloth:Skimpy:Lewd:Dibella]
+The goddess's gift leaves you speechless? Speak, friend.
+Admiring quietly? Say something.
+Lost in beauty? Speak.
+
+[Idle:Lower:1:Cloth:Skimpy:Lewd:Bards]
+Speechless at the costume? Speak, darling.
+Silent audience. Say something.
+Lost for words?
+
+[Idle:Lower:1:Cloth:Skimpy:Lewd:Noble]
+Silent, darling? How rude. Speak.
+Do say something.
+Speechless? Hm.
+
+[Idle:Lower:1:Cloth:Skimpy:Lewd:Sly]
+Distracted, sweet? Speak.
+Lost for words? Say something.
+Mm. Talk.
+
+[Idle:Lower:1:Cloth:Breasts:Skimpy:Lewd]
+My chest left you speechless? Say something, darling.
+Mm, staring at my chest. Speak.
+Lost for words?
+
+[Idle:Lower:1:Cloth:Breasts:Skimpy:Lewd:Warm]
+My chest caught you, sweet? Speak.
+Mm, say something, love.
+Lost for words?
+
+[Idle:Lower:1:Cloth:Butt:Skimpy:Lewd]
+My backside left you speechless? Speak, darling.
+Mm, staring low. Say something.
+Lost for words?
+
+[Idle:Lower:1:Cloth:Butt:Skimpy:Lewd:Warm]
+Speechless, sweet? Say something.
+Mm, talk to me, love.
+Cat got your tongue?
+
+[Idle:Lower:1:Cloth:Crotch:Skimpy:Lewd]
+Speechless, naughty? Say something.
+Mm, staring low. Speak.
+Lost for words, darling?
+
+[Idle:Lower:1:Cloth:Crotch:Skimpy:Lewd:Warm]
+Speechless, sweet? Speak.
+Mm, talk to me, love.
+Lost for words?
+
+[Idle:Lower:2:Cloth:Skimpy:Lewd]
+Still staring, darling? I'm up here.
+The outfit's flattered. Now speak.
+Mm, still silent. Eyes up and say something.
+You're really enjoying the view. Talk, naughty.
+Still lost? Speak.
+
+[Idle:Lower:2:Cloth:Skimpy:Lewd:Warm]
+Still staring, sweet? Up here, and talk to me.
+Mm, still quiet, love. Speak.
+I'm flattered. Now say something.
+Eyes up, sweet. I'm waiting.
+
+[Idle:Lower:2:Cloth:Skimpy:Lewd:RedLantern]
+Still looking, %sir? Talk or pay.
+Mm, still quiet. Speak up.
+Eyes up, darling.
+
+[Idle:Lower:2:Cloth:Skimpy:Lewd:Dibella]
+Still admiring? Speak, friend.
+Eyes up and say something.
+Still lost in beauty?
+
+[Idle:Lower:2:Cloth:Skimpy:Lewd:Bards]
+Still staring? The show's up here.
+Speak, darling.
+Still silent?
+
+[Idle:Lower:2:Cloth:Skimpy:Lewd:Noble]
+Still, darling? Eyes up.
+Do speak.
+Hm. Still silent.
+
+[Idle:Lower:2:Cloth:Skimpy:Lewd:Sly]
+Still distracted? Eyes up.
+Speak, sweet.
+Still quiet?
+
+[Idle:Lower:2:Cloth:Breasts:Skimpy:Lewd]
+Still on my chest, darling? I'm up here.
+Mm, still staring. Speak.
+Eyes up and talk.
+
+[Idle:Lower:2:Cloth:Breasts:Skimpy:Lewd:Warm]
+Still on my chest, sweet? Up here.
+Mm. Talk to me, love.
+Eyes up.
+
+[Idle:Lower:2:Cloth:Butt:Skimpy:Lewd]
+Still on my backside, darling? Up here.
+Mm, still staring low. Speak.
+Eyes up and talk.
+
+[Idle:Lower:2:Cloth:Butt:Skimpy:Lewd:Warm]
+Still looking low, sweet? Up here.
+Talk to me, love.
+Eyes up.
+
+[Idle:Lower:2:Cloth:Crotch:Skimpy:Lewd]
+Still down there, naughty? Up here.
+Mm, still staring. Speak.
+Eyes up and talk.
+
+[Idle:Lower:2:Cloth:Crotch:Skimpy:Lewd:Warm]
+Still looking, sweet? Up here.
+Talk to me, love.
+Eyes up.
+
+[Idle:Lower:3:Cloth:Skimpy:Lewd]
+It won't slip, darling, however long you wait. Speak.
+Flattering stare, terrible conversation. Talk.
+Enough admiring. Say something.
+You've had a long look, naughty. Speak.
+My patience is thinner than this outfit. Talk.
+
+[Idle:Lower:3:Cloth:Skimpy:Lewd:Warm]
+Even for you, sweet, enough staring. Speak.
+Mm, I like you, but say something.
+Enough, love. Talk to me.
+My patience is thin, sweet. Speak.
+
+[Idle:Lower:3:Cloth:Skimpy:Lewd:RedLantern]
+Long looks cost, %sir. Speak, or pay.
+Enough free staring, darling. Talk.
+Say something.
+
+[Idle:Lower:3:Cloth:Skimpy:Lewd:Dibella]
+Even the goddess's patience ends. Speak.
+Enough admiring. Talk, friend.
+Say something.
+
+[Idle:Lower:3:Cloth:Skimpy:Lewd:Bards]
+The audience must speak eventually.
+Enough staring, darling. Talk.
+Say something.
+
+[Idle:Lower:3:Cloth:Skimpy:Lewd:Noble]
+Enough, darling. Speak.
+One's patience is thin. Talk.
+Say something.
+
+[Idle:Lower:3:Cloth:Skimpy:Lewd:Sly]
+Enough, sweet. Talk.
+Patience is gone. Speak.
+Say something.
+
+[Idle:Lower:3:Cloth:Breasts:Skimpy:Lewd]
+Nothing's going to slip, darling. Speak.
+Enough staring at my chest. Talk.
+Say something, naughty.
+
+[Idle:Lower:3:Cloth:Breasts:Skimpy:Lewd:Warm]
+Enough, sweet. Speak.
+Talk to me, love.
+Say something.
+
+[Idle:Lower:3:Cloth:Butt:Skimpy:Lewd]
+Enough staring at my backside, darling. Speak.
+Talk, naughty.
+Say something.
+
+[Idle:Lower:3:Cloth:Butt:Skimpy:Lewd:Warm]
+Enough, sweet. Speak.
+Talk to me, love.
+Say something.
+
+[Idle:Lower:3:Cloth:Crotch:Skimpy:Lewd]
+Enough staring down there, darling. Speak.
+Talk, naughty.
+Say something.
+
+[Idle:Lower:3:Cloth:Crotch:Skimpy:Lewd:Warm]
+Enough, sweet. Speak.
+Talk to me, love.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Arch:Innocent]
+Oh! Is it too much? I thought it was only a little daring.
+You noticed? I wasn't sure about this outfit.
+
+[Busted:Cloth:Skimpy:Arch:Innocent]
+Oh! Is it showing too much? Eyes up, please.
+I thought it was only a little daring! Up here, please.
+
+[EyesUp:Cloth:Skimpy:Arch:Innocent]
+Please stop staring. I feel silly in this now.
+Eyes up, please. You're making me blush.
+
+[Again:Cloth:Skimpy:Arch:Innocent]
+Again? Oh dear, maybe I should change. Eyes up, please.
+You looked again. Please don't.
+
+[Slap:Cloth:Skimpy:Arch:Innocent]
+That's for making me feel silly!
+Don't stare like that!
+
+[Punch:Cloth:Skimpy:Arch:Innocent]
+Oh! I didn't mean to hit so hard! But you stared!
+That's for staring!
+
+[Fee:Cloth:Skimpy:Arch:Innocent]
+I'm sorry, but staring costs. Please pay.
+That wasn't nice. You'll have to pay.
+
+[Fine:Cloth:Skimpy:Arch:Innocent]
+Guards! Please! This one won't stop staring!
+Guards! Help!
+
+[Dismiss:Cloth:Skimpy:Arch:Innocent]
+I don't want to talk any more. Not with that stare.
+Please, let's stop talking.
+
+[ThrowOut:Cloth:Skimpy:Arch:Innocent]
+{eject}Please go! You're making me so uncomfortable!
+{eject}Out, please! Now!
+
+[Dodged:Cloth:Skimpy:Arch:Innocent]
+You dodged? That's not fair! You stared!
+Hold still! You deserved that!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Innocent]
+You're quiet. Is it the outfit? Say something, please.
+Um, I'm up here. Say something?
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Innocent]
+Still staring? Please say something.
+I'm getting nervous. Eyes up, please.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Innocent]
+Please, say something. I feel silly.
+You're making me uneasy. Speak, please.
+
+[Tolerated:Cloth:Skimpy:Arch:Everyman]
+Bit daring, I know. No harm in noticing.
+Aye, it shows a little. That's the fashion.
+
+[Busted:Cloth:Skimpy:Arch:Everyman]
+Bit daring, sure. Doesn't mean you can gawk. Up here.
+Caught you, friend. Eyes up.
+
+[EyesUp:Cloth:Skimpy:Arch:Everyman]
+Right, that's enough. Eyes up, friend.
+Plenty of staring. Up here.
+
+[Again:Cloth:Skimpy:Arch:Everyman]
+Again, friend? Eyes up.
+Back at it? Up here.
+
+[Slap:Cloth:Skimpy:Arch:Everyman]
+That's for gawking, friend!
+Mind your eyes!
+
+[Punch:Cloth:Skimpy:Arch:Everyman]
+That's what gawking gets you!
+Stare at this!
+
+[Fee:Cloth:Skimpy:Arch:Everyman]
+Gawking costs, friend. Pay up.
+That'll cost you.
+
+[Fine:Cloth:Skimpy:Arch:Everyman]
+Guards! This one won't stop gawking!
+Guards! Fine this lout!
+
+[Dismiss:Cloth:Skimpy:Arch:Everyman]
+That's enough, friend. We're done.
+Can't talk with you staring. We're done.
+
+[ThrowOut:Cloth:Skimpy:Arch:Everyman]
+{eject}Out, friend! Go gawk elsewhere!
+{eject}Out you go!
+
+[Dodged:Cloth:Skimpy:Arch:Everyman]
+Ducked? Coward. You earned that one.
+Hold still, friend!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Everyman]
+You going to say anything, friend?
+Bit quiet. Eyes up and talk.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Everyman]
+Still staring, friend? I'm up here.
+Say something, will you?
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Everyman]
+Come on, friend. Enough. Talk.
+Say something or don't, but stop staring.
+
+[Tolerated:Cloth:Skimpy:Arch:Hero]
+A bold cut for a bold soul. A glance I'll allow.
+I wear what I like. You may notice.
+
+[Busted:Cloth:Skimpy:Arch:Hero]
+Daring dress is no excuse for a coward's stare. Eyes up.
+Face me, not my clothes.
+
+[EyesUp:Cloth:Skimpy:Arch:Hero]
+Enough. Look me in the eye like someone with honour.
+Eyes up. I won't ask again.
+
+[Again:Cloth:Skimpy:Arch:Hero]
+Again? Show some honour. Eyes up.
+You'd stare twice? Up here.
+
+[Slap:Cloth:Skimpy:Arch:Hero]
+That's what dishonour earns!
+Stare at that!
+
+[Punch:Cloth:Skimpy:Arch:Hero]
+Face me properly next time!
+Honour your eyes, or meet my fist!
+
+[Fee:Cloth:Skimpy:Arch:Hero]
+Dishonourable stares cost. Pay.
+You'll pay for that.
+
+[Fine:Cloth:Skimpy:Arch:Hero]
+Guards! This one lacks all honour!
+Guards! Fine this coward!
+
+[Dismiss:Cloth:Skimpy:Arch:Hero]
+I've no words for one with no honour. We're done.
+This talk is over.
+
+[ThrowOut:Cloth:Skimpy:Arch:Hero]
+{eject}Out, and learn some honour!
+{eject}Out! Now!
+
+[Dodged:Cloth:Skimpy:Arch:Hero]
+You dodge? Take your due like a warrior!
+Coward! Stand and face it!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Hero]
+Speak plainly, and look me in the eye.
+Say your piece. Eyes up.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Hero]
+I'm waiting. Eyes on mine.
+Courage. Speak.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Hero]
+Enough staring. Speak like you mean it.
+Find your tongue. Now.
+
+[Tolerated:Cloth:Skimpy:Arch:Outlaw]
+Ha. Like it? Good. I wear it to annoy people.
+Daring, eh? That's the idea.
+
+[Busted:Cloth:Skimpy:Arch:Outlaw]
+Ha. Caught you. Eyes up, or I'll make you.
+Staring's free. My patience isn't. Up here.
+
+[EyesUp:Cloth:Skimpy:Arch:Outlaw]
+Enough gawking. Eyes up before I lose it.
+Up here, or else.
+
+[Again:Cloth:Skimpy:Arch:Outlaw]
+Again? Bold. Eyes up.
+You've got nerve. Up here.
+
+[Slap:Cloth:Skimpy:Arch:Outlaw]
+Ha! Bet you didn't see that coming!
+That's for gawking!
+
+[Punch:Cloth:Skimpy:Arch:Outlaw]
+Stare at this!
+Got you!
+
+[Fee:Cloth:Skimpy:Arch:Outlaw]
+Gawkers pay. Hand it over.
+That'll cost you. Now.
+
+[Fine:Cloth:Skimpy:Arch:Outlaw]
+Guards! Ha, never thought I'd say that. This one's gawking!
+Guards! Get this one!
+
+[Dismiss:Cloth:Skimpy:Arch:Outlaw]
+You're boring me. Done.
+Enough. I'm done talking to you.
+
+[ThrowOut:Cloth:Skimpy:Arch:Outlaw]
+{eject}Out, gawker!
+{eject}Out before I make you!
+
+[Dodged:Cloth:Skimpy:Arch:Outlaw]
+Quick, aren't you? Coward.
+Ha! Dodge again, I dare you.
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Outlaw]
+Say something. Staring's dull.
+Cat got your tongue? Eyes up.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Outlaw]
+Still staring? Ha. Say something.
+You're dull. Speak.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Outlaw]
+I'm bored. Talk, or stop gawking.
+Enough. Speak.
+
+[Tolerated:Cloth:Skimpy:Arch:Explorer]
+Picked this up on the road. Daring, isn't it?
+Every land has its fashions. This one turns heads.
+
+[Busted:Cloth:Skimpy:Arch:Explorer]
+Foreign fashion, not a free show. Eyes up.
+I've seen less staring in a bazaar. Up here.
+
+[EyesUp:Cloth:Skimpy:Arch:Explorer]
+Enough sightseeing. Eyes up.
+You've studied it enough. Up here.
+
+[Again:Cloth:Skimpy:Arch:Explorer]
+Back for another look at the scenery? Eyes up.
+Again? Up here.
+
+[Slap:Cloth:Skimpy:Arch:Explorer]
+That's for treating me like a landmark!
+Mind your eyes, traveller!
+
+[Punch:Cloth:Skimpy:Arch:Explorer]
+Stare at this instead!
+That's for gawking!
+
+[Fee:Cloth:Skimpy:Arch:Explorer]
+Sightseeing costs here. Pay up.
+That'll cost you.
+
+[Fine:Cloth:Skimpy:Arch:Explorer]
+Guards! This one won't stop staring!
+Guards!
+
+[Dismiss:Cloth:Skimpy:Arch:Explorer]
+I've better roads to walk than this talk. We're done.
+Enough. We're finished.
+
+[ThrowOut:Cloth:Skimpy:Arch:Explorer]
+{eject}Out! Go sightsee elsewhere!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Arch:Explorer]
+Quick feet. Coward.
+Hold still!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Explorer]
+Lost for words? Eyes up and talk.
+Say something, traveller.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Explorer]
+Still staring? Say something.
+Eyes up. I'm waiting.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Explorer]
+Enough staring. Speak.
+Say something already.
+
+[Tolerated:Cloth:Skimpy:Arch:Creator]
+Like the cut? I designed it myself.
+It's meant to be noticed. Thank you for noticing.
+
+[Busted:Cloth:Skimpy:Arch:Creator]
+Admire the design, not the skin. Eyes up.
+I made this. Your stare ruins it. Up here.
+
+[EyesUp:Cloth:Skimpy:Arch:Creator]
+Enough. You're studying the wrong part. Eyes up.
+That's enough of the design. Up here.
+
+[Again:Cloth:Skimpy:Arch:Creator]
+Again? It's the same outfit. Eyes up.
+Back to my work? Up here.
+
+[Slap:Cloth:Skimpy:Arch:Creator]
+That's for ruining a good design!
+Look at the work, not the skin!
+
+[Punch:Cloth:Skimpy:Arch:Creator]
+That's for spoiling my work!
+Stare at that!
+
+[Fee:Cloth:Skimpy:Arch:Creator]
+Staring at my work costs. Pay up.
+That'll cost you.
+
+[Fine:Cloth:Skimpy:Arch:Creator]
+Guards! This one stares like a lout!
+Guards!
+
+[Dismiss:Cloth:Skimpy:Arch:Creator]
+You've no eye for craft. We're done.
+Enough.
+
+[ThrowOut:Cloth:Skimpy:Arch:Creator]
+{eject}Out! Go stare at something else!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Arch:Creator]
+Dodged! Coward.
+Hold still!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Creator]
+Speechless? It's a good design. Now speak.
+Say something.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Creator]
+Still staring? Say something.
+Eyes up.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Creator]
+Enough staring. Talk.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Arch:Ruler]
+This outfit was chosen with care. A glance is permitted.
+You may notice. You may not dwell.
+
+[Busted:Cloth:Skimpy:Arch:Ruler]
+This outfit was chosen with care. Your stare was not. Look at me.
+Eyes up. That is not a request.
+
+[EyesUp:Cloth:Skimpy:Arch:Ruler]
+Enough. Eyes up. Now.
+I will not repeat myself. Up here.
+
+[Again:Cloth:Skimpy:Arch:Ruler]
+Again? You test my patience. Eyes up.
+Twice. Up here.
+
+[Slap:Cloth:Skimpy:Arch:Ruler]
+That is for your insolence!
+Know your place!
+
+[Punch:Cloth:Skimpy:Arch:Ruler]
+That is what insolence earns!
+Learn your place!
+
+[Fee:Cloth:Skimpy:Arch:Ruler]
+Insolence has a price. Pay it.
+You will pay.
+
+[Fine:Cloth:Skimpy:Arch:Ruler]
+Guards! Fine this insolent one!
+Guards! At once!
+
+[Dismiss:Cloth:Skimpy:Arch:Ruler]
+This audience is over.
+I have nothing more to say to you.
+
+[ThrowOut:Cloth:Skimpy:Arch:Ruler]
+{eject}Out! You are not welcome here!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Arch:Ruler]
+You dodge? Insolent.
+Stand still!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Ruler]
+Speak. My face is up here.
+You may begin. Eyes up.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Ruler]
+I am waiting. Eyes up.
+Speak.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Ruler]
+My patience is spent. Speak.
+Speak, or stop wasting my time.
+
+[Tolerated:Cloth:Skimpy:Arch:Magician]
+Curious, how a little cloth moves the eye.
+A small illusion of skin. It works, I see.
+
+[Busted:Cloth:Skimpy:Arch:Magician]
+A little magic in the cut, is all. Eyes up.
+The trick works on everyone. Up here.
+
+[EyesUp:Cloth:Skimpy:Arch:Magician]
+The spell's worn off. Eyes up.
+Enough. Up here.
+
+[Again:Cloth:Skimpy:Arch:Magician]
+Again? Fascinating. Eyes up.
+You're predictable. Up here.
+
+[Slap:Cloth:Skimpy:Arch:Magician]
+That's a cure for staring!
+Snap out of it!
+
+[Punch:Cloth:Skimpy:Arch:Magician]
+That should break the spell!
+Wake up!
+
+[Fee:Cloth:Skimpy:Arch:Magician]
+The illusion costs. Pay.
+That'll cost you.
+
+[Fine:Cloth:Skimpy:Arch:Magician]
+Guards! This one is bewitched. Fine them!
+Guards!
+
+[Dismiss:Cloth:Skimpy:Arch:Magician]
+You're too distracted to be interesting. We're done.
+Enough.
+
+[ThrowOut:Cloth:Skimpy:Arch:Magician]
+{eject}Out! Go stare at a mirror!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Arch:Magician]
+You dodged. Interesting. Cowardly.
+Hold still!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Magician]
+Bewitched? Speak.
+Lost for words? Curious.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Magician]
+Still under the spell? Eyes up.
+Say something.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Magician]
+The spell ends now. Speak.
+Enough. Talk.
+
+[Tolerated:Cloth:Skimpy:Arch:Lover]
+You like it? I hoped someone would.
+It's meant to be admired. Thank you.
+
+[Busted:Cloth:Skimpy:Arch:Lover]
+Sweet of you to notice. Still, eyes up.
+Flattered. Now look at my face.
+
+[EyesUp:Cloth:Skimpy:Arch:Lover]
+Enough, now. Eyes up, please.
+Even flattery has an end. Up here.
+
+[Again:Cloth:Skimpy:Arch:Lover]
+Again? Flattering. Eyes up, though.
+You keep looking. Up here.
+
+[Slap:Cloth:Skimpy:Arch:Lover]
+That's for staring too long!
+Not like that!
+
+[Punch:Cloth:Skimpy:Arch:Lover]
+Not like that!
+That's for being crude!
+
+[Fee:Cloth:Skimpy:Arch:Lover]
+Admiring costs a little. Pay up.
+That'll cost you.
+
+[Fine:Cloth:Skimpy:Arch:Lover]
+Guards! This one is crude!
+Guards!
+
+[Dismiss:Cloth:Skimpy:Arch:Lover]
+You don't know how to admire. We're done.
+Enough.
+
+[ThrowOut:Cloth:Skimpy:Arch:Lover]
+{eject}Out! Learn how to treat someone!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Arch:Lover]
+You dodged? How unromantic. Coward.
+Hold still!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Lover]
+Lost for words? Say something sweet.
+Speak to me.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Lover]
+Still staring? Talk to me.
+Eyes up, and speak.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Lover]
+Enough staring. Say something.
+Speak, please.
+
+[Tolerated:Cloth:Skimpy:Arch:Caregiver]
+It's a little daring, isn't it? I'll forgive a glance.
+Oh, you noticed. It's fine.
+
+[Busted:Cloth:Skimpy:Arch:Caregiver]
+I'll forgive a glance, but not a stare. Eyes up, dear.
+Up here, please. Kindly.
+
+[EyesUp:Cloth:Skimpy:Arch:Caregiver]
+That's enough, dear. Eyes up.
+Please, look at my face.
+
+[Again:Cloth:Skimpy:Arch:Caregiver]
+Again, dear? Eyes up.
+Please, not again.
+
+[Slap:Cloth:Skimpy:Arch:Caregiver]
+That's for being rude, dear!
+Manners!
+
+[Punch:Cloth:Skimpy:Arch:Caregiver]
+That's for being rude!
+Manners!
+
+[Fee:Cloth:Skimpy:Arch:Caregiver]
+I'm sorry, dear, but that costs.
+Pay, please.
+
+[Fine:Cloth:Skimpy:Arch:Caregiver]
+Guards! This one won't stop!
+Guards, please!
+
+[Dismiss:Cloth:Skimpy:Arch:Caregiver]
+I think we're done, dear.
+Let's stop here.
+
+[ThrowOut:Cloth:Skimpy:Arch:Caregiver]
+{eject}Out, please! Now!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Arch:Caregiver]
+You dodged, dear? Own it.
+Hold still!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Caregiver]
+Is something wrong, dear? Speak.
+Say something, dear.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Caregiver]
+Still staring, dear? Eyes up.
+I'm waiting, dear.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Caregiver]
+Please, dear. Speak.
+Enough staring, dear.
+
+[Tolerated:Cloth:Skimpy:Arch:Jester]
+Ha! Like the costume?
+It's a bit cheeky, isn't it? Ha!
+
+[Busted:Cloth:Skimpy:Arch:Jester]
+Ha! The little bit showing is the joke, and you're the punchline. Eyes up.
+Caught you! Up here, clown.
+
+[EyesUp:Cloth:Skimpy:Arch:Jester]
+Show's over. Eyes up.
+Enough of the cheeky bit. Up here.
+
+[Again:Cloth:Skimpy:Arch:Jester]
+Back for the second act? Eyes up.
+Encore? No. Up here.
+
+[Slap:Cloth:Skimpy:Arch:Jester]
+Ha! There's your punchline!
+Slapstick!
+
+[Punch:Cloth:Skimpy:Arch:Jester]
+Ha! Didn't see that coming!
+Punchline!
+
+[Fee:Cloth:Skimpy:Arch:Jester]
+Staring's a paid show. Coin!
+Pay the jester!
+
+[Fine:Cloth:Skimpy:Arch:Jester]
+Guards! A heckler!
+Guards! Ha!
+
+[Dismiss:Cloth:Skimpy:Arch:Jester]
+The act's over. We're done.
+That's all, folks.
+
+[ThrowOut:Cloth:Skimpy:Arch:Jester]
+{eject}Out! Show's over!
+{eject}Out, heckler!
+
+[Dodged:Cloth:Skimpy:Arch:Jester]
+Ha! Nice dodge, coward!
+Hold still for the joke!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Jester]
+Speechless? Ha. Say something.
+Lost for words? Eyes up.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Jester]
+Still staring? Ha. Say something.
+Up here, clown.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Jester]
+Enough staring. Speak.
+Say something already.
+
+[Tolerated:Cloth:Skimpy:Arch:Sage]
+A curious thing, how a little skin draws the eye.
+It's a daring cut. I'm aware.
+
+[Busted:Cloth:Skimpy:Arch:Sage]
+Observation is fine. Staring is not. Eyes up.
+Look at my face, please.
+
+[EyesUp:Cloth:Skimpy:Arch:Sage]
+You've observed enough. Eyes up.
+Enough study. Up here.
+
+[Again:Cloth:Skimpy:Arch:Sage]
+Again? Learn the lesson. Eyes up.
+Twice. Up here.
+
+[Slap:Cloth:Skimpy:Arch:Sage]
+A lesson in manners!
+Learn!
+
+[Punch:Cloth:Skimpy:Arch:Sage]
+A firmer lesson!
+Learn!
+
+[Fee:Cloth:Skimpy:Arch:Sage]
+Lessons cost. Pay.
+Pay for your folly.
+
+[Fine:Cloth:Skimpy:Arch:Sage]
+Guards! This one won't learn!
+Guards!
+
+[Dismiss:Cloth:Skimpy:Arch:Sage]
+You've nothing to say worth hearing. We're done.
+Enough.
+
+[ThrowOut:Cloth:Skimpy:Arch:Sage]
+{eject}Out! Reflect elsewhere!
+{eject}Out!
+
+[Dodged:Cloth:Skimpy:Arch:Sage]
+You dodged the lesson. Coward.
+Hold still!
+
+[Idle:Lower:1:Cloth:Skimpy:Arch:Sage]
+Silence and staring. Speak.
+Say something.
+
+[Idle:Lower:2:Cloth:Skimpy:Arch:Sage]
+Still observing? Eyes up.
+Speak.
+
+[Idle:Lower:3:Cloth:Skimpy:Arch:Sage]
+Enough. Speak.
+Talk, or leave the staring.
+
+[Tolerated:Cloth:Skimpy:Akatosh]
+Time passes, fashions change. This one draws the eye.
+A glance is forgiven. Akatosh is patient.
+
+[Busted:Cloth:Skimpy:Akatosh]
+Akatosh grants time, not to waste on staring. Eyes up.
+Your time is better spent looking at my face.
+
+[EyesUp:Cloth:Skimpy:Akatosh]
+Enough time wasted. Eyes up.
+The hour for staring has passed. Up here.
+
+[Again:Cloth:Skimpy:Akatosh]
+Again? Time does not excuse you. Eyes up.
+Once more, and my patience ends.
+
+[Idle:Lower:1:Cloth:Skimpy:Akatosh]
+Time passes. Speak.
+Say something. Time is precious.
+
+[Tolerated:Cloth:Skimpy:Arkay]
+Life is short. A daring cut is a small joy.
+A glance, I'll forgive.
+
+[Busted:Cloth:Skimpy:Arkay]
+Life's too short for staring. Eyes up.
+Arkay teaches respect. Up here.
+
+[EyesUp:Cloth:Skimpy:Arkay]
+Enough. Show some respect. Eyes up.
+Up here, in Arkay's name.
+
+[Again:Cloth:Skimpy:Arkay]
+Again? Life is too short for this. Eyes up.
+Twice. Respect, please.
+
+[Idle:Lower:1:Cloth:Skimpy:Arkay]
+Life is short. Speak.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Dibella]
+Dibella blesses a little beauty shown.
+Beauty is meant to be seen. A glance is fine.
+
+[Busted:Cloth:Skimpy:Dibella]
+Admire beauty with respect. Eyes up.
+Dibella asks for admiration, not gawking. Up here.
+
+[EyesUp:Cloth:Skimpy:Dibella]
+Enough. The goddess asks for grace. Eyes up.
+Beauty deserves better than a stare. Up here.
+
+[Again:Cloth:Skimpy:Dibella]
+Again? Grace, friend. Eyes up.
+Admire with grace. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Dibella]
+Beauty leaves you speechless? Speak.
+Say something, friend.
+
+[Tolerated:Cloth:Skimpy:Julianos]
+A daring choice, logically made. A glance is reasonable.
+You noticed. That is only reasonable.
+
+[Busted:Cloth:Skimpy:Julianos]
+Reason says eyes go up here.
+Staring is illogical. Eyes up.
+
+[EyesUp:Cloth:Skimpy:Julianos]
+Enough. Reason demands eyes up.
+Up here. That is the sensible place.
+
+[Again:Cloth:Skimpy:Julianos]
+Again? Have you learned nothing? Eyes up.
+Repeating an error. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Julianos]
+Silence is unreasonable. Speak.
+Say something sensible.
+
+[Tolerated:Cloth:Skimpy:Kynareth]
+Free as the wind, I dress as I like.
+A glance is natural. I'll allow it.
+
+[Busted:Cloth:Skimpy:Kynareth]
+The wind is free. Your stare is not welcome. Eyes up.
+Up here, please.
+
+[EyesUp:Cloth:Skimpy:Kynareth]
+Enough. Eyes up.
+Look at the sky, or at least my face.
+
+[Again:Cloth:Skimpy:Kynareth]
+Again? Like a gust that won't stop. Eyes up.
+Back to staring? Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Kynareth]
+Speak freely. Eyes up.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Mara]
+A little daring. Mara forgives a glance.
+You noticed. It's fine.
+
+[Busted:Cloth:Skimpy:Mara]
+Mara teaches kindness. Staring isn't kind. Eyes up.
+Up here, gently.
+
+[EyesUp:Cloth:Skimpy:Mara]
+Enough, please. Eyes up.
+Be kind, and look at my face.
+
+[Again:Cloth:Skimpy:Mara]
+Again? Please, be kind. Eyes up.
+Gently, up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Mara]
+Speak kindly. Eyes up.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Stendarr]
+A glance is forgiven. Mercy, after all.
+I'll be merciful about that look.
+
+[Busted:Cloth:Skimpy:Stendarr]
+Mercy has its limits. Eyes up.
+Up here. Stendarr asks for decency.
+
+[EyesUp:Cloth:Skimpy:Stendarr]
+Enough. Decency, please. Eyes up.
+Up here.
+
+[Again:Cloth:Skimpy:Stendarr]
+Again? My mercy runs thin. Eyes up.
+My mercy has an end. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Stendarr]
+Speak. Decently.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Zenithar]
+A good cut is worth wearing. A glance is fair.
+Quality catches the eye. Fair enough.
+
+[Busted:Cloth:Skimpy:Zenithar]
+Fair is fair. Eyes up.
+That's no fair trade. Up here.
+
+[EyesUp:Cloth:Skimpy:Zenithar]
+Enough. Eyes up, fairly.
+Up here. That's the honest place to look.
+
+[Again:Cloth:Skimpy:Zenithar]
+Again? That's not a fair bargain. Eyes up.
+You keep taking without paying. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Zenithar]
+Speak your business.
+Say something worth hearing.
+
+[Tolerated:Cloth:Skimpy:FightersGuild]
+Bold outfit. I can still swing a blade in it.
+Notice all you like. I can handle myself.
+
+[Busted:Cloth:Skimpy:FightersGuild]
+Eyes up, or I'll put them up.
+Caught you. Up here, before I get rough.
+
+[EyesUp:Cloth:Skimpy:FightersGuild]
+Enough. Eyes up.
+Up here. Last warning.
+
+[Again:Cloth:Skimpy:FightersGuild]
+Again? Eyes up, or I'll help them up.
+Twice. Last warning.
+
+[Idle:Lower:1:Cloth:Skimpy:FightersGuild]
+Speak, or step aside.
+Say something.
+
+[Tolerated:Cloth:Skimpy:MagesGuild]
+A curious effect, a little skin. I'll note it.
+You noticed. Predictable.
+
+[Busted:Cloth:Skimpy:MagesGuild]
+A predictable reaction. Eyes up.
+Up here, please. My face is more interesting.
+
+[EyesUp:Cloth:Skimpy:MagesGuild]
+Enough data. Eyes up.
+Up here.
+
+[Again:Cloth:Skimpy:MagesGuild]
+Again? Predictable, again. Eyes up.
+The same result twice. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:MagesGuild]
+Speak. Silence is tedious.
+Say something.
+
+[Tolerated:Cloth:Skimpy:HolyOrder]
+A daring choice. A glance is forgiven.
+Even the faithful dress boldly sometimes.
+
+[Busted:Cloth:Skimpy:HolyOrder]
+Eyes up, in the gods' sight.
+The gods see your stare. Up here.
+
+[EyesUp:Cloth:Skimpy:HolyOrder]
+Enough. The gods are watching. Eyes up.
+Up here.
+
+[Again:Cloth:Skimpy:HolyOrder]
+Again? Repent, and look up.
+Twice. The gods count too.
+
+[Idle:Lower:1:Cloth:Skimpy:HolyOrder]
+Speak, with respect.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Temple]
+A little daring, even for a temple. A glance is forgiven.
+You noticed. The gods forgive a glance.
+
+[Busted:Cloth:Skimpy:Temple]
+Eyes up, in a house of the gods.
+Up here. Show some respect.
+
+[EyesUp:Cloth:Skimpy:Temple]
+Enough. Respect, please. Eyes up.
+Up here.
+
+[Again:Cloth:Skimpy:Temple]
+Again? This is a holy place. Eyes up.
+Twice. Respect, please.
+
+[Idle:Lower:1:Cloth:Skimpy:Temple]
+Speak your need.
+Say something.
+
+[Tolerated:Cloth:Skimpy:KnightlyOrder]
+A bold choice. A glance is permitted.
+I dress as I please. You may notice.
+
+[Busted:Cloth:Skimpy:KnightlyOrder]
+Eyes up. Show some chivalry.
+Unchivalrous. Up here.
+
+[EyesUp:Cloth:Skimpy:KnightlyOrder]
+Enough. Eyes up, as befits courtesy.
+Up here.
+
+[Again:Cloth:Skimpy:KnightlyOrder]
+Again? Have you no courtesy at all? Eyes up.
+Twice. Unbecoming.
+
+[Idle:Lower:1:Cloth:Skimpy:KnightlyOrder]
+Speak, with courtesy.
+Say something.
+
+[Tolerated:Cloth:Skimpy:DarkBrotherHood]
+A little skin is a useful distraction. You noticed.
+Mm. Noted.
+
+[Busted:Cloth:Skimpy:DarkBrotherHood]
+Eyes up. It's safer.
+Staring at me is a dangerous habit. Up here.
+
+[EyesUp:Cloth:Skimpy:DarkBrotherHood]
+Enough. Eyes up.
+Up here. I won't say it again.
+
+[Again:Cloth:Skimpy:DarkBrotherHood]
+Again? Some habits end badly. Eyes up.
+Twice now. I remember faces. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:DarkBrotherHood]
+Speak. Quietly.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Necromancers]
+Flesh is temporary. Enjoy the glance.
+You noticed. How lively.
+
+[Busted:Cloth:Skimpy:Necromancers]
+Flesh is fleeting. My patience too. Eyes up.
+Up here.
+
+[EyesUp:Cloth:Skimpy:Necromancers]
+Enough gawking at the living. Eyes up.
+Your stare is wasted on flesh. Up here.
+
+[Again:Cloth:Skimpy:Necromancers]
+Again? Flesh fascinates you too much. Eyes up.
+You keep coming back to the meat of it. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Necromancers]
+Speak, while you still can.
+The dead are better talkers. Say something.
+
+[Tolerated:Cloth:Skimpy:Bards]
+Every performer needs a costume. You noticed mine.
+A daring costume for a daring tune.
+
+[Busted:Cloth:Skimpy:Bards]
+The costume's for the stage, not for staring. Eyes up.
+Up here, where the singing happens.
+
+[EyesUp:Cloth:Skimpy:Bards]
+Enough. The show's up here.
+Eyes up.
+
+[Again:Cloth:Skimpy:Bards]
+Again? The encore's up here.
+Back for another look? Eyes up.
+
+[Idle:Lower:1:Cloth:Skimpy:Bards]
+Speak, or hum something.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Witches]
+A little skin pleases the old powers.
+Mm. You noticed.
+
+[Busted:Cloth:Skimpy:Witches]
+Eyes up, or I'll curse them up.
+Up here.
+
+[EyesUp:Cloth:Skimpy:Witches]
+Enough, or your eyes might stay stuck that way. Up here.
+My patience brews thin. Eyes up.
+
+[Again:Cloth:Skimpy:Witches]
+Again? The coven would laugh at you. Eyes up.
+Back for more? Careful what you wish for. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Witches]
+Cat got your tongue? I could fetch it back. Speak.
+Say something, before I make you croak.
+
+[Tolerated:Cloth:Skimpy:Age:Young]
+It's the fashion now. You noticed.
+Daring, right? Everyone's wearing it.
+
+[Busted:Cloth:Skimpy:Age:Young]
+Ugh, eyes up.
+Seriously? Up here.
+
+[EyesUp:Cloth:Skimpy:Age:Young]
+Enough. Eyes up.
+Stop it. Up here.
+
+[Again:Cloth:Skimpy:Age:Young]
+Again? Ugh, so weird. Eyes up.
+Seriously, stop. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Age:Young]
+Um, say something?
+Are you going to talk?
+
+[Tolerated:Cloth:Skimpy:Age:Mature]
+A little daring at my age? Why not.
+You noticed. I'm flattered, a little.
+
+[Busted:Cloth:Skimpy:Age:Mature]
+Eyes up. I'm past being stared at like that.
+Up here, please.
+
+[EyesUp:Cloth:Skimpy:Age:Mature]
+I've seen enough of that look over the years. Eyes up.
+Enough, now. I'm too old for staring contests.
+
+[Again:Cloth:Skimpy:Age:Mature]
+Again? You'd think you'd learn. Eyes up.
+Back to it? I've no patience for that at my age.
+
+[Idle:Lower:1:Cloth:Skimpy:Age:Mature]
+I haven't got all day. Speak.
+Say something, would you?
+
+[Tolerated:Cloth:Skimpy:Age:Elderly]
+Still daring at my age. You noticed.
+Ha. You noticed. I'm flattered.
+
+[Busted:Cloth:Skimpy:Age:Elderly]
+At my age? Eyes up, you rascal.
+Up here, young one.
+
+[EyesUp:Cloth:Skimpy:Age:Elderly]
+Enough, rascal. Eyes up.
+Up here.
+
+[Again:Cloth:Skimpy:Age:Elderly]
+Again, rascal? Eyes up.
+You'll do my old heart in. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Age:Elderly]
+Speak up. My ears aren't what they were.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Tone:Polite]
+You noticed, politely. That's fine.
+A polite glance. I'll allow it.
+
+[Busted:Cloth:Skimpy:Tone:Polite]
+Polite words, impolite eyes. Up here.
+Your manners stop at your eyes. Eyes up.
+
+[EyesUp:Cloth:Skimpy:Tone:Polite]
+Polite tongue, wandering eyes. Enough. Up here.
+Your manners, please. Eyes up.
+
+[Again:Cloth:Skimpy:Tone:Polite]
+Again, despite your manners? Eyes up.
+Polite, and still staring. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Tone:Polite]
+You're polite. Your eyes aren't. Speak.
+Say something, politely.
+
+[Tolerated:Cloth:Skimpy:Tone:Normal]
+You noticed. Fine.
+It's daring. A glance is fine.
+
+[Busted:Cloth:Skimpy:Tone:Normal]
+Caught you. Eyes up.
+That's a stare, not a glance. Up here.
+
+[EyesUp:Cloth:Skimpy:Tone:Normal]
+That's enough looking. Eyes up.
+Plenty. My face, please.
+
+[Again:Cloth:Skimpy:Tone:Normal]
+Back to staring again? Eyes up.
+You looked again. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Tone:Normal]
+Well? Say something.
+Are you going to talk?
+
+[Tolerated:Cloth:Skimpy:Tone:Blunt]
+Blunt, aren't you? Still, a glance is fine.
+You noticed. Rudely, but fine.
+
+[Busted:Cloth:Skimpy:Tone:Blunt]
+You'd stare and be rude about it? Eyes up.
+Rude mouth, rude eyes. Up here.
+
+[EyesUp:Cloth:Skimpy:Tone:Blunt]
+Enough rudeness. Eyes up.
+Up here, rude one.
+
+[Again:Cloth:Skimpy:Tone:Blunt]
+Again, and rudely? Eyes up.
+Twice. Rude. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Tone:Blunt]
+Speak, if you can be civil.
+Say something. Civil, ideally.
+
+[Tolerated:Cloth:Skimpy:RedLantern]
+Like the outfit? It's working, then.
+You noticed. Good.
+
+[Busted:Cloth:Skimpy:RedLantern]
+A peek's free, love. A stare isn't. Eyes up.
+Up here, darling.
+
+[EyesUp:Cloth:Skimpy:RedLantern]
+Enough free looking, love. Eyes up.
+That's plenty, darling. Up here.
+
+[Again:Cloth:Skimpy:RedLantern]
+Again, love? You'll owe me soon. Eyes up.
+Back for another peek? Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:RedLantern]
+Say something, love.
+Speak, darling.
+
+[Tolerated:Cloth:Skimpy:Sly]
+A little distraction. Works every time.
+You noticed. Good.
+
+[Busted:Cloth:Skimpy:Sly]
+Eyes up, before you lose your purse.
+Up here, sweet.
+
+[EyesUp:Cloth:Skimpy:Sly]
+Enough. A long stare is how marks get made. Eyes up.
+Up here, before someone lightens your purse.
+
+[Again:Cloth:Skimpy:Sly]
+Again? You'd make an easy mark. Eyes up.
+Back to staring? Careful, sweet.
+
+[Idle:Lower:1:Cloth:Skimpy:Sly]
+Say something, sweet.
+Speak, before I get bored.
+
+[Tolerated:Cloth:Skimpy:Noble]
+The fashion at court is daring this season.
+You noticed. How common of you. Still, fine.
+
+[Busted:Cloth:Skimpy:Noble]
+Daring cuts are the fashion at court. Staring is not.
+Eyes up, darling.
+
+[EyesUp:Cloth:Skimpy:Noble]
+Enough, darling. Eyes up.
+That will do. Up here.
+
+[Again:Cloth:Skimpy:Noble]
+Again, darling? How common. Eyes up.
+Twice. One notices.
+
+[Idle:Lower:1:Cloth:Skimpy:Noble]
+Do speak, darling.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Social:Commoners]
+Bit daring for these parts. You noticed.
+Aye, it shows a bit. That's fine.
+
+[Busted:Cloth:Skimpy:Social:Commoners]
+Eyes up, you.
+Oi. Up here.
+
+[EyesUp:Cloth:Skimpy:Social:Commoners]
+That's plenty, you. Eyes up.
+Enough of that. Up here.
+
+[Again:Cloth:Skimpy:Social:Commoners]
+Again? Oi. Eyes up.
+You looked again. Up here, you.
+
+[Idle:Lower:1:Cloth:Skimpy:Social:Commoners]
+Say something, will you?
+Speak up, you.
+
+[Tolerated:Cloth:Skimpy:Social:Merchants]
+Good cloth, good cut. It catches the eye.
+You noticed. Good for business.
+
+[Busted:Cloth:Skimpy:Social:Merchants]
+Staring isn't buying. Eyes up.
+Up here, customer.
+
+[EyesUp:Cloth:Skimpy:Social:Merchants]
+Enough browsing. Eyes up.
+Up here.
+
+[Again:Cloth:Skimpy:Social:Merchants]
+Again? Still not buying anything? Eyes up.
+Window shopping twice. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Social:Merchants]
+Speak your business.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Social:Scholars]
+A daring cut. Noted.
+You noticed. Predictably.
+
+[Busted:Cloth:Skimpy:Social:Scholars]
+Eyes up. My face holds the conversation.
+Up here, please.
+
+[EyesUp:Cloth:Skimpy:Social:Scholars]
+Enough observation. Eyes up.
+Up here.
+
+[Again:Cloth:Skimpy:Social:Scholars]
+Again? Repetition teaches nothing here. Eyes up.
+A repeated error. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Social:Scholars]
+Silence is no argument. Speak.
+Say something worth noting.
+
+[Tolerated:Cloth:Skimpy:Social:Nobility]
+Court fashion is daring this year.
+You noticed. Of course.
+
+[Busted:Cloth:Skimpy:Social:Nobility]
+Eyes up, darling.
+One does not stare.
+
+[EyesUp:Cloth:Skimpy:Social:Nobility]
+Enough, darling. Breeding shows. Eyes up.
+That will do. Up here.
+
+[Again:Cloth:Skimpy:Social:Nobility]
+Again? How very common. Eyes up.
+Twice. One is not amused.
+
+[Idle:Lower:1:Cloth:Skimpy:Social:Nobility]
+Do speak.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Social:Underworld]
+Distracting, isn't it?
+You noticed. Good.
+
+[Busted:Cloth:Skimpy:Social:Underworld]
+Eyes up. Staring gets noticed.
+Up here, sweet. People are watching.
+
+[EyesUp:Cloth:Skimpy:Social:Underworld]
+Enough gawking. Eyes up.
+Up here, or we have a problem.
+
+[Again:Cloth:Skimpy:Social:Underworld]
+Again? Bold. Eyes up.
+Back for more? Up here, sweet.
+
+[Idle:Lower:1:Cloth:Skimpy:Social:Underworld]
+Say something.
+Speak.
+
+[Tolerated:Cloth:Skimpy:Race:Argonian]
+Warm-bloods love a little skin. I noticed you noticed.
+A daring wrap. You like it.
+
+[Busted:Cloth:Skimpy:Race:Argonian]
+Eyes up, warm-blood.
+My face is up here, with the rest of my scales.
+
+[EyesUp:Cloth:Skimpy:Race:Argonian]
+Enough staring, warm-blood. Eyes up.
+That's plenty. My face, please.
+
+[Again:Cloth:Skimpy:Race:Argonian]
+Again? My scales are up here too. Eyes up.
+You keep looking low, warm-blood. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Argonian]
+Speak, warm-blood.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Race:Breton]
+A daring cut from the latest fashion. You noticed.
+Charming, isn't it?
+
+[Busted:Cloth:Skimpy:Race:Breton]
+Eyes up, darling.
+Up here, please. How rude.
+
+[EyesUp:Cloth:Skimpy:Race:Breton]
+Enough, darling. This is unbecoming. Eyes up.
+Really, that's quite enough. Up here.
+
+[Again:Cloth:Skimpy:Race:Breton]
+Again? How rude. Eyes up.
+Twice. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Breton]
+Do say something.
+Speak.
+
+[Tolerated:Cloth:Skimpy:Race:DarkElf]
+You noticed. Typical outlander.
+Daring, yes. Don't dwell.
+
+[Busted:Cloth:Skimpy:Race:DarkElf]
+Eyes up, outlander.
+Up here, n'wah.
+
+[EyesUp:Cloth:Skimpy:Race:DarkElf]
+Enough, outlander. Eyes up.
+Ash and embers, stop staring. Up here.
+
+[Again:Cloth:Skimpy:Race:DarkElf]
+Again? Eyes up, outlander.
+Twice. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:DarkElf]
+Speak, outlander.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Race:HighElf]
+You noticed. Naturally.
+A refined cut. You have some taste.
+
+[Busted:Cloth:Skimpy:Race:HighElf]
+Eyes up. How crude.
+Up here, if you please.
+
+[EyesUp:Cloth:Skimpy:Race:HighElf]
+Enough. Such crudeness. Eyes up.
+That will do. Up here, if you please.
+
+[Again:Cloth:Skimpy:Race:HighElf]
+Again? Crude. Eyes up.
+Twice. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:HighElf]
+Speak.
+Say something worthwhile.
+
+[Tolerated:Cloth:Skimpy:Race:Khajiit]
+This one dresses to be admired. Khajiit does not mind a glance.
+You notice this one's outfit. Good.
+
+[Busted:Cloth:Skimpy:Race:Khajiit]
+Eyes up. This one's face is up here.
+Khajiit sees you staring. Up here.
+
+[EyesUp:Cloth:Skimpy:Race:Khajiit]
+Enough. Eyes up.
+This one has had enough. Up here.
+
+[Again:Cloth:Skimpy:Race:Khajiit]
+Again? Khajiit sees. Eyes up.
+Twice. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Khajiit]
+Speak to this one.
+Khajiit waits. Say something.
+
+[Tolerated:Cloth:Skimpy:Race:Ohmes]
+This one dresses to be admired. A glance is fine.
+You notice this one's outfit. Good.
+
+[Busted:Cloth:Skimpy:Race:Ohmes]
+Eyes up. This one's face is up here.
+Khajiit sees you staring. Up here.
+
+[EyesUp:Cloth:Skimpy:Race:Ohmes]
+Enough. Eyes up.
+This one has had enough. Up here.
+
+[Again:Cloth:Skimpy:Race:Ohmes]
+Again? This one sees you staring. Eyes up.
+Twice now. Khajiit is not amused.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Ohmes]
+Speak to this one, friend.
+Say something to Khajiit.
+
+[Tolerated:Cloth:Skimpy:Race:Nord]
+Bit of skin never hurt anyone.
+You noticed. Fine.
+
+[Busted:Cloth:Skimpy:Race:Nord]
+A bit of skin, and you forget your tongue? Eyes up.
+Up here.
+
+[EyesUp:Cloth:Skimpy:Race:Nord]
+Enough gawking. Eyes up, or I'll put them up.
+That's plenty. Up here.
+
+[Again:Cloth:Skimpy:Race:Nord]
+Again? Have you no shame? Eyes up.
+Back for more? Up here, you oaf.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Nord]
+Speak up. I don't bite. Much.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Race:Orc]
+You noticed. Fine.
+Bold cloth. You like it.
+
+[Busted:Cloth:Skimpy:Race:Orc]
+Eyes up.
+Up here, or else.
+
+[EyesUp:Cloth:Skimpy:Race:Orc]
+Enough. Eyes up, or lose them.
+Up here. Now.
+
+[Again:Cloth:Skimpy:Race:Orc]
+Again? Eyes up. Last time.
+Twice. Up here, or else.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Orc]
+Speak.
+Talk, or stop staring.
+
+[Tolerated:Cloth:Skimpy:Race:Redguard]
+A bold cut. You noticed.
+It's the fashion. A glance is fine.
+
+[Busted:Cloth:Skimpy:Race:Redguard]
+Eyes up. Discipline.
+Up here.
+
+[EyesUp:Cloth:Skimpy:Race:Redguard]
+Enough. Show some discipline. Eyes up.
+That's plenty. My face.
+
+[Again:Cloth:Skimpy:Race:Redguard]
+Again? Discipline, I said. Eyes up.
+Twice. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Redguard]
+Speak.
+Say what you came to say.
+
+[Tolerated:Cloth:Skimpy:Race:WoodElf]
+Ha. You noticed.
+Daring, isn't it?
+
+[Busted:Cloth:Skimpy:Race:WoodElf]
+Eyes up, you!
+Up here.
+
+[EyesUp:Cloth:Skimpy:Race:WoodElf]
+Enough! Eyes up!
+That's plenty, you. Up here.
+
+[Again:Cloth:Skimpy:Race:WoodElf]
+Again? Cheeky. Eyes up.
+You looked again! Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:WoodElf]
+Say something!
+Are you going to talk or just stare?
+
+[Tolerated:Cloth:Skimpy:Race:Imperial]
+The fashion in the capital. You noticed.
+A daring cut. A glance is fine.
+
+[Busted:Cloth:Skimpy:Race:Imperial]
+Eyes up, citizen.
+Up here, please.
+
+[EyesUp:Cloth:Skimpy:Race:Imperial]
+Enough, citizen. Eyes up.
+That will do. Up here.
+
+[Again:Cloth:Skimpy:Race:Imperial]
+Again, citizen? Eyes up.
+Twice. Mind your manners.
+
+[Idle:Lower:1:Cloth:Skimpy:Race:Imperial]
+State your business.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Gender:Male]
+Daring, I know. You noticed.
+A bit bold. Fine.
+
+[Busted:Cloth:Skimpy:Gender:Male]
+Eyes up, friend.
+Caught you. Up here.
+
+[EyesUp:Cloth:Skimpy:Gender:Male]
+Enough. My face is up here.
+That's plenty.
+
+[Again:Cloth:Skimpy:Gender:Male]
+Again? Eyes up, friend.
+Back to it? Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Gender:Male]
+Well? Speak.
+Say something, friend.
+
+[Tolerated:Cloth:Skimpy:Gender:Female]
+Daring, I know. You noticed.
+A bit bold. That's fine.
+
+[Busted:Cloth:Skimpy:Gender:Female]
+Eyes up, please.
+Up here.
+
+[EyesUp:Cloth:Skimpy:Gender:Female]
+Enough, thank you. Eyes up.
+That's plenty of staring.
+
+[Again:Cloth:Skimpy:Gender:Female]
+Again? Honestly. Eyes up.
+You looked again. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Gender:Female]
+Say something, please.
+Are you going to speak?
+
+[Tolerated:Cloth:Skimpy:Rep:Low]
+Of course you noticed.
+Typical of you.
+
+[Busted:Cloth:Skimpy:Rep:Low]
+Eyes up. Typical.
+Up here, as if I expected better.
+
+[EyesUp:Cloth:Skimpy:Rep:Low]
+Enough. I expected no better. Eyes up.
+Up here. Typical.
+
+[Again:Cloth:Skimpy:Rep:Low]
+Again? Just as I thought. Eyes up.
+Twice. Of course.
+
+[Idle:Lower:1:Cloth:Skimpy:Rep:Low]
+Speak, if you've anything worth saying.
+Well?
+
+[Tolerated:Cloth:Skimpy:Rep:Neutral]
+You noticed. Fine.
+A glance is fine.
+
+[Busted:Cloth:Skimpy:Rep:Neutral]
+Caught you. Eyes up.
+That's a stare. Up here.
+
+[EyesUp:Cloth:Skimpy:Rep:Neutral]
+Enough. Eyes up.
+That's plenty. Up here.
+
+[Again:Cloth:Skimpy:Rep:Neutral]
+Back to it? Eyes up.
+You looked again. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Rep:Neutral]
+Well? Speak.
+Say something.
+
+[Tolerated:Cloth:Skimpy:Rep:High]
+You noticed. I don't mind.
+For you, a glance is fine.
+
+[Busted:Cloth:Skimpy:Rep:High]
+Even you? Eyes up.
+Up here, friend.
+
+[EyesUp:Cloth:Skimpy:Rep:High]
+Enough, friend. Eyes up.
+Even you. That's plenty.
+
+[Again:Cloth:Skimpy:Rep:High]
+Again, friend? I expected better. Eyes up.
+You of all people. Up here.
+
+[Idle:Lower:1:Cloth:Skimpy:Rep:High]
+Say something, friend.
+Speak.
+

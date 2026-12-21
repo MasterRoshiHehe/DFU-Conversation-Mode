@@ -82,6 +82,14 @@ NpcGuild:Bards = Bards
 NpcSocial:Nobility = Noble
 Is:Sly = Sly
 
+# v0.78.2 (user): which Lower-portrait clothing states open the lewd line keys (ArchLewd "<kind>:Arch:<A>:Lewd",
+# TagsLewd "<kind>:Cloth:<State>:Lewd..."). Skimpy = a deliberately provocative outfit that shows a little by design;
+# Exposed = deliberately exposing; Bare = not clothed. Never for children (code).
+[List:LewdCloth]
+True = Exposed
+True = Bare
+True = Skimpy
+
 # ================= Eyes up here =================
 # How watchful the NPC is (0..100, start 50) against the player's subtlety.
 [Sum:Awareness]
@@ -95,7 +103,8 @@ Is:Royal = +20
 
 # Fixed stare tolerance bonus by who the NPC is. No match: the Thieves Guild / Brotherhood rep bonus applies (code).
 [First:StareWelcome]
-Is:Lewd = 40
+# v0.85.8 (user 06:07): Red Lantern / prostitutes now sell the look (peek), so free looks are tolerated less: 40 -> 10
+Is:Lewd = 10
 NpcDeity:Dibella = 40
 NpcDeity:Mara = -10
 Is:Royal = -30
@@ -104,6 +113,8 @@ Is:Royal = -30
 [Sum:PatienceScale]
 Base = 1
 Is:LooksWelcome = x3
+# v0.85.8 (user 06:07): Red Lantern / prostitutes: x1.5 instead of x3 (Dibella's faithful keep x3)
+Is:Lewd = x0.5
 # v0.65.0 age: the young shrug off a stare a little longer, the old have less patience for it
 Age:Young = x1.15
 Age:Elderly = x0.8
@@ -219,6 +230,8 @@ Flag:insult = -0.08
 # Added to the chance that the NPC lets the player keep looking.
 [Sum:LookChance]
 Is:LooksWelcome = +0.20
+# v0.85.8 (user 06:07): Red Lantern / prostitutes let a free look go less often (+0.05 instead of +0.20)
+Is:Lewd = -0.15
 NpcPrimary:Lover = +0.10
 
 # Smooth talk: which ways the player has (a new way needs a row here, [First:SmoothApproach] and lines "Smooth:<Kind>"
@@ -416,7 +429,8 @@ Choice:Secret & NpcUnderworld >= 1 = x2
 # Every line file ([Kind:<variant>] sections) tries these variant keys in this order; the first section that exists
 # and passes a 70% roll wins ("!" = no roll, only while at the top of the list). A missing section is skipped.
 # Steps:  Unique (lore NPC)  Royal  Deity  Temple  GuildGroup  Children  ArchLewd (archetype lewd, exposed portraits)
-#         ArchRace (Arch:<A>:Race:<R>)  Arch (Arch:<A>)  TagsLewd  Tags (Cloth:/Look: portrait tags)  Flavour
+#         ArchRace (Arch:<A>:Race:<R>)  Arch (Arch:<A>)  TagsLewd  TagsWeb (Cloth:<State>:<web tag>)
+#         Tags (Cloth:/Look: portrait tags)  Flavour
 #         (RedLantern|Sly|Noble)  Social  Race  Gender  Rep (Low|Neutral|High from disposition)  Night  Tired
 #         (player Fatigue < 30)  PlayerRace  Player (gender)  PlayerClass
 # Any other word is used as a literal variant key, e.g.  NpcFears:Lies & Peek = Prude  tries [<Kind>:Prude].
@@ -446,7 +460,13 @@ True = Arch
 True = Age
 # v0.52.0 TONE RULE: "<kind>:Tone:<Polite|Normal|Blunt>" lines (answers that notice how the player said it).
 True = Tone
+# v0.79.0 day mood: "<kind>:DayMood:<Grumpy|Cheerful|Hurried|Tired>" (never children).
+True = DayMood
 True = TagsLewd
+# v0.78.2 (user, Skimpy): the whole-portrait clothing tag combined with one web tag, "<kind>:Cloth:<State>:<tag>"
+# (Arch:<A>, a deity, Temple, a guild group, Age:<X>, Tone:<T>, RedLantern|Sly|Noble, Social:<S>, Race:<R>, Gender:<G>,
+# Rep:<Low|Neutral|High>), shuffled. Never for children.
+True = TagsWeb
 True = Tags
 True = Flavour
 True = Social
@@ -458,6 +478,62 @@ True = Tired
 True = PlayerRace
 True = Player
 True = PlayerClass
+
+# ================= v0.79.0: daily / time-of-day mood (user go 2026-12-20 21:12) =================
+# A hidden offset per NPC per day, never shown, never stored in opinion, nothing saved (DayMood.cs). Own numbers:
+# DaySeed (-1..1, fixed per NPC and day), Hour. Any table can read the number DayMood and the conditions
+# DayMood:<Grumpy|Cheerful|Hurried|Tired|None> and TimeOfDay:<Dawn|Day|Evening|Night>. Weather is not used.
+[First:TimeOfDay]
+Hour >= 5 & Hour < 9 = Dawn
+Hour >= 9 & Hour < 17 = Day
+Hour >= 17 & Hour < 21 = Evening
+Default = Night
+
+[Sum:DayMood]
+# the NPC's luck of the day
+True = 6 * DaySeed
+# time of day: tired late, chattier in the evening, busy at midday for those who work then
+TimeOfDay:Night = -2
+TimeOfDay:Dawn = -1
+TimeOfDay:Evening = +2
+TimeOfDay:Day & NpcSocial:Merchants = -2
+# night people and early risers
+TimeOfDay:Night & NpcSocial:Underworld = +4
+TimeOfDay:Night & NpcPrimary:Outlaw = +3
+TimeOfDay:Night & NpcPrimary:Magician = +2
+TimeOfDay:Night & NpcPrimary:Sage = +2
+TimeOfDay:Night & Is:Lewd = +3
+TimeOfDay:Dawn & NpcPrimary:Hero = +2
+TimeOfDay:Dawn & NpcPrimary:Explorer = +2
+TimeOfDay:Dawn & NpcPrimary:Outlaw = -2
+TimeOfDay:Dawn & NpcSocial:Nobility = -2
+# archetypes: the cheerful, the stern and the busy
+NpcPrimary:Jester = +2
+NpcPrimary:Innocent = +1
+NpcPrimary:Caregiver = +1
+NpcPrimary:Lover & TimeOfDay:Evening = +2
+NpcPrimary:Ruler & TimeOfDay:Day = -2
+NpcPrimary:Creator & TimeOfDay:Day = -1
+NpcPrimary:Everyman & TimeOfDay:Evening = +1
+Min = -10
+Max = 10
+
+# The mood word (line keys "DayMood:<Word>"; None = an ordinary day). Own number DayMood.
+[First:DayMoodWord]
+DayMood <= -4 & TimeOfDay:Night = Tired
+DayMood <= -5 & TimeOfDay:Dawn = Tired
+DayMood <= -4 & TimeOfDay:Day & NpcSocial:Merchants = Hurried
+DayMood <= -4 = Grumpy
+DayMood >= 5 = Cheerful
+Default = None
+
+# The chance of an aside about its day before the greeting (once per NPC per day). Own numbers DayMood, HasWord.
+[Sum:DayMoodAsideChance]
+HasWord >= 1 = +0.35
+HasWord < 1 = +0.10
+Refused = set 0
+Min = 0
+Max = 1
 
 # ================= v0.43.0: sentence paths (build thread) =================
 # How the player addresses the NPC in path lines (%address). Tone:<Polite|Normal|Blunt> is the player's tone.
@@ -739,6 +815,8 @@ True = 0.5*Stealth + 0.3*AGI + 0.2*LUC
 [Sum:CatchChance]
 True = 0.05 + (60 - NpcDisposition)/100*0.6 + (Sum:Awareness - Sum:Subtlety)/200
 True = x(0.5 + ArchNotice)
+# v0.84.0 (user 04:26): refused a peek earlier, so the NPC expects the player to look anyway
+PeekRefused >= 1 = +0.1
 Min = 0.02
 Max = 0.9
 
@@ -816,6 +894,43 @@ Choice:Donation & Donations >= 6 = -2
 Choice:FriendlyAnswer = 1
 Choice:BustedStaring = -3
 Choice:BustedPatience = -3
+# v0.84.0 peek request (Peek.cs). Vars of the pay step: Ratio (paid / price), Price, Paid.
+Choice:PeekShown = 1
+Choice:PeekShown & NpcArch:Innocent = -1
+Choice:PeekPaid = 1
+Choice:PeekPaid & Is:Lewd = 1
+Choice:PeekPaid & Ratio > 1.2 = 1
+Choice:PeekSoftNo = -1
+Choice:PeekSoftNo & NpcArch:Jester = 1
+Choice:PeekSoftNo & NpcArch:Lover = 1
+Choice:PeekSoftNo & NpcArch:Ruler = -1
+Choice:PeekBusted = -3
+Choice:PeekRelook = -3
+Choice:PeekOverstay = -1
+Choice:PeekOverstay & NpcArch:Ruler = -1
+Choice:PeekOverstay & NpcArch:Innocent = -1
+Choice:PeekOverstay & NpcArch:Lover = 1
+Choice:PeekUnderpaid = -3
+Choice:PeekUnderpaid & Ratio < 0.5 = -2
+Choice:PeekUnderpaid & Is:PeekPoor = 1
+# v0.85.10 (user 06:11): fists raised over the peek price (an intimidation attempt), on top of the intimidation's own rows
+Choice:PeekThreat = -2
+Choice:PeekThreat & NpcArch:Ruler = -2
+Choice:PeekThreat & NpcArch:Innocent = -1
+Choice:PeekThreat & NpcArch:Outlaw = 1
+# v0.86.0 (user rule 06:15): fists raised at any money choice
+Choice:FistsDeal = -2
+Choice:FistsDeal & NpcArch:Ruler = -2
+Choice:FistsDeal & NpcArch:Innocent = -1
+Choice:FistsDeal & NpcArch:Outlaw = 1
+# v0.86.3 (user 06:29): fists raised right after being refused
+Choice:FistsDenied = -2
+Choice:FistsDenied & NpcArch:Ruler = -2
+Choice:FistsDenied & NpcArch:Innocent = -1
+Choice:FistsDenied & NpcArch:Outlaw = 1
+Choice:PeekUnderpaid & Insist >= 1 = -1
+Choice:PeekAgain & Refused >= 1 = -1
+Choice:PeekAgain & Shown >= 1 & NpcArch:Innocent = -1
 Choice:Dismissed = -10
 Choice:HitDodged = -2
 Choice:HitLanded = -5
@@ -1327,6 +1442,8 @@ Tone:Blunt & !NpcSocial:Underworld = -1
 [Sum:AboutGuard]
 Tone:Polite & NpcDisposition >= -10 = set 0
 Tone:Blunt & NpcDisposition < 10 & !NpcSocial:Underworld & !NpcPrimary:Outlaw = set 1
+# v0.81.3: an NPC that brushed the player off deflects guild/race/opinion questions unless asked politely.
+Refused & !Tone:Polite = set 1
 
 # 1 = a secretive NPC tells the truth about its guild (own numbers Member = shares it with the player, GuildRank,
 # OpenedUp = a smooth word or bribe opened it up).
@@ -1436,6 +1553,8 @@ MemGood >= 30 = +0.05
 MemGood >= 80 = +0.05
 MemGrudge >= 30 & GrudgeForgive < 1 = -0.05
 MemGrudge >= 80 & GrudgeForgive < 1 = -0.05
+# v0.79.0 day mood (hidden, -10..10): a good day makes second chances a little easier, a bad one harder (+-4%).
+True = DayMood * 0.004
 Chance <= 0 = set 0
 Min = 0
 Max = 0.95
@@ -1769,6 +1888,8 @@ Default = None
 # 0 = not gossip. Acts with child NPCs are never recorded (code guard).
 [Sum:ActSeverity]
 Choice:BustedStaring = +1
+Choice:PeekBusted = +1
+Choice:PeekRelook = +1
 Choice:Dismissed = +1
 Choice:HitLanded = +3
 Choice:HitDodged = +2
@@ -1898,6 +2019,12 @@ True = Goblin|Goblin
 True = Harpy|Harpy
 True = Nymph|Nymph
 True = Lamia|Lamia
+True = Vampire|Vampire
+
+# v0.81.2 (user 2026-12-21): tag-only races on the list above. They never change the race an NPC shows (a vampire looks like its
+# own race); "Race:Vampire" counts as the old NpcTags "Vampire" (condition NpcTag:Vampire, the Vampire line variants).
+[List:CreatureRacesHidden]
+True = Vampire
 
 # Any creature race (no race prejudice by default, see [Sum:PrejudiceBase] / [Sum:PrejudiceChance]).
 [Group:CreatureRace]
@@ -1925,6 +2052,169 @@ Is:Ohmes & NpcRace:Khajiit = Ohmes
 # v0.78.1: creature races keep their name bank race's voice (Keep) until the user picks folders, e.g. "NpcRace:Dremora = Dremora"
 Is:CreatureRace = Keep
 Default = Keep
+
+# ---------------- v0.83.0 tone-styled NPC subtitles (user go 2026-12-21 02:53, mods/ConversationMode/subtitle-styles/plan.md) ----------------
+# One style per new NPC subtitle: Shout | Raised | Shaky | Quiet | Whisper | None. First match wins. Conditions about the line
+# being shown: LinePart:<any colon part of the picked line section, e.g. Punch, ThrowOut, Scared>, LineKey:<section start>,
+# WriterTag:<T> (optional "{T}" at a line's start in a line file; writers never have to add one), Face:<Ang|Hap|None> (face
+# mood set for this line), Exclaim (ends in "!"); plus every ordinary condition (archetype, tone, DayMood, Children...).
+# "Angry" is a mood band, not yelling: only clear yelling moments shout. Settings Text > SubtitleStyles (+ sub-toggles).
+[First:SubtitleStyle]
+WriterTag:Shout = Shout
+WriterTag:Raised = Raised
+WriterTag:Shaky = Shaky
+WriterTag:Quiet = Quiet
+WriterTag:Whisper = Whisper
+WriterTag:None = None
+LinePart:ThrowOut = Shout
+LinePart:Avenge & !LinePart:Scold = Shout
+LinePart:Punch & Face:Ang = Shout
+LinePart:Slap & Face:Ang = Shout
+# whole web: commanding / reckless personalities shout a hostile outburst, gentle ones keep it level (tone counts: a blunt
+# question to an angry NPC is answered louder)
+LinePart:Hostile & Exclaim & NpcArch:Ruler = Shout
+LinePart:Hostile & Exclaim & NpcArch:Hero = Shout
+LinePart:Hostile & Exclaim & NpcArch:Outlaw = Shout
+LinePart:Hostile & Tone:Blunt & Face:Ang & Exclaim = Shout
+LinePart:Fists & !LinePart:Scared & NpcArch:Innocent = Shaky
+LinePart:Fists & !LinePart:Scared = Raised
+LinePart:Challenge = Raised
+LinePart:Busted = Raised
+LinePart:Hostile & Exclaim & NpcArch:Caregiver = None
+LinePart:Hostile & Exclaim & NpcArch:Sage = None
+LinePart:Hostile & Exclaim = Raised
+DayMood:Grumpy & Face:Ang & Exclaim = Raised
+LinePart:Scared = Shaky
+LinePart:Fear = Shaky
+LinePart:Nervous = Shaky
+LinePart:Sly = Quiet
+LinePart:Flirt = Quiet
+DayMood:Tired & !Exclaim = Quiet
+Default = None
+
+# Text size multiplier (starts at 1; Choice = the style).
+[Sum:SubtitleScale]
+Choice:Shout = x1.25
+Choice:Raised = x1.1
+Choice:Shaky = x0.95
+Choice:Quiet = x0.9
+Choice:Whisper = x0.8
+
+# Capital letters (Yes/No). Applied after the no-caps clean-up, so vanilla and other mods' text stays sentence case.
+[First:SubtitleCaps]
+Choice:Shout = Yes
+Default = No
+
+# Whole-line shake in pixels, and how long it lasts (seconds; 0 = the whole line: a tremble). Children never shake.
+[Sum:SubtitleShake]
+Choice:Shout = set 2
+Choice:Shaky = set 1
+Is:Children = set 0
+
+[Sum:SubtitleShakeTime]
+Choice:Shout = set 0.45
+
+# Grey text (user: the only tint is the whispers' grey).
+[First:SubtitleGrey]
+Choice:Whisper = Yes
+Default = No
+
+# Typing speed multiplier (more = faster) and extra seconds at some word gaps (hesitant, shaky speech).
+[Sum:SubtitleTypeSpeed]
+Choice:Shout = x1.3
+Choice:Raised = x1.1
+Choice:Quiet = x0.9
+Choice:Whisper = x0.8
+
+[Sum:SubtitlePause]
+Choice:Shaky = set 0.18
+
+# Voice bark / click volume multiplier for the line.
+[Sum:SubtitleBarkVolume]
+Choice:Shout = x1.4
+Choice:Raised = x1.15
+Choice:Shaky = x0.85
+Choice:Quiet = x0.7
+Choice:Whisper = x0.45
+
+# Whisper lean-in (user idea): the Upper portrait comes closer by this scale (1 = none), easing in this many seconds.
+# Lower portraits never lean. It eases back at the next line that isn't whispered, or when the talk ends.
+[Sum:WhisperLeanScale]
+Choice:Whisper = set 1.15
+
+[Sum:WhisperLeanTime]
+Choice:Whisper = set 0.4
+
+# ---------------- v0.82.0 creature voice profiles (user go 2026-12-21 02:46, research/creature-voice-spec.md) ----------------
+# A creature race (Choice = its key from [List:CreatureRaces]) -> a voice profile, or None (plain voice). The profile tables
+# below shape CM's own voice source only (race barks and the click fallback), cleared when the talk ends. Setting
+# Immersive > CreatureVoices. Profiles without rows here keep the plain voice (user: the others wait).
+[First:VoiceProfile]
+Choice:Giant = Giant
+Choice:Ghost = Ghost
+Choice:Goblin = Goblin
+Choice:Spriggan = Spriggan
+Choice:FlameAtronach = FlameAtronach
+Choice:DaedraSeductress = DaedraSeductress
+Default = None
+
+# Multiply = [Sum:VoicePitch] multiplies the NPC's normal pitch (name seed, race clip, gender, age). Absolute = [Sum:VoicePitch]
+# IS the pitch, whatever the name bank, race, gender or age (user: every giant very deep). Note: Unity pitch also slows speech.
+[First:VoicePitchMode]
+Choice:Giant = Absolute
+Default = Multiply
+
+# Starts at 1. Own number Click = 1 for the click fallback (its source sound is high, so its absolute values sit lower).
+[Sum:VoicePitch]
+Choice:Giant = set 0.5
+Choice:Giant & Click >= 1 = set 0.2
+Choice:Goblin = x1.15
+
+# Volume multiplier, starts at 1.
+[Sum:VoiceVolume]
+
+# Gap between barks/clicks multiplier, starts at 1 (more = slower speech rhythm).
+[Sum:VoiceCadence]
+
+# Reverb: a Unity AudioReverbPreset name (Room, Livingroom, Bathroom, StoneCorridor, Hallway, Cave, Arena, Hangar,
+# Auditorium, Concerthall, Forest, Mountains, Underwater, Dizzy, Psychotic, Drugged, SewerPipe, ...) or Off.
+[First:VoiceReverb]
+Choice:Ghost = Room
+Choice:FlameAtronach = Room
+Choice:DaedraSeductress = Room
+Default = Off
+
+# How much of the preset's reverb (0..1, starts at 1; lower = slighter).
+[Sum:VoiceReverbMix]
+Choice:Ghost = set 0.5
+Choice:FlameAtronach = set 0.3
+Choice:DaedraSeductress = set 0.3
+
+# Echo delay in ms (0 = no echo), decay (0..1, starts at 0.4) and wet level (0..1, starts at 0.3).
+[Sum:VoiceEcho]
+Choice:Ghost = set 260
+
+[Sum:VoiceEchoDecay]
+Choice:Ghost = set 0.35
+
+[Sum:VoiceEchoWet]
+Choice:Ghost = set 0.35
+
+# Distortion 0..1 (crackle / rasp).
+[Sum:VoiceDistortion]
+Choice:DaedraSeductress = set 0.12
+
+# Low-pass cutoff in Hz (0 = off; lower = more muffled).
+[Sum:VoiceLowPass]
+Choice:Giant = set 2500
+
+# Chorus 0..1 (several voices at once).
+[Sum:VoiceChorus]
+Choice:Spriggan = set 0.25
+
+# Phaser 0..1 (own sweeping all-pass phaser; the chorus stands in if it can't run).
+[Sum:VoicePhaser]
+Choice:FlameAtronach = set 0.5
 
 # The race key an NPC's race line variants use ([<kind>:Race:<key>], [<kind>:Arch:<A>:Race:<key>]). Keep = its race.
 # Ohmes-style Khajiit read Race:Ohmes lines (Khajiit speech without full-cat looks).
@@ -2327,6 +2617,8 @@ Choice:BribePaid = Briber
 Choice:CaughtPeeking = Peeper
 Choice:PersonalSpace = Creep
 Choice:Donated = Generous
+# v0.84.0: a free yes to a peek request is charm
+Choice:PeekShown = Charmer
 
 # Points per event (Choice = tag, own number Sev 1..3): severity 1 = 2, 2 = 4, 3 = 8 (user 2026-12-20).
 [Sum:TagPoints]
@@ -2613,6 +2905,10 @@ Is:Children = First
 NpcRoyal = Full
 Forced >= 1 & Choice:Noble = TitleLast
 Forced >= 1 = First
+# v0.81.3 (user): an NPC that brushed the player off can still be asked; it often keeps its name to itself. Tone counts.
+Refused & Tone:Blunt & Roll < 0.8 = Refuse
+Refused & Tone:Polite & Roll < 0.35 = Refuse
+Refused & !Tone:Polite & !Tone:Blunt & Roll < 0.6 = Refuse
 Disposition <= -30 = Refuse
 Disposition <= -10 & NpcArch:Outlaw = Refuse
 Disposition <= -10 & Tone:Blunt & Roll < 0.6 = Refuse
@@ -2690,6 +2986,22 @@ NpcRace:Redguard & Choice:Young = x1.065
 NpcRace:Redguard & Choice:Adult = x1.05
 NpcRace:Redguard & Choice:Mature = x1.02
 NpcRace:Redguard & Choice:Elderly = x1.022
+# v0.85.3 (user 2026-12-21 05:32: Redguard and Dunmer voices higher): +6% at every stage after Child.
+# Redguard: Child 1.25, Young 1.14 -> 1.21, Adult 1.05 -> 1.11, Mature 0.98 -> 1.04, Elderly 0.92 -> 0.98.
+# Dunmer (DarkElf): Child 1.25, Young 1.07 -> 1.13, Adult 1.00 -> 1.06, Mature 0.96 -> 1.02, Elderly 0.90 -> 0.95.
+NpcRace:Redguard & !Choice:Child = x1.06
+NpcRace:DarkElf & !Choice:Child = x1.06
+# v0.85.6 (user 2026-12-21 06:00: "pitch up the redguard and dark elf even more for all categories"): another +6% at EVERY
+# stage, children included, both genders (no gender rows here).
+# Redguard: Child 1.25 -> 1.33, Young 1.21 -> 1.28, Adult 1.11 -> 1.18, Mature 1.04 -> 1.10, Elderly 0.98 -> 1.03.
+# Dunmer: Child 1.25 -> 1.33, Young 1.13 -> 1.20, Adult 1.06 -> 1.12, Mature 1.02 -> 1.08, Elderly 0.95 -> 1.01.
+NpcRace:Redguard = x1.06
+NpcRace:DarkElf = x1.06
+# v0.85.7 (user 2026-12-21 06:04: "pitch them up further"): +10% at every stage, children included, both genders.
+# Redguard: Child 1.33 -> 1.46, Young 1.28 -> 1.41, Adult 1.18 -> 1.30, Mature 1.10 -> 1.21, Elderly 1.03 -> 1.14.
+# Dunmer: Child 1.33 -> 1.46, Young 1.20 -> 1.32, Adult 1.12 -> 1.24, Mature 1.08 -> 1.19, Elderly 1.01 -> 1.11.
+NpcRace:Redguard = x1.1
+NpcRace:DarkElf = x1.1
 # v0.68.13 (user): the Ohmes clips sit very high, so their whole age range is a little lower (same system, one row).
 Is:Ohmes = x0.93
 
@@ -2918,7 +3230,9 @@ NpcSocial:Underworld = x1.04
 Is:Lewd = x0.97
 LegalRep < -10 = x1.06
 Days >= 7 = x0.95
-Min = 0.7
+# v0.86.0: gave in to raised fists earlier in this talk (FistsDealOutcome Yield with no quote yet)
+Cowed >= 1 = x0.6
+Min = 0.4
 Max = 1.6
 
 # How the quote sounds (Service:Room:Quote:<band>), var Scale.
@@ -3110,6 +3424,14 @@ Choice:DemandRefused = DemandRefused
 Choice:DemandIgnored = DemandRefused
 Choice:BustedStaring = CaughtPeeking
 Choice:BustedPatience = CaughtPeeking
+# v0.84.0 peek request: asked / shown free / shown for money / refused (the small "will look anyway" memory, [Sum:PeekRefusedDays]);
+# a hard no or looking again after the NPC took the view back is caught peeking
+Choice:PeekAsked = PeekAsked
+Choice:PeekShown = PeekShown
+Choice:PeekPaid = PeekPaid
+Choice:PeekRefused = PeekRefused
+Choice:PeekBusted = CaughtPeeking
+Choice:PeekRelook = CaughtPeeking
 Choice:Intimidated = Threatened
 Choice:IntimidateFailed = Threatened
 Choice:IntimidateBrave = Threatened
@@ -3192,6 +3514,10 @@ Choice:BribeRefused = set 14
 # v0.76.0 system 8: what a bonded witness saw
 Choice:SawViolence = set 15
 Choice:SawKindness = set 16
+# v0.84.0 peek request (valence 0: kept, never mentioned)
+Choice:SawPeekPaid = set 17
+Choice:PeekShown = set 18
+Choice:PeekPaid = set 19
 
 # +1 good memory, -1 grudge, 0 neither (never mentioned)
 [Sum:MemoryValence]
@@ -3219,6 +3545,10 @@ Choice:StruckByNpc = set 0
 # v0.76.0 system 8: seen, not suffered: weighs less than the same act done to the NPC
 Choice:SawViolence = set 10 + 10*Severity
 Choice:SawKindness = set 15 + 5*Severity
+# v0.84.0 small memories (a lewd house worker saw you pay for a peek; this NPC showed you)
+Choice:SawPeekPaid = set 10
+Choice:PeekShown = set 12
+Choice:PeekPaid = set 12
 Min = 0
 Max = 127
 
@@ -3267,6 +3597,8 @@ NpcArch:Lover & Good >= 1 = x1.2
 NpcArch:Ruler & Grudge >= 1 = x1.3
 NpcArch:Outlaw & Grudge >= 1 = x1.2
 NpcArch:Hero & Grudge >= 1 = x1.1
+# v0.79.1 moment D: idle mentions stay light, never the heaviest acts (own number Idle = 1 for the idle moment).
+Idle >= 1 & Severity >= 3 = set 0
 Min = 0
 
 # Chance the picked memory is said (Choice = moment Greet | Again | Decide; vars as above + Count).
@@ -3276,6 +3608,9 @@ Base = 0.30
 Choice:Again = +0.35
 Choice:Decide = -0.10
 Fresh >= 1 & Severity >= 2 = +0.25
+# v0.79.1 moment D (idle, player slow to answer): light mentions only, rarer, never the heaviest acts.
+Choice:Idle = -0.15
+Choice:Idle & Fresh >= 1 & Severity >= 2 = -0.25
 Opinion >= 30 = +0.10
 Opinion <= -30 = +0.10
 NpcArch:Caregiver = +0.10
@@ -3415,7 +3750,8 @@ True = -10*Level
 Max = 0
 
 # ================= Witness reactions (v0.76.0, foundation system 8; user GO 2026-12-20 04:50, spec 08-witness-reactions.md) =================
-# Inside: everyone in the building saw it (DFU has no rooms). Outside: static NPCs in the player's city block roll
+# Inside (v0.80.0, task 3): line of sight + hearing per NPC, see "Heard, not seen" below (was: everyone in the building saw it).
+# Outside: static NPCs in the player's city block roll
 # [Sum:WitnessChanceHere], those in the 4 blocks next to it roll [Sum:WitnessChanceNear] (own numbers Severity; Choice = the act
 # kind; the NPC's archetype/factions apply). Street NPCs are never witnesses. Everything here is hidden from the player.
 [List:WitnessKinds]
@@ -3427,6 +3763,10 @@ True = BribePaid
 True = CaughtPeeking
 True = Threatened
 True = Donated
+# v0.84.0 peek request
+True = PeekAsked
+True = PeekShown
+True = PeekPaid
 
 # outdoor witnesses stored per event (hashed ids)
 [Sum:WitnessMax]
@@ -3442,6 +3782,9 @@ Night = x0.6
 Severity >= 3 = x1.25
 Choice:CaughtPeeking = x0.5
 Choice:BribePaid = x0.5
+Choice:PeekAsked = x0.5
+Choice:PeekShown = x0.7
+Choice:PeekPaid = x0.6
 NpcArch:Explorer = x1.2
 NpcArch:Jester = x1.15
 NpcArch:Sage = x0.85
@@ -3453,6 +3796,9 @@ Night = x0.6
 Severity >= 3 = x1.5
 Choice:CaughtPeeking = x0.3
 Choice:BribePaid = x0.3
+Choice:PeekAsked = x0.2
+Choice:PeekShown = x0.3
+Choice:PeekPaid = x0.3
 NpcArch:Explorer = x1.2
 NpcArch:Jester = x1.15
 NpcArch:Sage = x0.85
@@ -3470,6 +3816,20 @@ Choice:BribePaid = set -2
 Choice:CaughtPeeking = set -2
 Choice:StruckByNpc = set 0
 Choice:Donated = set 1 + Severity
+# v0.84.0 peek request: most folk think less of it; lewd house workers like a paying customer (and shrug at the rest)
+Choice:PeekAsked = set -1
+Choice:PeekShown = set -1
+Choice:PeekPaid = set -1
+NpcArch:Innocent & Choice:PeekShown = x2
+NpcArch:Caregiver & Choice:PeekShown = x1.5
+NpcArch:Ruler & Choice:PeekPaid = x2
+NpcArch:Lover & Choice:PeekAsked = set 0
+NpcArch:Lover & Choice:PeekShown = set 0
+NpcArch:Jester & Choice:PeekAsked = set 0
+NpcDeity:Dibella & Choice:PeekShown = set 0
+Is:Lewd & Choice:PeekAsked = set 0
+Is:Lewd & Choice:PeekShown = set 0
+Is:Lewd & Choice:PeekPaid = set 1
 Valence < 0 & VictimTie >= 1 = x1.5
 Valence < 0 & VictimNoble >= 1 = x1.3
 NpcArch:Hero & Valence < 0 = x1.4
@@ -3485,11 +3845,21 @@ Is:Sly & Choice:BribePaid = set 0
 Is:Honest & Choice:BribePaid = x1.5
 Is:Tough & Choice:StruckNpc = x0.7
 # an outlaw admires a good punch (unless it hit one of its own)
-NpcArch:Outlaw & Choice:StruckNpc & VictimTie < 1 = set Severity
+NpcArch:Outlaw & Choice:StruckNpc & VictimTie < 1 & VictimRelation < 1 = set Severity
+# v0.81.0 relation to the victim (own number VictimRelation: Kin 3 / Household 2 / Child 2 / Faction 1 / None 0 / Rival -1)
+VictimRelation >= 3 & Valence < 0 = x1.6
+VictimRelation >= 2 & VictimRelation < 3 & Valence < 0 = x1.3
+# a rival enjoys seeing it (opinion + lines only, user 23:10 answer 2); the underworld likes seeing nobles knocked down
+VictimRelation <= -1 & Valence < 0 = set 1 + Severity
+NpcSocial:Underworld & VictimNoble >= 1 & Valence < 0 & VictimRelation < 1 = set Severity
 Tone:Blunt & Valence < 0 = x1.2
 Tone:Polite & Valence < 0 = x0.8
 Tone:Polite & Valence > 0 = x1.2
 Is:Children & Valence < 0 = x1.5
+# v0.80.0 heard, not seen (own numbers Heard 1 = heard only, Linked 1 = knows it was the player / 0.5 = suspicious / 0 = just a noise)
+Heard >= 1 & Linked < 0.5 = set 0
+Heard >= 1 & Linked >= 0.5 & Linked < 1 = x0.3
+Heard >= 1 & Linked >= 1 = x0.7
 Min = -15
 Max = 10
 
@@ -3501,6 +3871,16 @@ Base = 15
 [First:WitnessAttitude]
 Fear >= 1 = Scared
 Is:Children & Valence < 0 = Scared
+# v0.80.0: some simply don't care, by archetype x act x place (user 06:32). A shrug moves no opinion (in code).
+NpcArch:Outlaw & Place:Tavern & Valence < 0 & VictimTie < 1 = Shrug
+NpcArch:Jester & Place:Tavern & Choice:Threatened = Shrug
+NpcArch:Ruler & Choice:Fined = Shrug
+Is:Tough & Place:Tavern & Choice:Ejected = Shrug
+Is:Sly & Choice:BribePaid = Shrug
+# v0.84.0: a peek that moved nothing is shrugged off
+Choice:PeekAsked & Delta >= 0 = Shrug
+Choice:PeekShown & Delta >= 0 = Shrug
+Choice:PeekPaid & Delta == 0 = Shrug
 Choice:StruckByNpc & NpcArch:Caregiver = Concerned
 Choice:StruckByNpc = Amused
 NpcArch:Jester & Valence < 0 & Delta > -4 = Amused
@@ -3512,6 +3892,9 @@ Default = Disapprove
 [Sum:WitnessLineChance]
 Base = 1
 Choice:StruckByNpc = set 0.6
+# v0.80.0: a faint noise is often not worth a word; a shrug is said less often
+Heard >= 1 & Linked < 0.5 & Sense <= 1 = x0.5
+Shrug >= 1 = x0.6
 
 # Fear: after a serious act some witnesses won't talk to the player for a few days (one seeded roll per witness and act).
 [Sum:WitnessFearDays]
@@ -3529,6 +3912,9 @@ NpcArch:Outlaw = x0.3
 Is:Tough = x0.3
 Is:Children = x2
 VictimTie >= 1 = x1.3
+# v0.80.0: hearing it is less frightening than seeing it, a faint noise hardly at all
+Heard >= 1 = x0.6
+Sense <= 1 = x0.3
 Max = 0.8
 
 # A bonded witness keeps a key memory of what it saw (system 7). Own number Severity.
@@ -3536,6 +3922,8 @@ Max = 0.8
 Choice:StruckNpc & Severity >= 2 = SawViolence
 Choice:Threatened & Severity >= 2 = SawViolence
 Choice:Donated = SawKindness
+# v0.84.0 (user 04:06): a lewd house worker who sees or hears of a PAID peek remembers you spend money (no bond needed)
+Choice:PeekPaid & Is:Lewd = SawPeekPaid
 Default = None
 
 # A child who sees violence is warned at once (user 04:49): which acts, and the warning level (own number Severity).
@@ -3547,6 +3935,181 @@ True = Threatened
 Base = 1
 Severity >= 2 = set 2
 Severity >= 3 = set 3
+
+# ================= Heard, not seen (v0.80.0, task 3; user go 2026-12-20 22:00; brainstorm 06:15 + user answers 06:32) =================
+# Inside, each static NPC of the building gets a sense of the act when it happens: rays from the player's head to the NPC's head
+# count Walls and Doors (closed doors; open doorways let the sound through), Distance in metres. Stored on the event (cap
+# [Sum:WitnessMaxInside]). Nothing is shown to the player and no sound is played. Own numbers here: Severity, Walls, Doors,
+# Distance, Clear (1 = unblocked view within the sight range), Loud, Level, Noticed. Choice = the act kind. Stealth = the player's
+# skill. Place:<building type> and Night are where the player is.
+[Sum:WitnessMaxInside]
+Base = 12
+
+[Sum:WitnessSightRange]
+Base = 25
+
+# A clear view still has to notice it (DFU has no "looking away"): severe acts are almost always noticed. Failed = heard clearly.
+[Sum:WitnessNoticeChance]
+Base = 0.55
+Night = x0.85
+Distance > 12 = x0.75
+Severity >= 2 = x1.45
+Severity >= 3 = set 0.95
+Choice:CaughtPeeking = x0.7
+Choice:BribePaid = x0.6
+NpcArch:Explorer = x1.15
+NpcArch:Jester = x1.1
+NpcArch:Sage = x0.85
+Max = 0.98
+
+# How loud the player's own part is. The player's Stealth quietens it.
+[Sum:ActLoudness]
+Base = 0
+Choice:StruckNpc = set 5 + 1.5*Severity
+Choice:Threatened = set 3 + Severity
+Choice:Fined = set 1
+True = x(1 - min(Stealth, 100)*0.004)
+Min = 0
+
+# How loud the victim's side is (a yell, a scream, fighting back, shouting the player out). NEVER Stealth (user 06:32).
+[Sum:ReactionLoudness]
+Base = 0
+Choice:StruckNpc = set 4 + 2*Severity
+Choice:StruckByNpc = set 5 + 1.5*Severity
+Choice:Ejected = set 6
+Choice:CaughtPeeking = set 3 + Severity
+Choice:Threatened = set 2 + Severity
+Choice:Fined = set 2
+Min = 0
+
+# What reaches this NPC (Loud = the louder of the two above). Walls and closed doors damp it, so does distance; a noisy tavern
+# drowns it, a quiet temple or library carries it, nights are quieter. Who hears better: archetype, age, Khajiit ears.
+[Sum:HearLevel]
+True = set Loud - 4*Walls - 2.5*Doors - 0.15*Distance
+Place:Tavern = -2.5
+Place:Temple = 1
+Place:Library = 1
+Night = 1
+NpcArch:Explorer = 1
+NpcArch:Sage = 0.5
+NpcArch:Jester = 0.5
+Age:Elderly = -1.5
+NpcRace:Khajiit = 1
+Loud <= 0 = set 0
+
+# The sense: Saw / HeardClear / HeardMuffled / HeardFaint / None. Silent acts (donation, bribe) can only be seen.
+[First:WitnessSense]
+Clear >= 1 & Noticed >= 1 = Saw
+Clear >= 1 & Level >= 1 = HeardClear
+Level >= 7 = HeardClear
+Level >= 3 = HeardMuffled
+Level >= 1 = HeardFaint
+Default = None
+
+# Does a hearer know it was the player? Own numbers Alone (nobody but the victim had a clear view), Told (the victim has told
+# its colleagues by now), FirstTalk (the player is the first one it meets soon after), HoursSince, Sense, Severity.
+# 1 = linked (blames the player), 0.5 = suspicious (hints only), 0 = just a noise (never names the player).
+[Sum:WitnessLink]
+Base = 0
+FirstTalk >= 1 = set 0.5
+Told >= 1 = set 1
+Alone >= 1 = set 1
+Alone >= 1 & Sense <= 1 & Told < 1 = set 0.5
+
+# Hours until the victim has told the others in the building (-1 = never)
+[Sum:VictimTellHours]
+Base = 6
+Severity >= 3 = set 2
+Choice:CaughtPeeking = set 3
+Choice:StruckByNpc = set -1
+
+# "The first one it meets soon after" window (hours)
+[Sum:WitnessFirstTalkHours]
+Base = 1
+
+# How an unlinked or suspicious hearer takes it: Curious / Worried / Scared / Suspicious / Shrug (linked hearers use
+# [First:WitnessAttitude] like those who saw it). Own numbers as [Sum:WitnessOpinion] plus Fear. Children: Scared (in code).
+[First:HeardAttitude]
+Fear >= 1 = Scared
+Is:Children & Valence < 0 = Scared
+Linked >= 0.5 = Suspicious
+NpcArch:Outlaw & Place:Tavern = Shrug
+NpcArch:Outlaw & Choice:StruckNpc & Sense <= 2 = Shrug
+NpcArch:Jester & Place:Tavern = Shrug
+Place:Tavern & Choice:StruckNpc & Sense <= 1 = Shrug
+NpcArch:Ruler & Sense <= 1 = Shrug
+Severity >= 3 & Sense >= 3 = Scared
+NpcArch:Innocent & Severity >= 2 = Scared
+NpcArch:Innocent = Worried
+NpcArch:Caregiver = Worried
+Age:Elderly & Severity >= 2 = Worried
+Default = Curious
+
+# ================= Avenge / approve (v0.81.0; user go 2026-12-20 22:16; spec 10-witness-avenge.md FINAL, answers 23:10) =================
+# The witness's relation to the victim, worked out when the act happens. Own numbers Kin (same family name, same building),
+# SameBuilding, SameFaction (own faction or a shared guild group), EnemyFaction (DFU faction enemy lists, either way), RaceBase
+# ([Sum:PrejudiceBase] of the witness's race toward the victim's), VictimChild, WitnessChild. Words: Kin / Household / Child /
+# Faction / Rival / None. Place:<building type> = where it happened.
+[First:VictimRelation]
+Kin >= 1 = Kin
+VictimChild >= 1 & WitnessChild < 1 = Child
+EnemyFaction >= 1 = Rival
+RaceBase >= 1.7 & SameFaction < 1 & SameBuilding < 1 = Rival
+Place:Tavern & SameFaction < 1 = None
+SameBuilding >= 1 = Household
+SameFaction >= 1 = Faction
+Default = None
+
+# Acts a witness may avenge
+[List:WitnessAvengeKinds]
+True = StruckNpc
+True = Threatened
+
+# How much the witness fears the player (0..1): level, and a known reputation for violence (heard tag scores)
+[Sum:WitnessPlayerFear]
+True = min(Level, 30)/60
+Tag:Brawler >= 40 = +0.2
+Tag:Menace >= 40 = +0.25
+Is:Tough = -0.15
+Min = 0
+Max = 1
+
+# Chance the witness does something about it (one seeded roll per witness and act). Own numbers as [Sum:WitnessOpinion] plus
+# VictimRelation, Bonded (bonded with the player), PlayerFear, CanStrike. ArchCourage = the witness's courage.
+[Sum:WitnessAvengeChance]
+Base = 0
+VictimRelation >= 3 = set 0.7
+VictimRelation >= 2 & VictimRelation < 3 = set 0.4
+VictimRelation >= 1 & VictimRelation < 2 = set 0.2
+Severity >= 2 = x1.2
+Severity >= 3 = x1.3
+True = x(0.6 + ArchCourage*0.8)
+NpcArch:Hero = x1.3
+NpcArch:Caregiver = x1.2
+NpcArch:Innocent = x0.6
+Is:Tough = x1.2
+PlayerFear >= 0.6 & VictimRelation < 3 = x0.5
+Bonded >= 1 = x0.6
+Heard >= 1 = x0.8
+Max = 0.95
+
+# What it does: None / Scold / Slap / Punch / Hurt (own number Avenge 1 = the roll above came up). Muffled or faint hearers scold
+# at most; kin can slap even when afraid, a punch needs courage (user 23:10 answer 3). Children never (in code); a hit only
+# when one can happen now (CanStrike, also in code).
+[First:WitnessAvenge]
+Avenge < 1 = None
+Bonded >= 1 & VictimRelation < 3 = Hurt
+Sense <= 2 = Scold
+CanStrike < 1 = Scold
+Choice:Threatened & VictimRelation >= 2 & ArchCourage >= 0.5 = Slap
+Choice:Threatened = Scold
+PlayerFear >= 0.6 & VictimRelation >= 3 & ArchCourage < 0.6 = Slap
+PlayerFear >= 0.6 & VictimRelation < 3 = Scold
+VictimRelation >= 3 & ArchCourage >= 0.5 & Severity >= 2 = Punch
+VictimRelation >= 2 & ArchCourage >= 0.7 & Severity >= 3 = Punch
+VictimRelation >= 2 = Slap
+Is:Tough & Severity >= 2 = Slap
+Default = Scold
 
 # ================= Area opinion (v0.76.1, foundation system 9; user answers 2026-12-20 04:49/04:51, spec 09-area-opinion.md) =================
 # Two reads, never saved, never shown: GOSSIP (this town's fresh talk, TownTalk) and REPUTATION (the region's arrived tags +
@@ -3668,3 +4231,529 @@ Base = 0.6
 # v0.76.2: chance an area line uses the act/tag lines ([Area:...:<Act|Tag>]) rather than the general mood lines with variants
 [Sum:AreaActLineChance]
 Base = 0.6
+
+# ======================================================================================================================
+# v0.84.0 PEEK REQUEST + INTERACTION MOMENTS (Peek.cs, Moments.cs; user go 2026-12-21 04:13, spec research/peek-request-spec.md)
+# Asking an adult NPC that has a Lower portrait for a peek (a Services row). Never children (code guard). HIDDEN values:
+# nothing here is shown on screen; log lines only behind the tester log.
+# ======================================================================================================================
+
+# Personality band of the ask row wording (PeekAskLines.txt): 0-9 ... 90-99, and 100 = its own "super smooth" reward band.
+[First:PerBand]
+PER >= 100 = Per100
+PER >= 90 = Per90
+PER >= 80 = Per80
+PER >= 70 = Per70
+PER >= 60 = Per60
+PER >= 50 = Per50
+PER >= 40 = Per40
+PER >= 30 = Per30
+PER >= 20 = Per20
+PER >= 10 = Per10
+Default = Per0
+
+# A poor place: the lowest of society asks for coin first (and may name a price on its own).
+[Group:PeekPoorPlace]
+All = BuildingQuality >= 1, BuildingQuality <= 5
+
+[Group:PeekPoor]
+Any = Is:PeekPoorPlace
+
+# Who doesn't care who is watching (user 04:06: lewd house workers, the lowest of the low, Lovers and fitting archetypes).
+[Group:PeekNoShame]
+Any = Is:Lewd, Is:PeekPoorPlace, NpcArch:Lover, NpcArch:Jester, NpcArch:Outlaw
+
+# Willing at all (with or without money). Own numbers: AskedToday (this NPC, today), Witnesses (people within 8 m).
+[Sum:PeekChance]
+Base = 0.12
+True = NpcDisposition/250 + (PER - 50)/250
+Bonded >= 1 = +0.1
+MemGood > 0 = +0.05
+MemGrudge > 0 = -0.15
+NpcEvents:PeekShown >= 1 = +0.15
+NpcEvents:PeekPaid >= 1 = +0.1
+NpcEvents:CaughtPeeking >= 1 = -0.1
+TrustBand:Trusting = +0.08
+TrustBand:Wary = -0.08
+Is:Lewd = +0.45
+NpcDeity:Dibella = +0.15
+NpcSocial:Underworld = +0.08
+NpcSocial:Nobility = -0.12
+NpcRoyal = -0.3
+NpcSocial:Scholars = -0.08
+NpcGuild:MagesGuild = -0.05
+NpcGuild:Temple & !NpcDeity:Dibella = -0.1
+NpcGuild:KnightlyOrder = -0.08
+BuildingQuality >= 14 = -0.05
+NpcArch:Lover = +0.15
+NpcArch:Jester = +0.08
+NpcArch:Explorer = +0.06
+NpcArch:Innocent = -0.12
+NpcArch:Caregiver = -0.08
+NpcArch:Ruler = -0.12
+NpcArch:Sage = -0.08
+Tag:Charmer >= 15 = +0.05
+Tag:Creep >= 15 = -0.1
+Tag:Peeper >= 15 = -0.1
+Tag:Menace >= 15 = -0.1
+# tone fit (TONE RULE)
+Tone:Polite & NpcSocial:Nobility = +0.04
+Tone:Polite & NpcArch:Ruler = +0.04
+Tone:Polite & NpcArch:Innocent = +0.03
+Tone:Blunt & NpcSocial:Nobility = -0.08
+Tone:Blunt & NpcArch:Innocent = -0.08
+Tone:Blunt & NpcArch:Caregiver = -0.05
+Tone:Blunt & NpcArch:Outlaw = +0.04
+Tone:Blunt & Is:Lewd = +0.03
+Tone:Polite & NpcArch:Jester = -0.02
+# bystanders (not for the shameless)
+!Is:PeekNoShame = -0.07*min(Witnesses, 4)
+DayMood <= -4 = -0.08
+DayMood >= 4 = +0.05
+AskedToday >= 1 = -0.15
+AskedToday >= 2 = -0.2
+PeekRefused >= 1 = -0.05
+Min = 0
+Max = 0.95
+
+# A willing NPC wants paying first (user 04:06: lewd house workers do, unless they like you a lot).
+[Sum:PeekPayWant]
+Base = 0.1
+Is:Lewd = set 0.9
+Is:PeekPoor = +0.35
+NpcSocial:Underworld = +0.15
+NpcSocial:Merchants = +0.15
+NpcArch:Outlaw = +0.1
+NpcArch:Lover = -0.1
+NpcEvents:PeekPaid >= 1 = +0.1
+Opinion >= 40 = x0.5
+Bonded >= 1 = x0.6
+Min = 0
+Max = 0.95
+
+# "First time is free" (user 04:06, by web tags). Only before any earlier show.
+[Sum:PeekFirstFree]
+Base = 0
+Is:Lewd = set 0.25
+Is:Lewd & NpcArch:Lover = set 0.5
+Is:Lewd & NpcArch:Jester = set 0.4
+Is:Lewd & NpcArch:Ruler = set 0.05
+Is:PeekPoor & !Is:Lewd = set 0.1
+Is:Lewd & NpcSocial:Underworld = x0.6
+Opinion >= 20 = +0.1
+PER >= 70 = +0.05
+NpcEvents:PeekShown >= 1 = set 0
+NpcEvents:PeekPaid >= 1 = set 0
+Min = 0
+Max = 0.8
+
+# Delighted (the Lower's Hap face). Own numbers on the pay step: Paid 1, Ratio (paid / price).
+[Sum:PeekDelight]
+Base = 0.08
+True = max(0, PER - 60)/200
+Opinion >= 40 = +0.15
+Bonded >= 1 = +0.1
+NpcArch:Lover = +0.2
+NpcArch:Jester = +0.1
+NpcArch:Innocent = -0.05
+Tone:Polite & NpcArch:Lover = +0.05
+Paid >= 1 & Ratio > 1 = +min(0.35, 0.5*(Ratio - 1))
+Paid >= 1 & Ratio <= 1 = x0.6
+Min = 0
+Max = 0.9
+
+# Share of refusals that are a bust (the usual bust path: retaliation by profile/archetype, CaughtPeeking).
+[Sum:PeekHardNo]
+Base = 0.25
+NpcArch:Ruler = +0.25
+NpcArch:Hero = +0.1
+NpcArch:Innocent = +0.1
+NpcArch:Caregiver = +0.05
+NpcArch:Jester = -0.15
+NpcArch:Lover = -0.15
+NpcSocial:Nobility = +0.15
+NpcRoyal = +0.3
+NpcDeity:Dibella = -0.15
+Opinion <= -20 = +0.15
+Opinion >= 30 = -0.15
+Tone:Blunt = +0.1
+Tone:Polite = -0.08
+AskedToday >= 1 = +0.2
+Tag:Peeper >= 15 = +0.1
+Tag:Creep >= 15 = +0.1
+PeekRefused >= 1 = +0.1
+Is:Lewd = set 0.02
+Min = 0
+Max = 0.95
+
+# The answer. Own numbers: Roll/Chance, PayRoll/PayWant, FreeRoll/FirstFree, DelightRoll/Delight, HardRoll/HardNo, AskedToday, Witnesses.
+[First:PeekOutcome]
+Roll < Chance & PayRoll < PayWant & FreeRoll < FirstFree = Free
+Roll < Chance & PayRoll < PayWant = Price
+Roll < Chance & DelightRoll < Delight = Delighted
+Roll < Chance = Yes
+CoinRoll < ForCoin = Price
+HardRoll < HardNo = Busted
+Default = SoftNo
+
+# v0.84.4 (user 05:03: Red Lantern workers refused every time, "it's their job"): an NPC who would not show for nothing still
+# names a price when this roll wins (before any bust or soft no). Own numbers as above.
+[Sum:PeekForCoin]
+Base = 0
+Is:Lewd = set 0.85
+Is:Lewd & NpcArch:Ruler = set 0.6
+Is:PeekPoor & !Is:Lewd = set 0.3
+NpcSocial:Underworld & !Is:Lewd = +0.1
+NpcArch:Outlaw & !Is:Lewd = +0.05
+MemGrudge > 0 = x0.5
+NpcEvents:CaughtPeeking >= 1 = x0.6
+AskedToday >= 2 = x0.5
+Tone:Blunt & !Is:Lewd = x0.8
+Min = 0
+Max = 0.95
+
+# The asking price in gold (rounded in code, at least 1).
+[Sum:PeekPrice]
+Base = 20
+True = 2*BuildingQuality
+Is:Lewd = +25
+NpcSocial:Nobility = x3
+NpcSocial:Merchants = x1.3
+Is:PeekPoor = x0.6
+Opinion >= 20 = x0.8
+Opinion >= 50 = x0.7
+Bonded >= 1 = x0.8
+NpcEvents:PeekPaid >= 1 = x0.9
+PER >= 70 = x0.9
+Min = 5
+
+# Pay step amounts (own number Price).
+[Sum:PeekPayMore]
+True = round(Price*1.5)
+[Sum:PeekPayLess]
+True = round(Price*0.6)
+
+# Under-paying offends unless this roll wins (own numbers Ratio, Price, Paid).
+[Sum:PeekUnderpayAccept]
+Base = 0
+True = max(0, Ratio - 0.4)*0.5
+Is:PeekPoor = +0.2
+NpcArch:Lover = +0.1
+NpcArch:Jester = +0.1
+Opinion >= 30 = +0.15
+PER >= 70 = +0.1
+Tone:Polite = +0.05
+Tone:Blunt = -0.05
+NpcArch:Ruler = set 0
+# v0.85.1: insisting on a low offer after the "aw, come on..." second chance
+Insist >= 1 = x0.6
+Insist >= 1 & Is:PeekPoor = +0.1
+Min = 0
+Max = 0.8
+
+# ---- the "Peek" interaction moment (Moments.cs engine; own numbers Ticks, Warned, Seconds, Paid, Price, Ratio, Free, Delighted) ----
+# seconds between idle ticks while peeking (the usual idle escalation waits)
+[Sum:PeekIdleEvery]
+Base = 7
+NpcArch:Jester = x0.7
+NpcArch:Sage = x1.3
+
+# chance at each idle tick that the NPC is still happy to go on; a failed roll = the warning line (Lower Ang face), still
+# looking at the next tick = small penalty ([Sum:OpinionChange] PeekOverstay) and the view is taken back up
+[Sum:PeekPatience]
+Base = 0.75
+True = -0.12*Ticks + (PER - 50)/500
+Paid >= 1 = +0.1
+Ratio > 1 = +min(0.1, 0.2*(Ratio - 1))
+Delighted >= 1 = +0.1
+Free >= 1 = -0.05
+Opinion >= 40 = +0.05
+NpcArch:Lover = +0.08
+NpcArch:Innocent = -0.1
+NpcArch:Ruler = -0.08
+Is:Lewd & Paid < 1 = -0.1
+DayMood <= -4 = -0.05
+Min = 0.05
+Max = 0.95
+
+# chance an idle tick that keeps going says an idle line ([Moment:Peek:Idle:<Paid|Free|Asked|Mood>])
+[Sum:PeekIdleLineChance]
+Base = 0.7
+
+# seconds after the NPC took the view back in which looking down again = busted
+[Sum:PeekRelookWindow]
+Base = 8
+
+# days the "refused, will look anyway" memory lasts (user 04:26): Lower Ang face, catch odds up ([Sum:CatchChance] PeekRefused)
+[Sum:PeekRefusedDays]
+Base = 2
+NpcArch:Sage = +1
+NpcArch:Ruler = +1
+NpcArch:Jester = -1
+Is:Lewd = set 1
+Min = 1
+
+# Witness memories kept without a bond (system 8 normally needs one)
+[List:WitnessMemoryUnbonded]
+True = SawPeekPaid
+
+# ================= v0.85.10: fists raised at the peek price (user 2026-12-21 06:11) =================
+# HIDDEN. Raising the fists while the NPC waits for the peek price counts as an intimidation attempt: SocialActs.Intimidate
+# with the threat Strength (its rows: IntimidatePower, ThreatMeansPower Strength, CourageStart/Courage, IntimidateChance,
+# IntimidateBrave). Choice = its result Success | Fail | Brave. Own numbers Price, Roll (0..1), Inside (1 = in a building).
+# Yield = shows for free | Discount = a lower price, then the price menu again | Refuse = no peek | Escalate (below).
+[First:PeekThreatOutcome]
+Choice:Success & Is:Lewd & NpcArch:Ruler = Discount
+Choice:Success & Is:Lewd & Roll < 0.5 = Discount
+Choice:Success & NpcSocial:Underworld & Roll < 0.35 = Discount
+Choice:Success = Yield
+Choice:Brave = Escalate
+Choice:Fail & NpcRoyal = Escalate
+Choice:Fail & NpcGuild:KnightlyOrder = Escalate
+Choice:Fail & Is:Tough = Escalate
+Choice:Fail & NpcArch:Outlaw = Escalate
+Choice:Fail & Is:Lewd & Inside >= 1 & Roll < 0.5 = Escalate
+Default = Refuse
+
+# The share of the price left after a Discount (clamped 0.1..1 in code).
+[Sum:PeekThreatDiscount]
+Base = 0.5
+NpcArch:Ruler = x1.3
+NpcArch:Caregiver = x0.8
+NpcArch:Innocent = x0.8
+Is:Tough = x1.2
+
+# v0.86.0 (user 06:18): punched after knocking the peek price down (the discounted price still on screen). Choice = the punch
+# strength Weak | Solid | Hard; own numbers Roll (0..1), Power. Peek = frightened into showing (tag "Punched") | Normal = the usual
+# punch reaction. The punch's opinion change, events, witnesses and gossip apply either way (as PunchScared).
+[First:PeekPunchOutcome]
+Is:Tough = Normal
+NpcRoyal = Normal
+NpcGuild:KnightlyOrder = Normal
+NpcType:KnightlyGuard = Normal
+NpcArch:Hero = Normal
+NpcArch:Outlaw & Roll >= 0.2 = Normal
+Is:Lewd & Roll < 0.45 = Peek
+NpcArch:Innocent & Roll < 0.5 = Peek
+NpcArch:Caregiver & Roll < 0.4 = Peek
+Choice:Hard & Roll < 0.45 = Peek
+Choice:Solid & Roll < 0.3 = Peek
+Roll < 0.15 = Peek
+Default = Normal
+
+# What Escalate does (the punch reactions): HitBack | ThrowOut | Guards | Retaliate (the NPC's own retaliation profile).
+[First:PeekThreatEscalate]
+NpcRoyal = Guards
+NpcGuild:KnightlyOrder = Guards
+NpcType:KnightlyGuard = Guards
+Is:Lewd & Inside >= 1 = ThrowOut
+Is:Tough = HitBack
+NpcArch:Outlaw = HitBack
+NpcArch:Hero = HitBack
+Default = Retaliate
+
+# ================= v0.86.0: fists raised at ANY money choice (user standing rule 2026-12-21 06:15) =================
+# HIDDEN. Room nights/quote, training skills/quote, donation amounts (Second chances money steps use the Second chances
+# threat; the peek price has its own tables above). SocialActs.Intimidate with the threat Strength first.
+# Choice = Success | Fail | Brave. Own numbers Price, Quote (1 = a price is on the table), Room, Training, Donation (1/0),
+# Roll (0..1), Inside (1 = in a building).
+# Yield = free (a quote) or cowed (no quote yet: the next quote this talk gets Cowed = 1) | Discount = the quote again at
+# [Sum:FistsDealDiscount] x the price | Refuse = no deal | Escalate = [First:FistsDealEscalate].
+[First:FistsDealOutcome]
+Donation >= 1 & Choice:Brave = Escalate
+Donation >= 1 & NpcGuild:HolyOrder = Escalate
+Donation >= 1 = Refuse
+Choice:Success & Quote >= 1 & NpcArch:Ruler = Discount
+Choice:Success & Quote >= 1 & NpcSocial:Merchants & Roll < 0.6 = Discount
+Choice:Success & Quote >= 1 & Training >= 1 & Roll < 0.5 = Discount
+Choice:Success = Yield
+Choice:Brave = Escalate
+Choice:Fail & NpcRoyal = Escalate
+Choice:Fail & NpcGuild:KnightlyOrder = Escalate
+Choice:Fail & Is:Tough = Escalate
+Choice:Fail & Training >= 1 & NpcGuild:FightersGuild = Escalate
+Default = Refuse
+
+# The share of the quote left after a Discount (clamped 0.1..1 in code).
+[Sum:FistsDealDiscount]
+Base = 0.6
+NpcArch:Ruler = x1.25
+NpcArch:Caregiver = x0.85
+NpcArch:Innocent = x0.85
+Is:Tough = x1.15
+
+# What Escalate does (the punch reactions): HitBack | ThrowOut | Guards | Retaliate (the NPC's own retaliation profile).
+[First:FistsDealEscalate]
+NpcRoyal = Guards
+NpcGuild:KnightlyOrder = Guards
+NpcType:KnightlyGuard = Guards
+Room >= 1 & Inside >= 1 = ThrowOut
+Donation >= 1 = Retaliate
+Is:Tough = HitBack
+NpcGuild:FightersGuild = HitBack
+NpcArch:Outlaw = HitBack
+NpcArch:Hero = HitBack
+Default = Retaliate
+
+# ================= v0.86.3: fists raised right after a denial (user 2026-12-21 06:29) =================
+# HIDDEN. Seconds after a refusal in which raised fists count as an intimidation roll (any other choice ends it at once).
+[Sum:FistsDeniedWindow]
+Base = 15
+
+# Refused greeting / question: the Second chances threat. Others: Intimidate (threat Strength), then this. Choice = Success |
+# Fail | Brave. Own numbers Peek, Service, Training (1/0), Rule (1 = can't be bent: members only, too soon, too skilled),
+# Roll (0..1), Inside. Yield = the denied thing granted (Rule = a frightened excuse instead) | Refuse | Escalate.
+[First:FistsDeniedOutcome]
+Choice:Success & Rule >= 1 & Is:Tough = Refuse
+Choice:Success = Yield
+Choice:Brave = Escalate
+Choice:Fail & NpcRoyal = Escalate
+Choice:Fail & NpcGuild:KnightlyOrder = Escalate
+Choice:Fail & Is:Tough = Escalate
+Choice:Fail & NpcArch:Outlaw = Escalate
+Choice:Fail & Peek >= 1 & Is:Lewd & Inside >= 1 & Roll < 0.5 = Escalate
+Default = Refuse
+
+# What Escalate does (the punch reactions): HitBack | ThrowOut | Guards | Retaliate.
+[First:FistsDeniedEscalate]
+NpcRoyal = Guards
+NpcGuild:KnightlyOrder = Guards
+NpcType:KnightlyGuard = Guards
+Peek >= 1 & Is:Lewd & Inside >= 1 = ThrowOut
+Is:Tough = HitBack
+NpcGuild:FightersGuild = HitBack
+NpcArch:Outlaw = HitBack
+NpcArch:Hero = HitBack
+Default = Retaliate
+
+# ================= v0.85.0: training in the conversation (user go 2026-12-21 04:56, research/training-ui-spec.md) =================
+# HIDDEN values. The trainer quotes Price (the game's price: 100 x level for members, 400 x level for non-members at temples)
+# x this scale. Own numbers: Price, Member (1/0), Rank (-1 = not a member), GuildRep, SkillValue (the skill now), Level,
+# Prejudice (0..3). Choice = the skill id (Archery, ShortBlade...). Clamped 0.3..3 in code.
+# v0.85.5 Roleplay & Realism: with its training window, Price = ITS price (by skill when its variableTrainingPrice is on:
+# RRPrice = 1, so the SkillValue row below steps aside). Its intensive week ((Price + Level x 8 + 72) x 5) uses the same scale.
+[Sum:TrainPriceScale]
+Base = 1
+Tone:Polite = x0.95
+Tone:Blunt = x1.1
+NpcDisposition >= 50 = x0.92
+NpcDisposition >= 75 = x0.95
+NpcDisposition < 0 = x1.08
+NpcDisposition < -20 = x1.08
+Prejudice == 0 = x0.95
+Prejudice >= 2 = x1.1
+Prejudice >= 3 = x1.12
+Rank >= 3 = x0.95
+Rank >= 6 = x0.9
+GuildRep >= 40 = x0.95
+GuildRep < 0 = x1.1
+NpcArch:Caregiver = x0.93
+NpcArch:Sage = x0.97
+NpcArch:Hero = x0.97
+NpcArch:Ruler = x1.08
+NpcArch:Outlaw = x1.05
+NpcArch:Jester = x1.03
+NpcSocial:Underworld = x1.04
+LegalRep < -10 = x1.06
+SkillValue >= 40 & RRPrice < 1 = x1.05
+# v0.86.0: gave in to raised fists earlier in this talk
+Cowed >= 1 = x0.6
+Min = 0.35
+Max = 1.8
+
+# How the quote sounds (Service:Train:Quote:<band>), var Scale.
+[First:TrainPriceBand]
+Scale < 0.95 = Deal
+Scale > 1.05 = Steep
+Default = Fair
+
+# 1 = the trainer refuses outright (TONE RULE: a blunt demand to someone who doesn't like you). Same own numbers.
+[Sum:TrainRefuse]
+Base = 0
+Tone:Blunt & NpcDisposition < -10 = +1
+Tone:Blunt & NpcArch:Ruler & NpcDisposition < 20 = +1
+Tone:Normal & NpcDisposition < -40 = +1
+Prejudice >= 3 & NpcDisposition < 0 = +1
+Member >= 1 & Tone:Blunt & NpcDisposition >= -10 = set 0
+
+# Skill group for the NPC lines (Service:Train:Begin|Done:<Group>:<Mood>). Choice = the skill id.
+[First:TrainSkillGroup]
+Choice:ShortBlade = Combat
+Choice:LongBlade = Combat
+Choice:HandToHand = Combat
+Choice:Axe = Combat
+Choice:BluntWeapon = Combat
+Choice:Archery = Combat
+Choice:CriticalStrike = Combat
+Choice:Destruction = Magic
+Choice:Restoration = Magic
+Choice:Illusion = Magic
+Choice:Alteration = Magic
+Choice:Thaumaturgy = Magic
+Choice:Mysticism = Magic
+Choice:Lockpicking = Stealth
+Choice:Pickpocket = Stealth
+Choice:Stealth = Stealth
+Choice:Backstabbing = Stealth
+Choice:Streetwise = Stealth
+Choice:Swimming = Athletic
+Choice:Climbing = Athletic
+Choice:Dodging = Athletic
+Choice:Running = Athletic
+Choice:Jumping = Athletic
+Choice:Orcish = Language
+Choice:Harpy = Language
+Choice:Giantish = Language
+Choice:Dragonish = Language
+Choice:Nymph = Language
+Choice:Daedric = Language
+Choice:Spriggan = Language
+Choice:Centaurian = Language
+Choice:Impish = Language
+Choice:Medical = Learned
+Choice:Etiquette = Learned
+Choice:Mercantile = Learned
+Default = Learned
+
+# The session's screen fade, in real seconds (clamped 0.1..8 in code): out while the "let's begin" line plays, black, in.
+[Sum:TrainFadeOut]
+Base = 2.2
+[Sum:TrainBlackHold]
+Base = 0.8
+[Sum:TrainFadeIn]
+Base = 1.4
+
+# ================= v0.85.1: peek again / haggle (user 2026-12-21 05:24) =================
+# How long (game minutes) a new ask counts as "so soon" after the last peek ended. The row stays, greyed; pressing it gives
+# [Peek:Again:<Shown|Refused|Declined>]. Own numbers Shown / Refused / Declined (1 for the last outcome), Minutes.
+[Sum:PeekAgainSoon]
+Base = 120
+Refused >= 1 = set 360
+Declined >= 1 = set 45
+Shown >= 1 & Is:Lewd = set 30
+Shown >= 1 & NpcArch:Lover = x0.5
+Refused >= 1 & NpcArch:Jester = x0.5
+Min = 5
+
+# Offering the first price after a refused low offer: "Oh no, the rate has gone up!" Own numbers Price, Haggled.
+[Sum:PeekRateUp]
+Base = 0.15
+Is:Lewd = +0.1
+Is:PeekPoor = +0.05
+NpcArch:Outlaw = +0.1
+NpcArch:Jester = +0.1
+NpcArch:Ruler = +0.05
+NpcArch:Caregiver = -0.1
+NpcArch:Innocent = -0.1
+NpcSocial:Merchants = +0.05
+Opinion >= 30 = x0.5
+Tone:Blunt = +0.05
+Tone:Polite = -0.03
+Min = 0
+Max = 0.6
+
+# The new price when the rate goes up (own number Price; rounded in code, at least Price + 1).
+[Sum:PeekRateUpPrice]
+True = Price*1.25
+NpcArch:Outlaw = x1.1
+Is:PeekPoor = x0.9

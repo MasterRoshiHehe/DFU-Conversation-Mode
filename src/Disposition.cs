@@ -430,6 +430,7 @@ namespace ConversationMode
         public static void Adjust(SocialContext c, int delta, int tier, string reason)
         {
             if (!Social.Enabled || c == null || c.Npc == null || delta == 0) return;
+            if (delta < 0) Moments.OnOffence(c, reason);   // v0.84.0: any offence ends an interaction moment (its own penalty excepted)
             SocialNpcRecord r = c.Npc;
             int old = r.Opinion;
             // v0.35.0 (plan point 9): gains shrink the fonder the NPC already is (full at 0, 65% at 35, 30% at 70),

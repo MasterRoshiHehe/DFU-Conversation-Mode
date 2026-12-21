@@ -156,6 +156,8 @@ namespace ConversationMode
             if (Mode == 2 && RaceBarks.Tick(c, text, at, now)) return;   // v0.45.0: race voice barks
             AudioClip a = Clip();
             if (a == null) return;
+            CreatureVoice.Profile prof = CreatureVoice.For(c, Source());   // v0.82.0 creature voice profile on the click fallback too
+            if (prof != null && now - lastClickAt < MinInterval * prof.Cadence) return;
             string who = c != null && c.Npc != null ? c.Npc.Key : "?";
             if (who != pitchFor) { pitchFor = who; pitch = PitchFor(c); Debug.Log("[ConversationMode] Voice clicks: pitch " + pitch.ToString("0.00") + " for " + who + "."); }
             lastClickAt = now;
@@ -164,8 +166,8 @@ namespace ConversationMode
             // v0.31.5 (user): the melody follows the same letter logic as the lip-sync mouths: open vowels ring
             // higher and fuller, rounded and closed shapes lower and softer.
             char shape = MouthOverlay.ShapeAt(text, at);
-            s.pitch = pitch * Intonation(text, at, who) * ShapePitch(shape);
-            float vol = Volume * ShapeVolume(shape);
+            s.pitch = CreatureVoice.ClickPitch(prof, pitch) * Intonation(text, at, who) * ShapePitch(shape);
+            float vol = Volume * ShapeVolume(shape) * (prof != null ? prof.Volume : 1f) * SubtitleStyle.Volume;   // v0.83.0 line style volume
             try { vol *= DaggerfallWorkshop.DaggerfallUnity.Settings.SoundVolume; } catch { }
             s.PlayOneShot(a, vol);
         }

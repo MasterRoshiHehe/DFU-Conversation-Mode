@@ -38,8 +38,9 @@ namespace ConversationMode
                 AskRepeat.counts.Clear(); AskRepeat.exhausted.Clear(); AskRepeat.day = -1;
                 ContextualResponses.lookAllowed.Clear(); ContextualResponses.refusedTried.Clear();
                 ConversationLayout.asked.Clear(); ConversationLayout.askedDay.Clear(); ConversationLayout.seenTopics.Clear();
-                NpcDisposition.today.Clear(); NpcDisposition.awayAtOpen.Clear(); LongMemory.Reset(); Witness.Reset(); AreaOpinion.Reset();   // v0.74.0, v0.76.0, v0.76.1
+                NpcDisposition.today.Clear(); NpcDisposition.awayAtOpen.Clear(); LongMemory.Reset(); Witness.Reset(); AreaOpinion.Reset(); DayMood.Reset();   // v0.74.0, v0.76.0, v0.76.1, v0.79.0
                 Ripple.marks.Clear(); Ripple.ResetCache();   // v0.75.0
+                Peek.Reset(); Moments.Reset();   // v0.84.0
                 GuildEnvy.remarkDay.Clear();
                 Retaliation.LastFee.Clear();
                 ConversationModeMain.menuSaid.Clear(); ConversationModeMain.menuNpc = null;
@@ -62,7 +63,7 @@ namespace ConversationMode
         // here: that would wipe the live game's memory; CM Auto Test covers the save round trip and new game.)
         static readonly string[] PerSave =
         {
-            "AboutTalk.openedUp", "AboutTalk.learned", "AboutTalk.sessionFacts", "AboutTalk.pried", "AreaOpinion.spokeDay",
+            "AboutTalk.openedUp", "AboutTalk.learned", "AboutTalk.sessionFacts", "AboutTalk.pried", "AreaOpinion.spokeDay", "DayMood.cache", "DayMood.spoke",
             "AskRepeat.counts", "AskRepeat.exhausted", "ContextualResponses.lookAllowed", "ContextualResponses.refusedTried",
             "ConversationLayout.asked", "ConversationLayout.askedDay", "ConversationLayout.seenTopics",
             "ConversationModeMain.menuSaid", "ConversationModeMain.donations", "Events.list", "EyesUpHere.lastNotice",
@@ -75,6 +76,8 @@ namespace ConversationMode
         };
         static readonly string[] Shared =
         {
+            "Training.SpokenBuiltIn", "ConversationModeMain.TrainQuoteFb", "ConversationModeMain.TrainFb",   // v0.85.0 built-in wording
+            "ConversationModeMain.FistsDealFb", "ConversationModeMain.PeekThreatFb", "ConversationModeMain.PeekAgainFb", "ConversationModeMain.FistsDeniedFb",   // v0.85.10 / v0.86.0 built-in wording
             "AboutTalk.lines", "AboutTalk.styles", "AboutTalk.defaults", "AboutTalk.Distinct", "Archetypes.weights",
             "Archetypes.uniques", "Archetypes.cache", "CMTest.Notes", "CMTest.Forced", "CMTest.FakeLowerTags", "CMTest.PickedKeys", "ContextualResponses.retriedThisTalk",
             "ContextualResponses.shownThisTalk", "ContextualResponses.excuses", "ContextualResponses.ctxLines",
@@ -105,7 +108,7 @@ namespace ConversationMode
             "KhajiitSpeech.Contractions", "KhajiitSpeech.Inverting", "KhajiitSpeech.Inverted", "KhajiitSpeech.Adverbs",
             "KhajiitSpeech.NotVerbs", "KhajiitSpeech.Past", "KhajiitSpeech.Participles", "KhajiitSpeech.MidAdverbs",
             "KhajiitSpeech.NotPastEd", "KhajiitSpeech.Irregular", "LongMemory.kindIds", "LongMemory.idWords",
-            "LongMemory.valence", "LongMemory.DecideFallback", "LongMemory.AwayFallback", "MouthOverlay.records", "MouthOverlay.recordsCen", "CreatureRace.display", "CreatureRace.keyOfDisplay",
+            "LongMemory.valence", "LongMemory.DecideFallback", "LongMemory.AwayFallback", "MouthOverlay.records", "MouthOverlay.recordsCen", "CreatureRace.display", "CreatureRace.keyOfDisplay", "DayMood.lines", "ConversationLayout.brightIcons",
             "MouthOverlay.shapes", "NpcAge.pitchCache", "Prejudice.lines", "Prejudice.Nouns", "RaceBarks.all",
             "RaceBarks.fitPick", "RaceBarks.allowed", "Recognition.lines", "Recognition.Fallback", "Reflect.cache",
             "Reflect.enumNames", "Reflect.methods", "RefusalLines.pools", "RefusalLines.poolsIn", "RefusalLines.poolsOut",
@@ -115,6 +118,9 @@ namespace ConversationMode
             "Web.groups", "Web.parsed", "Web.NpcHeads", "Web.KnownHeads", "Web.KnownNumbers", "Web.npcCache", "Web.reported",
             "Web.TestSeen", "Web.TestBad", "Web.TestExamples", "Web.ParityRules", "Web.TestFallback", "Expr.Unknown",
             "WebSelfTest.errorKinds", "WebSelfTest.errorExamples", "WebSelfTest.wire",
+            "CreatureRace.hidden", "SubtitleStyle.picks", "SubtitleStyle.tagged",   // v0.81.2 / v0.83.0
+            "Peek.asked",   // v0.84.0
+            "Peek.lastEnd",   // v0.85.1
         };
 
         public static string TestRun()

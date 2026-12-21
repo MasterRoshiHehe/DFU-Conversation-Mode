@@ -1,0 +1,1378 @@
+# MemoryIdleLines.txt - memory mentions in idle lines (moment D, long-term memory). NPC writer 2, 2026-12-20.
+# Whole idle line, any idle stage, light only (idle never voices severity-3 memories).
+# Kind: [Memory:Idle:<Kind>(:Forgiven)(:<Era>)(:<Mood>)]; generic [Memory:Idle:<Good|Grudge>(:<Mood>)].
+# Web-tag variants on any key (all variants tried before base keys). Children: same keys + :Children, gentle kinds only, never adult fallback.
+
+[Memory:Idle:Good]
+I was just thinking of the good turn you did me.
+You've been good to me before. I remember.
+I don't forget kindness. Yours least of all.
+Funny, I was remembering the last good thing you did for me.
+You've a place in my good memories, you know.
+I remember what you did for me. I'm grateful still.
+Some folk you forget. You're not one of them.
+I still owe you a kind word for before.
+
+[Memory:Idle:Good:Angry]
+I'm cross with you, but I remember the good you did.
+You were kinder once. I'm holding on to that.
+I remember better days with you. Help me remember them.
+The good you did is the only thing keeping me patient.
+
+[Memory:Idle:Good:Neutral]
+I remember the good you did. That counts for something.
+You've done right by me before.
+I keep a short list of folk who've been good to me. You're on it.
+Your kindness hasn't slipped my mind.
+
+[Memory:Idle:Good:Happy]
+I'm glad you're here. I remember how good you were to me.
+Every time I see you, I think of your kindness.
+You've done me good before. It's a pleasure, truly.
+I remember your kindness fondly.
+
+[Memory:Idle:Grudge]
+I haven't forgotten what happened between us.
+I've a long memory, you know.
+I'm still turning over what you did that time.
+Some things don't wash out. What you did is one of them.
+I remember. Don't think I don't.
+You and I have history, and not the pleasant kind.
+I'm being polite. I'm also remembering.
+I've not quite let go of that time.
+
+[Memory:Idle:Grudge:Angry]
+I remember what you did. I'm in no mood to forget.
+Every word you say, I'm remembering that time.
+You've wronged me before. I'm watching for it again.
+I've not forgiven you. Not even close.
+
+[Memory:Idle:Grudge:Neutral]
+I remember what happened. I'm trying to set it aside.
+We have history. I'm not dwelling on it, yet.
+That time wasn't your finest hour. I remember.
+I'm giving you a fair hearing, despite what happened.
+
+[Memory:Idle:Grudge:Happy]
+We've had our troubles. I've mostly let them go.
+I remember the bad, but I'd rather remember the rest.
+There was a rough patch between us. It's behind us, I hope.
+I don't hold grudges long. Yours least of all.
+
+[Memory:Idle:StruckNpc]
+I still remember the feel of your fist.
+My jaw remembers you, even if you'd rather it didn't.
+You hit me once. I've not forgotten.
+Funny how a punch stays with you longer than a kind word.
+I keep thinking about the time you raised a hand to me.
+Every quiet moment with you, I remember that blow.
+
+[Memory:Idle:StruckNpc:Recent]
+The bruise you gave me has barely faded.
+It wasn't long ago you struck me. You'll forgive me for being wary.
+Still sore from your last visit, if you must know.
+Not long since you hit me, and here we are, chatting.
+
+[Memory:Idle:StruckNpc:Earlier]
+It's been a while since you struck me. I still remember it.
+The bruise healed a long while back. The memory didn't.
+Some time has passed since you hit me. Not enough, mind.
+
+[Memory:Idle:StruckNpc:Long]
+It was long ago you struck me, but I remember it plain as day.
+Ages have passed since you hit me. Some things don't fade.
+That blow was a long time ago. I've carried it all the same.
+
+[Memory:Idle:StruckNpc:Angry]
+Keep your hands where I can see them. I remember what they did.
+I'm thinking about that punch. You should be too.
+You struck me before. Give me a reason and I'll not stand for it twice.
+
+[Memory:Idle:StruckNpc:Neutral]
+I've tried to put the punch behind us. Mostly.
+We've had our trouble. My jaw has a long memory.
+I'm being civil, but I haven't forgotten the blow.
+
+[Memory:Idle:StruckNpc:Happy]
+You hit me once, and somehow we're still talking. Odd world.
+I've let the punch go. Mostly. Don't make me regret it.
+There was a time you struck me. I'd rather remember the better days since.
+
+[Memory:Idle:Ejected]
+I had you thrown out once. I remember it well.
+I haven't forgotten why you were shown the door.
+I had to send you packing once before. Let's not do that again.
+You were put out of here once. I remember why.
+That time ended with you on the other side of the door.
+I'm minding the time I had to have you removed.
+
+[Memory:Idle:Ejected:Recent]
+Not long ago I had you thrown out. Bold of you to be back so soon.
+You were put out only recently. I'm still deciding what to make of you.
+Your visit ended badly, and not long ago at that.
+
+[Memory:Idle:Ejected:Earlier]
+It's been a while since you were shown the door. I remember it, though.
+Some time back I had you put out. I'm watching to see if you've changed.
+A while ago you got yourself thrown out. You'll understand my caution.
+
+[Memory:Idle:Ejected:Long]
+It was long ago you were thrown out, but I've a good memory.
+Ages since I had you removed. I wonder if you remember it as well as I do.
+You got yourself put out of here long ago. Some things stick.
+
+[Memory:Idle:Ejected:Angry]
+I had you thrown out once. It would be easy enough to do again.
+Remember how it ended that time? I do.
+You were shown the door once already. I've not forgotten why.
+
+[Memory:Idle:Ejected:Neutral]
+You were thrown out once. I'm willing to see if it was a bad day.
+We had a falling out, and you were put out. That's done, I suppose.
+I've not forgotten it. I'm not holding it against you yet.
+
+[Memory:Idle:Ejected:Happy]
+I had you thrown out once, and look at us now.
+We've come a long way since I had you shown the door.
+You were put out once. I'm glad that wasn't the end of it.
+
+[Memory:Idle:Fined]
+You've paid for trouble here before. I remember.
+There was a fine, if I recall. I do recall.
+You've had to pay up once already. Let's not make it a habit.
+I remember the coin you had to hand over.
+Your trouble cost you once. I hope you learned something.
+Fines have a way of sticking in my mind.
+
+[Memory:Idle:Fined:Recent]
+You paid a fine here not long ago. It's still fresh.
+Only recently you had to pay for your trouble. I've not forgotten.
+That fine wasn't long ago. Mind yourself.
+
+[Memory:Idle:Fined:Earlier]
+Some time back you paid a fine. I still remember why.
+It's been a while since that fine. I hope it stuck with you as it did with me.
+A while ago you had to pay up. Old habits, I wonder?
+
+[Memory:Idle:Fined:Long]
+That fine was long ago, yet here I am remembering it.
+Ages since you paid for your trouble. I've a long memory for such things.
+It was a long time ago you were fined. I've not quite let it go.
+
+[Memory:Idle:Fined:Angry]
+You've paid once. I'd happily see you pay again.
+Remember the fine? It wasn't the last one, if you keep on.
+Coin didn't fix what you did, you know.
+
+[Memory:Idle:Fined:Neutral]
+You paid your fine. That's the end of it, I suppose.
+There was a fine once. Paid and done.
+I remember the fine, but a debt paid is a debt paid.
+
+[Memory:Idle:Fined:Happy]
+You paid your fine like an honest sort. I respect that.
+That fine's long settled as far as I'm concerned.
+You paid up without fuss. I remember that more than the trouble.
+
+[Memory:Idle:Threatened]
+You threatened me once. I remember the words.
+I've not forgotten the threat you made.
+When you spoke to me like that before, I took note.
+Threats have a way of staying with a person.
+You made your threats before. I'm still here.
+I keep turning over the last threat you made.
+
+[Memory:Idle:Threatened:Recent]
+You threatened me not long ago. You'll pardon my caution.
+Your threat is still ringing in my ears.
+It wasn't long ago you were making threats. I remember every word.
+
+[Memory:Idle:Threatened:Earlier]
+Some time ago you threatened me. I haven't forgotten.
+A while back you made your threats. I'm still wary of you.
+It's been a while since that threat. Not long enough.
+
+[Memory:Idle:Threatened:Long]
+It was long ago you threatened me. I still remember how it felt.
+Ages have passed since your threat. Some words don't fade.
+You threatened me a long time ago. I've carried it.
+
+[Memory:Idle:Threatened:Angry]
+You threatened me before. Try it again and see where it gets you.
+I remember your threat. I'm less afraid of it now.
+Your threats didn't work then. They won't now.
+
+[Memory:Idle:Threatened:Neutral]
+You threatened me once. I'm giving you the chance to be better.
+There was a threat once. I've put it aside, mostly.
+I remember your harsh words. I'm hoping they were a bad day.
+
+[Memory:Idle:Threatened:Happy]
+You threatened me once, and here we are, friends of a sort.
+I've forgiven the threat. Don't make me take that back.
+There were harsh words between us once. I'd rather remember better.
+
+[Memory:Idle:CaughtPeeking]
+I caught your eyes wandering once. I remember.
+You couldn't keep your eyes to yourself once.
+I haven't forgotten where your eyes went before.
+You were caught peeking once. I'm not likely to forget.
+I remember the time your gaze strayed.
+Some people learn their lesson. I'm still waiting to see about you.
+
+[Memory:Idle:CaughtPeeking:Recent]
+Not long ago I caught you peeking. It's still fresh.
+Only recently your eyes strayed where they shouldn't. I remember.
+It wasn't long ago you were caught looking. I've not forgotten.
+
+[Memory:Idle:CaughtPeeking:Earlier]
+A while back I caught you peeking. I still think of it.
+Some time ago your eyes wandered. I remember where.
+It's been a while since I caught you looking. I've a good memory.
+
+[Memory:Idle:CaughtPeeking:Long]
+It was long ago I caught you peeking. I remember all the same.
+Ages since your eyes wandered on me. Some things stick.
+A long time ago you couldn't keep your eyes to yourself. I recall it.
+
+[Memory:Idle:CaughtPeeking:Angry]
+I caught you once. I'd rather not catch you twice.
+I remember your wandering eyes. I've not warmed to the memory.
+You peeked before. I'm watching for it.
+
+[Memory:Idle:CaughtPeeking:Neutral]
+I caught you looking once. I'm willing to let it pass.
+There was a time your eyes wandered. We'll leave it there.
+I remember your peeking. I'm choosing not to dwell.
+
+[Memory:Idle:CaughtPeeking:Happy]
+I caught you peeking once. I'll admit it was almost flattering.
+You were caught looking once. I've had worse admirers.
+I remember your wandering eyes. I'm not cross about it anymore.
+
+[Memory:Idle:PersonalSpace]
+You crowded me once before. I remember.
+I haven't forgotten how close you pressed that time.
+You didn't know how to keep your distance once.
+You've been too close for comfort before. I recall it.
+I remember you getting in my face.
+Some folk have no sense of space. I remember you were one.
+
+[Memory:Idle:PersonalSpace:Recent]
+Not long ago you crowded me. It still bothers me.
+Only recently you were pressing too close. I remember.
+It wasn't long ago you forgot your manners about distance.
+
+[Memory:Idle:PersonalSpace:Earlier]
+Some time back you crowded me. I still think of it.
+A while ago you pressed too close. I remember.
+It's been a while since you got in my face. I've not forgotten.
+
+[Memory:Idle:PersonalSpace:Long]
+It was long ago you crowded me. I recall it still.
+Ages since you pressed too close. Some things stay with you.
+A long time ago you forgot my space. I've a long memory.
+
+[Memory:Idle:PersonalSpace:Angry]
+You crowded me once. I didn't like it then and I don't now.
+I remember how close you came. Don't do it again.
+You pressed in on me before. I've not forgiven it.
+
+[Memory:Idle:PersonalSpace:Neutral]
+You crowded me once. I'm letting it go.
+There was a time you came too close. We'll leave it there.
+I remember you pressing in. It was a bad moment, I suppose.
+
+[Memory:Idle:PersonalSpace:Happy]
+You crowded me once. Water under the bridge.
+I remember you coming too close. I've forgiven worse.
+There was a time you forgot my space. It doesn't trouble me now.
+
+[Memory:Idle:DemandRefused]
+I asked something of you once, and you refused. I remember.
+You turned me down before. I haven't forgotten.
+I asked once, and you said no.
+I recall the time you refused me.
+You refused what I asked once. That stays with a person.
+I asked, you wouldn't. I remember.
+
+[Memory:Idle:DemandRefused:Recent]
+Not long ago you refused me. It's still fresh.
+Only recently you turned me down. I remember.
+It wasn't long ago you said no to me.
+
+[Memory:Idle:DemandRefused:Earlier]
+Some time back you refused me. I still think of it.
+A while ago you turned me down. I remember.
+It's been a while since you refused me. I've not forgotten.
+
+[Memory:Idle:DemandRefused:Long]
+It was long ago you refused me. I recall it still.
+Ages since you turned me down. Some things stick.
+A long time ago you said no to me. I've a long memory.
+
+[Memory:Idle:DemandRefused:Angry]
+You refused me once. I'll not ask so nicely again.
+I remember you saying no. It still rankles.
+You turned me down before. Don't think I've forgotten.
+
+[Memory:Idle:DemandRefused:Neutral]
+You refused me once. Perhaps you had your reasons.
+I asked and you said no. That's done with.
+I remember you turning me down. I'm not dwelling on it.
+
+[Memory:Idle:DemandRefused:Happy]
+You refused me once. I've forgiven it, mostly.
+You said no to me before. I suppose I'd have done the same.
+I remember you turning me down. No hard feelings now.
+
+[Memory:Idle:SawViolence]
+I remember what I saw you do.
+I've not forgotten the violence I saw from you.
+I watched you hurt someone once. It stays with me.
+You've a heavy hand. I've seen it.
+I remember how rough you were with someone.
+I saw what you're capable of. I can't unsee it.
+
+[Memory:Idle:SawViolence:Recent]
+Not long ago I saw you hurt someone. It's still fresh.
+What I saw you do recently hasn't left my mind.
+It wasn't long ago I watched you lay into someone.
+
+[Memory:Idle:SawViolence:Earlier]
+Some time back I saw you hurt someone. I still think of it.
+A while ago I watched you turn violent. I remember.
+It's been a while since I saw what you did. Not long enough.
+
+[Memory:Idle:SawViolence:Long]
+It was long ago I saw you hurt someone. I recall it still.
+Ages since I watched you turn violent. Some sights stay.
+A long time ago I saw what you're capable of. I remember.
+
+[Memory:Idle:SawViolence:Angry]
+I saw what you did. I've not made peace with it.
+I remember the violence. Don't think I'll forget.
+I watched you hurt someone. I'm not easy around you.
+
+[Memory:Idle:SawViolence:Neutral]
+I saw you hurt someone once. Perhaps there was cause.
+I remember what I saw. I'm trying not to judge.
+I watched you turn violent once. I'm still making up my mind about you.
+
+[Memory:Idle:SawViolence:Happy]
+I saw you hurt someone once. I'll grant they likely had it coming.
+I remember the violence, but you've been decent to me.
+What I saw you do once, I've set aside.
+
+[Memory:Idle:Donated]
+I remember your generosity.
+You gave once, and it hasn't been forgotten.
+Your donation did more good than you know.
+I still think of the coin you gave.
+Not many give freely. You did.
+I remember your offering well.
+
+[Memory:Idle:Donated:Recent]
+Your donation was not long ago. It's already done some good.
+I'm still grateful for your recent offering.
+You gave so recently. I've not stopped thinking of it.
+
+[Memory:Idle:Donated:Earlier]
+Some time back you gave generously. I remember.
+A while ago you made an offering. It's not forgotten.
+It's been a while since your donation. I still think of it.
+
+[Memory:Idle:Donated:Long]
+It was long ago you gave, but I remember it well.
+Ages since your offering. Good deeds stay with a person.
+A long time ago you gave freely. I've not forgotten.
+
+[Memory:Idle:Donated:Angry]
+You gave generously once. I'm trying to remember that now.
+I remember your donation. It's the only reason I'm still talking.
+You were generous once. I wish I saw that side today.
+
+[Memory:Idle:Donated:Neutral]
+I remember your donation. It was kindly done.
+You gave once. That counts for something.
+Your offering hasn't been forgotten.
+
+[Memory:Idle:Donated:Happy]
+Your generosity still warms me.
+I remember your offering fondly.
+You gave so freely. I've thought well of you since.
+
+[Memory:Idle:GiftGiven]
+I still have fond thoughts about that gift.
+You gave me something once. I remember.
+That gift of yours meant more than you know.
+I remember your gift well.
+Not many think to bring a gift. You did.
+I still think of the gift you gave me.
+
+[Memory:Idle:GiftGiven:Recent]
+Your gift was not long ago. I'm still pleased with it.
+I've been thinking about your recent gift.
+It wasn't long ago you brought me something. That was kind.
+
+[Memory:Idle:GiftGiven:Earlier]
+Some time back you gave me a gift. I remember.
+A while ago you brought me something. It's not forgotten.
+It's been a while since your gift. I still think of it.
+
+[Memory:Idle:GiftGiven:Long]
+It was long ago you gave me a gift. I remember it well.
+Ages since your gift. Some kindnesses stay with a person.
+A long time ago you brought me something. I've not forgotten.
+
+[Memory:Idle:GiftGiven:Angry]
+You gave me a gift once. I'm trying to remember that.
+I remember your gift. It's keeping me civil.
+You were kind once. A gift, as I recall.
+
+[Memory:Idle:GiftGiven:Neutral]
+I remember your gift. It was thoughtful.
+You gave me something once. That counts.
+Your gift hasn't been forgotten.
+
+[Memory:Idle:GiftGiven:Happy]
+Your gift still makes me smile.
+I remember your gift fondly.
+You gave me something once. I've thought well of you since.
+
+[Memory:Idle:Helped]
+I remember the help you gave me.
+You helped me once. I haven't forgotten.
+Your help meant a great deal.
+I still think of how you helped.
+Not everyone would have helped. You did.
+I owe you for that help, I remember.
+
+[Memory:Idle:Helped:Recent]
+Your help was not long ago. I'm still grateful.
+You helped me so recently. I've not stopped thinking of it.
+It wasn't long ago you lent a hand. That was good of you.
+
+[Memory:Idle:Helped:Earlier]
+Some time back you helped me. I remember.
+A while ago you lent a hand. It's not forgotten.
+It's been a while since you helped me. I still think of it.
+
+[Memory:Idle:Helped:Long]
+It was long ago you helped me, but I remember it well.
+Ages since your help. Good deeds stay with a person.
+A long time ago you lent a hand. I've not forgotten.
+
+[Memory:Idle:Helped:Angry]
+You helped me once. I'm trying to remember that now.
+I remember your help. It's the only reason I'm still civil.
+You were good to me once. I wish I saw that today.
+
+[Memory:Idle:Helped:Neutral]
+I remember your help. It was kindly done.
+You helped me once. That counts for something.
+Your help hasn't been forgotten.
+
+[Memory:Idle:Helped:Happy]
+Your help still warms my heart.
+I remember your help fondly.
+You helped me once. I've thought well of you since.
+
+[Memory:Idle:Apologised]
+You apologised once. I remember that.
+Not everyone owns their mistakes. You did.
+I remember your apology.
+You said sorry once and meant it. I think.
+Your apology stayed with me.
+I still think about the time you apologised.
+
+[Memory:Idle:Apologised:Recent]
+Your apology was not long ago. I've taken it to heart.
+You apologised so recently. I'm still thinking it over.
+It wasn't long ago you said sorry. That mattered.
+
+[Memory:Idle:Apologised:Earlier]
+Some time back you apologised. I remember.
+A while ago you said sorry. It's not forgotten.
+It's been a while since your apology. I still think of it.
+
+[Memory:Idle:Apologised:Long]
+It was long ago you apologised, but I remember it.
+Ages since your apology. Some words stay.
+A long time ago you said sorry. I've not forgotten.
+
+[Memory:Idle:Apologised:Angry]
+You apologised once. I'm wondering if I'll need another.
+I remember your apology. I'm trying to hold on to it.
+You said sorry before. That buys you some patience.
+
+[Memory:Idle:Apologised:Neutral]
+I remember your apology. It was fairly said.
+You apologised once. That counts.
+Your apology hasn't been forgotten.
+
+[Memory:Idle:Apologised:Happy]
+Your apology settled things between us. I'm glad of it.
+I remember your apology fondly.
+You said sorry once. I've thought better of you since.
+
+[Memory:Idle:SawKindness]
+I remember the kindness I saw from you.
+I saw you do a good turn once. It stays with me.
+Not everyone is kind when it costs them. I saw you were.
+I remember what I saw you do for someone.
+You've a good heart. I've seen it.
+I still think of the kindness I saw from you.
+
+[Memory:Idle:SawKindness:Recent]
+Not long ago I saw you do someone a kindness. It's still fresh.
+What I saw you do recently was good of you.
+It wasn't long ago I watched you help someone.
+
+[Memory:Idle:SawKindness:Earlier]
+Some time back I saw you do a good turn. I remember.
+A while ago I watched you help someone. It's not forgotten.
+It's been a while since I saw your kindness. I still think of it.
+
+[Memory:Idle:SawKindness:Long]
+It was long ago I saw your kindness, but I remember it well.
+Ages since I watched you help someone. Good deeds stay.
+A long time ago I saw what you're like. I've not forgotten.
+
+[Memory:Idle:SawKindness:Angry]
+I saw you be kind once. I'm trying to remember that now.
+I remember your kindness. It's keeping me civil.
+You were good to someone once. I wish I saw that today.
+
+[Memory:Idle:SawKindness:Neutral]
+I remember the kindness I saw. It was well done.
+I saw you help someone once. That counts.
+Your kindness hasn't been forgotten.
+
+[Memory:Idle:SawKindness:Happy]
+I still smile thinking of the kindness I saw from you.
+I remember your good turn fondly.
+I saw you help someone once. I've thought well of you since.
+
+[Memory:Idle:StruckNpc:Forgiven]
+You struck me once. I've forgiven it, truly.
+That punch is behind us. I mean that.
+I remember the blow, but I've let it go.
+
+[Memory:Idle:StruckNpc:Forgiven:Angry]
+I forgave you the punch. Don't make me take it back.
+I've forgiven the blow once. I'm not sure I'd manage twice.
+
+[Memory:Idle:StruckNpc:Forgiven:Neutral]
+The punch is forgiven. Not forgotten, but forgiven.
+We settled the matter of that blow. It stays settled.
+
+[Memory:Idle:StruckNpc:Forgiven:Happy]
+I can almost laugh about that punch now. Almost.
+You hit me once, and I forgave you. Best choice I made.
+
+[Memory:Idle:Ejected:Forgiven]
+I had you thrown out once. That's all forgiven now.
+The last time you were put out, well, that's in the past.
+I've let go of the time I had you shown the door.
+
+[Memory:Idle:Ejected:Forgiven:Angry]
+I forgave you for getting thrown out. Don't earn it again.
+That's forgiven. My patience isn't endless, though.
+
+[Memory:Idle:Ejected:Forgiven:Neutral]
+You were put out once. We've moved past it.
+That business with the door is forgiven.
+
+[Memory:Idle:Ejected:Forgiven:Happy]
+I had you thrown out once. Hard to believe now.
+We laugh about you being shown the door, don't we? Well, I do.
+
+[Memory:Idle:Fined:Forgiven]
+That fine's paid and forgiven.
+You paid for your trouble. I don't hold it against you anymore.
+The fine is behind us both.
+
+[Memory:Idle:Fined:Forgiven:Angry]
+I forgave the trouble that got you fined. Don't start more.
+The fine's forgiven. Another wouldn't be.
+
+[Memory:Idle:Fined:Forgiven:Neutral]
+The fine is settled and forgiven.
+I remember the fine. I hold nothing against you for it.
+
+[Memory:Idle:Fined:Forgiven:Happy]
+The fine? Long forgiven. You've more than made up for it.
+You paid, I forgave, and here we are. Good.
+
+[Memory:Idle:Threatened:Forgiven]
+You threatened me once. I've forgiven it.
+Those harsh words are forgiven.
+I remember the threat, but I've let it go.
+
+[Memory:Idle:Threatened:Forgiven:Angry]
+I forgave your threat. Another would be harder.
+The threat is forgiven. My patience has limits.
+
+[Memory:Idle:Threatened:Forgiven:Neutral]
+Your threat is forgiven. We've moved past it.
+Harsh words were said. They're forgiven.
+
+[Memory:Idle:Threatened:Forgiven:Happy]
+You threatened me once. Hard to picture now.
+Your threat is long forgiven. You've been better since.
+
+[Memory:Idle:CaughtPeeking:Forgiven]
+I caught you peeking once. It's forgiven.
+Your wandering eyes are forgiven, for now.
+I remember your peeking, but I've let it go.
+
+[Memory:Idle:CaughtPeeking:Forgiven:Angry]
+I forgave your peeking. Don't make me regret it.
+That's forgiven. Twice wouldn't be.
+
+[Memory:Idle:CaughtPeeking:Forgiven:Neutral]
+Your peeking is forgiven. Let's leave it there.
+I caught you once. It's forgiven.
+
+[Memory:Idle:CaughtPeeking:Forgiven:Happy]
+I caught you peeking once. I've forgiven it, and maybe I was flattered.
+Your wandering eyes? Forgiven. Mostly amusing, now.
+
+[Memory:Idle:PersonalSpace:Forgiven]
+You crowded me once. It's forgiven.
+You came too close before. I've let it go.
+I remember you pressing in, but it's forgiven.
+
+[Memory:Idle:PersonalSpace:Forgiven:Angry]
+I forgave you crowding me. Don't do it again.
+That's forgiven. My space still matters.
+
+[Memory:Idle:PersonalSpace:Forgiven:Neutral]
+You crowded me once. Forgiven.
+I've let go of you pressing too close.
+
+[Memory:Idle:PersonalSpace:Forgiven:Happy]
+You crowded me once. I barely mind now.
+That's long forgiven. You're good company these days.
+
+[Memory:Idle:DemandRefused:Forgiven]
+You refused me once. I've forgiven it.
+You turned me down before. No hard feelings now.
+I remember you saying no, but it's forgiven.
+
+[Memory:Idle:DemandRefused:Forgiven:Angry]
+I forgave you refusing me. I'd rather not need to again.
+That's forgiven. Don't push it.
+
+[Memory:Idle:DemandRefused:Forgiven:Neutral]
+You turned me down once. Forgiven.
+I've let go of you refusing me.
+
+[Memory:Idle:DemandRefused:Forgiven:Happy]
+You refused me once. I understand it better now.
+That's forgiven. You've made it up to me.
+
+[Memory:Idle:SawViolence:Forgiven]
+I saw you hurt someone once. I've made my peace with it.
+What I saw you do is forgiven, in my eyes at least.
+I remember the violence, but I've let it go.
+
+[Memory:Idle:SawViolence:Forgiven:Angry]
+I forgave what I saw. I'd rather not see it again.
+That's forgiven. Twice would be harder.
+
+[Memory:Idle:SawViolence:Forgiven:Neutral]
+What I saw you do once is forgiven.
+I've let go of what I saw.
+
+[Memory:Idle:SawViolence:Forgiven:Happy]
+I saw you at your worst once. I've seen better from you since.
+That's forgiven. You've shown me another side.
+
+[Memory:Idle:GiftGiven:Children]
+You gave me a present! I still have it.
+I remember your present. It was the best!
+You're the one who gave me a present!
+
+[Memory:Idle:GiftGiven:Happy:Children]
+I still love the present you gave me!
+Your present made me so happy!
+
+[Memory:Idle:GiftGiven:Neutral:Children]
+You gave me a present once. I remember.
+I remember your present. Thank you.
+
+[Memory:Idle:GiftGiven:Angry:Children]
+You gave me a present once. I'm still a bit cross, though.
+I remember your present. That was nice of you.
+
+[Memory:Idle:Helped:Children]
+You helped me! I remember.
+You're the one who helped me!
+I told everyone you helped me!
+
+[Memory:Idle:Helped:Happy:Children]
+You helped me! You're the best!
+I still remember you helping me. Thank you!
+
+[Memory:Idle:Helped:Neutral:Children]
+You helped me once. I remember.
+I remember you helping me.
+
+[Memory:Idle:Helped:Angry:Children]
+You helped me once. I'm still a bit cross, though.
+I remember you helping me. That was nice.
+
+[Memory:Idle:Apologised:Children]
+You said sorry to me once. I remember.
+You said sorry. That was nice.
+I remember when you said sorry.
+
+[Memory:Idle:Apologised:Happy:Children]
+You said sorry, so we're friends now!
+I remember you saying sorry. I'm glad.
+
+[Memory:Idle:Apologised:Neutral:Children]
+You said sorry once. I remember.
+You said sorry. That's good.
+
+[Memory:Idle:Apologised:Angry:Children]
+You said sorry once. Maybe say it again?
+I remember you said sorry before.
+
+[Memory:Idle:SawKindness:Children]
+I saw you be nice to someone!
+You were kind to somebody. I saw!
+I remember you being nice to someone.
+
+[Memory:Idle:SawKindness:Happy:Children]
+I saw you be nice to someone. You're good!
+You were so kind to somebody. I remember!
+
+[Memory:Idle:SawKindness:Neutral:Children]
+I saw you be nice to someone once.
+I remember you being kind to somebody.
+
+[Memory:Idle:SawKindness:Angry:Children]
+I'm a bit grumpy, but I saw you be nice once.
+You were nice to somebody before. I remember.
+
+[Memory:Idle:Good:Happy:Children]
+I remember you! You were nice!
+You're nice. I remember!
+
+[Memory:Idle:Good:Neutral:Children]
+I remember you. You were nice to me.
+You were kind before. I remember.
+
+[Memory:Idle:Good:Angry:Children]
+You were nice before. I remember.
+I'm a bit cross, but you were nice before.
+
+[Memory:Idle:Good:Arch:Innocent]
+I still think about how kind you were. People aren't always.
+You were so good to me. I hope you know I remember.
+I keep remembering the nice thing you did. It made my week.
+
+[Memory:Idle:Grudge:Arch:Innocent]
+I keep wondering why you did what you did. I never understood it.
+I try to think the best of everyone. You made that hard once.
+I still don't understand what happened between us. It hurt.
+
+[Memory:Idle:Good:Arch:Everyman]
+You did right by me before. That's more than most manage.
+I remember the good turn. Honest folk remember these things.
+You were decent to me once. I don't forget decent.
+
+[Memory:Idle:Grudge:Arch:Everyman]
+I'm a simple sort. I remember who wronged me.
+That time wasn't fair, and I've not forgotten it.
+I don't make a fuss, but I do remember.
+
+[Memory:Idle:Good:Arch:Hero]
+You stood by me once. A person remembers who stands by them.
+I remember your good deed. It's the mark of someone worth knowing.
+Courage and kindness both. I remember what you did.
+
+[Memory:Idle:Grudge:Arch:Hero]
+I've faced worse than you, but I remember what you did.
+A coward's act, that time. I don't forget those.
+You showed me your worst once. I'm waiting to see your best.
+
+[Memory:Idle:Good:Arch:Outlaw]
+You did me a good turn once. Where I come from, that's a debt.
+I don't trust easy, but I remember what you did.
+You were straight with me once. Rare enough to stick.
+
+[Memory:Idle:Grudge:Arch:Outlaw]
+I keep a tally of who's crossed me. You're on it.
+You did me dirty once. I remember faces.
+Most folk who cross me learn to regret it. Just saying.
+
+[Memory:Idle:Good:Arch:Explorer]
+Of all the folk I've met on my wanderings, I remember your kindness.
+You did me a good turn. I've told the story more than once.
+I remember the good you did. It's a fine memory to carry on the road.
+
+[Memory:Idle:Grudge:Arch:Explorer]
+I've met all sorts on my travels. I remember the ones who wronged me.
+That last meeting is a story I'd rather not tell again.
+Most of my memories are good ones. Not the one with you.
+
+[Memory:Idle:Good:Arch:Creator]
+Your kindness inspired me, you know. I remember it.
+I keep a mental sketchbook of good moments. You're in it.
+I remember what you did. It's a scene worth keeping.
+
+[Memory:Idle:Grudge:Arch:Creator]
+I remember that time in unpleasant detail. Occupational hazard.
+Some memories I'd paint over if I could. Yours is one.
+That time left a mark, and not the artful kind.
+
+[Memory:Idle:Good:Arch:Ruler]
+I reward loyalty. I remember yours.
+You've been useful to me before. I don't forget that.
+Good service is remembered. Yours was good.
+
+[Memory:Idle:Grudge:Arch:Ruler]
+I don't forget a slight. Yours least of all.
+You overstepped once. I keep accounts of such things.
+I remember your insolence. Mind it doesn't repeat.
+
+[Memory:Idle:Good:Arch:Magician]
+Your kindness left an impression. I've studied it, in a way.
+I remember the good you did. Such things have their own power.
+A kind act ripples outward. I remember yours.
+
+[Memory:Idle:Grudge:Arch:Magician]
+I remember what you did. Memory is a kind of magic, and mine is sharp.
+Some things leave a residue. What you did is one of them.
+I've a precise memory. That time is filed carefully.
+
+[Memory:Idle:Good:Arch:Lover]
+I still remember how sweet you were to me.
+You were good to me once. It made my heart warm.
+I think of your kindness more often than you'd guess.
+
+[Memory:Idle:Grudge:Arch:Lover]
+You hurt me once. I remember it more than I'd like.
+I wanted to like you. That time made that hard.
+My heart remembers that time, even if I'd rather it didn't.
+
+[Memory:Idle:Good:Arch:Caregiver]
+You helped when it mattered. I remember.
+I spend my days caring for others. Your kindness to me stayed with me.
+I remember your good heart. It's rare.
+
+[Memory:Idle:Grudge:Arch:Caregiver]
+I try to forgive everyone. I'm still working on you.
+I remember what happened. I'm trying to understand it.
+It hurt, what you did. I'm still mending.
+
+[Memory:Idle:Good:Arch:Jester]
+You were good to me once. I'm still trying to work out the catch.
+I remember your kindness. Don't worry, I won't tell anyone you're soft.
+You did me a good turn. I owe you a joke at least.
+
+[Memory:Idle:Grudge:Arch:Jester]
+That time was a laugh. Well, not for me.
+I remember what you did. I've been working on a joke about it.
+You know what's funny? How well I remember that time. Not funny, actually.
+
+[Memory:Idle:Good:Arch:Sage]
+I remember your kindness. Wisdom is remembering who was good to you.
+Good deeds are worth remembering. Yours is.
+I've thought about what you did. It speaks well of you.
+
+[Memory:Idle:Grudge:Arch:Sage]
+I remember what happened. I've been trying to understand why.
+A wise person remembers who wronged them, and why.
+I've considered that time carefully. I'm still not pleased.
+
+[Memory:Idle:Good:Race:Argonian]
+I remember the kindness you showed me. The roots of the Hist remember too.
+You were good to me. I keep that close.
+
+[Memory:Idle:Grudge:Race:Argonian]
+I remember what you did. My kind have long memories, like the marsh.
+The swamp forgets nothing. Neither do I.
+
+[Memory:Idle:Good:Race:Breton]
+I remember the good you did me. A Breton never forgets a favour.
+Your kindness is well remembered here.
+
+[Memory:Idle:Grudge:Race:Breton]
+I don't forget slights. Breton blood, I suppose.
+I remember that time. Courtesy only stretches so far.
+
+[Memory:Idle:Good:Race:DarkElf]
+I remember what you did. A Dunmer does not forget a kindness.
+You did me a good turn. That is remembered among my kind.
+
+[Memory:Idle:Grudge:Race:DarkElf]
+My people remember wrongs for generations. I remember yours.
+A Dunmer forgets nothing. Least of all a slight.
+
+[Memory:Idle:Good:Race:HighElf]
+Your kindness was noted. An Altmer remembers.
+I remember what you did. It was gracious of you.
+
+[Memory:Idle:Grudge:Race:HighElf]
+I remember your conduct. It was beneath us both.
+An Altmer has a long life and a longer memory.
+
+[Memory:Idle:Good:Race:Khajiit]
+This one remembers your kindness. It is a warm thing to carry.
+Khajiit does not forget a friend. You were good to this one.
+
+[Memory:Idle:Grudge:Race:Khajiit]
+This one remembers what you did. Khajiit has a long memory.
+You wronged this one once. This one has not forgotten.
+
+[Memory:Idle:Good:Race:Ohmes]
+This one remembers your kindness. It still warms this one.
+You were good to this one. This one remembers it well.
+
+[Memory:Idle:Grudge:Race:Ohmes]
+This one has not forgotten what you did.
+Khajiit remembers. This one most of all.
+
+[Memory:Idle:Good:Race:Nord]
+You did me good once. A Nord remembers friends.
+I remember your kindness. Honest and true.
+
+[Memory:Idle:Grudge:Race:Nord]
+I remember what you did. A Nord's grudge runs deep.
+Wrong a Nord once and it is remembered till the end.
+
+[Memory:Idle:Good:Race:Orc]
+You did right by me. An Orc remembers that.
+I remember your kindness. It's not forgotten in the stronghold either.
+
+[Memory:Idle:Grudge:Race:Orc]
+An Orc never forgets an insult. I remember yours.
+I remember what you did. Blood remembers.
+
+[Memory:Idle:Good:Race:Redguard]
+You did me a good turn. A Redguard repays such things.
+I remember your kindness. Honour demands it.
+
+[Memory:Idle:Grudge:Race:Redguard]
+I remember what you did. A Redguard does not forget dishonour.
+That time stained your name with me.
+
+[Memory:Idle:Good:Race:WoodElf]
+I remember your kindness. The Green remembers too.
+You did me a good turn. That's well remembered among Bosmer.
+
+[Memory:Idle:Grudge:Race:WoodElf]
+I remember what you did. A Bosmer doesn't forget a wrong.
+The forest forgets nothing, and neither do I.
+
+[Memory:Idle:Good:Race:Imperial]
+Your kindness was well noted. I remember it.
+You did me a good turn. Civilised people remember such things.
+
+[Memory:Idle:Grudge:Race:Imperial]
+I remember your conduct. It was most uncivil.
+An Imperial keeps careful records. Yours is not flattering.
+
+[Memory:Idle:Good:Race:FlameAtronach]
+Your kindness still burns warm in me.
+I remember what you did. The flame holds it.
+
+[Memory:Idle:Grudge:Race:FlameAtronach]
+I remember your offence. It smoulders still.
+What you did is not ash yet. It still burns.
+
+[Memory:Idle:Good:Race:FrostAtronach]
+Your kindness thawed me a little. I remember.
+I remember what you did. Even ice holds some warmth.
+
+[Memory:Idle:Grudge:Race:FrostAtronach]
+I remember your offence. It is frozen in me.
+What you did will not melt away.
+
+[Memory:Idle:Good:Race:StormAtronach]
+Your kindness crackles in my memory still.
+I remember what you did. It sparked something.
+
+[Memory:Idle:Grudge:Race:StormAtronach]
+I remember your offence. It thunders in me still.
+What you did charges the air between us.
+
+[Memory:Idle:Good:Race:DaedraSeductress]
+You were sweet to me, mortal. I remember.
+Your kindness was a pleasant surprise. I recall it fondly.
+
+[Memory:Idle:Grudge:Race:DaedraSeductress]
+You crossed me once, mortal. I remember every detail.
+Daedra have long memories. Mine is longer.
+
+[Memory:Idle:Good:Race:Dremora]
+You did me a service, mortal. It is remembered.
+I recall your conduct. It was worthy.
+
+[Memory:Idle:Grudge:Race:Dremora]
+You insulted a Dremora once. I have not forgotten.
+My kind remember every slight, mortal.
+
+[Memory:Idle:Good:Race:Spriggan]
+Your kindness took root in me. I remember.
+I remember what you did. The leaves still whisper of it.
+
+[Memory:Idle:Grudge:Race:Spriggan]
+I remember your offence. It has thorns.
+What you did grew wild in my memory.
+
+[Memory:Idle:Good:Race:Centaur]
+You were good to me. I remember it well.
+Your kindness is remembered among my herd.
+
+[Memory:Idle:Grudge:Race:Centaur]
+I remember what you did. My kind do not forget a wrong.
+You crossed me once. I remember.
+
+[Memory:Idle:Good:Race:Giant]
+You were kind to me. Big memory, me.
+I remember what you did. Good thing.
+
+[Memory:Idle:Grudge:Race:Giant]
+You did bad thing. I remember.
+Me not forget what you did.
+
+[Memory:Idle:Good:Race:Ghost]
+Even in death, I remember your kindness.
+I remember what you did. It warms what is left of me.
+
+[Memory:Idle:Grudge:Race:Ghost]
+I remember your offence. Death has not dulled it.
+What you did follows me, even now.
+
+[Memory:Idle:Good:Race:Goblin]
+You good to me once. Me remember.
+Kind one. Me not forget.
+
+[Memory:Idle:Grudge:Race:Goblin]
+You hurt me once. Me remember.
+Bad thing you did. Me not forget.
+
+[Memory:Idle:Good:Race:Harpy]
+You were kind to me. I remember it.
+I remember what you did. Kindness is rare.
+
+[Memory:Idle:Grudge:Race:Harpy]
+I remember what you did. Harpies hold grudges.
+You wronged me once. I remember every word.
+
+[Memory:Idle:Good:Race:Nymph]
+Your kindness lingers like a song. I remember.
+I remember what you did. Sweet, like the spring.
+
+[Memory:Idle:Grudge:Race:Nymph]
+I remember your offence. It muddied my waters.
+What you did still ripples through me.
+
+[Memory:Idle:Good:Race:Lamia]
+Your kindness is remembered, warm-blood.
+I remember what you did. It was unexpected.
+
+[Memory:Idle:Grudge:Race:Lamia]
+I remember your offence. My kind coil around a grudge.
+What you did lingers, like venom.
+
+[Memory:Idle:Good:Social:Commoners]
+Folk like me don't get many kindnesses. I remember yours.
+You were good to me. Not many bother with the likes of me.
+
+[Memory:Idle:Grudge:Social:Commoners]
+Folk like me remember who treats us poorly.
+I may be common, but my memory isn't.
+
+[Memory:Idle:Good:Social:Merchants]
+You've been a good customer and a better friend. I remember.
+In my trade, you remember who treats you fairly. You did.
+
+[Memory:Idle:Grudge:Social:Merchants]
+In my trade, you remember bad dealings. I remember yours.
+I keep accounts of coin and of conduct. Yours is in the red.
+
+[Memory:Idle:Good:Social:Scholars]
+I've noted your kindness, in my head at least.
+Good deeds are worth recording. I remember yours.
+
+[Memory:Idle:Grudge:Social:Scholars]
+I've a scholar's memory for detail. That time is well recorded.
+I remember what you did, with footnotes.
+
+[Memory:Idle:Good:Social:Nobility]
+Your service to me is remembered.
+Few earn my gratitude. You did.
+
+[Memory:Idle:Grudge:Social:Nobility]
+I do not forget insolence. Yours least of all.
+Your conduct was noted. Unfavourably.
+
+[Memory:Idle:Good:Social:Underworld]
+You did me a solid once. I remember.
+Where I come from, you remember who helped you.
+
+[Memory:Idle:Grudge:Social:Underworld]
+You crossed me. In my line of work, that gets remembered.
+I've got a list. You're on it.
+
+[Memory:Idle:Good:FightersGuild]
+You fought fair with me once. I remember.
+A guild hand remembers who did them a good turn.
+
+[Memory:Idle:Grudge:FightersGuild]
+You struck at me before. A fighter doesn't forget a blow.
+I remember what you did. I've trained since, mind.
+
+[Memory:Idle:Good:MagesGuild]
+Your kindness is well documented in my memory.
+A mage remembers who aided them.
+
+[Memory:Idle:Grudge:MagesGuild]
+I've a mage's memory. That time is perfectly preserved.
+I remember your conduct. Precisely.
+
+[Memory:Idle:Good:HolyOrder]
+The gods saw your kindness. So did I.
+Your good deed is remembered in my prayers.
+
+[Memory:Idle:Grudge:HolyOrder]
+I pray for forgiveness for you. I'm still remembering, though.
+The gods forgive. I'm working on it.
+
+[Memory:Idle:Good:Temple]
+Your kindness is remembered in the temple as well as by me.
+The faithful remember good deeds. I remember yours.
+
+[Memory:Idle:Grudge:Temple]
+The temple teaches forgiveness. I'm still learning that with you.
+I remember what you did. I've prayed on it.
+
+[Memory:Idle:Good:KnightlyOrder]
+Your honour was noted. I remember it.
+A knight remembers who stood true.
+
+[Memory:Idle:Grudge:KnightlyOrder]
+Your conduct was dishonourable. A knight does not forget.
+I remember what you did. My oath reminds me.
+
+[Memory:Idle:Good:DarkBrotherHood]
+You did me a favour. I remember. Quietly.
+Some debts are worth remembering. Yours is.
+
+[Memory:Idle:Grudge:DarkBrotherHood]
+I remember faces. Yours especially.
+I don't forget those who cross me. It's bad for business.
+
+[Memory:Idle:Good:Necromancers]
+Your kindness is preserved in my memory, like a fine specimen.
+I remember what you did. Death cannot take that.
+
+[Memory:Idle:Grudge:Necromancers]
+I remember your offence. It does not rot.
+Some memories outlast the flesh. Yours will.
+
+[Memory:Idle:Good:Bards]
+Your kindness could fill a ballad. I remember it.
+I remember what you did. A fine verse, that.
+
+[Memory:Idle:Grudge:Bards]
+I remember that time. It would make a sorry song.
+A bard never forgets a bad scene. Yours was one.
+
+[Memory:Idle:Good:Witches]
+Your kindness is remembered, sweetling.
+I remember what you did. The coven does too.
+
+[Memory:Idle:Grudge:Witches]
+I remember your offence. Witches never forget.
+What you did is woven into my memory.
+
+[Memory:Idle:Good:Akatosh]
+Akatosh sees all in time. I remember your kindness.
+Your good deed is remembered, as Akatosh remembers all.
+
+[Memory:Idle:Grudge:Akatosh]
+Time does not erase what you did. I remember.
+Akatosh guards time. I guard my memory of you.
+
+[Memory:Idle:Good:Arkay]
+Arkay blesses the kind. I remember yours.
+Your good deed is remembered, as Arkay remembers every soul.
+
+[Memory:Idle:Grudge:Arkay]
+Arkay teaches patience. I'm being patient, but I remember.
+I remember what you did. Arkay forgives, I'm still working on it.
+
+[Memory:Idle:Good:Dibella]
+Dibella smiles on kindness. I remember yours.
+Your good deed was beautiful. I remember it.
+
+[Memory:Idle:Grudge:Dibella]
+Dibella loves beauty. What you did was ugly.
+I remember what you did. Dibella would frown on it.
+
+[Memory:Idle:Good:Julianos]
+Julianos teaches wisdom. Remembering kindness is wise.
+I remember your good deed. Logic demands it.
+
+[Memory:Idle:Grudge:Julianos]
+Julianos teaches justice. I remember what you did.
+I remember your conduct. Wisdom requires it.
+
+[Memory:Idle:Good:Kynareth]
+Kynareth blesses the kind. I remember yours.
+Your kindness is remembered, like the wind remembers the sky.
+
+[Memory:Idle:Grudge:Kynareth]
+I remember what you did. Kynareth's winds carry it.
+Even the wind remembers. So do I.
+
+[Memory:Idle:Good:Mara]
+Mara loves kindness. I remember yours.
+Your good deed warms my heart, as Mara warms all.
+
+[Memory:Idle:Grudge:Mara]
+Mara teaches forgiveness. I'm trying, but I remember.
+I remember what you did. Mara asks me to forgive.
+
+[Memory:Idle:Good:Stendarr]
+Stendarr rewards mercy. I remember yours.
+Your good deed is remembered, as Stendarr remembers the merciful.
+
+[Memory:Idle:Grudge:Stendarr]
+Stendarr teaches mercy. I'm trying, but I remember.
+I remember what you did. Stendarr would want me to forgive.
+
+[Memory:Idle:Good:Zenithar]
+Zenithar rewards honest dealing. I remember yours.
+Your good deed is remembered, like an honest trade.
+
+[Memory:Idle:Grudge:Zenithar]
+Zenithar rewards honesty. I remember your dishonesty.
+I remember what you did. Zenithar keeps accounts too.
+
+[Memory:Idle:Good:RedLantern]
+You were sweet to me once. In my line of work, that's rare.
+I remember your kindness. Not many treat me well.
+
+[Memory:Idle:Grudge:RedLantern]
+I remember what you did. Folk in my line don't forget a bad customer.
+You treated me poorly once. I remember.
+
+[Memory:Idle:Good:Sly]
+You did me a good turn. I remember. Quietly.
+Kindness is rare in my circles. I remember yours.
+
+[Memory:Idle:Grudge:Sly]
+I remember what you did. I keep a careful tally.
+You crossed me once. I don't forget.
+
+[Memory:Idle:Good:Noble]
+Your service to me is remembered.
+Few earn my favour. You did.
+
+[Memory:Idle:Grudge:Noble]
+I remember your insolence. It was noted.
+Your conduct was beneath you. I remember.
+
+[Memory:Idle:Good:Age:Young]
+You were good to me. I'll remember that for ages.
+I keep thinking of the nice thing you did.
+
+[Memory:Idle:Grudge:Age:Young]
+I'm young, not stupid. I remember what you did.
+I remember that time. It wasn't fair.
+
+[Memory:Idle:Good:Age:Mature]
+I've lived long enough to know kindness when I see it. I remember yours.
+Your good deed stays with me.
+
+[Memory:Idle:Grudge:Age:Mature]
+I've lived long enough to remember who wronged me.
+I remember what you did. Age hasn't dulled it.
+
+[Memory:Idle:Good:Age:Elderly]
+At my age, I remember the kind ones. You're one.
+My memory's not what it was, but I remember your kindness.
+
+[Memory:Idle:Grudge:Age:Elderly]
+My memory may be failing, but not for what you did.
+At my age, you remember who wronged you.
+
+[Memory:Idle:Good:Gender:Male]
+A man remembers who did him a good turn.
+I remember your kindness. I'm grateful.
+
+[Memory:Idle:Grudge:Gender:Male]
+A man remembers who wronged him.
+I remember what you did. I'm not one to forget.
+
+[Memory:Idle:Good:Gender:Female]
+A woman remembers kindness. I remember yours.
+I remember what you did. It was lovely.
+
+[Memory:Idle:Grudge:Gender:Female]
+A woman remembers who wronged her.
+I remember what you did. Don't think I've forgotten.
+
+[Memory:Idle:Good:Rep:Low]
+Folk say you're trouble. I remember you were good to me.
+Your name's mud around here, but I remember your kindness.
+
+[Memory:Idle:Grudge:Rep:Low]
+Folk say you're trouble. I remember why.
+Your name's poor around here, and I remember what you did.
+
+[Memory:Idle:Good:Rep:Neutral]
+I don't know much of your name, but I remember your kindness.
+You're not well known, but I remember what you did.
+
+[Memory:Idle:Grudge:Rep:Neutral]
+I don't know your name well, but I remember what you did.
+You're not well known, but I remember that time.
+
+[Memory:Idle:Good:Rep:High]
+Your good name is well earned. I remember your kindness.
+Folk speak well of you. I can see why.
+
+[Memory:Idle:Grudge:Rep:High]
+Folk speak well of you. I remember otherwise.
+Your name's good around here, but I remember what you did.
+
+[Memory:Idle:Good:Tone:Polite]
+You've always been courteous. I remember your kindness too.
+Your manners and your kindness. I remember both.
+
+[Memory:Idle:Grudge:Tone:Polite]
+You're polite now. You weren't that time.
+Your manners are good today. I remember when they weren't.
+
+[Memory:Idle:Good:Tone:Normal]
+I remember your kindness. It's a good memory.
+You did me a good turn once. I remember.
+
+[Memory:Idle:Grudge:Tone:Normal]
+I remember what you did. It's still on my mind.
+That time hasn't left me.
+
+[Memory:Idle:Good:Tone:Blunt]
+You're blunt, but I remember you were kind.
+No frills, but I remember your good deed.
+
+[Memory:Idle:Grudge:Tone:Blunt]
+You're blunt now. You were worse that time.
+I remember what you did. No need for more of it.
+
+[Memory:Idle:Good:Children]
+You were nice to me! I remember.
+I still think about the nice thing you did.
+You're the kind one. I remember you!
+I told my friends how nice you were.
+

@@ -321,6 +321,9 @@ namespace ConversationMode
         }
 
         DaggerfallPopupWindow basePopup;                    // the NPC's own service popup, parked under the talk
+        // v0.79.2 (user 21:22, donation went back to "I'll have... the join guild"): the follow-up window being answered in
+        // place is never on the stack, on purpose. TickServices must not take that for "the service is over".
+        DaggerfallPopupWindow inPlaceFollowUp;
         readonly List<ServiceEntry> baseServices = new List<ServiceEntry>();
         bool inPlaceRun;
 
@@ -422,11 +425,14 @@ namespace ConversationMode
             {
                 foreach (ServiceEntry e in entries) { e.FromMenu = false; e.FollowUp = true; }
                 servicePopup = np;
+                inPlaceFollowUp = np;
                 CurrentServices.Clear();
                 CurrentServices.AddRange(entries);
                 ServicesVersion++;
                 Debug.Log(LogTag + "Service follow-up: " + np.GetType().Name + " with " + entries.Count + " choice(s)" + (prompt != null ? ", text \"" + Shorten(prompt) + "\"" : "") + ", answered in place.");
                 string say = !string.IsNullOrEmpty(prompt) ? prompt : entries.Count > 0 ? FollowLine("Service:Which", "Which will it be?") : null;
+                // v0.79.2: our own donation path goes straight to its amount rows (the game's "how much" box text is not said)
+                if (donationFrags != null && entries.Exists(x => x.Donation)) { say = null; Debug.Log(LogTag + "Donate: amount page opens in place."); }
                 if (entries.Count == 0)
                 {
                     // text only: the NPC says it and the service is done
@@ -467,6 +473,7 @@ namespace ConversationMode
         // The chain is over: the NPC's own services come back (if its popup still lives under the talk).
         void BackToBaseServices()
         {
+            inPlaceFollowUp = null;
             CurrentServices.Clear();
             if (basePopup != null && DaggerfallUI.UIManager.ContainsWindow(basePopup))
             {
@@ -524,6 +531,45 @@ namespace ConversationMode
             RunService(entry);
         }
 
+        // v0.79.3 (user 21:31: "an amount of my own" greeted again and dropped to the menu): the temple's donation box is
+        // answered in place and is never on the stack, so closing the talk for it left only the guild popup (a new talk).
+        // Now a number box opens OVER the conversation (as Bribe's own sum does); the typed sum then runs exactly like a
+        // listed amount (DonateRun: thanks line, opinion, memory). Cancelling it brings the amount page back.
+        void DonateOwnAmount()
+        {
+            DaggerfallInputMessageBox ib = servicePopup as DaggerfallInputMessageBox;
+            ConversationLayout lay = CurrentLayout();
+            if (ib == null || lay == null) { Debug.Log(LogTag + "Donate: own amount without the donation box; the old path is used."); FollowOwnAmount(); return; }
+            Action again = () => { ConversationLayout l2 = CurrentLayout(); if (l2 != null) OpenFollowUp(l2); };
+            try
+            {
+                DaggerfallInputMessageBox box = new DaggerfallInputMessageBox(DaggerfallUI.UIManager, DaggerfallUI.UIManager.TopWindow as DaggerfallBaseWindow);
+                box.SetTextBoxLabel("Gold: ");
+                box.TextBox.Numeric = true;
+                box.TextBox.MaxCharacters = 7;
+                // the box closes before it reports the input: the amount page comes back first, a valid sum then replaces it
+                box.OnClose += () => again();
+                box.OnGotUserInput += (sender, input) =>
+                {
+                    int amount;
+                    if (!int.TryParse(input, out amount) || amount <= 0) return;
+                    if (amount > PlayerGold()) { ConversationLayout.Notice("You don't have that much gold."); return; }
+                    int tone = lay.ToneIndex();
+                    string row = DonateRow("Service:Donate:Amount", tone, DonateAmountFallback, amount);
+                    string said = SvcFill(row.Trim(), tone, amount, null);
+                    var entry = new ServiceEntry { Label = amount + " gold", Kind = "Amount", Donation = true, FollowUp = true, Run = () => DonateRun(ib, amount) };
+                    Debug.Log(LogTag + "Donate: own amount " + amount + " gold typed.");
+                    FollowPick(entry, said);
+                };
+                box.Show();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning(LogTag + "Donate: own amount box failed: " + ex.Message);
+                again();
+            }
+        }
+
         string DonateRow(string key, int tone, string[] fb, int gold)
         {
             string s = SvcSay(key, tone, fb, false);
@@ -547,7 +593,7 @@ namespace ConversationMode
                     string sofar = ContextualResponses.JoinSentence(frags, false).TrimEnd();
                     if (sofar.EndsWith("...")) sofar = sofar.Substring(0, sofar.Length - 3).TrimEnd();
                     string said0 = SvcFill(sofar + " " + own.Trim(), tone, -1, null);
-                    rows.Add(new ConversationLayout.ResponseRow { Labels = new[] { label, label, label }, Act = () => { ConversationLayout l = CurrentLayout(); if (l != null) { l.ClearResponseRows(); l.AddPlayerLine(said0); } FollowOwnAmount(); } });
+                    rows.Add(new ConversationLayout.ResponseRow { Labels = new[] { label, label, label }, Act = () => { ConversationLayout l = CurrentLayout(); if (l != null) { l.ClearResponseRows(); l.AddPlayerLine(said0); } DonateOwnAmount(); } });
                     continue;
                 }
                 int amount = 0;
@@ -568,6 +614,7 @@ namespace ConversationMode
             lay.SetResponseRows(rows, true, ConversationLayout.CategoriesLeft ? new[] { head, head, head } : null, back);
             lay.ServiceRows = true;
             ConversationLayout.GoldHud = true;
+            MarkFistsDeal("Donation", rows);   // v0.86.0 rule: raised fists here = a threat
             Log("Donate: amount page, {0} row(s), header '{1}'.", rows.Count, head);
         }
 

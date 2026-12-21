@@ -1,0 +1,1691 @@
+# DayMoodLines.txt - daily mood (CM system, backlog 8). NPC writer 2, 2026-12-20.
+# Words Grumpy|Cheerful|Hurried|Tired. Time Dawn|Day|Evening|Night.
+# A) Aside before the greeting: [DayMood:<Word>:<Time>] then [DayMood:<Word>], web-tag variants on the word key.
+#    Children only from sections ending :Children. :Tired variant = the PLAYER is tired.
+# B) Idle suffix: [Idle:<Mood>:<1-3>:DayMood:<Word>] (never for children).
+
+[DayMood:Grumpy]
+Not my day, I warn you.
+I woke up on the wrong side of everything.
+Don't expect much cheer from me.
+Everything's gone wrong today.
+I'm in a foul temper, so mind yourself.
+Ugh. Another one of those days.
+My patience is short today.
+Today is testing me, and I'm losing.
+
+[DayMood:Cheerful]
+What a lovely day it's turning out to be!
+I'm in fine spirits today.
+Everything seems to be going my way.
+Ah, a good day for a chat.
+I can't stop smiling today.
+Good things are happening, I can feel it.
+I'm feeling generous with my time today.
+What a day! Nothing could spoil it.
+
+[DayMood:Hurried]
+I've a hundred things to do, so quickly now.
+I'm in a rush, but go on.
+Make it quick, I've no time to spare today.
+Busy, busy. What is it?
+I'm running behind as it is.
+Short and sweet, if you please.
+I can spare a moment. Just one.
+No time, no time. Well?
+
+[DayMood:Tired]
+I'm worn out today. Forgive me.
+I barely slept. Bear with me.
+I'm so tired I can hardly think.
+Pardon me if I yawn.
+My feet ache and my head's heavy.
+I could sleep standing up.
+It's been a long day already.
+I'm running on nothing today.
+
+[DayMood:Grumpy:Dawn]
+Too early for anything good to happen.
+The sun's barely up and I'm already cross.
+Mornings and I are not friends.
+Early, cold, and grumpy. What is it?
+Couldn't you have waited until I woke properly?
+
+[DayMood:Grumpy:Day]
+Half the day gone, and all of it bad.
+This day has been nothing but trouble.
+It's been one thing after another.
+The day's dragging on and so is my temper.
+Nothing's gone right since I woke.
+
+[DayMood:Grumpy:Evening]
+What a day. I've had enough of it.
+The day's ending badly, like it started.
+I'm counting the hours until this day is over.
+One more thing today, and I'll scream.
+Evening already, and still no peace.
+
+[DayMood:Grumpy:Night]
+At this hour? My mood was bad enough already.
+It's late and I'm in no temper for company.
+The night hasn't improved my mood.
+Late, tired, and cross. Well?
+I should be asleep, not sulking.
+
+[DayMood:Cheerful:Dawn]
+Good morning! What a fine start.
+Up with the sun and glad of it!
+A fresh day, and I'm ready for it.
+Morning! I've a good feeling about today.
+Early, but cheerful. Hello!
+
+[DayMood:Cheerful:Day]
+What a fine day this is!
+The day's been kind to me so far.
+Good weather in my heart today.
+Everything's going well! Hello!
+A lovely day for a chat.
+
+[DayMood:Cheerful:Evening]
+What a good day it's been!
+Evening, and I'm still smiling.
+A fine day, ending well.
+Good evening! I've had a lovely day.
+The day's been kind. Hello!
+
+[DayMood:Cheerful:Night]
+A late hello, and a happy one!
+Night, and I'm still in fine spirits.
+Even this late, I'm glad of company.
+Good night to you! A cheerful one.
+Late, but what a good day it's been.
+
+[DayMood:Hurried:Dawn]
+Early, and already behind. Quickly now.
+The day's barely begun and I'm rushing.
+No time this morning. What is it?
+Up early to get ahead, and still behind.
+Quick, please. The morning's slipping away.
+
+[DayMood:Hurried:Day]
+Middle of the day, and so much left. Quickly.
+I'm rushed off my feet today.
+Can't stop long. What is it?
+Everything at once today. Well?
+Quickly, please. I'm behind.
+
+[DayMood:Hurried:Evening]
+Evening, and still so much to do.
+The day's nearly gone and I'm not done. Quickly.
+I'm trying to finish before dark. What is it?
+No time to spare tonight. Well?
+Running late as usual. Quickly.
+
+[DayMood:Hurried:Night]
+Even at this hour, I'm rushing.
+I should be finished by now. Quickly.
+Late, and still busy. What is it?
+No time, even now. Well?
+Quick, please. It's late enough already.
+
+[DayMood:Tired:Dawn]
+Too early. I'm barely awake.
+Forgive me, I've only just opened my eyes.
+Morning already? I could sleep for hours.
+I didn't sleep well. Bear with me.
+Still half asleep. What is it?
+
+[DayMood:Tired:Day]
+It's not even evening and I'm exhausted.
+I'm dragging myself through this day.
+The day's worn me thin.
+I need a rest. What is it?
+Tired already. Bear with me.
+
+[DayMood:Tired:Evening]
+What a long day. I'm spent.
+Evening, finally. I'm exhausted.
+The day's wrung me out.
+I'm ready to drop. What is it?
+Long day. Forgive me if I yawn.
+
+[DayMood:Tired:Night]
+It's late and I'm dead on my feet.
+I should be asleep. What is it?
+Night, and I'm half asleep already.
+I can barely keep my eyes open.
+Late. Tired. Be quick, please.
+
+[DayMood:Grumpy:Children]
+I'm cross today. Everything's gone wrong.
+I don't want to talk. I'm grumpy.
+Hmph. Bad day.
+Nobody lets me do anything today.
+
+[DayMood:Cheerful:Children]
+It's the best day ever!
+I'm so happy today!
+Today is a good day! Hello!
+Guess what? I'm in a good mood!
+
+[DayMood:Hurried:Children]
+I've got to run, quick!
+I'm in a hurry! What is it?
+Quick, quick! I'm busy!
+I can't stay long, I've got things to do!
+
+[DayMood:Tired:Children]
+I'm sleepy.
+I'm so tired today.
+Yawn. I want a nap.
+I didn't sleep much. I'm tired.
+
+[DayMood:Grumpy:Dawn:Children]
+It's too early. I'm grumpy.
+I didn't want to get up.
+Mornings are the worst.
+
+[DayMood:Cheerful:Dawn:Children]
+Good morning! I'm awake early!
+Morning! It's going to be a good day!
+
+[DayMood:Tired:Night:Children]
+I should be in bed.
+It's so late. I'm sleepy.
+
+[DayMood:Hurried:Evening:Children]
+I've got to get home before dark!
+Quick, it's getting late!
+
+[DayMood:Grumpy:Tired]
+You look as worn out as I feel, and I feel awful.
+Neither of us slept, by the look of it. Hmph.
+
+[DayMood:Cheerful:Tired]
+You look exhausted! Still, what a lovely day.
+Tired, are you? I'm too happy to be tired.
+
+[DayMood:Hurried:Tired]
+You look worn out. I've no time to be. Quickly.
+Tired? I'd love to be, but I'm too busy.
+
+[DayMood:Tired:Tired]
+You look as tired as I am.
+We're a pair today, aren't we? Exhausted.
+
+[Idle:Angry:1:DayMood:Grumpy]
+Well? I've no patience today.
+Say something, or don't. My day's ruined either way.
+Hmph. Speak.
+
+[Idle:Angry:2:DayMood:Grumpy]
+Today of all days, you stand there silent.
+You're making a bad day worse.
+Still nothing? Wonderful.
+
+[Idle:Angry:3:DayMood:Grumpy]
+This day just keeps getting worse. Speak!
+My temper's at its end.
+Say something, or let me sulk in peace.
+
+[Idle:Neutral:1:DayMood:Grumpy]
+Well? I'm not in the mood for waiting.
+Hm? Say something.
+I'm waiting, and not happily.
+
+[Idle:Neutral:2:DayMood:Grumpy]
+You're not helping my mood.
+Still silent? Typical, today.
+Hurry up and speak.
+
+[Idle:Neutral:3:DayMood:Grumpy]
+I've had enough of today, and of this silence.
+Speak, or I'll stop listening.
+My patience is gone today.
+
+[Idle:Happy:1:DayMood:Grumpy]
+I like you, but today I'm short of patience. Speak.
+Bad day, but go on.
+Well? Cheer me up.
+
+[Idle:Happy:2:DayMood:Grumpy]
+Even you can't fix today by staring. Speak.
+Say something nice. I need it.
+Still quiet? Hmph.
+
+[Idle:Happy:3:DayMood:Grumpy]
+Please, say something. Today's been hard enough.
+Even for you, my patience is thin.
+Come on. Speak.
+
+[Idle:Angry:1:DayMood:Cheerful]
+You won't spoil my good day by standing there. Speak.
+Well? I'm in too good a mood to stay angry.
+Say something.
+
+[Idle:Angry:2:DayMood:Cheerful]
+I'm trying to keep my good mood. Help me.
+Still nothing? My good day's slipping.
+Speak, please.
+
+[Idle:Angry:3:DayMood:Cheerful]
+You're testing even a good mood.
+Speak, before my day turns.
+Enough silence.
+
+[Idle:Neutral:1:DayMood:Cheerful]
+Lost for words? It's a lovely day for them.
+Take your time. I'm in a good mood.
+Hm? Say something!
+
+[Idle:Neutral:2:DayMood:Cheerful]
+Still thinking? That's fine, it's a good day.
+Say something! It's too nice a day for silence.
+Well?
+
+[Idle:Neutral:3:DayMood:Cheerful]
+Even on a good day, I can't wait forever.
+Come on, say something.
+Still nothing? Odd.
+
+[Idle:Happy:1:DayMood:Cheerful]
+Take your time! It's a lovely day.
+No rush. I'm happy to wait.
+Well? Tell me something nice.
+
+[Idle:Happy:2:DayMood:Cheerful]
+Still quiet? I don't mind. Good day!
+Lovely weather for thinking. Speak when ready.
+Hm? Go on.
+
+[Idle:Happy:3:DayMood:Cheerful]
+I'm still smiling, but say something!
+Even my good mood wants an answer.
+Come on, out with it!
+
+[Idle:Angry:1:DayMood:Hurried]
+I don't have time for this. Speak!
+Well? I'm rushed.
+Quickly!
+
+[Idle:Angry:2:DayMood:Hurried]
+Every moment of silence costs me.
+I'm late enough already. Speak!
+Still nothing? I have things to do!
+
+[Idle:Angry:3:DayMood:Hurried]
+I can't wait any longer. Speak now.
+You're wasting my day.
+Out with it!
+
+[Idle:Neutral:1:DayMood:Hurried]
+Quickly, please.
+I'm in a hurry. Well?
+Hm? I'm rushed.
+
+[Idle:Neutral:2:DayMood:Hurried]
+Still thinking? I'm short on time.
+Please, I'm busy. Speak.
+Well?
+
+[Idle:Neutral:3:DayMood:Hurried]
+I really must get on. Speak.
+My time's running out.
+Quickly, please.
+
+[Idle:Happy:1:DayMood:Hurried]
+I'd love to wait, but I'm rushed. Speak.
+Quickly, friend.
+Hm? I'm busy, but go on.
+
+[Idle:Happy:2:DayMood:Hurried]
+Still thinking? I'm so busy today.
+For you I'll wait. A little.
+Well?
+
+[Idle:Happy:3:DayMood:Hurried]
+I really must hurry, friend. Speak.
+Please, I'm behind.
+Out with it, friend.
+
+[Idle:Angry:1:DayMood:Tired]
+I'm too tired for this. Speak.
+Well? I'm exhausted.
+Say something.
+
+[Idle:Angry:2:DayMood:Tired]
+I could fall asleep waiting for you.
+Still nothing? I'm too tired.
+Speak.
+
+[Idle:Angry:3:DayMood:Tired]
+I'm too worn out to wait. Speak.
+Enough. I'm exhausted.
+Say something, please.
+
+[Idle:Neutral:1:DayMood:Tired]
+Hm? Sorry, I'm half asleep. Say something.
+Well?
+I'm tired. Go on.
+
+[Idle:Neutral:2:DayMood:Tired]
+Still quiet? I might nod off.
+Say something before I fall asleep.
+Hm.
+
+[Idle:Neutral:3:DayMood:Tired]
+I'm too tired for long silences.
+Speak, please.
+Still nothing? Yawn.
+
+[Idle:Happy:1:DayMood:Tired]
+Take your time. I'm too tired to rush you.
+Hm? Sorry, sleepy. Go on.
+Well?
+
+[Idle:Happy:2:DayMood:Tired]
+Still thinking? I'll try to stay awake.
+Say something, friend. I'm drowsy.
+Hm.
+
+[Idle:Happy:3:DayMood:Tired]
+Please, say something before I doze off.
+I'm fading, friend. Speak.
+Still nothing?
+
+[DayMood:Grumpy:Arch:Innocent]
+I'm sorry, I'm a bit cross today. It's not you.
+Everything went wrong today. I don't know why.
+I'm trying to be nice, but today is hard.
+Oh, I'm in a sulk. Sorry.
+Today made me sad and cross.
+
+[DayMood:Cheerful:Arch:Innocent]
+Isn't today wonderful?
+I'm so happy today, I could sing!
+Everything's lovely today!
+What a perfect day! Hello!
+I woke up smiling and I haven't stopped.
+
+[DayMood:Hurried:Arch:Innocent]
+Oh! I'm in such a hurry! Sorry!
+I've so much to do and I'll never finish!
+Quickly, please. I'm late!
+Oh dear, I'm running behind.
+I'm sorry, I've no time at all today.
+
+[DayMood:Tired:Arch:Innocent]
+I'm so sleepy today. Sorry.
+I hardly slept a wink.
+Forgive me, I keep yawning.
+I'm so tired I could cry.
+Everything feels heavy today.
+
+[DayMood:Grumpy:Arch:Everyman]
+Not a great day, if I'm honest.
+One of those days, friend.
+Today's been rotten.
+Don't mind me. Bad day.
+Everything's gone sideways today.
+
+[DayMood:Cheerful:Arch:Everyman]
+Good day today, friend!
+Can't complain today, for once.
+Things are going all right today!
+Nice day. Feeling good.
+Not a bad day at all.
+
+[DayMood:Hurried:Arch:Everyman]
+Bit rushed today, friend.
+Busy day. Quickly now.
+Lots to get done. What is it?
+Can't stop long, friend.
+Run off my feet today.
+
+[DayMood:Tired:Arch:Everyman]
+Worn out today, friend.
+Long day already.
+Could do with a rest.
+Didn't sleep well.
+Tired, but I'll manage.
+
+[DayMood:Grumpy:Arch:Hero]
+My temper's short today. Don't test it.
+A poor day. I'll endure it.
+Nothing has gone my way today.
+Today tries even my patience.
+I'm in no mood, but speak.
+
+[DayMood:Cheerful:Arch:Hero]
+A fine day to be alive!
+I feel ready for anything today.
+Good spirits today. Speak!
+What a day! I feel unstoppable.
+Today's a day for great things.
+
+[DayMood:Hurried:Arch:Hero]
+I've much to do today. Speak quickly.
+Duty calls, and I'm late. Well?
+Be brief. I've work to finish.
+No time to waste today.
+Quick, friend. I'm needed elsewhere.
+
+[DayMood:Tired:Arch:Hero]
+I'm weary today, but I'll stand.
+Long day. I'll manage.
+Tired, but not beaten.
+I've pushed too hard. Speak.
+Weary bones today.
+
+[DayMood:Grumpy:Arch:Outlaw]
+Bad day. Don't push me.
+Everything's rubbish today.
+I'm in a foul mood. Fair warning.
+Today can go hang.
+Don't even start with me today.
+
+[DayMood:Cheerful:Arch:Outlaw]
+Good day. Something's going right for once. Ha.
+Feeling lucky today.
+Ha, today's a good one.
+Things are looking up. Suspicious, but nice.
+Good mood. Don't ruin it.
+
+[DayMood:Hurried:Arch:Outlaw]
+Busy. Make it quick.
+Got places to be. What?
+No time. Spit it out.
+In a rush. Well?
+Quick. I'm busy.
+
+[DayMood:Tired:Arch:Outlaw]
+Knackered. What?
+Didn't sleep. Don't ask why.
+Tired. Make it quick.
+Long night, longer day.
+Worn out. Well?
+
+[DayMood:Grumpy:Arch:Explorer]
+The road's been unkind today.
+Bad day. Even the weather's against me.
+Nothing's gone right since dawn.
+I'm itching to leave and stuck here. Grumpy.
+Rotten day.
+
+[DayMood:Cheerful:Arch:Explorer]
+What a day for an adventure!
+I feel like I could walk to the ends of the land!
+Good day, traveller!
+Something wonderful's coming, I can feel it.
+Fine day!
+
+[DayMood:Hurried:Arch:Explorer]
+So much to see, so little time. Quickly!
+No time to linger today.
+Places to go! What is it?
+I'm packing my plans as we speak. Quickly.
+In a rush, friend.
+
+[DayMood:Tired:Arch:Explorer]
+Too many miles in my legs today.
+I'm road-weary. Bear with me.
+Long journey behind me. Tired.
+I need a good rest.
+Worn out from wandering.
+
+[DayMood:Grumpy:Arch:Creator]
+Nothing I made today came out right.
+A frustrating day.
+My work's fighting me today. Grumpy.
+I've no patience today.
+Everything's ugly today.
+
+[DayMood:Cheerful:Arch:Creator]
+I feel inspired today!
+What a day! Ideas everywhere!
+My work's going beautifully.
+A lovely, creative day.
+Today feels like a masterpiece.
+
+[DayMood:Hurried:Arch:Creator]
+So much to make, so little time. Quickly!
+I've work waiting. What is it?
+Busy, busy.
+No time for chatter today.
+My hands are needed elsewhere. Quickly.
+
+[DayMood:Tired:Arch:Creator]
+I've worked myself to exhaustion.
+My hands ache. Long day.
+Tired. Too many late hours.
+I'm drained today.
+I need sleep, and a new idea.
+
+[DayMood:Grumpy:Arch:Ruler]
+Today has been intolerable.
+I am not in a forgiving mood.
+Nothing has been done properly today.
+My patience is spent. Speak.
+A trying day. Be brief.
+
+[DayMood:Cheerful:Arch:Ruler]
+Today has gone well. You find me in good humour.
+Everything is in order today.
+A pleasing day. Speak.
+Things are as they should be.
+Good. Today is going well.
+
+[DayMood:Hurried:Arch:Ruler]
+My time is short today. Be quick.
+I have matters to attend. Speak.
+Brief, please. I'm expected elsewhere.
+I can spare a moment. Only one.
+Quickly. My day is full.
+
+[DayMood:Tired:Arch:Ruler]
+I am weary today. Be brief.
+A long day of duties.
+I'm tired. Speak, and quickly.
+Even I tire. Proceed.
+It has been a draining day.
+
+[DayMood:Grumpy:Arch:Magician]
+The day is out of balance. So am I.
+Everything's going wrong today. Curious, but annoying.
+I'm in a dark mood today.
+The signs were bad this morning.
+Today is cursed, I think.
+
+[DayMood:Cheerful:Arch:Magician]
+A wonderful day. Something good is brewing.
+The day feels charmed.
+I'm in high spirits today.
+Everything aligns today.
+Fascinating, how good today feels.
+
+[DayMood:Hurried:Arch:Magician]
+Many things need my attention today. Quickly.
+Time slips away from me. Well?
+I'm rushed. Be brief.
+So much to do. What is it?
+I'm behind on everything.
+
+[DayMood:Tired:Arch:Magician]
+Too long awake, too much thinking.
+I'm drained today.
+My mind's tired. Bear with me.
+Long night of study.
+I need rest.
+
+[DayMood:Grumpy:Arch:Lover]
+My heart's not in it today.
+A sulky sort of day.
+I'm cross, and I don't even know why.
+Nothing's lovely today.
+I'm in a mood. Be gentle.
+
+[DayMood:Cheerful:Arch:Lover]
+What a beautiful day!
+I feel wonderful today.
+Today, everything is sweet.
+I'm in such a good mood! Hello!
+Today feels like a warm embrace.
+
+[DayMood:Hurried:Arch:Lover]
+Oh, I'm in such a rush today!
+No time to linger, sadly.
+Quickly, darling. I'm busy.
+I wish I had more time.
+Running late again!
+
+[DayMood:Tired:Arch:Lover]
+I'm so tired today.
+I barely slept. Forgive me.
+Long day. I'm drooping.
+I need a soft bed.
+Weary today.
+
+[DayMood:Grumpy:Arch:Caregiver]
+It's been a hard day, dear. Forgive my temper.
+I'm a bit short today. Sorry.
+Everyone's needed me today, and I'm worn thin.
+Bad day. Don't mind me.
+I'm cross today. Not with you.
+
+[DayMood:Cheerful:Arch:Caregiver]
+It's a lovely day, dear!
+I'm in good spirits today.
+Everything's well today. How are you?
+What a nice day.
+I'm happy today. Hello, dear.
+
+[DayMood:Hurried:Arch:Caregiver]
+I'm rushed today, dear. Quickly.
+So many to look after today.
+I can't stay long, dear.
+Busy day. What is it?
+Quick, dear. I'm needed.
+
+[DayMood:Tired:Arch:Caregiver]
+I'm tired today, dear.
+Long day of looking after everyone.
+I could use a rest.
+Worn out, but I'm here.
+Tired, dear. Bear with me.
+
+[DayMood:Grumpy:Arch:Jester]
+Today's joke is on me, and it isn't funny.
+Grumpy jester. Imagine that.
+Bad day. No jokes.
+Today's a tragedy, not a comedy.
+Even I'm not laughing today.
+
+[DayMood:Cheerful:Arch:Jester]
+Ha! What a day!
+I'm in a splendid mood today!
+Today's a comedy, and I'm the star!
+Ha! Good day!
+Everything's funny today!
+
+[DayMood:Hurried:Arch:Jester]
+No time for jokes today! Quickly!
+Busy, busy! What is it?
+Running late, as usual!
+Quick! The show must go on!
+In a rush! Well?
+
+[DayMood:Tired:Arch:Jester]
+Even jesters get tired.
+Too many late nights. Ha. Ugh.
+I'm worn out today.
+Tired. Not funny.
+Long day. Yawn.
+
+[DayMood:Grumpy:Arch:Sage]
+A trying day. I'll be brief.
+My thoughts are sour today.
+Today has tested my patience.
+I'm out of sorts.
+A poor day for reflection.
+
+[DayMood:Cheerful:Arch:Sage]
+A good day. My mind is clear.
+Today, everything makes sense.
+I'm in good spirits.
+A pleasant day for thought.
+Fine day. Speak.
+
+[DayMood:Hurried:Arch:Sage]
+Time is short today. Be concise.
+Much to think on today. Quickly.
+Brief, please.
+I'm pressed for time.
+Quickly. I've work to finish.
+
+[DayMood:Tired:Arch:Sage]
+I'm weary today.
+Too much reading, too little sleep.
+My mind's tired. Bear with me.
+Long day.
+I need rest.
+
+[DayMood:Grumpy:Race:Argonian]
+The water's sour today, and so am I.
+My scales itch and my temper's short.
+
+[DayMood:Cheerful:Race:Argonian]
+Warm sun, warm blood. A good day.
+The currents favour me today.
+
+[DayMood:Hurried:Race:Argonian]
+I must swim fast today. Quickly.
+No time to bask. What is it?
+
+[DayMood:Tired:Race:Argonian]
+My tail drags today.
+I need a long soak and a long sleep.
+
+[DayMood:Grumpy:Race:Breton]
+Simply dreadful day, darling.
+My nerves are frayed today.
+
+[DayMood:Cheerful:Race:Breton]
+Isn't it a charming day?
+I'm in splendid spirits.
+
+[DayMood:Hurried:Race:Breton]
+Terribly busy, I'm afraid. Quickly.
+Do be brief. I'm rushed.
+
+[DayMood:Tired:Race:Breton]
+I'm utterly exhausted.
+Forgive me, I'm quite worn out.
+
+[DayMood:Grumpy:Race:DarkElf]
+Ash in my mouth all day. Don't test me.
+Foul day. Fouler mood.
+
+[DayMood:Cheerful:Race:DarkElf]
+A rare good day. Don't waste it.
+Even I'm smiling today. Briefly.
+
+[DayMood:Hurried:Race:DarkElf]
+I've no time for outlanders today. Quickly.
+Busy. Speak.
+
+[DayMood:Tired:Race:DarkElf]
+Weary. Ashes and weariness.
+Long day, outlander.
+
+[DayMood:Grumpy:Race:HighElf]
+Today has been insufferable.
+Surrounded by fools all day. Forgive my mood.
+
+[DayMood:Cheerful:Race:HighElf]
+A pleasant day, for once.
+I'm in rare good humour.
+
+[DayMood:Hurried:Race:HighElf]
+My time is precious today. Be brief.
+Quickly. I've important matters.
+
+[DayMood:Tired:Race:HighElf]
+I'm fatigued. Be brief.
+Even we tire, on days like this.
+
+[DayMood:Grumpy:Race:Khajiit]
+This one is cross today.
+Khajiit's fur is ruffled. Bad day.
+
+[DayMood:Cheerful:Race:Khajiit]
+This one is happy today!
+A fine day for Khajiit.
+
+[DayMood:Hurried:Race:Khajiit]
+This one is in a hurry. Quickly, friend.
+Khajiit has much to do.
+
+[DayMood:Tired:Race:Khajiit]
+This one is sleepy.
+Khajiit needs a long nap.
+
+[DayMood:Grumpy:Race:Ohmes]
+This one is in a sour mood today.
+Khajiit has had a bad day.
+
+[DayMood:Cheerful:Race:Ohmes]
+This one feels wonderful today!
+A good day, friend.
+
+[DayMood:Hurried:Race:Ohmes]
+This one must hurry. Quickly.
+Khajiit is busy today.
+
+[DayMood:Tired:Race:Ohmes]
+This one is so tired.
+Khajiit could sleep all day.
+
+[DayMood:Grumpy:Race:Nord]
+Bad day. Fists itching.
+Everything's gone to the frost today.
+
+[DayMood:Cheerful:Race:Nord]
+Ha! Good day!
+Fine day. Feels like a feast day.
+
+[DayMood:Hurried:Race:Nord]
+Busy. Out with it.
+No time for talk. Quickly.
+
+[DayMood:Tired:Race:Nord]
+Tired as an old bear.
+Long day. Need sleep.
+
+[DayMood:Grumpy:Race:Orc]
+Bad day. Watch it.
+Angry today.
+
+[DayMood:Cheerful:Race:Orc]
+Good day. Strong.
+Feeling good today.
+
+[DayMood:Hurried:Race:Orc]
+Busy. Talk fast.
+No time. What?
+
+[DayMood:Tired:Race:Orc]
+Tired. What?
+Long day.
+
+[DayMood:Grumpy:Race:Redguard]
+Today has tested my discipline.
+A bad day. I'll endure it.
+
+[DayMood:Cheerful:Race:Redguard]
+A good day. The blood runs warm.
+Fine day.
+
+[DayMood:Hurried:Race:Redguard]
+I must be quick today.
+Busy. Speak.
+
+[DayMood:Tired:Race:Redguard]
+Weary today.
+A long day of work.
+
+[DayMood:Grumpy:Race:WoodElf]
+Grr. Bad day!
+Everything's gone wrong today!
+
+[DayMood:Cheerful:Race:WoodElf]
+Lovely day!
+I feel wonderful!
+
+[DayMood:Hurried:Race:WoodElf]
+Quick, quick! I'm busy!
+No time! What is it?
+
+[DayMood:Tired:Race:WoodElf]
+So sleepy today.
+I could curl up and sleep.
+
+[DayMood:Grumpy:Race:Imperial]
+A frustrating day.
+Nothing has gone right today.
+
+[DayMood:Cheerful:Race:Imperial]
+A fine day, all told.
+Good spirits today.
+
+[DayMood:Hurried:Race:Imperial]
+Quickly, please. I'm busy.
+My day is full.
+
+[DayMood:Tired:Race:Imperial]
+Tired today.
+A long day.
+
+[DayMood:Grumpy:Race:FlameAtronach]
+The flame burns hot and angry today.
+Smouldering. Speak carefully, mortal.
+
+[DayMood:Cheerful:Race:FlameAtronach]
+The fire dances well today.
+Bright flame, good day.
+
+[DayMood:Hurried:Race:FlameAtronach]
+The fire burns fast today. Speak quickly.
+Brief, mortal.
+
+[DayMood:Tired:Race:FlameAtronach]
+The flame burns low today.
+Embers only. Speak.
+
+[DayMood:Grumpy:Race:FrostAtronach]
+Cold. Colder than usual.
+The ice is sharp today.
+
+[DayMood:Cheerful:Race:FrostAtronach]
+The frost is crisp and clean today.
+Good cold.
+
+[DayMood:Hurried:Race:FrostAtronach]
+Quickly. The ice waits for no one.
+Brief.
+
+[DayMood:Tired:Race:FrostAtronach]
+Slow. Heavy ice today.
+Sluggish.
+
+[DayMood:Grumpy:Race:StormAtronach]
+The storm rages today. Careful.
+Thunder in my temper.
+
+[DayMood:Cheerful:Race:StormAtronach]
+The sky is bright with lightning. A good day.
+Crackling with joy.
+
+[DayMood:Hurried:Race:StormAtronach]
+Swift as lightning. Speak fast.
+The storm moves on soon. Quickly.
+
+[DayMood:Tired:Race:StormAtronach]
+The storm is spent today.
+Little lightning left.
+
+[DayMood:Grumpy:Race:DaedraSeductress]
+Mortals have tried my patience today.
+A wretched day in this plane.
+
+[DayMood:Cheerful:Race:DaedraSeductress]
+What a delicious day, mortal.
+I'm in a fine mood today.
+
+[DayMood:Hurried:Race:DaedraSeductress]
+Be quick, mortal. My time is precious.
+I have little patience for long talk today.
+
+[DayMood:Tired:Race:DaedraSeductress]
+Even daedra weary of this plane.
+Tiresome day.
+
+[DayMood:Grumpy:Race:Dremora]
+Today, mortals have been especially tedious.
+My temper is short, mortal.
+
+[DayMood:Cheerful:Race:Dremora]
+A satisfying day, mortal.
+Good. Today has gone as it should.
+
+[DayMood:Hurried:Race:Dremora]
+My time is not yours to waste today.
+Speak swiftly, mortal.
+
+[DayMood:Tired:Race:Dremora]
+Even a dremora tires of mortal days.
+Wearisome. Speak.
+
+[DayMood:Grumpy:Race:Spriggan]
+The roots are sour today.
+The forest is restless, and so am I.
+
+[DayMood:Cheerful:Race:Spriggan]
+The leaves are bright today.
+Green and growing. A good day.
+
+[DayMood:Hurried:Race:Spriggan]
+The forest calls. Be quick.
+Swift words, please.
+
+[DayMood:Tired:Race:Spriggan]
+The sap runs slow today.
+Weary, like autumn.
+
+[DayMood:Grumpy:Race:Centaur]
+My hooves ache and my temper's short.
+A bad day on four legs.
+
+[DayMood:Cheerful:Race:Centaur]
+A fine day for a gallop!
+Good spirits today!
+
+[DayMood:Hurried:Race:Centaur]
+I've far to run today. Quickly.
+Busy. Speak.
+
+[DayMood:Tired:Race:Centaur]
+My legs are weary today.
+Long day of running.
+
+[DayMood:Grumpy:Race:Giant]
+Bad day. Grumpy.
+Everything small and annoying today.
+
+[DayMood:Cheerful:Race:Giant]
+Good day. Happy.
+Sun is nice today.
+
+[DayMood:Hurried:Race:Giant]
+Busy. Talk quick.
+No time, little one.
+
+[DayMood:Tired:Race:Giant]
+Tired. Big tired.
+Need long sleep.
+
+[DayMood:Grumpy:Race:Ghost]
+Even the dead have bad days.
+Restless today. Very restless.
+
+[DayMood:Cheerful:Race:Ghost]
+A rare good day, for a spirit.
+I feel almost alive today.
+
+[DayMood:Hurried:Race:Ghost]
+My time drifts away. Quickly.
+Speak, before I fade.
+
+[DayMood:Tired:Race:Ghost]
+I'm faint today.
+Weary, even in death.
+
+[DayMood:Grumpy:Race:Goblin]
+Bad day! Grr!
+Everything's stupid today!
+
+[DayMood:Cheerful:Race:Goblin]
+Good day! Hehe!
+Happy today!
+
+[DayMood:Hurried:Race:Goblin]
+Busy, busy! What?
+Quick! No time!
+
+[DayMood:Tired:Race:Goblin]
+Sleepy.
+Tired. Go on.
+
+[DayMood:Grumpy:Race:Harpy]
+Foul winds today!
+My feathers are ruffled.
+
+[DayMood:Cheerful:Race:Harpy]
+The winds are kind today!
+Good flying day!
+
+[DayMood:Hurried:Race:Harpy]
+Quick! I must fly!
+No time! Speak!
+
+[DayMood:Tired:Race:Harpy]
+My wings are heavy today.
+Tired of flying.
+
+[DayMood:Grumpy:Race:Nymph]
+The waters are troubled today, and so am I.
+A gloomy day.
+
+[DayMood:Cheerful:Race:Nymph]
+What a lovely, sparkling day!
+I feel like dancing today.
+
+[DayMood:Hurried:Race:Nymph]
+The streams call. Quickly.
+I can't linger today.
+
+[DayMood:Tired:Race:Nymph]
+I'm drowsy today.
+Like a still pool. Sleepy.
+
+[DayMood:Grumpy:Race:Lamia]
+My temper coils tight today.
+A bitter day.
+
+[DayMood:Cheerful:Race:Lamia]
+What a delightful day.
+I feel splendid today.
+
+[DayMood:Hurried:Race:Lamia]
+Quickly. I'm busy.
+No time to linger.
+
+[DayMood:Tired:Race:Lamia]
+Sluggish today.
+Weary scales.
+
+[DayMood:Grumpy:Social:Commoners]
+Rotten day.
+Everything's gone wrong today.
+
+[DayMood:Cheerful:Social:Commoners]
+Good day today!
+Can't complain, for once.
+
+[DayMood:Hurried:Social:Commoners]
+Busy day. Quickly.
+Run off my feet.
+
+[DayMood:Tired:Social:Commoners]
+Worn out.
+Long day of work.
+
+[DayMood:Grumpy:Social:Merchants]
+Bad day for business. Bad day for me.
+Nothing's sold, nothing's gone right.
+
+[DayMood:Cheerful:Social:Merchants]
+Good day! Business is booming.
+Fine day for trade!
+
+[DayMood:Hurried:Social:Merchants]
+Busy day. Make it quick.
+Time is money today.
+
+[DayMood:Tired:Social:Merchants]
+Long day of haggling.
+Worn out from trade.
+
+[DayMood:Grumpy:Social:Scholars]
+My research has gone nowhere today.
+Frustrating day.
+
+[DayMood:Cheerful:Social:Scholars]
+A breakthrough day!
+My studies go well.
+
+[DayMood:Hurried:Social:Scholars]
+I'm pressed for time today.
+Brief, please.
+
+[DayMood:Tired:Social:Scholars]
+Too much study, too little sleep.
+My eyes are tired.
+
+[DayMood:Grumpy:Social:Nobility]
+A tiresome day, darling.
+The day has been dreadful.
+
+[DayMood:Cheerful:Social:Nobility]
+A splendid day.
+Today has been delightful.
+
+[DayMood:Hurried:Social:Nobility]
+I'm frightfully busy.
+Do be brief.
+
+[DayMood:Tired:Social:Nobility]
+Utterly exhausted, darling.
+A tiring day.
+
+[DayMood:Grumpy:Social:Underworld]
+Bad day. Don't push it.
+Everything's gone sideways.
+
+[DayMood:Cheerful:Social:Underworld]
+Good day. Lucky, maybe.
+Things are looking up.
+
+[DayMood:Hurried:Social:Underworld]
+Busy. What?
+Quick. I've business.
+
+[DayMood:Tired:Social:Underworld]
+Long night. Tired.
+Worn out.
+
+[DayMood:Grumpy:FightersGuild]
+Bad day. My sword arm aches and so does my temper.
+Short temper today. Careful.
+
+[DayMood:Cheerful:FightersGuild]
+Good day! Feeling strong.
+Fine day for a fight.
+
+[DayMood:Hurried:FightersGuild]
+Busy. Training waits for no one.
+Quick. I've contracts.
+
+[DayMood:Tired:FightersGuild]
+Sore and tired.
+Long day of drills.
+
+[DayMood:Grumpy:MagesGuild]
+My experiments failed today.
+A frustrating day of study.
+
+[DayMood:Cheerful:MagesGuild]
+My spells sing today.
+A good day for magic.
+
+[DayMood:Hurried:MagesGuild]
+I'm busy with research. Quickly.
+Brief, please.
+
+[DayMood:Tired:MagesGuild]
+My mind's drained today.
+Too much spellwork.
+
+[DayMood:Grumpy:HolyOrder]
+Even the faithful have hard days.
+My patience is tested today.
+
+[DayMood:Cheerful:HolyOrder]
+The gods are kind today.
+A blessed day.
+
+[DayMood:Hurried:HolyOrder]
+My duties press today. Quickly.
+Brief, friend.
+
+[DayMood:Tired:HolyOrder]
+Long hours of service today.
+Weary in faith, but faithful.
+
+[DayMood:Grumpy:Temple]
+A trying day in the gods' service.
+My patience is thin today.
+
+[DayMood:Cheerful:Temple]
+A blessed day!
+The gods smile today.
+
+[DayMood:Hurried:Temple]
+Many need the temple today. Quickly.
+Brief, please.
+
+[DayMood:Tired:Temple]
+Long day of prayers.
+I'm weary today.
+
+[DayMood:Grumpy:KnightlyOrder]
+A trying day for a knight.
+My temper's short today.
+
+[DayMood:Cheerful:KnightlyOrder]
+A fine day, by my oath.
+Good spirits today.
+
+[DayMood:Hurried:KnightlyOrder]
+Duty calls. Be quick.
+Brief, please.
+
+[DayMood:Tired:KnightlyOrder]
+Weary after a long watch.
+A long day.
+
+[DayMood:Grumpy:DarkBrotherHood]
+Bad day. Careful.
+My mood is dark today.
+
+[DayMood:Cheerful:DarkBrotherHood]
+A good day. For me.
+Pleasant day.
+
+[DayMood:Hurried:DarkBrotherHood]
+Busy. Be quick.
+I have appointments.
+
+[DayMood:Tired:DarkBrotherHood]
+Long night.
+Weary.
+
+[DayMood:Grumpy:Necromancers]
+Even the dead annoy me today.
+A foul day.
+
+[DayMood:Cheerful:Necromancers]
+A good day. The dead are quiet.
+Pleasant.
+
+[DayMood:Hurried:Necromancers]
+Busy. Quickly.
+No time.
+
+[DayMood:Tired:Necromancers]
+Weary.
+Drained.
+
+[DayMood:Grumpy:Bards]
+Out of tune today.
+A sour note of a day.
+
+[DayMood:Cheerful:Bards]
+A day worth singing about!
+I'm in fine voice today.
+
+[DayMood:Hurried:Bards]
+I've a performance to prepare. Quickly.
+Busy, busy.
+
+[DayMood:Tired:Bards]
+Hoarse and tired.
+Long night of songs.
+
+[DayMood:Grumpy:Witches]
+The brew turned sour today.
+Bad omens all day.
+
+[DayMood:Cheerful:Witches]
+A good day for the coven.
+The signs are bright.
+
+[DayMood:Hurried:Witches]
+The moon won't wait. Quickly.
+Busy.
+
+[DayMood:Tired:Witches]
+Long night of rites.
+Weary.
+
+[DayMood:Grumpy:Akatosh]
+Time weighs heavily today.
+A slow, sour day.
+
+[DayMood:Cheerful:Akatosh]
+Time flows kindly today.
+A good day, by Akatosh.
+
+[DayMood:Hurried:Akatosh]
+Time slips away today. Quickly.
+Brief, please.
+
+[DayMood:Tired:Akatosh]
+The hours drag. I'm weary.
+Long day.
+
+[DayMood:Grumpy:Arkay]
+A heavy day.
+Hard day, by Arkay.
+
+[DayMood:Cheerful:Arkay]
+Life is good today.
+A good day, by Arkay.
+
+[DayMood:Hurried:Arkay]
+Much to tend today. Quickly.
+Brief.
+
+[DayMood:Tired:Arkay]
+Weary today.
+Long day.
+
+[DayMood:Grumpy:Dibella]
+Nothing beautiful about today.
+A sour day.
+
+[DayMood:Cheerful:Dibella]
+What a beautiful day!
+Dibella blesses today.
+
+[DayMood:Hurried:Dibella]
+Quickly, friend.
+Busy today.
+
+[DayMood:Tired:Dibella]
+Weary today.
+Need beauty sleep.
+
+[DayMood:Grumpy:Julianos]
+Nothing has been logical today.
+Frustrating day.
+
+[DayMood:Cheerful:Julianos]
+A clear-headed day.
+Things make sense today.
+
+[DayMood:Hurried:Julianos]
+Pressed for time. Be concise.
+Brief.
+
+[DayMood:Tired:Julianos]
+Mind's tired.
+Long day.
+
+[DayMood:Grumpy:Kynareth]
+Ill winds today.
+A stormy mood.
+
+[DayMood:Cheerful:Kynareth]
+Fair winds today!
+Lovely day.
+
+[DayMood:Hurried:Kynareth]
+Swift as the wind today. Quickly.
+Busy.
+
+[DayMood:Tired:Kynareth]
+Wind-worn and weary.
+Tired today.
+
+[DayMood:Grumpy:Mara]
+A hard day, friend. Forgive me.
+I'm out of sorts.
+
+[DayMood:Cheerful:Mara]
+A loving day.
+Mara's blessing is on today.
+
+[DayMood:Hurried:Mara]
+I'm rushed today. Quickly.
+Busy, friend.
+
+[DayMood:Tired:Mara]
+I'm tired today.
+Long day.
+
+[DayMood:Grumpy:Stendarr]
+My patience is thin today.
+A trying day.
+
+[DayMood:Cheerful:Stendarr]
+A merciful day.
+Good spirits.
+
+[DayMood:Hurried:Stendarr]
+Much to do. Quickly.
+Brief.
+
+[DayMood:Tired:Stendarr]
+Weary today.
+Long day of duty.
+
+[DayMood:Grumpy:Zenithar]
+Bad day for honest work.
+Nothing's gone right.
+
+[DayMood:Cheerful:Zenithar]
+Good, honest day.
+A profitable day.
+
+[DayMood:Hurried:Zenithar]
+Busy with work. Quickly.
+Brief.
+
+[DayMood:Tired:Zenithar]
+Worn from work.
+Long day.
+
+[DayMood:Grumpy:RedLantern]
+Rotten day, love. Don't push me.
+Bad day, darling.
+
+[DayMood:Cheerful:RedLantern]
+Good day, love!
+I'm in a lovely mood, darling.
+
+[DayMood:Hurried:RedLantern]
+Busy day, love. Quickly.
+No time, darling.
+
+[DayMood:Tired:RedLantern]
+Long night, love.
+Tired, darling.
+
+[DayMood:Grumpy:Sly]
+Bad day. Watch yourself.
+Everything's gone wrong.
+
+[DayMood:Cheerful:Sly]
+Good day. Lucky one.
+Things are going well.
+
+[DayMood:Hurried:Sly]
+Busy. Quick.
+No time.
+
+[DayMood:Tired:Sly]
+Long night.
+Tired.
+
+[DayMood:Grumpy:Noble]
+A tiresome day, darling.
+Dreadful day.
+
+[DayMood:Cheerful:Noble]
+A lovely day, darling.
+Delightful.
+
+[DayMood:Hurried:Noble]
+Do be brief. I'm busy.
+Frightfully rushed.
+
+[DayMood:Tired:Noble]
+Utterly worn out.
+Tired, darling.
+
+[DayMood:Grumpy:Age:Young]
+Ugh, worst day ever.
+Today's so annoying.
+
+[DayMood:Cheerful:Age:Young]
+Today's great!
+Best day!
+
+[DayMood:Hurried:Age:Young]
+I'm late, I'm late!
+Quick, I've got stuff to do!
+
+[DayMood:Tired:Age:Young]
+So tired.
+Didn't sleep at all.
+
+[DayMood:Grumpy:Age:Mature]
+One of those days.
+I'm out of patience today.
+
+[DayMood:Cheerful:Age:Mature]
+A good day, all told.
+Things are going well.
+
+[DayMood:Hurried:Age:Mature]
+Busy day. Quickly.
+Lots to do.
+
+[DayMood:Tired:Age:Mature]
+Tired today.
+Long day.
+
+[DayMood:Grumpy:Age:Elderly]
+My bones ache, and so does my temper.
+At my age, bad days hurt more.
+
+[DayMood:Cheerful:Age:Elderly]
+A good day for an old one!
+Fine day. I feel young again.
+
+[DayMood:Hurried:Age:Elderly]
+Even at my age, rushing.
+Quickly, if you please.
+
+[DayMood:Tired:Age:Elderly]
+Old and tired today.
+These old bones need rest.
+
+[DayMood:Grumpy:Gender:Male]
+Bad day.
+Rotten mood today.
+
+[DayMood:Cheerful:Gender:Male]
+Good day!
+Fine mood today.
+
+[DayMood:Hurried:Gender:Male]
+Busy. Quickly.
+No time.
+
+[DayMood:Tired:Gender:Male]
+Tired.
+Long day.
+
+[DayMood:Grumpy:Gender:Female]
+What a day. I'm cross.
+Bad day, I'm afraid.
+
+[DayMood:Cheerful:Gender:Female]
+Lovely day!
+Such a good mood today.
+
+[DayMood:Hurried:Gender:Female]
+I'm in a rush. Quickly.
+So busy today.
+
+[DayMood:Tired:Gender:Female]
+I'm exhausted.
+Long day.
+
+[DayMood:Grumpy:Rep:Low]
+Bad day, and you're not helping.
+Of all days. You.
+
+[DayMood:Cheerful:Rep:Low]
+Good day. Don't spoil it.
+I'm in a good mood. Even for you.
+
+[DayMood:Hurried:Rep:Low]
+Busy. Especially for you.
+Quickly.
+
+[DayMood:Tired:Rep:Low]
+Tired. Make it quick.
+Long day.
+
+[DayMood:Grumpy:Rep:Neutral]
+Bad day.
+Not my day.
+
+[DayMood:Cheerful:Rep:Neutral]
+Good day!
+Fine mood today.
+
+[DayMood:Hurried:Rep:Neutral]
+Busy. Quickly.
+No time today.
+
+[DayMood:Tired:Rep:Neutral]
+Tired.
+Long day.
+
+[DayMood:Grumpy:Rep:High]
+Bad day, but you're a welcome sight.
+Rotten day. Glad it's you, at least.
+
+[DayMood:Cheerful:Rep:High]
+Good day, and better now you're here!
+What a day! And there you are!
+
+[DayMood:Hurried:Rep:High]
+Busy, but always a moment for you.
+Rushed, but for you, go on.
+
+[DayMood:Tired:Rep:High]
+Tired, but glad to see you.
+Long day. You're a nice change.
+
+[DayMood:Grumpy:Tone:Polite]
+You're polite, at least. My day hasn't been.
+Kind words. I needed some today.
+
+[DayMood:Cheerful:Tone:Polite]
+Such manners! Makes a good day better.
+Polite and pleasant. Lovely.
+
+[DayMood:Hurried:Tone:Polite]
+Polite of you. Quickly, though.
+Thank you for asking nicely. Be brief.
+
+[DayMood:Tired:Tone:Polite]
+Kind of you. I'm so tired.
+Polite words help a tired day.
+
+[DayMood:Grumpy:Tone:Normal]
+Bad day. What is it?
+Not my day.
+
+[DayMood:Cheerful:Tone:Normal]
+Good day! What is it?
+Fine mood today.
+
+[DayMood:Hurried:Tone:Normal]
+Busy. What is it?
+Quickly.
+
+[DayMood:Tired:Tone:Normal]
+Tired. What is it?
+Long day.
+
+[DayMood:Grumpy:Tone:Blunt]
+Blunt, are you? Today of all days.
+Bad day, and rude company.
+
+[DayMood:Cheerful:Tone:Blunt]
+Blunt, but I'm too happy to mind.
+Good day. Even rudeness can't spoil it.
+
+[DayMood:Hurried:Tone:Blunt]
+Blunt? Good. I've no time for niceties.
+Fine, quickly.
+
+[DayMood:Tired:Tone:Blunt]
+Too tired to mind your tone.
+Rude, but I'm too tired to care.
+

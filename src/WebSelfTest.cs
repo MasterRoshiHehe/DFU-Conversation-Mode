@@ -269,6 +269,25 @@ namespace ConversationMode
             foreach (float roll in new[] { 0.2f, 0.6f }) { float r2 = roll; Wire("BribeOffends", () => SocialActs.BribeOffends(c, 0.3f, r2).ToString()); }
         }
 
+        // v0.81.3: a refusing NPC still shows the "about you" row, and the Refused rows can refuse a name / deflect a sensitive question.
+        static string RefusedAskProbe(SocialContext c)
+        {
+            bool was = ConversationModeMain.Refused;
+            try
+            {
+                ConversationModeMain.Refused = true;
+                if (ConversationLayout.AskAvailable() != AboutTalk.Active) return "about row hidden for a refusing NPC";
+                string f = NameReveal.Decide(c, 2, 0.1f, false, "None", true);
+                if (f != "Refuse" && !Web.Is("Children", c) && f != "Full") return "blunt low roll on a refusing NPC gave " + f;
+                if (!AboutTalk.Guarded(c, 1)) return "plain tone on a refusing NPC not guarded";
+                ConversationModeMain.Refused = false;
+                string g = NameReveal.Decide(c, 0, 0.1f, true, "None", true);
+                if (g == "Refuse") return "forced retry refused";
+                return "ok";
+            }
+            finally { ConversationModeMain.Refused = was; }
+        }
+
         static string NameTitleProbe(SocialContext c) { string w; return NameReveal.Title(c, out w) + "|" + w; }   // v0.70.0
 
         // v0.73.0: a store/feature self-check that returns "ok" or "FAIL ..." (Call ignored the result, so a failing
@@ -447,6 +466,14 @@ namespace ConversationMode
                     foreach (float roll in new[] { 0.1f, 0.5f, 0.9f })
                         Call("NameGive", () => NameReveal.Decide(c, tone, roll, false, tk, true));
                 Call("NameGiveForced", () => NameReveal.Decide(c, tone, 0.5f, true, "Noble", true));
+                Check("RefusedAsk", () => RefusedAskProbe(c));   // v0.81.3
+                Check("CreatureVoice", () => CreatureVoice.TestRun(c));   // v0.82.0 creature voice profiles + phaser
+                Check("SubtitleStyle", () => SubtitleStyle.TestRun(c));   // v0.83.0 tone-styled subtitles
+                Check("Moments", () => Moments.TestRun());   // v0.84.0 interaction moment engine
+                Check("Peek", () => Peek.TestRun());   // v0.84.0 peek request
+                Check("FistsDeal", () => ConversationModeMain.FistsDealTestRun());   // v0.86.0 fists at a money choice
+                Check("WebConditions", () => Web.BadConditions());
+                Check("Training", () => Training.TestRun());   // v0.85.0 training in the sentence path   // v0.84.4 every Web.txt condition is readable
                 // v0.71.0 system 3: trust score + band (and its recursion guard)
                 Call("Trust", () => NpcTrust.Score(c, tone).ToString("0.0"));
                 Call("TrustBand", () => NpcTrust.Band(c, tone));
@@ -485,6 +512,8 @@ namespace ConversationMode
                     Check("OrgKind", SystemChecks.OrgKind);   // v0.77.19
                     Check("CensorBridge", CensorBridge.TestRun);   // v0.78.0 Weeberfall censored look
                     Check("CreatureRace", CreatureRace.TestRun);   // v0.78.1 creature race tag
+                    Check("LowerCloth", ConversationModeMain.ClothTestRun);   // v0.78.2 Skimpy Lower tag
+                    Check("DayMood", DayMood.TestRun);   // v0.79.0 daily / time-of-day mood
                     Check("ServiceAfter", SystemChecks.ServiceAfter);
                     Check("Donations", SystemChecks.Donations);
                     Check("Prejudice", SystemChecks.Prejudice);

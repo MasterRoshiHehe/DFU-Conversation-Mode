@@ -47,6 +47,7 @@ namespace ConversationMode
             public float Rhs;
             public bool Neg, NpcOnly, Bad;
             public Expr LhsEx;   // v0.46.1: a formula on the left of a comparison (e.g. trunc((PER + INT)/2) >= 40)
+            public Expr RhsEx;   // v0.84.4: a name or formula on the right (e.g. Roll < Chance); before, only a number worked
         }
 
         class Row { public List<Cnd> When = new List<Cnd>(); public string Value; public bool Mul, Set; public float Num; public bool IsNum; public string Label; public Expr Ex; }
@@ -217,11 +218,14 @@ namespace ConversationMode
             "npctag",     // v0.54.0
             "age",        // v0.65.0
             "trustband", "tagband",   // v0.71.0 / v0.72.0
+            "daymood", "timeofday",   // v0.79.0
+            "place",      // v0.80.0 Place:<Tavern|Temple|...|Outside|Dungeon> (where the player is)
+            "linepart", "linekey", "writertag", "face", "exclaim",   // v0.83.0 subtitle styles (the line now being shown)
         };
         static readonly HashSet<string> KnownNumbers = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "STR", "INT", "WIL", "AGI", "END", "PER", "SPD", "LUC", "LEVEL", "GOLD", "FATIGUE", "HEALTH", "DISPOSITION", "OPINION",
-            "SEVERITY", "BUSTED", "DISMISSED", "ARMOR", "TIMESMET", "BUILDINGQUALITY", "SERVICES", "TRUST", "FACTIONREP", "TAGNUDGE", "VAMPIRECLUE", "BONDED", "MEMGOOD", "MEMGRUDGE", "GRUDGEFORGIVE", "WITNESSBAD", "WITNESSGOOD", "AREAGOSSIP", "AREAREP", "FEAR", "CLASSRESPECT", "RANK", "TRIES",
+            "SEVERITY", "BUSTED", "DISMISSED", "ARMOR", "TIMESMET", "BUILDINGQUALITY", "SERVICES", "TRUST", "FACTIONREP", "TAGNUDGE", "VAMPIRECLUE", "BONDED", "MEMGOOD", "MEMGRUDGE", "GRUDGEFORGIVE", "WITNESSBAD", "WITNESSGOOD", "AREAGOSSIP", "AREAREP", "DAYMOOD", "DAYSEED", "CLICK", "FEAR", "CLASSRESPECT", "RANK", "TRIES",
             // v0.42.0
             "BESTWEAPON", "BESTFIGHT", "BESTMAGIC", "BESTRANK", "ETIQUETTEMOD", "STREETWISEMOD", "APOLOGYTRIES", "SMOOTHTRIES",
             // v0.46.0
@@ -234,10 +238,23 @@ namespace ConversationMode
             "KNOWNRANK", "PIETY", "SAMERACE", "SMART", "EXTRA", "GREED",
             // v0.53.0 town talk
             "TOWNBUILDINGS", "TOWNTYPE", "TOWNHEAT", "TOWNHEARD",
+            // v0.80.0 heard-not-seen witnesses (the caller's own values)
+            "SENSE", "HEARD", "LINKED", "ALONE", "TOLD", "FIRSTTALK", "HOURSSINCE", "CLEAR", "NOTICED", "LEVEL", "LOUD", "WALLS", "DOORS", "DISTANCE", "SHRUG",
+            // v0.81.0 avenge / approve
+            "PEEKREFUSED",   // v0.84.0 peek request: refused, the small memory is active (1/0)
+            "VICTIMRELATION", "KIN", "SAMEBUILDING", "SAMEFACTION", "ENEMYFACTION", "RACEBASE", "VICTIMCHILD", "WITNESSCHILD", "PLAYERFEAR", "CANSTRIKE", "AVENGE",
         };
         public static bool KnownNumber(string s)
         {
             return KnownNumbers.Contains(s) || s.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("Sum:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("In:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TownAct:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("Tag:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TagTrue:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("NpcEvents:", StringComparison.OrdinalIgnoreCase) || s.StartsWith("TownEvents:", StringComparison.OrdinalIgnoreCase) || IsSkill(s);
+        }
+
+        // v0.84.4 self-check: conditions the parser could not read (they are never true; this hid every peek "yes").
+        internal static string BadConditions()
+        {
+            var l = new List<string>();
+            foreach (Cnd k in parsed.Values) if (k.Bad) l.Add(k.Text);
+            return l.Count == 0 ? "ok" : "FAIL " + l.Count + " unknown: " + string.Join(" | ", l.ToArray());
         }
 
         public static Cnd Parse(string s)
@@ -253,7 +270,15 @@ namespace ConversationMode
                 if (i <= 0) continue;
                 k.Op = o;
                 k.Lhs = body.Substring(0, i).Trim();
-                if (!float.TryParse(body.Substring(i + o.Length).Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out k.Rhs)) k.Bad = true;
+                string rhsText = body.Substring(i + o.Length).Trim();
+                if (!float.TryParse(rhsText, NumberStyles.Float, CultureInfo.InvariantCulture, out k.Rhs))
+                {
+                    // v0.84.4 (user 05:03: every peek was refused): "Roll < Chance" was an unknown condition, so it was never true.
+                    string rerr = null;
+                    k.RhsEx = rhsText.Length > 0 ? Expr.Compile(rhsText, out rerr) : null;
+                    if (k.RhsEx == null || rerr != null) { k.RhsEx = null; k.Bad = true; }
+                    else if (System.Text.RegularExpressions.Regex.IsMatch(rhsText, @"^[A-Za-z_][A-Za-z0-9_:]*$") && !KnownNumber(rhsText) && !Expr.Unknown.Contains(rhsText)) Expr.Unknown.Add(rhsText);
+                }
                 // Rep:<faction name> may hold spaces ("Rep:Temple of Dibella"); anything else with operators or brackets is a formula.
                 bool plain = true;
                 if (!k.Lhs.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase) && !k.Lhs.StartsWith("In:", StringComparison.OrdinalIgnoreCase))
@@ -312,14 +337,15 @@ namespace ConversationMode
         static bool Compare(Cnd k, Ctx x)
         {
             float val = k.LhsEx != null ? k.LhsEx.Eval(x) : Number(k.Lhs, x);
+            float rhs = k.RhsEx != null ? k.RhsEx.Eval(x) : k.Rhs;
             switch (k.Op)
             {
-                case ">=": return val >= k.Rhs;
-                case "<=": return val <= k.Rhs;
-                case ">": return val > k.Rhs;
-                case "<": return val < k.Rhs;
-                case "!=": return val != k.Rhs;
-                default: return val == k.Rhs;
+                case ">=": return val >= rhs;
+                case "<=": return val <= rhs;
+                case ">": return val > rhs;
+                case "<": return val < rhs;
+                case "!=": return val != rhs;
+                default: return val == rhs;
             }
         }
 
@@ -350,6 +376,11 @@ namespace ConversationMode
                 case "looktie": return ContextualResponses.LookTie(c);
                 case "night": { int h = DaggerfallUnity.Instance.WorldTime.Now.Hour; return h >= 20 || h < 5; }
                 case "refused": return ConversationModeMain.Refused;
+                case "linepart": return SubtitleStyle.LinePart(arg);   // v0.83.0: any colon part of the picked line section
+                case "linekey": return SubtitleStyle.LineKey(arg);     // v0.83.0: the section starts with this
+                case "writertag": return SubtitleStyle.HasWriterTag(arg);
+                case "face": return SubtitleStyle.Face(arg);           // v0.83.0: Ang | Hap | None (face mood set for this line)
+                case "exclaim": return SubtitleStyle.Exclaim;
                 case "lower": return c != null && c.Lower;
                 case "silent": return c != null && c.Silent;   // v0.46.0: the silent treatment
                 // ---- the NPC ----
@@ -357,6 +388,9 @@ namespace ConversationMode
                 case "townsize": return Same(TownTalk.Size(c), arg);   // v0.53.0 town talk groundwork
                 case "npctag": return c != null && c.HasTag(arg);   // v0.54.0 our NPCFR JSON "NpcTags"
                 case "trustband": return c != null && Same(NpcTrust.Band(c, x.Tone), arg);   // v0.71.0 system 3
+                case "daymood": return c != null && Same(DayMood.Word(c) ?? "None", arg);   // v0.79.0 DayMood:<Grumpy|Cheerful|Hurried|Tired|None>
+                case "timeofday": return Same(DayMood.TimeOfDay(), arg);   // v0.79.0 TimeOfDay:<Dawn|Day|Evening|Night>
+                case "place": return Same(PlaceWord(), arg);   // v0.80.0 witness hearing (tavern noise, quiet temple)
                 case "tagband":   // v0.72.0 system 4: TagBand:<Tag>:<Band>, the band of the score this NPC heard
                 {
                     int cut = arg != null ? arg.IndexOf(':') : -1;
@@ -464,6 +498,7 @@ namespace ConversationMode
                 case "DISPOSITION": return SocialActs.Disposition();
                 case "OPINION": return c != null && c.Npc != null ? c.Npc.Opinion : 0;
                 case "BUSTED": return c != null && c.Npc != null ? c.Npc.Busted : 0;
+                case "PEEKREFUSED": return Peek.RefusedActive(c) ? 1f : 0f;   // v0.84.0
                 case "DISMISSED": return c != null && c.Npc != null ? c.Npc.Dismissed : 0;
                 // v0.60.6: a cause the player knows about: a mark left in THIS conversation, or the NPC saying out loud
                 // that it is about something earlier today ([Refused:Earlier] brush-off)
@@ -477,6 +512,8 @@ namespace ConversationMode
                 case "BONDED": return c != null && LongMemory.Bonded(c.Npc) ? 1 : 0;    // v0.74.0 system 7
                 case "AREAGOSSIP": return AreaOpinion.Number(c, true);   // v0.76.1 system 9 (hidden)
                 case "AREAREP": return AreaOpinion.Number(c, false);
+                case "DAYMOOD": return DayMood.Value(c);   // v0.79.0 hidden day mood (-10..10)
+                case "DAYSEED": return DayMood.Seed(c);    // v0.79.0 -1..1 per NPC per day
                 case "WITNESSBAD": return Witness.Sum(c, -1);    // v0.76.0 system 8: severity of bad acts it saw (window)
                 case "WITNESSGOOD": return Witness.Sum(c, 1);
                 case "MEMGOOD": return c != null ? LongMemory.Sum(c.Npc, 1) : 0;         // strength of good key memories
@@ -601,6 +638,18 @@ namespace ConversationMode
         // A group, or the built-in answer when Web.txt has no such group.
         // The child-safety guard (kept in code on purpose): faction 514 (Children) is ALWAYS a child, whatever Web.txt
         // says; Web.txt [Group:Children] can only add more NPCs, never remove one.
+        // v0.80.0: the building type the player is in (DFLocation.BuildingTypes name), "Dungeon" or "Outside".
+        public static string PlaceWord()
+        {
+            try
+            {
+                var pe = GameManager.Instance.PlayerEnterExit;
+                if (pe.IsPlayerInsideBuilding) return pe.BuildingType.ToString();
+                return pe.IsPlayerInsideDungeon ? "Dungeon" : "Outside";
+            }
+            catch { return "Outside"; }
+        }
+
         public static bool IsChild(SocialContext c)
         {
             return c != null && (c.InChain(514) || Is("Children", c));

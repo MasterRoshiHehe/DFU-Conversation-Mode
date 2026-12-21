@@ -246,7 +246,9 @@ namespace ConversationMode
             CodesText = new string(chars);
             uint seed = SpeechVoice.Hash(string.IsNullOrEmpty(npcKey) ? "?" : npcKey);
             SpeechVoice voice = SpeechVoice.FromSeed(seed);
-            times = voice.Schedule(codes, seed ^ SpeechVoice.Hash(Text), Speed);
+            bool styled = ReferenceEquals(this, ConversationLayout.Subtitle);   // v0.83.0: the subtitle's style sets typing speed + pauses
+            times = voice.Schedule(codes, seed ^ SpeechVoice.Hash(Text), styled ? Speed * SubtitleStyle.TypeSpeed : Speed);
+            if (styled) SubtitleStyle.AddPauses(times, codes, seed ^ SpeechVoice.Hash(Text));
             startTime = Time.unscaledTime + delay;
             complete = false;
             return delay + times[times.Length - 1];

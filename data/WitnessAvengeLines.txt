@@ -1,0 +1,1387 @@
+# WitnessAvengeLines.txt - witnesses who take it personally (CM, foundations 10). NPC writer 2, 2026-12-20.
+# AVENGE replaces the greeting: [Witness:Avenge:<Slap|Punch|Scold|Hurt>(:<StruckNpc|Threatened>)(:<Kin|Household|Faction|Child>)].
+#   Slap/Punch lines fit just before OR after a blow, and a dodge: never claim it landed, never 'I saw'. Scold = words only. Hurt = bonded, no blow.
+# APPROVE (rival of the victim): [Witness:<Kind>:Approve:Rival], [Witness:Approve:Rival]. Web-tag variants on [Witness:Avenge:<Act>] and [Witness:Approve:Rival]. Never children.
+
+[Witness:Avenge:Slap]
+You had that coming.
+Nobody treats my people like that.
+That's what you get.
+Shame on you.
+You deserve worse.
+Learn some manners.
+
+[Witness:Avenge:Punch]
+Nobody hurts my people.
+You'll answer for what you did.
+That's for them.
+You wanted a fight. You've got one.
+I've been waiting for you.
+You'll pay for this.
+
+[Witness:Avenge:Scold]
+I know what you did. You ought to be ashamed.
+I'd strike you if I dared. Shame on you.
+Don't think it went unnoticed. It didn't.
+What you did was low. Very low.
+I've half a mind to slap you. You know why.
+You should be ashamed of yourself.
+
+[Witness:Avenge:Hurt]
+How could you? I thought I knew you.
+I trusted you. And then you did that.
+Why? Of all people, why you?
+I don't know what to say to you. Not after that.
+You, of all people. It breaks my heart.
+I thought you were better than that.
+
+[Witness:Avenge:Slap:Kin]
+That's for my family.
+You go after my kin?
+Nobody touches my blood.
+
+[Witness:Avenge:Slap:Household]
+That's for one of this house.
+You don't treat anyone under this roof like that.
+Not under this roof, you don't.
+
+[Witness:Avenge:Slap:Faction]
+That's for one of ours.
+We look after our own.
+You don't get to treat our people like that.
+
+[Witness:Avenge:Slap:Child]
+A child! How dare you.
+You go after a child? Shame on you.
+Pick on someone your own size.
+
+[Witness:Avenge:Punch:Kin]
+That's for my family.
+Nobody hurts my blood and walks away.
+My kin. You hurt my kin.
+
+[Witness:Avenge:Punch:Household]
+That's for one of this house.
+Nobody hurts one of ours under this roof.
+You hurt someone who lives here. Now you answer for it.
+
+[Witness:Avenge:Punch:Faction]
+That's for one of ours.
+We look after our own.
+You hurt one of us. Now you deal with me.
+
+[Witness:Avenge:Punch:Child]
+You hit a child!
+A child, you coward!
+Nobody hurts a child in front of me.
+
+[Witness:Avenge:Scold:Kin]
+That was my family. I'd hit you if I dared.
+My own kin. You ought to be ashamed.
+You went after my blood. I won't forget it.
+
+[Witness:Avenge:Scold:Household]
+Someone under this roof. You should be ashamed.
+One of this house. Shame on you.
+We live here. Remember that.
+
+[Witness:Avenge:Scold:Faction]
+That was one of ours. Shame on you.
+We look after our own. Remember it.
+You crossed one of us. Not wise.
+
+[Witness:Avenge:Scold:Child]
+A child! What is wrong with you?
+Shame on you, picking on a child.
+A child. Have you no decency?
+
+[Witness:Avenge:Hurt:Kin]
+That was my family. How could you?
+My own kin. I thought you cared about me.
+You went after my blood. I don't understand you.
+
+[Witness:Avenge:Hurt:Household]
+That was someone I live with. How could you?
+Under this roof. I trusted you here.
+One of this house. Why would you do that to me?
+
+[Witness:Avenge:Hurt:Faction]
+That was one of ours. How could you?
+I vouched for you. And you do that to one of us.
+One of my own. I thought we were friends.
+
+[Witness:Avenge:Hurt:Child]
+A child. How could you?
+I thought you were kind. A child?
+I don't know you at all, do I?
+
+[Witness:Avenge:Slap:StruckNpc]
+You hit them. Let's see you take one.
+Raise your hand to them, will you?
+Keep your fists to yourself.
+
+[Witness:Avenge:Slap:Threatened]
+Threaten them, will you?
+Mind your tongue.
+Threats are for cowards.
+
+[Witness:Avenge:Punch:StruckNpc]
+You hit them. Now it's your turn.
+You like hitting people?
+Fists for fists.
+
+[Witness:Avenge:Scold:StruckNpc]
+You hit them. Shame on you.
+Striking folk. Is that who you are?
+Keep your fists to yourself.
+
+[Witness:Avenge:Scold:Threatened]
+You threatened them. Shame on you.
+Threats. Is that all you've got?
+Mind your tongue around here.
+
+[Witness:Avenge:Hurt:StruckNpc]
+You hit them. How could you?
+I never thought you'd raise a hand like that.
+You struck them. I don't know you anymore.
+
+[Witness:Avenge:Hurt:Threatened]
+You threatened them. How could you?
+Threats? From you?
+I never thought you'd talk like that.
+
+[Witness:Avenge:Slap:StruckNpc:Kin]
+You hit my family?
+That's for my kin. Keep your fists away from us.
+
+[Witness:Avenge:Slap:StruckNpc:Household]
+You hit someone under this roof?
+Not in this house.
+
+[Witness:Avenge:Slap:StruckNpc:Faction]
+You hit one of ours?
+Strike one of us, answer to all of us.
+
+[Witness:Avenge:Slap:StruckNpc:Child]
+You hit a child?
+A child! Keep your fists away from children.
+
+[Witness:Avenge:Slap:Threatened:Kin]
+You threaten my family?
+Speak to my kin like that again and see.
+
+[Witness:Avenge:Slap:Threatened:Household]
+You threaten someone under this roof?
+Not in this house.
+
+[Witness:Avenge:Slap:Threatened:Faction]
+You threaten one of ours?
+Threaten one of us, answer to all of us.
+
+[Witness:Avenge:Slap:Threatened:Child]
+You threaten a child?
+A child! Mind your tongue.
+
+[Witness:Avenge:Punch:StruckNpc:Kin]
+You hit my family.
+That's for my blood.
+
+[Witness:Avenge:Punch:StruckNpc:Household]
+You hit one of this house.
+Not under this roof.
+
+[Witness:Avenge:Punch:StruckNpc:Faction]
+You hit one of ours.
+Strike one of us, face all of us.
+
+[Witness:Avenge:Punch:StruckNpc:Child]
+You hit a child!
+Coward! A child!
+
+[Witness:Avenge:Scold:StruckNpc:Kin]
+You hit my family. I'd strike you if I could.
+My kin. You hit my kin.
+
+[Witness:Avenge:Scold:StruckNpc:Household]
+You hit someone under this roof. Shame on you.
+One of this house. Struck. By you.
+
+[Witness:Avenge:Scold:StruckNpc:Faction]
+You hit one of ours. You'll regret it.
+Striking one of us. Not wise.
+
+[Witness:Avenge:Scold:StruckNpc:Child]
+You hit a child. Have you no shame?
+A child. Struck. By you.
+
+[Witness:Avenge:Scold:Threatened:Kin]
+You threatened my family. I won't forget it.
+My kin. Threatened. By you.
+
+[Witness:Avenge:Scold:Threatened:Household]
+You threatened someone under this roof. Shame on you.
+Not in this house.
+
+[Witness:Avenge:Scold:Threatened:Faction]
+You threatened one of ours. Not wise.
+Threaten one of us, and we all remember.
+
+[Witness:Avenge:Scold:Threatened:Child]
+You threatened a child. Have you no shame?
+A child. Frightened half to death.
+
+[Witness:Avenge:Hurt:StruckNpc:Kin]
+You hit my family. How could you?
+My own kin. Struck. By you.
+
+[Witness:Avenge:Hurt:StruckNpc:Household]
+You hit someone I live with. Why?
+Under this roof. By you.
+
+[Witness:Avenge:Hurt:StruckNpc:Faction]
+You hit one of mine. I thought we were friends.
+One of ours. By you, of all people.
+
+[Witness:Avenge:Hurt:StruckNpc:Child]
+You hit a child. I can't believe it.
+A child. By you.
+
+[Witness:Avenge:Hurt:Threatened:Kin]
+You threatened my family. How could you?
+My kin. Threatened by you.
+
+[Witness:Avenge:Hurt:Threatened:Household]
+You threatened someone I live with. Why?
+Under this roof. From you.
+
+[Witness:Avenge:Hurt:Threatened:Faction]
+You threatened one of mine. I thought we were friends.
+One of ours. From you, of all people.
+
+[Witness:Avenge:Hurt:Threatened:Child]
+You threatened a child. I can't believe it.
+A child. From you.
+
+[Witness:Approve:Rival]
+I hear you gave that lot what for. Good.
+Their kind had it coming.
+Well done. They've been asking for it.
+Couldn't have happened to a worse bunch.
+You did what I've wanted to do for years.
+I like you better already.
+
+[Witness:StruckNpc:Approve:Rival]
+You knocked one of that lot about. Good.
+Their kind could use a few more bruises.
+Heard you struck one of them. About time.
+
+[Witness:Threatened:Approve:Rival]
+You put a scare into one of that lot. Good.
+Their kind need reminding of their place.
+A few hard words for them. They earned every one.
+
+[Witness:Ejected:Approve:Rival]
+That lot threw you out? Then you're welcome here.
+Their door shut on you. Good company is better anyway.
+Thrown out by them? A mark of good character.
+
+[Witness:Fined:Approve:Rival]
+That lot fined you? Thieves, every one of them.
+Their kind would fine a beggar for breathing.
+A fine from them is a badge of honour.
+
+[Witness:Avenge:Slap:Arch:Innocent]
+I don't like hitting anyone. But you made me.
+How could you be so cruel?
+
+[Witness:Avenge:Punch:Arch:Innocent]
+I never hit anyone before. You made me.
+You hurt them. I can't let that be.
+
+[Witness:Avenge:Scold:Arch:Innocent]
+That was so cruel. Why would you do that?
+I can't believe anyone would do that.
+
+[Witness:Avenge:Hurt:Arch:Innocent]
+I thought you were nice. How could you?
+You were kind to me. Why be cruel to them?
+
+[Witness:Approve:Rival:Arch:Innocent]
+I shouldn't be glad. But they were awful to me.
+Is it wrong that I'm a little pleased?
+
+[Witness:Avenge:Slap:Arch:Everyman]
+Fair's fair. You had it coming.
+Plain and simple. That's for them.
+
+[Witness:Avenge:Punch:Arch:Everyman]
+You hurt one of us. Plain as that.
+Ordinary folk stick together.
+
+[Witness:Avenge:Scold:Arch:Everyman]
+Not right, what you did. Not right at all.
+Decent folk don't do that.
+
+[Witness:Avenge:Hurt:Arch:Everyman]
+I thought you were decent. How could you?
+You seemed one of us. Why?
+
+[Witness:Approve:Rival:Arch:Everyman]
+Can't say I'm sorry. That lot had it coming.
+Fair enough. They're no friends of mine.
+
+[Witness:Avenge:Slap:Arch:Hero]
+Stand and face me, coward.
+Someone has to stand up for them.
+
+[Witness:Avenge:Punch:Arch:Hero]
+Face someone who fights back.
+I'll not stand by while you prey on others.
+
+[Witness:Avenge:Scold:Arch:Hero]
+That was a coward's act. I'll not forget it.
+Pick on someone who'll fight back.
+
+[Witness:Avenge:Hurt:Arch:Hero]
+I thought you had honour. How could you?
+I'd have fought beside you. Now this?
+
+[Witness:Approve:Rival:Arch:Hero]
+A worthy blow against a worthy foe. Well done.
+They've had that coming. Bravely done.
+
+[Witness:Avenge:Slap:Arch:Outlaw]
+Nobody touches mine. Nobody.
+You picked the wrong one to cross.
+
+[Witness:Avenge:Punch:Arch:Outlaw]
+You crossed my people. Bad move.
+Rules or no rules, you answer to me.
+
+[Witness:Avenge:Scold:Arch:Outlaw]
+You picked the wrong one to cross. Watch yourself.
+Lucky I'm in a generous mood.
+
+[Witness:Avenge:Hurt:Arch:Outlaw]
+I took you for one of us. Guess not.
+I'd have covered for you. Not after that.
+
+[Witness:Approve:Rival:Arch:Outlaw]
+Ha! That lot needed taking down a peg.
+Nice. I've wanted to do that for ages.
+
+[Witness:Avenge:Slap:Arch:Explorer]
+I've met all sorts. You're the worst kind.
+That's for them, wherever they are.
+
+[Witness:Avenge:Punch:Arch:Explorer]
+I've fought bandits for less.
+You'll answer for that.
+
+[Witness:Avenge:Scold:Arch:Explorer]
+I've travelled far. Rarely seen worse.
+Not a tale I'll tell kindly.
+
+[Witness:Avenge:Hurt:Arch:Explorer]
+I thought you were a fellow wanderer. How could you?
+I'd have shared a road with you. Not now.
+
+[Witness:Approve:Rival:Arch:Explorer]
+Ha! That lot always were a bad road.
+Good. They had it coming.
+
+[Witness:Avenge:Slap:Arch:Creator]
+You ruined something good.
+That's for them.
+
+[Witness:Avenge:Punch:Arch:Creator]
+You broke something I cared about.
+You'll answer for that.
+
+[Witness:Avenge:Scold:Arch:Creator]
+Ugly, what you did. Ugly.
+You made something ugly.
+
+[Witness:Avenge:Hurt:Arch:Creator]
+I thought you were a kindred soul. How could you?
+You spoiled everything.
+
+[Witness:Approve:Rival:Arch:Creator]
+There's a certain poetry in it. Their lot had it coming.
+Fitting. Very fitting.
+
+[Witness:Avenge:Slap:Arch:Ruler]
+You forget yourself.
+You will learn respect.
+
+[Witness:Avenge:Punch:Arch:Ruler]
+You overstepped. Badly.
+No one harms my people.
+
+[Witness:Avenge:Scold:Arch:Ruler]
+You overstepped. Do not do it again.
+My people are under my protection.
+
+[Witness:Avenge:Hurt:Arch:Ruler]
+I extended you my trust. You betrayed it.
+I expected loyalty. Not this.
+
+[Witness:Approve:Rival:Arch:Ruler]
+That lot needed reminding of their place. Well done.
+Good. Order is served.
+
+[Witness:Avenge:Slap:Arch:Magician]
+Consider that a warning.
+You disturb the balance.
+
+[Witness:Avenge:Punch:Arch:Magician]
+Every act has its consequence.
+Here is yours.
+
+[Witness:Avenge:Scold:Arch:Magician]
+Every act has its consequence. Remember that.
+You disturbed something best left alone.
+
+[Witness:Avenge:Hurt:Arch:Magician]
+I sensed better in you. I was wrong.
+How could you?
+
+[Witness:Approve:Rival:Arch:Magician]
+How fitting. They brought it on themselves.
+The balance is restored, I'd say.
+
+[Witness:Avenge:Slap:Arch:Lover]
+How could you be so cruel?
+You don't treat people like that.
+
+[Witness:Avenge:Punch:Arch:Lover]
+You hurt someone I care about.
+My heart is aching. Yours should too.
+
+[Witness:Avenge:Scold:Arch:Lover]
+You hurt someone I care about. Shame on you.
+Cruelty is never charming.
+
+[Witness:Avenge:Hurt:Arch:Lover]
+I wanted to love you. How could you?
+My heart, broken. Over this.
+
+[Witness:Approve:Rival:Arch:Lover]
+Mm. I never liked them. Bold of you.
+You're more exciting than I thought.
+
+[Witness:Avenge:Slap:Arch:Caregiver]
+I won't let you hurt anyone.
+Leave them alone.
+
+[Witness:Avenge:Punch:Arch:Caregiver]
+No one hurts my people.
+Leave them be.
+
+[Witness:Avenge:Scold:Arch:Caregiver]
+Leave them be. Don't you dare do that again.
+I'll be tending to them now. Shame on you.
+
+[Witness:Avenge:Hurt:Arch:Caregiver]
+I cared about you. How could you hurt them?
+I'd have helped you. Why?
+
+[Witness:Approve:Rival:Arch:Caregiver]
+I shouldn't say it. But they did a lot of harm.
+I won't weep for that lot.
+
+[Witness:Avenge:Slap:Arch:Jester]
+That's the punchline.
+Funny, isn't it?
+
+[Witness:Avenge:Punch:Arch:Jester]
+Here's a joke for you.
+Laugh at this.
+
+[Witness:Avenge:Scold:Arch:Jester]
+Not funny. Not funny at all.
+Even I won't joke about that.
+
+[Witness:Avenge:Hurt:Arch:Jester]
+I thought you were fun. That wasn't.
+Joke's on me, I suppose.
+
+[Witness:Approve:Rival:Arch:Jester]
+Ha! Couldn't have scripted it better.
+That lot had it coming. Ha!
+
+[Witness:Avenge:Slap:Arch:Sage]
+Consider that a lesson.
+Wisdom is learned. Sometimes harshly.
+
+[Witness:Avenge:Punch:Arch:Sage]
+You leave me no choice.
+Consequence.
+
+[Witness:Avenge:Scold:Arch:Sage]
+You will regret this, I think.
+Unwise. Very unwise.
+
+[Witness:Avenge:Hurt:Arch:Sage]
+I thought you wiser. How could you?
+I am disappointed in you.
+
+[Witness:Approve:Rival:Arch:Sage]
+A fitting end for their folly.
+Wisdom says I shouldn't be glad. I am.
+
+[Witness:Avenge:Slap:Race:Argonian]
+You hurt my people. I will not let that pass.
+
+[Witness:Avenge:Punch:Race:Argonian]
+The marsh remembers. So do I.
+
+[Witness:Avenge:Scold:Race:Argonian]
+You hurt my people. I will remember.
+
+[Witness:Avenge:Hurt:Race:Argonian]
+I trusted you. Why?
+
+[Witness:Approve:Rival:Race:Argonian]
+That lot had it coming. I will not mourn.
+
+[Witness:Avenge:Slap:Race:Breton]
+How dare you.
+
+[Witness:Avenge:Punch:Race:Breton]
+You'll answer for that, scoundrel.
+
+[Witness:Avenge:Scold:Race:Breton]
+Most uncivil. Shameful.
+
+[Witness:Avenge:Hurt:Race:Breton]
+I thought you civilised. How could you?
+
+[Witness:Approve:Rival:Race:Breton]
+That lot? Deserved, I'd say.
+
+[Witness:Avenge:Slap:Race:DarkElf]
+Outlander. You forget your place.
+
+[Witness:Avenge:Punch:Race:DarkElf]
+You will answer for that, outlander.
+
+[Witness:Avenge:Scold:Race:DarkElf]
+Outlanders. Always the same.
+
+[Witness:Avenge:Hurt:Race:DarkElf]
+I thought you different, outlander. How could you?
+
+[Witness:Approve:Rival:Race:DarkElf]
+Ha. That lot had it coming.
+
+[Witness:Avenge:Slap:Race:HighElf]
+Know your place.
+
+[Witness:Avenge:Punch:Race:HighElf]
+Insolence. You will answer for it.
+
+[Witness:Avenge:Scold:Race:HighElf]
+Unbecoming. Utterly unbecoming.
+
+[Witness:Avenge:Hurt:Race:HighElf]
+I thought you above such things. How could you?
+
+[Witness:Approve:Rival:Race:HighElf]
+Their kind needed correcting. Well done.
+
+[Witness:Avenge:Slap:Race:Khajiit]
+You hurt this one's friends. Khajiit does not forget.
+
+[Witness:Avenge:Punch:Race:Khajiit]
+You will answer to this one.
+
+[Witness:Avenge:Scold:Race:Khajiit]
+This one is ashamed of you.
+
+[Witness:Avenge:Hurt:Race:Khajiit]
+This one trusted you. How could you?
+
+[Witness:Approve:Rival:Race:Khajiit]
+Ha. That lot had it coming. This one is pleased.
+
+[Witness:Avenge:Slap:Race:Ohmes]
+You hurt this one's friends. This one does not forget.
+
+[Witness:Avenge:Punch:Race:Ohmes]
+You will answer to this one.
+
+[Witness:Avenge:Scold:Race:Ohmes]
+This one is ashamed of you.
+
+[Witness:Avenge:Hurt:Race:Ohmes]
+This one trusted you. How could you?
+
+[Witness:Approve:Rival:Race:Ohmes]
+That lot had it coming. This one is pleased.
+
+[Witness:Avenge:Slap:Race:Nord]
+That's for them.
+
+[Witness:Avenge:Punch:Race:Nord]
+Fight me then.
+
+[Witness:Avenge:Scold:Race:Nord]
+No honour in that. None.
+
+[Witness:Avenge:Hurt:Race:Nord]
+I thought you had honour. How could you?
+
+[Witness:Approve:Rival:Race:Nord]
+Ha! That lot deserved it.
+
+[Witness:Avenge:Slap:Race:Orc]
+You hurt my people.
+
+[Witness:Avenge:Punch:Race:Orc]
+Fight me.
+
+[Witness:Avenge:Scold:Race:Orc]
+Weak. Shameful.
+
+[Witness:Avenge:Hurt:Race:Orc]
+I thought you strong. Not cruel.
+
+[Witness:Approve:Rival:Race:Orc]
+Good. That lot is weak.
+
+[Witness:Avenge:Slap:Race:Redguard]
+Dishonourable.
+
+[Witness:Avenge:Punch:Race:Redguard]
+Face me with honour.
+
+[Witness:Avenge:Scold:Race:Redguard]
+Dishonourable. I will remember.
+
+[Witness:Avenge:Hurt:Race:Redguard]
+I thought you honourable. How could you?
+
+[Witness:Approve:Rival:Race:Redguard]
+That lot had it coming. Well struck.
+
+[Witness:Avenge:Slap:Race:WoodElf]
+That's for them.
+
+[Witness:Avenge:Punch:Race:WoodElf]
+You'll answer for that.
+
+[Witness:Avenge:Scold:Race:WoodElf]
+Shameful, what you did.
+
+[Witness:Avenge:Hurt:Race:WoodElf]
+I trusted you. How could you?
+
+[Witness:Approve:Rival:Race:WoodElf]
+Ha. That lot had it coming.
+
+[Witness:Avenge:Slap:Race:Imperial]
+Most irregular. And unacceptable.
+
+[Witness:Avenge:Punch:Race:Imperial]
+You'll answer for that.
+
+[Witness:Avenge:Scold:Race:Imperial]
+Most uncivil. Shameful.
+
+[Witness:Avenge:Hurt:Race:Imperial]
+I thought you civilised. How could you?
+
+[Witness:Approve:Rival:Race:Imperial]
+That lot? Deserved.
+
+[Witness:Avenge:Slap:Race:FlameAtronach]
+You burn me.
+
+[Witness:Avenge:Punch:Race:FlameAtronach]
+Feel my heat.
+
+[Witness:Avenge:Scold:Race:FlameAtronach]
+You stoke my anger.
+
+[Witness:Avenge:Hurt:Race:FlameAtronach]
+I warmed to you. Now this?
+
+[Witness:Approve:Rival:Race:FlameAtronach]
+Their kind burns cold. Good.
+
+[Witness:Avenge:Slap:Race:FrostAtronach]
+You chill me.
+
+[Witness:Avenge:Punch:Race:FrostAtronach]
+Feel the cold.
+
+[Witness:Avenge:Scold:Race:FrostAtronach]
+You freeze my good will.
+
+[Witness:Avenge:Hurt:Race:FrostAtronach]
+I thawed for you. Now this?
+
+[Witness:Approve:Rival:Race:FrostAtronach]
+Their kind is weak. Good.
+
+[Witness:Avenge:Slap:Race:StormAtronach]
+You spark my anger.
+
+[Witness:Avenge:Punch:Race:StormAtronach]
+Feel the storm.
+
+[Witness:Avenge:Scold:Race:StormAtronach]
+You charge the air with anger.
+
+[Witness:Avenge:Hurt:Race:StormAtronach]
+I trusted you. Now this?
+
+[Witness:Approve:Rival:Race:StormAtronach]
+Their kind deserved the lightning.
+
+[Witness:Avenge:Slap:Race:DaedraSeductress]
+You touched what is mine, mortal.
+
+[Witness:Avenge:Punch:Race:DaedraSeductress]
+Learn your place, mortal.
+
+[Witness:Avenge:Scold:Race:DaedraSeductress]
+Mortal. You disappoint me.
+
+[Witness:Avenge:Hurt:Race:DaedraSeductress]
+I liked you, mortal. Now this?
+
+[Witness:Approve:Rival:Race:DaedraSeductress]
+Delicious. That lot had it coming.
+
+[Witness:Avenge:Slap:Race:Dremora]
+You dare, mortal?
+
+[Witness:Avenge:Punch:Race:Dremora]
+Face a Dremora, mortal.
+
+[Witness:Avenge:Scold:Race:Dremora]
+Mortal. You overstep.
+
+[Witness:Avenge:Hurt:Race:Dremora]
+I thought you worthy, mortal.
+
+[Witness:Approve:Rival:Race:Dremora]
+That lot is weak. Well done, mortal.
+
+[Witness:Avenge:Slap:Race:Spriggan]
+You harm what grows with me.
+
+[Witness:Avenge:Punch:Race:Spriggan]
+Feel the thorns.
+
+[Witness:Avenge:Scold:Race:Spriggan]
+You trample what is mine.
+
+[Witness:Avenge:Hurt:Race:Spriggan]
+I trusted you. Now this?
+
+[Witness:Approve:Rival:Race:Spriggan]
+Their kind rots. Good.
+
+[Witness:Avenge:Slap:Race:Centaur]
+You harm my herd.
+
+[Witness:Avenge:Punch:Race:Centaur]
+Face my hooves.
+
+[Witness:Avenge:Scold:Race:Centaur]
+You harm my herd. Shameful.
+
+[Witness:Avenge:Hurt:Race:Centaur]
+I trusted you. How could you?
+
+[Witness:Approve:Rival:Race:Centaur]
+That lot had it coming.
+
+[Witness:Avenge:Slap:Race:Giant]
+You hurt friend.
+
+[Witness:Avenge:Punch:Race:Giant]
+You hurt friend. Me hurt you.
+
+[Witness:Avenge:Scold:Race:Giant]
+Bad. You bad.
+
+[Witness:Avenge:Hurt:Race:Giant]
+You friend. Why hurt?
+
+[Witness:Approve:Rival:Race:Giant]
+They bad. Good.
+
+[Witness:Avenge:Slap:Race:Ghost]
+You disturb the living and the dead.
+
+[Witness:Avenge:Punch:Race:Ghost]
+Feel the grave's cold.
+
+[Witness:Avenge:Scold:Race:Ghost]
+Even the dead are ashamed of you.
+
+[Witness:Avenge:Hurt:Race:Ghost]
+I trusted you. Even in death.
+
+[Witness:Approve:Rival:Race:Ghost]
+That lot will join me soon. Good.
+
+[Witness:Avenge:Slap:Race:Goblin]
+You hurt friend!
+
+[Witness:Avenge:Punch:Race:Goblin]
+Me hit you!
+
+[Witness:Avenge:Scold:Race:Goblin]
+Bad! Bad!
+
+[Witness:Avenge:Hurt:Race:Goblin]
+You friend. Why bad?
+
+[Witness:Approve:Rival:Race:Goblin]
+They bad. Good!
+
+[Witness:Avenge:Slap:Race:Harpy]
+You harm my flock.
+
+[Witness:Avenge:Punch:Race:Harpy]
+Feel my talons.
+
+[Witness:Avenge:Scold:Race:Harpy]
+You harm my flock. Shameful.
+
+[Witness:Avenge:Hurt:Race:Harpy]
+I trusted you. Now this?
+
+[Witness:Approve:Rival:Race:Harpy]
+That lot had it coming.
+
+[Witness:Avenge:Slap:Race:Nymph]
+You muddy my waters.
+
+[Witness:Avenge:Punch:Race:Nymph]
+You will regret this.
+
+[Witness:Avenge:Scold:Race:Nymph]
+You muddy everything. Shameful.
+
+[Witness:Avenge:Hurt:Race:Nymph]
+I trusted you. Now this?
+
+[Witness:Approve:Rival:Race:Nymph]
+That lot had it coming.
+
+[Witness:Avenge:Slap:Race:Lamia]
+You harm my nest, warm-blood.
+
+[Witness:Avenge:Punch:Race:Lamia]
+Feel my coils, warm-blood.
+
+[Witness:Avenge:Scold:Race:Lamia]
+You harm my nest. Shameful.
+
+[Witness:Avenge:Hurt:Race:Lamia]
+I trusted you, warm-blood.
+
+[Witness:Approve:Rival:Race:Lamia]
+That lot had it coming, warm-blood.
+
+[Witness:Avenge:Slap:Social:Commoners]
+Common folk stick together.
+
+[Witness:Avenge:Punch:Social:Commoners]
+You hurt one of us common folk.
+
+[Witness:Avenge:Scold:Social:Commoners]
+Common folk deserve better than that.
+
+[Witness:Avenge:Hurt:Social:Commoners]
+I thought you were one of us. How could you?
+
+[Witness:Approve:Rival:Social:Commoners]
+Ha. That lot always looked down on us.
+
+[Witness:Avenge:Slap:Social:Merchants]
+Bad for business, and bad for you.
+
+[Witness:Avenge:Punch:Social:Merchants]
+You hurt one of our trade.
+
+[Witness:Avenge:Scold:Social:Merchants]
+Bad for business. Shameful.
+
+[Witness:Avenge:Hurt:Social:Merchants]
+I thought you an honest customer. How could you?
+
+[Witness:Approve:Rival:Social:Merchants]
+That lot are cheats anyway. Good.
+
+[Witness:Avenge:Slap:Social:Scholars]
+Regrettable. But necessary.
+
+[Witness:Avenge:Punch:Social:Scholars]
+You leave me no choice.
+
+[Witness:Avenge:Scold:Social:Scholars]
+Regrettable conduct. Shameful.
+
+[Witness:Avenge:Hurt:Social:Scholars]
+I thought you reasonable. How could you?
+
+[Witness:Approve:Rival:Social:Scholars]
+That lot were never very bright. Fitting.
+
+[Witness:Avenge:Slap:Social:Nobility]
+You forget yourself.
+
+[Witness:Avenge:Punch:Social:Nobility]
+You will learn respect.
+
+[Witness:Avenge:Scold:Social:Nobility]
+Unseemly. You forget yourself.
+
+[Witness:Avenge:Hurt:Social:Nobility]
+I extended you my favour. You betrayed it.
+
+[Witness:Approve:Rival:Social:Nobility]
+That lot needed reminding of their station.
+
+[Witness:Avenge:Slap:Social:Underworld]
+Nobody touches my crew.
+
+[Witness:Avenge:Punch:Social:Underworld]
+You crossed my crew.
+
+[Witness:Avenge:Scold:Social:Underworld]
+You crossed my crew. Watch yourself.
+
+[Witness:Avenge:Hurt:Social:Underworld]
+I took you for one of us. Guess not.
+
+[Witness:Approve:Rival:Social:Underworld]
+Ha. That lot had it coming.
+
+[Witness:Avenge:Slap:FightersGuild]
+Fight someone who fights back.
+
+[Witness:Avenge:Punch:FightersGuild]
+You want a fight? Here.
+
+[Witness:Avenge:Scold:FightersGuild]
+No discipline. Shameful.
+
+[Witness:Avenge:Hurt:FightersGuild]
+I'd have trained beside you. How could you?
+
+[Witness:Approve:Rival:FightersGuild]
+That lot couldn't fight their way out of a sack. Good.
+
+[Witness:Avenge:Slap:MagesGuild]
+You disrupt the order of things.
+
+[Witness:Avenge:Punch:MagesGuild]
+You leave me no choice.
+
+[Witness:Avenge:Scold:MagesGuild]
+Ill-considered. Very ill-considered.
+
+[Witness:Avenge:Hurt:MagesGuild]
+I thought you reasonable. How could you?
+
+[Witness:Approve:Rival:MagesGuild]
+That lot have it coming. Fitting.
+
+[Witness:Avenge:Slap:HolyOrder]
+The gods saw it all.
+
+[Witness:Avenge:Punch:HolyOrder]
+The gods demand justice.
+
+[Witness:Avenge:Scold:HolyOrder]
+The gods saw. Repent.
+
+[Witness:Avenge:Hurt:HolyOrder]
+I prayed for you. How could you?
+
+[Witness:Approve:Rival:HolyOrder]
+The gods have their justice. That lot had it coming.
+
+[Witness:Avenge:Slap:Temple]
+Not near holy ground.
+
+[Witness:Avenge:Punch:Temple]
+The gods demand justice.
+
+[Witness:Avenge:Scold:Temple]
+Repent. The gods are watching.
+
+[Witness:Avenge:Hurt:Temple]
+I prayed for you. How could you?
+
+[Witness:Approve:Rival:Temple]
+The gods have their justice. That lot earned it.
+
+[Witness:Avenge:Slap:KnightlyOrder]
+Dishonourable.
+
+[Witness:Avenge:Punch:KnightlyOrder]
+Face me with honour.
+
+[Witness:Avenge:Scold:KnightlyOrder]
+Dishonourable. My oath forbids I let it pass.
+
+[Witness:Avenge:Hurt:KnightlyOrder]
+I thought you honourable. How could you?
+
+[Witness:Approve:Rival:KnightlyOrder]
+That lot have no honour. Well done.
+
+[Witness:Avenge:Slap:DarkBrotherHood]
+Messy. Very messy.
+
+[Witness:Avenge:Punch:DarkBrotherHood]
+You crossed the wrong family.
+
+[Witness:Avenge:Scold:DarkBrotherHood]
+Messy. You'll regret it.
+
+[Witness:Avenge:Hurt:DarkBrotherHood]
+I thought you understood. How could you?
+
+[Witness:Approve:Rival:DarkBrotherHood]
+That lot? Good riddance.
+
+[Witness:Avenge:Slap:Necromancers]
+Crude. Very crude.
+
+[Witness:Avenge:Punch:Necromancers]
+Death comes for us all. Remember that.
+
+[Witness:Avenge:Scold:Necromancers]
+Crude. You'll regret it.
+
+[Witness:Avenge:Hurt:Necromancers]
+I thought you understood. How could you?
+
+[Witness:Approve:Rival:Necromancers]
+That lot will make fine specimens. Good.
+
+[Witness:Avenge:Slap:Bards]
+That's the final verse.
+
+[Witness:Avenge:Punch:Bards]
+Here's the chorus.
+
+[Witness:Avenge:Scold:Bards]
+Not the stuff of ballads. Shameful.
+
+[Witness:Avenge:Hurt:Bards]
+I'd have sung of you. Not now.
+
+[Witness:Approve:Rival:Bards]
+Ha! That's worth a verse.
+
+[Witness:Avenge:Slap:Witches]
+Foolish, sweetling.
+
+[Witness:Avenge:Punch:Witches]
+The coven protects its own.
+
+[Witness:Avenge:Scold:Witches]
+Foolish. Very foolish.
+
+[Witness:Avenge:Hurt:Witches]
+I liked you, sweetling. How could you?
+
+[Witness:Approve:Rival:Witches]
+Wicked. I like it.
+
+[Witness:Avenge:Slap:Akatosh]
+Akatosh sees all.
+
+[Witness:Avenge:Punch:Akatosh]
+Akatosh demands justice.
+
+[Witness:Avenge:Scold:Akatosh]
+Akatosh will judge you.
+
+[Witness:Avenge:Hurt:Akatosh]
+I prayed to Akatosh for you. How could you?
+
+[Witness:Approve:Rival:Akatosh]
+Akatosh's justice, I'd say.
+
+[Witness:Avenge:Slap:Arkay]
+Arkay sees all.
+
+[Witness:Avenge:Punch:Arkay]
+Arkay demands justice.
+
+[Witness:Avenge:Scold:Arkay]
+Arkay will judge you.
+
+[Witness:Avenge:Hurt:Arkay]
+I prayed to Arkay for you. How could you?
+
+[Witness:Approve:Rival:Arkay]
+Arkay's justice, I'd say.
+
+[Witness:Avenge:Slap:Dibella]
+Ugly. Ugly.
+
+[Witness:Avenge:Punch:Dibella]
+Dibella demands justice.
+
+[Witness:Avenge:Scold:Dibella]
+Dibella frowns on ugliness.
+
+[Witness:Avenge:Hurt:Dibella]
+I thought you beautiful. How could you?
+
+[Witness:Approve:Rival:Dibella]
+Dibella's justice, I'd say.
+
+[Witness:Avenge:Slap:Julianos]
+Julianos demands justice.
+
+[Witness:Avenge:Punch:Julianos]
+Justice.
+
+[Witness:Avenge:Scold:Julianos]
+Julianos would judge you.
+
+[Witness:Avenge:Hurt:Julianos]
+I thought you just. How could you?
+
+[Witness:Approve:Rival:Julianos]
+Julianos's justice, I'd say.
+
+[Witness:Avenge:Slap:Kynareth]
+Kynareth sees all.
+
+[Witness:Avenge:Punch:Kynareth]
+Kynareth demands justice.
+
+[Witness:Avenge:Scold:Kynareth]
+Kynareth will judge you.
+
+[Witness:Avenge:Hurt:Kynareth]
+I prayed to Kynareth for you. How could you?
+
+[Witness:Approve:Rival:Kynareth]
+Kynareth's justice, I'd say.
+
+[Witness:Avenge:Slap:Mara]
+Mara weeps.
+
+[Witness:Avenge:Punch:Mara]
+Mara demands justice.
+
+[Witness:Avenge:Scold:Mara]
+Mara weeps for you.
+
+[Witness:Avenge:Hurt:Mara]
+I prayed to Mara for you. How could you?
+
+[Witness:Approve:Rival:Mara]
+Mara's justice, I'd say.
+
+[Witness:Avenge:Slap:Stendarr]
+Stendarr demands justice.
+
+[Witness:Avenge:Punch:Stendarr]
+Justice.
+
+[Witness:Avenge:Scold:Stendarr]
+Stendarr would judge you.
+
+[Witness:Avenge:Hurt:Stendarr]
+I prayed to Stendarr for you. How could you?
+
+[Witness:Approve:Rival:Stendarr]
+Stendarr's justice, I'd say.
+
+[Witness:Avenge:Slap:Zenithar]
+Zenithar demands justice.
+
+[Witness:Avenge:Punch:Zenithar]
+Justice.
+
+[Witness:Avenge:Scold:Zenithar]
+Zenithar would judge you.
+
+[Witness:Avenge:Hurt:Zenithar]
+I prayed to Zenithar for you. How could you?
+
+[Witness:Approve:Rival:Zenithar]
+Zenithar's justice, I'd say.
+
+[Witness:Avenge:Slap:RedLantern]
+Nobody touches one of us.
+
+[Witness:Avenge:Punch:RedLantern]
+You hurt one of mine.
+
+[Witness:Avenge:Scold:RedLantern]
+You hurt one of mine. Shameful.
+
+[Witness:Avenge:Hurt:RedLantern]
+I liked you, love. How could you?
+
+[Witness:Approve:Rival:RedLantern]
+Ha. That lot never paid their way.
+
+[Witness:Avenge:Slap:Sly]
+Nobody touches mine.
+
+[Witness:Avenge:Punch:Sly]
+You crossed the wrong crew.
+
+[Witness:Avenge:Scold:Sly]
+You crossed the wrong crew. Watch yourself.
+
+[Witness:Avenge:Hurt:Sly]
+I took you for one of us. Guess not.
+
+[Witness:Approve:Rival:Sly]
+Ha. That lot had it coming.
+
+[Witness:Avenge:Slap:Noble]
+You forget yourself.
+
+[Witness:Avenge:Punch:Noble]
+You will learn respect.
+
+[Witness:Avenge:Scold:Noble]
+You forget yourself. Do not do it again.
+
+[Witness:Avenge:Hurt:Noble]
+I extended you my favour. You betrayed it.
+
+[Witness:Approve:Rival:Noble]
+That lot needed reminding of their station.
+
+[Witness:Avenge:Slap:Age:Young]
+That's for them!
+
+[Witness:Avenge:Punch:Age:Young]
+You hurt them!
+
+[Witness:Avenge:Scold:Age:Young]
+Not cool. Not cool at all.
+
+[Witness:Avenge:Hurt:Age:Young]
+I thought you were cool. How could you?
+
+[Witness:Approve:Rival:Age:Young]
+Ha! That lot had it coming.
+
+[Witness:Avenge:Slap:Age:Mature]
+I've seen enough to know you deserved that.
+
+[Witness:Avenge:Punch:Age:Mature]
+I'm too old for this. You'll answer anyway.
+
+[Witness:Avenge:Scold:Age:Mature]
+I expected better. Much better.
+
+[Witness:Avenge:Hurt:Age:Mature]
+I thought I knew you. How could you?
+
+[Witness:Approve:Rival:Age:Mature]
+That lot had it coming. I've seen it for years.
+
+[Witness:Avenge:Slap:Age:Elderly]
+In my day, folk knew better.
+
+[Witness:Avenge:Punch:Age:Elderly]
+I may be old, but I'll not stand for it.
+
+[Witness:Avenge:Scold:Age:Elderly]
+In my day, folk knew better.
+
+[Witness:Avenge:Hurt:Age:Elderly]
+I thought you a good sort, dear. How could you?
+
+[Witness:Approve:Rival:Age:Elderly]
+That lot? They always were trouble.
+
+[Witness:Avenge:Slap:Gender:Male]
+That's for them.
+
+[Witness:Avenge:Punch:Gender:Male]
+You'll answer for that.
+
+[Witness:Avenge:Scold:Gender:Male]
+Not right. Not right at all.
+
+[Witness:Avenge:Hurt:Gender:Male]
+I thought I knew you. How could you?
+
+[Witness:Approve:Rival:Gender:Male]
+That lot had it coming.
+
+[Witness:Avenge:Slap:Gender:Female]
+That's for them.
+
+[Witness:Avenge:Punch:Gender:Female]
+You'll answer for that.
+
+[Witness:Avenge:Scold:Gender:Female]
+Not right. Not right at all.
+
+[Witness:Avenge:Hurt:Gender:Female]
+I thought I knew you. How could you?
+
+[Witness:Approve:Rival:Gender:Female]
+That lot had it coming.
+
+[Witness:Avenge:Slap:Rep:Low]
+Your name's mud, and now I know why.
+
+[Witness:Avenge:Punch:Rep:Low]
+I've heard what you are.
+
+[Witness:Avenge:Scold:Rep:Low]
+Your name's mud, and now I know why.
+
+[Witness:Avenge:Hurt:Rep:Low]
+Folk warned me about you. I didn't listen.
+
+[Witness:Approve:Rival:Rep:Low]
+Your name's mud, but that lot deserved it.
+
+[Witness:Avenge:Slap:Rep:Neutral]
+That's for them.
+
+[Witness:Avenge:Punch:Rep:Neutral]
+You'll answer for that.
+
+[Witness:Avenge:Scold:Rep:Neutral]
+Not right. Not right at all.
+
+[Witness:Avenge:Hurt:Rep:Neutral]
+I thought I knew you. How could you?
+
+[Witness:Approve:Rival:Rep:Neutral]
+That lot had it coming.
+
+[Witness:Avenge:Slap:Rep:High]
+Your name means nothing to me now.
+
+[Witness:Avenge:Punch:Rep:High]
+Your good name won't save you.
+
+[Witness:Avenge:Scold:Rep:High]
+I expected better of someone with your name.
+
+[Witness:Avenge:Hurt:Rep:High]
+Folk speak so well of you. How could you?
+
+[Witness:Approve:Rival:Rep:High]
+Your good name is well earned. That lot had it coming.
+

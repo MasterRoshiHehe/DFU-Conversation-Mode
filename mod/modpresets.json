@@ -80,7 +80,14 @@
                 "LipSync": "True",
                 "Voice": "2",
                 "NyaVoices": "False",
-                "VoiceVolume": "0.6"
+                "VoiceVolume": "0.6",
+                "SubtitleStyles": "True",
+                "SubtitleCaps": "True",
+                "SubtitleSize": "True",
+                "SubtitleWhisperGrey": "True",
+                "SubtitleShake": "True",
+                "SubtitleVoice": "True",
+                "SubtitleWhisperLean": "True"
             },
             "Mood": {
                 "DialogueMood": "True"
@@ -97,6 +104,10 @@
                 "SilentTreatment": "True",
                 "DemandChoice": "True",
                 "Recognition": "True",
+                "DayMood": "True",
+                "CreatureVoices": "True",
+                "PeekRequest": "True",
+                "TrainingInTalk": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
                 "EventStream": "True",
@@ -131,6 +142,18 @@
                 "PortraitLook": "True",
                 "LookZoomSwitch": "True",
                 "PersonalSpace": "True"
+            },
+            "Hotkeys": {
+                "Enabled": "True",
+                "Talk": "F1",
+                "View": "F2",
+                "Interact": "F3",
+                "Polite": "1",
+                "Normal": "2",
+                "Blunt": "3",
+                "Confirm": "Return",
+                "MenuWASD": "True",
+                "MenuArrows": "True"
             }
         }
     },
@@ -215,7 +238,14 @@
                 "LipSync": "True",
                 "Voice": "2",
                 "NyaVoices": "False",
-                "VoiceVolume": "0.6"
+                "VoiceVolume": "0.6",
+                "SubtitleStyles": "True",
+                "SubtitleCaps": "True",
+                "SubtitleSize": "True",
+                "SubtitleWhisperGrey": "True",
+                "SubtitleShake": "True",
+                "SubtitleVoice": "True",
+                "SubtitleWhisperLean": "True"
             },
             "Mood": {
                 "DialogueMood": "True"
@@ -232,6 +262,10 @@
                 "SilentTreatment": "True",
                 "DemandChoice": "True",
                 "Recognition": "True",
+                "DayMood": "True",
+                "CreatureVoices": "True",
+                "PeekRequest": "True",
+                "TrainingInTalk": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
                 "EventStream": "True",
@@ -266,6 +300,18 @@
                 "PortraitLook": "True",
                 "LookZoomSwitch": "True",
                 "PersonalSpace": "True"
+            },
+            "Hotkeys": {
+                "Enabled": "True",
+                "Talk": "F1",
+                "View": "F2",
+                "Interact": "F3",
+                "Polite": "1",
+                "Normal": "2",
+                "Blunt": "3",
+                "Confirm": "Return",
+                "MenuWASD": "True",
+                "MenuArrows": "True"
             }
         }
     },
@@ -350,7 +396,14 @@
                 "LipSync": "False",
                 "Voice": "2",
                 "NyaVoices": "False",
-                "VoiceVolume": "0.6"
+                "VoiceVolume": "0.6",
+                "SubtitleStyles": "True",
+                "SubtitleCaps": "True",
+                "SubtitleSize": "True",
+                "SubtitleWhisperGrey": "True",
+                "SubtitleShake": "True",
+                "SubtitleVoice": "True",
+                "SubtitleWhisperLean": "True"
             },
             "Mood": {
                 "DialogueMood": "False"
@@ -367,6 +420,10 @@
                 "SilentTreatment": "False",
                 "DemandChoice": "True",
                 "Recognition": "True",
+                "DayMood": "True",
+                "CreatureVoices": "True",
+                "PeekRequest": "True",
+                "TrainingInTalk": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
                 "EventStream": "True",
@@ -401,6 +458,18 @@
                 "PortraitLook": "True",
                 "LookZoomSwitch": "True",
                 "PersonalSpace": "True"
+            },
+            "Hotkeys": {
+                "Enabled": "True",
+                "Talk": "F1",
+                "View": "F2",
+                "Interact": "F3",
+                "Polite": "1",
+                "Normal": "2",
+                "Blunt": "3",
+                "Confirm": "Return",
+                "MenuWASD": "True",
+                "MenuArrows": "True"
             }
         }
     }

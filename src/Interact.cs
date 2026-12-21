@@ -130,6 +130,7 @@ namespace ConversationMode
             SocialContext c = Social.Current;
             if (c == null) return;
             punchReadyAt = Time.unscaledTime + 0.4f;
+            if (PeekThreatStart(c) || FistsDealStart(c) || FistsDeniedStart(c)) { fistsSaidAt = Time.unscaledTime; return; }   // v0.86.0 rule: any money choice   // v0.85.10 (user 06:11): fists at the peek price = a threat
             if (Time.unscaledTime - fistsSaidAt < 10f) { Log("Interact: fists raised again (no new reaction within 10 s)."); return; }
             fistsSaidAt = Time.unscaledTime;
             var fv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
@@ -309,6 +310,9 @@ namespace ConversationMode
             v["Roll"] = SocialActs.Roll(c, "punchroll");
             RepeatVars(c, v);
             string reaction = Web.FirstWord("PunchReaction", c, "Angry", null, -1, strength, v) ?? "Angry";
+            // v0.86.0 (user 06:18): punched after knocking the peek price down -> may be frightened into showing
+            bool peekYield = hit && PeekPunchYield(c, strength, v);
+            if (peekYield) reaction = "Scared";
             c.PunchReaction = reaction;
             v["EjectNow"] = reaction == "ThrowOut" || reaction == "Guards" || reaction == "Retaliate" ? 1f : 0f;   // v0.69.0: read by Events.Record
             try { DaggerfallUI.Instance.PlayOneShot(hit ? (strength == "Hard" ? SoundClips.Hit3 : SoundClips.Hit1) : SoundClips.SwingMediumPitch); } catch { }
@@ -325,6 +329,7 @@ namespace ConversationMode
             if (!string.IsNullOrEmpty(again) && !string.IsNullOrEmpty(line)) line = line + " " + again;
             float delay = Web.Sum("PunchReactDelay", c, 0f, Web.NoBuiltIn, v, null, -1, reaction);
             string mood0 = mood;
+            if (peekYield) { QueueReaction(delay, speak => PeekPunchShow(c, speak)); return; }
             QueueReaction(delay, speak => PunchReact(c, reaction, line, speak, rr, mood0));
         }
 

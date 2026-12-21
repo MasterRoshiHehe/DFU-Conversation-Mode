@@ -1,0 +1,4022 @@
+# WitnessHeardLines.txt - heard-not-seen witnesses (CM system 8b) + Shrug for Saw witnesses. NPC writer 2, 2026-12-20.
+# Replaces the greeting. Moods Angry|Neutral|Happy. No tone variants (greeting).
+# UNLINKED/SUSPICIOUS (never name or blame the player; Suspicious hints only): [Witness:Heard:<Curious|Worried|Scared|Suspicious|Shrug>(:<Kind>)(:<Mood>)],
+#   [Witness:Heard:<Att>:<Clear|Muffled|Faint>]. Kinds StruckNpc, StruckByNpc, Threatened, Ejected, CaughtPeeking, Fined.
+# LINKED: [Witness:Heard:<Told|Alone>:<Kind>:<Att>], [Witness:Heard:<Told|Alone>:<Att>(:<Mood>)], Att Approve|Disapprove|Amused|Concerned|Scared|Shrug.
+# FEAR: [Witness:Fear:Heard(:<Kind>)]. SAW SHRUG: [Witness:Shrug(:<Mood>)], [Witness:<Kind>:Shrug].
+# Web-tag variants on the general keys. Children: Heard:Scared, Told/Alone:Scared, Fear:Heard only.
+
+[Witness:Heard:Curious]
+Did you hear that commotion?
+There was quite a racket. Any idea what it was?
+Something happened, I'd swear it. Did you catch it?
+I heard a fuss. I'm dying to know what it was.
+Strange noises about. You didn't hear them?
+
+[Witness:Heard:Curious:Angry]
+Some fool was making a racket. Did you hear it?
+All that noise. Who was it, I wonder?
+Someone was causing trouble. I'd like to know who.
+
+[Witness:Heard:Curious:Neutral]
+There was some noise. Did you hear what it was?
+I heard something odd. Any idea?
+Something was going on. I couldn't tell what.
+
+[Witness:Heard:Curious:Happy]
+Oh, did you hear that fuss? What do you suppose it was?
+There was such a racket. I'm itching to know more.
+Something happened, I'm sure. Exciting, isn't it?
+
+[Witness:Heard:Curious:Clear]
+I heard it plain as day. Someone was in trouble.
+It was loud enough. Did you hear it too?
+Clear as a bell, it was. Something happened.
+
+[Witness:Heard:Curious:Muffled]
+It came through the wall. I couldn't make it out.
+Something through the door. Thumps and voices.
+I only heard it muffled. Did you hear any better?
+
+[Witness:Heard:Curious:Faint]
+I barely caught it. Shouting, I think.
+Something faint, far off. Did you hear it?
+It was hard to tell. Voices, maybe a scuffle.
+
+[Witness:Heard:Worried]
+Did you hear that? I hope nobody's hurt.
+That noise has me uneasy.
+Something happened. I don't like it.
+I heard trouble. Is everyone all right?
+That racket worried me. Stay careful.
+
+[Witness:Heard:Worried:Angry]
+I heard trouble, and I don't like it one bit.
+Someone's stirring things up. It's not right.
+That noise has me on edge. Keep your distance.
+
+[Witness:Heard:Worried:Neutral]
+I heard something. I hope it was nothing.
+That noise bothered me.
+I can't shake the feeling something went wrong.
+
+[Witness:Heard:Worried:Happy]
+I'm glad to see a calm face. Did you hear that noise?
+You look well. I hope nobody got hurt in that racket.
+That noise gave me a fright. Good to see you.
+
+[Witness:Heard:Worried:Clear]
+I heard it clearly. Someone was hurt, I'm sure.
+It was too loud to ignore. I hope they're all right.
+I heard every bit. It worried me.
+
+[Witness:Heard:Worried:Muffled]
+It came through the wall. It didn't sound good.
+Through the door, I heard trouble. I hope it's over.
+Muffled, but it sounded bad.
+
+[Witness:Heard:Worried:Faint]
+I barely heard it, but it sounded like trouble.
+Something far off. I hope it was nothing.
+It was faint. It still worried me.
+
+[Witness:Heard:Scared]
+Did you hear that? Gods, I'm shaking.
+That noise frightened me.
+Something terrible happened. I just know it.
+I heard it. I don't feel safe.
+Please, tell me you didn't hear that too.
+
+[Witness:Heard:Scared:Angry]
+That noise has me rattled. Don't come too close.
+I heard trouble. I'm in no state for company.
+Whoever made that racket frightens me.
+
+[Witness:Heard:Scared:Neutral]
+I heard something awful. I'm still uneasy.
+That noise scared me.
+I don't know what happened. I'm frightened.
+
+[Witness:Heard:Scared:Happy]
+Oh, it's you. Thank the gods. Did you hear that?
+I'm glad you're here. That noise frightened me.
+A friendly face. I needed one after that noise.
+
+[Witness:Heard:Scared:Clear]
+I heard everything. I'm still shaking.
+It was so loud. I was terrified.
+I heard it all. I couldn't move.
+
+[Witness:Heard:Scared:Muffled]
+Through the wall, I heard it. It was horrible.
+It was muffled, but it frightened me.
+I heard it through the door. I hid.
+
+[Witness:Heard:Scared:Faint]
+I barely heard it, but it frightened me.
+Something faint. It still gave me chills.
+I'm not sure what I heard. It scared me.
+
+[Witness:Heard:Suspicious]
+You came from that way. Did you hear anything?
+Funny, you turning up right after that noise.
+There was a racket. You didn't see what it was?
+Something happened, and here you are. Hmm.
+You seem calm for someone who was so close to that noise.
+
+[Witness:Heard:Suspicious:Angry]
+You came from where the noise was. Care to explain?
+Strange timing. I heard trouble and you appear.
+I'm watching you. That noise didn't make itself.
+
+[Witness:Heard:Suspicious:Neutral]
+You came from that direction. What was that noise?
+I heard something. You were near it, weren't you?
+Odd, you appearing just after that racket.
+
+[Witness:Heard:Suspicious:Happy]
+You were close to that noise. Surely you heard it?
+Oh, you came from that way. What happened?
+I heard a commotion. You'd know more than me, I bet.
+
+[Witness:Heard:Suspicious:Clear]
+I heard it clearly. You must have too, being so close.
+Loud as anything. And you came from that way.
+I heard every bit. Strange you seem so calm.
+
+[Witness:Heard:Suspicious:Muffled]
+It came through the wall. From where you came from.
+Muffled, but I heard it. Right where you were.
+Through the door, I heard trouble. Then you appeared.
+
+[Witness:Heard:Suspicious:Faint]
+I barely heard it. From your direction, though.
+Something faint. You came from that way.
+Hard to tell, but it came from where you were.
+
+[Witness:Heard:Shrug]
+Some noise or other. None of my business.
+Heard a racket. Happens.
+Somebody's always squabbling. I don't bother.
+There was a fuss. I didn't care to look.
+Noise is noise. I've work to think about.
+
+[Witness:Heard:Shrug:Angry]
+Some fool made a racket. Not my problem.
+I heard it. I don't care who it was.
+Noise. Always noise. I'm sick of it.
+
+[Witness:Heard:Shrug:Neutral]
+I heard something. Not my concern.
+A bit of noise. It's nothing to me.
+Someone was squabbling. Happens.
+
+[Witness:Heard:Shrug:Happy]
+Bit of a racket. Never mind it.
+Someone was having a row. Not our trouble.
+I heard some noise. I'd rather talk to you.
+
+[Witness:Heard:Shrug:Clear]
+Heard it clear enough. Not my business.
+It was loud. So what.
+I heard it. I don't get involved.
+
+[Witness:Heard:Shrug:Muffled]
+Something through the wall. I didn't bother.
+Muffled thumps. Not my concern.
+Through the door. Someone else's trouble.
+
+[Witness:Heard:Shrug:Faint]
+Barely heard it. Didn't care to.
+Something far off. Doesn't matter.
+Faint noise. I paid it no mind.
+
+[Witness:Heard:Curious:StruckNpc]
+I heard a blow and a cry. Did you hear it?
+Sounded like someone got hit. Any idea who?
+There was a thump and a yelp. What happened?
+
+[Witness:Heard:Curious:StruckNpc:Angry]
+Someone was throwing punches. I'd like to know who.
+I heard a blow land. Who'd do that?
+Fists flying, by the sound of it. Who was it?
+
+[Witness:Heard:Curious:StruckNpc:Neutral]
+I heard someone get struck. Strange.
+A blow, then a cry. Did you hear?
+Sounded like a punch. I wonder who.
+
+[Witness:Heard:Curious:StruckNpc:Happy]
+Did you hear? Someone took a blow. Do tell if you know more.
+I heard a punch land. What a stir.
+Someone got hit. I'm all ears if you know who.
+
+[Witness:Heard:Curious:StruckByNpc]
+I heard a slap. Somebody earned it, I'd wager.
+Sounded like someone got put in their place.
+A smack and a shout. What was that about?
+
+[Witness:Heard:Curious:StruckByNpc:Angry]
+I heard a slap. Someone had it coming.
+Sounded like a scuffle. Who started it?
+Someone got hit. I'd like to know why.
+
+[Witness:Heard:Curious:StruckByNpc:Neutral]
+A slap, I think. Did you hear?
+Sounded like someone got cuffed.
+A bit of a scuffle. Odd.
+
+[Witness:Heard:Curious:StruckByNpc:Happy]
+Someone got a good smack, by the sound. Know anything?
+I heard a slap. What a scene that must have been.
+Somebody got cuffed. I'd love the story.
+
+[Witness:Heard:Curious:Threatened]
+I heard someone making threats. Who was it?
+Raised voices, ugly words. Did you hear?
+Somebody was threatening someone. I'd like to know who.
+
+[Witness:Heard:Curious:Threatened:Angry]
+Someone was making threats. Bold of them.
+Ugly words. Who'd talk like that?
+I heard threats. I'd like a name.
+
+[Witness:Heard:Curious:Threatened:Neutral]
+I heard threats. Strange.
+Raised voices, and not friendly.
+Somebody was being menaced. Odd.
+
+[Witness:Heard:Curious:Threatened:Happy]
+I heard such threats. What a drama.
+Raised voices. Do you know what it was about?
+Someone was being threatened. Do tell if you know.
+
+[Witness:Heard:Curious:Ejected]
+I heard someone get thrown out. Who was it?
+Shouting, then the door. Did you hear?
+Somebody got sent packing. I'd like to know who.
+
+[Witness:Heard:Curious:Ejected:Angry]
+Someone got thrown out. Good riddance, I suppose.
+Shouting and a door. Who was it?
+I heard someone get put out. Wonder why.
+
+[Witness:Heard:Curious:Ejected:Neutral]
+Someone got thrown out, it sounded like.
+Shouting, then quiet. Odd.
+I heard someone sent packing.
+
+[Witness:Heard:Curious:Ejected:Happy]
+Someone got thrown out. What a scene. Know who?
+Such shouting, then the door. Exciting.
+I heard someone get sent packing. Tell me if you know.
+
+[Witness:Heard:Curious:CaughtPeeking]
+I heard someone yell at a peeper. Did you hear?
+Somebody shouted about wandering eyes. Who was it?
+A yell, something about looking. Odd.
+
+[Witness:Heard:Curious:CaughtPeeking:Angry]
+Someone was caught peeking. I'd like to know who.
+I heard a yell at some peeper. Disgraceful.
+Someone shouted at a gawker. Who was it?
+
+[Witness:Heard:Curious:CaughtPeeking:Neutral]
+I heard someone shout at a peeper.
+A yell about wandering eyes. Strange.
+Someone got caught looking, it sounded like.
+
+[Witness:Heard:Curious:CaughtPeeking:Happy]
+Someone got caught peeking. Scandalous. Know who?
+I heard such a yell at a peeper. Ha.
+Somebody's eyes wandered. I'd love to know whose.
+
+[Witness:Heard:Curious:Fined]
+I heard an argument about coin. Someone got fined?
+Raised voices about payment. Did you hear?
+Something about a fine. Odd.
+
+[Witness:Heard:Curious:Fined:Angry]
+Someone got fined. Deserved it, likely.
+I heard arguing about coin. Who was it?
+A fine was handed out. I'd like to know to whom.
+
+[Witness:Heard:Curious:Fined:Neutral]
+Someone was fined, it sounded like.
+Arguing about coin. Strange.
+I heard something about payment.
+
+[Witness:Heard:Curious:Fined:Happy]
+Someone got fined. Ha. Know who?
+I heard arguing about coin. What a fuss.
+Somebody had to pay up. Tell me more if you know.
+
+[Witness:Heard:Worried:StruckNpc]
+I heard someone get hit. I hope they're all right.
+A blow and a cry. It worried me.
+Someone was struck. I can't stop thinking about it.
+
+[Witness:Heard:Worried:StruckNpc:Angry]
+Someone was hitting people. It's not right.
+I heard a blow land. Whoever did it should be ashamed.
+Fists flying. I don't like it.
+
+[Witness:Heard:Worried:StruckNpc:Neutral]
+I heard someone struck. I hope it's over.
+A blow, then quiet. Worrying.
+Someone was hurt, I think.
+
+[Witness:Heard:Worried:StruckNpc:Happy]
+I'm glad you're unhurt. I heard someone get hit.
+Someone took a blow. I'm relieved to see you well.
+I heard a punch. Good, you're fine.
+
+[Witness:Heard:Worried:StruckByNpc]
+I heard a scuffle. I hope nobody's hurt.
+A slap and shouting. It worried me.
+Someone got struck. I hope it's done with.
+
+[Witness:Heard:Worried:StruckByNpc:Angry]
+A scuffle. It's not right.
+Someone got hit. I don't like it.
+Violence in here. It worries me.
+
+[Witness:Heard:Worried:StruckByNpc:Neutral]
+I heard a slap. I hope it's over.
+A scuffle. Worrying.
+Someone got hit. I hope they're fine.
+
+[Witness:Heard:Worried:StruckByNpc:Happy]
+Good, you're well. I heard a scuffle.
+I heard a slap. I'm glad you're all right.
+Someone got hit. You're unharmed, I hope.
+
+[Witness:Heard:Worried:Threatened]
+I heard threats. Someone's in danger.
+Ugly words. I'm uneasy.
+Someone was threatened. I hope they're safe.
+
+[Witness:Heard:Worried:Threatened:Angry]
+Threats. It's not right.
+Someone was menaced. Shameful.
+I heard threats. I don't like it.
+
+[Witness:Heard:Worried:Threatened:Neutral]
+I heard threats. Worrying.
+Someone was threatened. I hope it's over.
+Ugly words. I'm uneasy.
+
+[Witness:Heard:Worried:Threatened:Happy]
+I'm glad to see you. I heard threats.
+Someone was threatened. You're safe, I hope.
+Ugly words. Good to see a calm face.
+
+[Witness:Heard:Worried:Ejected]
+I heard someone thrown out. I hope it ended there.
+Shouting and the door. It worried me.
+Somebody got put out. I hope no one was hurt.
+
+[Witness:Heard:Worried:Ejected:Angry]
+Someone was thrown out. Trouble, all of it.
+Shouting and the door. I don't like it.
+Somebody got put out. Worrying.
+
+[Witness:Heard:Worried:Ejected:Neutral]
+Someone was thrown out. Worrying.
+Shouting, then the door. I hope it's done.
+Somebody got sent packing. Uneasy business.
+
+[Witness:Heard:Worried:Ejected:Happy]
+Someone got thrown out. I'm glad it's not you.
+Shouting and the door. Good to see you calm.
+Somebody got put out. You're all right?
+
+[Witness:Heard:Worried:CaughtPeeking]
+I heard someone yell at a peeper. Unsettling.
+Somebody was caught looking. I don't like it.
+A yell about wandering eyes. Worrying.
+
+[Witness:Heard:Worried:CaughtPeeking:Angry]
+A peeper about. It's not right.
+Someone was caught looking. Shameful.
+I heard a yell at a peeper. Worrying.
+
+[Witness:Heard:Worried:CaughtPeeking:Neutral]
+Someone was caught peeking. Unsettling.
+A yell about wandering eyes. I hope it's done.
+A peeper about, it seems.
+
+[Witness:Heard:Worried:CaughtPeeking:Happy]
+I heard someone yell at a peeper. Good to see a decent face.
+A peeper about. Glad you're here.
+Someone got caught looking. Unsettling.
+
+[Witness:Heard:Worried:Fined]
+I heard arguing about a fine. I hope it's settled.
+Raised voices about coin. Worrying.
+Someone was fined. I hope it ended there.
+
+[Witness:Heard:Worried:Fined:Angry]
+Arguing about coin. It's tiresome.
+Someone got fined. I hope it's done.
+A fine and shouting. I don't like it.
+
+[Witness:Heard:Worried:Fined:Neutral]
+Someone was fined. I hope it's settled.
+Arguing about coin. Worrying.
+Raised voices about payment.
+
+[Witness:Heard:Worried:Fined:Happy]
+I heard arguing about a fine. Glad it's not you.
+Someone got fined. You're all right?
+Raised voices about coin. Good to see you calm.
+
+[Witness:Heard:Scared:StruckNpc]
+I heard someone get hit. I'm still shaking.
+A blow and a scream. It terrified me.
+Someone was struck. I'm frightened.
+
+[Witness:Heard:Scared:StruckNpc:Angry]
+Someone was hitting people. Keep away from me.
+I heard a blow. I'm in no state for this.
+Fists flying. I'm terrified.
+
+[Witness:Heard:Scared:StruckNpc:Neutral]
+I heard someone struck. I'm scared.
+A blow and a cry. I'm frightened.
+Someone got hurt. I'm shaking.
+
+[Witness:Heard:Scared:StruckNpc:Happy]
+Oh, it's you. I heard someone get hit. I'm so scared.
+Thank the gods, a friend. Someone was struck.
+I heard a blow. I'm glad you're here.
+
+[Witness:Heard:Scared:StruckByNpc]
+I heard a scuffle. I'm frightened.
+A slap and shouting. It scared me.
+Someone got hit. I'm shaking.
+
+[Witness:Heard:Scared:StruckByNpc:Angry]
+A scuffle. Keep your distance.
+Someone got hit. I'm frightened.
+Violence. I'm in no state for company.
+
+[Witness:Heard:Scared:StruckByNpc:Neutral]
+I heard a scuffle. I'm scared.
+A slap. It frightened me.
+Someone got hit. I'm uneasy.
+
+[Witness:Heard:Scared:StruckByNpc:Happy]
+Oh, it's you. I heard a scuffle. I'm scared.
+A friend. Good. Someone got hit.
+I heard a slap. I'm glad you're here.
+
+[Witness:Heard:Scared:Threatened]
+I heard threats. I'm terrified.
+Ugly words. I'm frightened.
+Someone was threatened. I'm shaking.
+
+[Witness:Heard:Scared:Threatened:Angry]
+Threats. Stay back.
+Someone was menaced. I'm scared.
+I heard threats. Leave me be.
+
+[Witness:Heard:Scared:Threatened:Neutral]
+I heard threats. I'm frightened.
+Ugly words. I'm scared.
+Someone was threatened. I'm shaking.
+
+[Witness:Heard:Scared:Threatened:Happy]
+Oh, it's you. I heard threats. I'm frightened.
+A friend. Good. Someone was threatened.
+I heard ugly words. I'm glad you're here.
+
+[Witness:Heard:Scared:Ejected]
+I heard someone thrown out. It frightened me.
+Shouting and the door. I'm scared.
+Somebody got put out. I'm shaking.
+
+[Witness:Heard:Scared:Ejected:Angry]
+Someone got thrown out. Keep your distance.
+Shouting and the door. I'm frightened.
+Somebody got put out. I'm scared.
+
+[Witness:Heard:Scared:Ejected:Neutral]
+Someone was thrown out. I'm frightened.
+Shouting and the door. I'm scared.
+Somebody got put out. I'm uneasy.
+
+[Witness:Heard:Scared:Ejected:Happy]
+Oh, it's you. Someone got thrown out. I'm frightened.
+A friend. Good. There was such shouting.
+Someone got put out. I'm glad you're here.
+
+[Witness:Heard:Scared:CaughtPeeking]
+I heard someone yell at a peeper. It frightened me.
+A peeper about. I'm scared.
+Somebody was caught looking. I'm uneasy.
+
+[Witness:Heard:Scared:CaughtPeeking:Angry]
+A peeper about. Stay back.
+Someone was caught looking. I'm frightened.
+I heard a yell at a peeper. Keep away.
+
+[Witness:Heard:Scared:CaughtPeeking:Neutral]
+A peeper about. I'm scared.
+Someone was caught looking. It frightens me.
+I heard a yell at a peeper. I'm uneasy.
+
+[Witness:Heard:Scared:CaughtPeeking:Happy]
+Oh, it's you. There's a peeper about. I'm frightened.
+A friend. Good. Someone was caught peeking.
+I heard a yell at a peeper. I'm glad you're here.
+
+[Witness:Heard:Scared:Fined]
+I heard shouting about a fine. It frightened me.
+Raised voices about coin. I'm scared.
+Someone was fined. I'm uneasy.
+
+[Witness:Heard:Scared:Fined:Angry]
+Shouting about coin. Stay back.
+Someone got fined. I'm frightened.
+Raised voices. Keep away.
+
+[Witness:Heard:Scared:Fined:Neutral]
+Someone was fined. I'm scared.
+Shouting about coin. It frightens me.
+Raised voices about payment. I'm uneasy.
+
+[Witness:Heard:Scared:Fined:Happy]
+Oh, it's you. There was shouting about a fine.
+A friend. Good. Someone got fined.
+Raised voices about coin. I'm glad you're here.
+
+[Witness:Heard:Suspicious:StruckNpc]
+Someone got hit. And you came from that way.
+I heard a blow. Funny timing, that.
+Funny. A punch, and then you.
+
+[Witness:Heard:Suspicious:StruckNpc:Angry]
+I heard a blow. You came from right there.
+Someone got hit. You were close, weren't you?
+A punch, then you. Strange, that.
+
+[Witness:Heard:Suspicious:StruckNpc:Neutral]
+I heard someone struck. You were close, weren't you?
+A blow and a cry. You came from that way.
+Someone got hit. Did you see who?
+
+[Witness:Heard:Suspicious:StruckNpc:Happy]
+Someone got hit back there. You'd know who, surely?
+I heard a punch. You came from that way. Hmm.
+A blow, then you. I'm sure it's nothing.
+
+[Witness:Heard:Suspicious:StruckByNpc]
+I heard a slap. You came from that way.
+A scuffle, then you. Odd.
+Someone got cuffed. Did you see who?
+
+[Witness:Heard:Suspicious:StruckByNpc:Angry]
+A slap, and here you are. Strange.
+Someone got cuffed. Strange timing.
+A scuffle. You came from right there.
+
+[Witness:Heard:Suspicious:StruckByNpc:Neutral]
+I heard a slap. You were close.
+A scuffle. You came from that way.
+Someone got hit. Did you see it?
+
+[Witness:Heard:Suspicious:StruckByNpc:Happy]
+A slap back there. You'd know about it, I bet.
+A scuffle, then you. Coincidence, surely.
+Someone got cuffed. You came from that way.
+
+[Witness:Heard:Suspicious:Threatened]
+I heard threats. You came from that way.
+Ugly words, then you. Strange.
+Someone was threatened. You were close, weren't you?
+
+[Witness:Heard:Suspicious:Threatened:Angry]
+Threats, and here you are. Hmm.
+Someone was menaced. You came from right there.
+Ugly words. You look like you'd know.
+
+[Witness:Heard:Suspicious:Threatened:Neutral]
+I heard threats. You were near.
+Ugly words. You came from that way.
+Someone was threatened. Did you hear who?
+
+[Witness:Heard:Suspicious:Threatened:Happy]
+Threats back there. You'd know who, surely.
+Ugly words, then you. Coincidence, I'm sure.
+Someone was threatened. You came from that way.
+
+[Witness:Heard:Suspicious:Ejected]
+Someone got thrown out. You came from that way.
+Shouting and the door. Then you.
+Somebody got put out. You'd know who, I bet.
+
+[Witness:Heard:Suspicious:Ejected:Angry]
+Someone was thrown out. You look like you'd know about it.
+Shouting and the door. Then you. Strange.
+Somebody got put out. You came from right there.
+
+[Witness:Heard:Suspicious:Ejected:Neutral]
+Someone was thrown out. You were close.
+Shouting and the door. You came from that way.
+Somebody got put out. Did you see?
+
+[Witness:Heard:Suspicious:Ejected:Happy]
+Someone got thrown out. You'd know who, surely.
+Shouting, then the door, then you. Funny.
+Somebody got put out. You came from that way.
+
+[Witness:Heard:Suspicious:CaughtPeeking]
+Someone yelled at a peeper. You came from that way.
+A yell about wandering eyes. Then you.
+Somebody was caught looking. You were close.
+
+[Witness:Heard:Suspicious:CaughtPeeking:Angry]
+A peeper about, and here you are. Hmm.
+Someone was caught looking. You came from right there.
+A yell at a peeper. You look like you'd know.
+
+[Witness:Heard:Suspicious:CaughtPeeking:Neutral]
+Someone was caught peeking. You were near.
+A yell about wandering eyes. You came from that way.
+A peeper about. Did you see who?
+
+[Witness:Heard:Suspicious:CaughtPeeking:Happy]
+Someone got caught peeking. You'd know who, I bet.
+A yell at a peeper, then you. Funny.
+Somebody's eyes wandered. You came from that way.
+
+[Witness:Heard:Suspicious:Fined]
+Someone got fined. You came from that way.
+Arguing about coin. Then you.
+Somebody had to pay up. You'd know who.
+
+[Witness:Heard:Suspicious:Fined:Angry]
+Someone was fined. You'd know about it, I bet.
+Arguing about coin, then you. Strange.
+Somebody had to pay. You came from right there.
+
+[Witness:Heard:Suspicious:Fined:Neutral]
+Someone was fined. You were near.
+Arguing about coin. You came from that way.
+Somebody had to pay up. Did you see?
+
+[Witness:Heard:Suspicious:Fined:Happy]
+Someone got fined. You'd know who, surely.
+Arguing about coin, then you. Funny.
+Somebody had to pay. You came from that way.
+
+[Witness:Heard:Shrug:StruckNpc]
+Someone got hit. Happens.
+A punch or two. Not my business.
+I heard a blow. I don't get involved.
+
+[Witness:Heard:Shrug:StruckNpc:Angry]
+Someone got hit. Probably deserved it.
+Fists flying. Not my problem.
+A punch. I don't care whose.
+
+[Witness:Heard:Shrug:StruckNpc:Neutral]
+Someone took a blow. Not my concern.
+A punch. Happens.
+I heard someone struck. Moving on.
+
+[Witness:Heard:Shrug:StruckNpc:Happy]
+Someone got hit. Never mind it.
+A punch somewhere. Not our trouble.
+I heard a blow. Anyway.
+
+[Witness:Heard:Shrug:StruckByNpc]
+Someone got slapped. Happens.
+A scuffle. Not my business.
+I heard a smack. So what.
+
+[Witness:Heard:Shrug:StruckByNpc:Angry]
+Someone got cuffed. Probably earned it.
+A scuffle. Not my problem.
+A slap. I don't care.
+
+[Witness:Heard:Shrug:StruckByNpc:Neutral]
+A slap. Happens.
+A scuffle. Not my concern.
+Someone got hit. Moving on.
+
+[Witness:Heard:Shrug:StruckByNpc:Happy]
+Someone got cuffed. Never mind it.
+A scuffle. Not our trouble.
+A slap somewhere. Anyway.
+
+[Witness:Heard:Shrug:Threatened]
+Someone was making threats. Happens.
+Ugly words. Not my business.
+Threats. I don't get involved.
+
+[Witness:Heard:Shrug:Threatened:Angry]
+Threats. Talk is cheap.
+Someone was menaced. Not my problem.
+Ugly words. I don't care.
+
+[Witness:Heard:Shrug:Threatened:Neutral]
+Threats. Not my concern.
+Ugly words. Happens.
+Someone was threatened. Moving on.
+
+[Witness:Heard:Shrug:Threatened:Happy]
+Threats. Never mind them.
+Ugly words. Not our trouble.
+Someone was threatened. Anyway.
+
+[Witness:Heard:Shrug:Ejected]
+Someone got thrown out. Happens.
+Shouting and the door. Not my business.
+Somebody got put out. So what.
+
+[Witness:Heard:Shrug:Ejected:Angry]
+Someone got thrown out. Good.
+Shouting and the door. Not my problem.
+Somebody got put out. I don't care.
+
+[Witness:Heard:Shrug:Ejected:Neutral]
+Someone got thrown out. Not my concern.
+Shouting and the door. Happens.
+Somebody got put out. Moving on.
+
+[Witness:Heard:Shrug:Ejected:Happy]
+Someone got thrown out. Never mind it.
+Shouting and the door. Not our trouble.
+Somebody got put out. Anyway.
+
+[Witness:Heard:Shrug:CaughtPeeking]
+Someone got caught peeking. Happens.
+A yell at a peeper. Not my business.
+Wandering eyes. So what.
+
+[Witness:Heard:Shrug:CaughtPeeking:Angry]
+A peeper got caught. Serves them right.
+Wandering eyes. Not my problem.
+A yell. I don't care.
+
+[Witness:Heard:Shrug:CaughtPeeking:Neutral]
+Someone was caught looking. Not my concern.
+A yell at a peeper. Happens.
+Wandering eyes. Moving on.
+
+[Witness:Heard:Shrug:CaughtPeeking:Happy]
+Someone got caught peeking. Ha. Never mind.
+A yell at a peeper. Not our trouble.
+Wandering eyes. Anyway.
+
+[Witness:Heard:Shrug:Fined]
+Someone got fined. Happens.
+Arguing about coin. Not my business.
+Somebody had to pay. So what.
+
+[Witness:Heard:Shrug:Fined:Angry]
+Someone got fined. Good.
+Arguing about coin. Not my problem.
+Somebody paid up. I don't care.
+
+[Witness:Heard:Shrug:Fined:Neutral]
+Someone was fined. Not my concern.
+Arguing about coin. Happens.
+Somebody had to pay. Moving on.
+
+[Witness:Heard:Shrug:Fined:Happy]
+Someone got fined. Never mind.
+Arguing about coin. Not our trouble.
+Somebody had to pay. Anyway.
+
+[Witness:Heard:Told:StruckNpc:Disapprove]
+I was told you struck someone. Shameful.
+Word reached me. You hit someone. I'm not impressed.
+
+[Witness:Heard:Told:StruckNpc:Approve]
+I was told you put someone in their place. Good.
+Word is you landed a blow. Some folk need it.
+
+[Witness:Heard:Told:StruckNpc:Amused]
+I was told you punched someone. Ha!
+Word is you clouted someone. I'd have paid to hear it.
+
+[Witness:Heard:Told:StruckNpc:Concerned]
+I was told there was a fight with you in it. Are you all right?
+Word reached me of blows. Did you get hurt too?
+
+[Witness:Heard:Told:StruckNpc:Scared]
+I was told you hit someone. Please, keep your hands down.
+They told me what your fists did. I'm frightened.
+
+[Witness:Heard:Told:StruckNpc:Shrug]
+I was told you hit someone. Not my business.
+Word is you threw a punch. Happens.
+
+[Witness:Heard:Told:StruckByNpc:Disapprove]
+I was told you got yourself struck. You must have earned it.
+Word is someone hit you. I'd wager you started it.
+
+[Witness:Heard:Told:StruckByNpc:Approve]
+I was told you took a blow. Someone had to.
+Word is someone cuffed you. Fair enough.
+
+[Witness:Heard:Told:StruckByNpc:Amused]
+I was told someone clouted you. Ha!
+Word is you got smacked. Wish I'd heard it.
+
+[Witness:Heard:Told:StruckByNpc:Concerned]
+I was told someone hit you. Are you hurt?
+Word reached me you were struck. Are you well?
+
+[Witness:Heard:Told:StruckByNpc:Scared]
+I was told there was a fight with you in it. I want no part of it.
+They told me about the blows. I'm frightened.
+
+[Witness:Heard:Told:StruckByNpc:Shrug]
+I was told someone hit you. Happens.
+Word is you got cuffed. Not my concern.
+
+[Witness:Heard:Told:Threatened:Disapprove]
+I was told you threatened someone. Disgraceful.
+Word reached me of your threats. Shameful.
+
+[Witness:Heard:Told:Threatened:Approve]
+I was told you put a scare into someone. Good.
+Word is you made threats. Some folk only listen to that.
+
+[Witness:Heard:Told:Threatened:Amused]
+I was told you made threats. How dramatic.
+Word is you scared someone half to death. Ha.
+
+[Witness:Heard:Told:Threatened:Concerned]
+I was told there were threats. Was it about you? Are you safe?
+Word reached me of ugly words. Are you in trouble?
+
+[Witness:Heard:Told:Threatened:Scared]
+I was told you threatened someone. Please, not me.
+They told me what you said. I'm frightened.
+
+[Witness:Heard:Told:Threatened:Shrug]
+I was told you made threats. Talk is cheap.
+Word is you threatened someone. Not my business.
+
+[Witness:Heard:Told:Ejected:Disapprove]
+I was told you got yourself thrown out. I'm not surprised.
+Word is you were sent packing. Earned, I'm sure.
+
+[Witness:Heard:Told:Ejected:Approve]
+I was told you got thrown out. Some places aren't worth staying in.
+Word is you got put out. Their loss.
+
+[Witness:Heard:Told:Ejected:Amused]
+I was told you got thrown out. Ha!
+Word is you were sent packing. What a show that must have been.
+
+[Witness:Heard:Told:Ejected:Concerned]
+I was told you got thrown out. Are you all right?
+Word is you were put out. Did they hurt you?
+
+[Witness:Heard:Told:Ejected:Scared]
+I was told you got thrown out. Please, no trouble here.
+They told me why you were put out. I'm uneasy.
+
+[Witness:Heard:Told:Ejected:Shrug]
+I was told you got thrown out. Happens.
+Word is you were put out. Not my concern.
+
+[Witness:Heard:Told:CaughtPeeking:Disapprove]
+I was told you got caught peeking. Shameful.
+Word is your eyes wandered. Disgraceful.
+
+[Witness:Heard:Told:CaughtPeeking:Approve]
+I was told you got caught looking. Can't blame you.
+Word is your eyes wandered. Who wouldn't?
+
+[Witness:Heard:Told:CaughtPeeking:Amused]
+I was told you got caught peeking. Ha!
+Word is you got yelled at for looking. Priceless.
+
+[Witness:Heard:Told:CaughtPeeking:Concerned]
+I was told there was a fuss about you looking. Are you in trouble?
+Word is you got yelled at. Are you all right?
+
+[Witness:Heard:Told:CaughtPeeking:Scared]
+I was told you got caught peeking. Please keep your eyes to yourself.
+They told me about your wandering eyes. I'm uneasy.
+
+[Witness:Heard:Told:CaughtPeeking:Shrug]
+I was told you got caught peeking. So what.
+Word is your eyes wandered. Not my business.
+
+[Witness:Heard:Told:Fined:Disapprove]
+I was told you got fined. Earned, no doubt.
+Word is you had to pay up. Good.
+
+[Witness:Heard:Told:Fined:Approve]
+I was told you got fined. A shame. They're too quick with fines.
+Word is you had to pay. Robbery, if you ask me.
+
+[Witness:Heard:Told:Fined:Amused]
+I was told you got fined. Ha!
+Word is you had to pay up. Lighter purse, eh?
+
+[Witness:Heard:Told:Fined:Concerned]
+I was told you got fined. Can you manage?
+Word is you had to pay. Are you all right for coin?
+
+[Witness:Heard:Told:Fined:Scared]
+I was told you got fined. Please, no trouble here.
+They told me about the fine. I'm uneasy.
+
+[Witness:Heard:Told:Fined:Shrug]
+I was told you got fined. Happens.
+Word is you had to pay. Not my concern.
+
+[Witness:Heard:Alone:StruckNpc:Disapprove]
+You were the only one in there with them. I heard the blow.
+Nobody else was in there. I heard what you did.
+
+[Witness:Heard:Alone:StruckNpc:Approve]
+Only you were in there with them. I heard the blow. Good.
+I heard a punch, and only you were there. They had it coming.
+
+[Witness:Heard:Alone:StruckNpc:Amused]
+I heard a blow, and only you were in there. Ha!
+Only you and them. Then a thump. I can guess.
+
+[Witness:Heard:Alone:StruckNpc:Concerned]
+I heard blows, and you were in there. Are you hurt?
+Only you were in there when it happened. Are you well?
+
+[Witness:Heard:Alone:StruckNpc:Scared]
+Only you were in there with them. I heard the blow. Please, stay back.
+I heard it. Nobody else was there. I'm frightened.
+
+[Witness:Heard:Alone:StruckNpc:Shrug]
+Only you were in there. I heard a blow. Not my business.
+I can guess who threw that punch. I don't care.
+
+[Witness:Heard:Alone:StruckByNpc:Disapprove]
+I heard a slap, and only you were in there with them. You earned it.
+Nobody else was there. Someone cuffed you. I can guess why.
+
+[Witness:Heard:Alone:StruckByNpc:Approve]
+Only you were in there when the slap came. Fair enough.
+I heard you get cuffed. Someone had to.
+
+[Witness:Heard:Alone:StruckByNpc:Amused]
+I heard a slap, and only you were in there. Ha!
+Only you and them, then a smack. I can guess.
+
+[Witness:Heard:Alone:StruckByNpc:Concerned]
+I heard a blow, and only you were in there. Are you hurt?
+Someone struck you, I heard. Are you all right?
+
+[Witness:Heard:Alone:StruckByNpc:Scared]
+I heard a fight, and only you were in there. I want no part of it.
+Only you and them. I heard the blows. I'm frightened.
+
+[Witness:Heard:Alone:StruckByNpc:Shrug]
+I heard you get cuffed. Happens.
+Only you were in there. A slap. Not my concern.
+
+[Witness:Heard:Alone:Threatened:Disapprove]
+Only you were in there with them. I heard the threats.
+Nobody else was there. I heard what you said.
+
+[Witness:Heard:Alone:Threatened:Approve]
+Only you were in there. I heard the threats. Good.
+I heard you put a scare in them. They needed it.
+
+[Witness:Heard:Alone:Threatened:Amused]
+I heard the threats, and only you were there. How dramatic.
+Only you and them. Then ugly words. Ha.
+
+[Witness:Heard:Alone:Threatened:Concerned]
+I heard threats, and you were in there. Are you safe?
+Only you were in there when the shouting started. Are you all right?
+
+[Witness:Heard:Alone:Threatened:Scared]
+Only you were in there. I heard the threats. Please, not me.
+I heard what you said. Nobody else was there. I'm frightened.
+
+[Witness:Heard:Alone:Threatened:Shrug]
+Only you were in there. I heard threats. Talk is cheap.
+I can guess who made those threats. Not my business.
+
+[Witness:Heard:Alone:Ejected:Disapprove]
+Only you were in there when the shouting started. You earned the door.
+I heard you get thrown out. Nobody else was there.
+
+[Witness:Heard:Alone:Ejected:Approve]
+I heard you get thrown out. Their loss.
+Only you were in there. They put you out. Fools.
+
+[Witness:Heard:Alone:Ejected:Amused]
+I heard you get thrown out. Ha!
+Only you and them, then the door. I can guess.
+
+[Witness:Heard:Alone:Ejected:Concerned]
+I heard you get thrown out. Are you all right?
+Only you were in there. They put you out. Did they hurt you?
+
+[Witness:Heard:Alone:Ejected:Scared]
+I heard you get thrown out. Please, no trouble here.
+Only you were in there when it happened. I'm uneasy.
+
+[Witness:Heard:Alone:Ejected:Shrug]
+I heard you get thrown out. Happens.
+Only you were in there. Then the door. Not my concern.
+
+[Witness:Heard:Alone:CaughtPeeking:Disapprove]
+Only you were in there when they yelled about a peeper. Shameful.
+I heard the yell. Nobody else was there.
+
+[Witness:Heard:Alone:CaughtPeeking:Approve]
+I heard the yell, and only you were there. Can't blame you.
+Only you were in there. Your eyes wandered, eh? Who wouldn't?
+
+[Witness:Heard:Alone:CaughtPeeking:Amused]
+I heard someone yell at a peeper, and only you were there. Ha!
+Only you and them, then a yell. I can guess.
+
+[Witness:Heard:Alone:CaughtPeeking:Concerned]
+I heard a yell, and you were in there. Are you in trouble?
+Only you were in there when the shouting started. Are you all right?
+
+[Witness:Heard:Alone:CaughtPeeking:Scared]
+Only you were in there when they yelled. Please keep your eyes to yourself.
+I heard the yell. Nobody else was there. I'm uneasy.
+
+[Witness:Heard:Alone:CaughtPeeking:Shrug]
+I heard the yell. Only you were there. So what.
+I can guess whose eyes wandered. Not my business.
+
+[Witness:Heard:Alone:Fined:Disapprove]
+Only you were in there when the fine came. Earned, no doubt.
+I heard arguing about coin. Nobody else was there.
+
+[Witness:Heard:Alone:Fined:Approve]
+I heard you get fined. Robbery, if you ask me.
+Only you were in there. They fined you. A shame.
+
+[Witness:Heard:Alone:Fined:Amused]
+I heard you get fined. Ha!
+Only you and them, then arguing about coin. Lighter purse, eh?
+
+[Witness:Heard:Alone:Fined:Concerned]
+I heard you get fined. Can you manage?
+Only you were in there. A fine. Are you all right for coin?
+
+[Witness:Heard:Alone:Fined:Scared]
+I heard you get fined. Please, no trouble here.
+Only you were in there when they argued about coin. I'm uneasy.
+
+[Witness:Heard:Alone:Fined:Shrug]
+I heard you get fined. Happens.
+Only you were in there. A fine. Not my concern.
+
+[Witness:Heard:Told:Disapprove]
+I was told what you did. Shameful.
+Word reached me about you. I'm not impressed.
+They told me everything. I expected better.
+I heard what you did. From the one you did it to.
+
+[Witness:Heard:Told:Disapprove:Angry]
+I was told what you did. Disgraceful.
+They told me all of it. You should be ashamed.
+
+[Witness:Heard:Told:Disapprove:Neutral]
+I was told what you did. Not good.
+Word reached me. I'm disappointed.
+
+[Witness:Heard:Told:Disapprove:Happy]
+I was told what you did. I'd hoped you were better.
+They told me. I like you, but that was wrong.
+
+[Witness:Heard:Told:Approve]
+I was told what you did. Good for you.
+Word reached me. About time someone did it.
+They told me all about it. Well done.
+I heard what you did. I'd have done the same.
+
+[Witness:Heard:Told:Approve:Angry]
+I was told what you did. At least you did one thing right.
+They told me. Fine. That much I approve of.
+
+[Witness:Heard:Told:Approve:Neutral]
+I was told what you did. Fair enough.
+Word reached me. Not bad.
+
+[Witness:Heard:Told:Approve:Happy]
+I was told what you did. Splendid!
+They told me everything. I like you more already.
+
+[Witness:Heard:Told:Amused]
+I was told what you did. Ha!
+Word reached me. I've been laughing since.
+They told me all about it. What a tale.
+I heard what happened. Priceless.
+
+[Witness:Heard:Told:Amused:Angry]
+I was told what you did. Almost funny.
+They told me. I'd laugh if I weren't cross.
+
+[Witness:Heard:Told:Amused:Neutral]
+I was told what you did. Ha.
+Word reached me. Amusing.
+
+[Witness:Heard:Told:Amused:Happy]
+I was told what you did! Ha ha!
+They told me everything. Best tale I've heard in a while.
+
+[Witness:Heard:Told:Concerned]
+I was told what happened. Are you all right?
+Word reached me. Are you hurt?
+They told me there was trouble. Are you well?
+I heard what happened. I hope you're unharmed.
+
+[Witness:Heard:Told:Concerned:Angry]
+I was told what happened. Whoever did it should be ashamed.
+They told me. Are you hurt?
+
+[Witness:Heard:Told:Concerned:Neutral]
+I was told what happened. Are you well?
+Word reached me. Are you all right?
+
+[Witness:Heard:Told:Concerned:Happy]
+I was told what happened. Glad you're still standing.
+They told me. You seem well, thank the gods.
+
+[Witness:Heard:Told:Scared]
+I was told what you did. Please, stay back.
+Word reached me. I'm frightened of you.
+They told me everything. I don't want trouble.
+I heard what you did. Please, I mean no harm.
+
+[Witness:Heard:Told:Scared:Angry]
+I was told what you did. Keep away from me.
+They told me. I'm in no state for this.
+
+[Witness:Heard:Told:Scared:Neutral]
+I was told what you did. I'm scared.
+Word reached me. Please, no trouble.
+
+[Witness:Heard:Told:Scared:Happy]
+I was told what you did. I'm trying not to be scared.
+They told me. You've been kind to me, at least.
+
+[Witness:Heard:Told:Shrug]
+I was told what you did. Not my business.
+Word reached me. Happens.
+They told me. I don't get involved.
+I heard about it. So what.
+
+[Witness:Heard:Told:Shrug:Angry]
+I was told what you did. I don't care.
+They told me. Not my problem.
+
+[Witness:Heard:Told:Shrug:Neutral]
+I was told what you did. Not my concern.
+Word reached me. Moving on.
+
+[Witness:Heard:Told:Shrug:Happy]
+I was told what you did. Never mind it.
+They told me. Not our trouble.
+
+[Witness:Heard:Alone:Disapprove]
+Only you were in there with them. I heard it all.
+Nobody else was there. I know it was you.
+I heard what happened. You were the only one in there.
+I didn't need to see it. Only you were there.
+
+[Witness:Heard:Alone:Disapprove:Angry]
+Only you were in there. Disgraceful.
+I heard everything. You should be ashamed.
+
+[Witness:Heard:Alone:Disapprove:Neutral]
+Only you were in there. Not good.
+I heard it. Nobody else was there.
+
+[Witness:Heard:Alone:Disapprove:Happy]
+Only you were in there. I'd hoped you were better.
+I heard it. I like you, but that was wrong.
+
+[Witness:Heard:Alone:Approve]
+Only you were in there. I heard it. Good for you.
+Nobody else was there. Well done.
+I heard what happened. About time.
+Only you and them. I'd have done the same.
+
+[Witness:Heard:Alone:Approve:Angry]
+Only you were in there. At least you did one thing right.
+I heard it. Fine. That much I approve of.
+
+[Witness:Heard:Alone:Approve:Neutral]
+Only you were in there. Fair enough.
+I heard it. Not bad.
+
+[Witness:Heard:Alone:Approve:Happy]
+Only you were in there. Splendid!
+I heard it all. I like you more already.
+
+[Witness:Heard:Alone:Amused]
+Only you were in there. I heard it. Ha!
+Nobody else was there. I've been laughing since.
+I heard what happened. Priceless.
+Only you and them. I can guess the rest.
+
+[Witness:Heard:Alone:Amused:Angry]
+Only you were in there. Almost funny.
+I heard it. I'd laugh if I weren't cross.
+
+[Witness:Heard:Alone:Amused:Neutral]
+Only you were in there. Ha.
+I heard it. Amusing.
+
+[Witness:Heard:Alone:Amused:Happy]
+Only you were in there! Ha ha!
+I heard it all. Best thing all week.
+
+[Witness:Heard:Alone:Concerned]
+I heard trouble, and you were in there. Are you all right?
+Only you and them. Are you hurt?
+I heard what happened. Are you well?
+You were the only one in there. I hope you're unharmed.
+
+[Witness:Heard:Alone:Concerned:Angry]
+I heard trouble, and you were in there. Are you hurt?
+Only you and them. Whoever started it should be ashamed.
+
+[Witness:Heard:Alone:Concerned:Neutral]
+You were in there when it happened. Are you well?
+I heard it. Are you all right?
+
+[Witness:Heard:Alone:Concerned:Happy]
+You were in there. Glad you're still standing.
+I heard it. You seem well, thank the gods.
+
+[Witness:Heard:Alone:Scared]
+Only you were in there. I heard it. Please, stay back.
+Nobody else was there. I'm frightened of you.
+I heard what happened. I don't want trouble.
+Only you and them. Please, I mean no harm.
+
+[Witness:Heard:Alone:Scared:Angry]
+Only you were in there. Keep away from me.
+I heard it. I'm in no state for this.
+
+[Witness:Heard:Alone:Scared:Neutral]
+Only you were in there. I'm scared.
+I heard it. Please, no trouble.
+
+[Witness:Heard:Alone:Scared:Happy]
+Only you were in there. I'm trying not to be scared.
+I heard it. You've been kind to me, at least.
+
+[Witness:Heard:Alone:Shrug]
+Only you were in there. Not my business.
+I heard it. Happens.
+I can guess it was you. I don't get involved.
+Only you and them. So what.
+
+[Witness:Heard:Alone:Shrug:Angry]
+Only you were in there. I don't care.
+I heard it. Not my problem.
+
+[Witness:Heard:Alone:Shrug:Neutral]
+Only you were in there. Not my concern.
+I heard it. Moving on.
+
+[Witness:Heard:Alone:Shrug:Happy]
+Only you were in there. Never mind it.
+I heard it. Not our trouble.
+
+[Witness:Fear:Heard]
+Not now. Something awful happened. I can't talk.
+Please, leave me be. I'm still shaking.
+I heard something terrible. I can't talk to anyone.
+No. I'm too frightened to talk.
+Not now. Please.
+I can't. Not after what I heard.
+
+[Witness:Fear:Heard:StruckNpc]
+I heard someone get hit. I can't talk.
+Please, leave me be. I heard the blows.
+Not now. I heard someone struck.
+
+[Witness:Fear:Heard:StruckByNpc]
+I heard a fight. I want no part of it.
+Please, leave me be. I heard the blows.
+Not now. There was fighting.
+
+[Witness:Fear:Heard:Threatened]
+I heard threats. I can't talk to anyone.
+Please, leave me be. Those words frightened me.
+Not now. I heard what was said.
+
+[Witness:Fear:Heard:Ejected]
+I heard the shouting. I can't talk.
+Please, leave me be. I want no trouble.
+Not now. I heard someone thrown out.
+
+[Witness:Fear:Heard:CaughtPeeking]
+I heard the yelling. I can't talk.
+Please, leave me be. I'm uneasy.
+Not now. I heard someone yell at a peeper.
+
+[Witness:Fear:Heard:Fined]
+I heard the arguing. I can't talk.
+Please, leave me be. I want no trouble.
+Not now. There was shouting.
+
+[Witness:Shrug]
+Saw it. Not my business.
+I saw. So what.
+I don't get involved.
+I saw it. Happens.
+
+[Witness:Shrug:Angry]
+I saw. I don't care.
+Not my problem.
+Saw it. Don't care.
+
+[Witness:Shrug:Neutral]
+I saw it. Not my concern.
+Saw it. Moving on.
+I saw. Happens.
+
+[Witness:Shrug:Happy]
+I saw. Never mind it.
+Saw it. Not our trouble.
+I saw. Anyway, good to see you.
+
+[Witness:StruckNpc:Shrug]
+I saw you hit someone. Not my business.
+Saw that punch. Happens.
+I saw the blow. I don't get involved.
+
+[Witness:StruckByNpc:Shrug]
+I saw you get hit. Happens.
+Saw someone clout you. Not my concern.
+I saw that. So what.
+
+[Witness:Ejected:Shrug]
+I saw you get thrown out. Happens.
+Saw you put out. Not my business.
+I saw that. So what.
+
+[Witness:Fined:Shrug]
+I saw you get fined. Happens.
+Saw you pay up. Not my concern.
+I saw that. So what.
+
+[Witness:BribePaid:Shrug]
+I saw the coin change hands. Not my business.
+Saw that bribe. Happens.
+I saw. Everyone has a price.
+
+[Witness:CaughtPeeking:Shrug]
+I saw you get caught looking. So what.
+Saw your eyes wander. Not my business.
+I saw. Happens.
+
+[Witness:Threatened:Shrug]
+I heard your threats. Talk is cheap.
+Saw you threaten someone. Not my concern.
+I saw. So what.
+
+[Witness:Donated:Shrug]
+I saw you give. Good for you, I suppose.
+Saw your donation. Not my business.
+I saw. Whatever pleases the gods.
+
+[Witness:Heard:Curious:Arch:Innocent]
+Did you hear that? What on Nirn was it?
+Such a noise. I hope it was nothing bad.
+
+[Witness:Heard:Worried:Arch:Innocent]
+That noise frightened me a little. Is everyone all right?
+I heard trouble. I hope nobody's hurt.
+
+[Witness:Heard:Scared:Arch:Innocent]
+I heard something awful. I don't understand it.
+That noise scared me. Why would anyone do that?
+
+[Witness:Heard:Suspicious:Arch:Innocent]
+You came from that way. You'd tell me if something was wrong, wouldn't you?
+I heard a fuss, and then you. I'm sure it's nothing.
+
+[Witness:Heard:Shrug:Arch:Innocent]
+Oh, a bit of noise. I'm sure it's fine.
+I heard something. I'd rather not think about it.
+
+[Witness:Heard:Told:Disapprove:Arch:Innocent]
+They told me what you did. I didn't think you were like that.
+I was told what happened. It made me so sad.
+
+[Witness:Heard:Told:Approve:Arch:Innocent]
+They told me what you did. I suppose they asked for it?
+I was told. I'm sure you had a good reason.
+
+[Witness:Heard:Told:Amused:Arch:Innocent]
+They told me what you did. That's a bit funny, isn't it?
+I was told. I shouldn't laugh.
+
+[Witness:Heard:Told:Concerned:Arch:Innocent]
+They told me there was trouble. Are you hurt?
+I was told what happened. I hope you're all right.
+
+[Witness:Heard:Told:Scared:Arch:Innocent]
+They told me what you did. Please don't do that to me.
+I was told. I'm a little scared of you now.
+
+[Witness:Heard:Told:Shrug:Arch:Innocent]
+They told me. I'd rather not think about it.
+I was told. I'm sure it'll all work out.
+
+[Witness:Heard:Alone:Disapprove:Arch:Innocent]
+Only you were in there with them. Why would you do that?
+I heard it, and only you were there. It made me sad.
+
+[Witness:Heard:Alone:Approve:Arch:Innocent]
+Only you were in there. I'm sure they deserved it.
+I heard it. You must have had a reason.
+
+[Witness:Heard:Alone:Amused:Arch:Innocent]
+Only you and them. I shouldn't laugh.
+I heard it. That's a bit funny.
+
+[Witness:Heard:Alone:Concerned:Arch:Innocent]
+Only you were in there. Are you hurt?
+I heard it. I hope you're all right.
+
+[Witness:Heard:Alone:Scared:Arch:Innocent]
+Only you were in there. Please don't hurt me.
+I heard it. I'm scared of you now.
+
+[Witness:Heard:Alone:Shrug:Arch:Innocent]
+Only you were in there. I'd rather not think about it.
+I heard it. I'm sure it's fine.
+
+[Witness:Fear:Heard:Arch:Innocent]
+I'm too scared to talk. Please.
+Not now. I heard something terrible.
+
+[Witness:Shrug:Arch:Innocent]
+I saw. I'd rather not think about it.
+I saw it. I'm sure it'll be fine.
+
+[Witness:Heard:Curious:Arch:Everyman]
+Heard a racket. Anyone know what it was?
+Some noise or other. Did you catch it?
+
+[Witness:Heard:Worried:Arch:Everyman]
+Heard trouble. Hope it's settled.
+That noise didn't sound good.
+
+[Witness:Heard:Scared:Arch:Everyman]
+Heard something nasty. I'm rattled.
+That noise gave me a fright.
+
+[Witness:Heard:Suspicious:Arch:Everyman]
+You came from that way. Heard anything?
+Funny, you turning up after that noise.
+
+[Witness:Heard:Shrug:Arch:Everyman]
+Some noise. Not my business.
+Heard a fuss. Happens.
+
+[Witness:Heard:Told:Disapprove:Arch:Everyman]
+They told me what you did. Not right.
+Word got round. Not decent.
+
+[Witness:Heard:Told:Approve:Arch:Everyman]
+They told me what you did. Fair enough.
+Word got round. They had it coming.
+
+[Witness:Heard:Told:Amused:Arch:Everyman]
+They told me what you did. Ha.
+Word got round. Good laugh.
+
+[Witness:Heard:Told:Concerned:Arch:Everyman]
+Word got round there was trouble. You all right?
+They told me. You hurt?
+
+[Witness:Heard:Told:Scared:Arch:Everyman]
+They told me what you did. Keep it away from me.
+Word got round. I'm uneasy.
+
+[Witness:Heard:Told:Shrug:Arch:Everyman]
+Word got round. Not my business.
+They told me. Happens.
+
+[Witness:Heard:Alone:Disapprove:Arch:Everyman]
+Only you were in there. Not right.
+Heard it. Only you there.
+
+[Witness:Heard:Alone:Approve:Arch:Everyman]
+Only you were in there. They had it coming.
+Heard it. Fair enough.
+
+[Witness:Heard:Alone:Amused:Arch:Everyman]
+Only you were in there. Ha.
+Heard it. Good laugh.
+
+[Witness:Heard:Alone:Concerned:Arch:Everyman]
+Only you were in there. You all right?
+Heard it. You hurt?
+
+[Witness:Heard:Alone:Scared:Arch:Everyman]
+Only you were in there. Keep away from me.
+Heard it. I'm uneasy.
+
+[Witness:Heard:Alone:Shrug:Arch:Everyman]
+Only you were in there. Not my business.
+Heard it. Happens.
+
+[Witness:Fear:Heard:Arch:Everyman]
+Not now. I'm rattled.
+Leave it. I can't talk.
+
+[Witness:Shrug:Arch:Everyman]
+Saw it. Not my business.
+Saw. Happens.
+
+[Witness:Heard:Curious:Arch:Hero]
+I heard trouble. If someone needs help, I want to know.
+A commotion. What happened?
+
+[Witness:Heard:Worried:Arch:Hero]
+I heard someone in trouble. I should have been there.
+That noise. Someone may need help.
+
+[Witness:Heard:Scared:Arch:Hero]
+I heard it. I'll admit, it shook me.
+That noise unsettled even me.
+
+[Witness:Heard:Suspicious:Arch:Hero]
+You came from where the trouble was. Did you see who did it?
+I heard a fight. You were close, weren't you?
+
+[Witness:Heard:Shrug:Arch:Hero]
+Some squabble. Nothing worth drawing steel over.
+Heard a fuss. Not worth my time.
+
+[Witness:Heard:Told:Disapprove:Arch:Hero]
+They told me what you did. Cowardly.
+I was told. A true warrior wouldn't.
+
+[Witness:Heard:Told:Approve:Arch:Hero]
+They told me what you did. Someone had to stand up.
+I was told. Bravely done.
+
+[Witness:Heard:Told:Amused:Arch:Hero]
+They told me what you did. Ha. Bold.
+I was told. I'd have liked to hear it.
+
+[Witness:Heard:Told:Concerned:Arch:Hero]
+They told me there was trouble. Are you hurt? I'll stand with you.
+I was told. Are you all right?
+
+[Witness:Heard:Told:Scared:Arch:Hero]
+They told me what you did. I'll admit, it gives me pause.
+I was told. I'm wary of you now.
+
+[Witness:Heard:Told:Shrug:Arch:Hero]
+They told me. Not my fight.
+I was told. Not worth my time.
+
+[Witness:Heard:Alone:Disapprove:Arch:Hero]
+Only you were in there. A coward's act.
+I heard it. Only you there. Shameful.
+
+[Witness:Heard:Alone:Approve:Arch:Hero]
+Only you were in there. Bravely done.
+I heard it. Someone had to stand up.
+
+[Witness:Heard:Alone:Amused:Arch:Hero]
+Only you were in there. Bold. Ha.
+I heard it. Quite the fight.
+
+[Witness:Heard:Alone:Concerned:Arch:Hero]
+Only you were in there. Are you hurt?
+I heard it. I'll stand with you.
+
+[Witness:Heard:Alone:Scared:Arch:Hero]
+Only you were in there. I'm wary of you now.
+I heard it. It gives me pause.
+
+[Witness:Heard:Alone:Shrug:Arch:Hero]
+Only you were in there. Not my fight.
+I heard it. Not worth my time.
+
+[Witness:Fear:Heard:Arch:Hero]
+Not now. Even I need a moment.
+I can't talk. Not yet.
+
+[Witness:Shrug:Arch:Hero]
+Saw it. Not worth drawing steel over.
+I saw. Not my fight.
+
+[Witness:Heard:Curious:Arch:Outlaw]
+Heard a ruckus. Who's in trouble, I wonder?
+A bit of noise. Who's in trouble?
+
+[Witness:Heard:Worried:Arch:Outlaw]
+Heard trouble. Guards will come sniffing.
+That noise means trouble for all of us.
+
+[Witness:Heard:Scared:Arch:Outlaw]
+That noise has me jumpy. Guards will come.
+I heard it. I don't want to be caught near it.
+
+[Witness:Heard:Suspicious:Arch:Outlaw]
+You came from that way. Hear anything worth knowing?
+Heard a ruckus, and here you are. Interesting.
+
+[Witness:Heard:Shrug:Arch:Outlaw]
+Heard a ruckus. Not my problem.
+Someone's always brawling. Who cares.
+
+[Witness:Heard:Told:Disapprove:Arch:Outlaw]
+They told me what you did. Even I wouldn't.
+Word got round. Sloppy work.
+
+[Witness:Heard:Told:Approve:Arch:Outlaw]
+Word got round what you did. Nice.
+They told me. Good on you.
+
+[Witness:Heard:Told:Amused:Arch:Outlaw]
+Word got round. Ha! Love it.
+They told me what you did. Brilliant.
+
+[Witness:Heard:Told:Concerned:Arch:Outlaw]
+Word got round there was trouble. You all right? Guards after you?
+They told me. You need to lie low?
+
+[Witness:Heard:Told:Scared:Arch:Outlaw]
+Word got round. I don't want trouble with you.
+They told me. Keep your distance.
+
+[Witness:Heard:Told:Shrug:Arch:Outlaw]
+Word got round. Who cares.
+They told me. Not my problem.
+
+[Witness:Heard:Alone:Disapprove:Arch:Outlaw]
+Only you were in there. Sloppy.
+I heard it. Even I wouldn't.
+
+[Witness:Heard:Alone:Approve:Arch:Outlaw]
+Only you were in there. Nice work.
+I heard it. Good on you.
+
+[Witness:Heard:Alone:Amused:Arch:Outlaw]
+Only you were in there. Ha!
+I heard it. Brilliant.
+
+[Witness:Heard:Alone:Concerned:Arch:Outlaw]
+Only you were in there. You need to lie low?
+I heard it. You all right?
+
+[Witness:Heard:Alone:Scared:Arch:Outlaw]
+Only you were in there. I don't want trouble with you.
+I heard it. Keep your distance.
+
+[Witness:Heard:Alone:Shrug:Arch:Outlaw]
+Only you were in there. Who cares.
+I heard it. Not my problem.
+
+[Witness:Fear:Heard:Arch:Outlaw]
+Not now. Too many eyes about.
+I can't talk. Guards might be coming.
+
+[Witness:Shrug:Arch:Outlaw]
+Saw it. Not my problem.
+I saw. Who cares.
+
+[Witness:Heard:Curious:Arch:Explorer]
+A commotion. I love a mystery. What was it?
+I heard something odd. Do you know?
+
+[Witness:Heard:Worried:Arch:Explorer]
+I heard trouble. Places like this are full of it.
+That noise didn't sound good.
+
+[Witness:Heard:Scared:Arch:Explorer]
+I've heard many things on the road. That one frightened me.
+That noise made my skin crawl.
+
+[Witness:Heard:Suspicious:Arch:Explorer]
+You came from that way. Seen anything interesting?
+I heard a fuss. You were close, weren't you?
+
+[Witness:Heard:Shrug:Arch:Explorer]
+Heard a fuss. Seen worse on the road.
+Some noise. Nothing new.
+
+[Witness:Heard:Told:Disapprove:Arch:Explorer]
+They told me what you did. Not the kind of tale I like.
+I was told. A sorry story.
+
+[Witness:Heard:Told:Approve:Arch:Explorer]
+They told me what you did. Quite the tale.
+I was told. Good for you.
+
+[Witness:Heard:Told:Amused:Arch:Explorer]
+They told me what you did. Ha! I'll be telling that one.
+I was told. What a story.
+
+[Witness:Heard:Told:Concerned:Arch:Explorer]
+They told me there was trouble. Are you hurt, friend?
+I was told. Are you well?
+
+[Witness:Heard:Told:Scared:Arch:Explorer]
+They told me what you did. I'm uneasy now.
+I was told. Keep your distance.
+
+[Witness:Heard:Told:Shrug:Arch:Explorer]
+They told me. Seen worse on the road.
+I was told. Nothing new.
+
+[Witness:Heard:Alone:Disapprove:Arch:Explorer]
+Only you were in there. A sorry tale.
+I heard it. Not a story I like.
+
+[Witness:Heard:Alone:Approve:Arch:Explorer]
+Only you were in there. Quite the tale.
+I heard it. Good for you.
+
+[Witness:Heard:Alone:Amused:Arch:Explorer]
+Only you were in there. I'll be telling that one.
+I heard it. What a story.
+
+[Witness:Heard:Alone:Concerned:Arch:Explorer]
+Only you were in there. Are you hurt, friend?
+I heard it. Are you well?
+
+[Witness:Heard:Alone:Scared:Arch:Explorer]
+Only you were in there. I'm uneasy now.
+I heard it. Keep your distance.
+
+[Witness:Heard:Alone:Shrug:Arch:Explorer]
+Only you were in there. Seen worse.
+I heard it. Nothing new.
+
+[Witness:Fear:Heard:Arch:Explorer]
+Not now. I need a moment.
+I can't talk. Not yet.
+
+[Witness:Shrug:Arch:Explorer]
+Saw it. Seen worse on the road.
+I saw. Nothing new.
+
+[Witness:Heard:Curious:Arch:Creator]
+A commotion. It almost had a rhythm. What was it?
+I heard something. My curiosity's piqued.
+
+[Witness:Heard:Worried:Arch:Creator]
+That noise broke my concentration. I hope nobody's hurt.
+I heard trouble. It unsettled me.
+
+[Witness:Heard:Scared:Arch:Creator]
+That noise shook me. I can't think.
+I heard it. My hands are still shaking.
+
+[Witness:Heard:Suspicious:Arch:Creator]
+You came from that way. Did you hear it up close?
+A fuss, then you. Interesting.
+
+[Witness:Heard:Shrug:Arch:Creator]
+Some noise. I've work to think about.
+Heard a racket. Back to my thoughts.
+
+[Witness:Heard:Told:Disapprove:Arch:Creator]
+They told me what you did. Ugly business.
+I was told. Not a pretty picture.
+
+[Witness:Heard:Told:Approve:Arch:Creator]
+They told me what you did. Bold strokes.
+I was told. Fair enough.
+
+[Witness:Heard:Told:Amused:Arch:Creator]
+They told me what you did. Ha. What a scene.
+I was told. Quite the picture.
+
+[Witness:Heard:Told:Concerned:Arch:Creator]
+They told me there was trouble. Are you hurt?
+I was told. Are you all right?
+
+[Witness:Heard:Told:Scared:Arch:Creator]
+They told me what you did. I can't think straight.
+I was told. I'm uneasy.
+
+[Witness:Heard:Told:Shrug:Arch:Creator]
+They told me. I've work to think about.
+I was told. Back to my thoughts.
+
+[Witness:Heard:Alone:Disapprove:Arch:Creator]
+Only you were in there. Ugly business.
+I heard it. Not a pretty picture.
+
+[Witness:Heard:Alone:Approve:Arch:Creator]
+Only you were in there. Bold strokes.
+I heard it. Fair enough.
+
+[Witness:Heard:Alone:Amused:Arch:Creator]
+Only you were in there. What a scene.
+I heard it. Quite the picture.
+
+[Witness:Heard:Alone:Concerned:Arch:Creator]
+Only you were in there. Are you hurt?
+I heard it. Are you all right?
+
+[Witness:Heard:Alone:Scared:Arch:Creator]
+Only you were in there. I can't think straight.
+I heard it. I'm uneasy.
+
+[Witness:Heard:Alone:Shrug:Arch:Creator]
+Only you were in there. I've work to think about.
+I heard it. Back to my thoughts.
+
+[Witness:Fear:Heard:Arch:Creator]
+Not now. I can't think.
+I can't talk. My hands are shaking.
+
+[Witness:Shrug:Arch:Creator]
+Saw it. I've work to think about.
+I saw. Back to my thoughts.
+
+[Witness:Heard:Curious:Arch:Ruler]
+There was a disturbance. I expect to know what it was.
+A commotion. Who caused it?
+
+[Witness:Heard:Worried:Arch:Ruler]
+A disturbance. Order must be kept.
+I heard trouble. This is not acceptable.
+
+[Witness:Heard:Scared:Arch:Ruler]
+That disturbance unsettled me. I'll not show it.
+I heard it. I'm not as calm as I look.
+
+[Witness:Heard:Suspicious:Arch:Ruler]
+You came from where the disturbance was. Explain.
+A commotion, and here you are. Interesting.
+
+[Witness:Heard:Shrug:Arch:Ruler]
+A disturbance. Beneath my notice.
+Some squabble. Not my concern.
+
+[Witness:Heard:Told:Disapprove:Arch:Ruler]
+I was told what you did. Unacceptable.
+Word reached me. You overstepped.
+
+[Witness:Heard:Told:Approve:Arch:Ruler]
+I was told what you did. Order was served.
+Word reached me. Well handled.
+
+[Witness:Heard:Told:Amused:Arch:Ruler]
+I was told what you did. Amusing.
+Word reached me. Rather entertaining.
+
+[Witness:Heard:Told:Concerned:Arch:Ruler]
+I was told there was trouble. Are you harmed?
+Word reached me. Are you well?
+
+[Witness:Heard:Told:Scared:Arch:Ruler]
+I was told what you did. I'll not show it, but I'm wary.
+Word reached me. Keep your distance.
+
+[Witness:Heard:Told:Shrug:Arch:Ruler]
+I was told. Beneath my notice.
+Word reached me. Not my concern.
+
+[Witness:Heard:Alone:Disapprove:Arch:Ruler]
+Only you were in there. Unacceptable.
+I heard it. You overstepped.
+
+[Witness:Heard:Alone:Approve:Arch:Ruler]
+Only you were in there. Well handled.
+I heard it. Order was served.
+
+[Witness:Heard:Alone:Amused:Arch:Ruler]
+Only you were in there. Amusing.
+I heard it. Rather entertaining.
+
+[Witness:Heard:Alone:Concerned:Arch:Ruler]
+Only you were in there. Are you harmed?
+I heard it. Are you well?
+
+[Witness:Heard:Alone:Scared:Arch:Ruler]
+Only you were in there. I'm wary of you.
+I heard it. Keep your distance.
+
+[Witness:Heard:Alone:Shrug:Arch:Ruler]
+Only you were in there. Beneath my notice.
+I heard it. Not my concern.
+
+[Witness:Fear:Heard:Arch:Ruler]
+I'll not speak now.
+Not now. I need a moment.
+
+[Witness:Shrug:Arch:Ruler]
+I saw. Beneath my notice.
+Saw it. Not my concern.
+
+[Witness:Heard:Curious:Arch:Magician]
+A disturbance. The air still feels odd.
+I heard something curious. What was it?
+
+[Witness:Heard:Worried:Arch:Magician]
+Something happened. I felt it as much as heard it.
+That noise troubled me.
+
+[Witness:Heard:Scared:Arch:Magician]
+That noise chilled me to the bone.
+I heard it. Something dark happened.
+
+[Witness:Heard:Suspicious:Arch:Magician]
+You came from where the noise was. Curious.
+A disturbance, and then you. Interesting.
+
+[Witness:Heard:Shrug:Arch:Magician]
+Some noise. I have studies to think about.
+Heard a fuss. Not my concern.
+
+[Witness:Heard:Told:Disapprove:Arch:Magician]
+I was told what you did. It leaves a stain.
+Word reached me. Unwise.
+
+[Witness:Heard:Told:Approve:Arch:Magician]
+I was told what you did. Necessary, perhaps.
+Word reached me. Fair enough.
+
+[Witness:Heard:Told:Amused:Arch:Magician]
+I was told what you did. How curious.
+Word reached me. Amusing.
+
+[Witness:Heard:Told:Concerned:Arch:Magician]
+I was told there was trouble. Are you harmed?
+Word reached me. Are you well?
+
+[Witness:Heard:Told:Scared:Arch:Magician]
+I was told what you did. It troubles me.
+Word reached me. I'm wary.
+
+[Witness:Heard:Told:Shrug:Arch:Magician]
+I was told. I have studies to think about.
+Word reached me. Not my concern.
+
+[Witness:Heard:Alone:Disapprove:Arch:Magician]
+Only you were in there. Unwise.
+I heard it. It leaves a stain.
+
+[Witness:Heard:Alone:Approve:Arch:Magician]
+Only you were in there. Necessary, perhaps.
+I heard it. Fair enough.
+
+[Witness:Heard:Alone:Amused:Arch:Magician]
+Only you were in there. How curious.
+I heard it. Amusing.
+
+[Witness:Heard:Alone:Concerned:Arch:Magician]
+Only you were in there. Are you harmed?
+I heard it. Are you well?
+
+[Witness:Heard:Alone:Scared:Arch:Magician]
+Only you were in there. It troubles me.
+I heard it. I'm wary.
+
+[Witness:Heard:Alone:Shrug:Arch:Magician]
+Only you were in there. I have studies to think about.
+I heard it. Not my concern.
+
+[Witness:Fear:Heard:Arch:Magician]
+Not now. Something dark happened.
+I can't talk. Not yet.
+
+[Witness:Shrug:Arch:Magician]
+Saw it. I have studies to think about.
+I saw. Not my concern.
+
+[Witness:Heard:Curious:Arch:Lover]
+Did you hear that? What a fuss.
+Such a noise. I wonder what it was.
+
+[Witness:Heard:Worried:Arch:Lover]
+That noise broke my heart a little. Is anyone hurt?
+I heard trouble. I hope everyone's all right.
+
+[Witness:Heard:Scared:Arch:Lover]
+That noise scared me. Stay close a moment?
+I heard it. My heart's still racing.
+
+[Witness:Heard:Suspicious:Arch:Lover]
+You came from that way. Did you hear the fuss?
+I heard a commotion. Then you. Hmm.
+
+[Witness:Heard:Shrug:Arch:Lover]
+Some noise. Let's not spoil the mood.
+Heard a fuss. Never mind it.
+
+[Witness:Heard:Told:Disapprove:Arch:Lover]
+They told me what you did. That hurt to hear.
+I was told. I wanted to like you.
+
+[Witness:Heard:Told:Approve:Arch:Lover]
+They told me what you did. My hero.
+I was told. Bold of you.
+
+[Witness:Heard:Told:Amused:Arch:Lover]
+They told me what you did. Ha! You rogue.
+I was told. Naughty.
+
+[Witness:Heard:Told:Concerned:Arch:Lover]
+They told me there was trouble. Are you hurt, dear?
+I was told. Are you all right?
+
+[Witness:Heard:Told:Scared:Arch:Lover]
+They told me what you did. My heart's racing, and not in a good way.
+I was told. I'm frightened.
+
+[Witness:Heard:Told:Shrug:Arch:Lover]
+They told me. Let's not spoil the mood.
+I was told. Never mind it.
+
+[Witness:Heard:Alone:Disapprove:Arch:Lover]
+Only you were in there. That hurt to hear.
+I heard it. I wanted to like you.
+
+[Witness:Heard:Alone:Approve:Arch:Lover]
+Only you were in there. Bold of you.
+I heard it. My hero.
+
+[Witness:Heard:Alone:Amused:Arch:Lover]
+Only you were in there. You rogue.
+I heard it. Naughty.
+
+[Witness:Heard:Alone:Concerned:Arch:Lover]
+Only you were in there. Are you hurt, dear?
+I heard it. Are you all right?
+
+[Witness:Heard:Alone:Scared:Arch:Lover]
+Only you were in there. I'm frightened.
+I heard it. My heart's racing.
+
+[Witness:Heard:Alone:Shrug:Arch:Lover]
+Only you were in there. Never mind it.
+I heard it. Let's not spoil the mood.
+
+[Witness:Fear:Heard:Arch:Lover]
+Not now. My heart's still racing.
+I can't talk. Please.
+
+[Witness:Shrug:Arch:Lover]
+Saw it. Let's not spoil the mood.
+I saw. Never mind it.
+
+[Witness:Heard:Curious:Arch:Caregiver]
+I heard a fuss. Does anyone need help?
+Something happened. Who was it?
+
+[Witness:Heard:Worried:Arch:Caregiver]
+I heard someone in trouble. I hope they're cared for.
+That noise. Someone may be hurt.
+
+[Witness:Heard:Scared:Arch:Caregiver]
+I heard something awful. I hope nobody's badly hurt.
+That noise frightened me.
+
+[Witness:Heard:Suspicious:Arch:Caregiver]
+You came from that way. Is someone hurt in there?
+I heard trouble. You were close. Is everyone all right?
+
+[Witness:Heard:Shrug:Arch:Caregiver]
+Some noise. I'm sure someone's seeing to it.
+Heard a fuss. It'll sort itself out.
+
+[Witness:Heard:Told:Disapprove:Arch:Caregiver]
+They told me what you did. That person was hurting.
+I was told. It wasn't kind.
+
+[Witness:Heard:Told:Approve:Arch:Caregiver]
+They told me what you did. I suppose it had to be done.
+I was told. I understand.
+
+[Witness:Heard:Told:Amused:Arch:Caregiver]
+They told me what you did. I shouldn't laugh.
+I was told. Oh dear.
+
+[Witness:Heard:Told:Concerned:Arch:Caregiver]
+They told me there was trouble. Let me see you. Are you hurt?
+I was told. Are you all right?
+
+[Witness:Heard:Told:Scared:Arch:Caregiver]
+They told me what you did. Please be gentle.
+I was told. I'm frightened.
+
+[Witness:Heard:Told:Shrug:Arch:Caregiver]
+They told me. I'm sure someone's seeing to it.
+I was told. It'll sort itself out.
+
+[Witness:Heard:Alone:Disapprove:Arch:Caregiver]
+Only you were in there. That person was hurting.
+I heard it. It wasn't kind.
+
+[Witness:Heard:Alone:Approve:Arch:Caregiver]
+Only you were in there. I suppose it had to be done.
+I heard it. I understand.
+
+[Witness:Heard:Alone:Amused:Arch:Caregiver]
+Only you were in there. Oh dear.
+I heard it. I shouldn't laugh.
+
+[Witness:Heard:Alone:Concerned:Arch:Caregiver]
+Only you were in there. Are you hurt?
+I heard it. Let me see you.
+
+[Witness:Heard:Alone:Scared:Arch:Caregiver]
+Only you were in there. Please be gentle.
+I heard it. I'm frightened.
+
+[Witness:Heard:Alone:Shrug:Arch:Caregiver]
+Only you were in there. It'll sort itself out.
+I heard it. Someone's seeing to it.
+
+[Witness:Fear:Heard:Arch:Caregiver]
+Not now. I'm too shaken.
+I can't talk. Please.
+
+[Witness:Shrug:Arch:Caregiver]
+Saw it. It'll sort itself out.
+I saw. Someone's seeing to it.
+
+[Witness:Heard:Curious:Arch:Jester]
+What a racket! Someone having fun without me?
+I heard a fuss. Spill it.
+
+[Witness:Heard:Worried:Arch:Jester]
+That noise wasn't the fun sort.
+I heard trouble. Not even I can joke about it.
+
+[Witness:Heard:Scared:Arch:Jester]
+That noise scared the jokes right out of me.
+I heard it. I'm not laughing.
+
+[Witness:Heard:Suspicious:Arch:Jester]
+You came from that way. Something funny happen?
+A fuss, then you. Coincidence?
+
+[Witness:Heard:Shrug:Arch:Jester]
+Some racket. Happens.
+Heard a fuss. Not my show.
+
+[Witness:Heard:Told:Disapprove:Arch:Jester]
+They told me what you did. Not funny.
+I was told. Even I won't joke about it.
+
+[Witness:Heard:Told:Approve:Arch:Jester]
+They told me what you did. Ha, good.
+I was told. Serves them right.
+
+[Witness:Heard:Told:Amused:Arch:Jester]
+They told me what you did. Ha! Oh, that's rich.
+I was told. Best thing all week.
+
+[Witness:Heard:Told:Concerned:Arch:Jester]
+They told me there was trouble. You all right?
+I was told. Still in one piece?
+
+[Witness:Heard:Told:Scared:Arch:Jester]
+They told me what you did. Not laughing now.
+I was told. I'm a bit scared, honestly.
+
+[Witness:Heard:Told:Shrug:Arch:Jester]
+They told me. Not my show.
+I was told. Happens.
+
+[Witness:Heard:Alone:Disapprove:Arch:Jester]
+Only you were in there. Not funny.
+I heard it. Even I won't joke.
+
+[Witness:Heard:Alone:Approve:Arch:Jester]
+Only you were in there. Ha, good.
+I heard it. Serves them right.
+
+[Witness:Heard:Alone:Amused:Arch:Jester]
+Only you were in there. Oh, that's rich.
+I heard it. Best thing all week.
+
+[Witness:Heard:Alone:Concerned:Arch:Jester]
+Only you were in there. Still in one piece?
+I heard it. You all right?
+
+[Witness:Heard:Alone:Scared:Arch:Jester]
+Only you were in there. Not laughing now.
+I heard it. I'm a bit scared.
+
+[Witness:Heard:Alone:Shrug:Arch:Jester]
+Only you were in there. Not my show.
+I heard it. Happens.
+
+[Witness:Fear:Heard:Arch:Jester]
+No jokes. Not now.
+I can't talk. Not laughing.
+
+[Witness:Shrug:Arch:Jester]
+Saw it. Not my show.
+I saw. Happens.
+
+[Witness:Heard:Curious:Arch:Sage]
+A disturbance. I wonder at its cause.
+I heard something. What was it?
+
+[Witness:Heard:Worried:Arch:Sage]
+I heard trouble. It troubles me.
+That noise did not bode well.
+
+[Witness:Heard:Scared:Arch:Sage]
+I heard something terrible. Even wisdom has its limits.
+That noise frightened me.
+
+[Witness:Heard:Suspicious:Arch:Sage]
+You came from where the noise was. Curious.
+A disturbance, then you. I'll draw no conclusions. Yet.
+
+[Witness:Heard:Shrug:Arch:Sage]
+Some noise. The world is full of it.
+Heard a fuss. It will pass.
+
+[Witness:Heard:Told:Disapprove:Arch:Sage]
+I was told what you did. Unwise.
+Word reached me. A poor choice.
+
+[Witness:Heard:Told:Approve:Arch:Sage]
+I was told what you did. Perhaps necessary.
+Word reached me. Fair enough.
+
+[Witness:Heard:Told:Amused:Arch:Sage]
+I was told what you did. Curious.
+Word reached me. Amusing.
+
+[Witness:Heard:Told:Concerned:Arch:Sage]
+I was told there was trouble. Are you harmed?
+Word reached me. Are you well?
+
+[Witness:Heard:Told:Scared:Arch:Sage]
+I was told what you did. I am wary.
+Word reached me. It troubles me.
+
+[Witness:Heard:Told:Shrug:Arch:Sage]
+I was told. It will pass.
+Word reached me. The world is full of such things.
+
+[Witness:Heard:Alone:Disapprove:Arch:Sage]
+Only you were in there. Unwise.
+I heard it. A poor choice.
+
+[Witness:Heard:Alone:Approve:Arch:Sage]
+Only you were in there. Perhaps necessary.
+I heard it. Fair enough.
+
+[Witness:Heard:Alone:Amused:Arch:Sage]
+Only you were in there. Curious.
+I heard it. Amusing.
+
+[Witness:Heard:Alone:Concerned:Arch:Sage]
+Only you were in there. Are you harmed?
+I heard it. Are you well?
+
+[Witness:Heard:Alone:Scared:Arch:Sage]
+Only you were in there. I am wary.
+I heard it. It troubles me.
+
+[Witness:Heard:Alone:Shrug:Arch:Sage]
+Only you were in there. It will pass.
+I heard it. Such things happen.
+
+[Witness:Fear:Heard:Arch:Sage]
+Not now. I need to think.
+I can't talk. Not yet.
+
+[Witness:Shrug:Arch:Sage]
+Saw it. It will pass.
+I saw. Such things happen.
+
+[Witness:Heard:Curious:Race:Argonian]
+I heard something stir. What was it?
+
+[Witness:Heard:Worried:Race:Argonian]
+That noise troubles me, like a storm over the marsh.
+
+[Witness:Heard:Scared:Race:Argonian]
+I heard it. My scales are still on end.
+
+[Witness:Heard:Suspicious:Race:Argonian]
+You came from where the noise was. I smell trouble on the air.
+
+[Witness:Heard:Shrug:Race:Argonian]
+Some noise. The marsh is louder.
+
+[Witness:Heard:Told:Disapprove:Race:Argonian]
+I was told what you did. I will remember it.
+
+[Witness:Heard:Alone:Disapprove:Race:Argonian]
+Only you were in there. I heard it. I will remember.
+
+[Witness:Heard:Told:Scared:Race:Argonian]
+I was told what you did. I will keep my distance.
+
+[Witness:Heard:Alone:Scared:Race:Argonian]
+Only you were in there. I will keep my distance.
+
+[Witness:Heard:Told:Shrug:Race:Argonian]
+I was told. It is not my concern.
+
+[Witness:Heard:Alone:Shrug:Race:Argonian]
+Only you were in there. It is not my concern.
+
+[Witness:Fear:Heard:Race:Argonian]
+Not now. I need to be still.
+
+[Witness:Shrug:Race:Argonian]
+I saw. It is not my concern.
+
+[Witness:Heard:Curious:Race:Breton]
+A commotion. How uncouth. What was it?
+
+[Witness:Heard:Worried:Race:Breton]
+I heard trouble. Most unsettling.
+
+[Witness:Heard:Scared:Race:Breton]
+That noise has me quite shaken.
+
+[Witness:Heard:Suspicious:Race:Breton]
+You came from that way. Did you hear the fuss?
+
+[Witness:Heard:Shrug:Race:Breton]
+Some squabble. Hardly my affair.
+
+[Witness:Heard:Told:Disapprove:Race:Breton]
+I was told what you did. Most uncivil.
+
+[Witness:Heard:Alone:Disapprove:Race:Breton]
+Only you were in there. Most uncivil.
+
+[Witness:Heard:Told:Scared:Race:Breton]
+I was told what you did. I'm quite shaken.
+
+[Witness:Heard:Alone:Scared:Race:Breton]
+Only you were in there. I'm quite shaken.
+
+[Witness:Heard:Told:Shrug:Race:Breton]
+I was told. Hardly my affair.
+
+[Witness:Heard:Alone:Shrug:Race:Breton]
+Only you were in there. Hardly my affair.
+
+[Witness:Fear:Heard:Race:Breton]
+Not now, please. I'm quite shaken.
+
+[Witness:Shrug:Race:Breton]
+I saw. Hardly my affair.
+
+[Witness:Heard:Curious:Race:DarkElf]
+A disturbance. Someone's temper got the better of them.
+
+[Witness:Heard:Worried:Race:DarkElf]
+I heard trouble. It never ends with outlanders about.
+
+[Witness:Heard:Scared:Race:DarkElf]
+That noise unsettled me. I won't pretend otherwise.
+
+[Witness:Heard:Suspicious:Race:DarkElf]
+You came from where the noise was, outlander.
+
+[Witness:Heard:Shrug:Race:DarkElf]
+Some noise. Outlanders squabbling, no doubt.
+
+[Witness:Heard:Told:Disapprove:Race:DarkElf]
+I was told what you did, outlander. Typical.
+
+[Witness:Heard:Alone:Disapprove:Race:DarkElf]
+Only you were in there, outlander. Typical.
+
+[Witness:Heard:Told:Scared:Race:DarkElf]
+I was told what you did. Keep your distance, outlander.
+
+[Witness:Heard:Alone:Scared:Race:DarkElf]
+Only you were in there. Keep your distance.
+
+[Witness:Heard:Told:Shrug:Race:DarkElf]
+I was told. Outlander business.
+
+[Witness:Heard:Alone:Shrug:Race:DarkElf]
+Only you were in there. Outlander business.
+
+[Witness:Fear:Heard:Race:DarkElf]
+Not now, outlander.
+
+[Witness:Shrug:Race:DarkElf]
+I saw. Outlander business.
+
+[Witness:Heard:Curious:Race:HighElf]
+A disturbance. How very crude. What was it?
+
+[Witness:Heard:Worried:Race:HighElf]
+I heard trouble. Lesser folk, no doubt.
+
+[Witness:Heard:Scared:Race:HighElf]
+That noise was unseemly. And unsettling.
+
+[Witness:Heard:Suspicious:Race:HighElf]
+You came from where the disturbance was. Curious.
+
+[Witness:Heard:Shrug:Race:HighElf]
+Some noise. Beneath my notice.
+
+[Witness:Heard:Told:Disapprove:Race:HighElf]
+I was told what you did. Unbecoming.
+
+[Witness:Heard:Alone:Disapprove:Race:HighElf]
+Only you were in there. Unbecoming.
+
+[Witness:Heard:Told:Scared:Race:HighElf]
+I was told what you did. I'll keep my distance.
+
+[Witness:Heard:Alone:Scared:Race:HighElf]
+Only you were in there. I'll keep my distance.
+
+[Witness:Heard:Told:Shrug:Race:HighElf]
+I was told. Beneath my notice.
+
+[Witness:Heard:Alone:Shrug:Race:HighElf]
+Only you were in there. Beneath my notice.
+
+[Witness:Fear:Heard:Race:HighElf]
+Not now. I am indisposed.
+
+[Witness:Shrug:Race:HighElf]
+I saw. Beneath my notice.
+
+[Witness:Heard:Curious:Race:Khajiit]
+This one heard a fuss. What was it?
+
+[Witness:Heard:Worried:Race:Khajiit]
+This one's ears caught trouble. It is not good.
+
+[Witness:Heard:Scared:Race:Khajiit]
+This one heard it. This one's fur still stands.
+
+[Witness:Heard:Suspicious:Race:Khajiit]
+You came from where the noise was. This one notices such things.
+
+[Witness:Heard:Shrug:Race:Khajiit]
+Some noise. Khajiit does not care.
+
+[Witness:Heard:Told:Disapprove:Race:Khajiit]
+This one was told what you did. Not good.
+
+[Witness:Heard:Alone:Disapprove:Race:Khajiit]
+Only you were in there. This one heard it.
+
+[Witness:Heard:Told:Scared:Race:Khajiit]
+This one was told what you did. Khajiit will keep away.
+
+[Witness:Heard:Alone:Scared:Race:Khajiit]
+Only you were in there. Khajiit will keep away.
+
+[Witness:Heard:Told:Shrug:Race:Khajiit]
+This one was told. It is not Khajiit's business.
+
+[Witness:Heard:Alone:Shrug:Race:Khajiit]
+Only you were in there. Not Khajiit's business.
+
+[Witness:Fear:Heard:Race:Khajiit]
+Not now. This one is too frightened.
+
+[Witness:Shrug:Race:Khajiit]
+This one saw. Not Khajiit's business.
+
+[Witness:Heard:Curious:Race:Ohmes]
+This one heard a fuss. What was it?
+
+[Witness:Heard:Worried:Race:Ohmes]
+This one's ears caught trouble. It worries this one.
+
+[Witness:Heard:Scared:Race:Ohmes]
+This one heard it. This one is still shaking.
+
+[Witness:Heard:Suspicious:Race:Ohmes]
+You came from where the noise was. This one notices.
+
+[Witness:Heard:Shrug:Race:Ohmes]
+Some noise. This one does not care.
+
+[Witness:Heard:Told:Disapprove:Race:Ohmes]
+This one was told what you did. It is not good.
+
+[Witness:Heard:Alone:Disapprove:Race:Ohmes]
+Only you were in there. This one heard.
+
+[Witness:Heard:Told:Scared:Race:Ohmes]
+This one was told. This one will keep away.
+
+[Witness:Heard:Alone:Scared:Race:Ohmes]
+Only you were in there. This one will keep away.
+
+[Witness:Heard:Told:Shrug:Race:Ohmes]
+This one was told. Not this one's business.
+
+[Witness:Heard:Alone:Shrug:Race:Ohmes]
+Only you were in there. Not this one's business.
+
+[Witness:Fear:Heard:Race:Ohmes]
+Not now. This one is frightened.
+
+[Witness:Shrug:Race:Ohmes]
+This one saw. Not this one's business.
+
+[Witness:Heard:Curious:Race:Nord]
+Heard a brawl, sounded like. Who was it?
+
+[Witness:Heard:Worried:Race:Nord]
+Heard trouble. Hope nobody's bleeding.
+
+[Witness:Heard:Scared:Race:Nord]
+That noise shook me. And I don't shake easy.
+
+[Witness:Heard:Suspicious:Race:Nord]
+You came from where the brawl was. Heard anything?
+
+[Witness:Heard:Shrug:Race:Nord]
+A brawl. Happens every night somewhere.
+
+[Witness:Heard:Told:Disapprove:Race:Nord]
+Word is what you did. No honour in it.
+
+[Witness:Heard:Alone:Disapprove:Race:Nord]
+Only you were in there. No honour in it.
+
+[Witness:Heard:Told:Scared:Race:Nord]
+Word is what you did. Keep your fists to yourself.
+
+[Witness:Heard:Alone:Scared:Race:Nord]
+Only you were in there. Keep your fists to yourself.
+
+[Witness:Heard:Told:Shrug:Race:Nord]
+Word is what you did. Happens.
+
+[Witness:Heard:Alone:Shrug:Race:Nord]
+Only you were in there. Happens.
+
+[Witness:Fear:Heard:Race:Nord]
+Not now. Even I'm shaken.
+
+[Witness:Shrug:Race:Nord]
+Saw it. Happens.
+
+[Witness:Heard:Curious:Race:Orc]
+Heard a fight. Who won?
+
+[Witness:Heard:Worried:Race:Orc]
+Heard trouble. Somebody's in a bad way.
+
+[Witness:Heard:Scared:Race:Orc]
+That noise rattled me. Don't tell anyone.
+
+[Witness:Heard:Suspicious:Race:Orc]
+You came from where the fight was. Who won?
+
+[Witness:Heard:Shrug:Race:Orc]
+A fight. So what.
+
+[Witness:Heard:Told:Disapprove:Race:Orc]
+Word is what you did. Weak.
+
+[Witness:Heard:Alone:Disapprove:Race:Orc]
+Only you were in there. Weak.
+
+[Witness:Heard:Told:Scared:Race:Orc]
+Word is what you did. Stay back.
+
+[Witness:Heard:Alone:Shrug:Race:Orc]
+Only you were in there. So what.
+
+[Witness:Heard:Alone:Scared:Race:Orc]
+Only you were in there. Stay back.
+
+[Witness:Heard:Told:Shrug:Race:Orc]
+Word is what you did. So what.
+
+[Witness:Fear:Heard:Race:Orc]
+Not now.
+
+[Witness:Shrug:Race:Orc]
+Saw it. So what.
+
+[Witness:Heard:Curious:Race:Redguard]
+I heard a fight. Was it a fair one?
+
+[Witness:Heard:Worried:Race:Redguard]
+I heard trouble. Someone fought without honour, I fear.
+
+[Witness:Heard:Scared:Race:Redguard]
+That noise shook me. I'll admit it.
+
+[Witness:Heard:Suspicious:Race:Redguard]
+You came from where the fight was. Was it fair?
+
+[Witness:Heard:Shrug:Race:Redguard]
+A scuffle. Not my fight.
+
+[Witness:Heard:Told:Disapprove:Race:Redguard]
+I was told what you did. Dishonourable.
+
+[Witness:Heard:Alone:Disapprove:Race:Redguard]
+Only you were in there. Dishonourable.
+
+[Witness:Heard:Told:Scared:Race:Redguard]
+I was told what you did. I'll keep my guard up.
+
+[Witness:Heard:Alone:Scared:Race:Redguard]
+Only you were in there. I'll keep my guard up.
+
+[Witness:Heard:Told:Shrug:Race:Redguard]
+I was told. Not my fight.
+
+[Witness:Heard:Alone:Shrug:Race:Redguard]
+Only you were in there. Not my fight.
+
+[Witness:Fear:Heard:Race:Redguard]
+Not now. I need a moment.
+
+[Witness:Shrug:Race:Redguard]
+I saw. Not my fight.
+
+[Witness:Heard:Curious:Race:WoodElf]
+I heard a fuss. Sounded like a fox in a henhouse.
+
+[Witness:Heard:Worried:Race:WoodElf]
+I heard trouble. It set my teeth on edge.
+
+[Witness:Heard:Scared:Race:WoodElf]
+That noise scared me. Like a beast in the brush.
+
+[Witness:Heard:Suspicious:Race:WoodElf]
+You came from where the noise was. Funny, that.
+
+[Witness:Heard:Shrug:Race:WoodElf]
+Some noise. The forest is louder.
+
+[Witness:Heard:Told:Disapprove:Race:WoodElf]
+I was told what you did. Not good.
+
+[Witness:Heard:Alone:Disapprove:Race:WoodElf]
+Only you were in there. Not good.
+
+[Witness:Heard:Told:Scared:Race:WoodElf]
+I was told what you did. I'll keep my distance.
+
+[Witness:Heard:Alone:Scared:Race:WoodElf]
+Only you were in there. I'll keep my distance.
+
+[Witness:Heard:Told:Shrug:Race:WoodElf]
+I was told. Not my business.
+
+[Witness:Heard:Alone:Shrug:Race:WoodElf]
+Only you were in there. Not my business.
+
+[Witness:Fear:Heard:Race:WoodElf]
+Not now. I'm too jumpy.
+
+[Witness:Shrug:Race:WoodElf]
+I saw. Not my business.
+
+[Witness:Heard:Curious:Race:Imperial]
+A disturbance. Most irregular. What was it?
+
+[Witness:Heard:Worried:Race:Imperial]
+I heard trouble. The law should hear of it.
+
+[Witness:Heard:Scared:Race:Imperial]
+That disturbance unsettled me.
+
+[Witness:Heard:Suspicious:Race:Imperial]
+You came from where the disturbance was. Did you witness it?
+
+[Witness:Heard:Shrug:Race:Imperial]
+A disturbance. Not my jurisdiction.
+
+[Witness:Heard:Told:Disapprove:Race:Imperial]
+I was told what you did. Most irregular.
+
+[Witness:Heard:Alone:Disapprove:Race:Imperial]
+Only you were in there. Most irregular.
+
+[Witness:Heard:Told:Scared:Race:Imperial]
+I was told what you did. I'll keep my distance.
+
+[Witness:Heard:Alone:Scared:Race:Imperial]
+Only you were in there. I'll keep my distance.
+
+[Witness:Heard:Told:Shrug:Race:Imperial]
+I was told. Not my concern.
+
+[Witness:Heard:Alone:Shrug:Race:Imperial]
+Only you were in there. Not my concern.
+
+[Witness:Fear:Heard:Race:Imperial]
+Not now. I'm unsettled.
+
+[Witness:Shrug:Race:Imperial]
+I saw. Not my concern.
+
+[Witness:Heard:Curious:Race:FlameAtronach]
+A commotion crackled through the walls. What was it?
+
+[Witness:Heard:Worried:Race:FlameAtronach]
+I heard trouble. It stirs my flame.
+
+[Witness:Heard:Scared:Race:FlameAtronach]
+That noise made me flicker.
+
+[Witness:Heard:Suspicious:Race:FlameAtronach]
+You came from where the noise was. I feel it on you.
+
+[Witness:Heard:Shrug:Race:FlameAtronach]
+Some noise. It does not warm me.
+
+[Witness:Heard:Told:Disapprove:Race:FlameAtronach]
+I was told what you did. It burns me.
+
+[Witness:Heard:Alone:Disapprove:Race:FlameAtronach]
+Only you were in there. It burns me.
+
+[Witness:Fear:Heard:Race:FlameAtronach]
+Not now. My flame is low.
+
+[Witness:Shrug:Race:FlameAtronach]
+I saw. It does not warm me.
+
+[Witness:Heard:Curious:Race:FrostAtronach]
+A commotion. It cracked the quiet. What was it?
+
+[Witness:Heard:Worried:Race:FrostAtronach]
+I heard trouble. It chills me.
+
+[Witness:Heard:Scared:Race:FrostAtronach]
+That noise froze me.
+
+[Witness:Heard:Suspicious:Race:FrostAtronach]
+You came from where the noise was. Cold, that.
+
+[Witness:Heard:Shrug:Race:FrostAtronach]
+Some noise. It does not move me.
+
+[Witness:Heard:Told:Disapprove:Race:FrostAtronach]
+I was told what you did. It chills me.
+
+[Witness:Heard:Alone:Disapprove:Race:FrostAtronach]
+Only you were in there. It chills me.
+
+[Witness:Fear:Heard:Race:FrostAtronach]
+Not now. I am frozen.
+
+[Witness:Shrug:Race:FrostAtronach]
+I saw. It does not move me.
+
+[Witness:Heard:Curious:Race:StormAtronach]
+A commotion rumbled through. What was it?
+
+[Witness:Heard:Worried:Race:StormAtronach]
+I heard trouble. The air hums with it.
+
+[Witness:Heard:Scared:Race:StormAtronach]
+That noise struck me like thunder.
+
+[Witness:Heard:Suspicious:Race:StormAtronach]
+You came from where the noise was. The air still crackles.
+
+[Witness:Heard:Shrug:Race:StormAtronach]
+Some noise. Thunder is louder.
+
+[Witness:Heard:Told:Disapprove:Race:StormAtronach]
+I was told what you did. It charges the air.
+
+[Witness:Heard:Alone:Disapprove:Race:StormAtronach]
+Only you were in there. The air still crackles.
+
+[Witness:Fear:Heard:Race:StormAtronach]
+Not now. The storm in me is restless.
+
+[Witness:Shrug:Race:StormAtronach]
+I saw. Thunder is louder.
+
+[Witness:Heard:Curious:Race:DaedraSeductress]
+A commotion. How delicious. What was it?
+
+[Witness:Heard:Worried:Race:DaedraSeductress]
+I heard trouble. Even I find it tiresome.
+
+[Witness:Heard:Scared:Race:DaedraSeductress]
+That noise startled me. Rare, for my kind.
+
+[Witness:Heard:Suspicious:Race:DaedraSeductress]
+You came from where the noise was, mortal. How interesting.
+
+[Witness:Heard:Shrug:Race:DaedraSeductress]
+Some mortal squabble. How dull.
+
+[Witness:Heard:Told:Disapprove:Race:DaedraSeductress]
+I was told what you did, mortal. How crude.
+
+[Witness:Heard:Alone:Disapprove:Race:DaedraSeductress]
+Only you were in there, mortal. How crude.
+
+[Witness:Fear:Heard:Race:DaedraSeductress]
+Not now, mortal.
+
+[Witness:Shrug:Race:DaedraSeductress]
+I saw. Mortal squabbles bore me.
+
+[Witness:Heard:Curious:Race:Dremora]
+A disturbance. Mortals squabbling. What was it?
+
+[Witness:Heard:Worried:Race:Dremora]
+I heard trouble. Weak things break easily.
+
+[Witness:Heard:Scared:Race:Dremora]
+That noise startled me. It will not happen twice.
+
+[Witness:Heard:Suspicious:Race:Dremora]
+You came from where the noise was, mortal.
+
+[Witness:Heard:Shrug:Race:Dremora]
+Mortal noise. Beneath me.
+
+[Witness:Heard:Told:Disapprove:Race:Dremora]
+I was told what you did, mortal. Clumsy.
+
+[Witness:Heard:Alone:Disapprove:Race:Dremora]
+Only you were in there, mortal. Clumsy.
+
+[Witness:Fear:Heard:Race:Dremora]
+Not now, mortal.
+
+[Witness:Shrug:Race:Dremora]
+I saw. Mortal noise. Beneath me.
+
+[Witness:Heard:Curious:Race:Spriggan]
+A commotion. The leaves trembled. What was it?
+
+[Witness:Heard:Worried:Race:Spriggan]
+I heard trouble. The roots are uneasy.
+
+[Witness:Heard:Scared:Race:Spriggan]
+That noise made my branches shiver.
+
+[Witness:Heard:Suspicious:Race:Spriggan]
+You came from where the noise was. The leaves whisper of it.
+
+[Witness:Heard:Shrug:Race:Spriggan]
+Some noise. The forest has seen worse.
+
+[Witness:Heard:Told:Disapprove:Race:Spriggan]
+I was told what you did. The roots remember.
+
+[Witness:Heard:Alone:Disapprove:Race:Spriggan]
+Only you were in there. The roots remember.
+
+[Witness:Fear:Heard:Race:Spriggan]
+Not now. The leaves are trembling.
+
+[Witness:Shrug:Race:Spriggan]
+I saw. The forest has seen worse.
+
+[Witness:Heard:Curious:Race:Centaur]
+I heard a commotion. What was it?
+
+[Witness:Heard:Worried:Race:Centaur]
+I heard trouble. My hooves are restless.
+
+[Witness:Heard:Scared:Race:Centaur]
+That noise spooked me.
+
+[Witness:Heard:Suspicious:Race:Centaur]
+You came from where the noise was. Hmm.
+
+[Witness:Heard:Shrug:Race:Centaur]
+Some noise. Not my herd's business.
+
+[Witness:Heard:Told:Disapprove:Race:Centaur]
+I was told what you did. Shameful.
+
+[Witness:Heard:Alone:Disapprove:Race:Centaur]
+Only you were in there. Shameful.
+
+[Witness:Fear:Heard:Race:Centaur]
+Not now. I'm spooked.
+
+[Witness:Shrug:Race:Centaur]
+I saw. Not my herd's business.
+
+[Witness:Heard:Curious:Race:Giant]
+Loud noise. What was it?
+
+[Witness:Heard:Worried:Race:Giant]
+Heard bad noise. Not good.
+
+[Witness:Heard:Scared:Race:Giant]
+Noise scared me. Big noise.
+
+[Witness:Heard:Suspicious:Race:Giant]
+You came from noise place. Hmm.
+
+[Witness:Heard:Shrug:Race:Giant]
+Noise. Not care.
+
+[Witness:Heard:Told:Disapprove:Race:Giant]
+They told me what you did. Bad.
+
+[Witness:Heard:Alone:Disapprove:Race:Giant]
+Only you in there. Bad.
+
+[Witness:Fear:Heard:Race:Giant]
+No talk now.
+
+[Witness:Shrug:Race:Giant]
+Saw. Not care.
+
+[Witness:Heard:Curious:Race:Ghost]
+A commotion echoed through. What was it?
+
+[Witness:Heard:Worried:Race:Ghost]
+I heard trouble. It stirs old memories.
+
+[Witness:Heard:Scared:Race:Ghost]
+That noise chilled even me.
+
+[Witness:Heard:Suspicious:Race:Ghost]
+You came from where the noise was. I felt it.
+
+[Witness:Heard:Shrug:Race:Ghost]
+Some noise. The living are always loud.
+
+[Witness:Heard:Told:Disapprove:Race:Ghost]
+I was told what you did. It disturbs my rest.
+
+[Witness:Heard:Alone:Disapprove:Race:Ghost]
+Only you were in there. It disturbs my rest.
+
+[Witness:Fear:Heard:Race:Ghost]
+Not now. Leave me to the quiet.
+
+[Witness:Shrug:Race:Ghost]
+I saw. The living are always loud.
+
+[Witness:Heard:Curious:Race:Goblin]
+Loud noise! What was it?
+
+[Witness:Heard:Worried:Race:Goblin]
+Bad noise. Not good.
+
+[Witness:Heard:Scared:Race:Goblin]
+Noise scary! Me hide.
+
+[Witness:Heard:Suspicious:Race:Goblin]
+You come from noise place. Hmm!
+
+[Witness:Heard:Shrug:Race:Goblin]
+Noise. Who cares.
+
+[Witness:Heard:Told:Disapprove:Race:Goblin]
+They told me what you did. Bad.
+
+[Witness:Heard:Alone:Disapprove:Race:Goblin]
+Only you in there. Bad.
+
+[Witness:Fear:Heard:Race:Goblin]
+No talk! Go away noise!
+
+[Witness:Shrug:Race:Goblin]
+Saw. Who cares.
+
+[Witness:Heard:Curious:Race:Harpy]
+A shriek of a commotion. What was it?
+
+[Witness:Heard:Worried:Race:Harpy]
+I heard trouble. My feathers bristle.
+
+[Witness:Heard:Scared:Race:Harpy]
+That noise ruffled every feather.
+
+[Witness:Heard:Suspicious:Race:Harpy]
+You came from where the noise was. I watch.
+
+[Witness:Heard:Shrug:Race:Harpy]
+Some noise. Not my nest.
+
+[Witness:Heard:Told:Disapprove:Race:Harpy]
+I was told what you did. Shameful.
+
+[Witness:Heard:Alone:Disapprove:Race:Harpy]
+Only you were in there. Shameful.
+
+[Witness:Fear:Heard:Race:Harpy]
+Not now. My feathers are bristling.
+
+[Witness:Shrug:Race:Harpy]
+I saw. Not my nest.
+
+[Witness:Heard:Curious:Race:Nymph]
+A commotion rippled through. What was it?
+
+[Witness:Heard:Worried:Race:Nymph]
+I heard trouble. It muddied my calm.
+
+[Witness:Heard:Scared:Race:Nymph]
+That noise frightened me like a storm on still water.
+
+[Witness:Heard:Suspicious:Race:Nymph]
+You came from where the noise was. The ripples follow you.
+
+[Witness:Heard:Shrug:Race:Nymph]
+Some noise. It will settle.
+
+[Witness:Heard:Told:Disapprove:Race:Nymph]
+I was told what you did. It muddies everything.
+
+[Witness:Heard:Alone:Disapprove:Race:Nymph]
+Only you were in there. It muddies everything.
+
+[Witness:Fear:Heard:Race:Nymph]
+Not now. My waters are troubled.
+
+[Witness:Shrug:Race:Nymph]
+I saw. It will settle.
+
+[Witness:Heard:Curious:Race:Lamia]
+A commotion. My scales tingled. What was it?
+
+[Witness:Heard:Worried:Race:Lamia]
+I heard trouble. It unsettles me.
+
+[Witness:Heard:Scared:Race:Lamia]
+That noise made me coil tight.
+
+[Witness:Heard:Suspicious:Race:Lamia]
+You came from where the noise was, warm-blood.
+
+[Witness:Heard:Shrug:Race:Lamia]
+Some noise. Warm-bloods are always noisy.
+
+[Witness:Heard:Told:Disapprove:Race:Lamia]
+I was told what you did, warm-blood. Crude.
+
+[Witness:Heard:Alone:Disapprove:Race:Lamia]
+Only you were in there, warm-blood. Crude.
+
+[Witness:Fear:Heard:Race:Lamia]
+Not now. I am coiled tight.
+
+[Witness:Shrug:Race:Lamia]
+I saw. Warm-bloods are always noisy.
+
+[Witness:Heard:Curious:Social:Commoners]
+Heard a ruckus. What was it?
+Some noise. Folk like me hear everything.
+
+[Witness:Heard:Worried:Social:Commoners]
+Heard trouble. It's always us common folk who pay for it.
+
+[Witness:Heard:Scared:Social:Commoners]
+That noise frightened me. I've a family to think of.
+I heard it. I'm still shaking.
+
+[Witness:Heard:Suspicious:Social:Commoners]
+You came from that way. Hear anything?
+
+[Witness:Heard:Shrug:Social:Commoners]
+Some noise. I've my own troubles.
+
+[Witness:Heard:Told:Disapprove:Social:Commoners]
+Word got round what you did. Not right.
+
+[Witness:Heard:Alone:Disapprove:Social:Commoners]
+Only you were in there. Not right.
+
+[Witness:Heard:Told:Approve:Social:Commoners]
+Word got round what you did. Good on you.
+
+[Witness:Heard:Alone:Approve:Social:Commoners]
+Only you were in there. Good on you.
+
+[Witness:Heard:Told:Shrug:Social:Commoners]
+Word got round. I've my own troubles.
+
+[Witness:Heard:Alone:Shrug:Social:Commoners]
+Only you were in there. I've my own troubles.
+
+[Witness:Fear:Heard:Social:Commoners]
+Not now. I'm too shaken.
+
+[Witness:Shrug:Social:Commoners]
+Saw it. I've my own troubles.
+
+[Witness:Heard:Curious:Social:Merchants]
+A commotion. Bad for business. What was it?
+
+[Witness:Heard:Worried:Social:Merchants]
+I heard trouble. Trouble drives customers off.
+
+[Witness:Heard:Scared:Social:Merchants]
+That noise frightened me. I'll be counting my stock twice.
+
+[Witness:Heard:Suspicious:Social:Merchants]
+You came from where the noise was. Interesting.
+
+[Witness:Heard:Shrug:Social:Merchants]
+Some noise. Customers don't care, so neither do I.
+
+[Witness:Heard:Told:Disapprove:Social:Merchants]
+I was told what you did. Bad for business.
+
+[Witness:Heard:Alone:Disapprove:Social:Merchants]
+Only you were in there. Bad for business.
+
+[Witness:Heard:Told:Approve:Social:Merchants]
+I was told what you did. Good riddance to a bad sort.
+
+[Witness:Heard:Alone:Approve:Social:Merchants]
+Only you were in there. Good riddance.
+
+[Witness:Heard:Told:Shrug:Social:Merchants]
+I was told. Business goes on.
+
+[Witness:Heard:Alone:Shrug:Social:Merchants]
+Only you were in there. Business goes on.
+
+[Witness:Fear:Heard:Social:Merchants]
+Not now. I can't think of trade.
+
+[Witness:Shrug:Social:Merchants]
+I saw. Business goes on.
+
+[Witness:Heard:Curious:Social:Scholars]
+A disturbance. I'd like to know its cause.
+
+[Witness:Heard:Worried:Social:Scholars]
+I heard trouble. It broke my concentration.
+
+[Witness:Heard:Scared:Social:Scholars]
+That noise frightened me. I can't read a word.
+
+[Witness:Heard:Suspicious:Social:Scholars]
+You came from where the noise was. Curious.
+
+[Witness:Heard:Shrug:Social:Scholars]
+Some noise. Back to my thoughts.
+
+[Witness:Heard:Told:Disapprove:Social:Scholars]
+I was told what you did. Regrettable.
+
+[Witness:Heard:Alone:Disapprove:Social:Scholars]
+Only you were in there. Regrettable.
+
+[Witness:Heard:Told:Approve:Social:Scholars]
+I was told what you did. Justified, perhaps.
+
+[Witness:Heard:Alone:Approve:Social:Scholars]
+Only you were in there. Justified, perhaps.
+
+[Witness:Heard:Told:Shrug:Social:Scholars]
+I was told. Back to my thoughts.
+
+[Witness:Heard:Alone:Shrug:Social:Scholars]
+Only you were in there. Back to my thoughts.
+
+[Witness:Fear:Heard:Social:Scholars]
+Not now. I can't concentrate.
+
+[Witness:Shrug:Social:Scholars]
+I saw. Back to my thoughts.
+
+[Witness:Heard:Curious:Social:Nobility]
+A disturbance. Who dares?
+
+[Witness:Heard:Worried:Social:Nobility]
+A disturbance. Most unseemly.
+
+[Witness:Heard:Scared:Social:Nobility]
+That disturbance has me quite unsettled.
+
+[Witness:Heard:Suspicious:Social:Nobility]
+You came from where the disturbance was. Explain yourself.
+
+[Witness:Heard:Shrug:Social:Nobility]
+A squabble. Beneath my station.
+
+[Witness:Heard:Told:Disapprove:Social:Nobility]
+I was told what you did. Unseemly.
+
+[Witness:Heard:Alone:Disapprove:Social:Nobility]
+Only you were in there. Unseemly.
+
+[Witness:Heard:Told:Approve:Social:Nobility]
+I was told what you did. Well handled.
+
+[Witness:Heard:Alone:Approve:Social:Nobility]
+Only you were in there. Well handled.
+
+[Witness:Heard:Told:Shrug:Social:Nobility]
+I was told. Beneath my station.
+
+[Witness:Heard:Alone:Shrug:Social:Nobility]
+Only you were in there. Beneath my station.
+
+[Witness:Fear:Heard:Social:Nobility]
+I'll not speak now.
+
+[Witness:Shrug:Social:Nobility]
+I saw. Beneath my station.
+
+[Witness:Heard:Curious:Social:Underworld]
+Heard a ruckus. Anything worth knowing?
+
+[Witness:Heard:Worried:Social:Underworld]
+Heard trouble. Means guards.
+
+[Witness:Heard:Scared:Social:Underworld]
+That noise has me jumpy. Guards will come.
+
+[Witness:Heard:Suspicious:Social:Underworld]
+You came from where the ruckus was. Interesting.
+
+[Witness:Heard:Shrug:Social:Underworld]
+Some noise. Not my concern.
+
+[Witness:Heard:Told:Disapprove:Social:Underworld]
+Word is what you did. Sloppy.
+
+[Witness:Heard:Alone:Disapprove:Social:Underworld]
+Only you were in there. Sloppy.
+
+[Witness:Heard:Told:Approve:Social:Underworld]
+Word is what you did. Nice.
+
+[Witness:Heard:Alone:Approve:Social:Underworld]
+Only you were in there. Nice.
+
+[Witness:Heard:Told:Shrug:Social:Underworld]
+Word is what you did. Not my concern.
+
+[Witness:Heard:Alone:Shrug:Social:Underworld]
+Only you were in there. Not my concern.
+
+[Witness:Fear:Heard:Social:Underworld]
+Not now. Too many eyes.
+
+[Witness:Shrug:Social:Underworld]
+Saw it. Not my concern.
+
+[Witness:Heard:Curious:FightersGuild]
+Heard a fight. Was it any good?
+
+[Witness:Heard:Worried:FightersGuild]
+Heard a scuffle. Someone untrained, by the sound.
+
+[Witness:Heard:Shrug:FightersGuild]
+A scuffle. I see worse at practice.
+
+[Witness:Heard:Told:Disapprove:FightersGuild]
+I was told what you did. No discipline.
+
+[Witness:Heard:Alone:Disapprove:FightersGuild]
+Only you were in there. No discipline.
+
+[Witness:Heard:Told:Approve:FightersGuild]
+I was told what you did. Good form.
+
+[Witness:Heard:Alone:Approve:FightersGuild]
+Only you were in there. Good form.
+
+[Witness:Fear:Heard:FightersGuild]
+Not now.
+
+[Witness:Shrug:FightersGuild]
+Saw it. I see worse at practice.
+
+[Witness:Heard:Curious:MagesGuild]
+A disturbance. Was there magic in it?
+
+[Witness:Heard:Worried:MagesGuild]
+I heard trouble. It disrupted my studies.
+
+[Witness:Heard:Shrug:MagesGuild]
+Some noise. My studies matter more.
+
+[Witness:Heard:Told:Disapprove:MagesGuild]
+I was told what you did. Ill-considered.
+
+[Witness:Heard:Alone:Disapprove:MagesGuild]
+Only you were in there. Ill-considered.
+
+[Witness:Heard:Told:Approve:MagesGuild]
+I was told what you did. Efficient.
+
+[Witness:Heard:Alone:Approve:MagesGuild]
+Only you were in there. Efficient.
+
+[Witness:Fear:Heard:MagesGuild]
+Not now. My mind is elsewhere.
+
+[Witness:Shrug:MagesGuild]
+I saw. My studies matter more.
+
+[Witness:Heard:Curious:HolyOrder]
+A disturbance. The gods hear all. What was it?
+
+[Witness:Heard:Worried:HolyOrder]
+I heard trouble. I'll pray for whoever was hurt.
+
+[Witness:Heard:Shrug:HolyOrder]
+Some noise. The gods will sort it.
+
+[Witness:Heard:Told:Disapprove:HolyOrder]
+I was told what you did. The gods saw.
+
+[Witness:Heard:Alone:Disapprove:HolyOrder]
+Only you were in there. The gods saw.
+
+[Witness:Heard:Told:Approve:HolyOrder]
+I was told what you did. Justice, perhaps.
+
+[Witness:Heard:Alone:Approve:HolyOrder]
+Only you were in there. Justice, perhaps.
+
+[Witness:Fear:Heard:HolyOrder]
+Not now. I must pray.
+
+[Witness:Shrug:HolyOrder]
+I saw. The gods will sort it.
+
+[Witness:Heard:Curious:Temple]
+A disturbance near holy ground. What was it?
+
+[Witness:Heard:Worried:Temple]
+I heard trouble. I'll pray for whoever was hurt.
+
+[Witness:Heard:Shrug:Temple]
+Some noise. The gods will see to it.
+
+[Witness:Heard:Told:Disapprove:Temple]
+I was told what you did. Pray for forgiveness.
+
+[Witness:Heard:Alone:Disapprove:Temple]
+Only you were in there. Pray for forgiveness.
+
+[Witness:Heard:Told:Approve:Temple]
+I was told what you did. The gods may forgive it.
+
+[Witness:Heard:Alone:Approve:Temple]
+Only you were in there. The gods may forgive it.
+
+[Witness:Fear:Heard:Temple]
+Not now. I must pray.
+
+[Witness:Shrug:Temple]
+I saw. The gods will see to it.
+
+[Witness:Heard:Curious:KnightlyOrder]
+A disturbance. Does someone need protecting?
+
+[Witness:Heard:Worried:KnightlyOrder]
+I heard trouble. My oath stirs.
+
+[Witness:Heard:Shrug:KnightlyOrder]
+A squabble. Not worth my sword.
+
+[Witness:Heard:Told:Disapprove:KnightlyOrder]
+I was told what you did. Dishonourable.
+
+[Witness:Heard:Alone:Disapprove:KnightlyOrder]
+Only you were in there. Dishonourable.
+
+[Witness:Heard:Told:Approve:KnightlyOrder]
+I was told what you did. Honourably done.
+
+[Witness:Heard:Alone:Approve:KnightlyOrder]
+Only you were in there. Honourably done.
+
+[Witness:Fear:Heard:KnightlyOrder]
+Not now. I must think.
+
+[Witness:Shrug:KnightlyOrder]
+I saw. Not worth my sword.
+
+[Witness:Heard:Curious:DarkBrotherHood]
+A noise. Amateurs, by the sound.
+
+[Witness:Heard:Worried:DarkBrotherHood]
+Heard trouble. Messy.
+
+[Witness:Heard:Shrug:DarkBrotherHood]
+Some noise. Amateurs.
+
+[Witness:Heard:Told:Disapprove:DarkBrotherHood]
+I was told what you did. Messy.
+
+[Witness:Heard:Alone:Disapprove:DarkBrotherHood]
+Only you were in there. Messy.
+
+[Witness:Heard:Told:Approve:DarkBrotherHood]
+I was told what you did. Not bad.
+
+[Witness:Heard:Alone:Approve:DarkBrotherHood]
+Only you were in there. Not bad.
+
+[Witness:Fear:Heard:DarkBrotherHood]
+Not now.
+
+[Witness:Shrug:DarkBrotherHood]
+I saw. Amateurs.
+
+[Witness:Heard:Curious:Necromancers]
+A disturbance. Did anyone die?
+
+[Witness:Heard:Worried:Necromancers]
+I heard trouble. Pity if it was wasted.
+
+[Witness:Heard:Shrug:Necromancers]
+Some noise. Nobody died, did they? Then who cares.
+
+[Witness:Heard:Told:Disapprove:Necromancers]
+I was told what you did. Crude.
+
+[Witness:Heard:Alone:Disapprove:Necromancers]
+Only you were in there. Crude.
+
+[Witness:Heard:Told:Approve:Necromancers]
+I was told what you did. Interesting.
+
+[Witness:Heard:Alone:Approve:Necromancers]
+Only you were in there. Interesting.
+
+[Witness:Fear:Heard:Necromancers]
+Not now.
+
+[Witness:Shrug:Necromancers]
+I saw. Nobody died. Who cares.
+
+[Witness:Heard:Curious:Bards]
+A commotion! There's a song in that. What was it?
+
+[Witness:Heard:Worried:Bards]
+I heard trouble. Not the kind I'd sing about.
+
+[Witness:Heard:Shrug:Bards]
+Some noise. I've heard worse at a tavern.
+
+[Witness:Heard:Told:Disapprove:Bards]
+I was told what you did. Not the stuff of ballads.
+
+[Witness:Heard:Alone:Disapprove:Bards]
+Only you were in there. Not the stuff of ballads.
+
+[Witness:Heard:Told:Approve:Bards]
+I was told what you did. That's worth a verse.
+
+[Witness:Heard:Alone:Approve:Bards]
+Only you were in there. Worth a verse.
+
+[Witness:Fear:Heard:Bards]
+Not now. I've lost my voice.
+
+[Witness:Shrug:Bards]
+I saw. I've seen worse at a tavern.
+
+[Witness:Heard:Curious:Witches]
+A commotion. The bones rattled. What was it?
+
+[Witness:Heard:Worried:Witches]
+I heard trouble. The coven will hear of it.
+
+[Witness:Heard:Shrug:Witches]
+Some noise. Mortal squabbles.
+
+[Witness:Heard:Told:Disapprove:Witches]
+I was told what you did, sweetling. Foolish.
+
+[Witness:Heard:Alone:Disapprove:Witches]
+Only you were in there, sweetling. Foolish.
+
+[Witness:Heard:Told:Approve:Witches]
+I was told what you did. Wicked. I like it.
+
+[Witness:Heard:Alone:Approve:Witches]
+Only you were in there. Wicked. I like it.
+
+[Witness:Fear:Heard:Witches]
+Not now, sweetling.
+
+[Witness:Shrug:Witches]
+I saw. Mortal squabbles.
+
+[Witness:Heard:Worried:Akatosh]
+I heard trouble. Akatosh sees all in time.
+
+[Witness:Heard:Scared:Akatosh]
+That noise frightened me. Akatosh, guard me.
+
+[Witness:Heard:Told:Disapprove:Akatosh]
+I was told what you did. Akatosh will judge it.
+
+[Witness:Heard:Alone:Disapprove:Akatosh]
+Only you were in there. Akatosh will judge it.
+
+[Witness:Fear:Heard:Akatosh]
+Not now. Akatosh, give me strength.
+
+[Witness:Shrug:Akatosh]
+I saw. Time will judge it.
+
+[Witness:Heard:Worried:Arkay]
+I heard trouble. Arkay, let no one have died.
+
+[Witness:Heard:Scared:Arkay]
+That noise frightened me. Arkay, protect me.
+
+[Witness:Heard:Told:Disapprove:Arkay]
+I was told what you did. Arkay frowns on it.
+
+[Witness:Heard:Alone:Disapprove:Arkay]
+Only you were in there. Arkay frowns on it.
+
+[Witness:Fear:Heard:Arkay]
+Not now. Arkay, give me peace.
+
+[Witness:Shrug:Arkay]
+I saw. Arkay will see to it.
+
+[Witness:Heard:Worried:Dibella]
+I heard trouble. Such ugliness.
+
+[Witness:Heard:Scared:Dibella]
+That noise frightened me. Dibella, comfort me.
+
+[Witness:Heard:Told:Disapprove:Dibella]
+I was told what you did. Ugly, ugly.
+
+[Witness:Heard:Alone:Disapprove:Dibella]
+Only you were in there. Ugly, ugly.
+
+[Witness:Fear:Heard:Dibella]
+Not now. Dibella, calm me.
+
+[Witness:Shrug:Dibella]
+I saw. Ugly, but not my concern.
+
+[Witness:Heard:Worried:Julianos]
+I heard trouble. Julianos would want it reported.
+
+[Witness:Heard:Scared:Julianos]
+That noise frightened me. Julianos, steady me.
+
+[Witness:Heard:Told:Disapprove:Julianos]
+I was told what you did. Julianos would judge it unjust.
+
+[Witness:Heard:Alone:Disapprove:Julianos]
+Only you were in there. Julianos would judge it.
+
+[Witness:Fear:Heard:Julianos]
+Not now. Julianos, steady me.
+
+[Witness:Shrug:Julianos]
+I saw. Let the law see to it.
+
+[Witness:Heard:Worried:Kynareth]
+I heard trouble. Even the wind stilled.
+
+[Witness:Heard:Scared:Kynareth]
+That noise frightened me. Kynareth, shelter me.
+
+[Witness:Heard:Told:Disapprove:Kynareth]
+I was told what you did. Kynareth's winds carry such news.
+
+[Witness:Heard:Alone:Disapprove:Kynareth]
+Only you were in there. The winds will carry it.
+
+[Witness:Fear:Heard:Kynareth]
+Not now. Kynareth, shelter me.
+
+[Witness:Shrug:Kynareth]
+I saw. Let the wind carry it off.
+
+[Witness:Heard:Worried:Mara]
+I heard trouble. Mara, comfort whoever was hurt.
+
+[Witness:Heard:Scared:Mara]
+That noise frightened me. Mara, hold me.
+
+[Witness:Heard:Told:Disapprove:Mara]
+I was told what you did. Mara weeps for it.
+
+[Witness:Heard:Alone:Disapprove:Mara]
+Only you were in there. Mara weeps for it.
+
+[Witness:Fear:Heard:Mara]
+Not now. Mara, comfort me.
+
+[Witness:Shrug:Mara]
+I saw. Mara will comfort them.
+
+[Witness:Heard:Worried:Stendarr]
+I heard trouble. Stendarr, show mercy.
+
+[Witness:Heard:Scared:Stendarr]
+That noise frightened me. Stendarr, protect me.
+
+[Witness:Heard:Told:Disapprove:Stendarr]
+I was told what you did. Stendarr would not approve.
+
+[Witness:Heard:Alone:Disapprove:Stendarr]
+Only you were in there. Stendarr would not approve.
+
+[Witness:Fear:Heard:Stendarr]
+Not now. Stendarr, protect me.
+
+[Witness:Shrug:Stendarr]
+I saw. Stendarr will see to it.
+
+[Witness:Heard:Worried:Zenithar]
+I heard trouble. Bad for honest trade.
+
+[Witness:Heard:Scared:Zenithar]
+That noise frightened me. Zenithar, keep me.
+
+[Witness:Heard:Told:Disapprove:Zenithar]
+I was told what you did. Zenithar frowns on it.
+
+[Witness:Heard:Alone:Disapprove:Zenithar]
+Only you were in there. Zenithar frowns on it.
+
+[Witness:Fear:Heard:Zenithar]
+Not now. Zenithar, keep me.
+
+[Witness:Shrug:Zenithar]
+I saw. Not my trade.
+
+[Witness:Heard:Curious:RedLantern]
+A commotion. In my line, you hear plenty. What was it?
+
+[Witness:Heard:Worried:RedLantern]
+I heard trouble. It's always worse for folk like me.
+
+[Witness:Heard:Scared:RedLantern]
+That noise frightened me. Folk in my line get hurt.
+
+[Witness:Heard:Suspicious:RedLantern]
+You came from where the noise was, love. Hear anything?
+
+[Witness:Heard:Shrug:RedLantern]
+Some noise. I've heard worse through these walls.
+
+[Witness:Heard:Told:Disapprove:RedLantern]
+I was told what you did. Not nice, love.
+
+[Witness:Heard:Alone:Disapprove:RedLantern]
+Only you were in there, love. Not nice.
+
+[Witness:Heard:Told:Shrug:RedLantern]
+I was told. I've heard worse.
+
+[Witness:Heard:Alone:Shrug:RedLantern]
+Only you were in there. I've heard worse.
+
+[Witness:Fear:Heard:RedLantern]
+Not now, love. I'm shaken.
+
+[Witness:Shrug:RedLantern]
+I saw. I've seen worse.
+
+[Witness:Heard:Curious:Sly]
+Heard a ruckus. Anything worth knowing?
+
+[Witness:Heard:Worried:Sly]
+Heard trouble. Brings the guard.
+
+[Witness:Heard:Scared:Sly]
+That noise has me jumpy.
+
+[Witness:Heard:Suspicious:Sly]
+You came from where the noise was. Interesting.
+
+[Witness:Heard:Shrug:Sly]
+Some noise. Not my business.
+
+[Witness:Heard:Told:Disapprove:Sly]
+Word is what you did. Careless.
+
+[Witness:Heard:Alone:Disapprove:Sly]
+Only you were in there. Careless.
+
+[Witness:Heard:Told:Shrug:Sly]
+Word is what you did. Not my business.
+
+[Witness:Heard:Alone:Shrug:Sly]
+Only you were in there. Not my business.
+
+[Witness:Fear:Heard:Sly]
+Not now. Too many eyes.
+
+[Witness:Shrug:Sly]
+I saw. Not my business.
+
+[Witness:Heard:Curious:Noble]
+A disturbance. Who is responsible?
+
+[Witness:Heard:Worried:Noble]
+A disturbance. Most unseemly.
+
+[Witness:Heard:Scared:Noble]
+That disturbance unsettled me.
+
+[Witness:Heard:Suspicious:Noble]
+You came from where the disturbance was. Explain.
+
+[Witness:Heard:Shrug:Noble]
+A squabble. Beneath my notice.
+
+[Witness:Heard:Told:Disapprove:Noble]
+I was told what you did. Unseemly.
+
+[Witness:Heard:Alone:Disapprove:Noble]
+Only you were in there. Unseemly.
+
+[Witness:Heard:Told:Shrug:Noble]
+I was told. Beneath my notice.
+
+[Witness:Heard:Alone:Shrug:Noble]
+Only you were in there. Beneath my notice.
+
+[Witness:Fear:Heard:Noble]
+I'll not speak now.
+
+[Witness:Shrug:Noble]
+I saw. Beneath my notice.
+
+[Witness:Heard:Curious:Age:Young]
+Did you hear that? What was it?
+
+[Witness:Heard:Worried:Age:Young]
+I heard trouble. I hope nobody's hurt.
+
+[Witness:Heard:Scared:Age:Young]
+That noise scared me silly.
+
+[Witness:Heard:Suspicious:Age:Young]
+You came from that way. Did you hear it?
+
+[Witness:Heard:Shrug:Age:Young]
+Some noise. Whatever.
+
+[Witness:Heard:Told:Disapprove:Age:Young]
+They told me what you did. Not cool.
+
+[Witness:Heard:Alone:Disapprove:Age:Young]
+Only you were in there. Not cool.
+
+[Witness:Heard:Told:Concerned:Age:Young]
+They told me there was trouble. You all right?
+
+[Witness:Heard:Alone:Concerned:Age:Young]
+Only you were in there. You all right?
+
+[Witness:Fear:Heard:Age:Young]
+Not now. I'm too scared.
+
+[Witness:Shrug:Age:Young]
+Saw it. Whatever.
+
+[Witness:Heard:Curious:Age:Mature]
+A commotion. I've heard a few. What was this one?
+
+[Witness:Heard:Worried:Age:Mature]
+I heard trouble. I've seen how these things end.
+
+[Witness:Heard:Scared:Age:Mature]
+That noise unsettled me. I'm not as steady as I was.
+
+[Witness:Heard:Suspicious:Age:Mature]
+You came from that way. Hear anything?
+
+[Witness:Heard:Shrug:Age:Mature]
+Some noise. I've heard it all before.
+
+[Witness:Heard:Told:Disapprove:Age:Mature]
+I was told what you did. I expected better.
+
+[Witness:Heard:Alone:Disapprove:Age:Mature]
+Only you were in there. I expected better.
+
+[Witness:Heard:Told:Concerned:Age:Mature]
+I was told there was trouble. Are you well?
+
+[Witness:Heard:Alone:Concerned:Age:Mature]
+Only you were in there. Are you well?
+
+[Witness:Fear:Heard:Age:Mature]
+Not now. I need to sit a moment.
+
+[Witness:Shrug:Age:Mature]
+I saw. I've seen it all before.
+
+[Witness:Heard:Curious:Age:Elderly]
+Was that a commotion? My ears aren't what they were.
+
+[Witness:Heard:Worried:Age:Elderly]
+I heard something. At my age, everything worries me.
+
+[Witness:Heard:Scared:Age:Elderly]
+That noise frightened me. My old heart.
+
+[Witness:Heard:Suspicious:Age:Elderly]
+You came from that way. What was that noise, dear?
+
+[Witness:Heard:Shrug:Age:Elderly]
+Some noise. I've heard worse in my years.
+
+[Witness:Heard:Told:Disapprove:Age:Elderly]
+They told me what you did. In my day, folk knew better.
+
+[Witness:Heard:Alone:Disapprove:Age:Elderly]
+Only you were in there. In my day, folk knew better.
+
+[Witness:Heard:Told:Concerned:Age:Elderly]
+They told me there was trouble. Are you hurt, dear?
+
+[Witness:Heard:Alone:Concerned:Age:Elderly]
+Only you were in there. Are you hurt, dear?
+
+[Witness:Fear:Heard:Age:Elderly]
+Not now, dear. My old heart.
+
+[Witness:Shrug:Age:Elderly]
+I saw. I've seen worse in my years.
+
+[Witness:Heard:Curious:Gender:Male]
+Heard a commotion. What was it?
+
+[Witness:Heard:Worried:Gender:Male]
+Heard trouble. Doesn't sit right with me.
+
+[Witness:Heard:Scared:Gender:Male]
+That noise shook me. I'll admit it.
+
+[Witness:Heard:Suspicious:Gender:Male]
+You came from that way. Hear anything?
+
+[Witness:Heard:Shrug:Gender:Male]
+Some noise. Not my business.
+
+[Witness:Heard:Told:Disapprove:Gender:Male]
+I was told what you did. Not right.
+
+[Witness:Heard:Alone:Disapprove:Gender:Male]
+Only you were in there. Not right.
+
+[Witness:Heard:Told:Concerned:Gender:Male]
+I was told there was trouble. You hurt?
+
+[Witness:Heard:Alone:Concerned:Gender:Male]
+Only you were in there. You hurt?
+
+[Witness:Shrug:Gender:Male]
+Saw it. Not my business.
+
+[Witness:Heard:Curious:Gender:Female]
+Did you hear that commotion? What was it?
+
+[Witness:Heard:Worried:Gender:Female]
+I heard trouble. I hope everyone's all right.
+
+[Witness:Heard:Scared:Gender:Female]
+That noise frightened me.
+
+[Witness:Heard:Suspicious:Gender:Female]
+You came from that way. Did you hear it?
+
+[Witness:Heard:Shrug:Gender:Female]
+Some noise. Not my concern.
+
+[Witness:Heard:Told:Disapprove:Gender:Female]
+I was told what you did. Not right.
+
+[Witness:Heard:Alone:Disapprove:Gender:Female]
+Only you were in there. Not right.
+
+[Witness:Heard:Told:Concerned:Gender:Female]
+I was told there was trouble. Are you hurt?
+
+[Witness:Heard:Alone:Concerned:Gender:Female]
+Only you were in there. Are you hurt?
+
+[Witness:Shrug:Gender:Female]
+I saw. Not my concern.
+
+[Witness:Heard:Curious:Rep:Low]
+A commotion. Trouble's never far off round here.
+
+[Witness:Heard:Worried:Rep:Low]
+I heard trouble. This town's full of it.
+
+[Witness:Heard:Scared:Rep:Low]
+That noise frightened me. And now you're here.
+
+[Witness:Heard:Suspicious:Rep:Low]
+You came from where the noise was. With your name, I wonder.
+
+[Witness:Heard:Shrug:Rep:Low]
+Some noise. Happens round here.
+
+[Witness:Heard:Told:Disapprove:Rep:Low]
+I was told what you did. Fits your name.
+
+[Witness:Heard:Alone:Disapprove:Rep:Low]
+Only you were in there. Fits your name.
+
+[Witness:Shrug:Rep:Low]
+I saw. Fits your name.
+
+[Witness:Heard:Curious:Rep:Neutral]
+A commotion. Did you hear it?
+
+[Witness:Heard:Worried:Rep:Neutral]
+I heard trouble. I hope it's over.
+
+[Witness:Heard:Scared:Rep:Neutral]
+That noise frightened me.
+
+[Witness:Heard:Suspicious:Rep:Neutral]
+You came from that way. Hear anything?
+
+[Witness:Heard:Shrug:Rep:Neutral]
+Some noise. Not my concern.
+
+[Witness:Heard:Told:Disapprove:Rep:Neutral]
+I was told what you did. Not good.
+
+[Witness:Heard:Alone:Disapprove:Rep:Neutral]
+Only you were in there. Not good.
+
+[Witness:Shrug:Rep:Neutral]
+I saw. Not my concern.
+
+[Witness:Heard:Curious:Rep:High]
+A commotion. You'd know about such things. What was it?
+
+[Witness:Heard:Worried:Rep:High]
+I heard trouble. Glad someone like you is about.
+
+[Witness:Heard:Scared:Rep:High]
+That noise frightened me. Glad you're here.
+
+[Witness:Heard:Suspicious:Rep:High]
+You came from that way. Surely you know what happened?
+
+[Witness:Heard:Shrug:Rep:High]
+Some noise. You've better things to do than worry.
+
+[Witness:Heard:Told:Disapprove:Rep:High]
+I was told what you did. Not what I'd expect of you.
+
+[Witness:Heard:Alone:Disapprove:Rep:High]
+Only you were in there. Not what I'd expect of you.
+
+[Witness:Shrug:Rep:High]
+I saw. I'll not hold it against you.
+
+[Witness:Heard:Scared:Children]
+I heard a scary noise!
+That noise scared me. I want my bed.
+I heard shouting. I don't like it.
+Something loud happened. I'm scared.
+I heard a bad noise. Is it over?
+
+[Witness:Heard:Told:Scared:Children]
+Someone told me you were mean. Are you going to be mean to me?
+They said you did a bad thing. I'm scared.
+
+[Witness:Heard:Alone:Scared:Children]
+I heard a bad noise, and you were there. I'm scared.
+You were in there when the loud noise happened. I'm scared of you.
+
+[Witness:Fear:Heard:Children]
+I'm scared. I don't want to talk.
+No. I want to go home.
+I'm too scared.
+

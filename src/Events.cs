@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using DaggerfallWorkshop.Game;
+using DaggerfallWorkshop;
 
 namespace ConversationMode
 {
@@ -31,13 +32,16 @@ namespace ConversationMode
         // v0.76.0 system 8 (witness reactions)
         public int I;      // sequence: day*1000 + n (0 on records from before 0.76: read as day*1000)
         public int Fa;     // the target NPC's own faction id (0 = none / mobile)
-        public string W;   // outside only: hashed ids of the static NPCs who saw it ("," joined, null = none)
+        public string W;   // hashed ids of the static NPCs who saw it ("," joined, null = none). v0.80.0: inside too, with a sense code
+                           // per id ("id" = saw, "id:c" heard clearly, "id:m" muffled, "id:f" faint; "-" = nobody). Inside + null = pre-0.80 record (whole building saw it).
+        public int H;      // v0.80.0: in-game hour it happened (heard-not-seen linking: the victim tells its colleagues after some hours)
     }
 
     public static class Events
     {
         public static bool Enabled = true;   // Immersive > EventStream (under the Immersive master switch)
         public const int FlagEjected = 1;
+        public const int FlagAlone = 2;   // v0.80.0: inside, nobody but the target had a clear view of the act
         static bool On { get { return Enabled && Social.Enabled; } }
 
         static List<EventRec> list = new List<EventRec>();
@@ -96,6 +100,7 @@ namespace ConversationMode
                 int sev = Mathf.Clamp(Mathf.RoundToInt(Web.Sum("EventSeverity", c, 0f, Web.NoBuiltIn, vars, null, tone, kind)), 1, 3);
                 var r = new EventRec { K = kind, N = Id(c.Npc.Key), B = BuildingKey(), T = TownTalk.TownKey() ?? "", D = today, S = sev, Tn = tone };
                 r.I = NextSeq(today);
+                try { r.H = DaggerfallUnity.Instance.WorldTime.Now.Hour; } catch { }   // v0.80.0
                 if (vars != null) { float e; if (vars.TryGetValue("EjectNow", out e) && e >= 1f) r.F |= FlagEjected; }
                 list.Add(r);
                 Trim(r, c);

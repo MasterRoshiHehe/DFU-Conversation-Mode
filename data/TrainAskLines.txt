@@ -1,0 +1,194 @@
+# TrainAskLines.txt: player rows for training (CM 0.85.0+), Player Writer 2, 2026-12-21.
+# Lead [Service:Lead:<Tone>] + [Service:Train:Lead:<Tone>] (ends ...) + [Service:Train:Skill:<Tone>] (%skill). [Train:SkillName:<Skill>] = spoken skill name, also used in NPC lines ("Your %skill has improved").
+
+[Service:Train:Lead:Polite]
+instruct me in...
+tutor me in...
+give me some instruction in...
+
+[Service:Train:Lead:Normal]
+train me in...
+teach me a bit of...
+help me get better at...
+
+[Service:Train:Lead:Blunt]
+drill me in...
+train me in...
+teach me...
+
+[Service:Train:Lead:Else:Polite]
+instruct me in something else, perhaps...
+tutor me in another skill instead, such as...
+give me some instruction in something else, perhaps...
+
+[Service:Train:Lead:Else:Normal]
+train me in something else, maybe...
+teach me something else, then, like...
+help me with something else instead, like...
+
+[Service:Train:Lead:Else:Blunt]
+teach me something else instead, like...
+drill me in something else, then, say...
+train me in something else, then, like...
+
+[Service:Train:Skill:Polite]
+%skill?
+%skill, if you would?
+
+[Service:Train:Skill:Normal]
+%skill?
+%skill, if you've the time?
+
+[Service:Train:Skill:Blunt]
+%skill.
+%skill, and make it count.
+
+[Service:Train:Accept:Polite]
+That's fair. Let's begin.
+A fair price. I'm ready when you are.
+Very well, I'd be glad to begin.
+
+[Service:Train:Accept:Normal]
+That's fair. Let's begin.
+Deal. Let's get started.
+Sounds fair. Ready when you are.
+
+[Service:Train:Accept:Blunt]
+Fine. Let's begin.
+Done. Start.
+Fine. Get on with it.
+
+[Service:Train:Intensive:Polite]
+Could we make it a full week of hard training instead?
+Might I have the longer course instead, a week of real work?
+I'd rather learn it properly, a whole week, if you'll have me.
+
+[Service:Train:Intensive:Normal]
+Can we make it a full week of hard training instead?
+What about the long course, a week of proper work?
+Let's do the full week instead, I want to really learn it.
+
+[Service:Train:Intensive:Blunt]
+Make it a week of hard training instead.
+A whole week. Work me hard.
+Forget the short lesson, give me the full week.
+
+[Service:Train:Decline:Polite]
+I'm afraid that's too rich for me.
+Perhaps another time, thank you.
+That's more than I can spare just now.
+
+[Service:Train:Decline:Normal]
+Too rich for me.
+Maybe another time.
+That's a bit steep for me.
+
+[Service:Train:Decline:Blunt]
+Too rich for me. Forget it.
+Not at that price.
+Forget it.
+
+[Train:SkillName:Medical]
+field medicine
+
+[Train:SkillName:Etiquette]
+etiquette
+
+[Train:SkillName:Streetwise]
+street sense
+
+[Train:SkillName:Jumping]
+jumping
+
+[Train:SkillName:Orcish]
+Orcish
+
+[Train:SkillName:Harpy]
+Harpy
+
+[Train:SkillName:Giantish]
+Giantish
+
+[Train:SkillName:Dragonish]
+Dragonish
+
+[Train:SkillName:Nymph]
+Nymph
+
+[Train:SkillName:Daedric]
+Daedric
+
+[Train:SkillName:Spriggan]
+Spriggan
+
+[Train:SkillName:Centaurian]
+Centaurian
+
+[Train:SkillName:Impish]
+Impish
+
+[Train:SkillName:Lockpicking]
+lockpicking
+
+[Train:SkillName:Mercantile]
+haggling
+
+[Train:SkillName:Pickpocket]
+pickpocketing
+
+[Train:SkillName:Stealth]
+stealth
+
+[Train:SkillName:Swimming]
+swimming
+
+[Train:SkillName:Climbing]
+climbing
+
+[Train:SkillName:Backstabbing]
+backstabbing
+
+[Train:SkillName:Dodging]
+dodging
+
+[Train:SkillName:Running]
+running
+
+[Train:SkillName:Destruction]
+Destruction magic
+
+[Train:SkillName:Restoration]
+Restoration magic
+
+[Train:SkillName:Illusion]
+Illusion magic
+
+[Train:SkillName:Alteration]
+Alteration magic
+
+[Train:SkillName:Thaumaturgy]
+Thaumaturgy
+
+[Train:SkillName:Mysticism]
+Mysticism
+
+[Train:SkillName:ShortBlade]
+short blade work
+
+[Train:SkillName:LongBlade]
+long blade work
+
+[Train:SkillName:HandToHand]
+hand-to-hand fighting
+
+[Train:SkillName:Axe]
+axe work
+
+[Train:SkillName:BluntWeapon]
+blunt weapon work
+
+[Train:SkillName:Archery]
+archery
+
+[Train:SkillName:CriticalStrike]
+precision striking

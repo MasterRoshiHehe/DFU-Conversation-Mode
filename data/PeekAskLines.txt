@@ -1,0 +1,994 @@
+# PeekAskLines.txt: player rows for the Peek request, Player Writer 2. v2 2026-12-21 (user 04:45: lewd, no clothing-state sections, period words: bosom/breasts, backside/tush).
+# Ask row = a Services row after [Service:Lead:<Tone>]; checked by ContextualResponses.Valid (one sentence, lower case, no opener).
+# Keys: Peek:Ask:Look:<Breasts|Butt|Crotch|Multi>:Per<N>:<Tone> > Peek:Ask:Per<N>:<Tone> > Peek:Ask:<Tone>; ":Khajiit" tried first. No Cloth:* sections on purpose (the player has not seen the Lower yet).
+# Pay step: [Peek:Pay:Lead:<Tone>] + Exact/More/Less/No rows (%gold).
+
+[Peek:Ask:Look:Breasts:Per0:Polite]
+l-let me, um, see your bosom, er, if it isn't too improper?
+perhaps, um, bare your bosom, if that's not too bold?
+allow me, er, a l-look at your bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Breasts:Per10:Polite]
+allow me, um, a look at your bosom, if it's not too improper?
+perhaps, er, bare your bosom, just briefly?
+allow me to, er, see your bosom, if you'd not mind?
+
+[Peek:Ask:Look:Breasts:Per20:Polite]
+perhaps allow me a glimpse of your bosom, if you'd not mind terribly?
+bare your bosom, if it's not too bold to ask?
+permit me, um, a brief look at your bosom?
+
+[Peek:Ask:Look:Breasts:Per30:Polite]
+allow me a brief look at your bosom?
+bare your bosom, just for a moment?
+permit me a glimpse of your bosom, if you're agreeable?
+
+[Peek:Ask:Look:Breasts:Per40:Polite]
+permit me a discreet look at your bosom?
+bare your bosom, just between the two of us?
+grant me a brief glimpse of your bosom?
+
+[Peek:Ask:Look:Breasts:Per50:Polite]
+bare your bosom for me, just for a moment?
+allow me a good long look at your bosom?
+grant me a private view of your bosom?
+
+[Peek:Ask:Look:Breasts:Per60:Polite]
+bare your bosom, and let me drink in the sight?
+favour me with a proper look at your bosom?
+allow me the pleasure of your bosom, if only for a moment?
+
+[Peek:Ask:Look:Breasts:Per70:Polite]
+bare your bosom, and allow me to admire them properly?
+honour me with a long look at your bosom?
+grant me a moment to admire your bosom, discreetly, of course?
+
+[Peek:Ask:Look:Breasts:Per80:Polite]
+bare your bosom, since I suspect they're worth every bit of the asking?
+let me admire, for one long moment, your bosom?
+grant me the pleasure of seeing your bosom, slowly?
+
+[Peek:Ask:Look:Breasts:Per90:Polite]
+bare your bosom, so I might leave here smiling?
+indulge me with a long look at your bosom, and I shall think of little else today?
+allow me to feast my eyes on your bosom?
+
+[Peek:Ask:Look:Breasts:Per100:Polite]
+bare your bosom, since I'd wager they're the loveliest sight I'll see all year?
+grant me a single look at your bosom, and I promise you'll enjoy being admired?
+bare your bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Breasts:Per0:Normal]
+l-let me, um, see those breasts, uh, is that weird?
+m-maybe, um, get those breasts out, if that's, uh, not too strange?
+let me, er, s-see those breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Breasts:Per10:Normal]
+let me, um, take a look at those breasts, if that's not too forward?
+maybe, uh, get those breasts out, if that's alright?
+let me have a, um, quick look at those breasts, if you don't mind?
+
+[Peek:Ask:Look:Breasts:Per20:Normal]
+maybe let me see those breasts, if you don't mind?
+get those breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those breasts?
+
+[Peek:Ask:Look:Breasts:Per30:Normal]
+let me have a look at those breasts, if that's alright?
+get those breasts out for me, just for a moment?
+let me take a quick look at those breasts, if you're willing?
+
+[Peek:Ask:Look:Breasts:Per40:Normal]
+let me sneak a look at those breasts?
+get those breasts out, just between us?
+let me have a peek at those breasts, only for a moment?
+
+[Peek:Ask:Look:Breasts:Per50:Normal]
+let me have a good look at those breasts?
+get those breasts out for me?
+give me a proper look at those breasts?
+
+[Peek:Ask:Look:Breasts:Per60:Normal]
+get those breasts out and let me have a proper look?
+let me get an eyeful of those breasts?
+show me those breasts, just for a moment?
+
+[Peek:Ask:Look:Breasts:Per70:Normal]
+get those breasts out, and I'll keep it our secret?
+treat me to a look at those breasts, just this once?
+humour me and get those breasts out?
+
+[Peek:Ask:Look:Breasts:Per70:Normal:Khajiit]
+get those breasts out, and the secret stays between us?
+treat this one to a look at those breasts, just this once?
+humour this one and get those breasts out?
+
+[Peek:Ask:Look:Breasts:Per80:Normal]
+get those breasts out, since I suspect I'll like what I see?
+let me admire those breasts, nice and slow?
+show me those breasts, and make my whole day?
+
+[Peek:Ask:Look:Breasts:Per90:Normal]
+get those breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those breasts?
+give me a long look at those breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Breasts:Per100:Normal]
+get those breasts out, and I promise to make it worth the blush?
+show me those breasts, since I'd wager they're the finest I'll see all year?
+get those breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Look:Breasts:Per0:Blunt]
+sh-show me, um, those breasts, if that's alright, is it?
+um, get those breasts out, if that's, uh, fine?
+show me, er, those breasts, or, uh, don't, but do?
+
+[Peek:Ask:Look:Breasts:Per10:Blunt]
+show me, uh, those breasts, if that's, you know, fine.
+get those breasts out, um, if you don't mind.
+let me, um, see those breasts, if that's alright.
+
+[Peek:Ask:Look:Breasts:Per20:Blunt]
+show me those breasts, if you don't mind.
+get those breasts out, just quickly.
+let me, uh, see those breasts, if that's fine.
+
+[Peek:Ask:Look:Breasts:Per30:Blunt]
+let me see those breasts, just for a moment.
+get those breasts out, quickly.
+give me a look at those breasts, just a short one.
+
+[Peek:Ask:Look:Breasts:Per40:Blunt]
+give me a quick look at those breasts.
+get those breasts out, just for a bit.
+let me have a peek at those breasts.
+
+[Peek:Ask:Look:Breasts:Per50:Blunt]
+get those breasts out.
+show me those breasts.
+let me get a good look at those breasts.
+
+[Peek:Ask:Look:Breasts:Per60:Blunt]
+get those breasts out, and don't be shy.
+give me an eyeful of those breasts.
+show me those breasts, just this once.
+
+[Peek:Ask:Look:Breasts:Per70:Blunt]
+get those breasts out, and don't be shy about it.
+give me a look at those breasts, since you know you want to.
+let me see those breasts, and make it worth my while.
+
+[Peek:Ask:Look:Breasts:Per80:Blunt]
+get those breasts out, since you'll enjoy it as much as I will.
+show me those breasts, and enjoy being looked at.
+let me see those breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Breasts:Per90:Blunt]
+get those breasts out, because you know you've been wanting to.
+give me a proper look at those breasts, and don't hurry.
+show me those breasts, and watch my face while you do it.
+
+[Peek:Ask:Look:Breasts:Per100:Blunt]
+get those breasts out, and don't pretend you haven't thought about it.
+show me those breasts, since you were always going to say yes.
+get those breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Look:Butt:Per0:Polite]
+l-let me, um, see your backside, er, if it isn't too improper?
+perhaps, um, turn and present your backside, if that's not too bold?
+allow me, er, a l-look at your backside, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Butt:Per10:Polite]
+allow me, um, a look at your backside, if it's not too improper?
+perhaps, er, turn and present your backside, just briefly?
+allow me to, er, see your backside, if you'd not mind?
+
+[Peek:Ask:Look:Butt:Per20:Polite]
+perhaps allow me a glimpse of your backside, if you'd not mind terribly?
+turn and present your backside, if it's not too bold to ask?
+permit me, um, a brief look at your backside?
+
+[Peek:Ask:Look:Butt:Per30:Polite]
+allow me a brief look at your backside?
+turn and present your backside, just for a moment?
+permit me a glimpse of your backside, if you're agreeable?
+
+[Peek:Ask:Look:Butt:Per40:Polite]
+permit me a discreet look at your backside?
+turn and present your backside, just between the two of us?
+grant me a brief glimpse of your backside?
+
+[Peek:Ask:Look:Butt:Per50:Polite]
+turn and present your backside for me, just for a moment?
+allow me a good long look at your backside?
+grant me a private view of your backside?
+
+[Peek:Ask:Look:Butt:Per60:Polite]
+turn and present your backside, and let me drink in the sight?
+favour me with a proper look at your backside?
+allow me the pleasure of your backside, if only for a moment?
+
+[Peek:Ask:Look:Butt:Per70:Polite]
+turn and present your backside, and allow me to admire it properly?
+honour me with a long look at your backside?
+grant me a moment to admire your backside, discreetly, of course?
+
+[Peek:Ask:Look:Butt:Per80:Polite]
+turn and present your backside, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your backside?
+grant me the pleasure of seeing your backside, slowly?
+
+[Peek:Ask:Look:Butt:Per90:Polite]
+turn and present your backside, so I might leave here smiling?
+indulge me with a long look at your backside, and I shall think of little else today?
+allow me to feast my eyes on your backside?
+
+[Peek:Ask:Look:Butt:Per100:Polite]
+turn and present your backside, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your backside, and I promise you'll enjoy being admired?
+turn and present your backside, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Butt:Per0:Normal]
+l-let me, um, see that tush, uh, is that weird?
+m-maybe, um, bend over and stick that tush out, if that's, uh, not too strange?
+let me, er, s-see that tush, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Butt:Per10:Normal]
+let me, um, take a look at that tush, if that's not too forward?
+maybe, uh, bend over and stick that tush out, if that's alright?
+let me have a, um, quick look at that tush, if you don't mind?
+
+[Peek:Ask:Look:Butt:Per20:Normal]
+maybe let me see that tush, if you don't mind?
+bend over and stick that tush out, just for a moment, if that's alright?
+let me, uh, have a little look at that tush?
+
+[Peek:Ask:Look:Butt:Per30:Normal]
+let me have a look at that tush, if that's alright?
+bend over and stick that tush out for me, just for a moment?
+let me take a quick look at that tush, if you're willing?
+
+[Peek:Ask:Look:Butt:Per40:Normal]
+let me sneak a look at that tush?
+bend over and stick that tush out, just between us?
+let me have a peek at that tush, only for a moment?
+
+[Peek:Ask:Look:Butt:Per50:Normal]
+let me have a good look at that tush?
+bend over and stick that tush out for me?
+give me a proper look at that tush?
+
+[Peek:Ask:Look:Butt:Per60:Normal]
+bend over and stick that tush out and let me have a proper look?
+let me get an eyeful of that tush?
+show me that tush, just for a moment?
+
+[Peek:Ask:Look:Butt:Per70:Normal]
+bend over and stick that tush out, and I'll keep it our secret?
+treat me to a look at that tush, just this once?
+humour me and bend over and stick that tush out?
+
+[Peek:Ask:Look:Butt:Per70:Normal:Khajiit]
+bend over and stick that tush out, and the secret stays between us?
+treat this one to a look at that tush, just this once?
+humour this one and bend over and stick that tush out?
+
+[Peek:Ask:Look:Butt:Per80:Normal]
+bend over and stick that tush out, since I suspect I'll like what I see?
+let me admire that tush, nice and slow?
+show me that tush, and make my whole day?
+
+[Peek:Ask:Look:Butt:Per90:Normal]
+bend over and stick that tush out, so I've something lovely to remember today by?
+let me feast my eyes on that tush?
+give me a long look at that tush, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Butt:Per100:Normal]
+bend over and stick that tush out, and I promise to make it worth the blush?
+show me that tush, since I'd wager it's the finest I'll see all year?
+bend over and stick that tush out, nice and slow, so I can enjoy it the way it's meant to be enjoyed?
+
+[Peek:Ask:Look:Butt:Per0:Blunt]
+sh-show me, um, that tush, if that's alright, is it?
+um, bend over and stick that tush out, if that's, uh, fine?
+show me, er, that tush, or, uh, don't, but do?
+
+[Peek:Ask:Look:Butt:Per10:Blunt]
+show me, uh, that tush, if that's, you know, fine.
+bend over and stick that tush out, um, if you don't mind.
+let me, um, see that tush, if that's alright.
+
+[Peek:Ask:Look:Butt:Per20:Blunt]
+show me that tush, if you don't mind.
+bend over and stick that tush out, just quickly.
+let me, uh, see that tush, if that's fine.
+
+[Peek:Ask:Look:Butt:Per30:Blunt]
+let me see that tush, just for a moment.
+bend over and stick that tush out, quickly.
+give me a look at that tush, just a short one.
+
+[Peek:Ask:Look:Butt:Per40:Blunt]
+give me a quick look at that tush.
+bend over and stick that tush out, just for a bit.
+let me have a peek at that tush.
+
+[Peek:Ask:Look:Butt:Per50:Blunt]
+bend over and stick that tush out.
+show me that tush.
+let me get a good look at that tush.
+
+[Peek:Ask:Look:Butt:Per60:Blunt]
+bend over and stick that tush out, and don't be shy.
+give me an eyeful of that tush.
+show me that tush, just this once.
+
+[Peek:Ask:Look:Butt:Per70:Blunt]
+bend over and stick that tush out, and don't be shy about it.
+give me a look at that tush, since you know you want to.
+let me see that tush, and make it worth my while.
+
+[Peek:Ask:Look:Butt:Per80:Blunt]
+bend over and stick that tush out, since you'll enjoy it as much as I will.
+show me that tush, and enjoy being looked at.
+let me see that tush, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Butt:Per90:Blunt]
+bend over and stick that tush out, because you know you've been wanting to.
+give me a proper look at that tush, and don't hurry.
+show me that tush, and watch my face while you do it.
+
+[Peek:Ask:Look:Butt:Per100:Blunt]
+bend over and stick that tush out, and don't pretend you haven't thought about it.
+show me that tush, since you were always going to say yes.
+bend over and stick that tush out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Look:Crotch:Per0:Polite]
+l-let me, um, see what's between your legs, er, if it isn't too improper?
+perhaps, um, part your legs, if that's not too bold?
+allow me, er, a l-look at what's between your legs, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Crotch:Per10:Polite]
+allow me, um, a look at what's between your legs, if it's not too improper?
+perhaps, er, part your legs, just briefly?
+allow me to, er, see what's between your legs, if you'd not mind?
+
+[Peek:Ask:Look:Crotch:Per20:Polite]
+perhaps allow me a glimpse of what's between your legs, if you'd not mind terribly?
+part your legs, if it's not too bold to ask?
+permit me, um, a brief look at what's between your legs?
+
+[Peek:Ask:Look:Crotch:Per30:Polite]
+allow me a brief look at what's between your legs?
+part your legs, just for a moment?
+permit me a glimpse of what's between your legs, if you're agreeable?
+
+[Peek:Ask:Look:Crotch:Per40:Polite]
+permit me a discreet look at what's between your legs?
+part your legs, just between the two of us?
+grant me a brief glimpse of what's between your legs?
+
+[Peek:Ask:Look:Crotch:Per50:Polite]
+part your legs for me, just for a moment?
+allow me a good long look at what's between your legs?
+grant me a private view of what's between your legs?
+
+[Peek:Ask:Look:Crotch:Per60:Polite]
+part your legs, and let me drink in the sight?
+favour me with a proper look at what's between your legs?
+allow me the pleasure of what's between your legs, if only for a moment?
+
+[Peek:Ask:Look:Crotch:Per70:Polite]
+part your legs, and allow me to admire the view properly?
+honour me with a long look at what's between your legs?
+grant me a moment to admire what's between your legs, discreetly, of course?
+
+[Peek:Ask:Look:Crotch:Per80:Polite]
+part your legs, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, what's between your legs?
+grant me the pleasure of seeing what's between your legs, slowly?
+
+[Peek:Ask:Look:Crotch:Per90:Polite]
+part your legs, so I might leave here smiling?
+indulge me with a long look at what's between your legs, and I shall think of little else today?
+allow me to feast my eyes on what's between your legs?
+
+[Peek:Ask:Look:Crotch:Per100:Polite]
+part your legs, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at what's between your legs, and I promise you'll enjoy being admired?
+part your legs, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Crotch:Per0:Normal]
+l-let me, um, see what's between your legs, uh, is that weird?
+m-maybe, um, spread your legs, if that's, uh, not too strange?
+let me, er, s-see what's between your legs, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Crotch:Per10:Normal]
+let me, um, take a look at what's between your legs, if that's not too forward?
+maybe, uh, spread your legs, if that's alright?
+let me have a, um, quick look at what's between your legs, if you don't mind?
+
+[Peek:Ask:Look:Crotch:Per20:Normal]
+maybe let me see what's between your legs, if you don't mind?
+spread your legs, just for a moment, if that's alright?
+let me, uh, have a little look at what's between your legs?
+
+[Peek:Ask:Look:Crotch:Per30:Normal]
+let me have a look at what's between your legs, if that's alright?
+spread your legs for me, just for a moment?
+let me take a quick look at what's between your legs, if you're willing?
+
+[Peek:Ask:Look:Crotch:Per40:Normal]
+let me sneak a look at what's between your legs?
+spread your legs, just between us?
+let me have a peek at what's between your legs, only for a moment?
+
+[Peek:Ask:Look:Crotch:Per50:Normal]
+let me have a good look at what's between your legs?
+spread your legs for me?
+give me a proper look at what's between your legs?
+
+[Peek:Ask:Look:Crotch:Per60:Normal]
+spread your legs and let me have a proper look?
+let me get an eyeful of what's between your legs?
+show me what's between your legs, just for a moment?
+
+[Peek:Ask:Look:Crotch:Per70:Normal]
+spread your legs, and I'll keep it our secret?
+treat me to a look at what's between your legs, just this once?
+humour me and spread your legs?
+
+[Peek:Ask:Look:Crotch:Per70:Normal:Khajiit]
+spread your legs, and the secret stays between us?
+treat this one to a look at what's between your legs, just this once?
+humour this one and spread your legs?
+
+[Peek:Ask:Look:Crotch:Per80:Normal]
+spread your legs, since I suspect I'll like what I see?
+let me admire what's between your legs, nice and slow?
+show me what's between your legs, and make my whole day?
+
+[Peek:Ask:Look:Crotch:Per90:Normal]
+spread your legs, so I've something lovely to remember today by?
+let me feast my eyes on what's between your legs?
+give me a long look at what's between your legs, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Crotch:Per100:Normal]
+spread your legs, and I promise to make it worth the blush?
+show me what's between your legs, since I'd wager it's the finest I'll see all year?
+spread your legs, nice and slow, so I can enjoy the view the way it's meant to be enjoyed?
+
+[Peek:Ask:Look:Crotch:Per0:Blunt]
+sh-show me, um, what's between your legs, if that's alright, is it?
+um, spread your legs, if that's, uh, fine?
+show me, er, what's between your legs, or, uh, don't, but do?
+
+[Peek:Ask:Look:Crotch:Per10:Blunt]
+show me, uh, what's between your legs, if that's, you know, fine.
+spread your legs, um, if you don't mind.
+let me, um, see what's between your legs, if that's alright.
+
+[Peek:Ask:Look:Crotch:Per20:Blunt]
+show me what's between your legs, if you don't mind.
+spread your legs, just quickly.
+let me, uh, see what's between your legs, if that's fine.
+
+[Peek:Ask:Look:Crotch:Per30:Blunt]
+let me see what's between your legs, just for a moment.
+spread your legs, quickly.
+give me a look at what's between your legs, just a short one.
+
+[Peek:Ask:Look:Crotch:Per40:Blunt]
+give me a quick look at what's between your legs.
+spread your legs, just for a bit.
+let me have a peek at what's between your legs.
+
+[Peek:Ask:Look:Crotch:Per50:Blunt]
+spread your legs.
+show me what's between your legs.
+let me get a good look at what's between your legs.
+
+[Peek:Ask:Look:Crotch:Per60:Blunt]
+spread your legs, and don't be shy.
+give me an eyeful of what's between your legs.
+show me what's between your legs, just this once.
+
+[Peek:Ask:Look:Crotch:Per70:Blunt]
+spread your legs, and don't be shy about it.
+give me a look at what's between your legs, since you know you want to.
+let me see what's between your legs, and make it worth my while.
+
+[Peek:Ask:Look:Crotch:Per80:Blunt]
+spread your legs, since you'll enjoy it as much as I will.
+show me what's between your legs, and enjoy being looked at.
+let me see what's between your legs, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Crotch:Per90:Blunt]
+spread your legs, because you know you've been wanting to.
+give me a proper look at what's between your legs, and don't hurry.
+show me what's between your legs, and watch my face while you do it.
+
+[Peek:Ask:Look:Crotch:Per100:Blunt]
+spread your legs, and don't pretend you haven't thought about it.
+show me what's between your legs, since you were always going to say yes.
+spread your legs, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Look:Multi:Per0:Polite]
+l-let me, um, see all of you, er, if it isn't too improper?
+perhaps, um, undress, if that's not too bold?
+allow me, er, a l-look at all of you, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Multi:Per10:Polite]
+allow me, um, a look at all of you, if it's not too improper?
+perhaps, er, undress, just briefly?
+allow me to, er, see all of you, if you'd not mind?
+
+[Peek:Ask:Look:Multi:Per20:Polite]
+perhaps allow me a glimpse of all of you, if you'd not mind terribly?
+undress, if it's not too bold to ask?
+permit me, um, a brief look at all of you?
+
+[Peek:Ask:Look:Multi:Per30:Polite]
+allow me a brief look at all of you?
+undress, just for a moment?
+permit me a glimpse of all of you, if you're agreeable?
+
+[Peek:Ask:Look:Multi:Per40:Polite]
+permit me a discreet look at all of you?
+undress, just between the two of us?
+grant me a brief glimpse of all of you?
+
+[Peek:Ask:Look:Multi:Per50:Polite]
+undress for me, just for a moment?
+allow me a good long look at all of you?
+grant me a private view of all of you?
+
+[Peek:Ask:Look:Multi:Per60:Polite]
+undress, and let me drink in the sight?
+favour me with a proper look at all of you?
+allow me the pleasure of all of you, if only for a moment?
+
+[Peek:Ask:Look:Multi:Per70:Polite]
+undress, and allow me to admire you properly?
+honour me with a long look at all of you?
+grant me a moment to admire all of you, discreetly, of course?
+
+[Peek:Ask:Look:Multi:Per80:Polite]
+undress, since I suspect you're worth every bit of the asking?
+let me admire, for one long moment, all of you?
+grant me the pleasure of seeing all of you, slowly?
+
+[Peek:Ask:Look:Multi:Per90:Polite]
+undress, so I might leave here smiling?
+indulge me with a long look at all of you, and I shall think of little else today?
+allow me to feast my eyes on all of you?
+
+[Peek:Ask:Look:Multi:Per100:Polite]
+undress, since I'd wager you're the loveliest sight I'll see all year?
+grant me a single look at all of you, and I promise you'll enjoy being admired?
+undress, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Multi:Per0:Normal]
+l-let me, um, see every bit of you, uh, is that weird?
+m-maybe, um, strip off, if that's, uh, not too strange?
+let me, er, s-see every bit of you, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Multi:Per10:Normal]
+let me, um, take a look at every bit of you, if that's not too forward?
+maybe, uh, strip off, if that's alright?
+let me have a, um, quick look at every bit of you, if you don't mind?
+
+[Peek:Ask:Look:Multi:Per20:Normal]
+maybe let me see every bit of you, if you don't mind?
+strip off, just for a moment, if that's alright?
+let me, uh, have a little look at every bit of you?
+
+[Peek:Ask:Look:Multi:Per30:Normal]
+let me have a look at every bit of you, if that's alright?
+strip off for me, just for a moment?
+let me take a quick look at every bit of you, if you're willing?
+
+[Peek:Ask:Look:Multi:Per40:Normal]
+let me sneak a look at every bit of you?
+strip off, just between us?
+let me have a peek at every bit of you, only for a moment?
+
+[Peek:Ask:Look:Multi:Per50:Normal]
+let me have a good look at every bit of you?
+strip off for me?
+give me a proper look at every bit of you?
+
+[Peek:Ask:Look:Multi:Per60:Normal]
+strip off and let me have a proper look?
+let me get an eyeful of every bit of you?
+show me every bit of you, just for a moment?
+
+[Peek:Ask:Look:Multi:Per70:Normal]
+strip off, and I'll keep it our secret?
+treat me to a look at every bit of you, just this once?
+humour me and strip off?
+
+[Peek:Ask:Look:Multi:Per70:Normal:Khajiit]
+strip off, and the secret stays between us?
+treat this one to a look at every bit of you, just this once?
+humour this one and strip off?
+
+[Peek:Ask:Look:Multi:Per80:Normal]
+strip off, since I suspect I'll like what I see?
+let me admire every bit of you, nice and slow?
+show me every bit of you, and make my whole day?
+
+[Peek:Ask:Look:Multi:Per90:Normal]
+strip off, so I've something lovely to remember today by?
+let me feast my eyes on every bit of you?
+give me a long look at every bit of you, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Multi:Per100:Normal]
+strip off, and I promise to make it worth the blush?
+show me every bit of you, since I'd wager you're the finest I'll see all year?
+strip off, nice and slow, so I can enjoy you the way you're meant to be enjoyed?
+
+[Peek:Ask:Look:Multi:Per0:Blunt]
+sh-show me, um, every bit of you, if that's alright, is it?
+um, strip, if that's, uh, fine?
+show me, er, every bit of you, or, uh, don't, but do?
+
+[Peek:Ask:Look:Multi:Per10:Blunt]
+show me, uh, every bit of you, if that's, you know, fine.
+strip, um, if you don't mind.
+let me, um, see every bit of you, if that's alright.
+
+[Peek:Ask:Look:Multi:Per20:Blunt]
+show me every bit of you, if you don't mind.
+strip, just quickly.
+let me, uh, see every bit of you, if that's fine.
+
+[Peek:Ask:Look:Multi:Per30:Blunt]
+let me see every bit of you, just for a moment.
+strip, quickly.
+give me a look at every bit of you, just a short one.
+
+[Peek:Ask:Look:Multi:Per40:Blunt]
+give me a quick look at every bit of you.
+strip, just for a bit.
+let me have a peek at every bit of you.
+
+[Peek:Ask:Look:Multi:Per50:Blunt]
+strip.
+show me every bit of you.
+let me get a good look at every bit of you.
+
+[Peek:Ask:Look:Multi:Per60:Blunt]
+strip, and don't be shy.
+give me an eyeful of every bit of you.
+show me every bit of you, just this once.
+
+[Peek:Ask:Look:Multi:Per70:Blunt]
+strip, and don't be shy about it.
+give me a look at every bit of you, since you know you want to.
+let me see every bit of you, and make it worth my while.
+
+[Peek:Ask:Look:Multi:Per80:Blunt]
+strip, since you'll enjoy it as much as I will.
+show me every bit of you, and enjoy being looked at.
+let me see every bit of you, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Multi:Per90:Blunt]
+strip, because you know you've been wanting to.
+give me a proper look at every bit of you, and don't hurry.
+show me every bit of you, and watch my face while you do it.
+
+[Peek:Ask:Look:Multi:Per100:Blunt]
+strip, and don't pretend you haven't thought about it.
+show me every bit of you, since you were always going to say yes.
+strip, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Per0:Polite]
+l-let me, um, see a little more of you, er, if it isn't too improper?
+perhaps, um, undress a little, if that's not too bold?
+allow me, er, a l-look at a little more of you, if it's not, um, terribly forward?
+
+[Peek:Ask:Per10:Polite]
+allow me, um, a look at a little more of you, if it's not too improper?
+perhaps, er, undress a little, just briefly?
+allow me to, er, see a little more of you, if you'd not mind?
+
+[Peek:Ask:Per20:Polite]
+perhaps allow me a glimpse of a little more of you, if you'd not mind terribly?
+undress a little, if it's not too bold to ask?
+permit me, um, a brief look at a little more of you?
+
+[Peek:Ask:Per30:Polite]
+allow me a brief look at a little more of you?
+undress a little, just for a moment?
+permit me a glimpse of a little more of you, if you're agreeable?
+
+[Peek:Ask:Per40:Polite]
+permit me a discreet look at a little more of you?
+undress a little, just between the two of us?
+grant me a brief glimpse of a little more of you?
+
+[Peek:Ask:Per50:Polite]
+undress a little for me, just for a moment?
+allow me a good long look at a little more of you?
+grant me a private view of a little more of you?
+
+[Peek:Ask:Per60:Polite]
+undress a little, and let me drink in the sight?
+favour me with a proper look at a little more of you?
+allow me the pleasure of a little more of you, if only for a moment?
+
+[Peek:Ask:Per70:Polite]
+undress a little, and allow me to admire you properly?
+honour me with a long look at a little more of you?
+grant me a moment to admire a little more of you, discreetly, of course?
+
+[Peek:Ask:Per80:Polite]
+undress a little, since I suspect you're worth every bit of the asking?
+let me admire, for one long moment, a little more of you?
+grant me the pleasure of seeing a little more of you, slowly?
+
+[Peek:Ask:Per90:Polite]
+undress a little, so I might leave here smiling?
+indulge me with a long look at a little more of you, and I shall think of little else today?
+allow me to feast my eyes on a little more of you?
+
+[Peek:Ask:Per100:Polite]
+undress a little, since I'd wager you're the loveliest sight I'll see all year?
+grant me a single look at a little more of you, and I promise you'll enjoy being admired?
+undress a little, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Per0:Normal]
+l-let me, um, see a bit more of you, uh, is that weird?
+m-maybe, um, strip off a little, if that's, uh, not too strange?
+let me, er, s-see a bit more of you, if, um, you want, or not, whichever?
+
+[Peek:Ask:Per10:Normal]
+let me, um, take a look at a bit more of you, if that's not too forward?
+maybe, uh, strip off a little, if that's alright?
+let me have a, um, quick look at a bit more of you, if you don't mind?
+
+[Peek:Ask:Per20:Normal]
+maybe let me see a bit more of you, if you don't mind?
+strip off a little, just for a moment, if that's alright?
+let me, uh, have a little look at a bit more of you?
+
+[Peek:Ask:Per30:Normal]
+let me have a look at a bit more of you, if that's alright?
+strip off a little for me, just for a moment?
+let me take a quick look at a bit more of you, if you're willing?
+
+[Peek:Ask:Per40:Normal]
+let me sneak a look at a bit more of you?
+strip off a little, just between us?
+let me have a peek at a bit more of you, only for a moment?
+
+[Peek:Ask:Per50:Normal]
+let me have a good look at a bit more of you?
+strip off a little for me?
+give me a proper look at a bit more of you?
+
+[Peek:Ask:Per60:Normal]
+strip off a little and let me have a proper look?
+let me get an eyeful of a bit more of you?
+show me a bit more of you, just for a moment?
+
+[Peek:Ask:Per70:Normal]
+strip off a little, and I'll keep it our secret?
+treat me to a look at a bit more of you, just this once?
+humour me and strip off a little?
+
+[Peek:Ask:Per70:Normal:Khajiit]
+strip off a little, and the secret stays between us?
+treat this one to a look at a bit more of you, just this once?
+humour this one and strip off a little?
+
+[Peek:Ask:Per80:Normal]
+strip off a little, since I suspect I'll like what I see?
+let me admire a bit more of you, nice and slow?
+show me a bit more of you, and make my whole day?
+
+[Peek:Ask:Per90:Normal]
+strip off a little, so I've something lovely to remember today by?
+let me feast my eyes on a bit more of you?
+give me a long look at a bit more of you, and I'll be smiling for a week?
+
+[Peek:Ask:Per100:Normal]
+strip off a little, and I promise to make it worth the blush?
+show me a bit more of you, since I'd wager you're the finest I'll see all year?
+strip off a little, nice and slow, so I can enjoy you the way you're meant to be enjoyed?
+
+[Peek:Ask:Per0:Blunt]
+sh-show me, um, a bit more of you, if that's alright, is it?
+um, strip a little, if that's, uh, fine?
+show me, er, a bit more of you, or, uh, don't, but do?
+
+[Peek:Ask:Per10:Blunt]
+show me, uh, a bit more of you, if that's, you know, fine.
+strip a little, um, if you don't mind.
+let me, um, see a bit more of you, if that's alright.
+
+[Peek:Ask:Per20:Blunt]
+show me a bit more of you, if you don't mind.
+strip a little, just quickly.
+let me, uh, see a bit more of you, if that's fine.
+
+[Peek:Ask:Per30:Blunt]
+let me see a bit more of you, just for a moment.
+strip a little, quickly.
+give me a look at a bit more of you, just a short one.
+
+[Peek:Ask:Per40:Blunt]
+give me a quick look at a bit more of you.
+strip a little, just for a bit.
+let me have a peek at a bit more of you.
+
+[Peek:Ask:Per50:Blunt]
+strip a little.
+show me a bit more of you.
+let me get a good look at a bit more of you.
+
+[Peek:Ask:Per60:Blunt]
+strip a little, and don't be shy.
+give me an eyeful of a bit more of you.
+show me a bit more of you, just this once.
+
+[Peek:Ask:Per70:Blunt]
+strip a little, and don't be shy about it.
+give me a look at a bit more of you, since you know you want to.
+let me see a bit more of you, and make it worth my while.
+
+[Peek:Ask:Per80:Blunt]
+strip a little, since you'll enjoy it as much as I will.
+show me a bit more of you, and enjoy being looked at.
+let me see a bit more of you, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Per90:Blunt]
+strip a little, because you know you've been wanting to.
+give me a proper look at a bit more of you, and don't hurry.
+show me a bit more of you, and watch my face while you do it.
+
+[Peek:Ask:Per100:Blunt]
+strip a little, and don't pretend you haven't thought about it.
+show me a bit more of you, since you were always going to say yes.
+strip a little, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Polite]
+undress a little for me, just for a moment?
+allow me a good long look at a little more of you?
+
+[Peek:Ask:Normal]
+strip off a little for me?
+let me get an eyeful of a bit more of you?
+
+[Peek:Ask:Blunt]
+strip a little.
+show me a bit more of you.
+
+[Peek:Pay:Lead:Polite]
+In that case, %address,...
+Very well, %address,...
+If that is the price,...
+
+[Peek:Pay:Lead:Normal]
+In that case,...
+Alright then,...
+Well then,...
+
+[Peek:Pay:Lead:Blunt]
+Look,...
+Right,...
+Fine,...
+
+[Peek:Pay:Exact:Polite]
+here is %gold, as you asked.
+here is %gold, gladly.
+
+[Peek:Pay:Exact:Normal]
+here's %gold.
+%gold it is, here you go.
+
+[Peek:Pay:Exact:Blunt]
+here's your %gold.
+%gold, there.
+
+[Peek:Pay:More:Polite]
+please take %gold, since the view is surely worth more.
+take %gold, and consider the rest a gift.
+
+[Peek:Pay:More:Normal]
+take %gold, it's worth every coin.
+here's %gold, keep the extra.
+
+[Peek:Pay:More:Blunt]
+take %gold and keep the change.
+%gold, and the extra's yours.
+
+[Peek:Pay:Less:Polite]
+would you accept %gold instead?
+might %gold suffice?
+
+[Peek:Pay:Less:Normal]
+would you take %gold?
+how about %gold?
+
+[Peek:Pay:Less:Blunt]
+%gold, take it or leave it.
+you'll get %gold, no more.
+
+[Peek:Pay:No:Polite]
+I think I shall pass.
+perhaps another time.
+
+[Peek:Pay:No:Normal]
+I think I'll pass.
+maybe another time.
+
+[Peek:Pay:No:Blunt]
+forget it.
+not worth it.
+
+# v3 2026-12-21: peek haggle second chance (user go 06:33). [Peek:Haggle:Row:<Tone>] = menu row + header of the reopened price step; rows Less/Exact/More/No with %gold.
+
+[Peek:Haggle:Row:Polite]
+Oh, come now, %address,...
+Surely you'll reconsider, %address,...
+Please, %address, be reasonable,...
+
+[Peek:Haggle:Row:Normal]
+Aw, come on,...
+Oh, don't be like that,...
+Come on, be fair,...
+
+[Peek:Haggle:Row:Blunt]
+Come off it,...
+Don't be greedy,...
+Aw, come on,...
+
+[Peek:Haggle:Less:Polite]
+surely %gold is more than fair for one little look?
+%gold is a generous sum for a glimpse, wouldn't you say?
+
+[Peek:Haggle:Less:Normal]
+you know %gold is plenty for a peek?
+%gold is fair, and you know it.
+
+[Peek:Haggle:Less:Blunt]
+%gold is all you're worth, and you know it.
+%gold, and count yourself lucky.
+
+[Peek:Haggle:Exact:Polite]
+you win, here is %gold.
+very well, %gold it is, you drive a hard bargain.
+
+[Peek:Haggle:Exact:Normal]
+you drive a hard bargain, here's %gold.
+you win, here's %gold.
+
+[Peek:Haggle:Exact:Blunt]
+take your %gold, then, and stop grinning.
+you win, take your %gold.
+
+[Peek:Haggle:More:Polite]
+take %gold, and let's forget I ever haggled.
+you win, and here's %gold, so make it worth my while.
+
+[Peek:Haggle:More:Normal]
+here's %gold, just stop looking at me like that.
+take %gold, and it had better be worth it.
+
+[Peek:Haggle:More:Blunt]
+take %gold, and it had better be worth every coin.
+%gold, now show me.
+
+[Peek:Haggle:No:Polite]
+perhaps it simply isn't meant to be.
+I think I'll leave it there.
+
+[Peek:Haggle:No:Normal]
+forget it, then.
+never mind, it's not worth it.
+
+[Peek:Haggle:No:Blunt]
+keep it covered, then.
+forget it.

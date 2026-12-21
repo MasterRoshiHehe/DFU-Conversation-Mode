@@ -26,7 +26,7 @@ namespace ConversationMode
             public bool HasUpper, HasLower, SlideIn;
             public FocusSpot Upper, Lower;
             // v0.20.10: "PortraitTags" per Lower expression (Neutral/Happy/Angry): what the picture shows
-            // (Breasts/Butt/Crotch) and the clothing state (Clothed/Bare/Covering/Exposed). Used for line variants.
+            // (Breasts/Butt/Crotch) and the clothing state (Clothed/Bare/Covering/Exposed/Skimpy). Used for line variants.
             public Dictionary<string, string[]> TagLook;
             public Dictionary<string, string> TagCloth;
             public Dictionary<string, Dictionary<string, string>> TagPartCloth;   // v0.23.6: mood -> part -> state
@@ -518,7 +518,7 @@ namespace ConversationMode
         }
 
         // v0.20.10: line variants for the Lower portrait on screen (or the last one shown in this conversation):
-        // "Cloth:<Clothed|Bare|Covering|Exposed>" then "Look:<Breasts|Butt|Crotch|Multi>".
+        // "Cloth:<Clothed|Bare|Covering|Exposed|Skimpy>" then "Look:<Breasts|Butt|Crotch|Multi>".
         List<string> lastLowerTags;
         public List<string> LowerTagVariants()
         {
@@ -530,53 +530,95 @@ namespace ConversationMode
                 if (n.IndexOf("_Low", StringComparison.Ordinal) < 0)
                     return lastLowerTags;
                 string mood = n.IndexOf("_Hap", StringComparison.Ordinal) >= 0 ? "Happy" : n.IndexOf("_Ang", StringComparison.Ordinal) >= 0 ? "Angry" : "Neutral";
-                TalkManager tm = TalkManager.Instance;
-                StaticNPC npc = tm != null && tm.CurrentNPCType == TalkManager.NPCType.Static ? tm.StaticNPC : null;
-                FocusRecord r = FindFocusRecord(npc);
-                if (r == null || r.TagLook == null)
-                {
-                    r = null;
-                    if (npc != null)
-                    {
-                        int archive = npc.Data.billboardArchiveIndex, record = npc.Data.billboardRecordIndex, portrait = CurrentPortraitId();
-                        foreach (FocusRecord t in (CensorBridge.IsCensoredPortrait(portrait) ? tagOnlyRecordsCen : tagOnlyRecords))
-                        {
-                            bool texMatch = (t.Archive == archive && t.Record == record) || (t.ReplaceArchive == archive && t.ReplaceRecord == record);
-                            if (portrait >= 0 && t.Portrait == portrait) { r = t; break; }
-                            if (texMatch && r == null) r = t;
-                        }
-                    }
-                }
-                List<string> v = new List<string>();
-                if (r != null && r.TagLook != null)
-                {
-                    string cloth;
-                    string[] look;
-                    // v0.23.6: per part first, "Cloth:<Part>:<State>" for each shown part that has a state
-                    // (several parts: in the order the editor lists them), then the whole-portrait "Cloth:<State>".
-                    Dictionary<string, string> parts;
-                    if (r.TagPartCloth != null && r.TagPartCloth.TryGetValue(mood, out parts) && r.TagLook.TryGetValue(mood, out look))
-                        foreach (string part in look)
-                        {
-                            string st;
-                            if (parts.TryGetValue(part, out st)) v.Add("Cloth:" + (PartName(part) ?? part) + ":" + st);
-                        }
-                    if (r.TagCloth.TryGetValue(mood, out cloth)) v.Add("Cloth:" + cloth);
-                    if (r.TagLook.TryGetValue(mood, out look) && look.Length > 0)
-                        v.Add("Look:" + (look.Length > 1 ? "Multi" : look[0]));
-                }
+                List<string> v = TagsForMood(mood);
                 lastLowerTags = v;
                 return v;
             }
             catch { return lastLowerTags; }
         }
 
-        // Clothing values, any capitalisation. Exposed (v0.23.4) = dressed, but revealing.
+        // v0.84.0 (peek request): the tag lookup of LowerTagVariants for any mood of the CURRENT NPC's Lower portrait,
+        // whether or not the Lower is on screen ("Neutral" = the row wording of the peek request).
+        List<string> TagsForMood(string mood)
+        {
+            TalkManager tm = TalkManager.Instance;
+            StaticNPC npc = tm != null && tm.CurrentNPCType == TalkManager.NPCType.Static ? tm.StaticNPC : null;
+            FocusRecord r = FindFocusRecord(npc);
+            if (r == null || r.TagLook == null)
+            {
+                r = null;
+                if (npc != null)
+                {
+                    int archive = npc.Data.billboardArchiveIndex, record = npc.Data.billboardRecordIndex, portrait = CurrentPortraitId();
+                    foreach (FocusRecord t in (CensorBridge.IsCensoredPortrait(portrait) ? tagOnlyRecordsCen : tagOnlyRecords))
+                    {
+                        bool texMatch = (t.Archive == archive && t.Record == record) || (t.ReplaceArchive == archive && t.ReplaceRecord == record);
+                        if (portrait >= 0 && t.Portrait == portrait) { r = t; break; }
+                        if (texMatch && r == null) r = t;
+                    }
+                }
+            }
+            List<string> v = new List<string>();
+            if (r != null && r.TagLook != null)
+            {
+                string cloth;
+                string[] look;
+                // v0.23.6: per part first, "Cloth:<Part>:<State>" for each shown part that has a state
+                // (several parts: in the order the editor lists them), then the whole-portrait "Cloth:<State>".
+                Dictionary<string, string> parts;
+                if (r.TagPartCloth != null && r.TagPartCloth.TryGetValue(mood, out parts) && r.TagLook.TryGetValue(mood, out look))
+                    foreach (string part in look)
+                    {
+                        string st;
+                        if (parts.TryGetValue(part, out st)) v.Add("Cloth:" + (PartName(part) ?? part) + ":" + st);
+                    }
+                if (r.TagCloth.TryGetValue(mood, out cloth)) v.Add("Cloth:" + cloth);
+                if (r.TagLook.TryGetValue(mood, out look) && look.Length > 0)
+                    v.Add("Look:" + (look.Length > 1 ? "Multi" : look[0]));
+            }
+            return v;
+        }
+
+        internal List<string> NeutralLowerTags()
+        {
+            if (CMTest.Sandbox && CMTest.FakeLowerTags != null) return new List<string>(CMTest.FakeLowerTags);
+            try { return TagsForMood("Neutral"); } catch { return new List<string>(); }
+        }
+
+        // Clothing values, any capitalisation. Exposed (v0.23.4) = dressed, but revealing. Skimpy (v0.78.2) see below.
         static string ClothState(string raw)
         {
             string a = (raw ?? "").Trim().ToLowerInvariant();
             return a == "clothed" ? "Clothed" : (a == "not clothed" || a == "notclothed" || a == "bare" || a == "naked") ? "Bare"
-                 : a == "covering" ? "Covering" : a == "exposed" ? "Exposed" : null;
+                 : a == "covering" ? "Covering" : a == "exposed" ? "Exposed" : a == "skimpy" ? "Skimpy" : null;
+        }
+
+        // v0.78.2 (user): Skimpy = a deliberately provocative, barely-covering outfit (a little areola or underboob on
+        // show by design); Exposed = deliberately exposing. Which states open the lewd keys (ArchLewd, TagsLewd) is
+        // Web.txt [List:LewdCloth]; built-in Exposed, Bare, Skimpy.
+        static readonly List<string> LewdClothBuiltIn = new List<string> { "Exposed", "Bare", "Skimpy" };
+        public static bool IsLewdCloth(string variant, SocialContext c)
+        {
+            if (variant == null || !variant.StartsWith("Cloth:", StringComparison.OrdinalIgnoreCase)) return false;
+            string st = variant.Substring(variant.LastIndexOf(':') + 1);
+            foreach (string s in Web.List("LewdCloth", c, LewdClothBuiltIn))
+                if (string.Equals(s, st, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
+        // v0.78.2 self-test: clothing words read, Skimpy kept apart from Exposed, lewd states as the built-in list.
+        public static string ClothTestRun()
+        {
+            var fails = new List<string>();
+            if (ClothState(" Skimpy ") != "Skimpy") fails.Add("'Skimpy' not read");
+            if (ClothState("exposed") != "Exposed") fails.Add("'exposed' not read");
+            if (ClothState("not clothed") != "Bare") fails.Add("'not clothed' not read as Bare");
+            if (ClothState("skimpy") == "Exposed") fails.Add("Skimpy merged into Exposed");
+            foreach (string s in LewdClothBuiltIn)
+                if (!IsLewdCloth("Cloth:Breasts:" + s, null)) fails.Add("Cloth:Breasts:" + s + " does not open lewd keys");
+            if (IsLewdCloth("Cloth:Clothed", null) || IsLewdCloth("Cloth:Covering", null)) fails.Add("Clothed/Covering open lewd keys");
+            if (IsLewdCloth("Look:Breasts", null)) fails.Add("Look: tag counted as clothing");
+            return fails.Count == 0 ? "ok" : "FAIL " + string.Join("; ", fails.ToArray());
         }
 
         static string PartName(string raw)

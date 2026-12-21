@@ -578,6 +578,55 @@
                     "Value": 0.6,
                     "Name": "VoiceVolume",
                     "Description": "Volume of the voice clicks (times the game's sound volume)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "SubtitleStyles",
+                    "Description": "NPC subtitles follow how the line is said: shouted, raised, shaky, quiet or whispered (from the moment and the kind of line). The settings below switch single parts off."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "SubtitleCaps",
+                    "Description": "Shouted lines are written in capitals."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "SubtitleSize",
+                    "Description": "Loud lines are bigger, quiet and whispered lines smaller."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "SubtitleWhisperGrey",
+                    "Description": "Whispered lines are grey."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "SubtitleShake",
+                    "Description": "Shouts jolt and scared lines tremble a little."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "SubtitleVoice",
+                    "Description": "Typing speed and voice volume follow the style (shouts fast and loud, whispers slow and soft, scared lines hesitate)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "SubtitleWhisperLean",
+                    "Description": "A whispering NPC's upper portrait leans in closer."
                 }
             ]
         },
@@ -678,6 +727,34 @@
                     "Value": true,
                     "Name": "Recognition",
                     "Description": "NPCs you have met before may greet you as someone they know, by how often and how recently you met and who they are. They never use your name."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "DayMood",
+                    "Description": "NPCs have good and bad days, and the time of day matters (tired late, busy at midday, chattier in the evening). It can colour what they say and how open they are to second chances. Hidden: it never changes the disposition you see."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "CreatureVoices",
+                    "Description": "Creature NPCs (giants, ghosts, goblins, spriggans, flame atronachs, daedra seductresses) get their own voice colour: deeper, echoing, doubled or phased. Only Conversation Mode's own voice sounds change."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "PeekRequest",
+                    "Description": "Adult NPCs with a Lower portrait can be asked for a peek (Services: \"Do you think you could...\"). Their answer depends on who they are, how they feel about you, your Personality, your tone, who is watching and money. A yes is a short interaction: look until they have had enough."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "TrainingInTalk",
+                    "Description": "Guild and temple training runs in the conversation: you name the skill in your sentence (its current value shows beside it), the trainer quotes a price that tone, disposition, reputation, rank and prejudice move, then the screen fades out for the session and back in. Off = the game's own training boxes, answered in the talk."
                 },
                 {
                     "$version": "v1",
@@ -940,6 +1017,84 @@
                     "Value": true,
                     "Name": "PersonalSpace",
                     "Description": "Zooming in on a portrait is leaning in: from 1.5x the NPC may notice how close you are and react (a remark, stepping back, a warning, ending the talk if you keep at it)."
+                }
+            ]
+        },
+        {
+            "$version": "v1",
+            "Name": "Hotkeys",
+            "Description": "",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "Enabled",
+                    "Description": "Keyboard control of the conversation: mode keys, tone keys and the left menu. Only while the talk window is on top (typing boxes get every key). The game's own talk shortcuts on the same keys (A, W, F1-F3 by default) are switched off while a conversation is open."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
+                    "Value": "F1",
+                    "Name": "Talk",
+                    "Description": "Switch to Talk mode. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
+                    "Value": "F2",
+                    "Name": "View",
+                    "Description": "Switch to View mode. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
+                    "Value": "F3",
+                    "Name": "Interact",
+                    "Description": "Switch to Interact mode (when an act is available). Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
+                    "Value": "1",
+                    "Name": "Polite",
+                    "Description": "Polite tone. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
+                    "Value": "2",
+                    "Name": "Normal",
+                    "Description": "Normal tone. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
+                    "Value": "3",
+                    "Name": "Blunt",
+                    "Description": "Blunt tone. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
+                    "Value": "Return",
+                    "Name": "Confirm",
+                    "Description": "Picks the highlighted row of the left menu (keypad Enter too when this is Return). Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "MenuWASD",
+                    "Description": "W/S move through the left menu, A steps back, D opens a row that leads on (\"...\")."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "MenuArrows",
+                    "Description": "The arrow keys do the same as W/A/S/D in the left menu."
                 }
             ]
         }

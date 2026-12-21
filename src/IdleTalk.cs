@@ -40,7 +40,9 @@ namespace ConversationMode
         public static void LoadLines(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
             lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-            string text = RefusalLines.ReadLines(mod, "IdleLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchIdleLines.txt");
+            string text = RefusalLines.ReadLines(mod, "IdleLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchIdleLines.txt")
+                + "\n" + RefusalLines.ReadLines(mod, "SkimpyLines.txt")   // v0.78.3: Idle:Lower:<n>:Cloth:...Skimpy sections
+                + "\n" + RefusalLines.ReadLines(mod, "DayMoodLines.txt");   // v0.79.0: Idle:<Mood>:<n>:DayMood:<Word> sections
             if (string.IsNullOrEmpty(text)) return;
             List<string> cur = null;
             foreach (string raw in text.Split('\n'))
@@ -103,6 +105,9 @@ namespace ConversationMode
             // v0.66.0 race prejudice: an idle remark about the player's race (Web [Sum:PrejudiceChance] Idle)
             if (!refused && !lower)
             {
+                // v0.79.1 system 7 moment D: a bonded NPC may lightly bring up a key memory (one mention per talk)
+                string mi = LongMemory.IdleLine(c, mood == "Angry" ? -1 : mood == "Happy" ? 1 : 0);
+                if (!string.IsNullOrEmpty(mi)) return mi;
                 string ai = AreaOpinion.Line(c, "Idle");   // v0.76.1 system 9: town / region talk (once per talk)
                 if (!string.IsNullOrEmpty(ai)) return ai;
                 string pi = Prejudice.Maybe(c, "Idle");
@@ -171,7 +176,7 @@ namespace ConversationMode
 
         internal bool TestIdleNow()
         {
-            if (!IdleTalk.Enabled || activeWindow == null || idleStage >= 3) return false;
+            if (!IdleTalk.Enabled || activeWindow == null || (idleStage >= 3 && !Moments.Active(Social.Current))) return false;
             idleForce = true;
             return true;
         }
@@ -189,7 +194,8 @@ namespace ConversationMode
             // right after the last one with no frame in between (service popups reopening the talk); before, stage 3 carried over.
             if (!ReferenceEquals(Social.Current, idleCtx)) { idleCtx = Social.Current; ResetIdle(); }
             float now = Time.realtimeSinceStartup;
-            if (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f)
+            bool moment = Moments.Active(Social.Current);   // v0.84.0: an interaction moment's idle ticks are the NPC's patience, not the player's idleness
+            if (!moment && (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f))
             {
                 idleSince = now;
                 idleStage = 0;
@@ -205,6 +211,22 @@ namespace ConversationMode
                 // the wait starts over once the conversation is free again (stage kept: a line just said by us
                 // doesn't restart the escalation)
                 idleSince = now;
+                return;
+            }
+            if (moment)
+            {
+                // v0.84.0 interaction moment (Moments.cs): its own tick interval, patience roll, warning / overstay / idle lines
+                if (now - idleSince < Moments.IdleDue(c) && !idleForce) return;
+                idleForce = false;
+                idleSince = now;
+                string ml = null;
+                try { ml = Moments.IdleTick(c); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Moment idle: " + e.Message); }
+                if (!string.IsNullOrEmpty(ml))
+                {
+                    ml = SvcFill(ml, CurTone(), -1, null);
+                    if (BustSequenceActive || EyesUpBusy || WalkOutPending) AddSocialLine(ml);
+                    else lay.AddNpcLineKeepMenu(ml);
+                }
                 return;
             }
             if (idleStage >= 3) return;

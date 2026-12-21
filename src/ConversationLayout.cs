@@ -274,7 +274,7 @@ namespace ConversationMode
         public static readonly Color MetaBad = new Color(0.92f, 0.52f, 0.45f);
         public static readonly Color MetaGood = new Color(0.62f, 0.86f, 0.55f);
         public static readonly Color MetaInfo = new Color(0.80f, 0.80f, 0.78f);
-        struct MetaLine { public string Text; public Color Col; public float At; }
+        struct MetaLine { public string Text; public Color Col; public float At; public string Slot; }   // v0.86.2: Slot = one line replaced in place (hover)
         static readonly List<MetaLine> metaLines = new List<MetaLine>();
         static float lastRefreshAny = -10f;
         const int FeedMax = 5;
@@ -297,6 +297,24 @@ namespace ConversationMode
                 return;
             }
             metaLines.Add(new MetaLine { Text = text, Col = col, At = Time.realtimeSinceStartup });
+            if (metaLines.Count > 12) metaLines.RemoveAt(0);
+        }
+
+        // v0.86.2 (user 06:28): ONE line per slot, replaced in place (no stack, no scrolling), held while the slot is live.
+        public static void MetaSlot(string slot, string text, Color col)
+        {
+            float now = Time.realtimeSinceStartup;
+            int i = metaLines.FindIndex(m => m.Slot == slot);
+            if (string.IsNullOrEmpty(text)) { if (i >= 0) metaLines.RemoveAt(i); return; }
+            if (i >= 0)
+            {
+                MetaLine m = metaLines[i];
+                if (m.Text != text) { m.Text = text; m.Col = col; }
+                m.At = Mathf.Max(m.At, now - 1f);   // held: never fades while live (fade-in done once)
+                metaLines[i] = m;
+                return;
+            }
+            metaLines.Add(new MetaLine { Text = text, Col = col, At = now, Slot = slot });
             if (metaLines.Count > 12) metaLines.RemoveAt(0);
         }
 
@@ -349,7 +367,8 @@ namespace ConversationMode
         }
         const float NoticeSeconds = 5f;
         // Own topic rows: each row shows the full line the player will say, wrapped.
-        class Row { public Button button; public TextLabel label; public string raw, full, shown, key; public int lines = -1; public int about = -1; public int src = -1; public int kind; public bool org, isNew, grey; public int score; public TalkManager.ListItem item; public Action act; }   // kind: 0 topic, 1 about, 2 organisation row, 3 back, 4 social act, 6 contextual response
+        Row hoverMetaNow, hoverMetaRow;   // v0.85.11
+        class Row { public Button button; public TextLabel label; public string raw, full, shown, key; public int lines = -1; public int about = -1; public int src = -1; public int kind; public bool org, isNew, grey; public string side, hoverMeta; public TextLabel sideLabel; public int score; public TalkManager.ListItem item; public Action act; }   // kind: 0 topic, 1 about, 2 organisation row, 3 back, 4 social act, 6 contextual response
 
         // v0.22.5 (user, Oblivion style): questions this NPC has already answered are drawn grey. Remembered per NPC
         // v0.67.19: saved with the game (GameMemory.cs), so a loaded save or another character never sees another run's marks.
@@ -940,6 +959,7 @@ namespace ConversationMode
 
             FreezeWatch.Step("layout L921");
             UpdateTalking();
+            try { TickHotkeys(); } catch (Exception hk) { Debug.LogWarning("[ConversationMode] Hotkeys: " + hk.Message); }   // v0.85.3
             FreezeWatch.Step("layout L923");
             TickViewMode();   // v0.57.0
             TickFistLower();   // v0.63.9
@@ -1010,11 +1030,16 @@ namespace ConversationMode
         // v0.63.6 (user): the modes you are not in are greyed out, the current one keeps its colours.
         readonly Dictionary<Button, Texture2D> modeIcons = new Dictionary<Button, Texture2D>();
         static readonly Dictionary<Texture2D, Texture2D> greyIcons = new Dictionary<Texture2D, Texture2D>();
-        static Texture2D GreyIcon(Texture2D src)
+        static Texture2D GreyIcon(Texture2D src) { return ToneIcon(src, false); }
+        // v0.79.4 (user 21:44: the selected talk icon looked greyed out): the current mode's icon is lifted towards white.
+        static readonly Dictionary<Texture2D, Texture2D> brightIcons = new Dictionary<Texture2D, Texture2D>();
+        static Texture2D BrightIcon(Texture2D src) { return ToneIcon(src, true); }
+        static Texture2D ToneIcon(Texture2D src, bool bright)
         {
             if (src == null) return null;
             Texture2D g;
-            if (greyIcons.TryGetValue(src, out g)) return g;
+            Dictionary<Texture2D, Texture2D> cache = bright ? brightIcons : greyIcons;
+            if (cache.TryGetValue(src, out g)) return g;
             g = src;
             RenderTexture prev = RenderTexture.active, rt = null;
             try
@@ -1027,6 +1052,12 @@ namespace ConversationMode
                 Color32[] px = t.GetPixels32();
                 for (int i = 0; i < px.Length; i++)
                 {
+                    if (bright)
+                    {
+                        // halfway to white, so it reads as lit rather than greyed (alpha unchanged)
+                        px[i] = new Color32((byte)(px[i].r + (255 - px[i].r) * 0.55f), (byte)(px[i].g + (255 - px[i].g) * 0.55f), (byte)(px[i].b + (255 - px[i].b) * 0.55f), px[i].a);
+                        continue;
+                    }
                     byte l = (byte)((px[i].r * 30 + px[i].g * 59 + px[i].b * 11) / 100 * 0.6f);
                     px[i] = new Color32(l, l, l, (byte)(px[i].a * 0.8f));
                 }
@@ -1042,7 +1073,7 @@ namespace ConversationMode
                 RenderTexture.active = prev;
                 if (rt != null) RenderTexture.ReleaseTemporary(rt);
             }
-            greyIcons[src] = g;
+            cache[src] = g;
             return g;
         }
 
@@ -1051,7 +1082,7 @@ namespace ConversationMode
             foreach (var kv in modeIcons)
             {
                 if (kv.Key == null) continue;
-                Texture2D want = kv.Key == cur ? kv.Value : GreyIcon(kv.Value);
+                Texture2D want = kv.Key != cur ? GreyIcon(kv.Value) : (cur == btnModeTalk ? BrightIcon(kv.Value) : kv.Value);
                 if (want != null && kv.Key.BackgroundTexture != want) kv.Key.BackgroundTexture = want;
             }
         }
@@ -1086,6 +1117,104 @@ namespace ConversationMode
         bool IsStrip(BaseScreenComponent c)
         {
             return c == btnModeTalk || c == btnModeView || c == btnModeInteract || c == modeMark || c == handFist || c == fistPanel;
+        }
+
+        // ---------------- v0.85.3 (user 2026-12-21 05:30): keyboard hotkeys (settings section Hotkeys, ON) ----------------
+        // Mode strip keys (F1 Talk, F2 View, F3 Interact), tone keys (1 Polite, 2 Normal, 3 Blunt), the left menu with WASD
+        // and/or the arrows (up/down = move, left = back, right = open a "..." row) and Enter to confirm. Only while the talk
+        // window is the top window (a typing box over it gets every key). The game's own talk shortcuts that use the same keys
+        // (A Tell me about, W Where is, F1-F3 tones in DFU's defaults) are switched off on the parked buttons while CM runs
+        // and given back when the window is restored.
+        public static bool HotkeysOn = true, MenuWasd = true, MenuArrows = true;
+        public static KeyCode KeyTalk = KeyCode.F1, KeyView = KeyCode.F2, KeyInteract = KeyCode.F3;
+        public static KeyCode KeyPolite = KeyCode.Alpha1, KeyNormal = KeyCode.Alpha2, KeyBlunt = KeyCode.Alpha3, KeyConfirm = KeyCode.Return;
+        int kbRow = -1;
+        Vector3 kbMouse;
+        readonly Dictionary<Button, HotkeySequence> savedHotkeys = new Dictionary<Button, HotkeySequence>();
+
+        public static KeyCode ParseKey(string s, KeyCode fallback)
+        {
+            if (string.IsNullOrEmpty(s)) return fallback;
+            string t = s.Trim();
+            if (t.Length == 1 && char.IsDigit(t[0])) t = "Alpha" + t;   // "1" -> the number row key
+            if (t.Equals("Enter", StringComparison.OrdinalIgnoreCase)) t = "Return";
+            try { return (KeyCode)Enum.Parse(typeof(KeyCode), t, true); }
+            catch { Debug.LogWarning("[ConversationMode] Hotkeys: unknown key '" + s + "', using " + fallback + "."); return fallback; }
+        }
+
+        void MuteVanillaHotkeys()
+        {
+            if (savedHotkeys.Count > 0) return;
+            foreach (Button b in new[] { origTellMeAbout, origWhereIs, origPolite, origNormal, origBlunt })
+            {
+                if (b == null || savedHotkeys.ContainsKey(b)) continue;
+                savedHotkeys[b] = b.Hotkey;
+                b.Hotkey = HotkeySequence.None;
+            }
+        }
+
+        void RestoreVanillaHotkeys()
+        {
+            foreach (var kv in savedHotkeys) if (kv.Key != null) kv.Key.Hotkey = kv.Value;
+            savedHotkeys.Clear();
+        }
+
+        static bool Down(KeyCode k) { return k != KeyCode.None && Input.GetKeyDown(k); }
+
+        void TickHotkeys()
+        {
+            if (!HotkeysOn || mainPanel == null) { kbRow = -1; if (savedHotkeys.Count > 0) RestoreVanillaHotkeys(); return; }
+            MuteVanillaHotkeys();
+            if (DaggerfallUI.UIManager == null || !ReferenceEquals(DaggerfallUI.UIManager.TopWindow, window)) return;
+            if (kbRow >= 0 && (Input.mousePosition - kbMouse).sqrMagnitude > 9f) kbRow = -1;   // the mouse moved: it highlights again
+            if (ModeStripOn && !history && !offerActive && btnModeTalk != null)
+            {
+                if (Down(KeyTalk)) SetMode(0);
+                else if (Down(KeyView)) SetMode(1);
+                else if (Down(KeyInteract) && btnModeInteract != null && AnyInteractAct()) SetMode(2);
+            }
+            if (!history && tonePolite != null && tonePolite.Enabled)
+            {
+                if (Down(KeyPolite)) ToneClick(0, origPolite);
+                else if (Down(KeyNormal)) ToneClick(1, origNormal);
+                else if (Down(KeyBlunt)) ToneClick(2, origBlunt);
+            }
+            if (talking || Hidden || history || offerActive) return;
+            bool up = (MenuWasd && Input.GetKeyDown(KeyCode.W)) || (MenuArrows && Input.GetKeyDown(KeyCode.UpArrow));
+            bool down = (MenuWasd && Input.GetKeyDown(KeyCode.S)) || (MenuArrows && Input.GetKeyDown(KeyCode.DownArrow));
+            bool left = (MenuWasd && Input.GetKeyDown(KeyCode.A)) || (MenuArrows && Input.GetKeyDown(KeyCode.LeftArrow));
+            bool right = (MenuWasd && Input.GetKeyDown(KeyCode.D)) || (MenuArrows && Input.GetKeyDown(KeyCode.RightArrow));
+            bool confirm = Down(KeyConfirm) || (KeyConfirm == KeyCode.Return && Input.GetKeyDown(KeyCode.KeypadEnter));
+            if (!(up || down || left || right || confirm)) return;
+            kbMouse = Input.mousePosition;
+            int n = rows.Count;
+            if (up || down)
+            {
+                if (n == 0) return;
+                if (kbRow < 0 || kbRow >= n) kbRow = Mathf.Clamp(firstRow, 0, n - 1);
+                else kbRow = Mathf.Clamp(kbRow + (down ? 1 : -1), 0, n - 1);
+                if (kbRow < firstRow) firstRow = kbRow;
+                else
+                {
+                    int lastShown = -1;
+                    for (int i = 0; i < n; i++) if (rows[i].button != null && rows[i].button.Enabled) lastShown = i;
+                    if (lastShown >= 0 && kbRow > lastShown) ScrollRows(kbRow - lastShown);
+                }
+                return;
+            }
+            if (left)
+            {
+                if (catBack != null && catBack.Enabled) { UiClick(); BackClicked(); kbRow = 0; }
+                return;
+            }
+            if (kbRow < 0 || kbRow >= n) return;
+            Row r = rows[kbRow];
+            string t = r.shown ?? r.full ?? "";
+            bool opens = t.TrimEnd().EndsWith("...") || r.kind == 2 || r.kind == 5;
+            if (right && !opens) return;
+            UiClick();
+            RowClicked(r);
+            kbRow = 0;
         }
 
         // v0.63.5: the flags are static and shared by every talk window; a fresh window starts in Talk.
@@ -1509,6 +1638,23 @@ namespace ConversationMode
             rootSawTalk = false;
             rootAskedAt = Time.unscaledTime;
         }
+        void RootSwitch()
+        {
+            rootAfterAnswer = false;
+            GoMainMenu();
+            lastTopicList = null;
+            firstRow = 0;
+        }
+        // v0.82.3 (user: no blink at all; 0.82.1 switched while the NPC talked and the blink moved to the click): the switch
+        // back to the main menu happens inside the frame the talk ends, BEFORE the menus are shown again, so the first frame
+        // with menus already has the main menu rows. Called from UpdateTalking's end branch.
+        void RootSwitchAtTalkEnd()
+        {
+            if (!rootAfterAnswer || !rootSawTalk) return;
+            if (!askPath && !leftTopics && !askMenu) { rootAfterAnswer = false; return; }
+            if (offerActive || InRespStep || history) return;
+            RootSwitch();
+        }
         void TickRootAfterAnswer()
         {
             if (!rootAfterAnswer) return;
@@ -1517,10 +1663,10 @@ namespace ConversationMode
             // wait for the answer to be spoken (or 1.5 s if nothing was said, e.g. a service window opened)
             if (!rootSawTalk && Time.unscaledTime - rootAskedAt < 1.5f) return;
             if (offerActive || InRespStep || history) return;
-            rootAfterAnswer = false;
-            GoMainMenu();
-            lastTopicList = null;
-            firstRow = 0;
+            RootSwitch();
+            // v0.82.1: menus already visible: build the main menu in this same frame (no frame of the old rows)
+            SyncRows();
+            ApplyLeftMenu();
         }
         string pathCat;        // "Ask" (about you), "Places", "People", "Things"
         string pathGroup;      // worded group inside Places ("a pawn shop named...")
@@ -1624,8 +1770,22 @@ namespace ConversationMode
             if (list == null) return qt == TalkManager.QuestionType.OrganizationInfo ? 0 : -1;
             int n = 0;
             foreach (TalkManager.ListItem it in list)
-                if (it != null && it.type == TalkManager.ListItemType.Item && it.questionType == qt) n++;
+                if (it != null && it.type == TalkManager.ListItemType.Item && (qt == TalkManager.QuestionType.OrganizationInfo ? RealOrg(it) : it.questionType == qt)) n++;
             return n;
+        }
+
+        // v0.81.1 (user 2026-12-21 00:14: "AD as its own separate category on CM's main menu"): Advanced Dialogue marks its own
+        // topics (Any advice?, Who are you?, places, deities...) as OrganizationInfo without a real faction. Only a topic that
+        // resolves to a real faction is an organisation (Ask path, org picker); the rest stay in the Advanced Dialogue category.
+        internal static bool RealOrg(TalkManager.ListItem it)
+        {
+            if (it == null || it.type != TalkManager.ListItemType.Item || it.questionType != TalkManager.QuestionType.OrganizationInfo || it.factionID <= 0) return false;
+            try
+            {
+                DaggerfallConnect.Arena2.FactionFile.FactionData fd;
+                return GameManager.Instance.PlayerEntity.FactionData.GetFactionData(it.factionID, out fd) && fd.id != 0;
+            }
+            catch { return false; }
         }
 
         bool OrgPath { get { return CategoriesLeft && askPath && leftTopics && pathCat == "Orgs"; } }
@@ -1950,12 +2110,14 @@ namespace ConversationMode
             if (list == null) return true;
             foreach (TalkManager.ListItem it in list)
                 if (it != null && it.type == TalkManager.ListItemType.Item && it.questionType != TalkManager.QuestionType.News
-                    && it.questionType != TalkManager.QuestionType.WhereAmI && it.questionType != TalkManager.QuestionType.OrganizationInfo)
+                    && it.questionType != TalkManager.QuestionType.WhereAmI && !RealOrg(it))   // v0.81.1: AD's own "organisation" topics stay here
                     return true;
             return false;
         }
 
-        static bool AskAvailable() { return AboutTalk.Active && !ConversationModeMain.Refused; }
+        // v0.81.3 (user 2026-12-21: never asked for it): a refusing NPC can still be asked about itself; Web [First:NameGive] and
+        // [Sum:AboutGuard] Refused rows decide whether it answers. The old "hidden when the NPC refuses" (v0.21.0) was assumed.
+        internal static bool AskAvailable() { return AboutTalk.Active; }
 
         static bool HasTopics(List<TalkManager.ListItem> list)
         {
@@ -2157,12 +2319,13 @@ namespace ConversationMode
         // ---------------- Contextual responses (v0.41.0) ----------------
         // User (2026-12-17): the response rows are options ADDED on top of the normal menu, in whatever category is
         // open, in the regular row colour and width. Asking anything else closes them (OnOtherChoice).
-        public class ResponseRow { public string[] Labels; public Action Act; public bool Opens, Grey; }   // v0.43.0: Grey = tried and failed (shown, does nothing)   // Opens: leads to a step ("..." rule)
+        public class ResponseRow { public string[] Labels; public Action Act; public bool Opens, Grey, Dim; public string Side, HoverMeta; }   // v0.85.11: HoverMeta = a meta feed line while the row is hovered (training: current skill)   // v0.85.1: Dim = drawn grey but still pressable (peek again)   // v0.85.0: Side = small value on the right (training: the skill now)   // v0.43.0: Grey = tried and failed (shown, does nothing)   // Opens: leads to a step ("..." rule)
         List<ResponseRow> responseRows;
         int responseVersion, responseShown = -1;
         bool lastRespOnly;
         public Action OnOtherChoice;
         public bool HasResponseRows { get { return responseRows != null; } }
+        public bool HasRow(ResponseRow r) { return r != null && responseRows != null && responseRows.Contains(r); }   // v0.85.8
         public bool ServiceRows;   // v0.46.3: the rows are the services path (not a contextual event's), keep them
 
         // Left category menu: the leads (Apologize, Bribe...) sit in the main menu under Social / Ask; a lead with choices
@@ -2173,6 +2336,7 @@ namespace ConversationMode
         public void SetResponseRows(List<ResponseRow> list, bool lockTone, string[] header = null, Action back = null)
         {
             if (offerActive) EndOffer();
+            GoldHud = false;   // v0.85.0: each step that is a transaction sets it again after this (user rule: gold shown on every transaction)
             responseRows = list;
             ResponseToneLock = lockTone;
             respHeader = header;
@@ -2329,7 +2493,7 @@ namespace ConversationMode
                 ResponseRow rr = responseRows[i];
                 string text = rr.Labels != null && rr.Labels.Length > 0 ? rr.Labels[Mathf.Clamp(t, 0, rr.Labels.Length - 1)] : "";
                 if (rr.Opens) text = Lead(text);
-                rows.Insert(0, new Row { full = text, shown = text, kind = 6, act = rr.Grey ? null : rr.Act, grey = rr.Grey });
+                rows.Insert(0, new Row { full = text, shown = text, kind = 6, act = rr.Grey ? null : rr.Act, grey = rr.Grey || rr.Dim, side = rr.Side, hoverMeta = rr.HoverMeta });
             }
         }
 
@@ -2710,6 +2874,7 @@ namespace ConversationMode
             }
             if (input || expired || history)
             {
+                RootSwitchAtTalkEnd();   // v0.82.3: main menu rows ready before the menus come back
                 StopTalking();
                 // v0.19.7: the snapshot was taken when talking began (often before this frame's layout ran), so
                 // its values can be stale for a frame: re-run the layout's own visibility now (the flicker).
@@ -3023,10 +3188,11 @@ namespace ConversationMode
                     continue;
                 }
                 // v0.39.5 (user): news, where am I and the organisations live in the Ask path, not in Social.
+                bool realOrg = RealOrg(item);   // v0.81.1: AD topics without a real faction are not organisations
                 bool pathTopic = item != null && item.type == TalkManager.ListItemType.Item && (item.questionType == TalkManager.QuestionType.News
-                    || item.questionType == TalkManager.QuestionType.WhereAmI || item.questionType == TalkManager.QuestionType.OrganizationInfo);
+                    || item.questionType == TalkManager.QuestionType.WhereAmI || realOrg);
                 if (socialOnly && CategoriesLeft && pathTopic) continue;
-                if (orgPath && !(pathTopic && item.questionType == TalkManager.QuestionType.OrganizationInfo)) continue;
+                if (orgPath && !realOrg) continue;
                 if (item != null && item.type == TalkManager.ListItemType.Item && toneObj != null)
                 {
                     raw = QuestionFor(i, item, toneObj);
@@ -3047,14 +3213,14 @@ namespace ConversationMode
                 else if (CategoriesLeft && worded && raw != null && item != null && item.type == TalkManager.ListItemType.Item
                     && !string.IsNullOrEmpty(item.caption))
                 {
-                    label = item.caption.Trim() + RowEnd[Mathf.Clamp(wordTone, 0, 2)];   // v0.48.6: the row finishes the header's sentence
+                    label = item.caption.Trim().TrimEnd('?') + RowEnd[Mathf.Clamp(wordTone, 0, 2)];   // v0.48.6: the row finishes the header's sentence; v0.81.1: never "??"
                     // v0.77.19 (user-approved org path): "...namely the Thieves Guild?", not "namely The Thieves Guild?"
                     if (item.questionType == TalkManager.QuestionType.OrganizationInfo && label.StartsWith("The ")) label = "the " + label.Substring(4);
                 }
                 rows.Add(new Row
                 {
                     raw = raw, full = shown, shown = label, key = TopicKey(item), src = i, item = item,
-                    org = item != null && item.type == TalkManager.ListItemType.Item && item.questionType == TalkManager.QuestionType.OrganizationInfo,
+                    org = realOrg,
                 });
             }
             if (socialOnly)
@@ -3129,6 +3295,20 @@ namespace ConversationMode
             row.label.ShadowColor = new Color(0, 0, 0, 0.8f);
             row.button.Components.Add(row.label);
             row.button.Size = new Vector2(RowWidthFor(row.label), RowHeightFor(row.label));
+            if (!string.IsNullOrEmpty(row.side))
+            {
+                // v0.85.0: a small plain value on the right of the row (training: the skill's current value), like the held gold
+                row.sideLabel = new TextLabel();
+                row.sideLabel.TextScale = row.label.TextScale * 0.8f;
+                sizedLabels.Add(row.sideLabel);
+                ApplyFont(row.sideLabel);
+                row.sideLabel.Text = Txt.Clean(row.side);
+                row.sideLabel.ShadowPosition = new Vector2(1, 1);
+                row.sideLabel.ShadowColor = new Color(0, 0, 0, 0.8f);
+                row.sideLabel.TextColor = ColAsked;
+                row.button.Components.Add(row.sideLabel);
+                PlaceSide(row);
+            }
             Row captured = row;
             row.button.OnMouseClick += (s, p) => { UiClick(); RowClicked(captured); };
             topicArea.Components.Add(row.button);
@@ -3560,10 +3740,12 @@ namespace ConversationMode
                 fontsChanged = true;
             }
             float want = scale * FontSize;   // v0.41.4: every label, so rows, headers and menus match
+            bool styledSub = ReferenceEquals(l, subtitle);
+            if (styledSub) want *= SubtitleStyle.Scale;   // v0.83.0 style size (MaxWidth already compensates for TextScale)
             if (Mathf.Abs(l.TextScale - want) > 0.001f)
             {
                 l.TextScale = want;
-                fontsChanged = true;
+                if (!styledSub) fontsChanged = true;   // a styled subtitle size is no reason to re-anchor the panel (services rebuild)
             }
         }
 
@@ -3802,6 +3984,12 @@ namespace ConversationMode
         }
 
         // Rows from firstRow down while they fit; the rest are hidden.
+        static void PlaceSide(Row r)
+        {
+            if (r.sideLabel == null) return;
+            r.sideLabel.Position = new Vector2(Mathf.Max(r.label.TextWidth + 6f, r.button.Size.x - r.sideLabel.TextWidth - 2f), 1f + Mathf.Max(0f, (r.label.TextHeight / Mathf.Max(1, r.label.NumTextLines) - r.sideLabel.TextHeight) * 0.5f));
+        }
+
         void LayoutRows()
         {
             float y = 0;
@@ -3815,6 +4003,7 @@ namespace ConversationMode
                     FitRow(r.label, Kh(r, r.shown ?? r.full));
                     r.lines = r.label.NumTextLines;
                     r.button.Size = new Vector2(RowWidthFor(r.label), RowHeightFor(r.label));
+                    PlaceSide(r);
                 }
                 bool show = i >= firstRow && y + r.button.Size.y <= topicHeight;
                 r.button.Enabled = show;
@@ -3822,11 +4011,21 @@ namespace ConversationMode
                     continue;
                 r.button.Position = new Vector2(0, y);
                 y += r.button.Size.y + RowGap;
-                bool hover = Over(r.button);
+                bool hover = kbRow >= 0 ? i == kbRow : Over(r.button);   // v0.85.3: the keyboard row while keys steer the menu
+                if (hover && r.hoverMeta != null) hoverMetaNow = r;
                 r.button.BackgroundColor = hover ? Parchment : Color.clear;
                 r.label.TextColor = hover ? InkOnParchment : (r.grey || WasAsked(r.key)) ? ColAsked : (!SingleClickAsk && RowId(r) == selectedRow && r.kind < 2) ? ColSelected : ColNormal;   // v0.23.19 (user): no yellow for the last clicked row   // v0.23.11 (user): asked = grey even if it was the last one pressed
                 r.label.ShadowPosition = hover ? Vector2.zero : new Vector2(1, 1);
+                if (r.sideLabel != null) { r.sideLabel.TextColor = hover ? InkOnParchment : ColAsked; r.sideLabel.ShadowPosition = r.label.ShadowPosition; }
             }
+            // v0.85.11 (user 06:13): the hovered row's meta line. v0.86.2 (user 06:28): ONE line, replaced in place as the
+            // hover moves, kept while the step with such rows is shown, gone when the step is left.
+            if (hoverMetaNow != null) hoverMetaRow = hoverMetaNow;
+            bool stepLive = false;
+            if (hoverMetaRow != null) for (int i = 0; i < rows.Count && !stepLive; i++) if (ReferenceEquals(rows[i], hoverMetaRow)) stepLive = true;
+            if (!stepLive || history) { if (hoverMetaRow != null) MetaSlot("hover", null, MetaInfo); hoverMetaRow = null; }
+            else MetaSlot("hover", hoverMetaRow.hoverMeta, MetaInfo);
+            hoverMetaNow = null;
             if (!history)
             {
                 rowsUp.Enabled = firstRow > 0;
@@ -3933,6 +4132,7 @@ namespace ConversationMode
         {
             if (row == null)
                 return;
+            ConversationModeMain.ChoiceMade();   // v0.86.3: a new choice = no longer "directly after" a denial
             if (row.kind == 4 || row.kind == 6 || row.kind == 7)
             {
                 if (row.act != null) row.act();
@@ -4174,7 +4374,11 @@ namespace ConversationMode
                 lastSubtitle = text;
                 lastSubtitleIndex = lastNpcIndex;
                 SplitActions(text, out speechText, out actionText);
-                subtitle.Text = Txt.Clean(speechText);
+                // v0.83.0 tone-styled subtitles: one style per new line (Web [First:SubtitleStyle]); caps after Clean, grey whispers
+                try { SubtitleStyle.OnNewLine(Social.Current, speechText); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Subtitle style: " + e.Message); }
+                subtitle.Text = SubtitleStyle.StyleText(Txt.Clean(speechText));
+                subtitle.TextColor = SubtitleStyle.GreyText ? SubtitleStyle.Grey : ColSubtitle;
+                ApplyFont(subtitle);   // v0.83.0: the style size before typing starts (typing reads the laid-out glyphs)
                 actionLabel.Text = Txt.Clean(actionText);
                 talkingChars = text.Length;
                 // v0.20.0: the speech types out in this NPC's own rhythm; an *action* shows first, speech after a beat.
@@ -4203,7 +4407,7 @@ namespace ConversationMode
                         StartTalking();
                 }
             }
-            subtitle.Position = new Vector2(160f - subtitle.TextWidth * 0.5f, SubtitleBottom - subtitle.TextHeight);
+            subtitle.Position = new Vector2(160f - subtitle.TextWidth * 0.5f, SubtitleBottom - subtitle.TextHeight) + SubtitleStyle.ShakeOffset();   // v0.83.0 shout burst / shaky tremble
         }
 
         string speechText = "", actionText = "";
@@ -4278,6 +4482,7 @@ namespace ConversationMode
         // ---------------- Restore ----------------
         public void Restore()
         {
+            RestoreVanillaHotkeys();   // v0.85.3
             if (topics != null)
             {
             }

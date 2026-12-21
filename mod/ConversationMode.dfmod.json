@@ -1,6 +1,6 @@
 {
     "ModTitle": "Conversation Mode",
-    "ModVersion": "0.78.1",
+    "ModVersion": "0.86.6",
     "ModAuthor": "MasterRoshiHehe",
     "ContactInfo": "",
     "DFUnity_Version": "1.1.1",
@@ -15,6 +15,9 @@
         "Assets/Game/Mods/ConversationMode/GreetingLines.txt",
         "Assets/Game/Mods/ConversationMode/EyesUpLines.txt",
         "Assets/Game/Mods/ConversationMode/SpaceLines.txt",
+        "Assets/Game/Mods/ConversationMode/SkimpyLines.txt",
+        "Assets/Game/Mods/ConversationMode/DayMoodLines.txt",
+        "Assets/Game/Mods/ConversationMode/MemoryIdleLines.txt",
         "Assets/Game/Mods/ConversationMode/ExposedLewdLines.txt",
         "Assets/Game/Mods/ConversationMode/ExposedWarmLines.txt",
         "Assets/Game/Mods/ConversationMode/ExposedLewdFactionLines.txt",
@@ -77,6 +80,8 @@
         "Assets/Game/Mods/ConversationMode/MemoryLines.txt",
         "Assets/Game/Mods/ConversationMode/ChildWarnLines.txt",
         "Assets/Game/Mods/ConversationMode/WitnessLines.txt",
+        "Assets/Game/Mods/ConversationMode/WitnessHeardLines.txt",
+        "Assets/Game/Mods/ConversationMode/WitnessAvengeLines.txt",
         "Assets/Game/Mods/ConversationMode/AreaLines.txt",
         "Assets/Game/Mods/ConversationMode/DonationLines.txt",
         "Assets/Game/Mods/ConversationMode/GuildJoinLines.txt",
@@ -99,7 +104,12 @@
         "Assets/Game/Mods/ConversationMode/Voices/CMVoice_Ohmes_Female_Nya4_High.bytes",
         "Assets/Game/Mods/ConversationMode/Voices/CMVoice_Ohmes_Female_Nya5_High.bytes",
         "Assets/Game/Mods/ConversationMode/Voices/CMVoice_Ohmes_Female_Nya6_High.bytes",
-        "Assets/Game/Mods/ConversationMode/Voices/CMVoice_Redguard_Female_E_Low.bytes"
+        "Assets/Game/Mods/ConversationMode/Voices/CMVoice_Redguard_Female_E_Low.bytes",
+        "Assets/Game/Mods/ConversationMode/SecondChanceWebLines.txt",
+        "Assets/Game/Mods/ConversationMode/ToneFeedbackWebLines.txt",
+        "Assets/Game/Mods/ConversationMode/PeekAskLines.txt",
+        "Assets/Game/Mods/ConversationMode/PeekLines.txt",
+        "Assets/Game/Mods/ConversationMode/TrainAskLines.txt"
     ],
     "Dependencies": [
         {

@@ -2,6 +2,16 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.86.6 (2026-12-21)
+Summary of 0.78.2 - 0.86.6, written from the version comments in the sources (no handoff file covers these versions).
+- Peek and money choices (0.84.0 - 0.86.3, Peek.cs, FistsDeal.cs): ask an NPC to let you look, pay or haggle (0.85.1), and raise your fists at a price or right after a refusal; Red Lantern workers sell the look and tolerate free looks less (0.85.8); gold is shown on every transaction (0.84.4).
+- Training in the conversation (0.85.0 - 0.86.1, Training.cs): skills are listed and trained inside the talk, Roleplay and Realism prices are followed (0.85.5), capped skills are listed with a "can't train you further" answer, hovered rows show one meta line (0.85.11 - 0.86.2).
+- Creature voice profiles (0.82.0, CreatureVoice.cs) and tone-styled NPC subtitles (0.83.0, SubtitleStyle.cs); Redguard and Dunmer voices pitched higher (0.85.3 - 0.85.7); keyboard hotkeys (0.85.3, Hotkeys settings section, on).
+- Witnesses: line of sight and hearing per NPC, "heard, not seen" (0.80.0); relation to the victim and avenge / approve reactions (0.81.0).
+- Day mood: Grumpy, Cheerful, Hurried or Tired shifts second chances a little (0.79.0, DayMood.cs); a bonded NPC may lightly bring up a key memory when you are slow to answer (0.79.1, Moments.cs).
+- Skimpy Lower-portrait clothing tag opens its own line keys (0.78.2 - 0.78.3, SkimpyLines.txt); Vampire and other tag-only races (0.81.2).
+- Advanced Dialogue topics get their own menu category (0.81.1); a refusing NPC can still be asked about itself and may keep its name (0.81.3); donation and temple follow-ups fixed (0.79.2 - 0.79.3); selected talk icon no longer looks greyed (0.79.4); menus switch without a blink (0.82.1 - 0.82.3).
+- 0.86.4 - 0.86.6: final fixes and line files (TrainAskLines, PeekLines, PeekAskLines, DayMoodLines, MemoryIdleLines, WitnessHeardLines, WitnessAvengeLines, SecondChanceWebLines, ToneFeedbackWebLines).
 ## 0.78.1 (2026-12-20)
 - Creature races: the NPCFR `Race:<Key>` tag (set in the Weeberfall editor, list in Web.txt `[List:CreatureRaces]`) makes daedra, ghosts, spriggans and the like talk as their own race: they keep their name-bank voice, show at a glance, have no race prejudice by default and get age-neutral lines (`[Ageless]`).
 - 0.78.0: Weeberfall Censored look support: `PortraitFocusCen`, `PortraitTagsCen` and `MouthOverlayCen` keys for a record's censored portrait, and the look switch is followed live.
