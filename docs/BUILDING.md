@@ -7,7 +7,7 @@ DFU's runtime compiler can crash on some installs, so the mod ships as a precomp
 Use `mcs` (Mono) against the `Managed` folder of a DFU 1.1.1 Windows build (`DaggerfallUnity_Data\Managed`, not redistributable, so CI cannot do this step):
 
 ```
-mcs -target:library -out:mod/prebuilt/ConversationMode.dll.bytes -r:<Managed>\*.dll src\*.cs src\NVorbis\*.cs src\NVorbis\*\*.cs
+mcs -target:library -out:mod/prebuilt/ConversationMode.dll.bytes -r:<Managed>\*.dll src\*.cs (all .cs under src\NVorbis, 3 levels deep: use `dir /s /b src\NVorbis\*.cs` or a shell glob **)
 ```
 
 (Add `-r:` entries for each DLL your mcs needs: UnityEngine*, Assembly-CSharp, 0Harmony from Daggerfall.Harmony if referenced.) Commit the resulting `mod/prebuilt/ConversationMode.dll.bytes`.
