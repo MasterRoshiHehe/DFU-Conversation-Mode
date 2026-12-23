@@ -136,6 +136,7 @@ namespace ConversationMode
             {
                 TickServiceAfter(ui);   // v0.62.0
                 TickFollowUpStep();
+                TickCure();   // v0.91.0: "Health restored" after a temple member's free healing
                 return;
             }
 
@@ -647,6 +648,12 @@ namespace ConversationMode
         public static bool AbsorbMessageBoxes = true;   // Window > PopupsInConversation (v0.22.2)
 
         static float lastButtonClick = -1f;
+        // v0.86.8: the game's asset unload on a window close waits until the talk's zoom-out has settled.
+        public static bool UnloadUnused_Prefix()
+        {
+            try { return !ConversationModeMain.DeferUnload(); } catch { return true; }
+        }
+
         public static bool PlayOneShot_Prefix(DaggerfallWorkshop.SoundClips clip)
         {
             if (clip != DaggerfallWorkshop.SoundClips.ButtonClick)
@@ -679,7 +686,12 @@ namespace ConversationMode
                 DaggerfallTalkWindow talk = m != null ? m.ActiveTalkWindow : null;
                 if (talk == null || box.PreviousWindow != talk || text.IndexOf('%') >= 0)
                     return;
-                ConversationLayout.Notice(text.Trim());
+                // v0.93.0 (one sentence per message, global): the box's text is said by the NPC like any other line (paced
+                // after the current one, split into sentences by the layout, one history entry). Setting off = the old notice.
+                if (ConversationLayout.OneSentence && m.CurrentLayout() != null)
+                    m.SayLines(new List<string> { text.Trim() }, null);
+                else
+                    ConversationLayout.Notice(text.Trim());
                 if (DaggerfallUI.UIManager.TopWindow == box)
                     box.CloseWindow();
                 Debug.Log("[ConversationMode] Message box shown in the conversation: " + text.Trim());
@@ -747,6 +759,7 @@ namespace ConversationMode
 
                 ConversationModeMain.Refused = false;
                 Prejudice.ForcedBrush = false;
+                BrushReason.Clear();   // v0.89.0
                 RefusalLines.LastGreeting = null;
                 int reaction = (int)Get(__instance, "reactionToPlayer");
                 bool wasRejected = (bool)Get(__instance, "alreadyRejectedOnce");
@@ -758,6 +771,7 @@ namespace ConversationMode
                 string greeting = hard ? null : (string)Call(__instance, "GetNPCQuestGreeting");
                 int record = 0;
                 bool refused = hard;
+                bool fearRefused = false, rolledNo = false;   // v0.89.0 brush-off reason
                 if (string.IsNullOrEmpty(greeting))
                 {
                     Set(__instance, "alreadyRejectedOnce", false);
@@ -768,19 +782,23 @@ namespace ConversationMode
                     if (hard && !rejectedNow)
                         record = DislikeGreeting;
                     refused = hard || rejectedNow;
+                    rolledNo = rejectedNow && !hard;
                     // v0.66.0 race prejudice: a hostile NPC may refuse the player's race outright today (Web [Sum:PrejudiceRefuseChance])
                     Prejudice.ForcedBrush = false;
-                    if (!refused && !persuaded && Prejudice.Refuses(__instance))
+                    // v0.99.4: never for a quest NPC (this mod's own refusals; the game's are kept)
+                    bool questNpc = __instance.CurrentNPCType == TalkManager.NPCType.Static && Retaliation.IsQuestNpcObject(__instance.StaticNPC);
+                    if (!refused && !persuaded && !questNpc && Prejudice.Refuses(__instance))
                     {
                         refused = true;
                         Prejudice.ForcedBrush = true;
                         record = DislikeGreeting;
                     }
                     // v0.76.0 system 8: a witness of something serious may be too frightened to talk for a while
-                    if (!refused && !persuaded && Witness.Fears(__instance))
+                    if (!refused && !persuaded && !questNpc && Witness.Fears(__instance))
                     {
                         refused = true;
                         record = DislikeGreeting;
+                        fearRefused = true;
                     }
                     greeting = Expand(__instance, record);
                     if (!refused)
@@ -789,6 +807,7 @@ namespace ConversationMode
 
                 ConversationModeMain.Refused = refused;
                 ConversationModeMain.RefusalRecord = record;
+                if (refused) BrushReason.Note(Prejudice.ForcedBrush, fearRefused, hard, rolledNo);   // v0.89.0: what a paid answer reveals
                 ConversationLayout.PortraitIsLower = false;   // known once the portrait shows
                 ContextualResponses.EarlierSaid = false;
                 if (refused)
@@ -896,7 +915,45 @@ namespace ConversationMode
 
         // Greeting of a willing NPC (not a quest greeting): a line from GreetingLines.txt matching the mood
         // Dynamic Portraits shows (angry / neutral / happy), else the vanilla greeting.
+        // v0.91.0 (CureTalk.cs): around the guild popup's OnPush (free healing / attribute box of temple members)
+        // v0.92.3 (perf thread, Player-prev.log): vanilla TalkManager.GetFactionName casts GetGuild(HolyOrder, building faction)
+        // to Temple. When the building is not a Divine's temple (outdoors, a mod or test NPC, faction 0) GetGuild returns a
+        // non-member guild, the cast throws inside the greeting macro and the talk never opens (vanilla fails the same way).
+        // Then the NPC's own faction name stands in. Everything else runs the vanilla method.
+        static FieldInfo npcDataField;
+        public static bool GetFactionName_Prefix(TalkManager __instance, ref string __result)
+        {
+            try
+            {
+                if (npcDataField == null) npcDataField = typeof(TalkManager).GetField("npcData", Inst);
+                var nd = npcDataField != null ? npcDataField.GetValue(__instance) as TalkManager.NPCData : null;
+                if (nd == null || nd.guildGroup != FactionFile.GuildGroups.HolyOrder) return true;
+                IGuild g = GameManager.Instance.GuildManager.GetGuild(nd.guildGroup, (int)GameManager.Instance.PlayerEnterExit.FactionID);
+                if (g is Temple) return true;
+                __result = !string.IsNullOrEmpty(nd.factionData.name) ? nd.factionData.name : (nd.pcFactionName ?? "");
+                return false;
+            }
+            catch { return true; }
+        }
+
+        public static bool GuildPopupOnPush_Prefix(DaggerfallGuildServicePopupWindow __instance)
+        {
+            try { CureTalk.BeforePopupPush(__instance); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Cure: popup prefix: " + e.Message); }
+            return true;
+        }
+        public static void GuildPopupOnPush_Postfix(DaggerfallGuildServicePopupWindow __instance)
+        {
+            try { CureTalk.AfterPopupPush(__instance); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Cure: popup postfix: " + e.Message); }
+        }
+
         static string FlavourGreeting(TalkManager tm, string vanilla)
+        {
+            string g = FlavourGreetingInner(tm, vanilla);
+            try { return CureTalk.GreetAdd(tm, g); }   // v0.91.0: a temple member's free healing, said after the greeting
+            catch { return g; }
+        }
+
+        static string FlavourGreetingInner(TalkManager tm, string vanilla)
         {
             try
             {
@@ -931,6 +988,8 @@ namespace ConversationMode
                 // v0.79.0 day mood: otherwise a short aside about the NPC's day before the greeting (once per NPC per day)
                 if (string.IsNullOrEmpty(cw) && string.IsNullOrEmpty(wl))
                 {
+                    string ho = Holidays.GreetAside(tm);   // v0.88.0 holidays: the occasion wins over the day mood (one aside per greeting)
+                    if (!string.IsNullOrEmpty(ho)) return ho + " " + (string.IsNullOrEmpty(g) ? vanilla : g);
                     string dm = DayMood.GreetAside(tm);
                     if (!string.IsNullOrEmpty(dm)) return dm + " " + (string.IsNullOrEmpty(g) ? vanilla : g);
                 }
@@ -1030,7 +1089,7 @@ namespace ConversationMode
             {
                 string flavour = RefusalLines.Pick(__instance);
                 __result = !string.IsNullOrEmpty(flavour) ? flavour : Expand(__instance, ConversationModeMain.RefusalRecord);
-                DpMood.React("Los", "refused NPC brush-off");
+                Face.Overlay("RefusedBrushOff", "Los", "refused NPC brush-off");
                 return false;
             }
             catch
@@ -1201,9 +1260,18 @@ namespace ConversationMode
                 // v0.22.6: the talk window's own handlers each play the click, so one press of ours that drives two or
                 // three of its buttons (Places = Where is + Location) clicked 2-3 times. Clicks closer than 0.1 s merge.
                 Patch(
+                    typeof(DaggerfallWorkshop.DaggerfallGC).GetMethod("ThrottledUnloadUnusedAssets", BindingFlags.Static | BindingFlags.Public), "UnloadUnused_Prefix");   // v0.86.8
+                Patch(
                     typeof(DaggerfallUI).GetMethod("PlayOneShot", new[] { typeof(DaggerfallWorkshop.SoundClips) }), "PlayOneShot_Prefix");
                 PatchPostfix(
                     typeof(DaggerfallUI).GetMethod("MessageBox", new[] { typeof(string[]), typeof(DaggerfallWorkshop.Utility.IMacroContextProvider) }), "MessageBoxLines_Postfix");
+                // v0.92.3: vanilla GetFactionName throws for a HolyOrder NPC outside a Divine's temple (talk never opened)
+                Patch(typeof(TalkManager).GetMethod("GetFactionName", Inst, null, Type.EmptyTypes, null), "GetFactionName_Prefix");
+                // v0.91.0: a temple member's free healing and attribute box move into the conversation (CureTalk.cs)
+                Patch(
+                    typeof(DaggerfallGuildServicePopupWindow).GetMethod("OnPush", Inst, null, Type.EmptyTypes, null), "GuildPopupOnPush_Prefix");
+                PatchPostfix(
+                    typeof(DaggerfallGuildServicePopupWindow).GetMethod("OnPush", Inst, null, Type.EmptyTypes, null), "GuildPopupOnPush_Postfix");
             }
             catch (Exception ex)
             {
@@ -1362,7 +1430,7 @@ namespace ConversationMode
         {
             if (!GreetingsEnabled)
                 return null;
-            string root = "Greet:" + (mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral") + ":";
+            string root = "Greet:" + Face.LineMood(mood) + ":";   // v0.90.2
             return PickCore(tm, false, root, false, allowLower);
         }
 
@@ -1493,6 +1561,45 @@ namespace ConversationMode
                 }
                 // Factions added by other mods (checked up the parent chain, so their sub-factions count too).
                 string modFaction = ModFactionKey(data);
+                string roleKey = null, rolePlaceKey = null;   // v0.99.27: [<root>Role:<Role>] and [<root>Role:Prisoner:<Place>]
+                // v0.99.14 (the bard fix): the replacer's sidecar Look Role overrides the job: no Bards lines; a Courtesan
+                // takes the Red Lantern's lines (as Web.txt [Group:Lewd] does). Never for children.
+                try
+                {
+                    if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null && ConversationModeMain.Instance != null && modFaction != "Faction:Children")
+                    {
+                        string role = ConversationModeMain.Instance.NpcRoleFor(tm.StaticNPC, -1);
+                        if (role != null && !ConversationModeMain.Instance.NpcTagsFor(tm.StaticNPC).Exists(x => string.Equals(x, "Child", StringComparison.OrdinalIgnoreCase)))
+                        {
+                            if (guildKey == "Bards") guildKey = null;
+                            if (modFaction == "Guild:Bards") modFaction = null;
+                            if (string.Equals(role, "Courtesan", StringComparison.OrdinalIgnoreCase)) modFaction = "Guild:RedLantern";
+                            roleKey = "Role:" + role;
+                            if (string.Equals(role, "Prisoner", StringComparison.OrdinalIgnoreCase)) { string pl = ConversationModeMain.PrisonerPlace(); if (pl != null) rolePlaceKey = "Role:Prisoner:" + pl; }
+                        }
+                    }
+                }
+                catch { }
+                // v0.99.29 (user 12-23 07:38 local, Activity tag dialogue): [<root>Activity:<Word>:<Male|Female>] (the partner,
+                // SecondPerson) and [<root>Activity:<Word>] for each sidecar Activity word. Children never (no lewd words, and
+                // no Activity sections at all for them: their own lines only).
+                var actKeys = new List<string>(); var actWithKeys = new List<string>();
+                try
+                {
+                    if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null && ConversationModeMain.Instance != null && modFaction != "Faction:Children"
+                        && !ConversationModeMain.Instance.NpcTagsFor(tm.StaticNPC).Exists(x => string.Equals(x, "Child", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        string sec;
+                        List<string> acts = ConversationModeMain.Instance.NpcActivityFor(tm.StaticNPC, out sec);
+                        if (acts != null)
+                            foreach (string a in acts)
+                            {
+                                if (sec != null && (a == "PleasureOral" || a == "PleasureHands" || a == "Intercourse")) actWithKeys.Add("Activity:" + a + ":" + sec);
+                                actKeys.Add("Activity:" + a);
+                            }
+                    }
+                }
+                catch { }
 
                 // The player: [Player:Gender:...], [Player:Race:...], [Player:Class:...] (and Lower: versions).
                 string pGender = null, pRace = null, pClass = null;
@@ -1557,6 +1664,11 @@ namespace ConversationMode
                         List<string> up;
                         if (active.TryGetValue(pre + uniqueKey, out up) && up.Count > 0) { choices.Clear(); choices.Add(new KeyValuePair<List<string>, int>(up, 1)); break; }
                     }
+                    // v0.99.27 (NPC Writer 2, Role Prisoner): the sidecar Role's own sections weigh most after a lore NPC's
+                    foreach (string ak2 in actWithKeys) Add(choices, pre + ak2, 11, "ActivityWith");   // v0.99.29
+                    foreach (string ak2 in actKeys) Add(choices, pre + ak2, 10, "Activity");
+                    Add(choices, rolePlaceKey != null ? pre + rolePlaceKey : null, 9, "RolePlace");
+                    Add(choices, roleKey != null ? pre + roleKey : null, 8, "Role");
                     for (int ak = 0; ak < archKeys.Count; ak++)
                         Add(choices, pre + archKeys[ak], ak == 0 && archKeys.Count > 1 ? 7 : 5, ak == 0 && archKeys.Count > 1 ? "ArchLead" : "Arch");
                     Add(choices, ageKey != null ? pre + ageKey : null, 4, "Age");

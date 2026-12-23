@@ -1,0 +1,1314 @@
+# Peek banter replies (CM 0.96.0+): timed one-row player replies to the NPC's Idle/Warn line during a peek. Whole replies.
+# [Row:Banter:Peek:<LineKind>:<Reply>:<Tone>]. Player Writer 2. Adults only (code guard).
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite]
+I might say the same of you.
+You seem to be enjoying this as much as I am.
+You did agree to this, as I recall.
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal]
+You're enjoying this as much as I am.
+Look who's talking.
+You're the one showing off.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt]
+Says you.
+Don't act like you mind.
+You love it.
+
+[Row:Banter:Peek:Tease:Compliment:Polite]
+You are a sight worth every moment.
+I could look at you all day.
+Beauty like yours deserves an audience.
+
+[Row:Banter:Peek:Tease:Compliment:Normal]
+Can you blame me? You look amazing.
+You're worth staring at.
+I can't help it, you look that good.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt]
+You're worth it.
+Damn fine view.
+Can't help it, you're gorgeous.
+
+[Row:Banter:Peek:Tease:Sheepish:Polite]
+Forgive me, I was quite lost for a moment.
+I fear I've forgotten my manners.
+My apologies, I was miles away.
+
+[Row:Banter:Peek:Tease:Sheepish:Normal]
+Sorry, I got a bit distracted.
+Oops, was I staring?
+Guilty as charged.
+
+[Row:Banter:Peek:Tease:Sheepish:Blunt]
+What? I'm looking.
+Can't blame me for looking.
+Yeah, I'm staring.
+
+[Row:Banter:Peek:Ask:Compliment:Polite]
+You are lovelier than I dared imagine.
+You are a vision, truly.
+I've never seen anything so lovely.
+
+[Row:Banter:Peek:Ask:Compliment:Normal]
+You look stunning.
+You look amazing, you know that?
+You're gorgeous.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt]
+You look damn good.
+Every bit of you is worth it.
+You look great.
+
+[Row:Banter:Peek:Ask:Honest:Polite]
+I'll be honest, I like what I see very much.
+In truth, I'm quite lost for words.
+Honestly, you've left me speechless.
+
+[Row:Banter:Peek:Ask:Honest:Normal]
+Honestly? I'm loving this.
+I won't lie, I'm enjoying this.
+Honestly, I can't look away.
+
+[Row:Banter:Peek:Ask:Honest:Blunt]
+Honestly? I like it.
+I'm enjoying this, that's what.
+Can't look away, that's the truth.
+
+[Row:Banter:Peek:Ask:Deflect:Polite]
+I would rather keep that to myself.
+Let us not spoil the moment with words.
+That's my secret to keep.
+
+[Row:Banter:Peek:Ask:Deflect:Normal]
+Let's not talk about that.
+I'll keep that to myself.
+No comment.
+
+[Row:Banter:Peek:Ask:Deflect:Blunt]
+Never mind that.
+Don't ask.
+Just let me look.
+
+[Row:Banter:Peek:Shy:Reassure:Polite]
+There is nothing to be shy about.
+You have nothing to be ashamed of.
+You are lovely, truly, there's no need to hide.
+
+[Row:Banter:Peek:Shy:Reassure:Normal]
+You've nothing to hide.
+You look great, relax.
+No need to be shy.
+
+[Row:Banter:Peek:Shy:Reassure:Blunt]
+Relax.
+Don't be shy.
+You're fine, stop fussing.
+
+[Row:Banter:Peek:Shy:Compliment:Polite]
+You are beautiful, every bit of you.
+You've no idea how lovely you look.
+Truly, you are a vision.
+
+[Row:Banter:Peek:Shy:Compliment:Normal]
+You look gorgeous, honestly.
+You've nothing to worry about, you look amazing.
+Trust me, you look great.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt]
+You look good.
+Nothing wrong with any of that.
+You look great, quit worrying.
+
+[Row:Banter:Peek:Shy:Joke:Polite]
+I have seen worse in a mirror.
+If it helps, I'm blushing too.
+Fear not, I'll tell no one but my diary.
+
+[Row:Banter:Peek:Shy:Joke:Normal]
+I've seen worse.
+If it helps, I'm more nervous than you.
+Relax, I'm not grading you.
+
+[Row:Banter:Peek:Shy:Joke:Blunt]
+Could be worse.
+I've seen worse, trust me.
+Not the worst thing I've ever seen.
+
+[Row:Banter:Peek:Shy:Joke:Blunt:Khajiit]
+Could be worse.
+This one has seen far worse.
+Not the worst thing this one has ever seen.
+
+[Row:Banter:Peek:Pleased:Thank:Polite]
+Thank you, truly.
+You honour me.
+I'm grateful, more than you know.
+
+[Row:Banter:Peek:Pleased:Thank:Normal]
+Thanks.
+Thank you, really.
+Thanks for this.
+
+[Row:Banter:Peek:Pleased:Thank:Blunt]
+Thanks.
+Much obliged.
+Not bad, thanks.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite]
+You are every bit as lovely as I hoped.
+A sight I shan't forget.
+You are breathtaking.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal]
+You look incredible.
+Best thing I've seen in ages.
+You're gorgeous, you know that?
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt]
+Damn, you look good.
+Now that's a view.
+Worth the wait.
+
+[Row:Banter:Peek:Pleased:Joke:Polite]
+I may need to sit down.
+I fear I'll be useless for the rest of the day.
+My heart may not survive this.
+
+[Row:Banter:Peek:Pleased:Joke:Normal]
+I think I need a drink.
+Careful, I might faint.
+You'll ruin me for anyone else.
+
+[Row:Banter:Peek:Pleased:Joke:Blunt]
+I need a cold bath.
+Careful, I might drool.
+Well, there goes my focus.
+
+[Row:Banter:Peek:Impatient:Plead:Polite]
+Just a little longer, please?
+A moment more, I beg you?
+Only a moment longer, if you'd be so kind?
+
+[Row:Banter:Peek:Impatient:Plead:Normal]
+Just a little longer?
+One more moment, please?
+Come on, just a bit longer?
+
+[Row:Banter:Peek:Impatient:Plead:Blunt]
+A little longer.
+Not yet.
+Hold still, I'm not done.
+
+[Row:Banter:Peek:Impatient:Apologize:Polite]
+Forgive me, I'll stop.
+My apologies, I've overstayed.
+Of course, forgive me.
+
+[Row:Banter:Peek:Impatient:Apologize:Normal]
+Sorry, I'll stop.
+Right, sorry, that's enough.
+Alright, alright, I'm done.
+
+[Row:Banter:Peek:Impatient:Apologize:Blunt]
+Fine, fine.
+Alright, I'm done.
+Fine, I'll stop.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite]
+Can you blame me? You are lovely.
+Forgive me, you're simply too lovely to look away from.
+It is hard to stop, you are so beautiful.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal]
+Can you blame me?
+You're just too good to look away from.
+It's hard to stop looking at you.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt]
+Can't help it.
+You're too good to stop looking.
+Blame yourself for looking like that.
+
+# ---- CM 0.99.18 variants (Player Writer 2, 12-23): <key>:<Tone>:Size:Breasts:<S> / Size:Butt:Big / Cloth:<State> / Role:<Courtesan|Entertainer>. Adults only (Web !Is:Children).
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Size:Breasts:Small]
+With your dainty bosom on show, you can hardly blame me.
+You know full well what your dainty bosom does to a person.
+You flaunt your dainty bosom and expect me not to look?
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Size:Breasts:Small]
+You can't show off those perky little breasts and expect nobody to look.
+You know exactly what those perky little breasts do to people.
+Says the one showing off those perky little breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Size:Breasts:Small]
+Then stop waving those perky little breasts at me.
+Don't flaunt those perky little breasts if you don't want me looking.
+You love showing off those perky little breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Size:Breasts:Medium]
+With your lovely bosom on show, you can hardly blame me.
+You know full well what your lovely bosom does to a person.
+You flaunt your lovely bosom and expect me not to look?
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Size:Breasts:Medium]
+You can't show off those lovely breasts and expect nobody to look.
+You know exactly what those lovely breasts do to people.
+Says the one showing off those lovely breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Size:Breasts:Medium]
+Then stop waving those breasts at me.
+Don't flaunt those breasts if you don't want me looking.
+You love showing off those breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Size:Breasts:Large]
+With your generous bosom on show, you can hardly blame me.
+You know full well what your generous bosom does to a person.
+You flaunt your generous bosom and expect me not to look?
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Size:Breasts:Large]
+You can't show off those big breasts and expect nobody to look.
+You know exactly what those big breasts do to people.
+Says the one showing off those big breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Size:Breasts:Large]
+Then stop waving those big breasts at me.
+Don't flaunt those big breasts if you don't want me looking.
+You love showing off those big breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Size:Breasts:Huge]
+With your magnificent bosom on show, you can hardly blame me.
+You know full well what your magnificent bosom does to a person.
+You flaunt your magnificent bosom and expect me not to look?
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Size:Breasts:Huge]
+You can't show off those enormous breasts and expect nobody to look.
+You know exactly what those enormous breasts do to people.
+Says the one showing off those enormous breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Size:Breasts:Huge]
+Then stop waving those enormous breasts at me.
+Don't flaunt those enormous breasts if you don't want me looking.
+You love showing off those enormous breasts.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Size:Butt:Big]
+With your full, round backside on show, you can hardly blame me.
+You know full well what your full, round backside does to a person.
+You flaunt your full, round backside and expect me not to look?
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Size:Butt:Big]
+You can't show off that big round tush and expect nobody to look.
+You know exactly what that big round tush does to people.
+Says the one showing off that big round tush.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Size:Butt:Big]
+Then stop waving that big round tush at me.
+Don't flaunt that big round tush if you don't want me looking.
+You love showing off that big round tush.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Size:Breasts:Small]
+Can you fault me? Your dainty bosom is a marvel.
+I could gaze upon your dainty bosom all day.
+Your dainty bosom would tempt a saint, I swear it.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Size:Breasts:Small]
+Can you blame me? Look at those perky little breasts.
+I can't stop staring at those perky little breasts.
+Those perky little breasts are worth every stare.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Size:Breasts:Small]
+Can't help it with those perky little breasts on show.
+Those perky little breasts? Worth staring at.
+Look at those perky little breasts. Of course I'm staring.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Size:Breasts:Medium]
+Can you fault me? Your lovely bosom is a marvel.
+I could gaze upon your lovely bosom all day.
+Your lovely bosom would tempt a saint, I swear it.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Size:Breasts:Medium]
+Can you blame me? Look at those lovely breasts.
+I can't stop staring at those lovely breasts.
+Those lovely breasts are worth every stare.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Size:Breasts:Medium]
+Can't help it with those breasts on show.
+Those breasts? Worth staring at.
+Look at those breasts. Of course I'm staring.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Size:Breasts:Large]
+Can you fault me? Your generous bosom is a marvel.
+I could gaze upon your generous bosom all day.
+Your generous bosom would tempt a saint, I swear it.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Size:Breasts:Large]
+Can you blame me? Look at those big breasts.
+I can't stop staring at those big breasts.
+Those big breasts are worth every stare.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Size:Breasts:Large]
+Can't help it with those big breasts on show.
+Those big breasts? Worth staring at.
+Look at those big breasts. Of course I'm staring.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Size:Breasts:Huge]
+Can you fault me? Your magnificent bosom is a marvel.
+I could gaze upon your magnificent bosom all day.
+Your magnificent bosom would tempt a saint, I swear it.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Size:Breasts:Huge]
+Can you blame me? Look at those enormous breasts.
+I can't stop staring at those enormous breasts.
+Those enormous breasts are worth every stare.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Size:Breasts:Huge]
+Can't help it with those enormous breasts on show.
+Those enormous breasts? Worth staring at.
+Look at those enormous breasts. Of course I'm staring.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Size:Butt:Big]
+Can you fault me? Your full, round backside is a marvel.
+I could gaze upon your full, round backside all day.
+Your full, round backside would tempt a saint, I swear it.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Size:Butt:Big]
+Can you blame me? Look at that big round tush.
+I can't stop staring at that big round tush.
+That big round tush is worth every stare.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Size:Butt:Big]
+Can't help it with that big round tush on show.
+That big round tush? Worth staring at.
+Look at that big round tush. Of course I'm staring.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Size:Breasts:Small]
+Your dainty bosom is lovelier than I dared imagine.
+More than I hoped, and your dainty bosom most of all.
+I've never seen the like of your dainty bosom.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Size:Breasts:Small]
+Those perky little breasts? Even better than I imagined.
+Oh, I love those perky little breasts.
+Those perky little breasts are amazing, honestly.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Size:Breasts:Small]
+Those perky little breasts? Hell yes.
+I love those perky little breasts.
+Those perky little breasts are damn good.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Size:Breasts:Medium]
+Your lovely bosom is lovelier than I dared imagine.
+More than I hoped, and your lovely bosom most of all.
+I've never seen the like of your lovely bosom.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Size:Breasts:Medium]
+Those lovely breasts? Even better than I imagined.
+Oh, I love those lovely breasts.
+Those lovely breasts are amazing, honestly.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Size:Breasts:Medium]
+Those breasts? Hell yes.
+I love those breasts.
+Those breasts are damn good.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Size:Breasts:Large]
+Your generous bosom is lovelier than I dared imagine.
+More than I hoped, and your generous bosom most of all.
+I've never seen the like of your generous bosom.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Size:Breasts:Large]
+Those big breasts? Even better than I imagined.
+Oh, I love those big breasts.
+Those big breasts are amazing, honestly.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Size:Breasts:Large]
+Those big breasts? Hell yes.
+I love those big breasts.
+Those big breasts are damn good.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Size:Breasts:Huge]
+Your magnificent bosom is lovelier than I dared imagine.
+More than I hoped, and your magnificent bosom most of all.
+I've never seen the like of your magnificent bosom.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Size:Breasts:Huge]
+Those enormous breasts? Even better than I imagined.
+Oh, I love those enormous breasts.
+Those enormous breasts are amazing, honestly.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Size:Breasts:Huge]
+Those enormous breasts? Hell yes.
+I love those enormous breasts.
+Those enormous breasts are damn good.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Size:Butt:Big]
+Your full, round backside is lovelier than I dared imagine.
+More than I hoped, and your full, round backside most of all.
+I've never seen the like of your full, round backside.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Size:Butt:Big]
+That big round tush? Even better than I imagined.
+Oh, I love that big round tush.
+That big round tush is amazing, honestly.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Size:Butt:Big]
+That big round tush? Hell yes.
+I love that big round tush.
+That big round tush is damn good.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Size:Breasts:Small]
+Your dainty bosom is beautiful, there's no need to hide it.
+You've no reason to be shy, not with your dainty bosom.
+Truly, your dainty bosom is lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Size:Breasts:Small]
+Those perky little breasts are gorgeous, honestly.
+Don't be shy, those perky little breasts are perfect.
+Trust me, those perky little breasts are lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Size:Breasts:Small]
+Stop fussing, those perky little breasts are great.
+Nothing wrong with those perky little breasts.
+Don't you dare hide them.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Size:Breasts:Medium]
+Your lovely bosom is beautiful, there's no need to hide it.
+You've no reason to be shy, not with your lovely bosom.
+Truly, your lovely bosom is lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Size:Breasts:Medium]
+Those lovely breasts are gorgeous, honestly.
+Don't be shy, those lovely breasts are perfect.
+Trust me, those lovely breasts are lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Size:Breasts:Medium]
+Stop fussing, those breasts are great.
+Nothing wrong with those breasts.
+Don't you dare hide them.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Size:Breasts:Large]
+Your generous bosom is beautiful, there's no need to hide it.
+You've no reason to be shy, not with your generous bosom.
+Truly, your generous bosom is lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Size:Breasts:Large]
+Those big breasts are gorgeous, honestly.
+Don't be shy, those big breasts are perfect.
+Trust me, those big breasts are lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Size:Breasts:Large]
+Stop fussing, those big breasts are great.
+Nothing wrong with those big breasts.
+Don't you dare hide them.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Size:Breasts:Huge]
+Your magnificent bosom is beautiful, there's no need to hide it.
+You've no reason to be shy, not with your magnificent bosom.
+Truly, your magnificent bosom is lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Size:Breasts:Huge]
+Those enormous breasts are gorgeous, honestly.
+Don't be shy, those enormous breasts are perfect.
+Trust me, those enormous breasts are lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Size:Breasts:Huge]
+Stop fussing, those enormous breasts are great.
+Nothing wrong with those enormous breasts.
+Don't you dare hide them.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Size:Butt:Big]
+Your full, round backside is beautiful, there's no need to hide it.
+You've no reason to be shy, not with your full, round backside.
+Truly, your full, round backside is lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Size:Butt:Big]
+That big round tush is gorgeous, honestly.
+Don't be shy, that big round tush is perfect.
+Trust me, that big round tush is lovely.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Size:Butt:Big]
+Stop fussing, that big round tush is great.
+Nothing wrong with that big round tush.
+Don't you dare hide it.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Size:Breasts:Small]
+Your dainty bosom is every bit as lovely as I hoped.
+A sight I shan't forget, your dainty bosom.
+Your dainty bosom is breathtaking.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Size:Breasts:Small]
+Those perky little breasts are incredible.
+Best thing I've seen in ages, those perky little breasts.
+I'll be dreaming of those perky little breasts for weeks.
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Size:Breasts:Small]
+Damn, look at those perky little breasts.
+Those perky little breasts, worth the wait.
+Now that's a view, those perky little breasts.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Size:Breasts:Medium]
+Your lovely bosom is every bit as lovely as I hoped.
+A sight I shan't forget, your lovely bosom.
+Your lovely bosom is breathtaking.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Size:Breasts:Medium]
+Those lovely breasts are incredible.
+Best thing I've seen in ages, those lovely breasts.
+I'll be dreaming of those lovely breasts for weeks.
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Size:Breasts:Medium]
+Damn, look at those breasts.
+Those breasts, worth the wait.
+Now that's a view, those breasts.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Size:Breasts:Large]
+Your generous bosom is every bit as lovely as I hoped.
+A sight I shan't forget, your generous bosom.
+Your generous bosom is breathtaking.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Size:Breasts:Large]
+Those big breasts are incredible.
+Best thing I've seen in ages, those big breasts.
+I'll be dreaming of those big breasts for weeks.
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Size:Breasts:Large]
+Damn, look at those big breasts.
+Those big breasts, worth the wait.
+Now that's a view, those big breasts.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Size:Breasts:Huge]
+Your magnificent bosom is every bit as lovely as I hoped.
+A sight I shan't forget, your magnificent bosom.
+Your magnificent bosom is breathtaking.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Size:Breasts:Huge]
+Those enormous breasts are incredible.
+Best thing I've seen in ages, those enormous breasts.
+I'll be dreaming of those enormous breasts for weeks.
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Size:Breasts:Huge]
+Damn, look at those enormous breasts.
+Those enormous breasts, worth the wait.
+Now that's a view, those enormous breasts.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Size:Butt:Big]
+Your full, round backside is every bit as lovely as I hoped.
+A sight I shan't forget, your full, round backside.
+Your full, round backside is breathtaking.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Size:Butt:Big]
+That big round tush is incredible.
+Best thing I've seen in ages, that big round tush.
+I'll be dreaming of that big round tush for weeks.
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Size:Butt:Big]
+Damn, look at that big round tush.
+That big round tush, worth the wait.
+Now that's a view, that big round tush.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Size:Breasts:Small]
+Can you blame me? Your dainty bosom is too lovely to look away from.
+It's hard to stop, with your dainty bosom before me.
+Forgive me, I'm quite lost in your dainty bosom.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Size:Breasts:Small]
+Can you blame me, with those perky little breasts?
+It's hard to look away from those perky little breasts.
+One more look at those perky little breasts, that's all.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Size:Breasts:Small]
+Can't help it, look at those perky little breasts.
+Blame those perky little breasts, not me.
+Hard to stop with those perky little breasts right there.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Size:Breasts:Medium]
+Can you blame me? Your lovely bosom is too lovely to look away from.
+It's hard to stop, with your lovely bosom before me.
+Forgive me, I'm quite lost in your lovely bosom.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Size:Breasts:Medium]
+Can you blame me, with those lovely breasts?
+It's hard to look away from those lovely breasts.
+One more look at those lovely breasts, that's all.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Size:Breasts:Medium]
+Can't help it, look at those breasts.
+Blame those breasts, not me.
+Hard to stop with those breasts right there.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Size:Breasts:Large]
+Can you blame me? Your generous bosom is too lovely to look away from.
+It's hard to stop, with your generous bosom before me.
+Forgive me, I'm quite lost in your generous bosom.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Size:Breasts:Large]
+Can you blame me, with those big breasts?
+It's hard to look away from those big breasts.
+One more look at those big breasts, that's all.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Size:Breasts:Large]
+Can't help it, look at those big breasts.
+Blame those big breasts, not me.
+Hard to stop with those big breasts right there.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Size:Breasts:Huge]
+Can you blame me? Your magnificent bosom is too lovely to look away from.
+It's hard to stop, with your magnificent bosom before me.
+Forgive me, I'm quite lost in your magnificent bosom.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Size:Breasts:Huge]
+Can you blame me, with those enormous breasts?
+It's hard to look away from those enormous breasts.
+One more look at those enormous breasts, that's all.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Size:Breasts:Huge]
+Can't help it, look at those enormous breasts.
+Blame those enormous breasts, not me.
+Hard to stop with those enormous breasts right there.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Size:Butt:Big]
+Can you blame me? Your full, round backside is too lovely to look away from.
+It's hard to stop, with your full, round backside before me.
+Forgive me, I'm quite lost in your full, round backside.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Size:Butt:Big]
+Can you blame me, with that big round tush?
+It's hard to look away from that big round tush.
+One more look at that big round tush, that's all.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Size:Butt:Big]
+Can't help it, look at that big round tush.
+Blame that big round tush, not me.
+Hard to stop with that big round tush right there.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Cloth:Clothed]
+You can hardly blame me, even dressed you're a sight.
+Such teasing, and you've not even undressed.
+You did agree to this, as I recall.
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Cloth:Clothed]
+You're teasing me and you haven't even undressed.
+Look who's talking, still dressed and still teasing.
+You're enjoying this as much as I am.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Cloth:Clothed]
+Says the tease who's still dressed.
+Don't act like you mind.
+Still dressed and still teasing? Says you.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Cloth:Clothed]
+Can you fault me? You are a marvel even dressed as you are.
+I could gaze at you all day, even dressed as you are.
+You'd tempt a saint even dressed as you are.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Cloth:Clothed]
+Can you blame me? You look amazing even fully clothed.
+You're worth staring at even fully clothed.
+I can't help it, you look that good even fully clothed.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Cloth:Clothed]
+Can't help it, you look that good even dressed.
+Damn fine view, even dressed.
+You're gorgeous even dressed, of course I'm staring.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Cloth:Clothed]
+You are lovelier than I dared imagine, even dressed as you are.
+You are a vision even dressed as you are, truly.
+I've never seen anything so lovely as you even dressed as you are.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Cloth:Clothed]
+You look stunning even fully clothed.
+Better than I imagined, even fully clothed.
+You're gorgeous even fully clothed.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Cloth:Clothed]
+You look damn good even dressed.
+Better than I hoped, even dressed.
+You look great even dressed.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Cloth:Clothed]
+You are beautiful even dressed as you are, truly.
+You've no idea how lovely you look even dressed as you are.
+There's no shame in it, you're lovely even dressed as you are.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Cloth:Clothed]
+You look gorgeous even fully clothed, honestly.
+Trust me, you look great even fully clothed.
+You've nothing to worry about even fully clothed.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Cloth:Clothed]
+You look good even dressed.
+Quit worrying, you look great even dressed.
+Nothing wrong with you even dressed.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Cloth:Clothed]
+You are breathtaking even dressed as you are.
+A sight I shan't forget, even dressed as you are.
+You are every bit as lovely as I hoped, even dressed as you are.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Cloth:Clothed]
+You look incredible even fully clothed.
+Best thing I've seen in ages, even fully clothed.
+You're gorgeous even fully clothed, you know that?
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Cloth:Clothed]
+Damn, you look good even dressed.
+Now that's a view, even dressed.
+Worth the wait, even dressed.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Cloth:Clothed]
+Can you blame me? You are too lovely to look away from, even dressed as you are.
+It is hard to stop, you are so beautiful even dressed as you are.
+Forgive me, you are simply too lovely even dressed as you are.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Cloth:Clothed]
+Can you blame me, with you even fully clothed?
+It's hard to stop looking at you even fully clothed.
+You're too good to look away from, even fully clothed.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Cloth:Clothed]
+Can't help it, not with you even dressed.
+Blame yourself for standing there even dressed.
+Too good to stop looking, even dressed.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Cloth:Bare]
+Bold talk from someone wearing nothing at all.
+You stand there bare and call me the shameless one?
+I might say the same of you, and you've less to hide behind.
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Cloth:Bare]
+Says the one standing there naked.
+You're the one with nothing on.
+Look who's talking, without a stitch on.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Cloth:Bare]
+Says the naked one.
+You're stood there naked, and I'm the problem?
+Don't act like you mind, naked as you are.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Cloth:Bare]
+Can you fault me? You are a marvel bare as you are.
+I could gaze at you all day, bare as you are.
+You'd tempt a saint bare as you are.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Cloth:Bare]
+Can you blame me? You look amazing naked as you are.
+You're worth staring at naked as you are.
+I can't help it, you look that good naked as you are.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Cloth:Bare]
+Can't help it, you look that good naked like that.
+Damn fine view, naked like that.
+You're gorgeous naked like that, of course I'm staring.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Cloth:Bare]
+You are lovelier than I dared imagine, bare as you are.
+You are a vision bare as you are, truly.
+I've never seen anything so lovely as you bare as you are.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Cloth:Bare]
+You look stunning naked as you are.
+Better than I imagined, naked as you are.
+You're gorgeous naked as you are.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Cloth:Bare]
+You look damn good naked like that.
+Better than I hoped, naked like that.
+You look great naked like that.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Cloth:Bare]
+You are beautiful bare as you are, truly.
+You've no idea how lovely you look bare as you are.
+There's no shame in it, you're lovely bare as you are.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Cloth:Bare]
+You look gorgeous naked as you are, honestly.
+Trust me, you look great naked as you are.
+You've nothing to worry about naked as you are.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Cloth:Bare]
+You look good naked like that.
+Quit worrying, you look great naked like that.
+Nothing wrong with you naked like that.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Cloth:Bare]
+You are breathtaking bare as you are.
+A sight I shan't forget, bare as you are.
+You are every bit as lovely as I hoped, bare as you are.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Cloth:Bare]
+You look incredible naked as you are.
+Best thing I've seen in ages, naked as you are.
+You're gorgeous naked as you are, you know that?
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Cloth:Bare]
+Damn, you look good naked like that.
+Now that's a view, naked like that.
+Worth the wait, naked like that.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Cloth:Bare]
+Can you blame me? You are too lovely to look away from, bare as you are.
+It is hard to stop, you are so beautiful bare as you are.
+Forgive me, you are simply too lovely bare as you are.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Cloth:Bare]
+Can you blame me, with you naked as you are?
+It's hard to stop looking at you naked as you are.
+You're too good to look away from, naked as you are.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Cloth:Bare]
+Can't help it, not with you naked like that.
+Blame yourself for standing there naked like that.
+Too good to stop looking, naked like that.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Cloth:Covering]
+You hide yourself and then tease me? Hardly fair.
+Such bold words, from someone so busy covering up.
+I might say the same of you, peeking out like that.
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Cloth:Covering]
+Says the one covering up.
+Big words from someone hiding like that.
+You're enjoying this, covered up or not.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Cloth:Covering]
+Says the one hiding.
+Stop covering up, then.
+Don't act like you mind, hiding like that.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Cloth:Covering]
+Can you fault me? You are a marvel even half hidden as you are.
+I could gaze at you all day, even half hidden as you are.
+You'd tempt a saint even half hidden as you are.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Cloth:Covering]
+Can you blame me? You look amazing even covered up like that.
+You're worth staring at even covered up like that.
+I can't help it, you look that good even covered up like that.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Cloth:Covering]
+Can't help it, you look that good even hiding like that.
+Damn fine view, even hiding like that.
+You're gorgeous even hiding like that, of course I'm staring.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Cloth:Covering]
+You are lovelier than I dared imagine, even half hidden as you are.
+You are a vision even half hidden as you are, truly.
+I've never seen anything so lovely as you even half hidden as you are.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Cloth:Covering]
+You look stunning even covered up like that.
+Better than I imagined, even covered up like that.
+You're gorgeous even covered up like that.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Cloth:Covering]
+You look damn good even hiding like that.
+Better than I hoped, even hiding like that.
+You look great even hiding like that.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Cloth:Covering]
+You are beautiful even half hidden as you are, truly.
+You've no idea how lovely you look even half hidden as you are.
+There's no shame in it, you're lovely even half hidden as you are.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Cloth:Covering]
+You look gorgeous even covered up like that, honestly.
+Trust me, you look great even covered up like that.
+You've nothing to worry about even covered up like that.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Cloth:Covering]
+You look good even hiding like that.
+Quit worrying, you look great even hiding like that.
+Nothing wrong with you even hiding like that.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Cloth:Covering]
+You are breathtaking even half hidden as you are.
+A sight I shan't forget, even half hidden as you are.
+You are every bit as lovely as I hoped, even half hidden as you are.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Cloth:Covering]
+You look incredible even covered up like that.
+Best thing I've seen in ages, even covered up like that.
+You're gorgeous even covered up like that, you know that?
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Cloth:Covering]
+Damn, you look good even hiding like that.
+Now that's a view, even hiding like that.
+Worth the wait, even hiding like that.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Cloth:Covering]
+Can you blame me? You are too lovely to look away from, even half hidden as you are.
+It is hard to stop, you are so beautiful even half hidden as you are.
+Forgive me, you are simply too lovely even half hidden as you are.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Cloth:Covering]
+Can you blame me, with you even covered up like that?
+It's hard to stop looking at you even covered up like that.
+You're too good to look away from, even covered up like that.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Cloth:Covering]
+Can't help it, not with you even hiding like that.
+Blame yourself for standing there even hiding like that.
+Too good to stop looking, even hiding like that.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Cloth:Exposed]
+Bold talk, with so much of you on display.
+You show so much and then tease me for looking?
+I might say the same of you, displayed as you are.
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Cloth:Exposed]
+Says the one with everything on show.
+You're the one showing off.
+Look who's talking, all on display like that.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Cloth:Exposed]
+Says you, all out like that.
+You love it.
+Don't act like you mind, all out like that.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Cloth:Exposed]
+Can you fault me? You are a marvel so generously on display.
+I could gaze at you all day, so generously on display.
+You'd tempt a saint so generously on display.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Cloth:Exposed]
+Can you blame me? You look amazing all on display like that.
+You're worth staring at all on display like that.
+I can't help it, you look that good all on display like that.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Cloth:Exposed]
+Can't help it, you look that good all out like that.
+Damn fine view, all out like that.
+You're gorgeous all out like that, of course I'm staring.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Cloth:Exposed]
+You are lovelier than I dared imagine, so generously on display.
+You are a vision so generously on display, truly.
+I've never seen anything so lovely as you so generously on display.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Cloth:Exposed]
+You look stunning all on display like that.
+Better than I imagined, all on display like that.
+You're gorgeous all on display like that.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Cloth:Exposed]
+You look damn good all out like that.
+Better than I hoped, all out like that.
+You look great all out like that.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Cloth:Exposed]
+You are beautiful so generously on display, truly.
+You've no idea how lovely you look so generously on display.
+There's no shame in it, you're lovely so generously on display.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Cloth:Exposed]
+You look gorgeous all on display like that, honestly.
+Trust me, you look great all on display like that.
+You've nothing to worry about all on display like that.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Cloth:Exposed]
+You look good all out like that.
+Quit worrying, you look great all out like that.
+Nothing wrong with you all out like that.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Cloth:Exposed]
+You are breathtaking so generously on display.
+A sight I shan't forget, so generously on display.
+You are every bit as lovely as I hoped, so generously on display.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Cloth:Exposed]
+You look incredible all on display like that.
+Best thing I've seen in ages, all on display like that.
+You're gorgeous all on display like that, you know that?
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Cloth:Exposed]
+Damn, you look good all out like that.
+Now that's a view, all out like that.
+Worth the wait, all out like that.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Cloth:Exposed]
+Can you blame me? You are too lovely to look away from, so generously on display.
+It is hard to stop, you are so beautiful so generously on display.
+Forgive me, you are simply too lovely so generously on display.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Cloth:Exposed]
+Can you blame me, with you all on display like that?
+It's hard to stop looking at you all on display like that.
+You're too good to look away from, all on display like that.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Cloth:Exposed]
+Can't help it, not with you all out like that.
+Blame yourself for standing there all out like that.
+Too good to stop looking, all out like that.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Cloth:Skimpy]
+Bold talk from someone dressed in so very little.
+You wear next to nothing and call me forward?
+I might say the same of you, in that scrap of cloth.
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Cloth:Skimpy]
+Says the one in barely anything.
+You're the one dressed like that.
+Look who's talking, in next to nothing.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Cloth:Skimpy]
+Says you, in that scrap of nothing.
+Dressed like that? You love it.
+Don't act like you mind, dressed like that.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Cloth:Skimpy]
+Can you fault me? You are a marvel in so very little.
+I could gaze at you all day, in so very little.
+You'd tempt a saint in so very little.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Cloth:Skimpy]
+Can you blame me? You look amazing in barely anything.
+You're worth staring at in barely anything.
+I can't help it, you look that good in barely anything.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Cloth:Skimpy]
+Can't help it, you look that good in next to nothing.
+Damn fine view, in next to nothing.
+You're gorgeous in next to nothing, of course I'm staring.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Cloth:Skimpy]
+You are lovelier than I dared imagine, in so very little.
+You are a vision in so very little, truly.
+I've never seen anything so lovely as you in so very little.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Cloth:Skimpy]
+You look stunning in barely anything.
+Better than I imagined, in barely anything.
+You're gorgeous in barely anything.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Cloth:Skimpy]
+You look damn good in next to nothing.
+Better than I hoped, in next to nothing.
+You look great in next to nothing.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Cloth:Skimpy]
+You are beautiful in so very little, truly.
+You've no idea how lovely you look in so very little.
+There's no shame in it, you're lovely in so very little.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Cloth:Skimpy]
+You look gorgeous in barely anything, honestly.
+Trust me, you look great in barely anything.
+You've nothing to worry about in barely anything.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Cloth:Skimpy]
+You look good in next to nothing.
+Quit worrying, you look great in next to nothing.
+Nothing wrong with you in next to nothing.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Cloth:Skimpy]
+You are breathtaking in so very little.
+A sight I shan't forget, in so very little.
+You are every bit as lovely as I hoped, in so very little.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Cloth:Skimpy]
+You look incredible in barely anything.
+Best thing I've seen in ages, in barely anything.
+You're gorgeous in barely anything, you know that?
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Cloth:Skimpy]
+Damn, you look good in next to nothing.
+Now that's a view, in next to nothing.
+Worth the wait, in next to nothing.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Cloth:Skimpy]
+Can you blame me? You are too lovely to look away from, in so very little.
+It is hard to stop, you are so beautiful in so very little.
+Forgive me, you are simply too lovely in so very little.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Cloth:Skimpy]
+Can you blame me, with you in barely anything?
+It's hard to stop looking at you in barely anything.
+You're too good to look away from, in barely anything.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Cloth:Skimpy]
+Can't help it, not with you in next to nothing.
+Blame yourself for standing there in next to nothing.
+Too good to stop looking, in next to nothing.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Role:Courtesan]
+You've been admired by far finer patrons than me, I'm sure.
+Surely you're used to admirers by now.
+I'd wager you tease all your patrons this way.
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Role:Courtesan]
+Don't pretend you're not used to this.
+You do this for a living, and I'm the bold one?
+I bet you say that to all your patrons.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Role:Courtesan]
+Like you're not used to it.
+You get paid for less.
+Says the professional.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Role:Courtesan]
+No wonder your patrons come back.
+I understand your fame now.
+Your patrons are fortunate souls.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Role:Courtesan]
+No wonder you're so popular.
+Now I see why you're in demand.
+Worth every coin, I'd say.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Role:Courtesan]
+Worth every coin.
+No wonder you're busy.
+I see why they pay.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Role:Courtesan]
+Your reputation does you no justice.
+Everything I'd heard, and more.
+You live up to every whisper.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Role:Courtesan]
+You're worth every coin.
+Better than the rumours.
+Now I see why they talk about you.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Role:Courtesan]
+Worth the coin.
+Better than they say.
+Yes. Worth every coin.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Role:Courtesan]
+You, shy? Your patrons would never believe it.
+There's no need to blush, you're lovely.
+Even shy, you are a marvel.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Role:Courtesan]
+Shy? You? Come now, you're gorgeous.
+No need to blush, you look great.
+Shy suits you, oddly enough.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Role:Courtesan]
+You? Shy? You look great.
+Don't blush, you're good at this.
+Shy, from you? Cute.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Role:Courtesan]
+I see why you are so sought after.
+Worth every coin, and then some.
+Truly, you earn your reputation.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Role:Courtesan]
+Worth every coin.
+Now I get the fuss.
+You're as good as they say.
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Role:Courtesan]
+Worth it.
+As good as they say.
+Coin well spent.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Role:Courtesan]
+Surely you're used to being admired a while longer?
+Forgive me, you are worth the lingering.
+I'd pay for the extra moment, gladly.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Role:Courtesan]
+Come on, you're used to an audience.
+I'll make the extra moment worth your while.
+Can you blame me? You're a professional.
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Role:Courtesan]
+You're used to it.
+I'll pay for the extra.
+Can't help it, you're good at this.
+
+[Row:Banter:Peek:Tease:TeaseBack:Polite:Role:Entertainer]
+You're used to an audience, surely.
+A performer, shy of an audience?
+You perform for crowds, and then tease one admirer?
+
+[Row:Banter:Peek:Tease:TeaseBack:Normal:Role:Entertainer]
+You're used to people watching you.
+Says the one who performs for a living.
+Don't pretend you don't love an audience.
+
+[Row:Banter:Peek:Tease:TeaseBack:Blunt:Role:Entertainer]
+You love an audience.
+Says the performer.
+Like you're not used to eyes on you.
+
+[Row:Banter:Peek:Tease:Compliment:Polite:Role:Entertainer]
+A finer performance than any on a stage.
+I'd gladly pay to see this again.
+You command attention, even here.
+
+[Row:Banter:Peek:Tease:Compliment:Normal:Role:Entertainer]
+Best show I've seen in ages.
+I'd pay for an encore.
+You're a natural at this.
+
+[Row:Banter:Peek:Tease:Compliment:Blunt:Role:Entertainer]
+Best show in town.
+Encore.
+Worth the price of admission.
+
+[Row:Banter:Peek:Ask:Compliment:Polite:Role:Entertainer]
+A performance worthy of a royal court.
+Better than any show I've seen.
+You were born for an audience.
+
+[Row:Banter:Peek:Ask:Compliment:Normal:Role:Entertainer]
+Best show I've ever seen.
+Better than any act on a stage.
+You're a natural.
+
+[Row:Banter:Peek:Ask:Compliment:Blunt:Role:Entertainer]
+Best show yet.
+Yes, encore.
+Great show.
+
+[Row:Banter:Peek:Shy:Compliment:Polite:Role:Entertainer]
+Stage fright? You've no reason for it.
+You charm whole crowds, and you're lovely here too.
+No need to be shy, your audience adores you.
+
+[Row:Banter:Peek:Shy:Compliment:Normal:Role:Entertainer]
+Stage fright? You look amazing.
+Relax, your audience of one is very happy.
+You're used to crowds, this is just me.
+
+[Row:Banter:Peek:Shy:Compliment:Blunt:Role:Entertainer]
+Stage fright? Don't be.
+Your audience is happy.
+Relax, it's just me.
+
+[Row:Banter:Peek:Pleased:Compliment:Polite:Role:Entertainer]
+A performance I shan't forget.
+Bravo, truly.
+You deserve a standing ovation.
+
+[Row:Banter:Peek:Pleased:Compliment:Normal:Role:Entertainer]
+Bravo.
+Best show in ages.
+I'd applaud, if my hands weren't shaking.
+
+[Row:Banter:Peek:Pleased:Compliment:Blunt:Role:Entertainer]
+Bravo.
+Great show.
+Encore, any time.
+
+[Row:Banter:Peek:Impatient:Compliment:Polite:Role:Entertainer]
+One more moment, for your most devoted audience?
+Surely the show isn't over yet?
+Forgive me, I'd hate for the curtain to fall.
+
+[Row:Banter:Peek:Impatient:Compliment:Normal:Role:Entertainer]
+Come on, one more act?
+The show's not over yet, is it?
+Encore?
+
+[Row:Banter:Peek:Impatient:Compliment:Blunt:Role:Entertainer]
+Encore.
+Show's not over.
+One more act.

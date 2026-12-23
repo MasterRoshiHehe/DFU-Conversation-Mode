@@ -87,7 +87,7 @@ namespace ConversationMode
             var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase)
             {
                 { "Price", d.Price }, { "Quote", d.Price > 0 ? 1 : 0 }, { "Room", d.Kind == "Room" ? 1 : 0 }, { "Training", d.Kind == "Training" ? 1 : 0 },
-                { "Donation", d.Kind == "Donation" ? 1 : 0 }, { "Roll", SocialActs.Roll(c, "fistsdeal") }, { "Inside", 0 },
+                { "Donation", d.Kind == "Donation" ? 1 : 0 }, { "Cure", d.Kind == "Cure" ? 1 : 0 }, { "Roll", SocialActs.Roll(c, "fistsdeal") }, { "Inside", 0 },
             };
             try { v["Inside"] = GameManager.Instance.PlayerEnterExit.IsPlayerInsideBuilding ? 1f : 0f; } catch { }
             string outcome = Web.FirstWord("FistsDealOutcome", c, result == "Success" ? "Yield" : result == "Brave" ? "Escalate" : "Refuse", null, -1, result, v) ?? "Refuse";

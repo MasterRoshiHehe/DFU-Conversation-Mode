@@ -96,7 +96,7 @@ namespace ConversationMode
         static string Mood(SocialContext c)
         {
             string band = NpcDisposition.Band(c, c.Disposition);   // v0.46.0: Web.txt [First:MoodBand]
-            return band == "Low" ? "Angry" : band == "High" ? "Happy" : "Neutral";
+            return Face.LineMoodWord(band == "Low" ? "Angry" : band == "High" ? "Happy" : "Neutral");   // v0.90.2
         }
 
         // v0.46.0: Web.txt [Group:AboutGuarded] (sensitive questions get deflected), [Group:AboutCurt] (the deflection is
@@ -248,7 +248,7 @@ namespace ConversationMode
                         && (Social.GGroup(d) == (int)FactionFile.GuildGroups.MagesGuild || Social.GGroup(d) == (int)FactionFile.GuildGroups.FightersGuild
                             || Social.GGroup(d) == (int)FactionFile.GuildGroups.KnightlyOrder || Social.GGroup(d) == (int)FactionFile.GuildGroups.HolyOrder
                             || Social.GGroup(d) == (int)FactionFile.GuildGroups.DarkBrotherHood || Social.GGroup(d) == (int)FactionFile.GuildGroups.Witches
-                            || Social.GGroup(d) == (int)FactionFile.GuildGroups.Necromancers || Social.GGroup(d) == (int)FactionFile.GuildGroups.Bards
+                            || Social.GGroup(d) == (int)FactionFile.GuildGroups.Necromancers || (Social.GGroup(d) == (int)FactionFile.GuildGroups.Bards && c.Role == null)   // v0.99.14 the bard fix
                             || d.type == (int)FactionFile.FactionTypes.Temple || id == 42))
                         return d.name;
                 if (c.NpcFaction != 0 && GameManager.Instance.PlayerEntity.FactionData.GetFactionData(c.NpcFaction, out d))
@@ -747,7 +747,7 @@ namespace ConversationMode
                     if (form == "Refuse")
                     {
                         ContextualResponses.Raise(c, ContextualResponses.Kind.Deflect, "About");
-                        DpMood.Mood(m == "Happy" ? "Hap" : m == "Angry" ? "Ang" : null, 3f, "expanded talk");
+                        Face.Request("ExpandedTalk:" + (m == "Happy" ? "Happy" : m == "Angry" ? "Angry" : "Neutral"), m == "Happy" ? "Hap" : m == "Angry" ? "Ang" : null, 3f, "expanded talk");
                         return string.IsNullOrEmpty(answer) ? "..." : answer;   // nothing learned: the question may be asked again
                     }
                     break;
@@ -849,7 +849,7 @@ namespace ConversationMode
                 return string.IsNullOrEmpty(again) ? answer : again + " " + answer;
             }
             Remember(c, field, value, answer);
-            DpMood.Mood(m == "Happy" ? "Hap" : m == "Angry" ? "Ang" : null, 3f, "expanded talk");
+            Face.Request("ExpandedTalk:" + (m == "Happy" ? "Happy" : m == "Angry" ? "Angry" : "Neutral"), m == "Happy" ? "Hap" : m == "Angry" ? "Ang" : null, 3f, "expanded talk");
             return answer;
         }
 

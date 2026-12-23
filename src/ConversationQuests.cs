@@ -623,8 +623,8 @@ namespace ConversationMode
                 layout.EndOffer();
                 layout.AddPlayerLine(string.IsNullOrEmpty(said) ? QuestAnswers[layout.ToneIndex()][label == "Accept" ? 0 : 1] : said);
             }
-            DpMood.Mood(label == "Accept" ? "Hap" : "Ang", 6f, "quest " + label);
-            DpMood.React(label == "Accept" ? "Win" : "Los", "quest " + label);
+            Face.Request(label == "Accept" ? "Quest:Accept" : "Quest:Decline", label == "Accept" ? "Hap" : "Ang", 6f, "quest " + label);
+            Face.Overlay(label == "Accept" ? "Quest:Accept" : "Quest:Decline", label == "Accept" ? "Win" : "Los", "quest " + label);
             if (mb == null)
                 return;
             DaggerfallUI.UIManager.PushWindow(mb);

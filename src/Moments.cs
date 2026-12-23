@@ -29,6 +29,7 @@ namespace ConversationMode
             public Action<SocialContext, string> Ended;               // (c, reason) after any end
             public Func<SocialContext, Dictionary<string, float>> Vars;   // the moment's own Web numbers (Paid, Free...)
             public float ArriveTimeout = 6f;                          // never reached = ended ("NoArrive")
+            public bool Banter;                                       // v0.96.0: Idle / Warn lines offer timed banter replies (QuickReply.cs)
         }
 
         static Def def;
@@ -43,6 +44,15 @@ namespace ConversationMode
 
         public static string LastEnd;    // "<Name>:<reason>" of the last moment (CM Auto Test)
         public static string LastPart;   // last line part said by the engine (Idle / Warn / End / Done)
+        // v0.96.0 dynamic responses phase 2 (minigame banter, user go 2026-12-22 18:32, research/quick-replies-moments-ideas.md):
+        // the kind of the last Idle/Warn line ({Kind} tag at the line's start, else Warn = Impatient, a question = Ask,
+        // else Tease), and what banter replies did to the NEXT tick: patienceShift adds to the next patience roll,
+        // dueShift moves the next tick later (+) or sooner (-). Both are used once. banterGood = prizes won this moment.
+        public static string LastKind;
+        static float patienceShift, dueShift;
+        static int banterGood;
+        public static int BanterGoodCount { get { return banterGood; } }
+        public static bool BanterOn { get { return def != null && def.Banter; } }
 
         public static bool Running { get { return def != null; } }
         public static string Name { get { return def != null ? def.Name : null; } }
@@ -57,6 +67,7 @@ namespace ConversationMode
             if (Web.IsChild(c)) return false;   // child safety (code guard): no interaction moments with children
             if (def != null) End("Replaced");
             def = d; ctx = c; tag = t; arrived = false; warned = false; ticks = 0;
+            patienceShift = 0f; dueShift = 0f; banterGood = 0; LastKind = null;   // v0.96.0
             startAt = Time.realtimeSinceStartup; arriveBy = startAt + Mathf.Max(1f, d.ArriveTimeout);
             relookKey = null;
             Debug.Log("[ConversationMode] Moment: " + d.Name + " started" + (string.IsNullOrEmpty(t) ? "" : " (" + t + ")") + ".");
@@ -65,7 +76,7 @@ namespace ConversationMode
 
         public static void Stop(string why) { if (def != null) End(why); }
 
-        static Dictionary<string, float> Vars()
+        internal static Dictionary<string, float> Vars()   // v0.96.0 internal (banter fit)
         {
             Dictionary<string, float> v = null;
             try { if (def != null && def.Vars != null) v = def.Vars(ctx); } catch { }
@@ -80,7 +91,7 @@ namespace ConversationMode
         public static float IdleDue(SocialContext c)
         {
             if (!Active(c)) return 9999f;
-            return Mathf.Max(2f, Web.Sum(def.Name + "IdleEvery", c, 0f, Web.NoBuiltIn, Vars(), null, ConversationModeMain.CurTone()));
+            return Mathf.Max(1f, Mathf.Max(2f, Web.Sum(def.Name + "IdleEvery", c, 0f, Web.NoBuiltIn, Vars(), null, ConversationModeMain.CurTone())) + dueShift);   // v0.96.0 banter shift
         }
 
         // One idle tick: returns the NPC line to say (or null). Runs the patience roll.
@@ -88,6 +99,7 @@ namespace ConversationMode
         {
             if (!Active(c) || !arrived) return null;
             ticks++;
+            dueShift = 0f;   // v0.96.0: a banter time shift counts for one tick
             Dictionary<string, float> v = Vars();
             if (warned)
             {
@@ -105,7 +117,8 @@ namespace ConversationMode
                 LastPart = "End";
                 return end;
             }
-            float keep = Web.Sum(def.Name + "Patience", c, 0f, Web.NoBuiltIn, v, null, ConversationModeMain.CurTone());
+            float keep = Web.Sum(def.Name + "Patience", c, 0f, Web.NoBuiltIn, v, null, ConversationModeMain.CurTone()) + patienceShift;   // v0.96.0 banter
+            patienceShift = 0f;
             float roll = SocialActs.Roll(c, def.Name.ToLowerInvariant() + "patience");
             if (roll >= keep)
             {
@@ -123,8 +136,56 @@ namespace ConversationMode
 
         static string SafeLine(SocialContext c, string part)
         {
-            try { return def != null && def.Line != null ? def.Line(c, part) : null; }
+            string s;
+            try { s = def != null && def.Line != null ? def.Line(c, part) : null; }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Moment line: " + e.Message); return null; }
+            if (part == "Idle" || part == "Warn") LastKind = KindOf(ref s, part);
+            return s;
+        }
+
+        // v0.96.0: a line's kind for banter rows. "{Shy} I..." = Shy (tag removed); untagged: Warn = Impatient, a question =
+        // Ask, else Tease. Writers may tag any kind that [List:<Name>BanterReplies] knows (Tease, Ask, Shy, Pleased, Impatient).
+        internal static string KindOf(ref string s, string part)
+        {
+            if (s != null)
+            {
+                string t = s.TrimStart();
+                if (t.StartsWith("{"))
+                {
+                    int close = t.IndexOf('}');
+                    if (close > 1 && close < 24) { string k = t.Substring(1, close - 1).Trim(); s = t.Substring(close + 1).TrimStart(); if (k.Length > 0) return k; }
+                }
+            }
+            if (part == "Warn") return "Impatient";
+            return s != null && s.IndexOf('?') >= 0 ? "Ask" : "Tease";
+        }
+
+        // v0.96.0: a Good banter reply's prize (Patience = added to the next roll, Time = the next tick comes later). On a Warn
+        // line it also takes the warning back (normal ticks again).
+        internal static void BanterGood(string prize, float amount, bool onWarn)
+        {
+            if (def == null) return;
+            banterGood++;
+            if (prize == "Time") dueShift += Mathf.Max(0f, amount); else patienceShift += Mathf.Max(0f, amount);
+            if (onWarn && warned) warned = false;
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Moment: {0} banter Good ({1} {2:0.00}, {3} won){4}.", def.Name, prize, amount, banterGood, onWarn ? ", warning taken back" : ""));
+        }
+        // v0.99.22 double down won during the moment: patience and time together, the warning taken back (not a banter win).
+        internal static void DoubleDownPrize(float patience, float time)
+        {
+            if (def == null) return;
+            patienceShift += Mathf.Max(0f, patience);
+            dueShift += Mathf.Max(0f, time);
+            if (warned) warned = false;
+            Debug.Log(string.Format("[ConversationMode] Moment: {0} double down prize (patience {1:0.00}, {2:0.0} s), warning taken back.", def.Name, patience, time));
+        }
+        // A Bad reply: patience down for the next roll and the next tick sooner.
+        internal static void BanterBad(float patience, float sooner)
+        {
+            if (def == null) return;
+            patienceShift -= Mathf.Max(0f, patience);
+            dueShift -= Mathf.Max(0f, sooner);
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Moment: {0} banter Bad (patience -{1:0.00}, {2:0.0} s sooner).", def.Name, patience, sooner));
         }
 
         // Per frame (TickCore, also with no talk open).
@@ -178,6 +239,8 @@ namespace ConversationMode
             def = null; ctx = null;
             if (d == null) return;
             LastEnd = d.Name + ":" + why;
+            patienceShift = 0f; dueShift = 0f;   // v0.96.0
+            try { if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.BanterClear("moment ended"); } catch { }
             Debug.Log("[ConversationMode] Moment: " + d.Name + " ended (" + why + ", " + ticks + " idle tick(s)" + (warned ? ", warned" : "") + ").");
             try { if (d.Ended != null) d.Ended(c, why); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Moment end: " + e.Message); }
         }
@@ -196,6 +259,7 @@ namespace ConversationMode
             var sb = new System.Text.StringBuilder();
             Def sd = def; SocialContext sc = ctx; string st = tag; bool sa = arrived, sw = warned; int stk = ticks;
             string srk = relookKey, srn = relookName; float sru = relookUntil; string sle = LastEnd;
+            string slk = LastKind; float sps = patienceShift, sds = dueShift; int sbg = banterGood;
             try
             {
                 var c = new SocialContext { Npc = new SocialNpcRecord { Key = "cm-moment-selftest" } };
@@ -213,12 +277,30 @@ namespace ConversationMode
                 Start(c, d, null);
                 Stop("test");
                 if (Running || ended != "test") sb.Append("stop ");
+                // v0.96.0 banter: kinds, prizes, warn taken back, reset on start
+                string l1 = "{Shy} Don't stare so.", l2 = "Like what you see?", l3 = "Hm.", l4 = "Enough.";
+                if (KindOf(ref l1, "Idle") != "Shy" || l1 != "Don't stare so.") sb.Append("kind-tag ");
+                if (KindOf(ref l2, "Idle") != "Ask" || KindOf(ref l3, "Idle") != "Tease" || KindOf(ref l4, "Warn") != "Impatient") sb.Append("kind ");
+                var bd = new Def { Name = "SelfTest", StillOn = x => true, Arrived = x => true, Banter = true };
+                Start(c, bd, null);
+                if (!BanterOn) sb.Append("banter-on ");
+                warned = true;
+                BanterGood("Time", 4f, true);
+                if (warned || dueShift < 3.9f || banterGood != 1) sb.Append("good-time ");
+                BanterGood("Patience", 0.15f, false);
+                if (patienceShift < 0.14f || banterGood != 2) sb.Append("good-patience ");
+                BanterBad(0.15f, 3f);
+                if (patienceShift > 0.01f || dueShift > 1.1f) sb.Append("bad ");
+                Start(c, bd, null);
+                if (banterGood != 0 || patienceShift != 0f || dueShift != 0f) sb.Append("reset ");
+                Stop("test");
             }
             catch (Exception e) { sb.Append("threw " + e.Message); }
             finally
             {
                 def = sd; ctx = sc; tag = st; arrived = sa; warned = sw; ticks = stk;
                 relookKey = srk; relookName = srn; relookUntil = sru; LastEnd = sle;
+                LastKind = slk; patienceShift = sps; dueShift = sds; banterGood = sbg;
             }
             return sb.Length == 0 ? "ok" : "FAIL " + sb.ToString().Trim();
         }

@@ -1,0 +1,77 @@
+# CureAskLines.txt: player rows for Cure Disease in the conversation (CM 0.91.0+). Player Writer 2.
+# [Service:Cure:Accept:<Tone>], [Service:Cure:Decline:<Tone>] (whole replies to the quote), [Service:AttrReset:<Tone>] (one step after [Service:Lead:<Tone>]).
+
+[Service:Cure:Accept:Polite]
+That seems fair. Please, go ahead.
+A fair price for my health, and I'd be grateful.
+Gladly, %gold to be well again is money well spent.
+
+[Service:Cure:Accept:Polite:Khajiit]
+That seems fair. Please, go ahead.
+A fair price for this one's health, and it is grateful.
+Gladly, %gold to be well again is money well spent.
+
+[Service:Cure:Accept:Normal]
+That's fair. Go ahead.
+Deal, I just want to feel well again.
+Fine by me, %gold it is.
+
+[Service:Cure:Accept:Normal:Khajiit]
+That's fair. Go ahead.
+Deal, this one only wants to feel well again.
+Fine by this one, %gold it is.
+
+[Service:Cure:Accept:Blunt]
+Fine. Get on with it.
+Done. Fix me up.
+Take the %gold and get rid of it.
+
+[Service:Cure:Accept:Blunt:Khajiit]
+Fine. Get on with it.
+Done. Fix this one up.
+Take the %gold and get rid of it.
+
+[Service:Cure:Decline:Polite]
+I'm afraid I can't spare that much.
+That's more than I can manage, I'm afraid.
+I'll have to make do without, I'm afraid.
+
+[Service:Cure:Decline:Polite:Khajiit]
+This one cannot spare that much, sadly.
+That is more than this one can manage, sadly.
+This one will have to make do without, sadly.
+
+[Service:Cure:Decline:Normal]
+That's too much for me.
+I can't afford that.
+I'll have to put up with it, then.
+
+[Service:Cure:Decline:Normal:Khajiit]
+That's too much for this one.
+This one can't afford that.
+This one will have to put up with it, then.
+
+[Service:Cure:Decline:Blunt]
+Too much. Forget it.
+Not at that price.
+I'll live with it.
+
+[Service:Cure:Decline:Blunt:Khajiit]
+Too much. Forget it.
+Not at that price.
+This one will live with it.
+
+[Service:AttrReset:Polite]
+restore what my ailments have taken from me?
+restore the vigour my afflictions have stolen?
+make me whole again, as I was before my ailments?
+
+[Service:AttrReset:Normal]
+restore what I've lost?
+give me back what my ailments took?
+set me right again, the way I was?
+
+[Service:AttrReset:Blunt]
+restore what I've lost.
+give me back what was drained from me.
+fix what got drained out of me.

@@ -105,6 +105,9 @@ namespace ConversationMode
             }
             try { c.TestArch = Archetypes.For(s, key); } catch { }
             try { c.NpcTags = ConversationModeMain.Instance != null ? ConversationModeMain.Instance.NpcTagsFor(s) : new List<string>(); } catch { c.NpcTags = new List<string>(); }
+            // v0.99.14 the bard fix. The regular Look (which = 0): this is also what the censor's Mixed chance reads, and
+            // that chance decides which version shows, so it never asks for the censored one (no loop).
+            try { if (ConversationModeMain.Instance != null) Social.ApplyRole(c, ConversationModeMain.Instance.NpcRoleFor(s, 0)); } catch { }
             return c;
         }
 
@@ -642,6 +645,7 @@ namespace ConversationMode
             string act = avengeAct;
             avengeStruck = true;   // once per talk; the greeting line still reads avengeAct
             if (act != "Slap" && act != "Punch") return;
+            if (Retaliation.IsQuestNpc(ctx)) { avengeAct = "Scold"; Retaliation.QuestBlocked("witness " + act); return; }   // v0.99.4
             try
             {
                 Retaliation.HitPlan h = Retaliation.WitnessHit(ctx, act == "Punch");
@@ -710,7 +714,7 @@ namespace ConversationMode
             return false;
         }
 
-        static string MoodWord(int mood) { return mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral"; }
+        static string MoodWord(int mood) { return Face.LineMood(mood); }   // v0.90.2
 
         static SocialContext LineContext(TalkManager tm)
         {

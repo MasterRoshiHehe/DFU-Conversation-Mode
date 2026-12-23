@@ -43,6 +43,22 @@ namespace ConversationMode
         internal static readonly Dictionary<string, int> openDay = new Dictionary<string, int>();
         internal static readonly Dictionary<string, int> scaredDay = new Dictionary<string, int>();
         internal static readonly Dictionary<string, KeyValuePair<int, int>> bonus = new Dictionary<string, KeyValuePair<int, int>>();
+        // v0.86.9 intimidation balance (user 2026-12-21, research/intimidation-balance-eval.md): threats at each NPC today
+        // (npc key -> (day, count)). Memory only; Web number ThreatsToday = earlier threats at this NPC today.
+        internal static readonly Dictionary<string, KeyValuePair<int, int>> threatCount = new Dictionary<string, KeyValuePair<int, int>>();
+        public static int ThreatsToday(SocialContext c)
+        {
+            if (c == null || c.Npc == null || c.Npc.Key == null) return 0;
+            KeyValuePair<int, int> kv;
+            return threatCount.TryGetValue(c.Npc.Key, out kv) && kv.Key == Social.Today() ? kv.Value : 0;
+        }
+        static void CountThreat(SocialContext c)
+        {
+            if (c == null || c.Npc == null || c.Npc.Key == null) return;
+            int n = ThreatsToday(c) + 1;
+            threatCount[c.Npc.Key] = new KeyValuePair<int, int>(Social.Today(), n);
+            if (threatCount.Count > 300) { int today = Social.Today(); var old = new List<string>(); foreach (var kv in threatCount) if (kv.Value.Key != today) old.Add(kv.Key); foreach (string k in old) threatCount.Remove(k); }
+        }
 
         public static void Load(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
@@ -156,7 +172,7 @@ namespace ConversationMode
                 if (f != null && c.Tm != null) f.SetValue(c.Tm, false);
             }
             catch { }
-            DpMood.Mood("", 0f, "persuaded to talk");
+            Face.Request("PersuadedToTalk", "", 0f, "persuaded to talk");
             Debug.Log("[ConversationMode] Social act: the refusing NPC talks now.");
         }
 
@@ -192,6 +208,8 @@ namespace ConversationMode
         {
             // v0.51.2 TONE RULE (user): the tone the player speaks in always counts ([Sum:ToneFit] inside [Sum:ActOdds]).
             odds = Odds(c, act, chance, e);
+            float quick = ConversationModeMain.QuickSpeedBonus(c, act, odds, e);   // v0.95.0 quick wit ([Sum:QuickSpeed], fast pick only)
+            if (quick > 0f) { if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Act {0}: quick reply +{1:0.00}.", act, quick)); odds += quick; }
             bool ok = roll < odds;
             try { LongMemory.NoteDecision(c, ok); } catch { }   // v0.74.0 system 7 (moment C): the reply may recall a key memory
             if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Act {0}{1}: chance {2:0.00} roll {3:0.00} -> {4}.", act,
@@ -374,20 +392,20 @@ namespace ConversationMode
                 NpcDisposition.Change(c, "BribeTaken", 1, "bribe " + amount,
                     new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Ratio", ratio }, { "Greed", greed } });
                 SetBonus(c, ratio >= 2f ? 2 : 1);
-                DpMood.React("Win", "bribe taken");
+                Face.Overlay("BribeTaken", "Win", "bribe taken");
             }
             else if (BribeOffends(c, greed, Seeded(c.Npc.Key, Social.Today(), 300)))
             {
                 kind = "Offended";
                 NpcDisposition.Change(c, "BribeOffended", 1, "bribe offered (offended)");
-                DpMood.Mood("Ang", 0f, "offended by a bribe");
+                Face.Request("BribeOffended", "Ang", 0f, "offended by a bribe");
             }
             else
             {
                 kind = ratio < 0.5f ? "Insulted" : "Refuse";
                 NpcDisposition.Change(c, "BribeRefused", 1, "bribe refused" + (ratio < 0.5f ? " (insultingly low)" : ""),
                     new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Ratio", ratio }, { "Greed", greed } });
-                DpMood.React("Los", "bribe refused");
+                Face.Overlay("BribeRefused", "Los", "bribe refused");
             }
             if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Bribe {0} gold: price {1}, greed {2:0.00}, accept {3:0.00}, roll {4:0.00} -> {5}.",
                 amount, Price(c), greed, accept, roll, kind));
@@ -414,12 +432,12 @@ namespace ConversationMode
             NpcDisposition.Change(c, "BribeTheirPrice", 1, "bribe paid at their price " + amount,
                 new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Greed", gr } });
             SetBonus(c, 1);
-            DpMood.React("Win", "bribe taken (their price)");
+            Face.Overlay("BribeTaken", "Win", "bribe taken (their price)");
             Debug.Log("[ConversationMode] Bribe: paid the NPC's own price, " + amount + " gold.");
         }
 
         // ---------------- Intimidate ----------------
-        static float Courage(SocialContext c)
+        internal static float Courage(SocialContext c)
         {
             NpcArch a = Archetypes.For(c);
             float cq = Seeded(c.Npc.Key, 80, 0);
@@ -431,6 +449,51 @@ namespace ConversationMode
         }
 
         // "Success", "Fail" or "Brave".
+        // v0.86.9 self-check: the balance report's rows (own numbers forced through the call's values).
+        public static string BalanceTestRun()
+        {
+            var sb = new System.Text.StringBuilder();
+            try
+            {
+                var c = new SocialContext { Npc = new SocialNpcRecord { Key = "cm-intimidate-balance-selftest" } };
+                Func<float, float, float, float, float, float> chance = (power, courage, wit, guard, today) =>
+                    Web.Sum("IntimidateChance", c, 0f, Web.NoBuiltIn, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase)
+                        { { "Power", power }, { "Courage", courage }, { "Witnesses", wit }, { "GuardNear", guard }, { "ThreatsToday", today }, { "TownThreats", 0 } }, null, 1);
+                float b = chance(0f, 0.5f, 0, 0, 0);
+                if (Mathf.Abs(b - 0.35f) > 0.001f) sb.Append("base " + b + " (want 0.35) ");
+                if (chance(3f, 0f, 0, 0, 0) > 0.8001f) sb.Append("cap above 0.8 ");
+                if (Mathf.Abs(b - chance(0f, 0.5f, 2, 0, 0) - 0.05f) > 0.001f) sb.Append("witnesses not -0.05 ");
+                if (Mathf.Abs(b - chance(0f, 0.5f, 0, 1, 0) - 0.10f) > 0.001f) sb.Append("guard not -0.10 ");
+                if (Mathf.Abs(b - chance(0f, 0.5f, 0, 0, 2) - 0.20f) > 0.001f) sb.Append("two earlier threats not -0.20 ");
+                var pv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "STR", 50 }, { "Level", 60 }, { "Streetwise", 30 }, { "Fear", 0 } };
+                float pw = Web.Sum("IntimidatePower", c, 0f, Web.NoBuiltIn, pv, null, -1, "Strength");
+                if (Mathf.Abs(pw - 0.3f) > 0.001f) sb.Append("level ceiling " + pw + " (want 0.3) ");
+                var mv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "STR", 60 } };
+                if (Mathf.Abs(Web.Sum("ThreatMeansPower", c, 0f, Web.NoBuiltIn, mv, null, -1, "Strength")) > 0.001f) sb.Append("STR 60 still adds means power ");
+                var dv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Price", 120 }, { "Quote", 1 }, { "Room", 0 }, { "Training", 1 }, { "Donation", 0 }, { "Roll", 0.9f }, { "Inside", 1 }, { "GuardNear", 0 }, { "TownThreats", 0 } };
+                if (Web.FirstWord("FistsDealOutcome", c, "x", null, -1, "Success", dv) != "Discount") sb.Append("training given free ");
+                dv["Training"] = 0; dv["Room"] = 1; dv["Price"] = 250;
+                if (Web.FirstWord("FistsDealOutcome", c, "x", null, -1, "Success", dv) != "Discount") sb.Append("200+ price given free ");
+                dv["GuardNear"] = 1;
+                if (Web.FirstWord("FistsDealOutcome", c, "x", null, -1, "Fail", dv) != "Escalate" || Web.FirstWord("FistsDealEscalate", c, "x", null, -1, "Fail", dv) != "Guards") sb.Append("guard near not called ");
+                dv["GuardNear"] = 0; dv["TownThreats"] = 3;
+                if (Web.FirstWord("FistsDealEscalate", c, "x", null, -1, "Fail", dv) != "Guards") sb.Append("town heat not guards ");
+                float disc = Web.Sum("FistsDealDiscount", c, 0.5f, Web.NoBuiltIn, dv, null, -1, "Success");
+                if (Mathf.Abs(disc - 0.7f) > 0.001f) sb.Append("discount " + disc + " (want 0.7) ");
+                var gv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "GuardNear", 1 }, { "TownThreats", 0 } };
+                if (Web.FirstWord("ThreatFailGuards", c, "x", null, -1, "Fail", gv) != "Guards") sb.Append("ThreatFailGuards ");
+                gv["GuardNear"] = 0;
+                if (Web.FirstWord("ThreatFailGuards", c, "x", null, -1, "Fail", gv) != "None") sb.Append("ThreatFailGuards without guards ");
+                float op = Web.Sum("OpinionChange", c, 0f, Web.NoBuiltIn, null, null, -1, "Intimidated");
+                if (op > -3.5f) sb.Append("success opinion " + op + " (want -4 or worse) ");
+                float r1 = Roll(c, "intimidate"), r2 = Roll(c, "intimidate");
+                if (Mathf.Abs(r1 - r2) < 0.000001f) sb.Append("same roll twice ");
+            }
+            catch (Exception ex) { sb.Append("threw " + ex.Message); }
+            string r = sb.ToString().Trim();
+            return r.Length == 0 ? "ok" : "FAIL " + r;
+        }
+
         public static string Intimidate(SocialContext c, string threat = null)
         {
             Use(intimidateDay, c.Npc.Key);
@@ -443,9 +506,13 @@ namespace ConversationMode
             float courage = Courage(c);
             float chance = Mathf.Clamp(0.45f + power - (courage - 0.5f), 0.05f, 0.90f);
             var iv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Power", power }, { "Courage", courage } };
+            try { iv["Witnesses"] = Retaliation.Witnesses(); } catch { }   // v0.86.9: bystanders (GuardNear, ThreatsToday, TownThreats are Web numbers)
             int tone = ConversationModeMain.CurTone();
             chance = Web.Sum("IntimidateChance", c, 0f, Web.NoBuiltIn, iv, null, tone);   // v0.46.0: Web.txt [Sum:IntimidateChance]; v0.51.2 Web-only, tone rows
-            float roll = Seeded(c.Npc.Key, Social.Today(), 400);
+            // v0.86.9 (balance report): a fresh roll per threat (was one fixed roll per NPC per day, so a yield today meant every
+            // threat today yielded). Roll() is seeded per NPC, day and attempt, so a reload doesn't re-roll it.
+            float roll = Roll(c, "intimidate");
+            CountThreat(c);
             try { p.TallySkill(DFCareer.Skills.Streetwise, 1); } catch { }
             string kind;
             if (Try(c, "Intimidate", threat, chance, roll, null, out chance))
@@ -454,18 +521,19 @@ namespace ConversationMode
                 scaredDay[c.Npc.Key] = Social.Today();
                 NpcDisposition.Change(c, "Intimidated", 1, "intimidated");
                 SetBonus(c, 2);
+                Face.Request("Intimidated", "Ang", 0f, "intimidated");   // v0.89.2: cowed, not cheerful
             }
             else if (Web.Sum("IntimidateBrave", c, 0f, Web.NoBuiltIn, iv, null, tone) >= 1f)   // v0.46.0: Web.txt [Sum:IntimidateBrave]
             {
                 kind = "Brave";
                 NpcDisposition.Change(c, "IntimidateBrave", 1, "intimidation stood up to");
-                DpMood.Mood("Ang", 0f, "stood up to a threat");
+                Face.Request("ThreatStoodUp", "Ang", 0f, "stood up to a threat");
             }
             else
             {
                 kind = "Fail";
                 NpcDisposition.Change(c, "IntimidateFailed", 1, "intimidation failed");
-                DpMood.React("Los", "intimidation failed");
+                Face.Overlay("IntimidateFailed", "Los", "intimidation failed");
             }
             if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Intimidate: power {0:0.00}, courage {1:0.00}, chance {2:0.00}, roll {3:0.00} -> {4}.",
                 power, courage, chance, roll, kind));

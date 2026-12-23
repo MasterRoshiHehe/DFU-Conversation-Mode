@@ -90,7 +90,9 @@ namespace ConversationMode
         static readonly string[] AllKinds = { "StruckNpc", "StruckByNpc", "Ejected", "Fined", "BribePaid", "DemandRefused", "CaughtPeeking",
             "Threatened", "Donated", "PersonalSpace", "GiftGiven", "Helped", "Apologised", "BribeRefused",
             "SawViolence", "SawKindness",
-            "SawPeekPaid", "PeekShown", "PeekPaid" };   // v0.84.0 peek request (ids 17-19, valence 0: never mentioned)   // v0.76.0 system 8: a bonded witness's memories
+            "SawPeekPaid", "PeekShown", "PeekPaid",
+            "Touched", "TouchedWelcome",   // v0.99.22: ids 20-21 were in Web.txt since 0.99.5 but missing here, so touch memories were never kept
+            "Charmed", "FlirtFailed" };   // v0.99.22 double down (ids 22-23)   // v0.84.0 peek request (ids 17-19, valence 0: never mentioned)   // v0.76.0 system 8: a bonded witness's memories
 
         static void Kinds()
         {
@@ -251,6 +253,28 @@ namespace ConversationMode
             return s;
         }
 
+        // v0.92.0 (Lower pose): the strength of this NPC's memories of one kind (0 = none, or faded away).
+        public static float KindStrength(SocialNpcRecord r, string kind)
+        {
+            if (!On || r == null || r.Mem == null || r.Mem.Count == 0) return 0f;
+            int id = KindId(kind);
+            if (id == 0) return 0f;
+            float s = 0f;
+            foreach (long p in r.Mem) { Mem m = Unpack(p); if (m.Kind == id) s += Strength(m); }
+            return s;
+        }
+
+        // v0.99.22 double down: a won bold compliment forgives the act (its memories of that kind are dropped). true = any dropped.
+        public static bool Forget(SocialNpcRecord r, string kind)
+        {
+            if (r == null || r.Mem == null || r.Mem.Count == 0) return false;
+            int id = KindId(kind);
+            if (id == 0) return false;
+            int n = r.Mem.RemoveAll(p => Unpack(p).Kind == id);
+            if (n > 0 && Log) Debug.Log(string.Format("[ConversationMode] Memory: {0} {1} forgiven ({2} dropped).", Events.Id(r.Key), kind, n));
+            return n > 0;
+        }
+
         // [Sum:GrudgeForgive]: >= 1 = forgiven.
         public static float Forgive(SocialNpcRecord r)
         {
@@ -272,7 +296,7 @@ namespace ConversationMode
         // ---------------- Mentions ----------------
         class Cand { public int Index; public Mem M; public string Kind; public int Val; public float Score; }
 
-        static string MoodWord(int mood) { return mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral"; }
+        static string MoodWord(int mood) { return Face.LineMood(mood); }   // v0.90.2
 
         public static string Era(int days)
         {

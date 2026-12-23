@@ -136,6 +136,41 @@ namespace ConversationMode
             return pool[(int)(Seeded(c, "line:" + kind, false) * pool.Count) % pool.Count];
         }
 
+        // v0.87.2 face engine step 3: a sharp player notices the mask slip. [Glance:Leak:<TrueFace>:<Mask>] > [Glance:Leak:<TrueFace>]
+        // (faces Ang | Hap | Neutral); built-in otherwise. Never a number.
+        internal static string LeakLine(SocialContext c, string trueFace, string mask)
+        {
+            List<string> pool;
+            // v0.88.3 (NPC Writer 2): web-tag variants first, the usual EyesUpHere.Variants chain (Race, Arch, Social, guild
+            // group, deity, RedLantern/Sly/Noble, Rep...) plus "GuardLike" in front for guard-like NPCs, each on the usual
+            // VariantChance roll (always-steps always): [Glance:Leak:<True>:<Mask>:<V>] > [Glance:Leak:<True>:<V>], then plain.
+            if (lines != null)
+            {
+                int always = 0;
+                var vs = new List<string>();
+                try { vs = EyesUpHere.Variants(c, out always); } catch { vs = new List<string>(); always = 0; }
+                bool guard = false;
+                try { guard = c != null && Web.Is("GuardLike", c); } catch { }
+                bool front = guard && !vs.Contains("GuardLike");
+                if (front) { vs.Insert(0, "GuardLike"); if (always > 0) always++; }   // the always-steps shift one place down
+                for (int i = 0; i < vs.Count; i++)
+                {
+                    bool must = i < always && !(front && i == 0);
+                    foreach (string k in new[] { "Glance:Leak:" + trueFace + ":" + mask + ":" + vs[i], "Glance:Leak:" + trueFace + ":" + vs[i] })
+                        if (lines.TryGetValue(k, out pool) && pool.Count > 0 && (must || UnityEngine.Random.value < Web.VariantChance()))
+                        {
+                            CMTest.Picked(k);
+                            return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]);
+                        }
+                }
+            }
+            foreach (string k in new[] { "Glance:Leak:" + trueFace + ":" + mask, "Glance:Leak:" + trueFace })
+                if (lines != null && lines.TryGetValue(k, out pool) && pool.Count > 0) { CMTest.Picked(k); return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]); }
+            if (trueFace == "Ang") return mask == "Hap" ? "The smile doesn't reach their eyes. Something you did annoyed them." : "Behind the calm, a flash of irritation.";
+            if (trueFace == "Hap") return "Their composure slips, just for a moment, into a smile.";
+            return "For a moment the polite face slips, and there's nothing much behind it.";
+        }
+
         static string DeityKey(string god)
         {
             if (god == null) return null;

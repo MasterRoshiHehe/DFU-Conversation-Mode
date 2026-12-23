@@ -570,8 +570,8 @@ namespace ConversationMode
                 ConversationLayout l2 = CurrentLayout();
                 if (l2 == null) return;
                 int t = l2.ToneIndex();
-                string yes = SvcSay("Service:Train:Accept", t, TrainAcceptFb, false);
-                string no = SvcSay("Service:Train:Decline", t, TrainDeclineFb, false);
+                string yes = SvcSayWhole("Service:Train:Accept", t, TrainAcceptFb);
+                string no = SvcSayWhole("Service:Train:Decline", t, TrainDeclineFb);
                 var rows = new List<ConversationLayout.ResponseRow>
                 {
                     new ConversationLayout.ResponseRow { Labels = new[] { yes, yes, yes }, Act = () =>
@@ -594,7 +594,7 @@ namespace ConversationMode
                 // Roleplay & Realism's intensive week, only when affordable (like the donation sums); its price on the right
                 if (offerWeek && GameManager.Instance.PlayerEntity.GetGoldAmount() >= weekPrice)
                 {
-                    string wk = SvcSay("Service:Train:Intensive", t, TrainIntensiveFb, false);
+                    string wk = SvcSayWhole("Service:Train:Intensive", t, TrainIntensiveFb);
                     rows.Insert(1, new ConversationLayout.ResponseRow { Labels = new[] { wk, wk, wk }, Side = weekPrice + " gold", Act = () =>
                     {
                         l2.ClearResponseRows();

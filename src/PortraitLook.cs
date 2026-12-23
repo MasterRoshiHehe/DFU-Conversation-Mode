@@ -135,18 +135,25 @@ namespace ConversationMode
             bool lower = ConversationLayout.PortraitIsLower;
             if (lookWasLower && !lower) ResetLook("view went to the Upper portrait");
             lookWasLower = lower;
-            if (!PortraitLookOn || !LitPanel.Visible || EyesUpBusy || BustSequenceActive) { lookDrag = false; return; }
+            if (!PortraitLookOn || !LitPanel.Visible || EyesUpBusy || BustSequenceActive)
+            {
+                if (ConversationLayout.ViewMode) LookBlockedNote(!PortraitLookOn ? "setting off" : !LitPanel.Visible ? "portrait panel hidden" : EyesUpBusy ? "eyes-up sequence busy" : "bust sequence active");
+                lookDrag = false; return;
+            }
             if (flickCheckPending) RunFlickCheck();
             // v0.60.3 (user: the View controls kept working in Talk mode): with the mode strip, the look controls
             // (wheel zoom, drag, flick, zoom switch) only work in View. v0.60.4 (user): Talk keeps the zoom as it is.
             if (ConversationLayout.ModeStripOn && !ConversationLayout.ViewMode)
             {
                 lookDrag = false;
+                if (switchT >= 0f) TickSwitchAnim();   // v0.94.0: a zoom switch that began in View still finishes in Talk
                 return;
             }
             ConversationLayout lay = CurrentLayout();
             bool hover = lay != null && lay.PortraitLookHover();
             float now = Time.unscaledTime;
+            if (!hover && lay != null) LookBlockedNote(lay.PortraitLookBlock() ?? "hover false");
+            if (switchT >= 0f) LookBlockedNote("zoom switch animating (" + switchT.ToString("0.00") + ")");
 
             // ---- wheel zoom at the cursor ----
             if (switchT >= 0f) { TickSwitchAnim(); lookDrag = false; return; }
@@ -251,6 +258,22 @@ namespace ConversationMode
 
         // ---- v0.56.2 (user): zoom switch where the Upper and Lower spots overlap on the sprite ----
         // Sprite fractions: X 0..1 left to right, Y 0..1 top to bottom; a spot is a square Size sprite-heights tall.
+        // v0.99.7 (user 12-23 00:34: "the hands [should] get incrementally bigger when zooming ... calculated from the lower/upper
+        // portrait positions"): how much closer the player is than the Upper portrait at fit. Both spots live in the NPC's sprite
+        // space and each portrait shows its spot square, so the Lower at fit is Upper.Size / Lower.Size closer, and the look zoom
+        // multiplies that. 1 = the Upper portrait at fit (or no spots known: the look zoom alone).
+        internal float LookCloseness()
+        {
+            float z = Mathf.Max(1f, lookZ);
+            try
+            {
+                if (lookRec != null && lookRec.HasUpper && lookRec.HasLower && ConversationLayout.PortraitIsLower && lookRec.Lower.Size > 0.0001f)
+                    z *= Mathf.Max(1f, lookRec.Upper.Size / lookRec.Lower.Size);
+            }
+            catch { }
+            return z;
+        }
+
         Rect SpotBox(FocusSpot sp)
         {
             float sw = sp.Size * lookSpriteHW;
@@ -281,6 +304,25 @@ namespace ConversationMode
             float v0 = (gyTop - r.y) / r.height, v1 = (gyBot - r.y) / r.height;
             float sw = sp.Size * lookSpriteHW;
             box = Rect.MinMaxRect(sp.X + (u0 - 0.5f) * sw, sp.Y + (v0 - 0.5f) * sp.Size, sp.X + (u1 - 0.5f) * sw, sp.Y + (v1 - 0.5f) * sp.Size);
+            return true;
+        }
+
+        // v0.99.29 (user 12-23 07:11 local: a paid touch on the zoomed Lower did nothing): a GUI point (pixels, top-left origin)
+        // as a share of the portrait image (0..1 across and down; outside = off the image), with the portrait-look zoom and
+        // pan undone. Before, Touch read the click against the unzoomed portrait rect, so on a zoomed view the body mask was
+        // read at the wrong spot (often empty air = no touch) and clicks on the zoomed picture outside that rect did nothing.
+        internal bool LookScreenToPortrait(Vector2 g, out float u, out float v)
+        {
+            u = v = 0.5f;
+            ConversationLayout lay = CurrentLayout();
+            if (lay == null) return false;
+            Rect r = lay.PortraitScreenRect(), vr = ViewRect();
+            if (r.width < 2f || r.height < 2f || vr.width < 2f || vr.height < 2f) return false;
+            float z = Mathf.Max(0.01f, lookZ);
+            float nx = (g.x - vr.x) / vr.width * 2f - 1f, ny = 1f - (g.y - vr.y) / vr.height * 2f;   // screen NDC
+            nx = (nx - lookOffX) / z; ny = (ny - lookOffY) / z;                                        // the look undone
+            float gx = vr.x + (nx + 1f) * 0.5f * vr.width, gy = vr.y + (1f - ny) * 0.5f * vr.height;
+            u = (gx - r.x) / r.width; v = (gy - r.y) / r.height;
             return true;
         }
 
@@ -463,6 +505,17 @@ namespace ConversationMode
         // v0.58.4: portrait state 0.3 s and 1.5 s after a flick or zoom switch (the "invisible square" report).
         float lookDiagA = -1f, lookDiagB = -1f;
         void QueueLookDiag() { lookDiagA = Time.unscaledTime + 0.3f; lookDiagB = Time.unscaledTime + 1.5f; }
+        // v0.96.4 breadcrumb: a View-mode click or wheel the look refused, with the reason (at most one line a second).
+        float lookBlockedLogAt = -10f; string lookBlockedLast;
+        void LookBlockedNote(string why)
+        {
+            if (!(Input.GetMouseButtonDown(0) || Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f)) return;
+            float now = Time.unscaledTime;
+            if (why == lookBlockedLast && now - lookBlockedLogAt < 1f) return;
+            lookBlockedLast = why; lookBlockedLogAt = now;
+            Debug.Log(LogTag + "Look blocked in View mode: " + why + (Moments.Running ? " (moment " + Moments.Name + ", " + Moments.LastPart + ")" : "") + ".");
+        }
+
         void TickLookDiag()
         {
             float now = Time.unscaledTime;

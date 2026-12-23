@@ -48,6 +48,7 @@ namespace ConversationMode
             public bool Neg, NpcOnly, Bad;
             public Expr LhsEx;   // v0.46.1: a formula on the left of a comparison (e.g. trunc((PER + INT)/2) >= 40)
             public Expr RhsEx;   // v0.84.4: a name or formula on the right (e.g. Roll < Chance); before, only a number worked
+            public string HeadKey, HeadColon;   // v0.92.2 perf: Head.ToLowerInvariant() and Head + ":" made once at parse, not per test
         }
 
         class Row { public List<Cnd> When = new List<Cnd>(); public string Value; public bool Mul, Set; public float Num; public bool IsNum; public string Label; public Expr Ex; }
@@ -66,6 +67,22 @@ namespace ConversationMode
         class Group { public List<Cnd> Any = new List<Cnd>(), All = new List<Cnd>(); public bool NpcOnly = true; }
 
         static readonly Dictionary<string, Table> tables = new Dictionary<string, Table>(StringComparer.OrdinalIgnoreCase);
+        // v0.92.2 perf: the same tables by kind, so a lookup needs no "Sum:" + name string per call
+        static readonly Dictionary<string, Table> sumTables = new Dictionary<string, Table>(StringComparer.OrdinalIgnoreCase);
+        static readonly Dictionary<string, Table> firstTables = new Dictionary<string, Table>(StringComparer.OrdinalIgnoreCase);
+        static readonly Dictionary<string, Table> listTables = new Dictionary<string, Table>(StringComparer.OrdinalIgnoreCase);
+        static readonly Dictionary<string, Table> bestTables = new Dictionary<string, Table>(StringComparer.OrdinalIgnoreCase);
+        static Dictionary<string, Table> KindTables(string kind)
+        {
+            if (string.Equals(kind, "Sum", StringComparison.OrdinalIgnoreCase)) return sumTables;
+            if (string.Equals(kind, "First", StringComparison.OrdinalIgnoreCase)) return firstTables;
+            if (string.Equals(kind, "List", StringComparison.OrdinalIgnoreCase)) return listTables;
+            if (string.Equals(kind, "Best", StringComparison.OrdinalIgnoreCase)) return bestTables;
+            return null;
+        }
+        // v0.92.2 perf: the parity / self-test bookkeeping (Seen, Mismatch) does nothing unless the self-test runs or the
+        // tester log is on, so its strings (names, formatted numbers, joined lists) are only built then.
+        static bool Watching { get { return Testing || (ConversationModeMain.Instance != null && ConversationModeMain.Instance.DebugLogOn); } }
         static readonly Dictionary<string, Group> groups = new Dictionary<string, Group>(StringComparer.OrdinalIgnoreCase);
         static readonly Dictionary<string, Cnd> parsed = new Dictionary<string, Cnd>(StringComparer.Ordinal);
 
@@ -80,9 +97,48 @@ namespace ConversationMode
         }
         static Ctx Of(SocialContext c) { return new Ctx { C = c, Tone = -1 }; }
 
+        // v0.90.1 (face audit B, user pick 16:21): a moment's kind (Hostile | Threat | Insult | Refusal | Gift | Praise |
+        // Money | Warm | Cold | Covered | None) from [First:MomentKind] (Choice = the moment), so tables can key on
+        // Kind:<word> instead of one row per moment name. A MomentKind row may not itself use Kind: (guarded).
+        [ThreadStatic] static bool inKind;
+        public static string MomentKind(SocialContext c, string moment)
+        {
+            return MomentKind(new Ctx { C = c, Tone = -1, Choice = moment });
+        }
+        static string MomentKind(Ctx x)
+        {
+            if (inKind || string.IsNullOrEmpty(x.Choice)) return "None";
+            string memo;
+            if (kindMemoOk && kindMemo.TryGetValue(x.Choice, out memo)) return memo;
+            inKind = true;
+            try
+            {
+                string k = First("MomentKind", x.C, x.E, x.Tone, x.Choice, x.Vars) ?? "None";
+                if (kindMemoOk && kindMemo.Count < 2048) kindMemo[x.Choice] = k;
+                return k;
+            }
+            catch { return "None"; }
+            finally { inKind = false; }
+        }
+
+        // v0.92.2 perf: every Kind:<word> row used to run the whole [First:MomentKind] table (93 rows) again. When every
+        // row of that table only reads the moment (Choice:...), its answer is a pure function of the moment, so it is
+        // remembered per moment until Web.txt loads again. A MomentKind row reading anything else turns this off.
+        static readonly Dictionary<string, string> kindMemo = new Dictionary<string, string>(StringComparer.Ordinal);
+        static bool kindMemoOk;
+        static bool MomentKindIsPure()
+        {
+            Table t;
+            if (!firstTables.TryGetValue("MomentKind", out t)) return false;
+            foreach (Row r in t.Rows)
+                foreach (Cnd k in r.When)
+                    if (k == null || k.Bad || k.Op != null || (k.HeadKey != "choice" && k.HeadKey != "true")) return false;
+            return true;
+        }
+
         public static string Stamp = "";   // v0.46.0: mod version + Web.txt hash (self-test runs once per stamp)
         public static bool Loaded { get { return tables.Count > 0 || groups.Count > 0; } }
-        public static bool Has(string kind, string name) { return tables.ContainsKey(kind + ":" + name); }
+        public static bool Has(string kind, string name) { return HasTable(kind, name); }
 
         // ---------------- Loading ----------------
         public static int LoadCount;   // v0.74.0: bumps on every Web.txt load (caches keyed to it)
@@ -90,6 +146,8 @@ namespace ConversationMode
         {
             LoadCount++;
             tables.Clear(); variantChance = -1f;
+            sumTables.Clear(); firstTables.Clear(); listTables.Clear(); bestTables.Clear();
+            numNames.Clear(); kindMemo.Clear(); kindMemoOk = false;
             groups.Clear();
             Expr.Unknown.Clear();
             parsed.Clear();
@@ -127,6 +185,7 @@ namespace ConversationMode
                     {
                         t = new Table { Kind = kind.Substring(0, 1).ToUpperInvariant() + kind.Substring(1).ToLowerInvariant(), Name = name };
                         tables[t.Kind + ":" + name] = t;
+                        KindTables(t.Kind)[name] = t;
                     }
                     else Debug.LogWarning("[ConversationMode] Web.txt line " + lineNo + ": unknown section kind '" + kind + "'.");
                     continue;
@@ -181,6 +240,7 @@ namespace ConversationMode
                 foreach (Cnd k in kv.Value.All) npc &= k.NpcOnly;
                 kv.Value.NpcOnly = npc;
             }
+            kindMemoOk = MomentKindIsPure();
             int bad = 0;
             foreach (Cnd k in parsed.Values) if (k.Bad) { bad++; Debug.LogWarning("[ConversationMode] Web.txt: unknown condition '" + k.Text + "'."); }
             if (Expr.Unknown.Count > 0)
@@ -206,7 +266,7 @@ namespace ConversationMode
         static readonly HashSet<string> NpcHeads = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "npcarch", "npcprimary", "npcsocial", "npcguild", "npcfaction", "npcdeity", "npcrace", "npcgender", "npcfears",
-            "npcroyal", "npctype", "children", "npcownfaction", "npctag",
+            "npcroyal", "npctype", "children", "npcownfaction", "npctag", "npcrole",
         };
         static readonly HashSet<string> KnownHeads = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -216,11 +276,19 @@ namespace ConversationMode
             "used", "tried", "pathetic", "offended", "throwout", "silent",   // v0.46.1
             "townsize",   // v0.53.0
             "npctag",     // v0.54.0
+            "npcrole",    // v0.99.14 NpcRole:<word> (sidecar Look Role)
             "age",        // v0.65.0
             "trustband", "tagband",   // v0.71.0 / v0.72.0
             "daymood", "timeofday",   // v0.79.0
             "place",      // v0.80.0 Place:<Tavern|Temple|...|Outside|Dungeon> (where the player is)
+            "activity", "secondperson",   // v0.99.29 Activity:<word> (sidecar Activity list), SecondPerson:<Male|Female>
+            "buildingfaction",   // v0.99.29 BuildingFaction:<id|name> (the building the player is in belongs to that faction or one under it)
+            "dungeontype",   // v0.99.27 DungeonType:<Castle|Prison|Crypt|...|NoDungeon> (the dungeon the player is in; Castle = a royal castle block)
             "linepart", "linekey", "writertag", "face", "exclaim",   // v0.83.0 subtitle styles (the line now being shown)
+            "month", "season", "moon", "darkmoon", "region", "regionrace",   // v0.88.0 calendar (Holidays.cs)
+            "holiday", "holidayeve", "holidayafter", "daedraday", "holidaykeen", "holidaywhen",   // v0.88.0 holidays
+            "kind",       // v0.90.1 face audit B: Kind:<word> = [First:MomentKind] of the call's Choice (the moment)
+            "faceshown", "lastmoment",   // v0.90.3 face audit E: FaceShown:<Ang|Hap|Neutral|Rep>, LastMoment:<name> (trailing * allowed)
         };
         static readonly HashSet<string> KnownNumbers = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -242,6 +310,10 @@ namespace ConversationMode
             "SENSE", "HEARD", "LINKED", "ALONE", "TOLD", "FIRSTTALK", "HOURSSINCE", "CLEAR", "NOTICED", "LEVEL", "LOUD", "WALLS", "DOORS", "DISTANCE", "SHRUG",
             // v0.81.0 avenge / approve
             "PEEKREFUSED",   // v0.84.0 peek request: refused, the small memory is active (1/0)
+            "THREATSTODAY", "TOWNTHREATS", "GUARDNEAR",   // v0.86.9 intimidation balance
+            "FEEL", "FEELSTART", "FEELINTENSITY",   // v0.87.0 face engine inner state
+            "FACEHOSTILE", "FACEREQUESTS", "PREJUDICE", "TASTE",   // v0.90.3 face audit E: the face state + prejudice/taste for every table
+            "DAYOFYEAR", "DAYOFMONTH", "MONTH",   // v0.88.0 calendar (the date the holiday lists are checked for)
             "VICTIMRELATION", "KIN", "SAMEBUILDING", "SAMEFACTION", "ENEMYFACTION", "RACEBASE", "VICTIMCHILD", "WITNESSCHILD", "PLAYERFEAR", "CANSTRIKE", "AVENGE",
         };
         public static bool KnownNumber(string s)
@@ -301,6 +373,8 @@ namespace ConversationMode
                 if (!KnownHeads.Contains(k.Head)) k.Bad = true;
                 k.NpcOnly = NpcHeads.Contains(k.Head);
                 if (k.Head.Equals("is", StringComparison.OrdinalIgnoreCase)) k.NpcOnly = false;   // resolved per group at test time
+                k.HeadKey = k.Head.ToLowerInvariant();
+                k.HeadColon = k.Head + ":";
             }
             parsed[s] = k;
             return k;
@@ -336,7 +410,9 @@ namespace ConversationMode
 
         static bool Compare(Cnd k, Ctx x)
         {
-            float val = k.LhsEx != null ? k.LhsEx.Eval(x) : Number(k.Lhs, x);
+            float val;
+            if (k.LhsEx != null) val = k.LhsEx.Eval(x);
+            else { bool unknown; val = NumberRaw(k.Lhs, x, out unknown); if (unknown) return false; }   // v0.92.2: as the old throw (Test -> false)
             float rhs = k.RhsEx != null ? k.RhsEx.Eval(x) : k.Rhs;
             switch (k.Op)
             {
@@ -354,7 +430,7 @@ namespace ConversationMode
             SocialContext c = x.C;
             PlayerEntity p = GameManager.Instance.PlayerEntity;
             string arg = k.Arg;
-            switch (k.Head.ToLowerInvariant())
+            switch (k.HeadKey ?? k.Head.ToLowerInvariant())
             {
                 case "true": return true;
                 case "is": return Is(arg, c, x);
@@ -369,7 +445,7 @@ namespace ConversationMode
                     List<string> tags = c != null && c.Main != null ? c.Main.LowerTagVariants() : null;
                     if (tags == null) return false;
                     foreach (string t in tags)
-                        if (t.StartsWith(k.Head + ":", StringComparison.OrdinalIgnoreCase) && t.IndexOf(arg, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+                        if (t.StartsWith(k.HeadColon ?? k.Head + ":", StringComparison.OrdinalIgnoreCase) && t.IndexOf(arg, StringComparison.OrdinalIgnoreCase) >= 0) return true;
                     return false;
                 }
                 case "sameguild": { bool member; Retaliation.GuildRank(c, out member); return member; }
@@ -387,10 +463,18 @@ namespace ConversationMode
                 case "children": return c != null && c.InChain(514);
                 case "townsize": return Same(TownTalk.Size(c), arg);   // v0.53.0 town talk groundwork
                 case "npctag": return c != null && c.HasTag(arg);   // v0.54.0 our NPCFR JSON "NpcTags"
+                case "npcrole": return c != null && c.Role != null && Same(c.Role, arg);   // v0.99.14 sidecar Look Role (the bard fix)
                 case "trustband": return c != null && Same(NpcTrust.Band(c, x.Tone), arg);   // v0.71.0 system 3
                 case "daymood": return c != null && Same(DayMood.Word(c) ?? "None", arg);   // v0.79.0 DayMood:<Grumpy|Cheerful|Hurried|Tired|None>
                 case "timeofday": return Same(DayMood.TimeOfDay(), arg);   // v0.79.0 TimeOfDay:<Dawn|Day|Evening|Night>
+                case "activity": return c != null && c.HasActivity(arg) && !(IsChild(c) && Array.IndexOf(ConversationModeMain.ActivityLewd, arg) >= 0);   // v0.99.29 (children: code guard)
+                case "secondperson": return c != null && c.SecondPerson != null && !IsChild(c) && Same(c.SecondPerson, arg);   // v0.99.29
+                case "buildingfaction": return InBuildingOf(FactionId(arg));   // v0.99.29 (Red Lantern prisoners)
+                case "dungeontype": return Same(DungeonWord(), arg);   // v0.99.27 (Role Prisoner: where the prisoner is held)
                 case "place": return Same(PlaceWord(), arg);   // v0.80.0 witness hearing (tavern noise, quiet temple)
+                case "month": case "season": case "moon": case "darkmoon": case "region": case "regionrace":
+                case "holiday": case "holidayeve": case "holidayafter": case "daedraday": case "holidaykeen": case "holidaywhen":
+                    return Holidays.Cond(k.HeadKey ?? k.Head.ToLowerInvariant(), arg, c);   // v0.88.0 calendar + holidays
                 case "tagband":   // v0.72.0 system 4: TagBand:<Tag>:<Band>, the band of the score this NPC heard
                 {
                     int cut = arg != null ? arg.IndexOf(':') : -1;
@@ -427,7 +511,19 @@ namespace ConversationMode
                 case "lookevent": return x.E != null && x.E.Peek && x.E.K != ContextualResponses.Kind.Dismiss;
                 case "event": return x.E != null && Same(x.E.K.ToString(), arg);
                 case "tone": return x.Tone >= 0 && Same(ContextualResponses.ToneName(x.Tone), arg);
-                case "choice": return x.Choice != null && Same(x.Choice, arg);
+                case "choice":   // v0.90.0: a trailing * matches every choice that starts with the rest (Choice:Punched:*)
+                    if (x.Choice == null) return false;
+                    if (arg.EndsWith("*")) return x.Choice.Replace(" ", "").StartsWith(arg.Substring(0, arg.Length - 1).Replace(" ", ""), StringComparison.OrdinalIgnoreCase);
+                    return Same(x.Choice, arg);
+                case "kind": return x.Choice != null && Same(MomentKind(x), arg);   // v0.90.1
+                case "faceshown": return Same(Face.ShownWord, arg);   // v0.90.3
+                case "lastmoment":
+                {
+                    string lm = Face.LastMomentNow;
+                    if (lm == null) return false;
+                    if (arg.EndsWith("*")) return lm.StartsWith(arg.Substring(0, arg.Length - 1), StringComparison.OrdinalIgnoreCase);
+                    return Same(lm, arg);
+                }
                 case "used": return x.E != null && x.E.Used.Contains(arg);   // v0.46.0: a response already used this moment
                 case "tried": return x.E != null && x.E.Tried.Contains(arg);
                 case "pathetic": return x.E != null && x.E.Pathetic;
@@ -446,19 +542,62 @@ namespace ConversationMode
             return b;
         }
 
+        // v0.92.2 perf: what a number name is (upper-case form, prefix kind, trimmed argument, skill), worked out once per
+        // name instead of on every evaluation (ToUpperInvariant, Substring/Trim and Enum.Parse allocated or threw each time).
+        sealed class NumName
+        {
+            public string Upper, Arg;
+            public int Prefix;   // 0 none, 1 Sum:, 2 NpcEvents:, 3 TownEvents:, 4 TagTrue:, 5 Tag:, 6 TownAct:, 7 In:, 8 Rep:
+            public bool SkillTried, SkillOk;
+            public DFCareer.Skills Skill;
+        }
+        static readonly Dictionary<string, NumName> numNames = new Dictionary<string, NumName>(StringComparer.Ordinal);
+        static readonly string[] NumPrefixes = { null, "Sum:", "NpcEvents:", "TownEvents:", "TagTrue:", "Tag:", "TownAct:", "In:", "Rep:" };
+
+        static NumName NameOf(string lhs)
+        {
+            NumName n;
+            if (numNames.TryGetValue(lhs, out n)) return n;
+            n = new NumName { Upper = lhs.ToUpperInvariant() };
+            for (int i = 1; i < NumPrefixes.Length; i++)
+                if (lhs.StartsWith(NumPrefixes[i], StringComparison.OrdinalIgnoreCase))
+                {
+                    n.Prefix = i;
+                    n.Arg = lhs.Substring(NumPrefixes[i].Length).Trim();
+                    if (i == 1) n.Arg = "Sum:" + n.Arg;   // the [Sum:] table key
+                    break;
+                }
+            if (numNames.Count < 4096) numNames[lhs] = n;
+            return n;
+        }
+
+        // Callers outside the Web get the old behaviour: a name that is nothing throws (as Enum.Parse did).
         public static float Number(string lhs, Ctx x)
         {
+            bool unknown;
+            float v = NumberRaw(lhs, x, out unknown);
+            if (unknown) throw new ArgumentException("'" + lhs + "' is not a Web number name");
+            return v;
+        }
+
+        // unknown = true where the old code threw from Enum.Parse (not a number name, not a skill); the callers treat it
+        // exactly as they treated that exception (0 in a formula, false in a comparison), without the cost of throwing.
+        static float NumberRaw(string lhs, Ctx x, out bool unknown)
+        {
+            unknown = false;
             SocialContext c = x.C;
             PlayerEntity p = GameManager.Instance.PlayerEntity;
             float var;
             if (x.Vars != null && x.Vars.TryGetValue(lhs, out var)) return var;
-            switch (lhs.ToUpperInvariant())
+            NumName nn = NameOf(lhs);
+            switch (nn.Upper)
             {
                 case "USED": case "PREF": case "GOODWILL": case "FIT": case "APPEAL": case "LIE":
-                case "TEMPER": case "SEED": case "ARCHTEMPER": case "WITNESSES": case "TAVERNNIGHT": case "PROFILERUTHLESS":
+                case "TEMPER": case "SEED": case "ARCHTEMPER": case "TAVERNNIGHT": case "PROFILERUTHLESS":
                 case "GUILD": case "GUILDRANK": case "HEARSMORE": case "NPCUNDERWORLD":
                 case "KNOWNRANK": case "PIETY": case "SAMERACE": case "EXTRA": case "GREED": return 0f;
                 case "SMART": return 1f;
+                case "WITNESSES": return Retaliation.Witnesses();   // v0.92.4: live bystander count (own-number Witnesses still wins)
                 case "NPCDISPOSITION": return c != null ? c.Disposition : 0;
                 case "LEGALREP": return Retaliation.LegalRepPublic();
                 case "BESTWEAPON": return BestOf(p, WeaponSkills);
@@ -499,6 +638,16 @@ namespace ConversationMode
                 case "OPINION": return c != null && c.Npc != null ? c.Npc.Opinion : 0;
                 case "BUSTED": return c != null && c.Npc != null ? c.Npc.Busted : 0;
                 case "PEEKREFUSED": return Peek.RefusedActive(c) ? 1f : 0f;   // v0.84.0
+                case "THREATSTODAY": return SocialActs.ThreatsToday(c);   // v0.86.9: earlier threats at this NPC today
+                case "TOWNTHREATS": return TownTalk.ThreatCount(c);       // v0.86.9: threats the town has heard of lately (decaying)
+                case "GUARDNEAR": return Retaliation.GuardsNear();        // v0.86.9: guards within earshot
+                case "FEEL": return Face.Feel;                             // v0.87.0 face engine: what the NPC feels now (-100..100, hidden)
+                case "FEELSTART": return Face.FeelStart;
+                case "FEELINTENSITY": return Face.Intensity;
+                case "FACEHOSTILE": return Face.HostileNow;                 // v0.90.3: hostile moments this talk (0 outside the face's talk)
+                case "FACEREQUESTS": return Face.RequestsNow;
+                case "PREJUDICE": try { return c != null && Prejudice.Enabled ? Prejudice.Level(c) : 0; } catch { return 0; }   // 0 warm .. 3 hostile to the player's race
+                case "TASTE": return c != null ? Tastes.Score(c) : 0f;   // likes minus dislikes of the player's groups/traits (archetype)
                 case "DISMISSED": return c != null && c.Npc != null ? c.Npc.Dismissed : 0;
                 // v0.60.6: a cause the player knows about: a mark left in THIS conversation, or the NPC saying out loud
                 // that it is about something earlier today ([Refused:Earlier] brush-off)
@@ -512,6 +661,7 @@ namespace ConversationMode
                 case "BONDED": return c != null && LongMemory.Bonded(c.Npc) ? 1 : 0;    // v0.74.0 system 7
                 case "AREAGOSSIP": return AreaOpinion.Number(c, true);   // v0.76.1 system 9 (hidden)
                 case "AREAREP": return AreaOpinion.Number(c, false);
+                case "DAYOFYEAR": case "DAYOFMONTH": case "MONTH": return Holidays.Number(nn.Upper);   // v0.88.0
                 case "DAYMOOD": return DayMood.Value(c);   // v0.79.0 hidden day mood (-10..10)
                 case "DAYSEED": return DayMood.Seed(c);    // v0.79.0 -1..1 per NPC per day
                 case "WITNESSBAD": return Witness.Sum(c, -1);    // v0.76.0 system 8: severity of bad acts it saw (window)
@@ -556,46 +706,55 @@ namespace ConversationMode
                 case "HOUR": try { return DaggerfallUnity.Instance.WorldTime.Now.Hour; } catch { return 12f; }
             }
             // v0.46.0: Sum:<Name> = another [Sum:] table's value in the same moment (its start 0).
-            if (lhs.StartsWith("Sum:", StringComparison.OrdinalIgnoreCase))
+            switch (nn.Prefix)
             {
-                Table st;
-                if (depth > 8 || !tables.TryGetValue("Sum:" + lhs.Substring(4).Trim(), out st)) return 0f;
-                depth++;
-                try
+                case 1:
                 {
-                    float v = st.HasBase ? st.Base : 0f;
-                    foreach (Row r in st.Rows)
+                    Table st;
+                    if (depth > 8 || !tables.TryGetValue(nn.Arg, out st)) return 0f;
+                    depth++;
+                    try
                     {
-                        if (!AllTrue(r.When, x)) continue;
-                        float n = r.Ex != null ? r.Ex.Eval(x) : r.Num;
-                        v = r.Set ? n : r.Mul ? v * n : v + n;
+                        float v = st.HasBase ? st.Base : 0f;
+                        foreach (Row r in st.Rows)
+                        {
+                            if (!AllTrue(r.When, x)) continue;
+                            float n = r.Ex != null ? r.Ex.Eval(x) : r.Num;
+                            v = r.Set ? n : r.Mul ? v * n : v + n;
+                        }
+                        if (st.Round) v = Mathf.Round(v);
+                        if (st.Min != null) v = Mathf.Max(v, st.Min.Eval(x));
+                        if (st.Max != null) v = Mathf.Min(v, st.Max.Eval(x));
+                        return v;
                     }
-                    if (st.Round) v = Mathf.Round(v);
-                    if (st.Min != null) v = Mathf.Max(v, st.Min.Eval(x));
-                    if (st.Max != null) v = Mathf.Min(v, st.Max.Eval(x));
-                    return v;
+                    finally { depth--; }
                 }
-                finally { depth--; }
+                case 2:   // v0.69.0: stored events of one kind for this NPC
+                    return c != null && c.Npc != null ? Events.CountNpc(c.Npc.Key, nn.Arg, 0) : 0f;
+                case 3:   // v0.69.0: stored events of one kind in this town
+                    return Events.CountTown(TownTalk.TownKey(), nn.Arg);
+                case 4:   // v0.72.0: the player's true tag score (global)
+                    return PlayerTags.True(PlayerTags.Index(nn.Arg));
+                case 5:   // v0.72.0: the tag score this NPC has heard
+                    return PlayerTags.HeardBy(c, PlayerTags.Index(nn.Arg));
+                case 6:   // v0.53.0: weight of one act in town gossip
+                    return TownTalk.Act(c, nn.Arg);
+                case 7:   // v0.42.4: Disposition.PlayerIn keys
+                    return NpcDisposition.PlayerIn(nn.Arg, c != null ? c.Tm : TalkManager.Instance);
+                case 8:
+                {
+                    int id = FactionId(nn.Arg);
+                    return id != 0 ? p.FactionData.GetReputation(id) : 0;
+                }
             }
-            if (lhs.StartsWith("NpcEvents:", StringComparison.OrdinalIgnoreCase))   // v0.69.0: stored events of one kind for this NPC
-                return c != null && c.Npc != null ? Events.CountNpc(c.Npc.Key, lhs.Substring(10).Trim(), 0) : 0f;
-            if (lhs.StartsWith("TownEvents:", StringComparison.OrdinalIgnoreCase))   // v0.69.0: stored events of one kind in this town
-                return Events.CountTown(TownTalk.TownKey(), lhs.Substring(11).Trim());
-            if (lhs.StartsWith("TagTrue:", StringComparison.OrdinalIgnoreCase))   // v0.72.0: the player's true tag score (global)
-                return PlayerTags.True(PlayerTags.Index(lhs.Substring(8).Trim()));
-            if (lhs.StartsWith("Tag:", StringComparison.OrdinalIgnoreCase))   // v0.72.0: the tag score this NPC has heard
-                return PlayerTags.HeardBy(c, PlayerTags.Index(lhs.Substring(4).Trim()));
-            if (lhs.StartsWith("TownAct:", StringComparison.OrdinalIgnoreCase))   // v0.53.0: weight of one act in town gossip
-                return TownTalk.Act(c, lhs.Substring(8).Trim());
-            if (lhs.StartsWith("In:", StringComparison.OrdinalIgnoreCase))   // v0.42.4: Disposition.PlayerIn keys
-                return NpcDisposition.PlayerIn(lhs.Substring(3).Trim(), c != null ? c.Tm : TalkManager.Instance);
-            if (lhs.StartsWith("Rep:", StringComparison.OrdinalIgnoreCase))
+            if (!nn.SkillTried)
             {
-                int id = FactionId(lhs.Substring(4).Trim());
-                return id != 0 ? p.FactionData.GetReputation(id) : 0;
+                nn.SkillTried = true;
+                try { nn.Skill = (DFCareer.Skills)Enum.Parse(typeof(DFCareer.Skills), lhs, true); nn.SkillOk = true; }
+                catch { nn.SkillOk = false; }
             }
-            DFCareer.Skills sk = (DFCareer.Skills)Enum.Parse(typeof(DFCareer.Skills), lhs, true);
-            return p.Skills.GetLiveSkillValue(sk);
+            if (!nn.SkillOk) { unknown = true; return 0f; }
+            return p.Skills.GetLiveSkillValue(nn.Skill);
         }
 
         // ---------------- Groups ----------------
@@ -650,6 +809,43 @@ namespace ConversationMode
             catch { return "Outside"; }
         }
 
+        // v0.99.27: the dungeon the player is in: "Castle" inside a royal castle block (Daggerfall, Wayrest, Sentinel),
+        // else the DFRegion.DungeonTypes name (Prison, Crypt, OrcStronghold ...); "NoDungeon" outside any dungeon.
+        public static string DungeonWord()
+        {
+            try
+            {
+                var pe = GameManager.Instance.PlayerEnterExit;
+                if (!pe.IsPlayerInsideDungeon) return "NoDungeon";
+                if (pe.IsPlayerInsideDungeonCastle) return "Castle";
+                return GameManager.Instance.PlayerGPS.CurrentLocation.MapTableData.DungeonType.ToString();
+            }
+            catch { return "NoDungeon"; }
+        }
+
+        // v0.99.29 (user 12-23 07:13 local: prisoners in the Red Lantern): the building the player is in has this faction
+        // (BuildingDiscoveryData.factionID) or a faction under it. False outside buildings or for id 0.
+        public static bool InBuildingOf(int id)
+        {
+            if (id == 0) return false;
+            try
+            {
+                var pe = GameManager.Instance.PlayerEnterExit;
+                if (pe == null || !pe.IsPlayerInsideBuilding) return false;
+                int f = pe.BuildingDiscoveryData.factionID;
+                var fd = GameManager.Instance.PlayerEntity.FactionData;
+                for (int i = 0; i < 8 && f != 0; i++)
+                {
+                    if (f == id) return true;
+                    DaggerfallConnect.Arena2.FactionFile.FactionData d;
+                    if (!fd.GetFactionData(f, out d) || d.parent == f) break;
+                    f = d.parent;
+                }
+            }
+            catch { }
+            return false;
+        }
+
         public static bool IsChild(SocialContext c)
         {
             return c != null && (c.InChain(514) || Is("Children", c));
@@ -671,8 +867,11 @@ namespace ConversationMode
         {
             if (!groups.ContainsKey(name)) return builtIn;
             bool v = e == null && choice == null ? Is(name, c) : Is(name, c, new Ctx { C = c, E = e, Tone = -1, Choice = choice });
-            Seen("Group:" + name);
-            if (v != builtIn) Mismatch("Group:" + name, c, v ? "yes" : "no", builtIn ? "yes" : "no");
+            if (Watching)
+            {
+                Seen("Group:" + name);
+                if (v != builtIn) Mismatch("Group:" + name, c, v ? "yes" : "no", builtIn ? "yes" : "no");
+            }
             return v;
         }
 
@@ -692,7 +891,7 @@ namespace ConversationMode
         public static float Sum(string name, SocialContext c, float start, float builtIn, Dictionary<string, float> vars, ContextualResponses.Ev e = null, int tone = -1, string choice = null, StringBuilder why = null)
         {
             Table t;
-            if (!tables.TryGetValue("Sum:" + name, out t)) return float.IsNaN(builtIn) ? start : builtIn;
+            if (!sumTables.TryGetValue(name ?? "", out t)) return float.IsNaN(builtIn) ? start : builtIn;
             float forced;   // v0.77.12 CM Auto Test: CMTest.ForceRoll pins a table's answer (sandbox runs only)
             if (CMTest.Sandbox && CMTest.Forced.Count > 0 && CMTest.Forced.TryGetValue(name, out forced)) return forced;
             Ctx x = new Ctx { C = c, E = e, Tone = tone, Choice = choice, Vars = vars };
@@ -707,8 +906,8 @@ namespace ConversationMode
             if (t.Round) v = Mathf.Round(v);
             if (t.Min != null) v = Mathf.Max(v, t.Min.Eval(x));
             if (t.Max != null) v = Mathf.Min(v, t.Max.Eval(x));
-            if (!float.IsNaN(builtIn)) Seen("Sum:" + name);
-            if (!float.IsNaN(builtIn) && Mathf.Abs(v - builtIn) > 0.0005f) Mismatch("Sum:" + name, c, v.ToString("0.###", CultureInfo.InvariantCulture), builtIn.ToString("0.###", CultureInfo.InvariantCulture));
+            if (!float.IsNaN(builtIn) && Watching) Seen("Sum:" + name);
+            if (!float.IsNaN(builtIn) && Mathf.Abs(v - builtIn) > 0.0005f && Watching) Mismatch("Sum:" + name, c, v.ToString("0.###", CultureInfo.InvariantCulture), builtIn.ToString("0.###", CultureInfo.InvariantCulture));
             return v;
         }
 
@@ -716,20 +915,35 @@ namespace ConversationMode
         public static string First(string name, SocialContext c, ContextualResponses.Ev e = null, int tone = -1, string choice = null, Dictionary<string, float> vars = null)
         {
             Table t;
-            if (!tables.TryGetValue("First:" + name, out t)) return null;
+            if (!firstTables.TryGetValue(name ?? "", out t)) return null;
             Ctx x = new Ctx { C = c, E = e, Tone = tone, Choice = choice, Vars = vars };
             foreach (Row r in t.Rows)
                 if (AllTrue(r.When, x)) return r.Value;
             return t.HasDefault ? t.Default : null;
         }
 
-        public static bool HasTable(string kind, string name) { return tables.ContainsKey(kind + ":" + name); }
+        public static bool HasTable(string kind, string name)
+        {
+            Dictionary<string, Table> d = KindTables(kind);
+            return d != null ? d.ContainsKey(name ?? "") : tables.ContainsKey(kind + ":" + name);
+        }
+
+        // v0.91.1 self-test helper: the multiplier of the [Sum:<name>] row whose conditions read exactly `label` (NaN = none).
+        internal static float RowFactor(string name, string label)
+        {
+            Table t;
+            if (!sumTables.TryGetValue(name ?? "", out t)) return float.NaN;
+            foreach (Row r in t.Rows)
+                if (r.Mul && r.IsNum && string.Equals((r.Label ?? "").Trim(), label, StringComparison.OrdinalIgnoreCase)) return r.Num;
+            return float.NaN;
+        }
 
         // A word from [First:<name>] with the built-in answer as fallback (null = nothing).
         public static string FirstWord(string name, SocialContext c, string builtIn, ContextualResponses.Ev e = null, int tone = -1, string choice = null, Dictionary<string, float> vars = null)
         {
             if (!HasTable("First", name)) return builtIn;
             string v = First(name, c, e, tone, choice, vars);
+            if (!Watching) return v;
             Seen("First:" + name);
             if (!string.Equals(v, builtIn, StringComparison.OrdinalIgnoreCase)) Mismatch("First:" + name, c, v ?? "(none)", builtIn ?? "(none)");
             return v;
@@ -750,6 +964,7 @@ namespace ConversationMode
             string s = First(name, c, e, tone, choice);
             float v;
             if (s == null || !float.TryParse(s.TrimStart('+'), NumberStyles.Float, CultureInfo.InvariantCulture, out v)) v = float.NaN;
+            if (!Watching) return v;
             bool same = float.IsNaN(v) ? float.IsNaN(builtIn) : !float.IsNaN(builtIn) && Mathf.Abs(v - builtIn) <= 0.0005f;
             Seen("First:" + name);
             if (!same) Mismatch("First:" + name, c, float.IsNaN(v) ? "(none)" : v.ToString("0.###", CultureInfo.InvariantCulture), float.IsNaN(builtIn) ? "(none)" : builtIn.ToString("0.###", CultureInfo.InvariantCulture));
@@ -760,7 +975,7 @@ namespace ConversationMode
         public static string Best(string name, SocialContext c, string builtIn, Dictionary<string, float> vars = null, ContextualResponses.Ev e = null, int tone = -1, string choice = null)
         {
             Table t;
-            if (!tables.TryGetValue("Best:" + name, out t)) return builtIn;
+            if (!bestTables.TryGetValue(name ?? "", out t)) return builtIn;
             Ctx x = new Ctx { C = c, E = e, Tone = tone, Choice = choice, Vars = vars };
             string best = null;
             float bv = float.MinValue;
@@ -771,6 +986,7 @@ namespace ConversationMode
                 if (n > bv) { bv = n; best = r.Value; }
             }
             if (best == null && t.HasDefault) best = t.Default;
+            if (!Watching) return best ?? builtIn;
             Seen("Best:" + name);
             if (!string.Equals(best, builtIn, StringComparison.OrdinalIgnoreCase)) Mismatch("Best:" + name, c, best ?? "(none)", builtIn ?? "(none)");
             return best ?? builtIn;
@@ -784,28 +1000,43 @@ namespace ConversationMode
             string name;
             Expr a, b, c;
 
-            public float Eval(Ctx x)
+            // v0.92.2 perf: the operator as a small number (worked out on the first evaluation), not a string switch per node
+            int code;
+            static int CodeOf(string op)
             {
                 switch (op)
                 {
-                    case "n": return num;
-                    case "v": try { return Number(name, x); } catch { return 0f; }
-                    case "+": return a.Eval(x) + b.Eval(x);
-                    case "-": return a.Eval(x) - b.Eval(x);
-                    case "*": return a.Eval(x) * b.Eval(x);
-                    case "/": { float d = b.Eval(x); return d == 0f ? 0f : a.Eval(x) / d; }
-                    case "neg": return -a.Eval(x);
-                    case "min": return Mathf.Min(a.Eval(x), b.Eval(x));
-                    case "max": return Mathf.Max(a.Eval(x), b.Eval(x));
-                    case "abs": return Mathf.Abs(a.Eval(x));
-                    case "log10": return Mathf.Log10(a.Eval(x));
-                    case "round": return Mathf.Round(a.Eval(x));
-                    case "floor": return Mathf.Floor(a.Eval(x));
-                    case "ceil": return Mathf.Ceil(a.Eval(x));
-                    case "tanh": return (float)Math.Tanh(a.Eval(x));
-                    case "sqrt": { float v = a.Eval(x); return v > 0f ? Mathf.Sqrt(v) : 0f; }
-                    case "trunc": { float v = a.Eval(x); return v < 0f ? Mathf.Ceil(v) : Mathf.Floor(v); }
-                    case "clamp": return Mathf.Clamp(a.Eval(x), b.Eval(x), c.Eval(x));
+                    case "n": return 1; case "v": return 2; case "+": return 3; case "-": return 4; case "*": return 5; case "/": return 6;
+                    case "neg": return 7; case "min": return 8; case "max": return 9; case "abs": return 10; case "log10": return 11;
+                    case "round": return 12; case "floor": return 13; case "ceil": return 14; case "tanh": return 15; case "sqrt": return 16;
+                    case "trunc": return 17; case "clamp": return 18;
+                }
+                return -1;
+            }
+
+            public float Eval(Ctx x)
+            {
+                if (code == 0) code = CodeOf(op);
+                switch (code)
+                {
+                    case 1: return num;
+                    case 2: try { bool unknown; float nv = NumberRaw(name, x, out unknown); return unknown ? 0f : nv; } catch { return 0f; }
+                    case 3: return a.Eval(x) + b.Eval(x);
+                    case 4: return a.Eval(x) - b.Eval(x);
+                    case 5: return a.Eval(x) * b.Eval(x);
+                    case 6: { float d = b.Eval(x); return d == 0f ? 0f : a.Eval(x) / d; }
+                    case 7: return -a.Eval(x);
+                    case 8: return Mathf.Min(a.Eval(x), b.Eval(x));
+                    case 9: return Mathf.Max(a.Eval(x), b.Eval(x));
+                    case 10: return Mathf.Abs(a.Eval(x));
+                    case 11: return Mathf.Log10(a.Eval(x));
+                    case 12: return Mathf.Round(a.Eval(x));
+                    case 13: return Mathf.Floor(a.Eval(x));
+                    case 14: return Mathf.Ceil(a.Eval(x));
+                    case 15: return (float)Math.Tanh(a.Eval(x));
+                    case 16: { float v = a.Eval(x); return v > 0f ? Mathf.Sqrt(v) : 0f; }
+                    case 17: { float v = a.Eval(x); return v < 0f ? Mathf.Ceil(v) : Mathf.Floor(v); }
+                    case 18: return Mathf.Clamp(a.Eval(x), b.Eval(x), c.Eval(x));
                 }
                 return 0f;
             }
@@ -906,18 +1137,19 @@ namespace ConversationMode
         // v0.48.0: Web.txt only; an empty list when the table is missing.
         public static List<string> ListOnly(string name, SocialContext c, ContextualResponses.Ev e = null, int tone = -1, string choice = null)
         {
-            if (!tables.ContainsKey("List:" + name)) return new List<string>();
+            if (!listTables.ContainsKey(name ?? "")) return new List<string>();
             return List(name, c, null, e, tone, choice) ?? new List<string>();
         }
 
         public static List<string> List(string name, SocialContext c, List<string> builtIn, ContextualResponses.Ev e = null, int tone = -1, string choice = null)
         {
             Table t;
-            if (!tables.TryGetValue("List:" + name, out t)) return builtIn;
+            if (!listTables.TryGetValue(name ?? "", out t)) return builtIn;
             Ctx x = new Ctx { C = c, E = e, Tone = tone, Choice = choice };
             var r = new List<string>();
             foreach (Row row in t.Rows)
                 if (AllTrue(row.When, x) && !r.Contains(row.Value)) r.Add(row.Value);
+            if (!Watching) return r;
             if (builtIn != null) Seen("List:" + name);
             if (builtIn != null && string.Join("|", r.ToArray()) != string.Join("|", builtIn.ToArray()))
                 Mismatch("List:" + name, c, string.Join(", ", r.ToArray()), string.Join(", ", builtIn.ToArray()));

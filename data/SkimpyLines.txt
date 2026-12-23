@@ -2873,3 +2873,480 @@ You of all people. Up here.
 Say something, friend.
 Speak.
 
+
+# Size / Role stare and Lower idle variants (NPC Writer 2, CM 0.99.18 handoff). Sources mods/ConversationMode/bodytags/.
+
+[Tolerated:Size:Breasts:Small]
+Not much to see up there, but look if you must.
+Small, but they still catch eyes, it seems. Fine.
+I know they're modest. Look all you like.
+A quick look won't hurt. There's little enough to see.
+
+[Busted:Size:Breasts:Small]
+There's hardly anything there to stare at. Eyes up.
+Looking for something? It's small, not hidden. Up here.
+My chest isn't that interesting. My face is up here.
+I'm flat as a board, not invisible. Eyes up.
+
+[EyesUp:Size:Breasts:Small]
+That's enough looking at so little. Eyes up.
+You've studied every bit of my chest by now. Up here.
+Modest as they are, I'm done being looked at. Eyes on mine.
+Little as they are, they're mine. Up here, now.
+
+[Again:Size:Breasts:Small]
+Back to my chest again? There's still not much there.
+Again? They haven't grown since last time. Eyes up.
+You keep checking. They're still small. Up here.
+Still nothing much there, same as before. Up here.
+
+[Tolerated:Size:Breasts:Medium]
+Go on, then. They're nothing unusual.
+Look if you like. I don't mind a little attention.
+Fine. I suppose they're worth a glance.
+A glance is fine. Just a glance, mind.
+
+[Busted:Size:Breasts:Medium]
+My eyes are up here, not down there.
+Caught you looking at my chest. Up here, please.
+I can see where your eyes went. Back up.
+Do you look at everyone's chest like that? Eyes up.
+
+[EyesUp:Size:Breasts:Medium]
+That's long enough on my chest. Eyes up.
+You've had your look. Up here now.
+Enough. My face, if you please.
+You've had a good look. That's all you get. Up here.
+
+[Again:Size:Breasts:Medium]
+Again? My chest hasn't changed. Eyes up.
+Back down there already? Up here.
+You keep drifting down. Stop it. Eyes up.
+Down there again? I noticed the first time too.
+
+[Tolerated:Size:Breasts:Large]
+They're hard to miss, I know. Look if you must.
+Everyone looks. You may as well too.
+I'm used to it. Go ahead, have your look.
+I suppose it's only natural. Look, then.
+
+[Busted:Size:Breasts:Large]
+I know they're big. My face is still up here.
+Yes, they're large. Eyes up, please.
+Everyone stares at them. I'd hoped you'd be different. Up here.
+They're impossible to miss, but try. Up here.
+
+[EyesUp:Size:Breasts:Large]
+You've had a long look at them. Eyes up now.
+Enough. They're not going anywhere, and neither is my patience. Up here.
+I've let you look plenty. My face, please.
+I've been patient with your eyes. Not any more. Up here.
+
+[Again:Size:Breasts:Large]
+Back to them again? They're still big. Eyes up.
+Again? Everyone does it twice. Up here.
+You can't help it, can you? Eyes up anyway.
+You've looked at them twice now. Once was plenty.
+
+[Tolerated:Size:Breasts:Huge]
+I know, nobody can miss them. Look your fill.
+They draw every eye in the room. Yours too, it seems. Fine.
+Go on. I've given up stopping folk from looking.
+They're the first thing anyone sees. You may as well look.
+
+[Busted:Size:Breasts:Huge]
+Yes, they're enormous. I'm still up here.
+Everyone gawks at them. My eyes are up here, you know.
+I've a face as well, if you'd care to find it.
+I'm more than my chest, you know. Eyes up.
+
+[EyesUp:Size:Breasts:Huge]
+You've been looking at them for ages. Up here.
+Enough. They're heavy enough without your eyes on them. Eyes up.
+That's plenty. My face, now.
+You've been fixed on them long enough. Up here, please.
+
+[Again:Size:Breasts:Huge]
+Again? They've not shrunk since. Eyes up.
+Back to them already? I'm up here, still.
+You keep coming back to them. Up here, please.
+Again? I'd hoped once would cure you. Eyes up.
+
+[Tolerated:Size:Butt:Big]
+It's a generous behind, I know. Look if you like.
+Everyone notices it. Go on, then.
+I'm used to eyes on my backside. Fine.
+It turns heads, I know. Have your look.
+
+[Busted:Size:Butt:Big]
+Yes, it's big. My face is up here, though.
+I saw your eyes go to my backside. Up here.
+It's not going anywhere. Neither is my face. Eyes up.
+My behind isn't the one talking to you. Eyes up.
+
+[EyesUp:Size:Butt:Big]
+You've had a good long look at my behind. Eyes up.
+Enough. My backside's had plenty of attention. Up here.
+That's enough looking at my rump. My face, please.
+My backside's had all the attention it needs. Up here.
+
+[Again:Size:Butt:Big]
+Back to my backside again? Eyes up.
+Again? It's still as big as before. Up here.
+You keep looking at my behind. Stop that. Eyes up.
+Twice now you've drifted down there. Eyes up.
+
+[Idle:Lower:1:Size:Breasts:Small]
+You've gone quiet looking at my chest. Not much to say about it, is there?
+Looking for something to talk about down there?
+Small, I know. Will you speak now?
+
+[Idle:Lower:2:Size:Breasts:Small]
+Still looking? They won't get bigger with staring.
+You've been quiet a long while. My chest can't answer you.
+Say something, or look somewhere else.
+
+[Idle:Lower:3:Size:Breasts:Small]
+Enough silence. My little chest isn't worth all this.
+Talk, or I'm leaving you to stare at nothing.
+I'm losing patience with your quiet looking.
+
+[Idle:Lower:1:Size:Breasts:Medium]
+You've gone quiet. Something on my chest interest you?
+Are you going to say anything, or just look?
+Hm. Lost your tongue down there?
+
+[Idle:Lower:2:Size:Breasts:Medium]
+Still looking? Say something, would you?
+You've been at it a while. My chest doesn't talk.
+Words, please. Not just eyes.
+
+[Idle:Lower:3:Size:Breasts:Medium]
+Enough. Talk to me, or stop looking.
+I'm growing tired of this silent looking.
+Speak, or I'll cover up and walk away.
+
+[Idle:Lower:1:Size:Breasts:Large]
+They've struck you dumb, have they? Happens.
+Are you going to talk, or just look at them?
+I know, they're a lot. Say something.
+
+[Idle:Lower:2:Size:Breasts:Large]
+Still looking at them? They're not going anywhere. Talk.
+Most folk say something eventually. Will you?
+My chest can't hold a conversation. I can.
+
+[Idle:Lower:3:Size:Breasts:Large]
+Enough. They're not a show for the silent.
+Talk, or I'll take them and myself elsewhere.
+My patience is thinner than you'd think. Speak.
+
+[Idle:Lower:1:Size:Breasts:Huge]
+Speechless? Everyone is at first.
+They do that to people. Say something when you can.
+Found your words yet, or still looking?
+
+[Idle:Lower:2:Size:Breasts:Huge]
+Still lost in them? Talk to me.
+You've been quiet so long I thought you'd fainted.
+They're big, not hypnotic. Speak.
+
+[Idle:Lower:3:Size:Breasts:Huge]
+Enough gawking in silence. Talk or go.
+I've been patient. My chest isn't a painting.
+Speak, or I'm leaving you here.
+
+[Idle:Lower:1:Size:Butt:Big]
+Quiet, are we? Something behind me caught your eye?
+You're looking at my backside and saying nothing. Charming.
+Will you talk, or just admire the view?
+
+[Idle:Lower:2:Size:Butt:Big]
+Still looking at my behind? Say something.
+My backside won't answer you, you know.
+Words, please. Not just looking.
+
+[Idle:Lower:3:Size:Butt:Big]
+Enough. Talk to me, not my rump.
+I'm tired of being looked at in silence.
+Speak up, or I'm turning round for good.
+
+[Tolerated:Role:Courtesan]
+Looking is free, darling. Everything else has terms.
+Admire away. It's half of what I'm for.
+Go on. A good look often leads to a good arrangement.
+
+[Busted:Role:Courtesan]
+Eyes up, darling. Looking that hard usually comes with a fee.
+A refined companion expects a little subtlety. Up here.
+My face is where the conversation happens. Eyes up.
+
+[EyesUp:Role:Courtesan]
+That's enough browsing. Decide, or look elsewhere.
+You've had a generous look. The rest is by arrangement.
+Enough, darling. Eyes up, unless you mean business.
+
+[Again:Role:Courtesan]
+Back again? Shall we discuss terms, then?
+You keep looking. Interested, or just hungry?
+Again, darling? Eyes up, or make me an offer.
+
+[Tolerated:Role:Entertainer]
+Watch all you like. That's what the show is for.
+Go on, look. I'm used to an audience.
+Admiring the dancer? I don't mind.
+
+[Busted:Role:Entertainer]
+The show's over there, not down here. Eyes up.
+I dance for crowds, not for your staring. Up here.
+Even performers like a little respect. Eyes up.
+
+[EyesUp:Role:Entertainer]
+Intermission. Eyes up now.
+You've had your private show. Up here.
+Enough watching, admirer. My face, please.
+
+[Again:Role:Entertainer]
+Encore already? Eyes up.
+Back for another look? The show's not on now.
+Again? Toss a coin or look away.
+
+# Role Prisoner (NPC Writer 2, CM 0.99.27 keys role-prisoner-keys-0.99.27.md, user OK 12-23 07:04 local): place variants then plain.
+
+[Tolerated:Role:Prisoner]
+Look if you like. I'm in no position to stop you.
+Fine. Chains don't leave me much choice.
+Look, then. Just don't forget me when you leave.
+
+[Busted:Role:Prisoner]
+I'm chained up, and that's where your eyes go?
+Please, I'm a prisoner, not a show. Eyes up.
+Have some decency. I can't even cover myself.
+
+[EyesUp:Role:Prisoner]
+Enough looking. Help me or leave me.
+I've let you look. Now help me, or look elsewhere.
+Eyes up. I need a rescuer, not an admirer.
+
+[Again:Role:Prisoner]
+Again? I'm still chained, still here. Eyes up.
+You keep looking. You could be talking to me instead.
+Back to staring at the prisoner? Up here.
+
+
+# Role Prisoner, Red Lantern (NPC Writer 2, CM 0.99.29 place word Role:Prisoner:Lantern, user go 12-23 08:08 local).
+[Busted:Role:Prisoner:Lantern]
+Everyone here looks at me like that. I'd hoped you wouldn't.
+Eyes up, please. I'm a person, not the house's goods.
+I'm held here. That doesn't make me yours to stare at.
+
+# Activity tag (NPC Writer 2, keys activity-keys-0.99.29.md, CM 0.99.30, user go 12-23 08:08 local): [<key>:Activity:<Word>(:<Male|Female>)]; partner lines only on :Male/:Female.
+[Busted:Activity:Dancing]
+I dance for an audience, but that's not where to look.
+Watch the steps, not what's moving with them.
+My feet are down there, not there.
+Every spin and you're looking at the wrong part.
+[EyesUp:Activity:Dancing]
+Eyes up. Watch the dance, not the dancer's body.
+Look at my face while I dance, please.
+Up here. The steps are prettier than you think.
+Dancers have faces too. Look at mine.
+[Again:Activity:Dancing]
+Staring again? Every turn I make, there you are.
+Back to that, are we? Watch my feet.
+Again. You've no eye for dancing at all.
+Every turn, there go your eyes again.
+[Tolerated:Activity:Dancing]
+Look all you like. That's half of why I dance.
+Watching is what dancers are for, I suppose.
+Go on, look. Just don't trip me.
+Watch the whole dance, then. Every bit of it.
+[Busted:Activity:BentOver]
+I'm bent over, and of course that's where you look.
+I can feel your eyes back there.
+Very subtle. I'm bent over and you're gawking.
+Bent over for a moment and there you are, gawking.
+[EyesUp:Activity:BentOver]
+Eyes up, or at least pretend.
+My face is up this end. Look at it.
+Stop staring at my backside and talk.
+I know the view's tempting. Eyes up anyway.
+[Again:Activity:BentOver]
+Still staring at my backside? Honestly.
+Again. Do you never tire of that view?
+Back to the view, I see. Eyes up.
+Back to my backside? Eyes up, again.
+[Tolerated:Activity:BentOver]
+Look, then. I'm hardly hiding it.
+Fine. It's a fair view, I'll grant you.
+Stare if you must. I'll stay as I am.
+It's not as if I can stop you, from this angle.
+[Busted:Activity:PleasuringSelf]
+Of course you're staring. Who wouldn't? But stop.
+I see exactly where your eyes are.
+Gawking at me like this? Have you no shame?
+You're staring right where you shouldn't, and you know it.
+[EyesUp:Activity:PleasuringSelf]
+Eyes up. This isn't a show.
+Look at my face, if you're going to stay.
+Up here, please. Give me some dignity.
+Look at my face, or look away entirely.
+[Again:Activity:PleasuringSelf]
+Staring again? I noticed the first time.
+Back to watching, are you?
+Again. You really can't help yourself.
+Again? You're as bad as I thought.
+[Tolerated:Activity:PleasuringSelf]
+Watch, then. I'm not stopping for you.
+Fine. Look all you like, then.
+It's not as if I can hide it now.
+Watch, then. I've gone too far to care.
+[Busted:Activity:PleasureOral]
+We can see where you're looking.
+Staring right at us? Bold.
+You're watching very closely.
+Watching us like that? We can see you.
+[EyesUp:Activity:PleasureOral]
+Eyes up, or take them somewhere else.
+Look somewhere else, please, anywhere else.
+Up here. We'd like some privacy.
+[Again:Activity:PleasureOral]
+Watching again? We noticed.
+Back to staring at us, are you?
+Again. Have you never seen this done?
+[Tolerated:Activity:PleasureOral]
+Watch if you must. We're not stopping.
+Fine. Look as long as you like.
+We don't mind an audience. Much.
+[Busted:Activity:PleasureOral:Male]
+You're staring at him. And me. Stop it.
+He's noticed you looking, and so have I.
+Eyes on him, eyes on me. Shameless.
+[EyesUp:Activity:PleasureOral:Male]
+Eyes up. He'd rather you didn't watch.
+Look away from him and at my face.
+Up here. He's not for you to gawk at.
+[Again:Activity:PleasureOral:Male]
+Staring at him again? Really?
+Back to watching him and me, are you?
+Again. He's starting to mind it, you know.
+[Tolerated:Activity:PleasureOral:Male]
+Watch, then. He doesn't care who sees.
+Fine. He likes an audience, apparently.
+Look all you like. He's not stopping me.
+[Busted:Activity:PleasureOral:Female]
+You're staring at her. And me. Stop it.
+She's noticed you looking, and so have I.
+Eyes on her, eyes on me. Shameless.
+[EyesUp:Activity:PleasureOral:Female]
+Eyes up. She'd rather you didn't watch.
+Look away from her and at my face.
+Up here. She's not for you to gawk at.
+[Again:Activity:PleasureOral:Female]
+Staring at her again? Really?
+Back to watching her and me, are you?
+Again. She's starting to mind it, you know.
+[Tolerated:Activity:PleasureOral:Female]
+Watch, then. She doesn't care who sees.
+Fine. She likes an audience, apparently.
+Look all you like. She's not stopping me.
+[Busted:Activity:PleasureHands]
+Watching my hands, are you? Stop it.
+I can see you staring at what I'm doing.
+Your eyes are as busy as my hands.
+[EyesUp:Activity:PleasureHands]
+Eyes up. My hands don't need supervising.
+Look at my face, not my hands.
+Up here, please. My face, not my hands.
+[Again:Activity:PleasureHands]
+Staring at my hands again?
+Back to watching, I see.
+Again. You're very interested in this.
+[Tolerated:Activity:PleasureHands]
+Watch, then. Maybe you'll learn something.
+Fine. Look all you like.
+I don't mind. Keep watching.
+[Busted:Activity:PleasureHands:Male]
+Staring at him in my hands? Bold.
+He's noticed you watching. So have I.
+Eyes off him, please.
+[EyesUp:Activity:PleasureHands:Male]
+Eyes up. He doesn't need an audience.
+Look at me, not at him.
+Up here. Leave him his dignity.
+[Again:Activity:PleasureHands:Male]
+Watching him again? Honestly, look away.
+Back to staring at him and me.
+Again. He's getting shy.
+[Tolerated:Activity:PleasureHands:Male]
+Watch, then. He won't mind.
+Fine. He likes being watched, it seems.
+Look all you like. I'm not stopping for you.
+[Busted:Activity:PleasureHands:Female]
+Staring at her in my hands? Bold.
+She's noticed you watching. So have I.
+Eyes off her, please.
+[EyesUp:Activity:PleasureHands:Female]
+Eyes up. She doesn't need an audience.
+Look at me, not at her.
+Up here. Leave her her dignity.
+[Again:Activity:PleasureHands:Female]
+Watching her again? Honestly, look away.
+Back to staring at her and me.
+Again. She's getting shy.
+[Tolerated:Activity:PleasureHands:Female]
+Watch, then. She won't mind.
+Fine. She likes being watched, it seems.
+Look all you like. I'm not stopping.
+[Busted:Activity:Intercourse]
+You're staring right at us. Stop it.
+We can feel your eyes.
+Watching like that? Have you no shame?
+Staring at us mid-act? Have some decency.
+[EyesUp:Activity:Intercourse]
+Eyes up, or get out.
+Look somewhere else, please.
+Up here. Give us some privacy.
+Faces, please. Not the rest of us.
+[Again:Activity:Intercourse]
+Staring again? We noticed.
+Back to watching us, are you?
+Again. Do you never tire of it?
+You're staring again. We both noticed.
+[Tolerated:Activity:Intercourse]
+Watch if you like. We're not stopping.
+Fine. Look all you want at us.
+We've no shame left anyway. Look.
+Look if you want. We're past caring.
+[Busted:Activity:Intercourse:Male]
+You're watching him and me. Stop it.
+He's noticed you staring, and so have I.
+Eyes off him, and off me.
+[EyesUp:Activity:Intercourse:Male]
+Eyes up. He doesn't want you watching.
+Look at my face, not at him.
+Up here. He and I want privacy.
+[Again:Activity:Intercourse:Male]
+Watching him again? Honestly.
+Back to staring at us. He's noticed.
+Again. He's starting to mind.
+[Tolerated:Activity:Intercourse:Male]
+Watch, then. He doesn't care.
+Fine. He likes an audience.
+Look all you like. He won't stop.
+[Busted:Activity:Intercourse:Female]
+You're watching her and me. Stop it.
+She's noticed you staring, and so have I.
+Eyes off her, and off me.
+[EyesUp:Activity:Intercourse:Female]
+Eyes up. She doesn't want you watching.
+Look at my face, not at her.
+Up here. She and I want privacy.
+[Again:Activity:Intercourse:Female]
+Watching her again? Honestly.
+Back to staring at us. She's noticed.
+Again. She's starting to mind.
+[Tolerated:Activity:Intercourse:Female]
+Watch, then. She doesn't care.
+Fine. She likes an audience.
+Look all you like. She won't stop.

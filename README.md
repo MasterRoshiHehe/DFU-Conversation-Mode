@@ -4,7 +4,7 @@ An Oblivion-style conversation system for [Daggerfall Unity](https://github.com/
 
 It does not register its own Talk window. It restyles whichever `DaggerfallTalkWindow` is open (vanilla, Advanced Dialogue, other subclasses), so it works alongside them.
 
-Status: in active development (current manifest version 0.51.0). Most recent builds are untested in game; see [docs/development-log.md](docs/development-log.md).
+Status: in active development (current manifest version 0.99.33). Most recent builds are untested in game; see [docs/development-log.md](docs/development-log.md).
 
 ## Features
 

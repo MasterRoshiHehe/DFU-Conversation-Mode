@@ -42,6 +42,24 @@ namespace ConversationMode
         // words, read into the web as NpcTag:<word> (Ohmes-style Khajiit get the Nya voice, no full-cat looks lines...).
         class TagRecord { public int Archive, Record, ReplaceArchive, ReplaceRecord, Portrait; public List<string> Tags; }
         static readonly List<TagRecord> npcTagRecords = new List<TagRecord>();
+        // v0.99.14 (censor step 3, the bard fix): sidecar "Look" / "LookCen" {"Role": "<word>"} per replacer. A Role overrides
+        // the vanilla job: any Role turns the Bards guild group off, "Courtesan" makes the NPC count as Red Lantern for lines
+        // (Web [Group:Lewd]). Web tag NpcRole:<word>. Kept apart from npcTagRecords so untagged NPCs match exactly as before.
+        class RoleRecord { public int Archive, Record, ReplaceArchive, ReplaceRecord, Portrait; public string Role, RoleCen; }
+        readonly List<RoleRecord> roleRecords = new List<RoleRecord>();
+        // v0.99.29 (user 12-23 07:36-07:39 local, editor 0.7.46): the sidecar Activity / ActivityCen word lists and the
+        // SecondPerson / SecondPersonCen partner (Male | Female). The Cen keys are for the censored look only (no fallback).
+        class ActRecord { public int Archive, Record, ReplaceArchive, ReplaceRecord, Portrait; public List<string> Act, ActCen; public string Second, SecondCen; }
+        readonly List<ActRecord> actRecords = new List<ActRecord>();
+        // v0.99.17 (user 12-23 03:44 local): sidecar "BodyMask" / "BodyMaskCen" per replacer (BodyMask.cs has the format).
+        // Raw fsData kept; each mask is decoded the first time a touch asks for it (Masks, per record).
+        class MaskRecord
+        {
+            public int Archive, Record, ReplaceArchive, ReplaceRecord, Portrait;
+            public Dictionary<string, fsData> Reg, Cen;
+            public readonly Dictionary<string, BodyMask.Mask> Masks = new Dictionary<string, BodyMask.Mask>(StringComparer.Ordinal);
+        }
+        readonly List<MaskRecord> maskRecords = new List<MaskRecord>();
 
         List<FocusRecord> focusRecords;
         bool focusEnabled = true;
@@ -351,6 +369,10 @@ namespace ConversationMode
             focusRecordsCen.Clear();
             tagOnlyRecordsCen.Clear();
             npcTagRecords.Clear();   // v0.60.9 (audit): a reload duplicated them
+            roleRecords.Clear();     // v0.99.14
+            actRecords.Clear();      // v0.99.29
+            maskRecords.Clear();     // v0.99.17
+            borrowedLower.Clear();   // v0.99.14
             MouthOverlay.Clear();
             int files = 0;
             try
@@ -360,7 +382,7 @@ namespace ConversationMode
                 {
                     foreach (string f in Directory.GetFiles(dir, "*.json"))
                     {
-                        string json = File.ReadAllText(f);
+                        string json = NpcSidecar.Merge(Path.GetFileName(f), File.ReadAllText(f));   // v0.99.11 sidecar (ConversationMode)
                         ParseFocusJson(json);
                         MouthOverlay.Parse(json);
                         files++;
@@ -386,8 +408,9 @@ namespace ConversationMode
                             TextAsset ta = m.GetAsset<TextAsset>(Path.GetFileName(p));
                             if (ta == null)
                                 continue;
-                            ParseFocusJson(ta.text);
-                            MouthOverlay.Parse(ta.text);
+                            string json = NpcSidecar.Merge(Path.GetFileName(p), ta.text);   // v0.99.11 sidecar
+                            ParseFocusJson(json);
+                            MouthOverlay.Parse(json);
                             files++;
                         }
                     }
@@ -395,7 +418,7 @@ namespace ConversationMode
             }
             catch (Exception ex) { Debug.LogWarning(LogTag + "PortraitFocus: mod files: " + ex.Message); }
 
-            Debug.Log(LogTag + "PortraitFocus: " + focusRecords.Count + " NPC record(s) with portrait spots in " + files + " NPCFR file(s); " + MouthOverlay.Count + " portrait(s) with a lip-sync mouth.");
+            Debug.Log(LogTag + "PortraitFocus: " + focusRecords.Count + " NPC record(s) with portrait spots in " + files + " NPCFR file(s); " + MouthOverlay.Count + " portrait(s) with a lip-sync mouth." + (NpcSidecar.Files > 0 ? " Sidecar files: " + NpcSidecar.Files + " (" + NpcSidecar.Records + " record(s))." : ""));
         }
 
         void ParseFocusJson(string text)
@@ -411,7 +434,8 @@ namespace ConversationMode
             bool cen = suffix.Length > 0;
             List<FocusRecord> intoFocus = cen ? focusRecordsCen : focusRecords, intoTags = cen ? tagOnlyRecordsCen : tagOnlyRecords;
             if (string.IsNullOrEmpty(text) || (text.IndexOf("PortraitFocus", StringComparison.Ordinal) < 0 && text.IndexOf("PortraitTags", StringComparison.Ordinal) < 0
-                && text.IndexOf("NpcTags", StringComparison.Ordinal) < 0))
+                && text.IndexOf("NpcTags", StringComparison.Ordinal) < 0 && text.IndexOf("\"Look", StringComparison.Ordinal) < 0
+                && text.IndexOf("\"BodyMask", StringComparison.Ordinal) < 0))
                 return;
             if (text[0] == '﻿')
                 text = text.Substring(1);
@@ -435,6 +459,36 @@ namespace ConversationMode
                             Archive = JsonInt(d, "TextureArchive"), Record = JsonInt(d, "TextureRecord"),
                             ReplaceArchive = JsonInt(d, "ReplaceTextureArchive"), ReplaceRecord = JsonInt(d, "ReplaceTextureRecord"),
                             Portrait = JsonInt(d, "FlatPortrait"), Tags = list,
+                        });
+                }
+                if (!cen)
+                {
+                    string role = LookRole(d, "Look"), roleCen = LookRole(d, "LookCen");   // v0.99.14
+                    if (role != null || roleCen != null)
+                        roleRecords.Add(new RoleRecord
+                        {
+                            Archive = JsonInt(d, "TextureArchive"), Record = JsonInt(d, "TextureRecord"),
+                            ReplaceArchive = JsonInt(d, "ReplaceTextureArchive"), ReplaceRecord = JsonInt(d, "ReplaceTextureRecord"),
+                            Portrait = JsonInt(d, "FlatPortrait"), Role = role, RoleCen = roleCen,
+                        });
+                    List<string> act = ActivityWords(d, "Activity"), actCen = ActivityWords(d, "ActivityCen");   // v0.99.29
+                    string sec = PartnerWord(d, "SecondPerson"), secCen = PartnerWord(d, "SecondPersonCen");
+                    if (act != null || actCen != null || sec != null || secCen != null)
+                        actRecords.Add(new ActRecord
+                        {
+                            Archive = JsonInt(d, "TextureArchive"), Record = JsonInt(d, "TextureRecord"),
+                            ReplaceArchive = JsonInt(d, "ReplaceTextureArchive"), ReplaceRecord = JsonInt(d, "ReplaceTextureRecord"),
+                            Portrait = JsonInt(d, "FlatPortrait"), Act = act, ActCen = actCen, Second = sec, SecondCen = secCen,
+                        });
+                    fsData bm, bmCen;   // v0.99.17 body masks
+                    bool hasBm = d.TryGetValue("BodyMask", out bm) && bm != null && bm.IsDictionary;
+                    bool hasBmCen = d.TryGetValue("BodyMaskCen", out bmCen) && bmCen != null && bmCen.IsDictionary;
+                    if (hasBm || hasBmCen)
+                        maskRecords.Add(new MaskRecord
+                        {
+                            Archive = JsonInt(d, "TextureArchive"), Record = JsonInt(d, "TextureRecord"),
+                            ReplaceArchive = JsonInt(d, "ReplaceTextureArchive"), ReplaceRecord = JsonInt(d, "ReplaceTextureRecord"),
+                            Portrait = JsonInt(d, "FlatPortrait"), Reg = hasBm ? bm.AsDictionary : null, Cen = hasBmCen ? bmCen.AsDictionary : null,
                         });
                 }
                 fsData focus;
@@ -537,9 +591,8 @@ namespace ConversationMode
             catch { return lastLowerTags; }
         }
 
-        // v0.84.0 (peek request): the tag lookup of LowerTagVariants for any mood of the CURRENT NPC's Lower portrait,
-        // whether or not the Lower is on screen ("Neutral" = the row wording of the peek request).
-        List<string> TagsForMood(string mood)
+        // v0.99.5: the CURRENT NPC's tag record (PortraitTags), as TagsForMood always found it (split out for the touch part).
+        FocusRecord TagRecordNow()
         {
             TalkManager tm = TalkManager.Instance;
             StaticNPC npc = tm != null && tm.CurrentNPCType == TalkManager.NPCType.Static ? tm.StaticNPC : null;
@@ -558,6 +611,53 @@ namespace ConversationMode
                     }
                 }
             }
+            return r;
+        }
+
+        // v0.99.5 touch: the parts (Breasts / Butt / Crotch) the CURRENT NPC's Lower portrait shows for a mood, from its
+        // PortraitTags. CM Auto Test: the fake Lower tags ("Look:<Part>", "Cloth:<Part>:<State>").
+        internal List<string> LowerLookParts(string mood)
+        {
+            var parts = new List<string>();
+            try
+            {
+                if (CMTest.Sandbox && CMTest.FakeLowerTags != null)
+                {
+                    foreach (string t in CMTest.FakeLowerTags)
+                    {
+                        string[] a = (t ?? "").Split(':');
+                        string p = a.Length >= 2 && (a[0] == "Look" || a[0] == "Cloth") ? PartName(a[1]) : null;
+                        if (p != null && !parts.Contains(p)) parts.Add(p);
+                    }
+                    return parts;
+                }
+                FocusRecord r = TagRecordNow();
+                string[] look;
+                if (r != null && r.TagLook != null && r.TagLook.TryGetValue(mood ?? "Neutral", out look))
+                    foreach (string l in look) { string p = PartName(l) ?? l; if (!parts.Contains(p)) parts.Add(p); }
+            }
+            catch { }
+            return parts;
+        }
+
+        // v0.99.5 touch: the mood of the Lower portrait on screen (Neutral / Happy / Angry), null = the Upper is shown
+        internal string LowerMoodNow()
+        {
+            try
+            {
+                Texture tex = activeWindow != null ? WindowPortraitTex(activeWindow) : null;
+                string n = tex != null ? PortraitName(tex) ?? "" : "";
+                if (n.IndexOf("_Low", StringComparison.Ordinal) < 0) return null;
+                return n.IndexOf("_Hap", StringComparison.Ordinal) >= 0 ? "Happy" : n.IndexOf("_Ang", StringComparison.Ordinal) >= 0 ? "Angry" : "Neutral";
+            }
+            catch { return null; }
+        }
+
+        // v0.84.0 (peek request): the tag lookup of LowerTagVariants for any mood of the CURRENT NPC's Lower portrait,
+        // whether or not the Lower is on screen ("Neutral" = the row wording of the peek request).
+        List<string> TagsForMood(string mood)
+        {
+            FocusRecord r = TagRecordNow();
             List<string> v = new List<string>();
             if (r != null && r.TagLook != null)
             {
@@ -577,6 +677,18 @@ namespace ConversationMode
                     v.Add("Look:" + (look.Length > 1 ? "Multi" : look[0]));
             }
             return v;
+        }
+
+        // v0.92.0 (Lower pose skin rule): does this mood's Lower art show skin ([List:LewdCloth] clothing, whole or per part)?
+        internal bool LowerSkin(string mood, SocialContext c)
+        {
+            try
+            {
+                List<string> tags = CMTest.Sandbox && CMTest.FakeLowerTags != null ? new List<string>(CMTest.FakeLowerTags) : TagsForMood(mood);
+                foreach (string t in tags) if (IsLewdCloth(t, c)) return true;
+            }
+            catch { }
+            return false;
         }
 
         internal List<string> NeutralLowerTags()
@@ -626,6 +738,79 @@ namespace ConversationMode
             string a = (raw ?? "").Trim().ToLowerInvariant();
             return a == "breasts" ? "Breasts" : a == "butt" ? "Butt" : a == "crotch" ? "Crotch" : null;
         }
+
+        // v0.99.14: "Look": {"Role": "Courtesan"} -> "Courtesan" (one word: letters/digits only; anything else = no Role).
+        static string LookRole(Dictionary<string, fsData> d, string key)
+        {
+            fsData look, role;
+            if (!d.TryGetValue(key, out look) || look == null || !look.IsDictionary) return null;
+            if (!look.AsDictionary.TryGetValue("Role", out role) || role == null || !role.IsString) return null;
+            string r = role.AsString.Trim();
+            if (r.Length == 0 || r.Length > 32) return null;
+            foreach (char ch in r) if (!char.IsLetterOrDigit(ch)) return null;
+            return char.ToUpperInvariant(r[0]) + r.Substring(1).ToLowerInvariant();   // "courtesan" -> "Courtesan"
+        }
+
+        // v0.99.29 Activity words: a list (editor 0.7.46) or one string (0.7.45; also split on , ; | / +). Old 0.7.45 words
+        // OralMale/OralFemale -> PleasureOral, IntercourseMale/IntercourseFemale -> Intercourse. Unknown words are dropped.
+        internal static readonly string[] ActivityAll = { "Standing", "Sitting", "Dancing", "BentOver", "PleasuringSelf", "PleasureOral", "PleasureHands", "Intercourse" };
+        internal static readonly string[] ActivityLewd = { "PleasuringSelf", "PleasureOral", "PleasureHands", "Intercourse" };
+        static List<string> ActivityWords(Dictionary<string, fsData> d, string key)
+        {
+            fsData a;
+            if (!d.TryGetValue(key, out a) || a == null) return null;
+            var raw = new List<string>();
+            if (a.IsList) { foreach (fsData x in a.AsList) if (x != null && x.IsString) raw.Add(x.AsString); }
+            else if (a.IsString) raw.AddRange(a.AsString.Split(',', ';', '|', '/', '+'));
+            var outp = new List<string>();
+            foreach (string r0 in raw)
+            {
+                string r = (r0 ?? "").Trim().Replace(" ", "");
+                if (r.Equals("OralMale", StringComparison.OrdinalIgnoreCase) || r.Equals("OralFemale", StringComparison.OrdinalIgnoreCase)) r = "PleasureOral";
+                if (r.Equals("IntercourseMale", StringComparison.OrdinalIgnoreCase) || r.Equals("IntercourseFemale", StringComparison.OrdinalIgnoreCase)) r = "Intercourse";
+                foreach (string w in ActivityAll)
+                    if (string.Equals(w, r, StringComparison.OrdinalIgnoreCase) && !outp.Contains(w)) outp.Add(w);
+            }
+            return outp.Count > 0 ? outp : null;
+        }
+        static string PartnerWord(Dictionary<string, fsData> d, string key)
+        {
+            fsData a;
+            if (!d.TryGetValue(key, out a) || a == null || !a.IsString) return null;
+            string s = a.AsString.Trim();
+            return s.Equals("Male", StringComparison.OrdinalIgnoreCase) ? "Male" : s.Equals("Female", StringComparison.OrdinalIgnoreCase) ? "Female" : null;
+        }
+
+        // v0.99.29: the Activity words + SecondPerson of a static NPC's replacer, matched like NpcRoleFor; the censored look
+        // reads only ActivityCen / SecondPersonCen. Children: the caller drops the lewd words (SocialContext.SetActivity).
+        internal List<string> NpcActivityFor(StaticNPC npc, out string second)
+        {
+            second = null;
+            if (focusRecords == null)
+                LoadFocusRecords();
+            if (npc == null || actRecords.Count == 0)
+                return null;
+            int archive = npc.Data.billboardArchiveIndex, record = npc.Data.billboardRecordIndex;
+            int portrait = BillboardPortrait(npc);
+            TalkManager tm = TalkManager.Instance;
+            bool talking = tm != null && tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC == npc;
+            if (portrait < 0 && talking) portrait = CurrentPortraitId();
+            ActRecord byTexture = null, byPortrait = null, best = null;
+            foreach (ActRecord r in actRecords)
+            {
+                bool tex = (r.Archive == archive && r.Record == record) || (r.ReplaceArchive == archive && r.ReplaceRecord == record);
+                bool por = portrait >= 0 && r.Portrait == portrait;
+                if (tex && por) { best = r; break; }
+                if (tex && byTexture == null) byTexture = r;
+                if (por && byPortrait == null) byPortrait = r;
+            }
+            best = best ?? byPortrait ?? byTexture;
+            if (best == null) return null;
+            bool cen = CensorBridge.On ? CensorBridge.IsCensoredPortrait(portrait) : (talking && portrait >= 0 && CensorBridge.TalkPortrait == portrait);
+            second = cen ? best.SecondCen : best.Second;
+            return cen ? best.ActCen : best.Act;
+        }
+        internal int ActivityRecordCount { get { return actRecords.Count; } }
 
         static int JsonInt(Dictionary<string, fsData> d, string key)
         {
@@ -892,6 +1077,107 @@ namespace ConversationMode
             return best != null ? best.Tags : new List<string>();
         }
 
+        // v0.99.14 (censor step 3): the Role of a static NPC's replacer (sidecar Look/LookCen), null = none (vanilla job).
+        // which: 0 = the regular Look, 1 = LookCen, -1 = the version the NPC shows (LookCen while it shows its censored
+        // portrait in a talk, or the global Censored look; LookCen falls back to Look when it has no Role of its own).
+        // The portrait comes from NPC Flat Replacer's billboard (works outside a talk), else the talk portrait.
+        internal string NpcRoleFor(StaticNPC npc, int which)
+        {
+            if (focusRecords == null)
+                LoadFocusRecords();
+            if (npc == null || roleRecords.Count == 0)
+                return null;
+            int archive = npc.Data.billboardArchiveIndex, record = npc.Data.billboardRecordIndex;
+            int portrait = BillboardPortrait(npc);
+            TalkManager tm = TalkManager.Instance;
+            bool talking = tm != null && tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC == npc;
+            if (portrait < 0 && talking) portrait = CurrentPortraitId();
+            RoleRecord byTexture = null, byPortrait = null, best = null;
+            foreach (RoleRecord r in roleRecords)
+            {
+                bool tex = (r.Archive == archive && r.Record == record) || (r.ReplaceArchive == archive && r.ReplaceRecord == record);
+                bool por = portrait >= 0 && r.Portrait == portrait;
+                if (tex && por) { best = r; break; }
+                if (tex && byTexture == null) byTexture = r;
+                if (por && byPortrait == null) byPortrait = r;
+            }
+            best = best ?? byPortrait ?? byTexture;
+            if (best == null) return null;
+            bool cen = which == 1;
+            if (which < 0)
+                cen = CensorBridge.On ? CensorBridge.IsCensoredPortrait(portrait) : (talking && portrait >= 0 && CensorBridge.TalkPortrait == portrait);
+            return cen && best.RoleCen != null ? best.RoleCen : best.Role;
+        }
+
+        // v0.99.17: the body mask of the talk NPC's replacer for the frame on screen (BodyMask.KeysFor: Upper/Lower, mood key
+        // first, then the plain slot; a _Cen frame reads only BodyMaskCen). Null = no mask (Touch works as before).
+        internal BodyMask.Mask BodyMaskFor(StaticNPC npc, string frame)
+        {
+            if (focusRecords == null)
+                LoadFocusRecords();
+            if (npc == null || maskRecords.Count == 0)
+                return null;
+            int archive = npc.Data.billboardArchiveIndex, record = npc.Data.billboardRecordIndex;
+            int portrait = BillboardPortrait(npc);
+            TalkManager tm = TalkManager.Instance;
+            bool talking = tm != null && tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC == npc;
+            if (portrait < 0 && talking) portrait = CurrentPortraitId();
+            MaskRecord byTexture = null, byPortrait = null, best = null;
+            foreach (MaskRecord r in maskRecords)
+            {
+                bool tex = (r.Archive == archive && r.Record == record) || (r.ReplaceArchive == archive && r.ReplaceRecord == record);
+                bool por = portrait >= 0 && r.Portrait == portrait;
+                if (tex && por) { best = r; break; }
+                if (tex && byTexture == null) byTexture = r;
+                if (por && byPortrait == null) byPortrait = r;
+            }
+            best = best ?? byPortrait ?? byTexture;
+            if (best == null) return null;
+            bool cen;
+            string[] keys = BodyMask.KeysFor(frame, out cen);
+            Dictionary<string, fsData> set = cen ? best.Cen : best.Reg;
+            if (set == null) return null;
+            foreach (string k in keys)
+            {
+                string mk = (cen ? "Cen:" : "") + k;
+                BodyMask.Mask m;
+                if (!best.Masks.TryGetValue(mk, out m))
+                {
+                    fsData d;
+                    m = set.TryGetValue(k, out d) ? BodyMask.Decode(d, (cen ? "BodyMaskCen." : "BodyMask.") + k + " (" + best.ReplaceArchive + "_" + best.ReplaceRecord + ", portrait " + best.Portrait + ")") : null;
+                    best.Masks[mk] = m;
+                }
+                if (m != null) return m;
+            }
+            return null;
+        }
+        internal int MaskRecordCount { get { return maskRecords.Count; } }
+
+        // NPC Flat Replacer's FlatPortrait of a static NPC (ReplacementBillboard.CustomPortraitRecord), -1 = none / unknown.
+        static PropertyInfo rbHasPortrait, rbPortraitRec;
+        static Type rbType;
+        static int BillboardPortrait(StaticNPC npc)
+        {
+            try
+            {
+                Billboard b = npc.GetComponent<Billboard>();
+                if (b == null) return -1;
+                Type bt = b.GetType();
+                if (bt.Name != "ReplacementBillboard") return -1;
+                if (rbType != bt)
+                {
+                    rbType = bt;
+                    rbHasPortrait = bt.GetProperty("HasCustomPortrait", BindingFlags.Instance | BindingFlags.Public);
+                    rbPortraitRec = bt.GetProperty("CustomPortraitRecord", BindingFlags.Instance | BindingFlags.Public);
+                }
+                if (rbHasPortrait == null || rbPortraitRec == null || !(bool)rbHasPortrait.GetValue(b, null)) return -1;
+                return (int)rbPortraitRec.GetValue(b, null);
+            }
+            catch { return -1; }
+        }
+
+        internal int RoleRecordCount { get { return roleRecords.Count; } }
+
         FocusRecord FindFocusRecord(StaticNPC npc)
         {
             if (focusRecords == null)
@@ -902,10 +1188,40 @@ namespace ConversationMode
             int archive = npc.Data.billboardArchiveIndex;
             int record = npc.Data.billboardRecordIndex;
             int portrait = CurrentPortraitId();
-            List<FocusRecord> list = CensorBridge.IsCensoredPortrait(portrait) ? focusRecordsCen : focusRecords;   // v0.78.0
+            bool cen = CensorBridge.IsCensoredPortrait(portrait);
+            List<FocusRecord> list = cen ? focusRecordsCen : focusRecords;   // v0.78.0
             if (list.Count == 0)
                 return null;
+            FocusRecord found = MatchFocus(list, archive, record, portrait);
+            // v0.99.14 (censor step 3, Lower borrow): in the Mixed look a censored NPC may show the REGULAR Lower art (sidecar
+            // CenLowerFrom). When its censored record has no Lower spot, that Lower uses the regular record's Lower spot and
+            // Lower tags (the picture is the regular one). Its Upper stays the censored one. The global Censored look never
+            // borrows (no Lower there).
+            if (cen && found != null && !found.HasLower && !CensorBridge.On && LowerBorrowable(portrait))
+            {
+                FocusRecord merged;
+                if (!borrowedLower.TryGetValue(found, out merged))
+                {
+                    FocusRecord reg = MatchFocus(focusRecords, archive, record, portrait);
+                    merged = found;
+                    if (reg != null && reg.HasLower)
+                        merged = new FocusRecord
+                        {
+                            Archive = found.Archive, Record = found.Record, ReplaceArchive = found.ReplaceArchive, ReplaceRecord = found.ReplaceRecord, Portrait = found.Portrait,
+                            HasUpper = found.HasUpper, Upper = found.Upper, SlideIn = found.SlideIn,
+                            HasLower = true, Lower = reg.Lower,
+                            TagLook = found.TagLook ?? reg.TagLook, TagCloth = found.TagLook != null ? found.TagCloth : reg.TagCloth,
+                            TagPartCloth = found.TagLook != null ? found.TagPartCloth : reg.TagPartCloth,
+                        };
+                    borrowedLower[found] = merged;
+                }
+                found = merged;
+            }
+            return found;
+        }
 
+        static FocusRecord MatchFocus(List<FocusRecord> list, int archive, int record, int portrait)
+        {
             FocusRecord byTexture = null, byPortrait = null;
             foreach (FocusRecord r in list)
             {
@@ -916,6 +1232,23 @@ namespace ConversationMode
                 if (por && byPortrait == null) byPortrait = r;
             }
             return byPortrait ?? byTexture;
+        }
+
+        // v0.99.14: the censored record -> the same record with the regular Lower spot (built once per record).
+        readonly Dictionary<FocusRecord, FocusRecord> borrowedLower = new Dictionary<FocusRecord, FocusRecord>();
+
+        // v0.99.14: true when the censor lets the talk partner's censored version show at least one REGULAR Lower mood
+        // (its Lower name comes back unchanged instead of "_Cen" or missing).
+        static bool LowerBorrowable(int portrait)
+        {
+            if (portrait < 0) return false;
+            foreach (string cif in new[] { "TFAC00I0.RCI", "FACES.CIF" })
+                foreach (string mood in new[] { "", "_Hap", "_Ang" })
+                {
+                    string n = cif + "_" + portrait + "_Low" + mood + "-0";
+                    if (CensorBridge.Physical(n) == n) return true;
+                }
+            return false;
         }
 
         // ---------------- Framing ----------------

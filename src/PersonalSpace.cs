@@ -58,6 +58,7 @@ namespace ConversationMode
             bool child = Web.IsChild(c);
             string kind = Web.FirstWord("SpaceReaction", c, child ? "Notice" : "Notice", null, tone, null, vars);
             if (child && kind != "Notice" && kind != "StepBack") kind = "StepBack";   // children: benign only
+            if (kind == "Dismiss" && Retaliation.IsQuestNpc(c)) { Retaliation.QuestBlocked("personal space dismissal"); kind = "Warn"; }   // v0.99.4: a quest NPC only warns
             string mood = Web.FirstWord("SpaceMood", c, "Neutral", null, tone);
             c.SpaceStrikes++;
             if (ConversationModeMain.HiddenLog) Debug.Log(string.Format(LogTag + "Personal space: noticed (zoom {0:0.0}x, chance {1:0%}) -> {2} ({3}), strike {4}.", lookZ, p, kind, mood, c.SpaceStrikes));
@@ -71,17 +72,17 @@ namespace ConversationMode
                     break;
                 case "StepBack":
                     ResetLook("personal space: step back"); ExitViewMode("personal space");
-                    if (!child) { DpMood.Mood("Ang", 4f, "personal space"); NpcDisposition.Change(c, "SpaceStepBack", 1, "crowded (step back)", ov); }
+                    if (!child) { Face.Request("SpaceStepBack", "Ang", 4f, "personal space"); NpcDisposition.Change(c, "SpaceStepBack", 1, "crowded (step back)", ov); }
                     break;
                 case "Warn":
                     ResetLook("personal space: warning"); ExitViewMode("personal space");
-                    DpMood.Mood("Ang", 8f, "personal space warning");
+                    Face.Request("SpaceWarning", "Ang", 8f, "personal space warning");
                     NpcDisposition.Change(c, "SpaceWarn", 1, "crowded (warned)", ov);
                     ContextualResponses.Raise(c, ContextualResponses.Kind.Bust, "Space", false);
                     break;
                 case "Dismiss":
                     ResetLook("personal space: dismissed"); ExitViewMode("personal space");
-                    DpMood.Mood("Ang", 0f, "personal space dismissal");
+                    Face.Request("SpaceDismissal", "Ang", 0f, "personal space dismissal");
                     c.Npc.WalkedOut = true;
                     c.Npc.Dismissed++;
                     NpcDisposition.Change(c, "SpaceDismissed", 2, "crowded (ended the talk)", ov);

@@ -107,6 +107,7 @@ namespace ConversationMode
         public static void Record(SocialContext c, string act, Dictionary<string, float> vars = null)
         {
             Events.Record(c, act, vars);   // v0.69.0 foundation system 1: the same moments feed the event stream
+            if (c != null && ReferenceEquals(c, Social.Current)) Face.OnAct(c, act, vars);   // v0.90.1 face audit A: every recorded act reaches the face (Act:<key>)
             if (!On || string.IsNullOrEmpty(act) || c == null || Web.IsChild(c)) return;
             try
             {
@@ -176,6 +177,21 @@ namespace ConversationMode
             float sum = 0f;
             if (t != null) foreach (TownAct a in t.Acts) sum += a.Weight;
             return sum;
+        }
+
+        // v0.86.9: roughly how many threats this town has heard of lately: each threat act's decayed weight over its severity.
+        static readonly string[] ThreatActs = { "Intimidated", "IntimidateFailed", "IntimidateBrave" };
+        public static float ThreatCount(SocialContext c)
+        {
+            float n = 0f;
+            foreach (string k in ThreatActs)
+            {
+                float w = Act(c, k);
+                if (w <= 0f) continue;
+                float sev = Web.Sum("ActSeverity", c, 0f, Web.NoBuiltIn, null, -1, k);
+                n += w / Mathf.Max(0.5f, sev);
+            }
+            return n;
         }
 
         public static float Act(SocialContext c, string kind)

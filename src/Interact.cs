@@ -80,6 +80,74 @@ namespace ConversationMode
             return t;
         }
 
+        // v0.97.0/0.97.1 hand art (user 12-22 20:37): the user's frames bundled with their exact names (.png): Open-0..3,
+        // Fist-0 (equip, half out of frame) and Fist-1 (idle), the vanilla jab 2-0..4 (punch record 2). A loose
+        // StreamingAssets/Textures CMHand_<name>.png (any resolution, e.g. an HD patch) replaces a frame without a rebuild;
+        // the size on screen always comes from the bundled frame (so HD art and DREAM never change it). The game's own
+        // WEAPON10.CIF is used no more for these frames.
+        static readonly Dictionary<string, Texture2D> handTex = new Dictionary<string, Texture2D>();
+        static readonly Dictionary<string, Vector2> handSize = new Dictionary<string, Vector2>();
+        public static Texture2D HandTexture(string name, out Vector2 size)
+        {
+            size = Vector2.zero;
+            if (string.IsNullOrEmpty(name)) return null;
+            Texture2D t;
+            if (handTex.TryGetValue(name, out t)) { handSize.TryGetValue(name, out size); return t; }
+            if (name.StartsWith("CIF:"))
+            {
+                // a punch record with no bundled frames: the game's art, sized as the old code did
+                string[] p = name.Substring(4).Split('-');
+                int r = 0, f = 0;
+                int.TryParse(p[0], out r); if (p.Length > 1) int.TryParse(p[1], out f);
+                t = FistFrame(r, f);
+                size = t != null ? new Vector2(t.width, t.height) : Vector2.zero;
+            }
+            else
+            {
+                Texture2D bundled = null, loose = null;
+                try { bundled = mod != null ? mod.GetAsset<Texture2D>(name) : null; } catch { bundled = null; }
+                try { Texture2D l; if (TextureReplacement.TryImportTexture("CMHand_" + name, true, out l) && l != null) loose = l; } catch { }
+                t = loose ?? bundled;
+                Texture2D sz = bundled ?? loose;
+                size = sz != null ? new Vector2(sz.width, sz.height) : Vector2.zero;
+                if (t == null) Debug.LogWarning(LogTag + "Interact: hand frame " + name + " missing.");
+                else if (loose != null) Debug.Log(LogTag + string.Format("Interact: hand frame {0} from loose CMHand_{0}.png ({1}x{2}, shown at {3}x{4}).", name, loose.width, loose.height, size.x, size.y));
+            }
+            if (t != null) { t.filterMode = FilterMode.Point; t.wrapMode = TextureWrapMode.Clamp; }
+            handTex[name] = t;
+            handSize[name] = size;
+            return t;
+        }
+        public static Texture2D OpenHandFrame(int frame) { Vector2 s; return HandTexture(OpenIdleArt, out s); }
+        // The fist frame's art name: idle = Fist-1, the jab (record 2) = the bundled 2-<frame>.
+        // v0.98.0 (user 12-22 22:03: "just use ... jab 2-0.PNG and 2-4.PNG for the fist itself"): the fist is the jab's own
+        // frames, so the fist and the punches share one size and spot (as in vanilla). 2-0 = equip / put away (low, partly
+        // out of frame, the old Fist-0 role), 2-4 = idle (arm up, the old Fist-1 role). The user's Fist-0/1 art is no longer used.
+        // v0.99.0 GEMINI HANDS (user 12-22 22:40): the user's Gemini sheets, cut to true pixels on one 99x100 canvas (arm on
+        // the same bottom spot), bundled as Fist-1..4, Slap-1, Touch-2. Fist-2 = idle fist, Slap-1 = idle open hand (both
+        // slide up from below on equip), Touch-2 = the in-between frame for Open <-> Fist. The jab = Fist-1 (first pose)
+        // -> Fist-4 (travelling) -> Fist-3 (hits). The uppercut keeps the game's 5-0..4 frames for now. Open-0..3 and the
+        // vanilla jab 2-0..4 are no longer packed.
+        internal const string FistIdleArt = "Fist-2", OpenIdleArt = "Slap-1", HandSwitchArt = "Touch-2";
+        static readonly string[] JabArt = { "Fist-1", "Fist-4", "Fist-3" };
+        internal static int PunchFrames(int record) { return JabArt.Length; }
+        internal static string FistArtName(int record, int frame)
+        {
+            if (record == 0) return FistIdleArt;
+            return JabArt[Mathf.Clamp(frame, 0, JabArt.Length - 1)];   // v0.97.1 (user 20:40): only jab + uppercut exist
+        }
+
+        // v0.97.0 self-check: the four open-hand frames load, the frame time table exists.
+        internal static string OpenHandTestRun()
+        {
+            var bad = new List<string>();
+            Vector2 sz;
+            foreach (string n in new[] { "Fist-1", "Fist-2", "Fist-3", "Fist-4", "Slap-1", "Touch-2" })
+                if (HandTexture(n, out sz) == null || sz.x < 1f) bad.Add(n + " missing");
+            if (!Web.HasTable("Sum", "HandFrameTime")) bad.Add("no Sum:HandFrameTime");
+            return bad.Count == 0 ? "ok" : "FAIL " + string.Join(", ", bad.ToArray());
+        }
+
         // ---------------- raised / lowered ----------------
         float fistsSaidAt = -100f;
         float punchReadyAt;
@@ -92,8 +160,12 @@ namespace ConversationMode
         // v0.64.1 (user): record 4 is the other jab, record 5 the uppercut. Web [First:PunchMove] picks one from where
         // the click lands: Uppercut 5, JabLeft 4 (sweeps right to left), JabRight 2 (comes in from the lower left).
         const int PunchRecord = 2;
-        static int PunchMoveRecord(string move) { return move == "Uppercut" ? 5 : move == "JabLeft" ? 4 : 2; }
+        // v0.97.1 (user 20:40): only the jab (2) and the uppercut (5); any other word (old JabLeft / JabRight) = the jab.
+        // v0.99.1 (user 12-22 22:51: "while I test, remove the uppercut for now"): every punch is the jab; [First:PunchMove]
+        // is still read and logged, so the uppercut can come back as record 5 with its frames re-packed.
+        static int PunchMoveRecord(string move) { return 2; }
         float punchAnimStart;
+        float punchReturnAt = -100f;   // v0.99.2: when the fist starts easing back from the click
         bool pressDown;
         Vector2 pressPos;
         float pressAt;
@@ -130,6 +202,8 @@ namespace ConversationMode
             SocialContext c = Social.Current;
             if (c == null) return;
             punchReadyAt = Time.unscaledTime + 0.4f;
+            if (ThreatFistsUp(c)) return;            // v0.94.0: a physical threat raised them (ThreatFists.cs)
+            if (ThreatEscalateStart(c)) return;      // v0.94.0: fists raised by hand right after a plain threat
             if (PeekThreatStart(c) || FistsDealStart(c) || FistsDeniedStart(c)) { fistsSaidAt = Time.unscaledTime; return; }   // v0.86.0 rule: any money choice   // v0.85.10 (user 06:11): fists at the peek price = a threat
             if (Time.unscaledTime - fistsSaidAt < 10f) { Log("Interact: fists raised again (no new reaction within 10 s)."); return; }
             fistsSaidAt = Time.unscaledTime;
@@ -141,6 +215,7 @@ namespace ConversationMode
             c.FistsReaction = reaction;
             string mood = SvcMood();
             Log("Interact: fists raised at {0}: {1} (mood {2}).", c.Npc.Key, reaction, mood);
+            try { Face.Request("Fists:" + reaction, "Ang", 6f, "fists raised (" + reaction + ")"); } catch { }   // v0.89.2
             // v0.63.7 (user): the NPC reacts a beat later, not on the click
             float delay = Web.Sum("FistsReactDelay", c, 0f, Web.NoBuiltIn, null, -1, reaction);
             QueueReaction(delay, speak =>
@@ -184,6 +259,7 @@ namespace ConversationMode
             // Lowering raised fists without a punch opens a Second chances moment with the cause "Fists" (rows, replies and
             // excuses keyed :Fists). A punch already has its own cause. Web.txt [Group:FistsApology] gates it.
             SocialContext c = Social.Current;
+            if (ThreatFistsDown(c)) return;          // v0.94.0: a physical threat's result plays out (no apology moment)
             if (c == null || c.Npc == null || !c.FistsRaised || c.Punched || Web.IsChild(c)) return;
             c.FistsRaised = false;
             if (!ContextualResponses.HasCauseLines("Fists")) { Log("Interact: fists lowered; apology moment waits for the writer's :Fists lines."); return; }
@@ -226,15 +302,28 @@ namespace ConversationMode
         {
             ConversationLayout lay = CurrentLayout();
             if (pendingReaction != null && Time.unscaledTime >= pendingReactionAt) FlushInteractReaction(true);
-            if (lay == null || !ConversationLayout.InteractMode) { pressDown = false; return; }
+            if (lay == null || !ConversationLayout.InteractMode) { pressDown = false; ConversationLayout.HandReach = 0f; TouchReset(); return; }
             // punch animation (a punch record, 5 frames at 10 fps), then back to idle.
             // v0.63.3: WEAPON10 record 6 (StrikeUp) is the KICK, as are 1 and 3; punches are 5 (jab), 2 and 4 (hooks).
+            // v0.99.2 (user 12-22 23:00, card "Fist travels to the click"): the fist reaches from its idle spot to the click
+            // over the frames before the hit frame, holds there on the hit, and eases back to idle over one frame time.
+            float reach = 0f;
+            int nFrames = PunchFrames(punchRecord);
+            float ft = Mathf.Max(0.01f, punchFrameTime);
             if (punchAnimFrame >= 0)
             {
-                int f = Mathf.FloorToInt((Time.unscaledTime - punchAnimStart) / punchFrameTime);
-                if (f >= 5) punchAnimFrame = -1; else punchAnimFrame = f;
+                float el = Time.unscaledTime - punchAnimStart;
+                int f = Mathf.FloorToInt(el / ft);
+                if (f >= nFrames) { punchAnimFrame = -1; punchReturnAt = punchAnimStart + nFrames * ft; }   // v0.99.0: jab 3 frames
+                else { punchAnimFrame = f; reach = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(el / (ft * Mathf.Max(1, nFrames - 1)))); }
             }
+            if (punchAnimFrame < 0 && Time.unscaledTime < punchReturnAt + ft) reach = 1f - Mathf.Clamp01((Time.unscaledTime - punchReturnAt) / ft);
+            // v0.99.5 touch: the open hand's own gesture (Touch.cs) moves the hand while the fist is down
+            if (!ConversationLayout.HandFist) { pressDown = false; reach = TickTouch(lay); }
+            else TouchReset();
+            ConversationLayout.HandReach = reach;
             lay.ShowFists(punchAnimFrame >= 0 ? punchRecord : 0, punchAnimFrame >= 0 ? punchAnimFrame : 0);
+            if (!ConversationLayout.HandFist) return;   // v0.97.0 / v0.99.5: the open hand touches (TickTouch), never punches
 
             SocialContext c = Social.Current;
             if (c != null && Time.unscaledTime >= fistAimNext)
@@ -274,6 +363,8 @@ namespace ConversationMode
         void Punch(SocialContext c)
         {
             punchAnimFrame = 0;
+            punchReturnAt = -100f;
+            try { ConversationLayout pl = CurrentLayout(); if (pl != null) pl.MarkHandTarget(); } catch { }   // v0.99.2: where the fist travels
             // vars: Zoom = portrait height on screen / screen height; ClickX/ClickY = click inside the portrait (0..1, top-left 0)
             var mv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Zoom", 1f }, { "ClickX", 0.5f }, { "ClickY", 0.5f } };
             try
@@ -289,7 +380,7 @@ namespace ConversationMode
                 }
             }
             catch { }
-            string move = Web.FirstWord("PunchMove", c, "JabRight", null, -1, "Fist", mv) ?? "JabRight";
+            string move = Web.FirstWord("PunchMove", c, "Jab", null, -1, "Fist", mv) ?? "Jab";
             punchRecord = PunchMoveRecord(move);
             Log("Interact: punch move {0} (record {1}; zoom {2:0.00}, click {3:0.00},{4:0.00}).", move, punchRecord, mv["Zoom"], mv["ClickX"], mv["ClickY"]);
             try { punchFrameTime = Mathf.Clamp(FormulaHelper.GetMeleeWeaponAnimTime(GameManager.Instance.PlayerEntity, WeaponTypes.Melee, ItemHands.None), 0.04f, 0.3f); }
@@ -309,13 +400,26 @@ namespace ConversationMode
             v["Ruthless"] = rr != null ? rr.Ruthless : 0;
             v["Roll"] = SocialActs.Roll(c, "punchroll");
             RepeatVars(c, v);
+            // v0.94.0: punched during a physical threat's fists (own numbers ThreatSuccess/ThreatFail/ThreatBrave/ThreatTries)
+            ThreatFist tf = ThreatFistFor(c);
+            v["ThreatSuccess"] = tf != null && tf.Result == "Success" ? 1f : 0f;
+            v["ThreatFail"] = tf != null && tf.Result == "Fail" ? 1f : 0f;
+            v["ThreatBrave"] = tf != null && tf.Result == "Brave" ? 1f : 0f;
+            v["ThreatTries"] = tf != null ? tf.Tries + 1 : 0f;
             string reaction = Web.FirstWord("PunchReaction", c, "Angry", null, -1, strength, v) ?? "Angry";
             // v0.86.0 (user 06:18): punched after knocking the peek price down -> may be frightened into showing
             bool peekYield = hit && PeekPunchYield(c, strength, v);
             if (peekYield) reaction = "Scared";
+            string threatTurn = tf != null && !peekYield ? ThreatPunchReaction(c, tf, strength, v) : null;
+            bool giveIn = threatTurn == "GiveIn";
+            if (giveIn) reaction = "Scared";
+            else if (threatTurn != null && threatTurn.StartsWith("Betrayal:")) reaction = threatTurn.Substring(9);
+            // v0.99.4: a quest NPC is angry or scared, never flees, throws out, calls guards, hits back or retaliates
+            if (QuestSafeReaction(c, reaction) != reaction) { Retaliation.QuestBlocked("punch reaction " + reaction); reaction = QuestSafeReaction(c, reaction); }
             c.PunchReaction = reaction;
             v["EjectNow"] = reaction == "ThrowOut" || reaction == "Guards" || reaction == "Retaliate" ? 1f : 0f;   // v0.69.0: read by Events.Record
-            try { DaggerfallUI.Instance.PlayOneShot(hit ? (strength == "Hard" ? SoundClips.Hit3 : SoundClips.Hit1) : SoundClips.SwingMediumPitch); } catch { }
+            if (hit) Retaliation.PlayPunch(strength == "Hard" ? SoundClips.Hit3 : SoundClips.Hit1);   // v0.95.7 (user): own punch sound
+            else try { DaggerfallUI.Instance.PlayOneShot(SoundClips.SwingMediumPitch); } catch { }
             ConversationLayout.Meta(hit ? "Punch: " + strength.ToLowerInvariant() + " hit" : "Punch: missed", hit ? ConversationLayout.MetaBad : ConversationLayout.MetaInfo);
             // v0.74.0 system 7 (moment B): a second landed punch may recall the first (read before this one is recorded)
             string again = null;
@@ -324,18 +428,63 @@ namespace ConversationMode
             if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] " + string.Format("Interact: punch at {0}: chance {1:0.00} -> {2}, power {3:0.00} -> {4}, reaction {5} (guard-like {6}, tough {7}).", c.Npc.Key, hitChance, hit ? "hit" : "miss", power, strength, reaction, Web.Is("GuardLike", c) ? 1 : 0, Web.Is("Tough", c) ? 1 : 0));   // v0.67.15: always logged
 
             string mood = SvcMood();
-            string line = ContextualResponses.FindKeys(c, new List<string> {
-                "Interact:Punch:" + reaction + ":" + strength + ":" + mood, "Interact:Punch:" + reaction + ":" + mood, "Interact:Punch:" + reaction }, null);
+            var lineKeys = new List<string>();
+            if (giveIn) lineKeys.AddRange(new[] { "Threat:GiveIn:" + strength + ":" + mood, "Threat:GiveIn:" + mood, "Threat:GiveIn" });
+            else if (threatTurn != null) lineKeys.AddRange(new[] { "Threat:Betrayal:" + reaction + ":" + mood, "Threat:Betrayal:" + reaction, "Threat:Betrayal:" + mood, "Threat:Betrayal" });
+            if (!giveIn) lineKeys.AddRange(new[] { "Interact:Punch:" + reaction + ":" + strength + ":" + mood, "Interact:Punch:" + reaction + ":" + mood, "Interact:Punch:" + reaction });
+            string line = ContextualResponses.FindKeys(c, lineKeys, null);
             if (!string.IsNullOrEmpty(again) && !string.IsNullOrEmpty(line)) line = line + " " + again;
             float delay = Web.Sum("PunchReactDelay", c, 0f, Web.NoBuiltIn, v, null, -1, reaction);
             string mood0 = mood;
+            // v0.89.2 (user 16:03: NPCs still smiled after a punch): the punch itself sets the face at once, by reaction
+            // (Web [First:FaceReact] / [Sum:FaceHold] / [Sum:FeelShift] / [Sum:FaceHostile], Choice Punched:<Reaction|Miss|PeekYield>).
+            try { Face.Request("Punched:" + (peekYield ? "PeekYield" : hit ? reaction : "Miss"), "Ang", 0f, "punched (" + strength.ToLowerInvariant() + ", " + reaction + ")"); } catch { }
             if (peekYield) { QueueReaction(delay, speak => PeekPunchShow(c, speak)); return; }
+            if (giveIn)
+            {
+                // v0.94.0: the NPC gives in under the fists: the threat's win plays out (ThreatFists.cs)
+                NpcDisposition.Change(c, "ThreatGiveIn", 2, "gave in to the fists", v);
+                string gl = line;
+                QueueReaction(delay, speak => ThreatGiveIn(c, tf, gl, speak));
+                return;
+            }
             QueueReaction(delay, speak => PunchReact(c, reaction, line, speak, rr, mood0));
+        }
+
+        // v0.99.4 self-check "QuestNpc": with the test hook forcing a quest NPC, no reaction or retaliation has consequences
+        internal static string QuestGuardTestRun()
+        {
+            var bad = new List<string>();
+            int keep = Retaliation.QuestNpcTestForce;
+            try
+            {
+                var c = new SocialContext { Npc = new SocialNpcRecord { Key = "cm-questguard-selftest" } };
+                Retaliation.QuestNpcTestForce = 1;
+                foreach (string r in new[] { "Flee", "Guards", "ThrowOut", "HitBack", "Retaliate" })
+                    if (QuestSafeReaction(c, r) == r) bad.Add("reaction " + r + " kept");
+                if (QuestSafeReaction(c, "Flee") != "Scared") bad.Add("Flee not Scared");
+                if (QuestSafeReaction(c, "Laugh") != "Laugh") bad.Add("harmless reaction changed");
+                foreach (string a in new[] { "Hit", "Arrest", "Fine", "Fee", "Spell", "Curse", "Drain", "Warning" })
+                    if (Retaliation.Do(c, null, a) != null) bad.Add("retaliation " + a + " ran");
+                Retaliation.QuestNpcTestForce = 0;
+                if (QuestSafeReaction(c, "Guards") != "Guards") bad.Add("non-quest NPC protected");
+            }
+            catch (Exception ex) { bad.Add("exception " + ex.GetType().Name + " " + ex.Message); }
+            finally { Retaliation.QuestNpcTestForce = keep; }
+            return bad.Count == 0 ? "ok" : "FAIL " + string.Join(", ", bad.ToArray());
+        }
+
+        // v0.99.4: quest NPCs keep words and faces only
+        static string QuestSafeReaction(SocialContext c, string reaction)
+        {
+            if (reaction != "Flee" && reaction != "Guards" && reaction != "ThrowOut" && reaction != "HitBack" && reaction != "Retaliate") return reaction;
+            return Retaliation.IsQuestNpc(c) ? (reaction == "Flee" ? "Scared" : "Angry") : reaction;
         }
 
         void PunchReact(SocialContext c, string reaction, string line, bool speak, Retaliation.Read r, string mood)
         {
             if (!speak) line = null;   // talk already closed: consequences only (the player left before the reaction)
+            if (QuestSafeReaction(c, reaction) != reaction) { Retaliation.QuestBlocked("reaction " + reaction); reaction = QuestSafeReaction(c, reaction); line = null; }   // v0.99.4 (fists deal / peek paths)
             if (r == null) try { r = Retaliation.Assess(c); } catch { }
             switch (reaction)
             {

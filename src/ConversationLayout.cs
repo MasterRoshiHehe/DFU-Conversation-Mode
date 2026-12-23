@@ -195,8 +195,69 @@ namespace ConversationMode
         // A click or key press brings the UI back early.
         bool talking;
         public bool HistoryOpen { get { return history; } }
-        public bool IsTalking { get { return talking || (subtitle != null && subtitle.Typing); } }
-        public bool SpeechTyping { get { return subtitle != null && subtitle.Typing; } }
+        public bool IsTalking { get { return talking || (subtitle != null && subtitle.Typing) || SentencesPending; } }
+        // v0.93.0: a line still has sentences to show counts as typing (paced speech, bust steps wait for the last one)
+        public bool SpeechTyping { get { return (subtitle != null && subtitle.Typing) || SentencesPending; } }
+
+        // ---------------- v0.93.0 ONE SENTENCE PER MESSAGE (global, SentenceSplit.cs) ----------------
+        // The newest NPC item of the reply list is cut into sentences here; the subtitle shows them one by one (a click or
+        // the reading pause moves on), the item itself stays whole (History = one entry). Setting Text > OneSentencePerMessage.
+        public static bool OneSentence = true;
+        readonly List<string> sentences = new List<string>();
+        int sentIdx;
+        float sentTypedAt = -1f, sentShownAt;
+        int sentClickFrame = -1;
+        bool sentKeepMenu;   // the line was said over the menu: the menu comes back with the last sentence
+        string sentNpcKey;
+        public bool SentencesPending { get { return sentences.Count > 1 && sentIdx < sentences.Count - 1; } }
+        public bool SentenceClickedNow { get { return sentClickFrame == Time.frameCount; } }
+
+        void TickSentences()
+        {
+            if (sentences.Count < 2 || sentIdx >= sentences.Count - 1) return;
+            if (history) { while (sentIdx < sentences.Count - 1) NextSentence(); return; }
+            bool click = Time.frameCount > talkingStartFrame + 1 && KeySkip();
+            float now = Time.unscaledTime;
+            if (subtitle.Typing)
+            {
+                sentTypedAt = -1f;
+                // with the UI kept on screen UpdateTalking does not run: finish the typing here
+                if (click && !talking) { subtitle.Complete(); sentClickFrame = Time.frameCount; }
+                return;
+            }
+            bool next;
+            string cur = sentences[sentIdx];
+            if (TypedLabel.TypingOn)
+            {
+                if (sentTypedAt < 0f) { sentTypedAt = now; return; }   // a click that finished the typing is no skip
+                next = click || now - sentTypedAt >= Mathf.Min(2.5f, 0.6f + 0.02f * cur.Length);
+            }
+            else next = click || now - sentShownAt >= Mathf.Min(6f, 1.5f + 0.05f * cur.Length);
+            if (!next) return;
+            if (click) sentClickFrame = Time.frameCount;
+            NextSentence();
+        }
+
+        void NextSentence()
+        {
+            sentIdx++;
+            string s = sentences[sentIdx];
+            subtitle.Text = SubtitleStyle.StyleText(Txt.Clean(s));
+            ApplyFont(subtitle);
+            talkingChars = s.Length;
+            sentTypedAt = -1f;
+            sentShownAt = Time.unscaledTime;
+            subtitle.Begin(sentNpcKey, 0.05f);
+            if (talking) { talkingUntil = Time.unscaledTime + TalkSeconds(); talkingStartFrame = Time.frameCount; }
+            if (sentIdx >= sentences.Count - 1 && sentKeepMenu)
+            {
+                // v0.32.2 said over the menu: as before, but at the last sentence
+                sentKeepMenu = false;
+                keepMenuLine = true;
+                keepMenuUntil = -1f;
+                if (talking) { StopTalking(); SyncRows(); UpdateHistory(); ApplyLeftMenu(); }
+            }
+        }
         float talkingUntil;
         int talkingStartFrame;
         readonly Dictionary<BaseScreenComponent, bool> talkSnapshot = new Dictionary<BaseScreenComponent, bool>();
@@ -279,8 +340,10 @@ namespace ConversationMode
         static float lastRefreshAny = -10f;
         const int FeedMax = 5;
         const float FeedSeconds = 10f;
-        // v0.49.3 (user): the feed sits mid-screen on the right (centred on the 200-high UI), newest lowest.
-        static float FeedBottomY { get { return 100f + (FeedMax - 1) * RowH * 0.5f; } }
+        // v0.49.3 (user): the feed sat mid-screen on the right, newest lowest.
+        // v0.95.4 (user 12-22 17:25): the feed moves to the top centre, where the held gold shows (below the gold
+        // while it is up), newest lowest; the middle of the right side is for the timed replies now.
+        const float FeedTopY = 4f;
         readonly List<TextLabel> feedLabels = new List<TextLabel>();
 
         // v0.58.6 (user): notices from the last conversation don't carry into the next one.
@@ -323,9 +386,8 @@ namespace ConversationMode
             feedLabels.Clear();
             for (int i = 0; i < FeedMax; i++)
             {
-                TextLabel l = Label("", new Vector2(316 - 40, FeedBottomY - (FeedMax - 1 - i) * RowH), ColNormal);
+                TextLabel l = Label("", new Vector2(158f, FeedTopY + i * RowH), ColNormal);
                 l.Enabled = false;
-                AnchorRight(l);
                 feedLabels.Add(l);
             }
         }
@@ -335,8 +397,10 @@ namespace ConversationMode
             lastRefreshAny = Time.realtimeSinceStartup;
             if (feedLabels.Count == 0) return;
             float now = Time.realtimeSinceStartup;
-            metaLines.RemoveAll(m => now - m.At > FeedSeconds);
+            for (int r = metaLines.Count - 1; r >= 0; r--)   // v0.92.2 perf: was RemoveAll with a new closure every frame
+                if (now - metaLines[r].At > FeedSeconds) metaLines.RemoveAt(r);
             int n = Mathf.Min(FeedMax, metaLines.Count);
+            float top = FeedTopY + (goldTop != null && goldTop.Enabled ? RowH : 0f);   // below the held gold while it shows
             for (int i = 0; i < feedLabels.Count; i++)
             {
                 TextLabel l = feedLabels[i];
@@ -351,9 +415,7 @@ namespace ConversationMode
                 l.TextColor = c;
                 l.ShadowColor = new Color(0f, 0f, 0f, 0.9f * c.a);
                 l.Enabled = true;
-                for (int k = 0; k < anchoredRight.Count; k++)
-                    if (anchoredRight[k].Key == l)
-                        anchoredRight[k] = new KeyValuePair<BaseScreenComponent, Vector2>(l, new Vector2(316 - l.TextWidth, FeedBottomY - (FeedMax - 1 - i) * RowH));
+                l.Position = new Vector2(158f - l.TextWidth * 0.5f, top + (i - (FeedMax - n)) * RowH);   // top centre, oldest at the top
             }
         }
 
@@ -862,6 +924,8 @@ namespace ConversationMode
             UpdateKnownInfo();
             FreezeWatch.Step("layout L824");
             UpdateMetaFeed();
+            FreezeWatch.Step("layout quick replies");
+            UpdateQuickPanel();   // v0.95.0
             FreezeWatch.Step("layout L826");
             UpdateFeedback();
             FreezeWatch.Step("layout L828");
@@ -935,10 +999,10 @@ namespace ConversationMode
             if (ToneLocked)
             {
                 // v0.39.0 (user): inside the Ask path the other tones are greyed out until the question is asked.
-                Button[] tb = { tonePolite, toneNormal, toneBlunt };
-                int ti = ToneIndex();
-                for (int i = 0; i < 3; i++)
-                    if (i != ti) labels[tb[i]].TextColor = ColLocked;
+                int ti = ToneIndex();   // v0.92.2 perf: no new array every frame
+                if (ti != 0) labels[tonePolite].TextColor = ColLocked;
+                if (ti != 1) labels[toneNormal].TextColor = ColLocked;
+                if (ti != 2) labels[toneBlunt].TextColor = ColLocked;
             }
             FreezeWatch.Step("layout L904");
             Paint(btnHistory, history);
@@ -983,6 +1047,19 @@ namespace ConversationMode
         static bool Hidden { get { return ViewMode || InteractMode; } }
         Button btnModeTalk, btnModeView, btnModeInteract;
         Button handFist;   // v0.63.0: the hand poses replace the Tone row in Interact (only Fist so far)
+        // v0.97.0 OPEN HAND (user go 2026-12-22 20:23, research/open-hand-plan.md FINAL SPEC step 1, mode only): Interact
+        // opens with the open hand (neutral); Fist is a deliberate pick on the hand row ("Open hand" / "Fist"). Equip
+        // Open-0 -> 1 -> 2 (idle), put away 2 -> 1 -> 0, Open <-> Fist both ways through Open-3, [Sum:HandFrameTime] a frame.
+        // The open hand does nothing yet (no click act, no NPC reaction). OnFistsRaised / OnFistsLowered only fire for the
+        // fist. A physical threat with the open hand up goes through Open-3 into the fist (EnterFist).
+        Button handOpen;
+        public static bool HandFist { get; private set; }
+        public static bool FistsUp { get { return InteractMode && HandFist; } }
+        public static float HandFrameTime = 0.1f;
+        const int HandNone = 0, HandEquip = 1, HandPutAway = 2, HandToFist = 3, HandToOpen = 4, HandFistEquip = 5, HandFistPutAway = 6;
+        int handAnim;
+        float handAnimAt;
+        bool enterWithFist;
         Panel fistPanel;
         static float ModeBoxH { get { return Mathf.Max(5f, Mathf.Round(6f * FontSize)); } }
         static float ModeBoxW { get { return ModeBoxH + 3f; } }
@@ -1092,12 +1169,17 @@ namespace ConversationMode
             // Right next to the Tone label, on its line, all the same size (about the label's letter height).
             float h = ModeBoxH, w;
             float x = ToneX + (toneHeader != null ? toneHeader.TextWidth : 18f) + 5f;
-            btnModeTalk = ModeButton("classic-talk", "Talk", x, h, () => SetMode(0), out w); x += w + 3f;
-            btnModeView = ModeButton("classic-info", "View", x, h, () => SetMode(1), out w); x += w + 3f;
-            btnModeInteract = ModeButton("classic-grab", "Interact", x, h, () => SetMode(2), out w);
+            btnModeTalk = ModeButton("classic-talk", "Talk", x, h, () => UserSetMode(0), out w); x += w + 3f;
+            btnModeView = ModeButton("classic-info", "View", x, h, () => UserSetMode(1), out w); x += w + 3f;
+            btnModeInteract = ModeButton("classic-grab", "Interact", x, h, () => UserSetMode(2), out w);
             // v0.63.0: hand poses in the Tone row's place (plain text, like the tones)
             Vector2 tp = tonePolite != null ? tonePolite.Position : new Vector2(ToneX + 4, 16f);
-            handFist = OwnButton("Fist", tp.x, tp.y, ToneW, () => { });
+            // v0.97.0: "Open hand" in the first tone slot, "Fist" in the second (plain text rows, like the tones)
+            Vector2 tp2 = toneNormal != null ? toneNormal.Position : new Vector2(tp.x + ToneW + 2f, tp.y);
+            handOpen = OwnButton("Open hand", tp.x, tp.y, ToneW, () => { UiClick(); SetHand(false); });
+            handOpen.Enabled = false;
+            AnchorLeft(handOpen);
+            handFist = OwnButton("Fist", tp2.x, tp2.y, ToneW, () => { UiClick(); SetHand(true); });
             handFist.Enabled = false;
             AnchorLeft(handFist);
             fistPanel = new Panel();
@@ -1111,12 +1193,13 @@ namespace ConversationMode
             AnchorLeft(modeMark);
         }
 
-        // Physical acts the player can choose now (slap, punch, grope, pickpocket...): none built yet.
+        // Physical acts the player can choose now (slap, punch, touch, pickpocket...): none built yet.
         bool AnyInteractAct() { return ConversationModeMain.InteractAvailable(); }   // v0.63.0: the fist
 
         bool IsStrip(BaseScreenComponent c)
         {
-            return c == btnModeTalk || c == btnModeView || c == btnModeInteract || c == modeMark || c == handFist || c == fistPanel;
+            return c == btnModeTalk || c == btnModeView || c == btnModeInteract || c == modeMark || c == handFist || c == handOpen || c == fistPanel
+                || (quickArea != null && c == quickArea);   // v0.95.0: a timed offer stays in View / Interact (its clock runs there too)
         }
 
         // ---------------- v0.85.3 (user 2026-12-21 05:30): keyboard hotkeys (settings section Hotkeys, ON) ----------------
@@ -1169,9 +1252,9 @@ namespace ConversationMode
             if (kbRow >= 0 && (Input.mousePosition - kbMouse).sqrMagnitude > 9f) kbRow = -1;   // the mouse moved: it highlights again
             if (ModeStripOn && !history && !offerActive && btnModeTalk != null)
             {
-                if (Down(KeyTalk)) SetMode(0);
-                else if (Down(KeyView)) SetMode(1);
-                else if (Down(KeyInteract) && btnModeInteract != null && AnyInteractAct()) SetMode(2);
+                if (Down(KeyTalk)) UserSetMode(0);
+                else if (Down(KeyView)) UserSetMode(1);
+                else if (Down(KeyInteract) && btnModeInteract != null && AnyInteractAct()) UserSetMode(2);
             }
             if (!history && tonePolite != null && tonePolite.Enabled)
             {
@@ -1218,27 +1301,66 @@ namespace ConversationMode
         }
 
         // v0.63.5: the flags are static and shared by every talk window; a fresh window starts in Talk.
-        public static void ResetModeFlags() { ViewMode = false; InteractMode = false; }
+        public static void ResetModeFlags() { ViewMode = false; InteractMode = false; HandFist = false; }
 
         public void SetViewMode(bool on) { SetMode(on ? 1 : 0); }
+
+        // v0.95.8: a threat's fists can't be put away by code during the grace (ThreatFists.ThreatFistsUp sets it); the
+        // player's own mode button / hotkey always works (UserSetMode). Talk end clears it first.
+        public static float FistGraceUntil = -1f;
+        bool modeByUser, graceLogged;
+        void UserSetMode(int m) { modeByUser = true; try { SetMode(m); } finally { modeByUser = false; } }
 
         // v0.63.0: 0 Talk, 1 View, 2 Interact. View and Interact both hide the menus.
         public void SetMode(int m)
         {
             int old = ViewMode ? 1 : InteractMode ? 2 : 0;
             if (m == old) return;
+            if (old == 2 && !modeByUser && Time.unscaledTime < FistGraceUntil)
+            {
+                if (!graceLogged)
+                {
+                    graceLogged = true;
+                    string who = "";
+                    try
+                    {
+                        var st = new System.Diagnostics.StackTrace(1, false);
+                        for (int i = 0; i < st.FrameCount && i < 4; i++) { var mb = st.GetFrame(i).GetMethod(); if (mb != null) who += (who.Length > 0 ? " < " : "") + mb.Name; }
+                    }
+                    catch { }
+                    Debug.Log("[ConversationMode] Threat fists: kept up during the grace period (code asked for mode " + m + ": " + who + ").");
+                }
+                return;
+            }
+            if (old == 2) graceLogged = false;
             bool wasHidden = Hidden;
             ViewMode = m == 1;
             InteractMode = m == 2;
-            if (old == 2 && ConversationModeMain.Instance != null) ConversationModeMain.Instance.OnFistsLowered();
-            if (m == 2 && ConversationModeMain.Instance != null) ConversationModeMain.Instance.OnFistsRaised();
+            // v0.97.0: Interact opens with the open hand unless a physical threat asked for the fist (EnterFist)
+            bool wasFist = old == 2 && HandFist;
+            if (m == 2) { HandFist = enterWithFist; ReadHandFrameTime(); }
+            enterWithFist = false;
+            if (wasFist && ConversationModeMain.Instance != null) ConversationModeMain.Instance.OnFistsLowered();
+            if (m == 2 && HandFist && ConversationModeMain.Instance != null) ConversationModeMain.Instance.OnFistsRaised();
             // v0.63.9 (user): fists rise from below when equipped and drop out of view when put away
-            if (m == 2 && old != 2) { fistRaiseAt = Time.unscaledTime; fistLowerAt = -1f; }
-            if (old == 2 && m != 2 && fistPanel != null && fistPanel.Enabled) fistLowerAt = Time.unscaledTime;
-            if (!InteractMode) { if (fistPanel != null && fistLowerAt < 0f) fistPanel.Enabled = false; if (handFist != null) handFist.Enabled = false; }
+            // v0.97.1 (user 20:37): the hands are frame animations from the bundled art, no slide: fist Fist-0 -> Fist-1,
+            // open hand Open-0 -> 1 -> 2; put away the same frames backwards, then hidden.
+            if (m == 2 && old != 2) { handAnim = HandFist ? HandFistEquip : HandEquip; handAnimAt = Time.unscaledTime; }
+            if (old == 2 && m != 2)
+            {
+                if (fistPanel != null && fistPanel.Enabled) { handAnim = wasFist ? HandFistPutAway : HandPutAway; handAnimAt = Time.unscaledTime; }
+                else handAnim = HandNone;
+                HandFist = false;
+            }
+            if (!InteractMode)
+            {
+                if (fistPanel != null && handAnim != HandPutAway && handAnim != HandFistPutAway) fistPanel.Enabled = false;
+                if (handFist != null) handFist.Enabled = false;
+                if (handOpen != null) handOpen.Enabled = false;
+            }
             if (wasHidden == Hidden)
             {
-                Debug.Log("[ConversationMode] Mode strip: " + (m == 1 ? "View" : "Interact (fist)") + ".");
+                Debug.Log("[ConversationMode] Mode strip: " + (m == 1 ? "View" : "Interact (" + (HandFist ? "fist" : "open hand") + ")") + ".");
                 return;
             }
             if (Hidden)
@@ -1250,7 +1372,7 @@ namespace ConversationMode
                         bool en;
                         viewSnapshot[c] = talking && talkSnapshot.TryGetValue(c, out en) ? en : c.Enabled;
                     }
-                Debug.Log("[ConversationMode] Mode strip: " + (m == 1 ? "View (menus hidden, look controls on the whole screen)." : "Interact (menus hidden, fist raised)."));
+                Debug.Log("[ConversationMode] Mode strip: " + (m == 1 ? "View (menus hidden, look controls on the whole screen)." : "Interact (menus hidden, " + (HandFist ? "fist raised" : "open hand") + ")."));
             }
             else
             {
@@ -1289,11 +1411,20 @@ namespace ConversationMode
             if (handFist != null)
             {
                 handFist.Enabled = InteractMode && show;
-                if (handFist.Enabled) Paint(handFist, true);
+                if (handFist.Enabled) Paint(handFist, HandFist);
+            }
+            if (handOpen != null)
+            {
+                handOpen.Enabled = InteractMode && show;
+                if (handOpen.Enabled) Paint(handOpen, !HandFist);
             }
             if (!Hidden) return;
-            foreach (BaseScreenComponent c in mainPanel.Components)
-                if (c != null && !KeepWhileTalking(c) && !IsStrip(c))
+            ScreenComponentCollection vcs = mainPanel.Components;   // v0.92.2 perf: index loop, name panel read once
+            Panel vName = F<Panel>("panelNameNPC");
+            for (int vi = 0; vi < vcs.Count; vi++)
+            {
+                BaseScreenComponent c = vcs[vi];
+                if (c != null && !KeepWhileTalkingWith(c, vName) && !IsStrip(c))
                 {
                     if (!viewSnapshot.ContainsKey(c))
                     {
@@ -1302,67 +1433,175 @@ namespace ConversationMode
                     }
                     c.Enabled = false;
                 }
+            }
         }
 
         // v0.63.0: the raised fists at the bottom of the screen (classic hand-to-hand frames), drawn over the portrait.
         // v0.63.3 (user): the fists sit where Daggerfall draws hand-to-hand (FPSWeapon on a 320x200 screen: idle
         // right-aligned 15% in from the right edge, strikes centred, bottom on the screen bottom) and follow the
         // cursor, but the cut-off bottom edge of the art never lifts above the bottom of the screen.
+        // v0.97.1 (user 12-22 20:37): every hand frame is the user's bundled art (Open-0..3, Fist-0/1, the jab 2-0..4), sized
+        // by the BUNDLED frame's own pixel size in UI units (320x200), so a loose HD override (CMHand_<name>.png, any
+        // resolution) or DREAM's HD game hands can never change the size on screen. Placement keeps the v0.63 rules: the idle
+        // fist (Fist-1) at the vanilla spot under the cursor, Fist-0 on the same corner, open-hand frames centred on the
+        // idle fist's spot with the same bottom, strike frames where FPSWeapon puts them relative to the idle hand.
         public void ShowFists(int record, int frame)
         {
             if (fistPanel == null) return;
-            Texture2D t = InteractMode || fistLowerAt >= 0f ? ConversationModeMain.FistFrame(record, frame) : null;
+            string art = HandArtNow(record, frame);
+            if (art == null) { fistPanel.Enabled = false; return; }
+            Vector2 size, idleSize;
+            Texture2D t = ConversationModeMain.HandTexture(art, out size);
             if (t == null) { fistPanel.Enabled = false; return; }
+            ConversationModeMain.HandTexture(ConversationModeMain.FistIdleArt, out idleSize);
+            if (idleSize.x < 1f) idleSize = size;
             float pw = mainPanel != null && mainPanel.Size.x > 1f ? mainPanel.Size.x : 320f;
             float ph = mainPanel != null && mainPanel.Size.y > 1f ? mainPanel.Size.y : 200f;
-            Texture2D idle = record == 0 ? t : ConversationModeMain.FistFrame(0, 0);
-            float iw = idle != null ? idle.width : t.width, ih = idle != null ? idle.height : t.height;
+            // v0.97.3 (user 12-22 21:14: "still a bit too small", compared with the HUD's hands): the game's FPSWeapon draws a
+            // frame at (screen width / 320, screen height / 200) per art pixel, whatever our panel's scale is; turn that into
+            // our panel's units so the hands are exactly as big as the HUD's.
+            float kx = 1f, ky = 1f;
+            try
+            {
+                Rect pr = mainPanel != null ? mainPanel.Rectangle : new Rect();
+                if (pr.width > 1f && pr.height > 1f) { kx = Screen.width / 320f * (pw / pr.width); ky = Screen.height / 200f * (ph / pr.height); }
+            }
+            catch { kx = ky = 1f; }
+            // v0.97.6 (user 12-22 21:32: "about the same size now, but still waaaaay too small ... make them larger"): one size
+            // factor for every hand frame (open, fist, punches), setting Immersive > HandSize (2.5 by default since 0.97.8).
+            kx *= HandSize; ky *= HandSize;
+            // v0.99.7 (user 12-23 00:34): closer = bigger hands. The closeness (1 = Upper at fit, ConversationModeMain.LookCloseness)
+            // grows the hand by [Sum:HandZoomGrowth] per step, capped at [Sum:HandZoomMax] (read when Interact opens).
+            float hz = HandZoomFactor();
+            kx *= hz; ky *= hz;
+            float iw = idleSize.x * kx, ih = idleSize.y * ky;
             // idle hand: vanilla spot, then moved so its knuckles sit under the cursor
             float ix = pw * 0.85f - iw, iy = ph - ih;
             Vector2 m;
             if (FistMouse(out m))
             {
-                // v0.63.4 (user): the cursor is the AIM point, up-left of the fist (on the face, like aiming past the
-                // knuckles). The gap scales with the portrait as shown: Web [Sum:FistAimX]/[Sum:FistAimY] are
-                // fractions of the portrait's on-screen height, so zooming in moves the aim further from the hand.
+                // v0.63.4 (user): the cursor is the AIM point, up-left of the fist. [Sum:FistAimX]/[Sum:FistAimY].
                 Vector2 aim = FistAimOffset();
                 ix = m.x + aim.x - iw * 0.35f;
                 iy = m.y + aim.y - ih * 0.2f;
             }
-            ix = Mathf.Clamp(ix, -iw * 0.5f, pw - iw * 0.5f);
+            // v0.99.29 (user 12-23 07:11 local: the hand must "move past the right side of the screen" to reach anchored
+            // portraits): on the right only [Sum:HandEdgeKeep] of the hand's width has to stay on screen (was half).
+            ix = Mathf.Clamp(ix, -iw * 0.5f, pw - iw * Mathf.Clamp(HandEdgeKeep, 0.02f, 1f));
             iy = Mathf.Clamp(iy, ph - ih, ph - ih * 0.25f);
-            float w = t.width, h = t.height, x = ix, y = iy;
-            if (record != 0)
+            float w = size.x * kx, h = size.y * ky, x, y;
+            // v0.98.0: every frame (open hand, fist, jab, uppercut) is centred on the idle frame and shares its bottom, as the
+            // game's FPSWeapon centres its frames (the fist is now the jab's own 2-4 / 2-0, so the jab lines up exactly).
+            x = ix + (iw - w) * 0.5f; y = iy + ih - h;
+            // v0.99.2 (user 12-22 23:00-23:02): a punch travels from the idle spot to the click (PunchReach 0..1). The frame's
+            // fist point (0.3 across, 0.2 down, measured on the Gemini Fist-3) goes to the click, but the frame's bottom edge
+            // never rises above the screen bottom (no gap under the arm): sideways it goes all the way, up only as far as the
+            // art reaches. No shrink (anchored at the bottom it would pull the fist off the target).
+            // v0.99.5 (touch plan 0b): the same reach for every gesture (HandReach; punch and touch). Each frame has its own
+            // hand point (HandPoint: the fist's knuckles, the open hand's palm) that goes to the click.
+            if (HandReach > 0f && punchTargetSet)
             {
-                // v0.64.0 (user): strike frames are placed as FPSWeapon places them on its 320x200 screen (idle
-                // right-aligned 15% in, strikes centred, both bottom-aligned), kept at that same offset from the
-                // idle hand wherever the cursor has moved it, so the punch never jumps away from the fist.
-                x = ix + (160f - w * 0.5f) - (320f * 0.85f - iw);
-                y = iy + ih - h;
+                Vector2 hp = HandPoint(art);
+                float fx = x + w * hp.x, fy = y + h * hp.y;
+                x = Mathf.Lerp(fx, punchTarget.x, HandReach) - w * hp.x;
+                y = Mathf.Max(Mathf.Lerp(fy, punchTarget.y, HandReach) - h * hp.y, ph - h);
             }
-            y += (1f - FistRaise()) * (ph - y);   // slide: from the screen bottom up to its spot
+            if (handSlide > 0f) y += handSlide * Mathf.Max(0f, ph - y);   // v0.99.0: equip / put away slide (0 up, 1 just below the screen)
             fistPanel.BackgroundTexture = t;
             fistPanel.Size = new Vector2(w, h);
             fistPanel.Position = new Vector2(x, y);
             fistPanel.Enabled = true;
         }
 
-        float fistRaiseAt = -1f, fistLowerAt = -1f;
-        public const float FistRaiseTime = 0.3f, FistLowerTime = 0.22f;
-        // 1 = fully up, 0 = just below the screen
-        float FistRaise()
+        float handSlide;                       // v0.99.0: 0 = in place, 1 = just below the screen
+        // v0.99.2: 0 = idle spot, 1 = the hand at the click (set by TickInteract). v0.99.5: was PunchReach; now any gesture.
+        public static float HandReach;
+        // v0.99.5 touch: the open-hand frame a touch shows now (Touch-4 / Touch-1 / Touch-2), null = the idle open hand
+        public static string TouchArt;
+        Vector2 punchTarget;
+        bool punchTargetSet;
+        // v0.99.2: the click a gesture travels to, in mainPanel units (the cursor when it starts). v0.99.5: was MarkPunchTarget.
+        public void MarkHandTarget() { Vector2 m; punchTargetSet = FistMouse(out m); punchTarget = m; }
+        // v0.99.5: the point of a frame (share of its width / height from the top left) that goes to the click. Fist frames:
+        // the knuckles (0.3, 0.2, measured on the Gemini Fist-3). Open-hand frames: the palm (0.45, 0.42, measured on Touch-1/2/4).
+        static Vector2 HandPoint(string art)
+        {
+            // v0.99.6 (hands thread review): every open-hand frame (Slap-1 and Touch-*) uses the palm, so the hand does not jump
+            // when the touch's way back switches to Slap-1 halfway (the palm on Slap-1 is also at 0.45, 0.42)
+            return art != null && art.StartsWith("Fist-", StringComparison.Ordinal) ? new Vector2(0.3f, 0.2f) : new Vector2(0.45f, 0.42f);
+        }
+        public static float HandSize = 1.2f;   // v0.99.2 (user 12-22 22:56: their saved 1.2 is the default); v0.97.8 (user 12-22 21:49: "2.5 is fine"); v0.97.6: Immersive > HandSize, x the game's hand scale
+        public const float FistRaiseTime = 0.3f;   // ThreatFists' minimum line delay (the fist's equip frames fit inside it)
+        // v0.97.0/0.97.1: the hand frame to show now (an art name, or null = nothing), advancing the equip / put-away /
+        // Open <-> Fist switch. record/frame = the fist's strike (record 0 = idle).
+        string HandArtNow(int record, int frame)
         {
             float now = Time.unscaledTime;
-            if (fistLowerAt >= 0f) { float k = Mathf.Clamp01((now - fistLowerAt) / FistLowerTime); return 1f - k * k; }
-            if (fistRaiseAt < 0f) return 1f;
-            float r = Mathf.Clamp01((now - fistRaiseAt) / FistRaiseTime);
-            return 1f - (1f - r) * (1f - r);   // ease out, like a weapon swung up into view
+            int k = handAnim != HandNone ? Mathf.FloorToInt((now - handAnimAt) / Mathf.Max(0.01f, HandFrameTime)) : 0;
+            // v0.99.0 (user 12-22 22:40): equip from outside the mode = the idle frame (fist Fist-2, open hand Slap-1) slides
+            // up from below; put away = it slides back down, then hidden. Both take FistRaiseTime (ThreatFists' line delay
+            // minimum). Open <-> Fist goes through Touch-2.
+            float u = Mathf.Clamp01((now - handAnimAt) / FistRaiseTime);
+            handSlide = 0f;
+            switch (handAnim)
+            {
+                case HandEquip: case HandFistEquip:
+                    if (u < 1f) { handSlide = (1f - u) * (1f - u); return handAnim == HandFistEquip ? ConversationModeMain.FistIdleArt : ConversationModeMain.OpenIdleArt; }
+                    handAnim = HandNone; break;
+                case HandPutAway: case HandFistPutAway:
+                    if (u < 1f) { handSlide = u * u; return handAnim == HandFistPutAway ? ConversationModeMain.FistIdleArt : ConversationModeMain.OpenIdleArt; }
+                    handAnim = HandNone; return null;
+                case HandToFist: if (k < 1) return ConversationModeMain.HandSwitchArt; handAnim = HandNone; break;   // Slap-1 -> Touch-2 -> fist
+                case HandToOpen: if (k < 1) return ConversationModeMain.HandSwitchArt; handAnim = HandNone; break;   // fist -> Touch-2 -> Slap-1
+            }
+            if (!InteractMode) return null;
+            if (!HandFist) return TouchArt ?? ConversationModeMain.OpenIdleArt;   // v0.99.5: a touch's own frames
+            return ConversationModeMain.FistArtName(record, frame);
         }
+
+        public static float HandZoomGrowth = 0.35f, HandZoomMax = 2.5f;
+        public static float HandEdgeKeep = 0.1f;   // v0.99.29 share of the hand's width kept on screen at the right edge
+        static float HandZoomFactor()
+        {
+            float k = 1f;
+            try { if (ConversationModeMain.Instance != null) k = ConversationModeMain.Instance.LookCloseness(); } catch { }
+            return Mathf.Clamp(1f + (k - 1f) * HandZoomGrowth, 1f, Mathf.Max(1f, HandZoomMax));
+        }
+
+        void ReadHandFrameTime()
+        {
+            try { HandZoomGrowth = Mathf.Max(0f, Web.Sum("HandZoomGrowth", Social.Current, 0.35f, Web.NoBuiltIn)); HandZoomMax = Web.Sum("HandZoomMax", Social.Current, 2.5f, Web.NoBuiltIn); } catch { }   // v0.99.7
+            try { HandEdgeKeep = Web.Sum("HandEdgeKeep", Social.Current, 0.1f, Web.NoBuiltIn); } catch { }   // v0.99.29
+            try { HandFrameTime = Mathf.Clamp(Web.Sum("HandFrameTime", Social.Current, 0.1f, Web.NoBuiltIn), 0.03f, 0.5f); } catch { HandFrameTime = 0.1f; }
+        }
+
+        // v0.97.0: the hand row. Open <-> Fist through Open-3; the fist coming up is a raise (OnFistsRaised: threats, money
+        // choices, the NPC's reaction), going back to the open hand a lowering (OnFistsLowered: apology moment, a threat's
+        // result plays out). The player's pick always works, also in a threat's grace period (like UserSetMode).
+        public void SetHand(bool fist)
+        {
+            if (!InteractMode || fist == HandFist) return;
+            HandFist = fist;
+            handAnim = fist ? HandToFist : HandToOpen;
+            handAnimAt = Time.unscaledTime;
+            Debug.Log("[ConversationMode] Interact: hand " + (fist ? "open -> fist" : "fist -> open") + ".");
+            if (ConversationModeMain.Instance == null) return;
+            if (fist) ConversationModeMain.Instance.OnFistsRaised(); else ConversationModeMain.Instance.OnFistsLowered();
+        }
+
+        // v0.97.0: a physical threat needs the fist: from Talk / View straight into Interact with the fist (it slides up as
+        // before); with the open hand up, through Open-3 into the fist. Both end in OnFistsRaised.
+        public void EnterFist()
+        {
+            if (InteractMode) { if (!HandFist) SetHand(true); return; }
+            enterWithFist = true;
+            SetMode(2);
+            enterWithFist = false;
+        }
+
         void TickFistLower()
         {
-            if (fistLowerAt < 0f || InteractMode) return;
-            if (Time.unscaledTime - fistLowerAt >= FistLowerTime || fistPanel == null) { fistLowerAt = -1f; if (fistPanel != null) fistPanel.Enabled = false; return; }
-            ShowFists(0, 0);
+            if ((handAnim == HandPutAway || handAnim == HandFistPutAway) && !InteractMode) ShowFists(0, 0);   // v0.97.1 put-away frames
         }
 
         public static float FistAimX = 0.31f, FistAimY = 0.23f;
@@ -1588,8 +1827,9 @@ namespace ConversationMode
             if (left)
             {
                 // v0.43.2: the menus are rows of the topic list now (AddMenuRows); the buttons only lend wording + actions.
-                foreach (Button b in new[] { catTalk, catAsk, catSocial, catPlaces, catPeople, catThings, catWork, catAbout, catQuest, catNews, catWhere, catOrgs })
-                    b.Enabled = false;
+                catTalk.Enabled = false; catAsk.Enabled = false; catSocial.Enabled = false; catPlaces.Enabled = false;   // v0.92.2 perf: no array per frame
+                catPeople.Enabled = false; catThings.Enabled = false; catWork.Enabled = false; catAbout.Enabled = false;
+                catQuest.Enabled = false; catNews.Enabled = false; catWhere.Enabled = false; catOrgs.Enabled = false;
             }
             catBack.Enabled = free && left && (leftTopics || askMenu || respStep);
             if (catBack.Enabled)
@@ -1687,6 +1927,7 @@ namespace ConversationMode
             { "Quest",  new[] { "any duties you need done?", "any tasks you need done?", "a job you'll pay for?" } },
             { "News",   new[] { "any news of late?", "what's been happening?", "the latest news?" } },
             { "Where",  new[] { "this place?", "this place?", "this place?" } },
+            { "Occasion", new[] { "the occasion today?", "the occasion today?", "all the fuss today?" } },   // v0.88.0 holidays
             { "Orgs",   new[] { "one of the...", "one of the...", "one of the..." } },   // v0.77.19 (user-approved org path): kind rows continue it
         };
 
@@ -1832,6 +2073,22 @@ namespace ConversationMode
             if (Social.AnswerSwallowed) UnmarkAsked(key);
             Social.AnswerSwallowed = false;
             lastTopicList = null;
+        }
+
+        // v0.88.0 holidays: the NPC explains today's occasion its own way (keenness, Holidays.Explain)
+        void AskOccasion()
+        {
+            SocialContext c = Social.Current;
+            if (c == null) return;
+            int t = ToneIndex();
+            string said = AskLead(t).TrimEnd('.') + " " + CatPhrase("Occasion", t);
+            string key = Holidays.OccasionKey(c);
+            string answer;
+            try { answer = Holidays.Explain(c); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Holidays: explain: " + e.Message); answer = "..."; }
+            AskDone();
+            MarkAsked(key);
+            ShowQA(said, answer);
+            keepScroll = true;
         }
 
         void AskWork()
@@ -2157,13 +2414,14 @@ namespace ConversationMode
         public void OnConversationStart()
         {
             if (Hidden) SetMode(0);   // v0.57.0: every conversation starts in Talk
-            fistLowerAt = -1f; if (fistPanel != null) fistPanel.Enabled = false;   // v0.63.9
+            handAnim = HandNone; if (fistPanel != null) fistPanel.Enabled = false;   // v0.63.9 / v0.97.1
             orgOpen = false; orgGroup = null;
             khNpc = -1; khSeen.Clear();   // v0.54.4
             lastRefreshReal = -1f;
             dispositionShown = int.MinValue; dispAnimT = -1f;   // v0.60.9 (audit): no glow/shake on open against the last NPC's value
             if (talking) StopTalking();
             keepMenuNext = keepMenuLine = false;
+            sentences.Clear(); sentIdx = 0; sentKeepMenu = false;   // v0.93.0
             SweepReadbacks(true);
             PruneLabelMaps();
             newThisTalk.Clear();
@@ -2206,6 +2464,297 @@ namespace ConversationMode
             catBackTitle = null;
             ResetGreetingHold();
         }
+
+        // ---------------- v0.95.0 Dynamic responses (timed replies), user go 2026-12-22 16:59 ----------------
+        // research/quick-replies-spec.md. A timed offer (the Second chances rows) is drawn in the middle of the right panel
+        // instead of the left menu: an optional header (the sentence so far), a plain tone word and the rows. The clock
+        // (ConversationModeMain.QuickOffer sets it) runs while the rows show and the NPC isn't speaking; menus, categories
+        // and tone switches never move it; the rows fade as it runs out; at 0 the offer lapses (QuickLapse).
+        //
+        // v0.95.5 (user 12-22 17:31: "build and document it so we can easily just integrate it into the left hand menu
+        // if I change my mind"): the ENGINE (clock, priority, lapse, quick-wit bonus) is split from the DISPLAY.
+        //   QuickTimed      = a timed offer is live (engine; the clock ticks in QuickTick wherever the rows are drawn).
+        //   QuickOnLeft     = THE ONE SWITCH for where the rows are drawn. false = right side (UpdateQuickPanel, today);
+        //                     true = the normal left menu rows (AddResponseRows), faded per row in the row loop
+        //                     (search "QuickOnLeft"), click through RowClicked with the same quick-wit bonus.
+        //   QuickShown      = timed AND drawn on the right (only the right-side display code reads it).
+        // Left-mode limits (not built while the right side is the choice): a step still shows the normal left Back row,
+        // and the rows only show in the main menu or the step, like any response rows (the clock keeps running while
+        // the player browses, so that is not a cheese). Doc: mods/ConversationMode/quick-replies-display.md.
+        public static bool QuickPanel = true;          // setting Immersive > QuickReplies (off = the old left-menu rows, no clock)
+        public static float QuickTimeScale = 1f;       // setting Immersive > QuickReplyTime (accessibility)
+        public static bool QuickOnLeft = false;        // display switch (see above); not a setting yet (user still deciding)
+        public bool QuickRows;                         // the current response rows are a timed offer
+        public bool QuickTimed { get { return QuickPanel && CategoriesLeft && QuickRows && responseRows != null && responseRows.Count > 0; } }
+        public bool QuickShown { get { return QuickTimed && !QuickOnLeft; } }
+        public float QuickWindow { get; private set; }
+        public float QuickLeft { get; private set; }
+        public bool QuickIsStep { get; private set; }
+        public string QuickStepName { get; private set; }
+        public float QuickShownAt { get; private set; }
+        int quickClockVersion = -1;
+        public void StartQuickClock(float seconds, bool step, string stepName)
+        {
+            QuickWindow = Mathf.Max(0.5f, seconds);
+            QuickLeft = QuickWindow;
+            QuickIsStep = step;
+            QuickStepName = stepName;
+            quickClockVersion = responseVersion;
+            QuickShownAt = -1f;
+        }
+        public float QuickFraction { get { return QuickWindow > 0f ? Mathf.Clamp01(QuickLeft / QuickWindow) : 0f; } }
+        // v0.97.9 (user go 12-22 21:53, tester: "fade too fast for the amount of text"): the words the player has to read in
+        // the offer now on screen, the sentence-so-far header and every row, in the current tone.
+        public int QuickWordsOnScreen()
+        {
+            int tone = ToneIndex(), n = 0;
+            try
+            {
+                if (respHeader != null && respHeader.Length > 0) n += WordCount(respHeader[Mathf.Clamp(tone, 0, respHeader.Length - 1)]);
+                if (responseRows != null)
+                    foreach (ResponseRow rr in responseRows)
+                        if (rr != null && rr.Labels != null && rr.Labels.Length > 0) n += WordCount(rr.Labels[Mathf.Clamp(tone, 0, rr.Labels.Length - 1)]);
+            }
+            catch { }
+            return n;
+        }
+        public static int WordCount(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return 0;
+            int n = 0; bool inWord = false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                bool w = char.IsLetterOrDigit(s[i]);
+                if (w && !inWord) n++;
+                inWord = w || (inWord && (s[i] == '\'' || s[i] == '-'));
+            }
+            return n;
+        }
+
+        const float QuickW = 128f;
+        Panel quickArea;
+        TextLabel quickHeadLabel, quickToneLabel;
+        readonly List<Button> quickButtons = new List<Button>();
+        readonly List<TextLabel> quickRowLabels = new List<TextLabel>();
+        int quickBuiltVersion = -1, quickBuiltTone = -1;
+        float quickBuiltRowH = -1f;
+        static readonly string[] QuickToneWords = { "Polite", "Normal", "Blunt" };
+
+        // The engine: the clock runs while a timed offer is live (either display) and the NPC is not speaking.
+        void QuickTick()
+        {
+            if (!QuickTimed || quickClockVersion != responseVersion) return;
+            if (QuickShownAt < 0f) QuickShownAt = Time.realtimeSinceStartup;
+            if (!IsTalking) QuickLeft -= Time.unscaledDeltaTime;
+            if (QuickLeft <= 0f)
+            {
+                if (quickArea != null) quickArea.Enabled = false;
+                ConversationModeMain m = ConversationModeMain.Instance;
+                if (m != null) m.QuickLapse(this);
+                else OtherChoice();
+            }
+        }
+
+        // Alpha of a timed row/header: full to nothing over the window (both displays).
+        // v0.96.0 (user 12-22 18:38: "too linear ... a more curved fade out, so it's easier to read them"): an ease-in curve,
+        // alpha = 1 - elapsed^QuickFadeCurve. The replies stay nearly solid most of the window and fade fast near the end
+        // (curve 3: 97% at a third, 88% at half, 49% at 80%, 0 at the end). 1 = the old linear fade.
+        public static float QuickFadeCurve = 3f;   // user 18:41: "stays a little long on the initial less transparent state and then it rolls off"
+        float QuickAlpha { get { float e = 1f - QuickFraction; return Mathf.Clamp01(1f - Mathf.Pow(e, Mathf.Max(1f, QuickFadeCurve))); } }
+
+        // The right-side display.
+        void UpdateQuickPanel()
+        {
+            QuickTick();
+            if (mainPanel == null) return;
+            bool show = QuickShown && quickClockVersion == responseVersion;
+            if (!show)
+            {
+                if (quickArea != null && quickArea.Enabled) quickArea.Enabled = false;
+                return;
+            }
+            int tone = ToneIndex();
+            if (quickArea == null)
+            {
+                quickArea = new Panel();
+                quickArea.Position = new Vector2(316 - QuickW, 80f);
+                quickArea.Size = new Vector2(QuickW, 40);
+                Add(quickArea);
+                AnchorRight(quickArea);
+                quickBuiltVersion = -1;
+            }
+            if (quickBuiltVersion != responseVersion || quickBuiltTone != tone || quickBuiltRowH != RowH || fontsChanged) BuildQuickRows(tone);
+            else if (QuickLineSig() != quickBuiltLines) LayoutQuick();   // v0.97.5: a label re-wrapped after the build
+            quickArea.Enabled = true;
+            // v0.95.4 (user 12-22 17:25): everything in the offer (rows, sentence-so-far header, tone word) fades evenly
+            // from full to nothing over the window; at nothing the rows are switched off (QuickLapse below).
+            float a = QuickAlpha;
+            if (quickHeadLabel != null) { Color hc = quickHeadButton != null && respBack != null && Over(quickHeadButton) ? ColSelected : ColHeader; hc.a = a; quickHeadLabel.TextColor = hc; quickHeadLabel.ShadowColor = new Color(0, 0, 0, 0.8f * a); }
+            for (int i = 0; i < quickButtons.Count && i < quickRowLabels.Count; i++)
+            {
+                Button b = quickButtons[i];
+                ResponseRow rr = i < responseRows.Count ? responseRows[i] : null;
+                bool over = Over(b);
+                Color baseC = rr != null && (rr.Grey || rr.Dim) ? ColAsked : (over ? ColSelected : ColNormal);
+                // v0.97.9 (user go 21:53): the row under the mouse shows at full strength while the others keep fading. The
+                // clock still runs, and at the deadline the hovered row goes with the rest (QuickLapse).
+                float ra = over ? 1f : a;
+                baseC.a = ra;
+                quickRowLabels[i].TextColor = baseC;
+                quickRowLabels[i].ShadowColor = new Color(0, 0, 0, 0.8f * ra);
+            }
+        }
+
+        int quickBuiltLines = -1;
+        // v0.97.5: the wrapped line counts of the shown header + rows (changes when a label re-wraps after its build)
+        int QuickLineSig()
+        {
+            int s = quickHeadLabel != null ? quickHeadLabel.NumTextLines : 0;
+            for (int i = 0; i < quickRowLabels.Count; i++) s = s * 7 + quickRowLabels[i].NumTextLines;
+            return s;
+        }
+
+        void BuildQuickRows(int tone)
+        {
+            foreach (Button b in quickButtons) quickArea.Components.Remove(b);
+            quickButtons.Clear();
+            quickRowLabels.Clear();
+            if (quickHeadLabel != null) quickArea.Components.Remove(quickHeadLabel);
+            if (quickHeadButton != null) quickArea.Components.Remove(quickHeadButton);
+            quickHeadButton = null;
+            if (quickToneLabel != null) quickArea.Components.Remove(quickToneLabel);
+            quickHeadLabel = quickToneLabel = null;
+            quickBuiltVersion = responseVersion;
+            quickBuiltTone = tone;
+            quickBuiltRowH = RowH;
+            float y = 0f;
+            // v0.95.5 (user 12-22 17:30: "I didn't approve that tone display"): no tone word above the offer.
+            if (respHeader != null)
+            {
+                string h = respHeader[Mathf.Clamp(tone, 0, respHeader.Length - 1)];
+                if (KhajiitPlayer()) h = KhajiitText(h, false);
+                quickHeadLabel = QuickLabel(h, ColHeader, 1f);
+                // v0.96.2 (user 12-22 18:48: "I can't use the header ... to go back"): the header is the Back button, as in
+                // the left menu (BackClicked's response-step branch: back to the leads).
+                quickArea.Components.Remove(quickHeadLabel);
+                quickHeadLabel.Position = new Vector2(1, 1);
+                quickHeadButton = new Button();
+                quickHeadButton.BackgroundColor = Color.clear;
+                quickHeadButton.Components.Add(quickHeadLabel);
+                float hw = Mathf.Min(QuickW, quickHeadLabel.TextWidth + 2f);
+                quickHeadButton.Size = new Vector2(hw, RowHeightFor(quickHeadLabel));   // v0.97.5: same row height rule as the left menu
+                quickHeadButton.Position = new Vector2(QuickW - hw, y);
+                quickHeadButton.OnMouseClick += (s, p) => QuickHeaderClicked();
+                quickArea.Components.Add(quickHeadButton);
+                y += quickHeadButton.Size.y;
+            }
+            bool said = false;
+            if (respHeader != null && KhajiitPlayer())
+                try { said = KhajiitSpeech.OpenSentenceHasFirstPerson(respHeader[Mathf.Clamp(tone, 0, respHeader.Length - 1)]); } catch { }
+            for (int i = 0; i < responseRows.Count; i++)
+            {
+                ResponseRow rr = responseRows[i];
+                string text = rr.Labels != null && rr.Labels.Length > 0 ? rr.Labels[Mathf.Clamp(tone, 0, rr.Labels.Length - 1)] : "";
+                if (rr.Opens) text = Lead(text);
+                if (KhajiitPlayer()) text = KhajiitText(text, respHeader != null, said);
+                Button b = new Button();
+                b.BackgroundColor = Color.clear;
+                TextLabel l = QuickLabel(text, ColNormal, 1f);
+                quickArea.Components.Remove(l);
+                l.Position = new Vector2(1, 1);
+                b.Components.Add(l);
+                float w = Mathf.Min(QuickW, l.TextWidth + 2f);
+                // v0.97.5 (user 12-22 21:29, tester screenshot on a square screen: wrapped replies overlapped): the left menu's
+                // row height (RowHeightFor: every wrapped line x 1.25 + 2), and a rebuild whenever a label re-wraps later
+                // (font scale / SDF fonts change after the build; UpdateQuickPanel compares the line counts).
+                b.Size = new Vector2(w, RowHeightFor(l));
+                b.Position = new Vector2(QuickW - w, y);
+                ResponseRow captured = rr;
+                b.OnMouseClick += (s, p) => QuickClicked(captured);
+                quickArea.Components.Add(b);
+                quickButtons.Add(b);
+                quickRowLabels.Add(l);
+                y += b.Size.y;
+            }
+            LayoutQuick();
+        }
+
+        // v0.97.5: sizes and stacks the header + rows from their labels' current wrapping (left menu rule, no overlap).
+        void LayoutQuick()
+        {
+            float y = 0f;
+            if (quickHeadButton != null && quickHeadLabel != null)
+            {
+                float hw = Mathf.Min(QuickW, quickHeadLabel.TextWidth + 2f);
+                quickHeadButton.Size = new Vector2(hw, RowHeightFor(quickHeadLabel));
+                quickHeadButton.Position = new Vector2(QuickW - hw, y);
+                y += quickHeadButton.Size.y;
+            }
+            for (int i = 0; i < quickButtons.Count && i < quickRowLabels.Count; i++)
+            {
+                Button b = quickButtons[i];
+                TextLabel l = quickRowLabels[i];
+                float w = Mathf.Min(QuickW, l.TextWidth + 2f);
+                b.Size = new Vector2(w, RowHeightFor(l));
+                b.Position = new Vector2(QuickW - w, y);
+                y += b.Size.y;
+            }
+            quickBuiltLines = QuickLineSig();
+            quickArea.Size = new Vector2(QuickW, Mathf.Max(10f, y));
+            // v0.95.4 (user 12-22 17:25): centred on the middle of the right side (the 200-high UI), right-aligned
+            Vector2 pos = new Vector2(316 - QuickW, Mathf.Round(100f - y * 0.5f));
+            for (int i = 0; i < anchoredRight.Count; i++)
+                if (anchoredRight[i].Key == quickArea) anchoredRight[i] = new KeyValuePair<BaseScreenComponent, Vector2>(quickArea, pos);
+        }
+
+        TextLabel QuickLabel(string text, Color c, float scale)
+        {
+            // v0.95.5 (user 12-22 17:29, "they aren't fading out" / still placed wrong): a wrapped label is always MaxWidth
+            // wide, so the text sat left in the panel; Right alignment puts every line against the screen edge. FadeLabel
+            // draws the classic pixel font with real alpha (DFU's Daggerfall/PixelFont shader drops the colour's alpha).
+            TextLabel l = new FadeLabel();
+            l.WrapText = true;
+            l.WrapWords = true;
+            l.HorizontalTextAlignment = TextLabel.HorizontalTextAlignmentSetting.Right;
+            l.MaxWidth = (int)QuickW - 2;
+            sizedLabels.Add(l);
+            ApplyFont(l);
+            if (scale != 1f) l.TextScale = l.TextScale * scale;
+            l.Text = Txt.Clean(text ?? "");
+            l.TextColor = c;
+            l.ShadowPosition = new Vector2(1, 1);
+            l.ShadowColor = new Color(0, 0, 0, 0.8f);
+            quickArea.Components.Add(l);
+            return l;
+        }
+
+        Button quickHeadButton;
+        // v0.96.2: the timed step's header steps back to the leads, like the left menu's header / Back row.
+        void QuickHeaderClicked()
+        {
+            if (!QuickShown || respHeader == null || respBack == null) return;
+            UiClick();
+            ConversationModeMain.ChoiceMade();
+            Action b = respBack;
+            respHeader = null;
+            ResponseToneLock = false;
+            responseVersion++;
+            b();
+            lastTopicList = null;
+        }
+
+        void QuickClicked(ResponseRow rr)
+        {
+            if (rr == null || rr.Grey || rr.Act == null || !QuickShown || !responseRows.Contains(rr)) return;
+            UiClick();
+            ConversationModeMain.ChoiceMade();
+            ConversationModeMain.QuickPicked(QuickFraction);
+            rr.Act();
+            lastTopicList = null;
+        }
+
+        // A lapsed offer: the same as moving on (the old "say something else" path).
+        public void QuickMovedOn() { OtherChoice(); }
 
         // ---------------- Quest offers ----------------
         // Accept / Decline take the place of the topics; the quest's travel notes stand on the right.
@@ -2325,6 +2874,7 @@ namespace ConversationMode
         bool lastRespOnly;
         public Action OnOtherChoice;
         public bool HasResponseRows { get { return responseRows != null; } }
+        public int ResponseVersion { get { return responseVersion; } }   // v0.96.0 (banter offers)
         public bool HasRow(ResponseRow r) { return r != null && responseRows != null && responseRows.Contains(r); }   // v0.85.8
         public bool ServiceRows;   // v0.46.3: the rows are the services path (not a contextual event's), keep them
 
@@ -2336,6 +2886,7 @@ namespace ConversationMode
         public void SetResponseRows(List<ResponseRow> list, bool lockTone, string[] header = null, Action back = null)
         {
             if (offerActive) EndOffer();
+            QuickRows = false;   // v0.95.0: a timed offer sets it again right after (ConversationModeMain.QuickOffer)
             GoldHud = false;   // v0.85.0: each step that is a transaction sets it again after this (user rule: gold shown on every transaction)
             responseRows = list;
             ResponseToneLock = lockTone;
@@ -2373,7 +2924,20 @@ namespace ConversationMode
             return (askMenu ? "A" : "M") + CategoryMask() + "|" + t + "|" + (AskAvailable() ? 1 : 0) + (QuestEntry() != null ? 1 : 0)
                 + (TellCount(TalkManager.QuestionType.News) > 0 ? 1 : 0) + (TellCount(TalkManager.QuestionType.WhereAmI) > 0 ? 1 : 0)
                 + (TellCount(TalkManager.QuestionType.OrganizationInfo) > 0 ? 1 : 0)
-                + "|" + (ConversationModeMain.ServiceLeadShown() ? ConversationModeMain.ServicesVersion : -1);   // v0.44.0
+                + "|" + (ConversationModeMain.ServiceLeadShown() ? ConversationModeMain.ServicesVersion : -1)   // v0.44.0
+                + "|" + HolidayRowsSig();   // v0.88.0 holidays: festive greeting (Say) + occasion question
+        }
+
+        // v0.88.0 holidays: which holiday rows show (the menu is rebuilt when this changes)
+        static string HolidayRowsSig()
+        {
+            try
+            {
+                SocialContext c = Social.Current;
+                if (c == null || !Holidays.Enabled) return "--";
+                return (Holidays.GreetRow(c) ? "G" : "-") + (Holidays.OccasionRow(c) ? (WasAsked(Holidays.OccasionKey(c)) ? "a" : "O") : "-");
+            }
+            catch { return "--"; }
         }
 
         static readonly string[] MenuOrderBuiltIn = { "Ask", "Services", "Give", "Say", "Touch", "Make", "Business", "Together", "AboutEarlier", "AdvancedDialogue", "More" };
@@ -2435,7 +2999,15 @@ namespace ConversationMode
                             // Advanced Dialogue's (and other mods') talk topics: the old "Social" step, own category.
                             if ((mask & 4) != 0) add(catSocial, "Advanced Dialogue", true);   // v0.68.8 (user): supported, not integrated: one plain entry that opens AD's own topics
                             break;
-                        // Give, Say, Touch, Make, Business, Together, More: reserved, nothing to choose yet.
+                        case "Say":
+                            // v0.88.0 holidays: the player's festive greeting on an occasion day (sentence path, Holidays.cs)
+                            if (Holidays.GreetRow(Social.Current))
+                            {
+                                string hl = Lead(ConversationModeMain.HolidayLeadText(t));
+                                menu.Add(new Row { full = hl, shown = hl, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenHolidayGreet(); } });
+                            }
+                            break;
+                        // Give, Touch, Make, Business, Together, More: reserved, nothing to choose yet.
                     }
                 }
                 menu.AddRange(earlier);   // never lose a contextual row, even with a Web.txt that leaves AboutEarlier out
@@ -2445,6 +3017,12 @@ namespace ConversationMode
                 if (AskAvailable()) add(catAbout, CatPhrase("Ask", t), true);
                 if (TellCount(TalkManager.QuestionType.WhereAmI) > 0) add(catWhere, CatPhrase("Where", t), false);
                 if (TellCount(TalkManager.QuestionType.News) > 0) add(catNews, CatPhrase("News", t), false);
+                if (Holidays.OccasionRow(Social.Current))
+                {
+                    // v0.88.0 holidays: "Can I ask you about..." > "the occasion today?" (only on an occasion day)
+                    string oq = CatPhrase("Occasion", t), okey = Holidays.OccasionKey(Social.Current);
+                    menu.Add(new Row { full = oq, shown = oq, kind = 7, key = okey, act = () => AskOccasion() });
+                }
                 if ((mask & 8) != 0) add(catPlaces, CatPhrase("Places", t), true);
                 if ((mask & 16) != 0) add(catPeople, CatPhrase("People", t), true);
                 if ((mask & 32) != 0) add(catThings, CatPhrase("Things", t), true);
@@ -2455,12 +3033,13 @@ namespace ConversationMode
             rows.InsertRange(0, menu);
         }
 
-        bool RespOnly { get { return CategoriesLeft && responseRows != null && (respHeader != null || (!leftTopics && !askMenu)); } }
-        bool InRespStep { get { return CategoriesLeft && responseRows != null && respHeader != null; } }
+        bool RespOnly { get { return CategoriesLeft && responseRows != null && !QuickShown && (respHeader != null || (!leftTopics && !askMenu)); } }
+        bool InRespStep { get { return CategoriesLeft && responseRows != null && respHeader != null && !QuickShown; } }   // v0.95.0: timed rows sit in the right panel, the left menu stays normal
 
         public void ClearResponseRows()
         {
             GoldHud = false;
+            QuickRows = false;
             if (responseRows == null) return;
             ServiceRows = false;
             responseRows = null;
@@ -2486,6 +3065,7 @@ namespace ConversationMode
             responseShown = responseVersion;
             lastRespOnly = RespOnly;
             if (responseRows == null || responseRows.Count == 0) return;
+            if (QuickShown) return;   // v0.95.0: drawn in the right panel (UpdateQuickPanel)
             if (CategoriesLeft && !lastRespOnly) return;   // left menu: only in the main menu / a response step, never inside a path
             int t = ToneIndex();
             for (int i = responseRows.Count - 1; i >= 0; i--)
@@ -2643,6 +3223,7 @@ namespace ConversationMode
             ListBox.ListItem item;
             replies.AddItem(text, out item);
             item.textColor = DaggerfallUI.DaggerfallQuestionTextColor;
+            try { Face.OnPlayerLine(); } catch { }   // v0.87.3 face engine: tone micro-reaction
         }
 
         // ---------------- History ----------------
@@ -2655,10 +3236,11 @@ namespace ConversationMode
             topicArea.Enabled = !open && !offerActive;
             offerArea.Enabled = !open && offerActive;
             if (toneHeader != null) toneHeader.Enabled = !open;
-            foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt })
-                b.Enabled = !open;
-            foreach (Button b in new[] { tabTalk, tabAsk, tabSocial, tabPlaces, tabPeople, tabThings, tabWork })
-                b.Enabled = !open && !offerActive;
+            // v0.92.2 perf: set one by one (was two new arrays every frame)
+            tonePolite.Enabled = !open; toneNormal.Enabled = !open; toneBlunt.Enabled = !open;
+            bool tabsOn = !open && !offerActive;
+            tabTalk.Enabled = tabsOn; tabAsk.Enabled = tabsOn; tabSocial.Enabled = tabsOn; tabPlaces.Enabled = tabsOn;
+            tabPeople.Enabled = tabsOn; tabThings.Enabled = tabsOn; tabWork.Enabled = tabsOn;
             foreach (Button b in serviceButtons)
                 b.Enabled = !open && !offerActive;
             if (offerActive)
@@ -2816,10 +3398,13 @@ namespace ConversationMode
                     talkSnapshot[c] = c.Enabled;
         }
 
-        bool KeepWhileTalking(BaseScreenComponent c)
+        bool KeepWhileTalking(BaseScreenComponent c) { return KeepWhileTalkingWith(c, F<Panel>("panelNameNPC")); }
+
+        // v0.92.2 perf: the name panel is read by reflection once per loop, not once per component every frame
+        bool KeepWhileTalkingWith(BaseScreenComponent c, Panel nameNpc)
         {
             // v0.22.7: the known-info lines stay with the name, and the skill/notice readout must show while the NPC answers.
-            return c == mirror || c == fistPanel || c == subtitle || c == actionLabel || c == dispositionLabel || c == dispositionValue || c == F<Panel>("panelNameNPC")
+            return c == mirror || c == fistPanel || c == subtitle || c == actionLabel || c == dispositionLabel || c == dispositionValue || c == nameNpc
                 || c == offerMeta || (c is TextLabel && knownLabels.Contains((TextLabel)c))
                 || (c is TextLabel && feedLabels.Contains((TextLabel)c));   // v0.49.3 (user): notices show the moment they land
         }
@@ -2851,6 +3436,7 @@ namespace ConversationMode
                 return;
             bool input = Time.frameCount > talkingStartFrame + 1 &&
                          KeySkip();   // v0.58.3: clicks too, except in View mode
+            if (SentenceClickedNow) input = false;   // v0.93.0: that click moved to the next sentence
             // v0.19.7: a short grace after the line's time, so a line that follows straight after (greeting swap,
             // a social line) keeps the menu hidden instead of showing it for a few frames.
             bool expired = Time.unscaledTime >= talkingUntil + TalkGrace && !DynamicPortraitsBusy();
@@ -2865,6 +3451,13 @@ namespace ConversationMode
             }
             // v0.28.1 (user): paced speech (guild join) keeps the menu hidden between its lines; the speech queue
             // moves on by itself or on a click, so the UI no longer flashes in and out between sentences.
+            // v0.93.0: more sentences of this line to come: the line goes on (TickSentences moves it)
+            if (!history && SentencesPending)
+            {
+                input = false;
+                expired = false;
+                talkingUntil = Mathf.Max(talkingUntil, Time.unscaledTime);
+            }
             ConversationModeMain cm = ConversationModeMain.Instance;
             if (!history && cm != null && cm.SpeechQueuePending)
             {
@@ -2885,13 +3478,18 @@ namespace ConversationMode
                     subtitle.Enabled = false;
                 return;
             }
-            foreach (BaseScreenComponent c in mainPanel.Components)
-                if (c != null && !KeepWhileTalking(c))
+            ScreenComponentCollection tcs = mainPanel.Components;   // v0.92.2 perf: index loop, name panel read once (every talking frame)
+            Panel tName = F<Panel>("panelNameNPC");
+            for (int ti = 0; ti < tcs.Count; ti++)
+            {
+                BaseScreenComponent c = tcs[ti];
+                if (c != null && !KeepWhileTalkingWith(c, tName))
                 {
                     if (!talkSnapshot.ContainsKey(c))
                         talkSnapshot[c] = c.Enabled;
                     c.Enabled = false;
                 }
+            }
         }
 
         void StopTalking()
@@ -3284,7 +3882,7 @@ namespace ConversationMode
         {
             row.button = new Button();
             row.button.BackgroundColor = Color.clear;
-            row.label = new TextLabel();
+            row.label = new FadeLabel();   // v0.95.5: real alpha for the pixel font (left display of timed rows); same as TextLabel at full alpha
             row.label.WrapText = true;
             row.label.WrapWords = true;
             sizedLabels.Add(row.label);
@@ -3756,8 +4354,9 @@ namespace ConversationMode
             if (l != null) { ApplyFont(l); return; }
             Panel p = c as Panel;
             if (p == null) return;
-            foreach (BaseScreenComponent child in p.Components)
-                ApplyFontsUnder(child, depth + 1);
+            ScreenComponentCollection pcs = p.Components;   // v0.92.2 perf: index loop (runs over the whole window every frame)
+            for (int i = 0; i < pcs.Count; i++)
+                ApplyFontsUnder(pcs[i], depth + 1);
         }
 
         void RestoreFonts()
@@ -3963,11 +4562,53 @@ namespace ConversationMode
             // v0.58.7 (user: a Lower portrait anchored to the left side could not be zoomed or panned): the topic column
             // covers that side, so only the rows and buttons themselves block the look, not the whole column.
             if (Over(historyArea) || Over(offerArea)) return false;
-            foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt, handFist, btnModeTalk, btnModeView, btnModeInteract })
+            foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt, handFist, handOpen, btnModeTalk, btnModeView, btnModeInteract })
                 if (b != null && b.Enabled && Over(b)) return false;
             foreach (Row r in rows)
                 if (r != null && r.button != null && r.button.Enabled && Over(r.button)) return false;
+            if (quickArea != null && quickArea.Enabled)
+                foreach (Button qb in quickButtons) if (Over(qb)) return false;   // v0.95.0 timed reply rows
             return true;
+        }
+
+        // v0.99.29 Touch: like PortraitLookHover, but "on the portrait" is the picture as shown, zoomed and panned
+        // (ConversationModeMain.LookScreenToPortrait), so a zoomed-in Lower can be touched anywhere it is seen.
+        public bool PortraitTouchHover()
+        {
+            if (mirror == null || !mirror.Enabled || history || offerActive) return false;
+            float u, v;
+            ConversationModeMain m = ConversationModeMain.Instance;
+            Vector2 g = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
+            bool on = m != null && m.LookScreenToPortrait(g, out u, out v) ? (u >= 0f && u <= 1f && v >= 0f && v <= 1f) : Over(mirror);
+            if (!on) return false;
+            if (Over(historyArea) || Over(offerArea)) return false;
+            foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt, handFist, handOpen, btnModeTalk, btnModeView, btnModeInteract })
+                if (b != null && b.Enabled && Over(b)) return false;
+            foreach (Row r in rows)
+                if (r != null && r.button != null && r.button.Enabled && Over(r.button)) return false;
+            if (quickArea != null && quickArea.Enabled)
+                foreach (Button qb in quickButtons) if (Over(qb)) return false;
+            return true;
+        }
+
+        // v0.96.4 (user 12-22 19:58: the View-mode look froze after a banter reply on the peek's warning; cause not found
+        // in the log): why the look is refused right now, for the "Look blocked" breadcrumb. null = the look may start.
+        public string PortraitLookBlock()
+        {
+            if (mirror == null) return "no portrait";
+            if (!mirror.Enabled) return "portrait disabled";
+            if (history) return "history open";
+            if (offerActive) return "offer slot open";
+            if (!Over(mirror)) return "cursor off the portrait";
+            if (Over(historyArea)) return "over history";
+            if (Over(offerArea)) return "over offer area";
+            foreach (Button b in new[] { tonePolite, toneNormal, toneBlunt, handFist, handOpen, btnModeTalk, btnModeView, btnModeInteract })
+                if (b != null && b.Enabled && Over(b)) return "over a strip/tone button";
+            int ri = 0;
+            foreach (Row r in rows) { if (r != null && r.button != null && r.button.Enabled && Over(r.button)) return "over menu row " + ri + " (topic area " + (topicArea != null && topicArea.Enabled ? "on" : "off") + ")"; ri++; }
+            if (quickArea != null && quickArea.Enabled)
+                foreach (Button qb in quickButtons) if (Over(qb)) return "over a timed reply";
+            return null;
         }
 
         bool Over(BaseScreenComponent b)
@@ -4017,6 +4658,14 @@ namespace ConversationMode
                 r.label.TextColor = hover ? InkOnParchment : (r.grey || WasAsked(r.key)) ? ColAsked : (!SingleClickAsk && RowId(r) == selectedRow && r.kind < 2) ? ColSelected : ColNormal;   // v0.23.19 (user): no yellow for the last clicked row   // v0.23.11 (user): asked = grey even if it was the last one pressed
                 r.label.ShadowPosition = hover ? Vector2.zero : new Vector2(1, 1);
                 if (r.sideLabel != null) { r.sideLabel.TextColor = hover ? InkOnParchment : ColAsked; r.sideLabel.ShadowPosition = r.label.ShadowPosition; }
+                if (QuickOnLeft && r.kind == 6 && QuickTimed)   // v0.95.5: left display of a timed offer fades too
+                {
+                    float qa = hover ? 1f : QuickAlpha;   // v0.97.9: the hovered row stays solid
+                    Color lc = r.label.TextColor; lc.a = qa; r.label.TextColor = lc;
+                    r.label.ShadowColor = new Color(0, 0, 0, qa);
+                    if (r.sideLabel != null) { Color sc = r.sideLabel.TextColor; sc.a = qa; r.sideLabel.TextColor = sc; }
+                    if (hover) { Color pc = Parchment; pc.a *= qa; r.button.BackgroundColor = pc; }
+                }
             }
             // v0.85.11 (user 06:13): the hovered row's meta line. v0.86.2 (user 06:28): ONE line, replaced in place as the
             // hover moves, kept while the step with such rows is shown, gone when the step is left.
@@ -4135,6 +4784,7 @@ namespace ConversationMode
             ConversationModeMain.ChoiceMade();   // v0.86.3: a new choice = no longer "directly after" a denial
             if (row.kind == 4 || row.kind == 6 || row.kind == 7)
             {
+                if (row.kind == 6 && QuickOnLeft && QuickTimed && row.act != null) ConversationModeMain.QuickPicked(QuickFraction);   // v0.95.5 left display
                 if (row.act != null) row.act();
                 lastTopicList = null;
                 return;
@@ -4374,19 +5024,36 @@ namespace ConversationMode
                 lastSubtitle = text;
                 lastSubtitleIndex = lastNpcIndex;
                 SplitActions(text, out speechText, out actionText);
+                // v0.93.0 one sentence per message: the whole line sets the style and face, the subtitle shows sentence 1
+                sentences.Clear(); sentIdx = 0; sentTypedAt = -1f; sentShownAt = Time.unscaledTime; sentKeepMenu = false;
+                if (OneSentence)
+                {
+                    try { List<string> parts = SentenceSplit.Split(speechText); if (parts.Count > 1) sentences.AddRange(parts); }
+                    catch (Exception e) { Debug.LogWarning("[ConversationMode] Sentence split: " + e.Message); }
+                }
                 // v0.83.0 tone-styled subtitles: one style per new line (Web [First:SubtitleStyle]); caps after Clean, grey whispers
                 try { SubtitleStyle.OnNewLine(Social.Current, speechText); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Subtitle style: " + e.Message); }
-                subtitle.Text = SubtitleStyle.StyleText(Txt.Clean(speechText));
+                subtitle.Text = SubtitleStyle.StyleText(Txt.Clean(sentences.Count > 1 ? sentences[0] : speechText));
                 subtitle.TextColor = SubtitleStyle.GreyText ? SubtitleStyle.Grey : ColSubtitle;
                 ApplyFont(subtitle);   // v0.83.0: the style size before typing starts (typing reads the laid-out glyphs)
                 actionLabel.Text = Txt.Clean(actionText);
-                talkingChars = text.Length;
+                talkingChars = sentences.Count > 1 ? sentences[0].Length + actionText.Length : text.Length;
                 // v0.20.0: the speech types out in this NPC's own rhythm; an *action* shows first, speech after a beat.
                 string npcKey = null;
                 try { npcKey = Social.NpcKey(TalkManager.Instance); } catch { }
+                sentNpcKey = npcKey;
                 subtitle.Begin(npcKey, actionText.Length > 0 ? 0.35f : 0.05f);
                 try { Ejector.OnLineShown(text); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Ejector: " + e.Message); }
-                if (keepMenuNext)
+                if (keepMenuNext && sentences.Count > 1)
+                {
+                    // v0.93.0: a line said over the menu talks through its sentences; the menu returns with the last one
+                    keepMenuNext = false;
+                    sentKeepMenu = true;
+                    keepMenuLine = false;
+                    if (text.Length > 0 && TalkingHidesUI)
+                        StartTalking();
+                }
+                else if (keepMenuNext)
                 {
                     // v0.32.2: said over the menu; a line still "talking" before it lets the menu back now
                     keepMenuNext = false;
@@ -4407,6 +5074,7 @@ namespace ConversationMode
                         StartTalking();
                 }
             }
+            try { TickSentences(); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Sentences: " + e.Message); sentences.Clear(); }   // v0.93.0
             subtitle.Position = new Vector2(160f - subtitle.TextWidth * 0.5f, SubtitleBottom - subtitle.TextHeight) + SubtitleStyle.ShakeOffset();   // v0.83.0 shout burst / shaky tremble
         }
 
@@ -4457,9 +5125,10 @@ namespace ConversationMode
                 solidEdges = true;
             // DynamicPortraits adds overlay panels (reactions) as children of the portrait panel.
             int n = 0;
-            foreach (BaseScreenComponent c in portrait.Components)
+            ScreenComponentCollection pcs = portrait.Components;   // v0.92.2 perf: index loop (every frame)
+            for (int pi = 0; pi < pcs.Count; pi++)
             {
-                Panel src = c as Panel;
+                Panel src = pcs[pi] as Panel;
                 if (src == null || src.BackgroundTexture == null || !src.Enabled)
                     continue;
                 if (n >= mirrorLayers.Count)
@@ -4504,6 +5173,7 @@ namespace ConversationMode
             historyCount = -1;
             historyArea = null;
             offerArea = null;
+            quickArea = null; quickHeadLabel = null; quickToneLabel = null; quickButtons.Clear(); quickBuiltVersion = -1;   // v0.95.0
             offerMeta = null;
             metaShown = null;
             offerButtons.Clear();

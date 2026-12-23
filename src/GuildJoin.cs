@@ -32,6 +32,7 @@ namespace ConversationMode
         public bool SpeechQueuePending { get { return speechQueue.Count > 0 || speechDone != null; } }
 
         bool speechDoneAtLast;   // v0.32.2: run the follow-up as the last line starts (menu shown under it)
+        Action speechEarly;      // v0.93.0: that follow-up waits for the line's last sentence
 
         public void SayLines(List<string> lines, Action done, bool doneAtLastLine = false)
         {
@@ -59,6 +60,7 @@ namespace ConversationMode
             speechDone = null;
             speechDoneAtLast = false;
             speechWaiting = false;
+            speechEarly = null;
         }
 
         void TickSpeechQueue()
@@ -68,6 +70,12 @@ namespace ConversationMode
             if (lay == null || activeWindow == null) { ClearSpeechQueue(); return; }
             if (speechWaiting)
             {
+                if (speechEarly != null && Time.frameCount >= speechLineFrame + 3 && !lay.SentencesPending)
+                {
+                    Action e = speechEarly;
+                    speechEarly = null;
+                    try { e(); } catch (Exception ex) { Debug.LogWarning("[ConversationMode] Paced speech follow-up failed: " + ex.Message); }
+                }
                 if (!SpeechLineDone(lay)) return;
                 speechWaiting = false;
             }
@@ -84,10 +92,10 @@ namespace ConversationMode
                 speechTypedAt = -1f;
                 if (early)
                 {
-                    Action e = speechDone;
+                    // v0.93.0: runs once the layout shows the last sentence of this line (at once for a one-sentence line)
+                    speechEarly = speechDone;
                     speechDone = null;
                     speechDoneAtLast = false;
-                    try { e(); } catch (Exception ex) { Debug.LogWarning("[ConversationMode] Paced speech follow-up failed: " + ex.Message); }
                 }
                 return;
             }
@@ -105,7 +113,8 @@ namespace ConversationMode
             if (Time.frameCount < speechLineFrame + 3) return false;   // the layout picks the line up first
             float now = Time.realtimeSinceStartup;
             if (now - speechLineAt > 30f) return true;
-            bool click = ConversationLayout.KeySkip();
+            bool click = ConversationLayout.KeySkip() && !lay.SentenceClickedNow;   // v0.93.0: a click that moved a sentence on
+            if (lay.SentencesPending || speechEarly != null) return false;   // v0.93.0: the line's sentences come first
             // v0.28.1: with typing off the menu stays hidden between paced lines, so time the line by its length
             if (!TypedLabel.TypingOn)
                 return click || now - speechLineAt >= Mathf.Min(6f, 1.5f + 0.05f * (speechLine != null ? speechLine.Length : 0));
@@ -125,6 +134,9 @@ namespace ConversationMode
             List<string> lines = new List<string>();
             if (string.IsNullOrEmpty(text)) return lines;
             text = Regex.Replace(text, @"\s+", " ").Trim();
+            // v0.93.0: with one sentence per message the layout splits every NPC line itself (SentenceSplit.cs), so the
+            // callers pass the whole text as one line (one history entry, no double split).
+            if (ConversationLayout.OneSentence) { if (text.Length > 0) lines.Add(text); return lines; }
             foreach (string raw in Regex.Split(text, "(?<=(?<!\\.)[.!?][\"']?)\\s+"))
             {
                 string s = raw.Trim();

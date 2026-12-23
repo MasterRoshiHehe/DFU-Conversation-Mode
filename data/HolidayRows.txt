@@ -1,0 +1,337 @@
+# Conversation Mode - festive greeting rows (player side), v0.88.0. Player Writer 2 fills them (samples to the user first).
+# Sentence path: main menu "Say" row = the lead [Row:Holiday:Lead:<Polite|Normal|Blunt>] (ends in "..."), then one row per
+# type that completes the sentence: [Row:Holiday:Greet:<Type>:<Occasion>:<Tone>] > [Row:Holiday:Greet:<Type>:<Tone>].
+# Type = Warm | Formal | Devout | Jest | Kin (Kin = the player's own people's custom). %holiday = the name without article ("a happy %holiday!" -> "a happy New Life Festival!"),
+# %theholiday = with its article ("the New Life Festival", "Heart's Day"). Khajiit player: ":Khajiit" after the tone.
+# Player Writer 2 (user go 2026-12-21 16:15): Kin:<PlayerRace> rows (Breton Redguard Nord DarkElf HighElf WoodElf Khajiit Argonian) need the
+# player-race lookup; Warm/Formal:<Occasion> rows for the solemn days so nobody wishes "a happy Day of the Dead".
+
+[Row:Holiday:Lead:Polite]
+Allow me to wish you...
+May I wish you...
+Permit me to wish you...
+
+[Row:Holiday:Lead:Polite:Khajiit]
+Allow this one to wish you...
+May this one wish you...
+Permit this one to wish you...
+
+[Row:Holiday:Lead:Normal]
+Oh, and I wish you...
+Here's wishing you...
+I just wanted to wish you...
+
+[Row:Holiday:Lead:Normal:Khajiit]
+Oh, and this one wishes you...
+Here's wishing you...
+This one just wanted to wish you...
+
+[Row:Holiday:Lead:Blunt]
+Here's wishing you...
+Right, I wish you...
+Wishing you...
+
+[Row:Holiday:Lead:Blunt:Khajiit]
+Here's wishing you...
+Right, this one wishes you...
+Wishing you...
+
+[Row:Holiday:Greet:Warm:Polite]
+a most joyful %holiday!
+a truly happy %holiday!
+a %holiday full of good cheer!
+
+[Row:Holiday:Greet:Warm:Normal]
+a happy %holiday!
+a great %holiday!
+a %holiday full of good cheer!
+
+[Row:Holiday:Greet:Warm:Blunt]
+a good %holiday.
+a happy %holiday, and plenty to drink.
+a decent %holiday, for once.
+
+[Row:Holiday:Greet:Formal:Polite]
+every good fortune this %holiday.
+health and prosperity this %holiday.
+the very best on this %holiday.
+
+[Row:Holiday:Greet:Formal:Normal]
+all the best this %holiday.
+a good %holiday, and good fortune with it.
+the compliments of the day.
+
+[Row:Holiday:Greet:Formal:Blunt]
+the usual %holiday wishes.
+all the best for %theholiday, and so on.
+whatever people wish each other on %theholiday.
+
+[Row:Holiday:Greet:Devout:Polite]
+the blessings of the Divines this %holiday.
+the gods' grace on this %holiday.
+the Divines' favour, on this %holiday of all days.
+
+[Row:Holiday:Greet:Devout:Normal]
+the gods' blessings this %holiday.
+the Divines' blessing this %holiday.
+the gods' favour today, of all days.
+
+[Row:Holiday:Greet:Devout:Blunt]
+the gods' favour this %holiday, for what it's worth.
+whatever blessings the gods hand out this %holiday.
+the gods' blessing, if they're listening.
+
+[Row:Holiday:Greet:Jest:Polite]
+a %holiday merrier than your last, if such a thing is possible.
+a %holiday with all of the wine and none of the regret.
+a %holiday that lives up to its reputation, for once.
+
+[Row:Holiday:Greet:Jest:Normal]
+a %holiday you'll actually remember!
+a %holiday with more cake than sense!
+a %holiday where nobody asks you for anything!
+
+[Row:Holiday:Greet:Jest:Blunt]
+a %holiday hangover worth bragging about!
+a %holiday drunk enough to forget it.
+a %holiday that ends before you start to hate it.
+
+[Row:Holiday:Greet:Kin:Polite]
+a %holiday the way my people wish it.
+a %holiday in the custom of my homeland.
+
+[Row:Holiday:Greet:Kin:Polite:Khajiit]
+a %holiday the way Khajiit wish it.
+a %holiday in the custom of Elsweyr.
+
+[Row:Holiday:Greet:Kin:Normal]
+a %holiday the way my people say it.
+a %holiday, as we wish it back home.
+
+[Row:Holiday:Greet:Kin:Normal:Khajiit]
+a %holiday the way Khajiit say it.
+a %holiday, as it is wished in Elsweyr.
+
+[Row:Holiday:Greet:Kin:Blunt]
+a %holiday, my people's way.
+a %holiday, as they say back home.
+
+[Row:Holiday:Greet:Kin:Blunt:Khajiit]
+a %holiday, the Khajiit way.
+a %holiday, as they say in Elsweyr.
+
+[Row:Holiday:Greet:Kin:Breton:Polite]
+a %holiday as merry as a High Rock feast.
+a %holiday blessed with good wine and better company.
+
+[Row:Holiday:Greet:Kin:Breton:Normal]
+a %holiday as merry as a High Rock feast.
+a %holiday with a full cup and a fuller table.
+
+[Row:Holiday:Greet:Kin:Breton:Blunt]
+a %holiday with a full cup, the Breton way.
+a %holiday as loud as a Breton feast.
+
+[Row:Holiday:Greet:Kin:Redguard:Polite]
+a %holiday as bright as the Alik'r sun.
+a %holiday the ancestors of Yokuda would be proud of.
+
+[Row:Holiday:Greet:Kin:Redguard:Normal]
+a %holiday as bright as the Alik'r sun.
+a %holiday as keen as a good blade.
+
+[Row:Holiday:Greet:Kin:Redguard:Blunt]
+a %holiday as hot as the Alik'r.
+a %holiday worth a sword-dance.
+
+[Row:Holiday:Greet:Kin:Nord:Polite]
+a %holiday of full horns and warm hearths.
+a %holiday as warm as a hearth in a Skyrim winter.
+
+[Row:Holiday:Greet:Kin:Nord:Normal]
+a %holiday of full horns and warm hearths.
+a %holiday with mead enough for the whole hall.
+
+[Row:Holiday:Greet:Kin:Nord:Blunt]
+a %holiday with plenty of mead.
+a %holiday worth drinking to, the Nord way.
+
+[Row:Holiday:Greet:Kin:DarkElf:Polite]
+the watch of your ancestors this %holiday.
+a %holiday under your ancestors' kind regard.
+
+[Row:Holiday:Greet:Kin:DarkElf:Normal]
+a %holiday your ancestors would be glad of.
+the ancestors' good watch this %holiday.
+
+[Row:Holiday:Greet:Kin:DarkElf:Blunt]
+a %holiday the ancestors won't grumble about.
+the ancestors' watch this %holiday.
+
+[Row:Holiday:Greet:Kin:HighElf:Polite]
+a %holiday worthy of the old blood.
+a %holiday as graceful as a Summerset dawn.
+
+[Row:Holiday:Greet:Kin:HighElf:Normal]
+a %holiday worthy of the old blood.
+a %holiday as fair as Summerset.
+
+[Row:Holiday:Greet:Kin:HighElf:Blunt]
+a %holiday fit for the old blood.
+a %holiday done properly, the Altmer way.
+
+[Row:Holiday:Greet:Kin:WoodElf:Polite]
+a %holiday as green as the Valenwood.
+a %holiday rich in song and the forest's plenty.
+
+[Row:Holiday:Greet:Kin:WoodElf:Normal]
+a %holiday as green as the Valenwood.
+a %holiday with a full belly, the Bosmer way.
+
+[Row:Holiday:Greet:Kin:WoodElf:Blunt]
+a %holiday with a full belly.
+a %holiday as wild as the Valenwood.
+
+[Row:Holiday:Greet:Kin:Khajiit:Polite]
+the bright favour of both moons this %holiday.
+a %holiday under kind moons.
+
+[Row:Holiday:Greet:Kin:Khajiit:Normal]
+a %holiday under bright moons.
+the moons' favour this %holiday.
+
+[Row:Holiday:Greet:Kin:Khajiit:Blunt]
+a %holiday under good moons.
+the moons' luck this %holiday.
+
+[Row:Holiday:Greet:Kin:Argonian:Polite]
+the Hist's shelter this %holiday.
+a %holiday as warm as the waters of the Black Marsh.
+
+[Row:Holiday:Greet:Kin:Argonian:Normal]
+the Hist's shelter this %holiday.
+a %holiday as warm as marsh water.
+
+[Row:Holiday:Greet:Kin:Argonian:Blunt]
+a warm %holiday, marsh-style.
+the Hist's luck this %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfTheDead:Polite]
+a peaceful %holiday, and peace to those you remember.
+comfort and quiet on this %holiday.
+
+[Row:Holiday:Greet:Formal:DayOfTheDead:Polite]
+a solemn and respectful %holiday.
+every comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfTheDead:Normal]
+a peaceful %holiday.
+a quiet %holiday, and good memories of those gone.
+
+[Row:Holiday:Greet:Formal:DayOfTheDead:Normal]
+a respectful %holiday.
+some comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfTheDead:Blunt]
+a quiet %holiday.
+peace for your dead, this %holiday.
+
+[Row:Holiday:Greet:Formal:DayOfTheDead:Blunt]
+the proper %holiday respects.
+a respectful %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfShame:Polite]
+a safe %holiday behind well-barred doors.
+a quiet and safe %holiday.
+
+[Row:Holiday:Greet:Formal:DayOfShame:Polite]
+a solemn and respectful %holiday.
+every comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfShame:Normal]
+a safe %holiday, and a stout door to keep it.
+a safe %holiday.
+
+[Row:Holiday:Greet:Formal:DayOfShame:Normal]
+a respectful %holiday.
+some comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfShame:Blunt]
+a safe %holiday, and a locked door.
+a %holiday spent safely indoors.
+
+[Row:Holiday:Greet:Formal:DayOfShame:Blunt]
+the proper %holiday respects.
+a respectful %holiday.
+
+[Row:Holiday:Greet:Warm:BrokenDiamonds:Polite]
+a quiet and respectful %holiday.
+a %holiday of quiet remembrance.
+
+[Row:Holiday:Greet:Formal:BrokenDiamonds:Polite]
+a solemn and respectful %holiday.
+every comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:BrokenDiamonds:Normal]
+a quiet %holiday.
+a respectful %holiday.
+
+[Row:Holiday:Greet:Formal:BrokenDiamonds:Normal]
+a respectful %holiday.
+some comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:BrokenDiamonds:Blunt]
+a quiet %holiday, for what it's worth.
+a quiet %holiday.
+
+[Row:Holiday:Greet:Formal:BrokenDiamonds:Blunt]
+the proper %holiday respects.
+a respectful %holiday.
+
+[Row:Holiday:Greet:Warm:DivadEtept:Polite]
+a %holiday that honours the old hero well.
+a quiet and respectful %holiday.
+
+[Row:Holiday:Greet:Formal:DivadEtept:Polite]
+a solemn and respectful %holiday.
+every comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DivadEtept:Normal]
+a respectful %holiday.
+a %holiday that does the old hero proud.
+
+[Row:Holiday:Greet:Formal:DivadEtept:Normal]
+a respectful %holiday.
+some comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DivadEtept:Blunt]
+a quiet %holiday.
+a %holiday that does the old hero proud.
+
+[Row:Holiday:Greet:Formal:DivadEtept:Blunt]
+the proper %holiday respects.
+a respectful %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfWaiting:Polite]
+a safe %holiday, far from any dragon.
+a safe and quiet %holiday.
+
+[Row:Holiday:Greet:Formal:DayOfWaiting:Polite]
+a solemn and respectful %holiday.
+every comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfWaiting:Normal]
+a safe %holiday, and clear skies.
+a safe %holiday.
+
+[Row:Holiday:Greet:Formal:DayOfWaiting:Normal]
+a respectful %holiday.
+some comfort on this %holiday.
+
+[Row:Holiday:Greet:Warm:DayOfWaiting:Blunt]
+a %holiday without dragons.
+a safe %holiday, indoors.
+
+[Row:Holiday:Greet:Formal:DayOfWaiting:Blunt]
+the proper %holiday respects.
+a respectful %holiday.

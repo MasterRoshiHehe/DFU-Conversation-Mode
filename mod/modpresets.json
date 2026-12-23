@@ -76,11 +76,13 @@
                 "Font": "4",
                 "FontSize": "0.8",
                 "TypedSpeech": "True",
+                "OneSentencePerMessage": "True",
                 "TypingSpeed": "1",
                 "LipSync": "True",
                 "Voice": "2",
                 "NyaVoices": "False",
                 "VoiceVolume": "0.6",
+                "SoundStyle": "0",
                 "SubtitleStyles": "True",
                 "SubtitleCaps": "True",
                 "SubtitleSize": "True",
@@ -90,7 +92,9 @@
                 "SubtitleWhisperLean": "True"
             },
             "Mood": {
-                "DialogueMood": "True"
+                "DialogueMood": "True",
+                "FaceSystem": "True",
+                "LowerPose": "True"
             },
             "Immersive": {
                 "ImmersiveMode": "True",
@@ -105,9 +109,11 @@
                 "DemandChoice": "True",
                 "Recognition": "True",
                 "DayMood": "True",
+                "Holidays": "True",
                 "CreatureVoices": "True",
                 "PeekRequest": "True",
                 "TrainingInTalk": "True",
+                "CureInTalk": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
                 "EventStream": "True",
@@ -126,6 +132,11 @@
                 "FactionFeelings": "True",
                 "GuildEnvy": "True",
                 "SecondChances": "True",
+                "ThreatFists": "True",
+                "QuickReplies": "True",
+                "QuickReplyTime": "1.0",
+                "HandSize": "1.2",
+                "MinigameBanter": "True",
                 "ServiceComments": "True",
                 "InteractMode": "True",
                 "AgeTag": "True",
@@ -141,7 +152,10 @@
                 "TempleBehaviour": "0",
                 "PortraitLook": "True",
                 "LookZoomSwitch": "True",
-                "PersonalSpace": "True"
+                "PersonalSpace": "True",
+                "Touch": "True",
+                "DoubleDown": true,
+                "TouchInvites": true
             },
             "Hotkeys": {
                 "Enabled": "True",
@@ -234,11 +248,13 @@
                 "Font": "0",
                 "FontSize": "1",
                 "TypedSpeech": "True",
+                "OneSentencePerMessage": "True",
                 "TypingSpeed": "1",
                 "LipSync": "True",
                 "Voice": "2",
                 "NyaVoices": "False",
                 "VoiceVolume": "0.6",
+                "SoundStyle": "0",
                 "SubtitleStyles": "True",
                 "SubtitleCaps": "True",
                 "SubtitleSize": "True",
@@ -248,7 +264,9 @@
                 "SubtitleWhisperLean": "True"
             },
             "Mood": {
-                "DialogueMood": "True"
+                "DialogueMood": "True",
+                "FaceSystem": "True",
+                "LowerPose": "True"
             },
             "Immersive": {
                 "ImmersiveMode": "True",
@@ -263,9 +281,11 @@
                 "DemandChoice": "True",
                 "Recognition": "True",
                 "DayMood": "True",
+                "Holidays": "True",
                 "CreatureVoices": "True",
                 "PeekRequest": "True",
                 "TrainingInTalk": "True",
+                "CureInTalk": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
                 "EventStream": "True",
@@ -284,6 +304,11 @@
                 "FactionFeelings": "True",
                 "GuildEnvy": "True",
                 "SecondChances": "True",
+                "ThreatFists": "True",
+                "QuickReplies": "True",
+                "QuickReplyTime": "1.0",
+                "HandSize": "1.2",
+                "MinigameBanter": "True",
                 "ServiceComments": "True",
                 "InteractMode": "True",
                 "AgeTag": "True",
@@ -299,7 +324,10 @@
                 "TempleBehaviour": "0",
                 "PortraitLook": "True",
                 "LookZoomSwitch": "True",
-                "PersonalSpace": "True"
+                "PersonalSpace": "True",
+                "Touch": "True",
+                "DoubleDown": true,
+                "TouchInvites": true
             },
             "Hotkeys": {
                 "Enabled": "True",
@@ -392,11 +420,13 @@
                 "Font": "0",
                 "FontSize": "1",
                 "TypedSpeech": "True",
+                "OneSentencePerMessage": "True",
                 "TypingSpeed": "1",
                 "LipSync": "False",
                 "Voice": "2",
                 "NyaVoices": "False",
                 "VoiceVolume": "0.6",
+                "SoundStyle": "0",
                 "SubtitleStyles": "True",
                 "SubtitleCaps": "True",
                 "SubtitleSize": "True",
@@ -406,7 +436,9 @@
                 "SubtitleWhisperLean": "True"
             },
             "Mood": {
-                "DialogueMood": "False"
+                "DialogueMood": "False",
+                "FaceSystem": "True",
+                "LowerPose": "True"
             },
             "Immersive": {
                 "ImmersiveMode": "False",
@@ -421,9 +453,11 @@
                 "DemandChoice": "True",
                 "Recognition": "True",
                 "DayMood": "True",
+                "Holidays": "True",
                 "CreatureVoices": "True",
                 "PeekRequest": "True",
                 "TrainingInTalk": "True",
+                "CureInTalk": "True",
                 "KhajiitSpeech": "True",
                 "TownGossip": "True",
                 "EventStream": "True",
@@ -442,6 +476,11 @@
                 "FactionFeelings": "False",
                 "GuildEnvy": "False",
                 "SecondChances": "False",
+                "ThreatFists": "True",
+                "QuickReplies": "True",
+                "QuickReplyTime": "1.0",
+                "HandSize": "1.2",
+                "MinigameBanter": "True",
                 "ServiceComments": "True",
                 "InteractMode": "True",
                 "AgeTag": "True",
@@ -457,7 +496,10 @@
                 "TempleBehaviour": "0",
                 "PortraitLook": "True",
                 "LookZoomSwitch": "True",
-                "PersonalSpace": "True"
+                "PersonalSpace": "True",
+                "Touch": "True",
+                "DoubleDown": true,
+                "TouchInvites": true
             },
             "Hotkeys": {
                 "Enabled": "True",

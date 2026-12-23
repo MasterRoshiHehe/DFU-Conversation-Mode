@@ -5,7 +5,7 @@
 //     conditions LinePart:<any colon part of the section> and LineKey:<section prefix>;
 //   - an optional writer tag "{Shout}" at the start of a line in any line file (stripped by the loader, never shown;
 //     writers don't have to add any), condition WriterTag:<T>;
-//   - the face mood set for this line (DpMood.Mood: Ang / Hap / none), condition Face:<Ang|Hap|None>;
+//   - the face mood set for this line (Face.Request / DpMood: Ang / Hap / none), condition Face:<Ang|Hap|None>;
 //   - Exclaim (the line ends in "!") and every ordinary web condition (DayMood, archetype, Children, tone...).
 // What a style does is Web rows too (Choice = the style): [Sum:SubtitleScale], [First:SubtitleCaps] (Yes/No),
 // [Sum:SubtitleShake] (pixels) + [Sum:SubtitleShakeTime] (seconds, 0 = the whole line), [First:SubtitleGrey] (Yes/No),
@@ -121,6 +121,7 @@ namespace ConversationMode
             picks.Clear();
             faceNow = null;
             Apply(c, section, TagFor(shown), face, (shown ?? "").TrimEnd().EndsWith("!"));
+            try { global::ConversationMode.Face.OnLine(c, shown); } catch { }   // v0.87.1 face engine step 2: the face follows the line's mood key
         }
 
         // Works the style out (also used by the self-test). Plain values when styles are off.

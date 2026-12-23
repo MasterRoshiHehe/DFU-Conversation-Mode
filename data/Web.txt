@@ -44,7 +44,36 @@ Any = NpcFaction:514, NpcTag:Child
 
 # The Red Lantern (1300, from Weeberfall) and the Prostitutes (512) always share lines and rules (user rule).
 [Group:Lewd]
-Any = NpcFaction:1300, NpcFaction:512
+# v0.99.14 (the bard fix): a replacer whose sidecar Look Role is Courtesan counts as Red Lantern for lines and rules
+# (Social.ApplyRole never gives a child a Role).
+Any = NpcFaction:1300, NpcFaction:512, NpcRole:Courtesan
+
+# v0.99.27 (user 12-23 06:45 local): the sidecar Look Role "Prisoner" (editor 0.7.44). Where the prisoner is held, for the
+# line variants "<kind>:Role:Prisoner:<Castle|Prison|Stronghold|Lair|Crypt|Cave|Ruin|Lantern|Town|Outside>" (then "Role:Prisoner").
+# Place:<building type> = inside a building; DungeonType:<name> = inside a dungeon (Castle = a royal castle block).
+[Group:HeldCastle]
+Any = DungeonType:Castle, Place:Palace
+[Group:HeldPrison]
+Any = DungeonType:Prison
+[Group:HeldStronghold]
+Any = DungeonType:HumanStronghold, DungeonType:OrcStronghold, DungeonType:BarbarianStronghold, DungeonType:GiantStronghold
+[Group:HeldLair]
+Any = DungeonType:VampireHaunt, DungeonType:Coven, DungeonType:Laboratory, DungeonType:SpiderNest, DungeonType:ScorpionNest, DungeonType:HarpyNest, DungeonType:DragonsDen
+[Group:HeldCrypt]
+Any = DungeonType:Crypt, DungeonType:Cemetery, DungeonType:DesecratedTemple
+[Group:HeldCave]
+Any = DungeonType:NaturalCave, DungeonType:Mine, DungeonType:VolcanicCaves
+[Group:HeldRuin]
+Any = DungeonType:RuinedCastle
+# v0.99.29 (user 12-23 07:13 local: "there are also prisoners in the red lantern"): inside a Red Lantern hall or a
+# Prostitutes' house (the building's own faction). Checked before Town, so Town is the fallback.
+[Group:HeldLantern]
+Any = BuildingFaction:1300, BuildingFaction:512
+# inside any other building (a cellar, a guard house, a manor)
+[Group:HeldTown]
+All = !Place:Outside, !Place:Dungeon, !Place:Palace
+[Group:HeldOutside]
+Any = Place:Outside
 
 # Lewd houses and Dibella's faithful: a look is praise, not an insult.
 [Group:LooksWelcome]
@@ -286,8 +315,9 @@ MemberGroup:KnightlyOrder = Rank: 50 + BestRank*5
 Level >= 15 = Fame: 60 + Level
 
 # How frightening the player is. Choice = the threat kind above. The NPC's courage ([Sum:Courage]) is subtracted.
+# v0.86.9 (user go 2026-12-21, research/intimidation-balance-eval.md): the Level term has a ceiling (was (Level - 5)/40, no cap).
 [Sum:IntimidatePower]
-True = (STR - 50)/150 + (Level - 5)/40 + (Streetwise - 30)/200 + 0.3*Fear
+True = (STR - 50)/150 + clamp((Level - 5)/50, -0.1, 0.3) + (Streetwise - 30)/200 + 0.3*Fear
 
 # How angry a failed threat makes the NPC. Choice = Fail | Brave (it stood up to you).
 [Sum:ThreatAnger]
@@ -345,6 +375,8 @@ Age:Young = -0.03
 [First:JobNoun]
 NpcOwnFaction:515 = dancer
 Is:Lewd = courtesan
+NpcRole:Entertainer = entertainer
+NpcRole:Prisoner = prisoner
 Is:Children = child
 NpcType:Temple & NpcGender:Female = priestess
 NpcType:Temple = priest
@@ -362,6 +394,9 @@ Default = worker
 
 # The short role shown once you know what the NPC does.
 [First:RoleShort]
+NpcRole:Courtesan = Courtesan
+NpcRole:Entertainer = Entertainer
+NpcRole:Prisoner = Prisoner
 NpcType:Temple = Temple
 NpcType:KnightlyGuard = Guard
 NpcGuild:MagesGuild = Mage
@@ -438,6 +473,9 @@ Choice:Secret & NpcUnderworld >= 1 = x2
 [List:LineVariants]
 True = Unique!
 True = Royal!
+# v0.91.0 (NPC Writer 2, cure in talk): a temple NPC's "<kind>:Member" / "<kind>:Outsider" lines (player in this temple or not).
+# An always-step: it wins outright when its section has [Sum:AlwaysMinLines] lines; no temple = no keys.
+True = TempleMember!
 True = Deity!
 True = Temple!
 True = GuildGroup!
@@ -468,6 +506,43 @@ True = TagsLewd
 # Rep:<Low|Neutral|High>), shuffled. Never for children.
 True = TagsWeb
 True = Tags
+# v0.99.18 (user 12-23 04:03, writer handoff): the editor-scanned body size tags (NpcTags "Breasts:<Size>", "Butt:<Size>")
+# and the sidecar Look Role as line variants, adults only: "<kind>:Size:Breasts:<Small|Medium|Large|Huge>",
+# "<kind>:Size:Butt:Big" (Butt:Normal = the plain lines), "<kind>:Role:<Courtesan|Entertainer>".
+NpcTag:Breasts:Small & !Is:Children = Size:Breasts:Small
+NpcTag:Breasts:Medium & !Is:Children = Size:Breasts:Medium
+NpcTag:Breasts:Large & !Is:Children = Size:Breasts:Large
+NpcTag:Breasts:Huge & !Is:Children = Size:Breasts:Huge
+NpcTag:Butt:Big & !Is:Children = Size:Butt:Big
+NpcRole:Courtesan & !Is:Children = Role:Courtesan
+NpcRole:Entertainer & !Is:Children = Role:Entertainer
+# v0.99.27 (user 12-23): Role Prisoner, the place first (where they are held), then the plain Role variant
+NpcRole:Prisoner & Is:HeldCastle & !Is:Children = Role:Prisoner:Castle
+NpcRole:Prisoner & Is:HeldPrison & !Is:Children = Role:Prisoner:Prison
+NpcRole:Prisoner & Is:HeldStronghold & !Is:Children = Role:Prisoner:Stronghold
+NpcRole:Prisoner & Is:HeldLair & !Is:Children = Role:Prisoner:Lair
+NpcRole:Prisoner & Is:HeldCrypt & !Is:Children = Role:Prisoner:Crypt
+NpcRole:Prisoner & Is:HeldCave & !Is:Children = Role:Prisoner:Cave
+NpcRole:Prisoner & Is:HeldRuin & !Is:Children = Role:Prisoner:Ruin
+NpcRole:Prisoner & Is:HeldLantern & !Is:Children = Role:Prisoner:Lantern
+NpcRole:Prisoner & Is:HeldTown & !Is:Children = Role:Prisoner:Town
+NpcRole:Prisoner & Is:HeldOutside & !Is:Children = Role:Prisoner:Outside
+NpcRole:Prisoner & !Is:Children = Role:Prisoner
+# v0.99.29 (user 12-23 07:36-07:39 local, editor 0.7.46): the sidecar Activity (what the NPC is doing in its sprite) as line
+# variants "<kind>:Activity:<word>"; the partnered acts first with the partner, "<kind>:Activity:<word>:<Male|Female>"
+# (SecondPerson). BentOver and the four lewd acts never for children (also a code guard: Activity / SecondPerson words).
+Activity:Dancing = Activity:Dancing
+Activity:BentOver & !Is:Children = Activity:BentOver
+Activity:PleasuringSelf & !Is:Children = Activity:PleasuringSelf
+Activity:PleasureOral & SecondPerson:Male & !Is:Children = Activity:PleasureOral:Male
+Activity:PleasureOral & SecondPerson:Female & !Is:Children = Activity:PleasureOral:Female
+Activity:PleasureOral & !Is:Children = Activity:PleasureOral
+Activity:PleasureHands & SecondPerson:Male & !Is:Children = Activity:PleasureHands:Male
+Activity:PleasureHands & SecondPerson:Female & !Is:Children = Activity:PleasureHands:Female
+Activity:PleasureHands & !Is:Children = Activity:PleasureHands
+Activity:Intercourse & SecondPerson:Male & !Is:Children = Activity:Intercourse:Male
+Activity:Intercourse & SecondPerson:Female & !Is:Children = Activity:Intercourse:Female
+Activity:Intercourse & !Is:Children = Activity:Intercourse
 True = Flavour
 True = Social
 True = Race
@@ -478,6 +553,10 @@ True = Tired
 True = PlayerRace
 True = Player
 True = PlayerClass
+# v0.99.33 (NPC Writer 2: Standing / Sitting may be ticked on many NPCs and their lines are light): last, so they never
+# crowd out the race, gender and player variants
+Activity:Standing = Activity:Standing
+Activity:Sitting = Activity:Sitting
 
 # ================= v0.79.0: daily / time-of-day mood (user go 2026-12-20 21:12) =================
 # A hidden offset per NPC per day, never shown, never stored in opinion, nothing saved (DayMood.cs). Own numbers:
@@ -515,6 +594,15 @@ NpcPrimary:Lover & TimeOfDay:Evening = +2
 NpcPrimary:Ruler & TimeOfDay:Day = -2
 NpcPrimary:Creator & TimeOfDay:Day = -1
 NpcPrimary:Everyman & TimeOfDay:Evening = +1
+# v0.88.0 holidays: celebrants are up on the day, scorners a little sour, solemn days weigh on everyone (jesters least);
+# the day after a revel is a sore head. HolidayKeen/HolidayWhen = this NPC's main occasion (Holidays.cs).
+Is:SolemnToday = -3
+Is:SolemnToday & NpcPrimary:Jester = +2
+!Is:SolemnToday & HolidayKeen:Devoted & HolidayWhen:Day = +3
+!Is:SolemnToday & HolidayKeen:Celebrates & HolidayWhen:Day = +2
+HolidayKeen:Scorns & HolidayWhen:Day = -1
+HolidayKeen:Celebrates & HolidayWhen:After = -1
+HolidayKeen:Devoted & HolidayWhen:Eve = +1
 Min = -10
 Max = 10
 
@@ -601,7 +689,8 @@ Any = MemberGroup:ThievesGuild, MemberGroup:DarkBrotherHood
 # What each threat adds to the player's power (on top of [Sum:IntimidatePower]), and how this NPC takes it.
 # Choice = the threat. The NPC's courage is subtracted afterwards.
 [Sum:ThreatMeansPower]
-Choice:Strength = (STR - 50)/100
+# v0.86.9 (balance report): Strength already counts in [Sum:IntimidatePower]; here only what is well above average (was (STR - 50)/100).
+Choice:Strength = (STR - 60)/120
 Choice:Strength & Is:FighterNpc = -0.05
 Choice:Blade = (BestWeapon - 50)/100
 Choice:Blade & Is:FighterNpc = -0.10
@@ -796,6 +885,164 @@ Choice:CallOutFailed = +0.1
 Choice:Brave = +1
 !Choice:Brave = 0.25 + 0.08*Severity
 
+# v0.86.9 (balance report): a failed Second chances threat (Choice = Fail | Brave) with a guard in earshot, or in a town that
+# has heard of three or more threats lately, calls the guards (the NPC shouts for them; arrest as for a crime). Guards | None.
+[First:ThreatFailGuards]
+GuardNear >= 1 = Guards
+TownThreats >= 3 = Guards
+Default = None
+
+# ---------------- v0.94.0 Threats open the fists (user go 12-22 16:35, research/threat-fists-spec.md) ----------------
+# A physical threat raises the fists after the NPC's answer. Own numbers in every table below: ThreatSuccess / ThreatFail /
+# ThreatBrave (1 = that was the threat's result), ThreatTries (this punch's number in the session), Power, Hit (the punch),
+# Courage (the NPC), Witnesses. Choice = the punch strength: Weak | Solid | Hard | Miss.
+# Punches after a failed / stood-up threat that are checked for giving in (one threat = one fist session).
+[Sum:ThreatPunchTries]
+Base = 2
+
+# The chance the NPC gives in under the fists (then the threat's win plays out, with a bigger opinion loss). Brave NPCs
+# shrug off a weak punch (and laugh: [First:PunchReaction]); a hard one may still break them.
+[Sum:ThreatGiveIn]
+ThreatFail >= 1 & Choice:Weak = +0.12
+ThreatFail >= 1 & Choice:Solid = +0.3
+ThreatFail >= 1 & Choice:Hard = +0.45
+ThreatBrave >= 1 & Choice:Hard = +0.12
+ThreatBrave >= 1 & Choice:Solid = +0.04
+# who breaks easily: the timid, gentle souls and scholars; who doesn't: rulers, heroes, the tough and guards
+Courage < 0.35 = +0.12
+Courage > 0.7 = -0.12
+NpcArch:Innocent = +0.1
+NpcArch:Caregiver = +0.1
+NpcArch:Sage = +0.08
+NpcArch:Ruler = -0.12
+NpcArch:Hero = -0.15
+Is:Tough = -0.15
+Is:GuardLike = -0.25
+# a crowd makes giving in harder (face to save, help at hand)
+Witnesses >= 2 = -0.1
+Witnesses >= 4 = -0.1
+# tone (blunt words land on the timid, stiffen the proud)
+Tone:Blunt & Courage < 0.5 = +0.06
+Tone:Blunt & NpcArch:Ruler = -0.06
+Tone:Blunt & NpcArch:Hero = -0.06
+# each punch after the first is less likely to change their mind
+ThreatTries >= 2 = x0.75
+# never from a miss, never when a brave NPC took a weak punch, never children (last: "set" replaces what the rows added)
+Choice:Miss = set 0
+ThreatBrave >= 1 & Choice:Weak = set 0
+Is:Children = set 0
+Min = 0
+Max = 0.85
+
+# Punched after giving in to the threat = betrayal: the win is lost. Guards | HitBack | ThrowOut | Flee.
+[First:ThreatBetrayal]
+Witnesses >= 3 & !Is:Tough = Guards
+GuardNear >= 1 = Guards
+Is:GuardLike = Guards
+Is:Tough = HitBack
+NpcArch:Hero = HitBack
+NpcArch:Outlaw = HitBack
+Courage < 0.35 = Flee
+NpcArch:Innocent = Flee
+Services >= 1 = ThrowOut
+NpcRoyal = Guards
+Default = HitBack
+
+# v0.95.9 (user 12-22 18:00): seconds from the switch to fist mode (after a physical threat) to the NPC's answer; the hand
+# takes 0.3 s to come up, so keep it above that.
+[Sum:ThreatFistLineDelay]
+Base = 0.6
+Min = 0.3
+Max = 3
+
+# v0.95.8 (user 12-22 17:47): seconds after a physical threat's fists come up in which only the player can put them away.
+[Sum:ThreatFistGrace]
+Base = 2.5
+Min = 0
+Max = 10
+
+# Seconds after a plain threat's answer in which raising the fists by hand turns it into a physical threat (re-rolled as Strength).
+[Sum:ThreatEscalateWindow]
+Base = 15
+
+# ---------------- v0.95.0 Dynamic responses (timed replies), user go 12-22 16:59 (research/quick-replies-spec.md) ----------------
+# A timed offer = the Second chances rows in the right panel. Choice = the moment kind (Deflect Refused Bust Hit Penalty Silent
+# Dismiss). Future banter moments get their own Choice words and lower priority.
+# Priority: a higher one replaces the showing offer; an equal or lower one is dropped while one shows.
+[Sum:QuickPriority]
+Base = 10
+Choice:Hit = +2
+Choice:Penalty = +2
+Choice:Bust = +1
+Choice:Dismiss = +1
+
+# THINKING seconds for the leads (v0.97.9: + reading time, [Sum:QuickReadPerWord]; then x the setting Immersive > QuickReplyTime). Tense moments are shorter; a quick tongue
+# (Personality, Intelligence, Streetwise) gets longer.
+[Sum:QuickWindow]
+Base = 3
+Choice:Banter = -1
+Choice:DoubleDown = -0.5
+Choice:TouchInvite = +1
+Choice:Hit = -1
+Choice:Bust = -0.5
+Choice:Dismiss = -1
+Choice:Penalty = +0.5
+True = clamp((PER - 50)/60, -0.5, 1)
+True = clamp((INT - 50)/80, -0.3, 0.6)
+True = clamp((Streetwise - 30)/80, 0, 0.75)
+DayMood:Hurried = -1
+DayMood:Grumpy = -0.5
+DayMood:Tired = +0.5
+NpcArch:Sage = +0.5
+NpcArch:Caregiver = +0.5
+NpcArch:Ruler = -0.5
+Is:Children = +1
+Min = 1.5
+Max = 6
+
+# Seconds a step stays (a fresh window once a lead opens it; no Back row). Choice = the step (Demand Retry Apology Bribe
+# BribeCounter Intimidate Smooth); the leads' own fallback (Choice = the moment kind) when a step reads it with no name.
+[Sum:QuickStepWindow]
+Base = 2.5
+Choice:Bribe = +0.5
+Choice:BribeCounter = +0.5
+Choice:Demand = +0.5
+Choice:Hit = -0.5
+True = clamp((INT - 50)/100, -0.3, 0.5)
+DayMood:Hurried = -0.5
+Min = 1.5
+Max = 5
+
+# v0.97.9 (user go 12-22 21:53): READING TIME on top of the thinking time above. Seconds per word on screen (the
+# sentence-so-far header + every row, current tone); about 200 words a minute. Steps are never under 4 s in all.
+[Sum:QuickReadPerWord]
+Base = 0.3
+True = clamp((50 - INT)/1000, -0.05, 0.05)
+Is:Children = +0.05
+Min = 0.15
+Max = 0.5
+
+# The longest a timed offer stays (thinking + reading), before the QuickReplyTime setting scales it.
+[Sum:QuickWindowMax]
+Base = 14
+Min = 8
+Max = 20
+
+# What silence means when the leads run out. Skip = nothing (the moment passes, as moving on does today). Any other word = a
+# spoken line [Quick:Silence:<Word>:<Kind>(:<Mood>)] and face Quick:Silence:<Word>. A Dismiss always ends in the walk-out.
+[First:QuickSilence]
+Default = Skip
+
+# Quick wit: added to an act's odds when the row was picked in the first third of its window. Own numbers Fast (1 = quick
+# pick), Odds (the act's odds before it). Only when the reply already fits: never turns a bad fit into a good one.
+[Sum:QuickSpeed]
+Fast >= 1 & Odds >= 0.3 & Sum:ToneFit > -0.05 = +0.04
+Fast >= 1 & Odds >= 0.5 = +0.01
+Fast < 1 = set 0
+Odds < 0.3 = set 0
+Min = 0
+Max = 0.05
+
 
 # =====================================================================================================================
 # ================= v0.46.0: full conversion. Everything below used to be written into the code. =================
@@ -878,6 +1125,8 @@ Ruthless >= 1 = 0.15
 # ---------------- Opinion changes (Choice = what happened) ----------------
 # Own numbers where listed: Ratio (bribe / price), Greed, Ranks (promotion steps), Score (persuasion).
 [Sum:OpinionChange]
+# v0.96.0 minigame banter: a Good reply during a moment (a Bad one costs nothing here: any opinion loss ends the moment).
+Choice:BanterGood = 1
 # v0.68.11 temple donation (Vars: TierN 0..3, Donations today). TONE: polite fits a devout temple, blunt a trader's plain business.
 Choice:Donation = 2
 Choice:Donation & TierN >= 2 = 3
@@ -890,6 +1139,11 @@ Choice:Donation & Tone:Blunt & NpcGuild:Temple = -2
 Choice:Donation & Tone:Blunt & NpcArch:Outlaw = 1
 Choice:Donation & Tone:Blunt & NpcSocial:Merchants = 1
 Choice:Donation & Donations >= 3 = -1
+# v0.88.0 the player's festive greeting (vars Good / Offended 1/0, Fit = [Sum:HolidayGreetFit]); tone is in the fit
+Choice:HolidayGreet & Good >= 1 = 2
+Choice:HolidayGreet & Good >= 1 & Fit >= 3.5 = 1
+Choice:HolidayGreet & Offended >= 1 = -3
+Choice:HolidayGreet & Offended >= 1 & Fit <= -3.5 = -1
 Choice:Donation & Donations >= 6 = -2
 Choice:FriendlyAnswer = 1
 Choice:BustedStaring = -3
@@ -901,6 +1155,13 @@ Choice:PeekPaid = 1
 Choice:PeekPaid & Is:Lewd = 1
 Choice:PeekPaid & Ratio > 1.2 = 1
 Choice:PeekSoftNo = -1
+# v0.88.1 begging for a peek after a "no" (own numbers Beg 1, 2..., Yes 1/0): a little pathetic, unless it works or amuses
+Choice:PeekBeg = -1
+Choice:PeekBeg & Yes >= 1 = 1
+Choice:PeekBeg & Beg >= 2 = -1
+Choice:PeekBeg & NpcArch:Jester = 1
+Choice:PeekBeg & NpcArch:Ruler = -1
+Choice:PeekBeg & Tone:Blunt & NpcSocial:Nobility = -1
 Choice:PeekSoftNo & NpcArch:Jester = 1
 Choice:PeekSoftNo & NpcArch:Lover = 1
 Choice:PeekSoftNo & NpcArch:Ruler = -1
@@ -942,7 +1203,7 @@ Choice:BribeOffended = -6
 Choice:BribeRefused & Ratio < 0.5 = -3
 Choice:BribeRefused & Ratio >= 0.5 = -2
 Choice:BribeTheirPrice = clamp(round(2 + 2*Greed), 2, 5)
-Choice:Intimidated = -3
+Choice:Intimidated = -4
 Choice:IntimidateBrave = -8
 Choice:IntimidateFailed = -5
 Choice:PromotionEnvious = -2*Ranks
@@ -967,7 +1228,40 @@ Choice:PunchScared = -8
 Choice:PunchThrowOut = -8
 Choice:PunchRetaliate = -8
 Choice:PunchFlee = -8
+# v0.99.5 touch (outside tone). Own numbers as [Sum:TouchWelcome] (Breasts/Butt/Crotch/Chest/Body = 1 for the part).
+Choice:TouchEnjoy = 2
+Choice:TouchEnjoy & Over >= 1 = set 0
+Choice:TouchTease = 0
+Choice:TouchFlinch = -6
+Choice:TouchFlinch & Crotch >= 1 = -2
+Choice:TouchFlinch & Squeeze >= 1 = -2
+Choice:TouchSlap = -8
+Choice:TouchBust = -10
+Choice:TouchFlee = -10
+Choice:TouchFlinch & Is:Lewd = x0.5
+# v0.99.22 double down (own numbers FailsToday, InPeek, Squeeze; Tone). A big win (+8..12 before the fondness scaling);
+# a fail costs more than the reaction it answered. PROVISIONAL.
+Choice:DoubleDownWin = 10
+Choice:DoubleDownWin & NpcPrimary:Lover = +2
+Choice:DoubleDownWin & NpcPrimary:Ruler = -2
+Choice:DoubleDownWin & NpcPrimary:Innocent = -2
+Choice:DoubleDownFail = -6
+Choice:DoubleDownFail & Squeeze >= 1 = -2
+Choice:DoubleDownFail & NpcSocial:Nobility = -2
+Choice:DoubleDownFail & NpcRoyal = -4
+Choice:DoubleDownFail & FailsToday >= 1 = -2
+Choice:DoubleDownFail & Is:Lewd = x0.5
+# v0.99.27 touch invites (all PROVISIONAL)
+Choice:TouchInviteAccept = 4
+Choice:TouchInviteDecline & NpcPrimary:Lover & !Is:Lewd = -3
+Choice:TouchInviteTeaseWin = 3
+Choice:TouchBribeWin = 3
+Choice:TouchBribeFail = -6
+Choice:TouchBribeFail & Is:Lewd = x0.3
 Choice:DemandCalledOut = -2
+# v0.94.0 threats open the fists: giving in under the fists, and a punch after they already gave in (on top of the punch's own)
+Choice:ThreatGiveIn = -14
+Choice:ThreatBetrayal = -12
 Choice:DemandRefused = -8
 Choice:DemandIgnored = -6
 Choice:SpaceStepBack = -1
@@ -991,7 +1285,7 @@ Is:OpinionLossActs & Sum:ToneTaste <= -0.06 = -1
 Any = Choice:BribeTaken, Choice:BribeTheirPrice, Choice:Persuade, Choice:DemandPaid, Choice:FriendlyAnswer
 
 [Group:OpinionLossActs]
-Any = Choice:Intimidated, Choice:IntimidateBrave, Choice:IntimidateFailed, Choice:BribeOffended, Choice:BribeRefused, Choice:BribeAskedOffended, Choice:DemandHaggleOffended, Choice:DemandCalledOut, Choice:DemandRefused
+Any = Choice:Intimidated, Choice:IntimidateBrave, Choice:IntimidateFailed, Choice:ThreatGiveIn, Choice:ThreatBetrayal, Choice:BribeOffended, Choice:BribeRefused, Choice:BribeAskedOffended, Choice:DemandHaggleOffended, Choice:DemandCalledOut, Choice:DemandRefused
 
 # ---------------- Consequences of a bust (who the NPC is comes from RetaliationTable.txt profiles) ----------------
 # Own numbers: ProfileRuthless / ProfileTolerance / ProfileDismiss (the profile), Member (1 = shares a guild with the
@@ -1104,6 +1398,19 @@ Max = 25
 True = round(ProfileFee * (0.75 + 0.75*Roll) * (1 + Level*0.05))
 
 # Dodging the Brotherhood's throat cut.
+# v0.86.7 (user 2026-12-21: spell reactions were cast the instant the line started, too rushed). Seconds from the NPC's
+# line starting to the spell landing (Choice = Spell | Curse | Drain), clamped 0..5. Starts at 1.2.
+[Sum:SpellCastDelay]
+Choice:Curse = x1.25
+NpcArch:Magician = x0.75
+
+# The casting tremble on the portrait when the spell lands: seconds (starts 0.6) and width as a share of the view (starts 0.02).
+[Sum:SpellCastShakeTime]
+Choice:Curse = x1.3
+
+[Sum:SpellCastShakeWidth]
+Choice:Drain = x0.8
+
 [Sum:ThroatDodge]
 True = 0.15 + (AGI - 50)/150 + (LUC - 50)/300 + (Stealth - 30)/300
 Min = 0.05
@@ -1145,12 +1452,18 @@ True = ArchCourage + (Quirk - 0.5)*0.3
 
 # The chance a threat works. Own numbers: Power ([Sum:IntimidatePower] + the threat's own weight), Courage.
 [Sum:IntimidateChance]
-True = 0.45 + Power - (Courage - 0.5)
+# v0.86.9 (user go 2026-12-21, balance report): base 0.45 -> 0.35, cap 0.9 -> 0.8.
+True = 0.35 + Power - (Courage - 0.5)
 # v0.51.2 tone: said bluntly a threat lands harder; politely it sounds idle (except to nobles, who hear the menace).
 Tone:Blunt = +0.06
 Tone:Polite & !NpcSocial:Nobility = -0.05
+# v0.86.9 bystanders: people around give the NPC backbone; a guard in earshot even more.
+Witnesses >= 2 = -0.05
+GuardNear >= 1 = -0.10
+# v0.86.9 repeats: every earlier threat at this NPC today makes the next one land worse.
+ThreatsToday >= 1 = -0.10*ThreatsToday
 Min = 0.05
-Max = 0.9
+Max = 0.8
 
 # 1 = a failed threat is stood up to (Brave) instead of just failing.
 [Sum:IntimidateBrave]
@@ -1511,6 +1824,37 @@ Any = Event:Bust, Event:Hit, Event:Penalty, Event:Dismiss, Event:Silent, Event:D
 [Group:CanBribe]
 All = !Used:Bribe, BribeTries < 2, !Event:Silent
 
+# v0.89.0 (user pick 2026-12-21): the real reason behind a brush-off the player has no known cause for, told when the
+# player pays ("What did I do?" alone stays vague). First match wins. Own numbers: BrushFear (a frightened witness
+# refused), BrushRace (refused for the player's race today), BrushHard (deep dislike, vanilla reaction < -20 or already
+# rejected), BrushRoll (vanilla's random dislike roll), PrejLevel (0 warm .. 3 hostile to the player's race).
+# Words: Fear Race Grudge Law Faction Gossip Dislike Mourning Tired Hurried BadDay Distracted Whim Nothing.
+# Lines [Why:Paid:<Reason>:<Mood>] > [Why:Paid:<Reason>] (web-tag variants first; the line hints how to mend it); built-in otherwise.
+[First:BrushReason]
+BrushFear > 0 = Fear
+BrushRace > 0 = Race
+MemGrudge > 0 = Grudge
+LegalRep <= -10 & !NpcSocial:Underworld = Law
+FactionRep <= -10 = Faction
+AreaGossip <= -6 = Gossip
+AreaRep <= -15 = Gossip
+PrejLevel >= 2 & !Is:Children = Race
+BrushHard > 0 = Dislike
+Opinion <= -10 = Dislike
+Is:SolemnToday = Mourning
+DayMood:Tired = Tired
+DayMood:Hurried = Hurried
+DayMood:Grumpy = BadDay
+DayMood <= -3 = BadDay
+NpcArch:Sage = Distracted
+NpcArch:Jester = Whim
+Default = Nothing
+
+# v0.89.0: a variant step marked always ("!" in [List:LineVariants], e.g. GuildGroup!) wins outright only when its
+# section has at least this many lines; a thinner section takes the usual variant roll (one line no longer repeats).
+[Sum:AlwaysMinLines]
+Base = 3
+
 [Group:CanIntimidate]
 All = !Used:Intimidate
 
@@ -1548,6 +1892,10 @@ Age:Elderly & Choice:Apology = +0.05
 Age:Elderly & Choice:Smooth = -0.05
 Age:Elderly & Choice:Intimidate = -0.05
 Choice:Smooth = set clamp(Chance + Sum:ToneFit, 0.05, 0.9)
+# v0.99.22 double down: a gamble that stays a gamble (cap about 0.6 before memories / day mood, never a certain fail)
+Choice:DoubleDown = set clamp(Chance + Sum:ToneFit, 0.01, 0.6)
+# v0.99.27 touch invites: teasing back at an invitation
+Choice:TouchInviteTease = set clamp(Chance + Sum:ToneFit, 0.05, 0.9)
 # v0.74.0 system 7: key memories sway second chances (moment C)
 MemGood >= 30 = +0.05
 MemGood >= 80 = +0.05
@@ -1590,6 +1938,7 @@ Choice:Bribe = set 0.4
 Choice:Intimidate = set 0.4
 Choice:Haggle = set 0.4
 Choice:CallOut = set 0.4
+Choice:DoubleDown = set 0.4
 
 # The NPC's own taste for the tone (all acts). Add a row for any new NPC group or archetype here.
 [Sum:ToneTaste]
@@ -1911,7 +2260,15 @@ Choice:PunchScared = +3
 Choice:PunchThrowOut = +3
 Choice:PunchRetaliate = +3
 Choice:PunchFlee = +3
+Choice:TouchFlinch = +1
+Choice:TouchSlap = +2
+Choice:TouchBust = +3
+Choice:TouchFlee = +2
+Choice:DoubleDownFail = +1
 Choice:DemandCalledOut = +1
+# v0.94.0: forced to give in under the fists (the town act; ThreatGiveIn itself is the opinion key) / punched after giving in
+Choice:Coerced = +3
+Choice:ThreatBetrayal = +3
 Choice:RetaliationFee = +1
 Choice:SpaceWarn = +1
 Choice:SpaceDismissed = +2
@@ -2168,7 +2525,7 @@ Default = Multiply
 [Sum:VoicePitch]
 Choice:Giant = set 0.5
 Choice:Giant & Click >= 1 = set 0.2
-Choice:Goblin = x1.15
+Choice:Goblin = x1.25
 
 # Volume multiplier, starts at 1.
 [Sum:VoiceVolume]
@@ -2178,43 +2535,63 @@ Choice:Goblin = x1.15
 
 # Reverb: a Unity AudioReverbPreset name (Room, Livingroom, Bathroom, StoneCorridor, Hallway, Cave, Arena, Hangar,
 # Auditorium, Concerthall, Forest, Mountains, Underwater, Dizzy, Psychotic, Drugged, SewerPipe, ...) or Off.
+# v0.86.7 (user 2026-12-21 "amp up all the voice effects for monsters ... not that noticeable"): bigger rooms, more mix.
 [First:VoiceReverb]
-Choice:Ghost = Room
-Choice:FlameAtronach = Room
-Choice:DaedraSeductress = Room
+Choice:Giant = Cave
+Choice:Ghost = Cave
+Choice:Spriggan = Forest
+Choice:FlameAtronach = StoneCorridor
+Choice:DaedraSeductress = Concerthall
 Default = Off
 
 # How much of the preset's reverb (0..1, starts at 1; lower = slighter).
 [Sum:VoiceReverbMix]
-Choice:Ghost = set 0.5
-Choice:FlameAtronach = set 0.3
-Choice:DaedraSeductress = set 0.3
+Choice:Giant = set 0.4
+Choice:Ghost = set 1
+Choice:Spriggan = set 0.8
+Choice:FlameAtronach = set 0.8
+Choice:DaedraSeductress = set 0.75
 
 # Echo delay in ms (0 = no echo), decay (0..1, starts at 0.4) and wet level (0..1, starts at 0.3).
 [Sum:VoiceEcho]
-Choice:Ghost = set 260
+Choice:Ghost = set 320
+Choice:DaedraSeductress = set 180
 
 [Sum:VoiceEchoDecay]
-Choice:Ghost = set 0.35
+Choice:Ghost = set 0.5
+Choice:DaedraSeductress = set 0.3
 
 [Sum:VoiceEchoWet]
-Choice:Ghost = set 0.35
+Choice:Ghost = set 0.6
+Choice:DaedraSeductress = set 0.25
 
 # Distortion 0..1 (crackle / rasp).
 [Sum:VoiceDistortion]
-Choice:DaedraSeductress = set 0.12
+Choice:DaedraSeductress = set 0.3
+Choice:FlameAtronach = set 0.2
+Choice:Goblin = set 0.15
 
 # Low-pass cutoff in Hz (0 = off; lower = more muffled).
 [Sum:VoiceLowPass]
-Choice:Giant = set 2500
+Choice:Giant = set 1500
 
 # Chorus 0..1 (several voices at once).
 [Sum:VoiceChorus]
-Choice:Spriggan = set 0.25
+Choice:Spriggan = set 0.6
+Choice:Ghost = set 0.3
 
 # Phaser 0..1 (own sweeping all-pass phaser; the chorus stands in if it can't run).
 [Sum:VoicePhaser]
-Choice:FlameAtronach = set 0.5
+Choice:FlameAtronach = set 1
+
+# v0.86.7 (user: reverb and echo must stick although interrupted): seconds the reverb/echo/chorus/phaser keep ringing after
+# the talk ends (between barks they always ring on; the voice source keeps the filters running). 0 = cut at once. Max 8.
+[Sum:VoiceTail]
+Choice:Giant = set 1.5
+Choice:Ghost = set 3.5
+Choice:Spriggan = set 2
+Choice:FlameAtronach = set 2
+Choice:DaedraSeductress = set 2.5
 
 # The race key an NPC's race line variants use ([<kind>:Race:<key>], [<kind>:Arch:<A>:Race:<key>]). Keep = its race.
 # Ohmes-style Khajiit read Race:Ohmes lines (Khajiit speech without full-cat looks).
@@ -2250,10 +2627,30 @@ True = More
 True = 6
 
 [Sum:LookCatchScale]
-True = 0.06 + 0.08*(Zoom - 1)
+# v0.91.1 (user 12-21 16:42: "tune the odds up a little bit depending on the web tags for the npc"): base 0.06 + 0.08 -> 0.10 + 0.10,
+# then who the NPC is moves it: watchful / proud / prim people notice more, easy-going and lewd ones less.
+True = 0.10 + 0.10*(Zoom - 1)
 True = x(1 + min(LookSeconds, 90)/90)
 Tone:Polite = x0.9
 Tone:Blunt = x1.15
+Is:GuardLike = x1.25
+NpcArch:Ruler = x1.3
+NpcSocial:Nobility = x1.2
+NpcArch:Sage = x1.2
+NpcArch:Innocent = x1.15
+NpcArch:Caregiver = x1.1
+NpcArch:Hero = x1.1
+NpcGuild:HolyOrder = x1.1
+DayMood:Grumpy = x1.15
+DayMood:Tired = x0.9
+Feel <= -40 = x1.2
+NpcArch:Jester = x0.85
+NpcArch:Lover = x0.85
+NpcArch:Explorer = x0.9
+NpcSocial:Underworld = x0.9
+Age:Elderly = x0.85
+NpcDeity:Dibella = x0.85
+Is:Lewd = x0.8
 Min = 0.03
 Max = 0.6
 
@@ -2394,6 +2791,34 @@ Is:Children = set 0
 [Sum:InteractClickMove]
 True = 0.03
 
+# v0.97.0 open hand (Interact): seconds per hand frame. Equip Open-0 -> 1 -> 2, put away 2 -> 1 -> 0, Open <-> Fist
+# through Open-3. Read when Interact opens.
+[Sum:HandFrameTime]
+Base = 0.1
+Min = 0.04
+Max = 0.3
+
+# v0.99.7 (user 12-23 00:34: "the hands [should] get incrementally bigger when zooming ... when I am zoomed in to a lower
+# portrait where it is a fit to screen zoom, my hands should be relatively bigger, as the distance between me and the character
+# is lesser"). Closeness = how much closer than the Upper portrait at fit: the look zoom, times Upper spot size / Lower spot size
+# while the Lower is shown (PortraitFocus spots). The hand grows by HandZoomGrowth per step of closeness (hand size = HandSize x
+# (1 + (Closeness - 1) x HandZoomGrowth)), never past HandZoomMax x. Read when Interact opens. PROVISIONAL numbers.
+[Sum:HandZoomGrowth]
+Base = 0.35
+Min = 0
+
+[Sum:HandZoomMax]
+Base = 2.5
+Min = 1
+
+# v0.99.29 (user 12-23 07:11 local: the hand follows the cursor and must be able to move past the right side of the
+# screen, to reach anchored portraits): share of the hand's width that stays on screen at the right edge (0.5 before).
+# Read when Interact opens. PROVISIONAL.
+[Sum:HandEdgeKeep]
+Base = 0.1
+Min = 0.02
+Max = 1
+
 # v0.63.4 fist aim: the cursor is the aim point; the fist sits this far right (X) and down (Y) of it, as a share
 # of the portrait's on-screen height (so the gap follows the zoom). Lower = the Lower portrait is shown, which
 # depicts more of the body per screen height, so the same aim gap is a smaller share of it.
@@ -2411,6 +2836,256 @@ True = 0.4
 # Seconds between punches.
 [Sum:PunchCooldown]
 True = 1.0
+
+# ===================== v0.99.5 INTERACT MODE: TOUCH (open hand; Phase 1 of the hands thread's plan; named Touch by the user 12-23 00:19) =====================
+# User go 2026-12-23 00:10. Interact is OUTSIDE tone (user): no touch table reads Tone. Choice "Open" = the open hand where no
+# other Choice is named. PROVISIONAL (not yet approved by the user, change freely): TouchHoldTime 0.35, the fitting skills
+# (Streetwise with the lewd houses, Etiquette with nobles and knights, Personality everywhere), Flee = the NPC walks out.
+# Children never (also enforced in code). Quest NPCs never slap, bust or flee (code: QuestSafeTouch -> Flinch).
+# 1 = a touch is possible on this NPC.
+[Sum:TouchAllowed]
+Base = 1
+Is:Children = set 0
+
+# A touch is a click (TAP) or a still hold (SQUEEZE) on the portrait with the open hand: released before this many
+# seconds = a touch, still held = a squeeze. Moving further than [Sum:InteractClickMove] while pressed = a drag (nothing).
+[Sum:TouchHoldTime]
+True = 0.35
+
+# Seconds the hand takes to reach the click (Touch-4 -> Touch-1 on the way, Touch-2 on arrival).
+[Sum:TouchReachTime]
+True = 0.2
+
+# Seconds between touches.
+[Sum:TouchCooldown]
+True = 1.2
+
+# v0.99.15 SQUEEZE WARP (TEST build, user 12-23 04:07 local "a small test now"; research/squeeze-warp-research.md option 1):
+# while a squeeze is held the portrait dents at the click (pulled toward the fingers) inside a bulge ring, then springs
+# back with a small overshoot on release. ALL NUMBERS PROVISIONAL (Builder 2), to tune in game. Choice = the part
+# (Breasts Butt Crotch Chest Body); own numbers as [Sum:TouchWelcome] (Lower, ClickX, ClickY, the part's name = 1...).
+# On/off: 0 = no warp.
+[Sum:SqueezeWarpOn]
+Base = 1
+
+# Radius as a share of the portrait height (no body masks yet: one radius per part). Bigger on the Lower portrait,
+# where a part fills more of the picture.
+[Sum:SqueezeWarpRadius]
+Base = 0.12
+Breasts >= 1 = 0.11
+Butt >= 1 = 0.15
+Crotch >= 1 = 0.09
+Chest >= 1 = 0.09
+Body >= 1 = 0.1
+Lower >= 1 = x1.3
+Min = 0.03
+Max = 0.5
+
+# How far points near the fingers are pulled in, as a share of the radius (code caps it at 0.22, more folds the grid).
+[Sum:SqueezeWarpDepth]
+Base = 0.18
+
+# How far the ring around the fingers is pushed out, as a share of the radius (code caps it at 0.13).
+[Sum:SqueezeWarpBulge]
+Base = 0.1
+
+# Seconds the dent takes to press in when the squeeze starts.
+[Sum:SqueezeWarpIn]
+Base = 0.12
+
+# Seconds of the spring back after release (overshoot, then settles; gone after 1.5x this).
+[Sum:SqueezeWarpSpring]
+Base = 0.45
+
+# v0.99.21 (user 12-23 05:27 local: "you can now have the squeeze thing from the masks"): when the shown portrait has a body
+# mask and the fingers are on a painted area, that area shapes the dent: an ellipse fitted to the connected area under the
+# click (its size x [Sum:SqueezeWarpBlobScale], each half-axis clamped to [Sum:SqueezeWarpBlobMin]..[Sum:SqueezeWarpBlobMax]
+# of the picture, the short axis at least [Sum:SqueezeWarpBlobRound] of the long one), centred on the fingers. The area's
+# outline, blurred by [Sum:SqueezeWarpMaskBlur] mask cells, fades the push outside it by [Sum:SqueezeWarpMaskWeight]
+# (0 = no fade, 1 = nothing moves outside the area). Own numbers as [Sum:SqueezeWarpRadius] (1 for the part). No mask or no area = the round dent above.
+# All PROVISIONAL. 0 = off:
+[Sum:SqueezeWarpFromMask]
+Base = 1
+
+[Sum:SqueezeWarpBlobScale]
+Base = 0.8
+Butt >= 1 = x1.1
+
+[Sum:SqueezeWarpBlobMin]
+Base = 0.04
+
+[Sum:SqueezeWarpBlobMax]
+Base = 0.2
+Butt >= 1 = x1.25
+
+[Sum:SqueezeWarpBlobRound]
+Base = 0.45
+
+[Sum:SqueezeWarpMaskWeight]
+Base = 0.75
+
+[Sum:SqueezeWarpMaskBlur]
+Base = 3
+
+# Which part the hand lands on. Own numbers: Lower (1 = the Lower portrait is shown), ClickX / ClickY (where the click lands
+# in the portrait, 0..1 from the top left), HasBreasts / HasButt / HasCrotch (the Lower portrait's PortraitTags for its mood
+# on screen; on the Upper portrait: the Neutral Lower's tags), Parts (how many of those). User 23:50: tags + click height,
+# "Body" when nothing is tagged. The Upper portrait only knows Chest (tagged breasts, lower half of the picture) or Body.
+# v0.99.16 BODY MASKS (spec research/body-mask-spec.md section 3; v0.99.17: stored in the NPC's sidecar record, keys
+# BodyMask / BodyMaskCen, painted or scanned in the Weeberfall Editor): when the shown portrait has a mask, HasMask = 1 and MaskBreasts / MaskButt / MaskCrotch = 1 for the colour under the click;
+# MaskCrotchAny = 1 when the mask has any crotch at all; OnArt = 1 when the art is not see-through at the click. The mask
+# rows come first; with no mask HasMask is 0 and today's tag + height rows decide as before. "None" = no touch (the hand
+# goes back, no cooldown). PROVISIONAL: OnArt only counts on masked portraits; an unpainted spot on a masked Lower = Body.
+[First:TouchPart]
+HasMask >= 1 & OnArt < 1 = None
+HasMask >= 1 & Lower < 1 & MaskBreasts >= 1 = Chest
+HasMask >= 1 & Lower < 1 = Body
+HasMask >= 1 & MaskBreasts >= 1 = Breasts
+HasMask >= 1 & MaskButt >= 1 = Butt
+HasMask >= 1 & MaskCrotch >= 1 = Crotch
+HasMask >= 1 = Body
+# no mask: the PortraitTags + click height
+Lower < 1 & HasBreasts >= 1 & ClickY >= 0.45 = Chest
+Lower < 1 = Body
+Parts == 1 & HasBreasts >= 1 = Breasts
+Parts == 1 & HasButt >= 1 = Butt
+Parts == 1 & HasCrotch >= 1 = Crotch
+# several parts: the upper band is the breasts, the lower band the crotch (or the butt)
+HasBreasts >= 1 & ClickY < 0.5 = Breasts
+HasCrotch >= 1 & ClickY >= 0.5 = Crotch
+HasButt >= 1 & ClickY >= 0.5 = Butt
+HasBreasts >= 1 = Breasts
+HasCrotch >= 1 = Crotch
+HasButt >= 1 = Butt
+Default = Body
+
+# How welcome the touch is (a score; [First:TouchConsent] reads it as Score). Choice = the part (Breasts Butt Crotch Chest
+# Body). Own numbers: Squeeze (1 = held), Touches (touches in this talk, this one included), Over (touches past [Sum:TouchCap]),
+# Witnesses, Roll (0..1), HeldSteps, QuestNpc, Lower, ClickX, ClickY, plus 1 for the part's own name (Breasts...).
+[Sum:TouchWelcome]
+Base = -20
+# who they are
+NpcArch:Lover = +30
+NpcArch:Jester = +8
+NpcArch:Explorer = +5
+NpcArch:Innocent = -20
+NpcArch:Caregiver = -8
+NpcArch:Sage = -10
+NpcArch:Ruler = -20
+NpcArch:Hero = -8
+Is:Lewd = +45
+NpcDeity:Dibella = +25
+NpcDeity:Mara = -10
+NpcGuild:HolyOrder & !NpcDeity:Dibella = -15
+NpcSocial:Nobility = -15
+NpcRoyal = -40
+NpcGuild:KnightlyOrder = -10
+Is:GuardLike = -15
+Age:Elderly = -10
+Age:Young = +3
+DayMood:Grumpy = -8
+DayMood:Cheerful = +4
+# how they feel about the player, and what they have heard (hidden tags)
+True = clamp(Opinion/3, -20, 20)
+Trust >= 30 = +6
+Trust < -10 = -8
+True = 0 - Tag:Creep/4
+True = Tag:Charmer/8
+True = 0 - Tag:Peeper/10
+Busted >= 1 & !Is:Lewd = -10
+NpcEvents:Touched >= 1 = -10
+NpcEvents:Touched >= 3 = -10
+# the moment: the part, a squeeze, people watching
+Choice:Crotch = -15
+Choice:Breasts = -5
+Choice:Butt = -5
+Choice:Chest = -5
+Choice:Body = +10
+Is:Lewd & Choice:Crotch = +10
+Squeeze >= 1 = -10
+Witnesses >= 1 & !Is:Lewd = 0 - 4*min(Witnesses, 5)
+# repeats in this talk (diminishing returns, [Sum:TouchCap])
+Touches >= 2 = 0 - 4*(Touches - 1)
+Over >= 1 = 0 - 15*Over
+# player skills that fit (user 12-22 23:46): Streetwise with the lewd houses, Etiquette with nobles and knights, Personality
+Is:Lewd = Streetwise/10
+NpcSocial:Nobility = Etiquette/10
+NpcGuild:KnightlyOrder = Etiquette/10
+True = (PER - 50)/5
+# the roll keeps it from being certain
+True = (Roll - 0.5)*30
+
+# Consent from the score.
+[First:TouchConsent]
+# v0.99.27 touch invites: in the invite window the invited part is welcome (until past [Sum:TouchCap]); any other part
+# is Tolerated at best. Own numbers InviteOn (1 = the window runs), Invited (1 = [First:TouchInviteMatch] says Yes).
+InviteOn >= 1 & Invited >= 1 & Over < 1 = Welcome
+InviteOn >= 1 & Score >= 0 = Tolerated
+Score >= 20 = Welcome
+Score >= 0 = Tolerated
+Default = Unwelcome
+
+# Touches in one talk before the welcome drops ([Sum:TouchWelcome] Over); tolerant NPCs say a Sore line first.
+[Sum:TouchCap]
+Base = 3
+Is:Lewd = +2
+NpcArch:Lover = +1
+
+# Seconds a squeeze is borne before consent steps one worse (Welcome -> Tolerated -> Unwelcome) and the NPC reacts again.
+# Choice = the consent now; 0 = no limit (Unwelcome reacts at once anyway). Own numbers as [Sum:TouchWelcome].
+[Sum:TouchHoldTolerance]
+Choice:Welcome = 2.5
+Choice:Tolerated = 1.2
+Is:Lewd = x1.5
+NpcArch:Lover = x1.3
+Over >= 1 = x0.6
+Choice:Unwelcome = set 0
+Min = 0
+
+# The reaction. Choice = the consent. Enjoy | Tease | Flinch | Slap (the NPC slaps the player) | Bust (the NPC's own
+# consequence profile: fine, fee, guards, throw out, spells; RetaliationTable.txt) | Flee (the NPC walks out).
+# Lines [Interact:Touch:<Reaction>:<Tap|Squeeze>:<Part>:<Mood>] and shorter. Own numbers as [Sum:TouchWelcome] plus Score.
+[First:TouchReaction]
+# v0.99.27 an invited touch: enjoyed far more often
+Choice:Welcome & Invited >= 1 & Over < 1 & Roll < 0.8 = Enjoy
+Choice:Welcome & Invited >= 1 & Over < 1 = Tease
+Choice:Welcome & Over >= 1 = Tease
+Choice:Welcome & NpcArch:Jester & Roll < 0.5 = Tease
+Choice:Welcome & Roll < 0.65 = Enjoy
+Choice:Welcome = Tease
+Choice:Tolerated & HeldSteps >= 1 = Flinch
+Choice:Tolerated & NpcArch:Jester = Tease
+Choice:Tolerated & Is:Lewd & Roll < 0.7 = Tease
+Choice:Tolerated & Roll < 0.45 = Tease
+Choice:Tolerated = Flinch
+Choice:Unwelcome & NpcRoyal = Bust
+Choice:Unwelcome & Is:GuardLike & Roll < 0.6 = Bust
+Choice:Unwelcome & NpcGuild:KnightlyOrder & Roll < 0.6 = Bust
+Choice:Unwelcome & NpcSocial:Nobility & Roll < 0.5 = Bust
+# an unwelcome touch at a lewd house can be fined (their profile)
+Choice:Unwelcome & Is:Lewd & Roll < 0.5 = Bust
+Choice:Unwelcome & Is:Tough & Roll < 0.7 = Slap
+Choice:Unwelcome & NpcArch:Hero & Roll < 0.6 = Slap
+Choice:Unwelcome & NpcArch:Outlaw & Roll < 0.6 = Slap
+Choice:Unwelcome & NpcArch:Innocent & Roll < 0.5 = Flee
+Choice:Unwelcome & NpcArch:Caregiver & Roll < 0.3 = Flee
+Choice:Unwelcome & Witnesses >= 3 & Roll < 0.3 = Bust
+Choice:Unwelcome & HeldSteps >= 1 & Roll < 0.6 = Slap
+Choice:Unwelcome & Squeeze >= 1 & Roll < 0.5 = Slap
+Choice:Unwelcome & Roll < 0.35 = Slap
+Choice:Unwelcome & Roll < 0.85 = Flinch
+Choice:Unwelcome = Bust
+Default = Flinch
+
+# A beat before the NPC answers (seconds; Choice = the reaction).
+[Sum:TouchReactDelay]
+True = 0.6
+Choice:Slap = x0.6
+Choice:Flee = x0.7
+Choice:Enjoy = x1.2
+Choice:Tease = x1.1
+Min = 0.25
+Max = 1.5
 
 # The NPC's reaction to raised fists, before any punch: Amused, Wary, Nervous, Challenge, BackAway, Guards
 # (Guards = the NPC warns it will call the guards). Lines [Interact:Fists:<Reaction>:<Mood>].
@@ -2461,11 +3136,12 @@ Max = 2
 # Own number Power = [Sum:PunchPower].
 # v0.64.1 (user): which punch animation plays (WEAPON10 records). Zoom = portrait height on screen / screen height;
 # ClickX/ClickY = where the click lands inside the portrait (0..1 from its top-left). Uppercut (record 5) only when
-# zoomed in and the click is on the lower part; otherwise a jab from the side the click is on.
+# zoomed in and the click is on the lower part; otherwise the jab.
+# v0.97.1 (user 12-22 20:40: the game only has a jab and an uppercut, the other jab is a duplicate): two moves only,
+# Jab (the user's punch/jab frames 2-0..4) and Uppercut (punch/uppercut 5-0..4).
 [First:PunchMove]
 Zoom >= 1.5 & ClickY >= 0.55 = Uppercut
-ClickX < 0.5 = JabLeft
-Default = JabRight
+Default = Jab
 
 # v0.64.2: how much more ruthless a punch makes the NPC's consequence profile (added to its ruthlessness for
 # Retaliate; Immersive > MaxRuthlessness still caps it). Choice = Weak | Solid | Hard | Miss.
@@ -2517,6 +3193,9 @@ Default = Weak
 # impresses a light-hearted fighter; opinion rises), Angry, HitBack, Guards (arrest, NPC leaves), Scared, ThrowOut.
 # Lines [Interact:Punch:<Reaction>:<Choice>:<Mood>] then [Interact:Punch:<Reaction>:<Mood>].
 [First:PunchReaction]
+# v0.94.0: a threat the NPC stood up to (Brave) and a weak or missed punch: they laugh it off (threat lost)
+ThreatBrave >= 1 & Choice:Weak = Laugh
+ThreatBrave >= 1 & Choice:Miss = Laugh
 # v0.64.2 (user: "all I have had happen is being thrown out"): Retaliate = the NPC uses its own consequence profile
 # (RetaliationTable.txt: spells/curses/drains for casters, fines for courts, fees, Brotherhood warnings, hits) through
 # Retaliation.Choose, so a mage casts, a knight fines, a thug hits. Flee = the NPC runs off. Roll (0..1) per punch
@@ -2616,9 +3295,13 @@ Choice:Fined = Menace
 Choice:BribePaid = Briber
 Choice:CaughtPeeking = Peeper
 Choice:PersonalSpace = Creep
+Choice:Touched = Creep
 Choice:Donated = Generous
 # v0.84.0: a free yes to a peek request is charm
 Choice:PeekShown = Charmer
+# v0.99.22 double down
+Choice:Charmed = Charmer
+Choice:FlirtFailed = Creep
 
 # Points per event (Choice = tag, own number Sev 1..3): severity 1 = 2, 2 = 4, 3 = 8 (user 2026-12-20).
 [Sum:TagPoints]
@@ -3340,6 +4023,12 @@ Max = 0.95
 # Rows add to the start (0); a missing row or table keeps the old number. A lore NPC's own section and children's lines are not weighed.
 [Sum:RefusalWeight]
 Choice:Faction = 6
+# v0.99.27 the sidecar Look Role's own sections ([<root>Role:Prisoner:<Place>], [<root>Role:<Role>]) beat the archetype
+# v0.99.29 the sidecar Activity's own sections ([<root>Activity:<Word>:<Partner>], [<root>Activity:<Word>]) weigh most. PROVISIONAL.
+Choice:ActivityWith = 11
+Choice:Activity = 10
+Choice:RolePlace = 9
+Choice:Role = 8
 Choice:Guild = 4
 Choice:ArchLead = 7
 Choice:Arch = 5
@@ -3412,6 +4101,16 @@ Choice:PunchScared & Hit >= 1 = StruckNpc
 Choice:PunchThrowOut & Hit >= 1 = StruckNpc
 Choice:PunchRetaliate & Hit >= 1 = StruckNpc
 Choice:PunchFlee & Hit >= 1 = StruckNpc
+# v0.99.5 touch: unwelcome = Touched (Creep), welcome = TouchedWelcome (kept, never a grudge)
+Choice:TouchFlinch = Touched
+Choice:TouchSlap = Touched
+Choice:TouchBust = Touched
+Choice:TouchFlee = Touched
+Choice:TouchEnjoy = TouchedWelcome
+Choice:TouchTease = TouchedWelcome
+# v0.99.22 double down: a won bold compliment charms (Charmer tag), a failed one is creepy (Creep tag)
+Choice:DoubleDownWin = Charmed
+Choice:DoubleDownFail = FlirtFailed
 # a punch that missed but made the NPC throw you out / call guards / retaliate still leaves the ejection on record
 EjectNow >= 1 & Hit < 1 & Choice:PunchThrowOut = Ejected
 EjectNow >= 1 & Hit < 1 & Choice:PunchGuards = Ejected
@@ -3435,6 +4134,7 @@ Choice:PeekRelook = CaughtPeeking
 Choice:Intimidated = Threatened
 Choice:IntimidateFailed = Threatened
 Choice:IntimidateBrave = Threatened
+Choice:Coerced = Threatened
 Choice:Donation = Donated
 Choice:SpaceStepBack = PersonalSpace
 Choice:SpaceWarn = PersonalSpace
@@ -3454,6 +4154,11 @@ Choice:StruckNpc & NpcRoyal = set 3
 # matters if fines are raised later; the town gossip weight is halved in [Sum:ActSeverity].
 Choice:Fined & Is:Lewd = x0.5
 Choice:Ejected = +1
+Choice:Touched & Crotch >= 1 = +1
+Choice:Touched & NpcSocial:Nobility = +1
+Choice:Touched & NpcRoyal = set 3
+Choice:FlirtFailed & NpcSocial:Nobility = +1
+Choice:FlirtFailed & NpcRoyal = set 3
 # v0.72.0: donations by tier (TierN 0 small .. 3 lavish)
 Choice:Donated & TierN >= 2 = +1
 Choice:Donated & TierN >= 3 = +1
@@ -3518,9 +4223,17 @@ Choice:SawKindness = set 16
 Choice:SawPeekPaid = set 17
 Choice:PeekShown = set 18
 Choice:PeekPaid = set 19
+# v0.99.5 touch
+Choice:Touched = set 20
+Choice:TouchedWelcome = set 21
+# v0.99.22 double down
+Choice:Charmed = set 22
+Choice:FlirtFailed = set 23
 
 # +1 good memory, -1 grudge, 0 neither (never mentioned)
 [Sum:MemoryValence]
+Choice:Charmed = set 1
+Choice:FlirtFailed = set -1
 Choice:SawViolence = set -1
 Choice:SawKindness = set 1
 Choice:StruckNpc = set -1
@@ -3529,6 +4242,7 @@ Choice:Fined = set -1
 Choice:Threatened = set -1
 Choice:CaughtPeeking = set -1
 Choice:PersonalSpace = set -1
+Choice:Touched = set -1
 Choice:DemandRefused = set -1
 Choice:Donated = set 1
 Choice:GiftGiven = set 1
@@ -3549,6 +4263,9 @@ Choice:SawKindness = set 15 + 5*Severity
 Choice:SawPeekPaid = set 10
 Choice:PeekShown = set 12
 Choice:PeekPaid = set 12
+# v0.99.22 double down: a charmed NPC keeps it fondly, a failed one as a grudge
+Choice:Charmed = set 30
+Choice:FlirtFailed = set 20 + 10*Severity
 Min = 0
 Max = 127
 
@@ -3767,6 +4484,11 @@ True = Donated
 True = PeekAsked
 True = PeekShown
 True = PeekPaid
+# v0.99.5 touch
+True = Touched
+True = TouchedWelcome
+# v0.99.22 double down: a failed one (a won one stays between the two of them)
+True = FlirtFailed
 
 # outdoor witnesses stored per event (hashed ids)
 [Sum:WitnessMax]
@@ -3820,6 +4542,17 @@ Choice:Donated = set 1 + Severity
 Choice:PeekAsked = set -1
 Choice:PeekShown = set -1
 Choice:PeekPaid = set -1
+# v0.99.5 touch: most folk think less of it; lewd house workers shrug at a welcome one
+Choice:Touched = set -2 - Severity
+Choice:TouchedWelcome = set -1
+Is:Lewd & Choice:TouchedWelcome = set 0
+NpcArch:Lover & Choice:TouchedWelcome = set 0
+NpcDeity:Dibella & Choice:TouchedWelcome = set 0
+NpcArch:Caregiver & Choice:Touched = x1.5
+NpcArch:Innocent & Choice:Touched = x1.5
+Choice:FlirtFailed = set -1
+Is:Lewd & Choice:FlirtFailed = set 0
+NpcArch:Innocent & Choice:FlirtFailed = x2
 NpcArch:Innocent & Choice:PeekShown = x2
 NpcArch:Caregiver & Choice:PeekShown = x1.5
 NpcArch:Ruler & Choice:PeekPaid = x2
@@ -4144,9 +4877,11 @@ Choice:PunchScared = Brawl
 Choice:PunchThrowOut = Brawl
 Choice:PunchRetaliate = Brawl
 Choice:PunchFlee = Brawl
+Choice:ThreatBetrayal = Brawl
 Choice:Intimidated = Threat
 Choice:IntimidateFailed = Threat
 Choice:IntimidateBrave = Threat
+Choice:Coerced = Threat
 Choice:DemandRefused = Threat
 Choice:DemandIgnored = Threat
 Choice:DemandCalledOut = Threat
@@ -4365,6 +5100,11 @@ Max = 0.9
 # Share of refusals that are a bust (the usual bust path: retaliation by profile/archetype, CaughtPeeking).
 [Sum:PeekHardNo]
 Base = 0.25
+# v0.88.1 begging after a "no" (own number Beg = 1, 2...): pushing it may turn a soft no into a bust
+Beg >= 1 = +0.05
+Beg >= 2 = +0.1
+Beg >= 1 & NpcArch:Ruler = +0.1
+Beg >= 1 & NpcSocial:Nobility = +0.05
 NpcArch:Ruler = +0.25
 NpcArch:Hero = +0.1
 NpcArch:Innocent = +0.1
@@ -4480,6 +5220,135 @@ Max = 0.95
 [Sum:PeekIdleLineChance]
 Base = 0.7
 
+# ---- v0.96.0 minigame banter during the peek (dynamic responses phase 2, user go 2026-12-22 18:32) ----
+# Idle / Warn lines offer timed replies in the right panel. Choice = the line kind: {Kind} tag at the line's start, else
+# Warn = Impatient, a question = Ask, else Tease. Every matching row adds its reply once.
+[List:PeekBanterReplies]
+Choice:Tease = TeaseBack
+Choice:Tease = Compliment
+Choice:Tease = Sheepish
+Choice:Ask = Compliment
+Choice:Ask = Honest
+Choice:Ask = Deflect
+Choice:Shy = Reassure
+Choice:Shy = Compliment
+Choice:Shy = Joke
+Choice:Pleased = Thank
+Choice:Pleased = Compliment
+Choice:Pleased = Joke
+Choice:Impatient = Plead
+Choice:Impatient = Apologize
+Choice:Impatient = Compliment
+
+# How well a reply lands. Choice = "<Reply>:<LineKind>"; own numbers = the peek's (Ticks, Warned, Paid, Ratio, Free,
+# Delighted...) + Fast (picked in the first third), OnWarn (offered on a Warn line), Won (prizes won this peek).
+# 1 or more = Good (prize), -0.5 or less = Bad (patience down, next tick sooner), between = Flat (nothing).
+[Sum:PeekBanterFit]
+Base = 0.5
+# the reply against the line
+Choice:TeaseBack:Tease = +0.5
+Choice:Compliment:Tease = +0.3
+Choice:Sheepish:Tease = +0.2
+Choice:Compliment:Ask = +0.4
+Choice:Honest:Ask = +0.5
+Choice:Deflect:Ask = -0.4
+Choice:Reassure:Shy = +0.6
+Choice:Compliment:Shy = +0.3
+Choice:Joke:Shy = -0.5
+Choice:Thank:Pleased = +0.5
+Choice:Compliment:Pleased = +0.4
+Choice:Joke:Pleased = +0.1
+Choice:Plead:Impatient = 0
+Choice:Apologize:Impatient = +0.4
+Choice:Compliment:Impatient = -0.6
+# tone changes the outcome (rule 18)
+Tone:Polite & Choice:Compliment* = +0.2
+Tone:Polite & Choice:Apologize* = +0.2
+Tone:Polite & Choice:TeaseBack* = -0.2
+Tone:Blunt & Choice:TeaseBack* = +0.2
+Tone:Blunt & Choice:Honest* = +0.2
+Tone:Blunt & Choice:Compliment* = -0.1
+Tone:Blunt & Choice:Plead* = -0.3
+Tone:Blunt & Choice:Reassure* = -0.2
+# who they are
+NpcArch:Jester & Choice:TeaseBack* = +0.3
+NpcArch:Jester & Choice:Joke* = +0.4
+NpcArch:Lover & Choice:Compliment* = +0.3
+NpcArch:Lover & Choice:Sheepish* = +0.2
+NpcArch:Innocent & Choice:Reassure* = +0.3
+NpcArch:Innocent & Choice:TeaseBack* = -0.4
+NpcArch:Ruler & Choice:Apologize* = +0.3
+NpcArch:Ruler & Choice:TeaseBack* = -0.5
+NpcArch:Ruler & Choice:Joke* = -0.3
+NpcArch:Sage & Choice:Honest* = +0.3
+NpcArch:Sage & Choice:Joke* = -0.2
+NpcArch:Outlaw & Choice:TeaseBack* = +0.2
+NpcArch:Outlaw & Choice:Plead* = -0.3
+NpcArch:Caregiver & Choice:Thank* = +0.3
+NpcArch:Caregiver & Choice:Reassure* = +0.2
+NpcArch:Hero & Choice:Honest* = +0.2
+NpcArch:Explorer & Choice:Joke* = +0.2
+Is:Lewd & Choice:Compliment* = +0.2
+Is:Sly & Choice:TeaseBack* = +0.2
+# the player, their standing and the peek so far
+True = clamp((PER - 50)/100, -0.3, 0.3)
+Opinion >= 40 = +0.2
+Opinion < 0 = -0.2
+Paid >= 1 = +0.1
+Delighted >= 1 = +0.1
+DayMood:Grumpy = -0.2
+DayMood:Hurried = -0.1
+OnWarn >= 1 = -0.2
+Fast >= 1 = +0.1
+Won >= 2 = -0.1
+
+# The prize of a Good reply (Choice = the reply): Patience (added to the next patience roll) or Time (the next tick comes
+# later). Random = a coin flip.
+[First:PeekBanterPrize]
+Choice:Plead = Time
+Choice:Apologize = Patience
+Choice:Reassure = Patience
+Choice:Thank = Patience
+Choice:Joke = Time
+Choice:TeaseBack = Time
+Default = Random
+
+# Added to the next [Sum:PeekPatience] roll (Choice = the reply).
+[Sum:PeekBanterPatience]
+Base = 0.15
+NpcArch:Lover = +0.03
+NpcArch:Ruler = -0.03
+Min = 0.05
+Max = 0.3
+
+# Seconds the next idle tick comes later (Choice = the reply).
+[Sum:PeekBanterTime]
+Base = 4
+NpcArch:Sage = +1
+NpcArch:Jester = -1
+Min = 1
+Max = 8
+
+# Prizes a peek can win.
+[Sum:PeekBanterMax]
+Base = 3
+Min = 0
+Max = 5
+
+# A Bad reply: taken off the next patience roll, and the next tick comes this many seconds sooner.
+[Sum:PeekBanterBadPatience]
+Base = 0.15
+NpcArch:Ruler = +0.05
+NpcArch:Caregiver = -0.05
+Min = 0
+Max = 0.4
+
+[Sum:PeekBanterBadTime]
+Base = 3
+DayMood:Hurried = +1
+Min = 0
+Max = 6
+
 # seconds after the NPC took the view back in which looking down again = busted
 [Sum:PeekRelookWindow]
 Base = 8
@@ -4503,6 +5372,8 @@ True = SawPeekPaid
 # IntimidateBrave). Choice = its result Success | Fail | Brave. Own numbers Price, Roll (0..1), Inside (1 = in a building).
 # Yield = shows for free | Discount = a lower price, then the price menu again | Refuse = no peek | Escalate (below).
 [First:PeekThreatOutcome]
+Choice:Fail & GuardNear >= 1 = Escalate
+Choice:Fail & TownThreats >= 3 = Escalate
 Choice:Success & Is:Lewd & NpcArch:Ruler = Discount
 Choice:Success & Is:Lewd & Roll < 0.5 = Discount
 Choice:Success & NpcSocial:Underworld & Roll < 0.35 = Discount
@@ -4543,6 +5414,8 @@ Default = Normal
 
 # What Escalate does (the punch reactions): HitBack | ThrowOut | Guards | Retaliate (the NPC's own retaliation profile).
 [First:PeekThreatEscalate]
+GuardNear >= 1 = Guards
+Choice:Fail & TownThreats >= 3 = Guards
 NpcRoyal = Guards
 NpcGuild:KnightlyOrder = Guards
 NpcType:KnightlyGuard = Guards
@@ -4560,9 +5433,19 @@ Default = Retaliate
 # Yield = free (a quote) or cowed (no quote yet: the next quote this talk gets Cowed = 1) | Discount = the quote again at
 # [Sum:FistsDealDiscount] x the price | Refuse = no deal | Escalate = [First:FistsDealEscalate].
 [First:FistsDealOutcome]
+# v0.91.0: threatening a temple healer over the price of a cure: a win only knocks it down half the time; a failure
+# inside the temple may bring its guards.
+Cure >= 1 & Choice:Success & Roll < 0.5 = Discount
+Cure >= 1 & Choice:Fail & Inside >= 1 & Roll < 0.4 = Escalate
 Donation >= 1 & Choice:Brave = Escalate
 Donation >= 1 & NpcGuild:HolyOrder = Escalate
 Donation >= 1 = Refuse
+# v0.86.9 (balance report): training and big prices (200+ gold) are never given away, a win only knocks the price down.
+Choice:Success & Quote >= 1 & Training >= 1 = Discount
+Choice:Success & Quote >= 1 & Price >= 200 = Discount
+# v0.86.9: a failed threat with a guard in earshot, or in a town that has heard of three or more threats lately, calls the guards.
+Choice:Fail & GuardNear >= 1 = Escalate
+Choice:Fail & TownThreats >= 3 = Escalate
 Choice:Success & Quote >= 1 & NpcArch:Ruler = Discount
 Choice:Success & Quote >= 1 & NpcSocial:Merchants & Roll < 0.6 = Discount
 Choice:Success & Quote >= 1 & Training >= 1 & Roll < 0.5 = Discount
@@ -4576,7 +5459,9 @@ Default = Refuse
 
 # The share of the quote left after a Discount (clamped 0.1..1 in code).
 [Sum:FistsDealDiscount]
-Base = 0.6
+# v0.86.9 (balance report): 0.6 -> 0.7, and never the full price off.
+Base = 0.7
+Max = 0.95
 NpcArch:Ruler = x1.25
 NpcArch:Caregiver = x0.85
 NpcArch:Innocent = x0.85
@@ -4584,6 +5469,8 @@ Is:Tough = x1.15
 
 # What Escalate does (the punch reactions): HitBack | ThrowOut | Guards | Retaliate (the NPC's own retaliation profile).
 [First:FistsDealEscalate]
+GuardNear >= 1 = Guards
+Choice:Fail & TownThreats >= 3 = Guards
 NpcRoyal = Guards
 NpcGuild:KnightlyOrder = Guards
 NpcType:KnightlyGuard = Guards
@@ -4604,6 +5491,8 @@ Base = 15
 # Fail | Brave. Own numbers Peek, Service, Training (1/0), Rule (1 = can't be bent: members only, too soon, too skilled),
 # Roll (0..1), Inside. Yield = the denied thing granted (Rule = a frightened excuse instead) | Refuse | Escalate.
 [First:FistsDeniedOutcome]
+Choice:Fail & GuardNear >= 1 = Escalate
+Choice:Fail & TownThreats >= 3 = Escalate
 Choice:Success & Rule >= 1 & Is:Tough = Refuse
 Choice:Success = Yield
 Choice:Brave = Escalate
@@ -4616,6 +5505,8 @@ Default = Refuse
 
 # What Escalate does (the punch reactions): HitBack | ThrowOut | Guards | Retaliate.
 [First:FistsDeniedEscalate]
+GuardNear >= 1 = Guards
+Choice:Fail & TownThreats >= 3 = Guards
 NpcRoyal = Guards
 NpcGuild:KnightlyOrder = Guards
 NpcType:KnightlyGuard = Guards
@@ -4726,6 +5617,45 @@ Base = 1.4
 # ================= v0.85.1: peek again / haggle (user 2026-12-21 05:24) =================
 # How long (game minutes) a new ask counts as "so soon" after the last peek ended. The row stays, greyed; pressing it gives
 # [Peek:Again:<Shown|Refused|Declined>]. Own numbers Shown / Refused / Declined (1 for the last outcome), Minutes.
+# v0.88.1 (user 2026-12-21 15:59): after an NPC "no" the peek row becomes a BEG instead of going grey. [Sum:PeekBegChance]
+# scales [Sum:PeekChance] for a beg (own numbers Beg = this beg 1, 2..., Begs; tone counts); [Sum:PeekBegMax] = begs per
+# NPC per day (own number Begs) before the row goes grey ([Peek:AgainSoon:Refused] lines). Row keys (Player Writer 2):
+# [Peek:Beg:Look:<Look>:<Tone>] > [Peek:Beg:<Tone>], then [Peek:Beg:Again:<Tone>]; NPC answers (NPC Writer 2):
+# [Peek:Beg:<Yes|Delighted|Free|Price|SoftNo|Busted>:<Mood>] > [Peek:Beg:<Outcome>] (+ variants).
+[Sum:PeekBegChance]
+Base = 0.5
+Beg >= 2 = x0.6
+Beg >= 3 = x0.6
+NpcArch:Jester = x1.4
+NpcArch:Lover = x1.3
+NpcArch:Caregiver = x1.2
+NpcArch:Innocent = x1.1
+Is:Lewd = x1.2
+NpcArch:Hero = x0.7
+NpcArch:Ruler = x0.5
+NpcSocial:Nobility = x0.6
+NpcRoyal = x0.3
+Tag:Charmer >= 15 = x1.2
+Tag:Creep >= 15 = x0.6
+Opinion >= 30 = x1.2
+Opinion <= -20 = x0.6
+# tone (rule 18): a polite plea moves the soft-hearted, a blunt one only the rough sort
+Tone:Polite = x1.15
+Tone:Polite & NpcSocial:Nobility = x1.2
+Tone:Blunt = x0.8
+Tone:Blunt & NpcArch:Outlaw = x1.3
+Tone:Blunt & NpcSocial:Underworld = x1.2
+Min = 0
+Max = 1
+
+[Sum:PeekBegMax]
+Base = 2
+Is:Lewd = set 3
+NpcArch:Jester = +1
+NpcArch:Ruler = -1
+NpcRoyal = set 0
+Min = 0
+
 [Sum:PeekAgainSoon]
 Base = 120
 Refused >= 1 = set 360
@@ -4757,3 +5687,1530 @@ Max = 0.6
 True = Price*1.25
 NpcArch:Outlaw = x1.1
 Is:PeekPoor = x0.9
+
+# =====================================================================================================================
+# v0.87.0 FACE ENGINE, step 1 (Face.cs; spec research/portrait-mood-overhaul-brainstorm.md). Choice = the MOMENT.
+# Step 1 kept every face as before (the rows below are the old hard-coded calls). Step 2 (v0.87.1): the REST face follows the
+# feel ([First:FaceRest]), so the opinion band no longer sets a lasting face (OpinionBand:* = Skip); LINE faces ([First:FaceLine]).
+# Faces: Ang | Hap | Neutral | Skip (Skip = no face change, the feel still moves). A moment with no row uses its
+# call site's old face / hold. Hold 0 = for the rest of the talk (a "lasting" face); a timed face sits on top of the
+# lasting face, which sits on top of the rest face, and the portrait goes back down the stack when it ends.
+# Moments: ExpandedTalk:<Happy|Angry|Neutral>, AskRepeat, ResponseEscalation, BribeOffended, LookWelcome, Quest:<Accept|Decline>,
+# OpinionBand:<Low|Mid|High>, OpinionDrop, PeekExpected, PeekUpper, PeekWarning, PeekOver, PeekDelighted, SpaceStepBack,
+# SpaceWarning, SpaceDismissal, SilentTreatment, Dismissed, Punch, Slap, EyesUp, PersuadedToTalk, ThreatStoodUp,
+# Roll:WinStreak, Roll:LosStreak (DP 1.10.0+: two won / lost answer rolls in a row). Overlays only: ResponseWin, ResponseLos,
+# RefusedBrushOff, BribeTaken, BribeRefused, IntimidateFailed. Feel only: Opinion (own number Delta), Roll:Win, Roll:Los.
+# Own numbers everywhere: Feel, FeelStart, FeelIntensity (also Web numbers in any table, hidden, never shown).
+# =====================================================================================================================
+[First:FaceReact]
+# v0.87.2 step 3: stoic NPCs (low expressiveness) don't show small moments; strong ones (punch, dismissal...) still show
+Expressiveness < 0.45 & Choice:ExpandedTalk:Happy = Skip
+Expressiveness < 0.45 & Choice:ExpandedTalk:Angry = Skip
+Expressiveness < 0.45 & Choice:OpinionDrop = Skip
+# v0.87.3 step 4: moment faces. Rest = drop any lasting / timed face (back to the rest face).
+Choice:ApologyAccepted = Rest
+Choice:Greet:Reunion = Hap
+Choice:Greet:Grudge = Ang
+Choice:Greet:WitnessApprove = Hap
+Choice:Greet:WitnessDisapprove = Ang
+Choice:IdleImpatient = Ang
+# v0.88.0 the player's festive greeting
+Choice:HolidayGreet:Good = Hap
+Choice:HolidayGreet:Offended = Ang
+Choice:HolidayGreet:Flat = Skip
+Choice:IdleSmile = Hap
+Choice:ExpandedTalk:Happy = Hap
+Choice:ExpandedTalk:Angry = Ang
+Choice:ExpandedTalk:Neutral = Neutral
+Choice:AskRepeat = Ang
+Choice:ResponseEscalation = Ang
+Choice:BribeOffended = Ang
+Choice:LookWelcome = Hap
+Choice:Quest:Accept = Hap
+Choice:Quest:Decline = Ang
+Choice:OpinionBand:Low = Skip
+Choice:OpinionBand:Mid = Skip
+Choice:OpinionBand:High = Skip
+Choice:OpinionDrop = Ang
+Choice:PeekExpected = Ang
+Choice:PeekUpper = Neutral
+Choice:PeekWarning = Ang
+Choice:PeekOver = Neutral
+Choice:PeekDelighted = Hap
+Choice:SpaceStepBack = Ang
+Choice:SpaceWarning = Ang
+Choice:SpaceDismissal = Ang
+Choice:SilentTreatment = Ang
+Choice:Dismissed = Ang
+Choice:Punch = Ang
+Choice:Slap = Ang
+Choice:EyesUp = Ang
+Choice:PersuadedToTalk = Neutral
+Choice:ThreatStoodUp = Ang
+# v0.89.2 (user 16:03: still smiling after a punch): the player's punch / raised fists / a won threat set the face
+Choice:Punched:Angry = Ang
+Choice:Punched:Flee = Ang
+Choice:Punched:Guards = Ang
+Choice:Punched:HitBack = Ang
+Choice:Punched:Retaliate = Ang
+Choice:Punched:Scared = Ang
+Choice:Punched:ThrowOut = Ang
+Choice:Punched:Miss = Ang
+Choice:Punched:Laugh = Neutral
+Choice:Punched:Respect = Neutral
+# v0.99.5 touch
+Choice:Touched:Enjoy = Hap
+Choice:Touched:Tease = Hap
+Choice:Touched:Flinch = Ang
+Choice:Touched:Slap = Ang
+Choice:Touched:Bust = Ang
+Choice:Touched:Flee = Ang
+# v0.99.22 double down
+Choice:DoubleDown:Win = Hap
+Choice:DoubleDown:Flat = Neutral
+Choice:DoubleDown:Fail = Ang
+Choice:TouchInvite:* = Hap
+Choice:TouchBribe:Fail = Ang
+Choice:Punched:PeekYield = Skip
+Choice:Fists:Challenge = Ang
+Choice:Fists:Guards = Ang
+Choice:Fists:Wary = Ang
+Choice:Fists:Nervous = Neutral
+Choice:Fists:BackAway = Neutral
+Choice:Fists:Amused = Neutral
+Choice:Intimidated = Ang
+Choice:Threat:GiveIn = Ang
+# v0.95.0 timed replies: an abandoned offer / a silence that matters
+Choice:Quick:Lapse = Ang
+Choice:Quick:Silence:* = Ang
+# v0.90.1 (face audit A/B): every recorded act of the talk arrives as Act:<key> (TownTalk.Record). By kind
+# ([First:MomentKind]); acts with no row keep the face as it is.
+Choice:Act:* & Kind:Gift = Hap
+Choice:Act:* & Kind:Praise = Hap
+Choice:Act:* & Kind:Insult = Ang
+Choice:Act:* & Kind:Threat = Ang
+Choice:Act:* & Kind:Hostile = Ang
+Choice:Act:* = Skip
+Choice:Roll:LosStreak = Ang
+Choice:Roll:WinStreak = Hap
+
+# Seconds the face holds (0 = the rest of the talk). No row = the call site's own value.
+[Sum:FaceHold]
+Choice:HolidayGreet:Good = set 3
+Choice:HolidayGreet:Offended = set 4
+Choice:ExpandedTalk:Happy = set 3
+Choice:ExpandedTalk:Angry = set 3
+Choice:ExpandedTalk:Neutral = set 3
+Choice:AskRepeat = set 4
+Choice:Quest:Accept = set 6
+Choice:Quest:Decline = set 6
+Choice:OpinionDrop = set 4
+Choice:SpaceStepBack = set 4
+Choice:SpaceWarning = set 8
+Choice:Punch = set 5
+Choice:Slap = set 5
+Choice:EyesUp = set 5
+Choice:ResponseEscalation = set 0
+Choice:BribeOffended = set 0
+Choice:Dismissed = set 0
+Choice:SilentTreatment = set 0
+Choice:Greet:Reunion = set 4
+Choice:Greet:Grudge = set 6
+Choice:Greet:WitnessApprove = set 2
+Choice:Greet:WitnessDisapprove = set 3
+# v0.89.2: a punch lasts the talk (0) unless forgiven (ApologyAccepted = Rest); raised fists only for a while
+Choice:Punched:Angry = set 0
+Choice:Punched:Flee = set 0
+Choice:Punched:Guards = set 0
+Choice:Punched:HitBack = set 0
+Choice:Punched:Retaliate = set 0
+Choice:Punched:Scared = set 0
+Choice:Punched:ThrowOut = set 0
+Choice:Punched:Miss = set 0
+Choice:Punched:Laugh = set 0
+Choice:Punched:Respect = set 0
+Choice:Touched:Enjoy = set 5
+Choice:Touched:Tease = set 4
+Choice:Touched:Flinch = set 6
+Choice:Touched:Slap = set 0
+Choice:Touched:Bust = set 0
+Choice:Touched:Flee = set 0
+Choice:DoubleDown:Win = set 6
+Choice:DoubleDown:Flat = set 3
+Choice:DoubleDown:Fail = set 6
+Choice:TouchInvite:* = set 5
+Choice:TouchBribe:Fail = set 5
+Choice:Fists:Challenge = set 8
+Choice:Fists:Guards = set 0
+Choice:Fists:Wary = set 6
+Choice:Fists:Nervous = set 6
+Choice:Fists:BackAway = set 6
+Choice:Fists:Amused = set 4
+Choice:Intimidated = set 0
+Choice:Threat:GiveIn = set 0
+Choice:Quick:Lapse = set 3
+Choice:Quick:Silence:* = set 3
+# v0.90.1 acts by kind (0 = the rest of the talk)
+Choice:Act:* & Kind:Gift = set 4
+Choice:Act:* & Kind:Praise = set 3
+Choice:Act:* & Kind:Insult = set 4
+Choice:Act:* & Kind:Threat = set 6
+Choice:Act:* & Kind:Hostile = set 0
+# v0.87.2 step 3: expressive NPCs hold a face longer, stoic ones shorter; children quick, the elderly slow (0 = lasting stays 0)
+True = x(0.6 + 0.4*Expressiveness)
+Is:Children = x0.7
+Age:Elderly = x1.3
+Min = 0
+
+# A timed face only replaces a running timed face of the same or higher priority (step 1: all equal = as before).
+[Sum:FacePriority]
+Base = 1
+# line faces are the weakest: they never cover a moment's face
+Choice:Line:Happy = set 0.5
+Choice:Line:Angry = set 0.5
+
+# Seconds a timed face must have shown before an equal-priority face may replace it (0 = as before; no flicker guard yet).
+[Sum:FaceMinHold]
+Base = 0
+
+# Win / Los reaction overlays (portrait reaction frames + sound): Win | Los | None.
+[First:FaceOverlay]
+Choice:ResponseWin = Win
+Choice:ResponseLos = Los
+# v0.90.0: Second chances results carry the act (Response:Win|Los:<Apology|Smooth|Bribe|Intimidate...>)
+Choice:Response:Win:* = Win
+Choice:Response:Los:* = Los
+Choice:AskRepeat = Los
+Choice:Quest:Accept = Win
+Choice:Quest:Decline = Los
+Choice:RefusedBrushOff = Los
+Choice:OpinionDrop = Los
+Choice:EyesUp = Los
+Choice:BribeTaken = Win
+Choice:BribeRefused = Los
+Choice:IntimidateFailed = Los
+
+# The face the NPC rests on at talk start. Rep = Dynamic Portraits' reputation read (as before step 1); Ang | Hap | Neutral.
+# v0.87.1 step 2: most people rest Neutral; only a strong feel holds Hap / Ang. Own numbers Feel and RestWas (-1 Ang,
+# 0 Neutral, 1 Hap): a face already held needs less to stay (no flicker). Rep = Dynamic Portraits' reputation read (step 1).
+[First:FaceRest]
+Refused = Ang
+RestWas == 1 & Feel*Expressiveness >= 30 = Hap
+RestWas == -1 & Feel*Expressiveness <= -30 = Ang
+Feel*Expressiveness >= 40 = Hap
+Feel*Expressiveness <= -40 = Ang
+Default = Neutral
+
+# Seconds a rest face holds before the feel may change it again (it also never changes mid-sentence).
+[Sum:FaceRestHold]
+Base = 2
+
+# v0.87.1 step 2: LINE FACES. The face of the NPC line now starting, from its section's mood key (LinePart:<part> = any
+# colon part of the picked section; Face:<Ang|Hap|None> = the face a feature set for this line). Ang | Hap | Skip.
+[First:FaceLine]
+# a masked or stoic NPC keeps its face through its own lines
+Masked >= 1 = Skip
+Expressiveness < 0.45 = Skip
+LinePart:Angry = Ang
+LinePart:Happy = Hap
+Default = Skip
+
+# Seconds a line face holds (own number Chars = the line's length), then the face eases back to the lasting / rest face.
+[Sum:FaceLineHold]
+Base = 2
+True = min(Chars*0.04, 4)
+
+# ---- Inner state: FEEL toward the player now (-100..100) ----
+# Built at talk start from everything the NPC already knows about you.
+[Sum:FeelStart]
+Base = 0
+# Disposition = the talk disposition (reputation, faction feelings and this NPC's own opinion together)
+True = 0.6*Disposition
+True = 2*DayMood
+True = 4*min(MemGood, 5) - 5*min(MemGrudge, 5)
+Bonded >= 1 = +10
+True = 2*min(WitnessGood, 5) - 3*min(WitnessBad, 8)
+True = clamp(0.25*Trust, -15, 15)
+# v0.90.3 (face audit gap 6): the rest of the web the NPC brings into the talk
+True = clamp(0.3*AreaRep, -12, 12)
+True = clamp(0.3*AreaGossip, -10, 10)
+True = -4*Prejudice
+True = 4*Taste
+Is:SolemnToday = -5
+HolidayKeen:Devoted & HolidayWhen:Day & !Is:SolemnToday = +6
+HolidayKeen:Celebrates & HolidayWhen:Day & !Is:SolemnToday = +4
+True = -10*min(Fear, 2)
+Refused = -20
+Min = -100
+Max = 100
+
+# How much every moment moves it.
+[Sum:FeelShift]
+Choice:Opinion = 2*Delta
+Choice:Punch = -35
+Choice:Slap = -25
+Choice:EyesUp = -12
+Choice:Dismissed = -15
+Choice:SilentTreatment = -10
+Choice:ResponseEscalation = -15
+Choice:BribeOffended = -15
+Choice:ThreatStoodUp = -10
+Choice:IntimidateFailed = -8
+Choice:HolidayGreet:Good = 6
+Choice:HolidayGreet:Offended = -10
+Choice:SpaceStepBack = -6
+Choice:SpaceWarning = -10
+Choice:SpaceDismissal = -15
+Choice:AskRepeat = -6
+Choice:OpinionDrop = -3
+Choice:Quest:Accept = 12
+Choice:Quest:Decline = -8
+Choice:BribeTaken = 6
+Choice:ResponseWin = 6
+Choice:ResponseLos = -4
+# v0.90.0 (audit fix C): overlays now move the feel. Second chances by act (specific rows first, then the * rows)
+# (a Sum adds every matching row: the * row first, the act rows "set" over it)
+Choice:Response:Win:* = 6
+Choice:Response:Win:Apology = set 8
+Choice:Response:Win:Smooth = set 6
+Choice:Response:Win:Bribe = set 4
+Choice:Response:Win:Intimidate = set -15
+Choice:Response:Los:* = -4
+Choice:Response:Los:Intimidate = set -8
+Choice:Response:Los:Bribe = set -6
+Choice:LookWelcome = 8
+Choice:PeekDelighted = 10
+Choice:PersuadedToTalk = 8
+Choice:Roll:Win = 3
+Choice:Roll:Los = -3
+Choice:Line:Happy = 1
+Choice:Line:Angry = -1
+Choice:ApologyAccepted = 15
+Choice:IdleImpatient = -3
+Choice:IdleSmile = 1
+# v0.89.2 the player's own violence
+Choice:Punched:Angry = -40
+Choice:Punched:Flee = -40
+Choice:Punched:Guards = -40
+Choice:Punched:HitBack = -40
+Choice:Punched:Retaliate = -40
+Choice:Punched:Scared = -40
+Choice:Punched:ThrowOut = -40
+Choice:Punched:Miss = -20
+Choice:Punched:Laugh = -10
+Choice:Punched:Respect = -15
+# v0.99.5 touch
+Choice:Touched:Enjoy = 6
+Choice:Touched:Tease = 2
+Choice:Touched:Flinch = -15
+Choice:Touched:Slap = -25
+Choice:Touched:Bust = -30
+Choice:Touched:Flee = -25
+Choice:DoubleDown:Win = 12
+Choice:DoubleDown:Fail = -15
+Choice:TouchInvite:Accept = 6
+Choice:TouchInvite:Offer = 2
+Choice:TouchInvite:Tease:Win = 4
+Choice:TouchBribe:Fail = -10
+Choice:Punched:PeekYield = -30
+Choice:Fists:Challenge = -12
+Choice:Fists:Guards = -15
+Choice:Fists:Wary = -10
+Choice:Fists:Nervous = -10
+Choice:Fists:BackAway = -10
+Choice:Fists:Amused = -3
+Choice:Intimidated = -25
+Choice:Threat:GiveIn = -35
+# v0.90.1 acts by kind (on top of the opinion change's own 2*Delta)
+Choice:Act:* & Kind:Gift = 10
+Choice:Act:* & Kind:Praise = 6
+Choice:Act:* & Kind:Warm = 3
+Choice:Act:* & Kind:Money = 2
+Choice:Act:* & Kind:Cold = -4
+Choice:Act:* & Kind:Refusal = -2
+Choice:Act:* & Kind:Insult = -8
+Choice:Act:* & Kind:Threat = -12
+Choice:Act:* & Kind:Hostile = -20
+# who takes things harder or lighter
+NpcArch:Ruler & Choice:Punch = x1.3
+NpcArch:Innocent & Choice:Punch = x1.2
+NpcArch:Jester = x0.8
+NpcArch:Outlaw & Choice:BribeTaken = x1.5
+
+# Points per second the feel eases back towards where it started.
+[Sum:FeelSettle]
+Base = 1.5
+NpcArch:Innocent = x1.5
+NpcArch:Ruler = x0.6
+NpcArch:Outlaw = x0.8
+Is:Children = x2
+
+# v0.89.2 (user 16:03): how hostile a moment is (Choice = moment). Summed per talk into the own number Hostile;
+# Hostile >= 1 drops the social mask ([First:FaceMask]): nobody keeps a shop smile after being punched or threatened.
+[Sum:FaceHostile]
+Choice:Punched:Angry = 1
+Choice:Punched:Flee = 1
+Choice:Punched:Guards = 1
+Choice:Punched:HitBack = 1
+Choice:Punched:Retaliate = 1
+Choice:Punched:Scared = 1
+Choice:Punched:ThrowOut = 1
+Choice:Punched:Miss = 1
+Choice:Punched:Laugh = 1
+Choice:Punched:Respect = 1
+Choice:Touched:Slap = 1
+Choice:Touched:Bust = 1
+Choice:Touched:Flee = 1
+Choice:Punched:PeekYield = 1
+Choice:Fists:Challenge = 1
+Choice:Fists:Guards = 1
+Choice:Fists:Wary = 1
+Choice:Fists:Nervous = 1
+Choice:Fists:BackAway = 1
+Choice:Fists:Amused = 0.5
+Choice:Intimidated = 1
+Choice:ThreatStoodUp = 1
+Choice:Threat:GiveIn = 1
+Choice:Punch = 1
+Choice:Slap = 1
+Choice:Dismissed = 1
+Choice:SilentTreatment = 1
+Choice:ResponseEscalation = 1
+Choice:BribeOffended = 0.5
+# v0.90.0: overlays count too (audit gap 3: a failed money threat must drop the shop smile)
+Choice:IntimidateFailed = 1
+Choice:Response:Win:Intimidate = 1
+Choice:Response:Los:Intimidate = 1
+# v0.90.1 acts by kind
+Choice:Act:* & Kind:Hostile = 1
+Choice:Act:* & Kind:Threat = 1
+Choice:Act:* & Kind:Insult = 0.5
+
+# v0.90.2 (face audit D, user pick 2026-12-21 16:21): the mood section every line picker uses (Angry | Neutral | Happy).
+# No row = today's disposition band (own number Mood -1/0/1), exactly as before. Rows here bring the words in line with
+# the face: after a punch or a threat (Hostile) or a strong bad feel the NPC talks angry even if the band is still good.
+[First:LineMood]
+Hostile >= 1 = Angry
+Feel <= -40 & Mood >= 0 = Angry
+
+# v0.90.1 (face audit B, user pick 2026-12-21 16:21): what KIND of moment this is (Choice = the moment name). Face
+# tables key on Kind:<word> so a new moment needs one row here. Words: Hostile Threat Insult Refusal Gift Praise Money
+# Warm Cold Mood (follows the mood only) Covered (the call site already sets its own face: no Act rows) None (unmapped). Specific rows before * rows.
+[First:MomentKind]
+# v0.99.5 touch: the touch sets its own face
+Choice:Act:Touch* = Covered
+Choice:Act:DoubleDown* = Covered
+Choice:Act:TouchInvite* = Covered
+Choice:Act:TouchBribe* = Covered
+Choice:Act:Threat* = Covered
+Choice:Act:Coerced = Covered
+Choice:Act:Punch* = Covered
+Choice:Act:Intimidat* = Covered
+Choice:Act:FistsRaised* = Covered
+Choice:Act:ApologyAccepted = Covered
+Choice:Act:HolidayGreet = Covered
+Choice:Act:Space* = Covered
+Choice:Act:Dismissed = Covered
+Choice:Act:Bribe* = Covered
+Choice:Act:AskRepeatRefused = Covered
+Choice:Act:HitLanded = Covered
+Choice:Act:Donation = Gift
+Choice:Act:PromotionProud = Praise
+Choice:Act:PeekShown = Warm
+Choice:Act:FriendlyAnswer = Warm
+Choice:Act:TonePassed = Warm
+Choice:Act:PeekPaid = Money
+Choice:Act:DemandPaid = Money
+Choice:Act:DemandHaggled = Money
+Choice:Act:PromotionEnvious = Cold
+Choice:Act:ToneFailed = Cold
+Choice:Act:ResponseEnded = Cold
+Choice:Act:TooManyQuestions = Cold
+Choice:Act:AskRepeatAnnoyed = Cold
+Choice:Act:PeekAgain = Cold
+Choice:Act:PeekBeg = Cold
+Choice:Act:PeekAsked = Mood
+Choice:Act:PeekSoftNo = Refusal
+Choice:Act:PeekRefused = Refusal
+Choice:Act:DemandHaggleOffended = Insult
+Choice:Act:DemandCalledOut = Insult
+Choice:Act:DemandIgnored = Insult
+Choice:Act:DemandRefused = Insult
+Choice:Act:PeekUnderpaid = Insult
+Choice:Act:PeekOverstay = Insult
+Choice:Act:BustedPatience = Insult
+Choice:Act:BustedStaring = Insult
+Choice:Act:Retaliation* = Insult
+Choice:Act:PeekThreat = Threat
+Choice:Act:FistsDeal = Threat
+Choice:Act:FistsDenied = Threat
+Choice:Act:HitDodged = Hostile
+Choice:Act:ThrownOut = Hostile
+# the call-site moments (for Kind: rows in any table)
+Choice:Punched:Laugh = Cold
+Choice:Punched:Respect = Cold
+Choice:Punched:PeekYield = Threat
+Choice:Punched:* = Hostile
+# v0.99.5 touch
+Choice:Touched:Enjoy = Warm
+Choice:Touched:Tease = Warm
+Choice:Touched:Flinch = Insult
+Choice:Touched:* = Hostile
+# v0.99.22 double down
+Choice:DoubleDown:Win = Praise
+Choice:DoubleDown:Flat = Mood
+Choice:DoubleDown:Fail = Insult
+Choice:TouchInvite:* = Warm
+Choice:TouchBribe:Fail = Insult
+Choice:Fists:Amused = Cold
+Choice:Fists:* = Threat
+Choice:Intimidated = Threat
+Choice:ThreatStoodUp = Threat
+Choice:Threat:GiveIn = Threat
+Choice:Quick:* = Cold
+Choice:IntimidateFailed = Threat
+Choice:Response:Win:Intimidate = Threat
+Choice:Response:Win:* = Warm
+Choice:Response:Los:* = Cold
+Choice:Punch = Hostile
+Choice:Slap = Hostile
+Choice:Dismissed = Insult
+Choice:SilentTreatment = Insult
+Choice:ResponseEscalation = Hostile
+Choice:BribeOffended = Insult
+Choice:BribeTaken = Money
+Choice:EyesUp = Insult
+Choice:SpaceStepBack = Cold
+Choice:SpaceWarning = Insult
+Choice:SpaceDismissal = Insult
+Choice:AskRepeat = Cold
+Choice:Quest:Accept = Warm
+Choice:Quest:Decline = Cold
+Choice:LookWelcome = Warm
+Choice:PeekDelighted = Warm
+Choice:ApologyAccepted = Warm
+Choice:Greet:Reunion = Warm
+Choice:Greet:Grudge = Cold
+Choice:HolidayGreet:Good = Warm
+Choice:HolidayGreet:Offended = Insult
+# v0.90.3: moments that only follow the mood (coverage: anything left as None is logged with the debug log on)
+Choice:HolidayGreet:* = Mood
+Choice:OpinionBand:* = Mood
+Choice:OpinionDrop = Cold
+Choice:Roll:LosStreak = Cold
+Choice:Roll:WinStreak = Warm
+Choice:Leak:* = Mood
+Choice:Line:* = Mood
+Choice:Tone:* = Mood
+Choice:IdleImpatient = Cold
+Choice:IdleSmile = Warm
+Choice:Greet:* = Mood
+Choice:ExpandedTalk:* = Mood
+Choice:PersuadedToTalk = Warm
+Choice:PeekExpected = Cold
+Choice:PeekUpper = Mood
+Choice:PeekWarning = Insult
+Choice:PeekOver = Mood
+Default = None
+
+# 0..1: how strongly it is felt right now.
+[Sum:FeelIntensity]
+True = min(abs(Feel)/60, 1)
+
+# ---- v0.87.2 face engine step 3: EXPRESSIVENESS, MASKS, LEAKS ----
+# How much shows on the face (0.2..2): scales the rest thresholds (Feel*Expressiveness), every hold, line faces (below 0.45:
+# none) and leaks. Own number in every face table.
+[Sum:FaceExpressiveness]
+Base = 1
+NpcArch:Jester = +0.5
+NpcArch:Lover = +0.4
+NpcArch:Explorer = +0.3
+NpcArch:Innocent = +0.2
+NpcArch:Hero = +0.1
+NpcArch:Caregiver = +0.1
+NpcArch:Ruler = -0.5
+NpcArch:Sage = -0.4
+NpcArch:Magician = -0.2
+NpcArch:Creator = -0.1
+NpcRace:HighElf = -0.2
+NpcRace:DarkElf = -0.1
+NpcRace:Argonian = -0.1
+NpcRace:Nord = +0.2
+NpcRace:Redguard = +0.1
+NpcRace:Khajiit = +0.1
+NpcSocial:Nobility = -0.2
+Is:GuardLike = -0.2
+Is:Children = +0.6
+Age:Elderly = -0.2
+Min = 0.2
+Max = 2
+
+# The social mask while at work or on duty: Hap = a professional smile, Neutral = composure, None = the true face shows.
+# Own number RestWas (the true rest face: -1 Ang, 0 Neutral, 1 Hap). A mask covers the rest face and the NPC's own line
+# faces; strong moments (a punch, a dismissal) still break through.
+[First:FaceMask]
+Hostile >= 1 = None
+Refused = None
+Is:Children = None
+NpcArch:Lover = None
+NpcArch:Jester = None
+Feel <= -60 = None
+Services >= 1 & Feel > -60 = Hap
+Is:GuardLike = Neutral
+NpcSocial:Nobility = Neutral
+NpcArch:Ruler = Neutral
+Trust <= -20 = Neutral
+Default = None
+
+# Seconds between leak checks while a mask covers a different true face.
+[Sum:FaceLeakEvery]
+Base = 6
+NpcArch:Ruler = x1.5
+Is:GuardLike = x1.3
+
+# Chance per check that the true face flashes through (own number Gap: 2 = Ang under a smile or the other way round).
+[Sum:FaceLeak]
+Base = 0.15
+True = 0.25*FeelIntensity
+Gap >= 2 = +0.1
+True = x(0.5 + 0.5*Expressiveness)
+NpcArch:Ruler = x0.5
+Is:GuardLike = x0.6
+Min = 0
+Max = 0.7
+
+# Seconds the true face shows when it leaks.
+[Sum:FaceLeakHold]
+Base = 0.6
+
+# UNUSED since v0.89.0 (user 15:42: no flavour notices). Was: chance the player notices the slip (a glance line).
+[Sum:FaceLeakNotice]
+Base = 0
+True = max(PER - 40, 0)/150
+True = Etiquette/400
+True = Streetwise/400
+Min = 0
+Max = 0.8
+
+# ---- v0.87.3 face engine step 4: TONE, IDLE DRIFT, MOMENT FACES ----
+# A short expression when the player speaks in a tone, before the answer: Ang | Hap | Skip.
+[First:FaceTone]
+Expressiveness < 0.6 = Skip
+Masked >= 1 = Skip
+Tone:Blunt & NpcArch:Jester = Hap
+Tone:Blunt & NpcArch:Outlaw = Hap
+Tone:Blunt & NpcArch:Ruler = Ang
+Tone:Blunt & NpcSocial:Nobility = Ang
+Tone:Blunt & NpcArch:Caregiver = Skip
+Tone:Blunt & NpcArch:Innocent = Skip
+Tone:Polite & NpcArch:Lover = Hap
+Tone:Polite & NpcArch:Caregiver = Hap
+Tone:Polite & NpcArch:Innocent = Hap
+Tone:Polite & NpcArch:Outlaw & Feel < 0 = Ang
+Default = Skip
+
+[Sum:FaceToneHold]
+Base = 1.2
+Is:Children = x0.7
+
+# Seconds of the player saying nothing before the NPC shows impatience (once per silence). Own number Idle.
+[Sum:FacePatience]
+Base = 25
+True = x(ArchPatience)
+DayMood:Hurried = x0.6
+DayMood:Tired = x1.3
+Is:Children = x0.7
+NpcArch:Sage = x1.3
+
+# Seconds between idle smile checks, and the chance of a smile in the silence.
+[Sum:FaceIdleEvery]
+Base = 8
+
+[Sum:FaceIdleSmile]
+Base = 0
+NpcArch:Lover = +0.35
+NpcArch:Jester = +0.2
+Is:Children = +0.1
+Feel >= 30 = +0.1
+Feel < 0 = set 0
+Masked >= 1 = set 0
+
+# The face moment at the greeting, once the portrait shows: Reunion | Grudge | WitnessApprove | WitnessDisapprove | None.
+# Own number AwayDays (days since the player last talked to this NPC).
+[First:FaceGreet]
+Refused = None
+Bonded >= 1 & AwayDays >= 7 & Feel >= 0 = Reunion
+MemGrudge >= 2 & GrudgeForgive < 1 = Grudge
+WitnessBad >= 3 = WitnessDisapprove
+WitnessGood >= 3 = WitnessApprove
+Default = None
+
+# ================= v0.88.0: HOLIDAYS phase 1 (user go 2026-12-21; research/holidays-cm-spec.md, Holidays.cs) =================
+# CM's OWN calendar (vanilla's GetHolidayId and its arrival popup are untouched). Daggerfall's table (53 holidays), with two
+# fixes the user approved: the Day of Shame and Koomu Alazer'i are in Sentinel (their own texts say so; vanilla fires them
+# in Betony / Ykalon). The 9 holidays vanilla never fires (their regions have no towns) are kept by TAGGED NPCs anywhere
+# instead (user 15:42), plus dated race observances only (no invented dates, user answer 5).
+# Rows: "<date condition> [& <region or NPC condition>] = <Occasion>". A row with no NPC condition belongs to the region
+# (the town keeps it: own number ByRegion = 1); a row with an NPC condition is that NPC's own observance.
+# Date words: DayOfYear (1-360), DayOfMonth (1-30), Month (1-12), Month:<MorningStar..EveningStar>, Season:<S>,
+# Moon:<Masser|Secunda>:<New|OneWax|HalfWax|ThreeWax|Full|ThreeWane|HalfWane|OneWane>, DarkMoon (both moons new),
+# Region:<name without spaces/apostrophes, e.g. AlikrDesert>, RegionRace:<Breton|Redguard>.
+# Each occasion also has its eve (the day before) and its after (the day after): Holiday:<N>, HolidayEve:<N>,
+# HolidayAfter:<N> in any table. Do NOT use Holiday words or negated NPC conditions in these lists.
+[List:Holidays]
+# --- every region
+DayOfYear == 1 = NewLife
+DayOfYear == 15 = SouthWindsPrayer
+DayOfYear == 46 = HeartsDay
+DayOfYear == 67 = FirstPlanting
+DayOfYear == 118 = JestersDay
+DayOfYear == 127 = SecondPlanting
+DayOfYear == 166 = MidYear
+DayOfYear == 190 = MerchantsFestival
+DayOfYear == 200 = SunsRest
+DayOfYear == 237 = HarvestsEnd
+DayOfYear == 243 = TalesAndTallows
+DayOfYear == 283 = WitchesFestival
+DayOfYear == 300 = EmperorsDay
+DayOfYear == 320 = WarriorsFestival
+DayOfYear == 345 = NorthWindsPrayer
+# Old Life: in vanilla's list of holidays but never in its table; everyone keeps it (temples keenest)
+DayOfYear == 360 = OldLife
+# --- regional (vanilla's regions, two fixed)
+DayOfYear == 12 & Region:AlikrDesert = Ovanka
+DayOfYear == 18 & Region:YeorthBurrowland = WakingDay
+DayOfYear == 35 & Region:Dwynnen = Othroktide
+DayOfYear == 38 & Region:GlenumbraMoors = DayOfRelease
+DayOfYear == 57 & Region:Ykalon = PerseveranceDay
+DayOfYear == 69 & Region:DragontailMountains = DayOfWaiting
+DayOfYear == 86 & Region:AlikrDesert = FestivalOfBlades
+DayOfYear == 103 & Region:Daggerfall = DayOfTheDead
+DayOfYear == 110 & Region:Sentinel = DayOfShame
+DayOfYear == 140 & Region:Northmoor = FireFestival
+DayOfYear == 151 & Region:AbibonGora = DrighRZimb
+DayOfYear == 173 & Region:Daggerfall = DancingDay
+DayOfYear == 174 & Region:Alcaire = Tibedetha
+DayOfYear == 192 & Region:Antiphyllos = DivadEtept
+DayOfYear == 209 & Region:AlikrDesert = FieryNight
+DayOfYear == 212 & Region:Ayasofya = MaidenKatrica
+DayOfYear == 221 & Region:Sentinel = KoomuAlazeri
+DayOfYear == 231 & Region:Anticlere = AppreciationDay
+DayOfYear == 246 & Region:WrothgarianMountains = Khurat
+DayOfYear == 252 & Region:Lainlyn = Riglametha
+DayOfYear == 259 & Region:Betony = ChildrensDay
+DayOfYear == 275 & Region:AlikrDesert = DirijTereur
+DayOfYear == 293 & Region:Glenpoint = BrokenDiamonds
+DayOfYear == 303 & Region:Satakalaam = SerpentsDance
+DayOfYear == 308 & Region:GlenumbraMoors = MoonFestival
+DayOfYear == 318 & Region:Pothago = HelAnseilak
+DayOfYear == 348 & Region:AlikrDesert = BaranthDo
+DayOfYear == 354 & Region:Kairou = Chila
+DayOfYear == 355 & Region:Wayrest = Saturalia
+# --- the 9 lost holidays: kept by tagged NPCs anywhere (keenness below decides who is keen)
+DayOfYear == 2 & NpcRace:Breton = ScourDay
+DayOfYear == 32 & NpcRace:Breton = MadPelagius
+DayOfYear == 85 & NpcRace:Breton = FlowerDay
+DayOfYear == 16 & NpcRace:Redguard & NpcSocial:Commoners = DayOfLights
+DayOfYear == 16 & NpcRace:Redguard & NpcGuild:Temple = DayOfLights
+DayOfYear == 58 & NpcRace:Redguard = AdurosNau
+DayOfYear == 224 & NpcRace:Redguard & NpcSocial:Commoners = FeastOfTheTiger
+DayOfYear == 150 & NpcRace:Breton = FishingDay
+DayOfYear == 150 & NpcRace:Nord = FishingDay
+DayOfYear == 91 & NpcRace:Breton & Age:Elderly = Gardtide
+DayOfYear == 91 & NpcRace:Breton & NpcArch:Sage = Gardtide
+DayOfYear == 129 & NpcGuild:Temple = MarukhsDay
+DayOfYear == 129 & NpcGuild:HolyOrder = MarukhsDay
+DayOfYear == 129 & NpcArch:Sage = MarukhsDay
+DayOfYear == 129 & NpcArch:Caregiver = MarukhsDay
+DayOfYear == 129 & NpcArch:Lover = MarukhsDay
+DayOfYear == 129 & Is:Lewd = MarukhsDay
+# --- dated race observances (homesick NPCs keep them abroad)
+DayOfYear == 43 & NpcRace:Nord = FeastOfTheDead
+DayOfYear == 81 & NpcRace:DarkElf = Hogithum
+DayOfYear == 308 & NpcRace:Khajiit = MoonFestival
+DarkMoon & NpcRace:Khajiit = DarkMoon
+# The Seasons of Argonia: the whole month (observances by month; months with none named are left out)
+Month == 1 & NpcRace:Argonian = Vakka
+Month == 2 & NpcRace:Argonian = Xeech
+Month == 3 & NpcRace:Argonian = Sisei
+Month == 5 & NpcRace:Argonian = ChukkaSei
+Month == 6 & NpcRace:Argonian = RootTalk
+Month == 7 & NpcRace:Argonian = ThtithilGah
+Month == 10 & NpcRace:Argonian = ShajaNushmeeko
+Month == 11 & DayOfMonth >= 25 & NpcRace:Argonian = SaxhleelGathering
+Month == 12 & NpcRace:Argonian = Xulomaht
+
+# Daedra summoning days (vanilla's quest popup table): value = the prince (occasion "Daedra<Prince>", DaedraDay:<Prince>)
+[List:DaedraDays]
+DayOfYear == 1 = ClavicusVile
+DayOfYear == 13 = Meridia
+DayOfYear == 32 = Sheogorath
+DayOfYear == 46 = Sanguine
+DayOfYear == 65 = HermaeusMora
+DayOfYear == 81 = Azura
+DayOfYear == 99 = Peryite
+DayOfYear == 129 = Namira
+DayOfYear == 155 = Hircine
+DayOfYear == 190 = Vaernima
+DayOfYear == 248 = Nocturnal
+DayOfYear == 278 = Malacath
+DayOfYear == 283 = Mephala
+DayOfYear == 302 = Boethiah
+DayOfYear == 320 = MehrunesDagon
+DayOfYear == 350 = MolagBal
+
+# Display names are built in (Holidays.cs); a row "Choice:<Occasion> = <name>" here overrides one (%holiday in lines).
+[First:HolidayName]
+
+# ---------------- Groups of occasions (Choice = the occasion being judged) ----------------
+[Group:SolemnHoliday]
+Any = Choice:DayOfTheDead, Choice:DayOfShame, Choice:BrokenDiamonds, Choice:DivadEtept, Choice:DayOfWaiting, Choice:KoomuAlazeri, Choice:HelAnseilak, Choice:DirijTereur
+
+[Group:SolemnToday]
+Any = Holiday:DayOfTheDead, Holiday:DayOfShame, Holiday:BrokenDiamonds, Holiday:DivadEtept, Holiday:DayOfWaiting
+
+[Group:TempleHoliday]
+Any = Choice:SouthWindsPrayer, Choice:FirstPlanting, Choice:SecondPlanting, Choice:MidYear, Choice:NorthWindsPrayer, Choice:OldLife, Choice:Ovanka, Choice:AppreciationDay, Choice:Khurat, Choice:DirijTereur, Choice:MarukhsDay, Choice:DayOfLights
+
+[Group:ImperialHoliday]
+Any = Choice:EmperorsDay, Choice:Tibedetha
+
+[Group:UniversalHoliday]
+Any = Choice:NewLife, Choice:SouthWindsPrayer, Choice:HeartsDay, Choice:FirstPlanting, Choice:JestersDay, Choice:SecondPlanting, Choice:MidYear, Choice:MerchantsFestival, Choice:SunsRest, Choice:HarvestsEnd, Choice:TalesAndTallows, Choice:WitchesFestival, Choice:WarriorsFestival, Choice:NorthWindsPrayer, Choice:OldLife
+
+[Group:RevelHoliday]
+Any = Choice:NewLife, Choice:ScourDay, Choice:HarvestsEnd, Choice:Saturalia, Choice:JestersDay, Choice:FieryNight, Choice:MaidenKatrica, Choice:FireFestival, Choice:DancingDay, Choice:SerpentsDance, Choice:Othroktide, Choice:DayOfRelease, Choice:PerseveranceDay, Choice:FishingDay, Choice:FeastOfTheTiger, Choice:MadPelagius, Choice:BaranthDo, Choice:Chila, Choice:DrighRZimb, Choice:Riglametha, Choice:FestivalOfBlades, Choice:WakingDay, Choice:AdurosNau
+
+[Group:ArgonianMonth]
+Any = Choice:Vakka, Choice:Xeech, Choice:Sisei, Choice:ChukkaSei, Choice:RootTalk, Choice:ThtithilGah, Choice:ShajaNushmeeko, Choice:SaxhleelGathering, Choice:Xulomaht
+
+# ---------------- KEENNESS (user 15:42): how THIS NPC feels about an occasion ----------------
+# Choice = the occasion; own numbers ByRegion (1 = its region keeps it today/tomorrow/yesterday), Eve, After, Daedra (1/0).
+# Devoted | Celebrates | Mentions | Ignores | Scorns. First matching row wins. Children never scorn (code).
+# It picks the line pool ([Holiday:<N>:<Keen>:<Day|Eve|After>]), the aside/idle chance and the explain answer.
+[First:HolidayKeen]
+# creatures and spirits have no calendar, except a daedra on its prince's day
+Is:Ageless & Daedra < 1 = Ignores
+# --- Daedra days: covens and cults keep their prince's day, the faithful scorn it, everyone else ignores it
+Daedra >= 1 & NpcType:WitchesCoven = Devoted
+Daedra >= 1 & NpcGuild:Witches = Devoted
+Choice:DaedraMalacath & NpcRace:Orc = Devoted
+Choice:DaedraAzura & NpcRace:DarkElf = Celebrates
+Choice:DaedraNocturnal & NpcType:Thieves = Mentions
+Choice:DaedraSanguine & NpcArch:Lover = Mentions
+Choice:DaedraSheogorath & NpcArch:Jester = Mentions
+Choice:DaedraMolagBal & NpcType:VampireClan = Mentions
+Daedra >= 1 & NpcGuild:Necromancers = Mentions
+Daedra >= 1 & NpcGuild:Temple = Scorns
+Daedra >= 1 & NpcGuild:HolyOrder = Scorns
+Daedra >= 1 = Ignores
+# --- the orgiastic springtides (adults only, uncensored only: code)
+Choice:AdurosNau & NpcGuild:Temple = Scorns
+Choice:AdurosNau & NpcSocial:Nobility = Scorns
+Choice:AdurosNau & NpcArch:Innocent = Scorns
+Choice:AdurosNau & NpcArch:Lover = Devoted
+Choice:AdurosNau & Is:Lewd = Devoted
+Choice:AdurosNau = Celebrates
+Choice:WakingDay & NpcArch:Lover = Devoted
+Choice:WakingDay & Is:Lewd = Devoted
+Choice:WakingDay & NpcGuild:Temple = Mentions
+Choice:WakingDay & NpcArch:Innocent = Mentions
+# --- the Orcs' only mountain holiday is a Breton priesthood day
+Choice:Khurat & NpcRace:Orc = Scorns
+# --- temples, saints and gods
+Choice:AppreciationDay & NpcDeity:Mara = Devoted
+Choice:HeartsDay & NpcDeity:Mara = Devoted
+Choice:HeartsDay & NpcDeity:Dibella = Devoted
+Choice:Ovanka & NpcDeity:Stendarr = Devoted
+Choice:DayOfTheDead & NpcDeity:Arkay = Devoted
+Choice:TalesAndTallows & NpcDeity:Arkay = Mentions
+Choice:MarukhsDay & NpcArch:Lover = Scorns
+Choice:MarukhsDay & Is:Lewd = Scorns
+Is:TempleHoliday & NpcGuild:Temple = Devoted
+Is:TempleHoliday & NpcGuild:HolyOrder = Devoted
+Choice:MarukhsDay & NpcArch:Sage = Celebrates
+Choice:MarukhsDay & NpcArch:Caregiver = Celebrates
+Choice:MarukhsDay = Mentions
+# --- sorcery against religion
+Choice:WitchesFestival & NpcType:WitchesCoven = Devoted
+Choice:WitchesFestival & NpcGuild:Witches = Devoted
+Choice:WitchesFestival & NpcGuild:Temple = Scorns
+Choice:WitchesFestival & NpcGuild:HolyOrder = Scorns
+Choice:WitchesFestival & NpcGuild:MagesGuild = Celebrates
+Choice:WitchesFestival & NpcArch:Magician = Celebrates
+Choice:WitchesFestival & NpcArch:Innocent = Mentions
+Choice:TalesAndTallows & NpcGuild:Necromancers = Devoted
+Choice:TalesAndTallows & NpcGuild:MagesGuild = Celebrates
+Choice:TalesAndTallows & NpcArch:Magician = Celebrates
+Choice:TalesAndTallows & NpcArch:Innocent = Mentions
+# --- thieves, merchants, fighters
+Choice:JestersDay & NpcType:Thieves = Devoted
+Choice:JestersDay & NpcArch:Jester = Devoted
+Choice:JestersDay & NpcSocial:Underworld = Celebrates
+Choice:JestersDay & NpcSocial:Nobility = Scorns
+Choice:JestersDay & NpcArch:Ruler = Scorns
+Choice:JestersDay & Is:GuardLike = Scorns
+Choice:MerchantsFestival & NpcSocial:Merchants = Scorns
+Choice:SunsRest & NpcSocial:Merchants = Scorns
+Choice:WarriorsFestival & NpcGuild:FightersGuild = Devoted
+Choice:WarriorsFestival & NpcGuild:KnightlyOrder = Celebrates
+Choice:WarriorsFestival & NpcArch:Hero = Celebrates
+Choice:WarriorsFestival & Is:GuardLike = Scorns
+Choice:HelAnseilak & NpcGuild:KnightlyOrder = Devoted
+Choice:HelAnseilak & NpcGuild:FightersGuild = Celebrates
+# --- Empire and crowns: Imperials love their days, Redguard nobles (Crowns) and outlaws resent them; Emperor's Day is neglected
+Is:ImperialHoliday & NpcRace:Imperial = Devoted
+Is:ImperialHoliday & NpcRace:Redguard & NpcSocial:Nobility = Scorns
+Is:ImperialHoliday & NpcArch:Outlaw = Scorns
+Choice:EmperorsDay & NpcType:Courts = Celebrates
+Choice:EmperorsDay = Mentions
+# --- mockery and youth
+Choice:MadPelagius & NpcArch:Jester = Devoted
+Choice:MadPelagius & NpcSocial:Nobility = Scorns
+Choice:MadPelagius & NpcArch:Ruler = Scorns
+Choice:FlowerDay & Is:Children = Devoted
+Choice:FlowerDay & NpcArch:Innocent = Devoted
+Choice:FlowerDay & NpcArch:Caregiver = Devoted
+Choice:ChildrensDay & Is:Children = Devoted
+Choice:ChildrensDay & NpcArch:Caregiver = Devoted
+Choice:HeartsDay & NpcArch:Lover = Devoted
+Choice:HeartsDay & Is:Children = Celebrates
+# --- an almost dead cult; fishers; the Redguard village feasts
+Choice:Gardtide & Age:Elderly = Devoted
+Choice:Gardtide & NpcArch:Sage = Mentions
+Choice:Gardtide = Ignores
+Choice:FishingDay & NpcSocial:Commoners = Celebrates
+Choice:FishingDay = Mentions
+Choice:DayOfLights & NpcGuild:Temple = Devoted
+# --- solemn days: the caring and the wise keep them; jesters and outlaws shrug
+Is:SolemnHoliday & NpcArch:Jester = Ignores
+Is:SolemnHoliday & NpcArch:Outlaw = Ignores
+Is:SolemnHoliday & ByRegion >= 1 & NpcArch:Caregiver = Devoted
+Is:SolemnHoliday & ByRegion >= 1 & NpcArch:Sage = Devoted
+# --- race observances
+Choice:FeastOfTheDead & NpcRace:Nord = Devoted
+Choice:Hogithum & NpcGuild:Temple = Devoted
+Choice:Hogithum = Celebrates
+Choice:MoonFestival & NpcRace:Khajiit = Celebrates
+Choice:DarkMoon = Celebrates
+Choice:RootTalk = Devoted
+Choice:ChukkaSei = Celebrates
+Choice:ThtithilGah = Celebrates
+Choice:Xulomaht = Celebrates
+Choice:Vakka & Age:Elderly = Celebrates
+Is:ArgonianMonth = Mentions
+# --- personality on the merry days
+Is:RevelHoliday & NpcArch:Jester = Devoted
+Is:RevelHoliday & NpcArch:Lover = Devoted
+Is:RevelHoliday & NpcArch:Sage = Mentions
+Is:RevelHoliday & Age:Elderly = Mentions
+# --- every people keep the all-region days; another people's regional festival is only mentioned
+Is:UniversalHoliday = Celebrates
+ByRegion >= 1 & NpcRace:Orc = Mentions
+ByRegion >= 1 & NpcRace:Khajiit = Mentions
+ByRegion >= 1 & NpcRace:Argonian = Mentions
+ByRegion >= 1 & NpcRace:DarkElf = Mentions
+ByRegion >= 1 & NpcRace:HighElf = Mentions
+ByRegion >= 1 & NpcRace:WoodElf = Mentions
+ByRegion >= 1 & NpcRace:Nord = Mentions
+ByRegion >= 1 = Celebrates
+NpcRace:Breton = Celebrates
+NpcRace:Redguard = Celebrates
+Default = Ignores
+
+# The greeting aside (once per NPC per day, before the greeting; wins over the day-mood aside). Choice = the occasion;
+# own numbers KeenN (Ignores 0, Scorns 1, Mentions 2, Celebrates 3, Devoted 4), ByRegion, Eve, After, Daedra.
+[Sum:HolidayAsideChance]
+KeenN == 4 = 0.55
+KeenN == 3 = 0.4
+KeenN == 2 = 0.2
+KeenN == 1 = 0.3
+Eve >= 1 = x0.6
+After >= 1 = x0.5
+Daedra >= 1 = x0.6
+Is:ArgonianMonth = x0.4
+Is:Children = x1.2
+NpcPrimary:Jester = x1.2
+NpcPrimary:Ruler = x0.8
+DayMood:Grumpy & KeenN >= 3 = x0.7
+DayMood:Hurried = x0.6
+Min = 0
+Max = 0.8
+
+# One holiday idle line per talk (same numbers)
+[Sum:HolidayIdleChance]
+KeenN == 4 = 0.3
+KeenN == 3 = 0.22
+KeenN == 2 = 0.1
+KeenN == 1 = 0.15
+Eve >= 1 = x0.6
+After >= 1 = x0.6
+Is:ArgonianMonth = x0.5
+NpcPrimary:Jester = x1.3
+Min = 0
+Max = 0.5
+
+# ---------------- The player's festive greeting (main menu "Say"; user answer 4: "different web tagged types") ----------------
+# Shown on a day the region keeps a holiday (or the NPC plainly keeps its own festival), once per NPC per day, never for
+# Daedra days. Lead [Row:Holiday:Lead:<Tone>] ("..."), then one row per type: [Row:Holiday:Greet:<Type>:<Occasion>:<Tone>] >
+# [Row:Holiday:Greet:<Type>:<Tone>] (HolidayRows.txt; %holiday = the occasion's name). Choice = the occasion.
+[List:HolidayGreetTypes]
+True = Warm
+True = Formal
+True = Devout
+True = Jest
+True = Kin
+
+# How well a type lands. Choice = the type; own numbers KeenN, ByRegion, Eve, After, Daedra; HolidayKeen:<K> and
+# Holiday:<N> read the occasion being greeted. TONE counts (rule 18). >= 2 Good, <= -1.5 Offended (below), else Flat.
+[Sum:HolidayGreetFit]
+# the NPC's own feeling about the day
+KeenN >= 3 = 1
+KeenN == 2 = 0.3
+KeenN == 1 = -1.5
+KeenN == 0 = -0.5
+Feel <= -40 = -1
+Feel >= 40 = 0.5
+# warm cheer: right for the merry days, wrong for the solemn ones
+Choice:Warm = 1
+Choice:Warm & Is:SolemnToday = -4
+Choice:Warm & NpcArch:Caregiver = 0.5
+Choice:Warm & NpcArch:Innocent = 0.5
+Choice:Warm & NpcArch:Everyman = 0.5
+Choice:Warm & Is:Children = 1
+# a devout blessing: the faithful love it, covens and outlaws don't
+Choice:Devout = 0.5
+Choice:Devout & NpcGuild:Temple = 2
+Choice:Devout & NpcGuild:HolyOrder = 1.5
+Choice:Devout & Is:SolemnToday = 1.5
+Choice:Devout & NpcGuild:Witches = -2.5
+Choice:Devout & NpcType:WitchesCoven = -2.5
+Choice:Devout & NpcGuild:Necromancers = -2
+Choice:Devout & NpcArch:Outlaw = -1
+Choice:Devout & NpcArch:Jester = -0.5
+Choice:Devout & Holiday:WitchesFestival & NpcGuild:MagesGuild = -1
+# a formal wish: nobles and rulers, not the underworld
+Choice:Formal = 0.5
+Choice:Formal & NpcSocial:Nobility = 1.5
+Choice:Formal & NpcArch:Ruler = 1
+Choice:Formal & NpcType:Courts = 0.5
+Choice:Formal & NpcSocial:Underworld = -1
+Choice:Formal & NpcArch:Jester = -0.5
+# an irreverent jest: jesters, outlaws and the underworld laugh; temples, nobles and mourners don't
+Choice:Jest & NpcArch:Jester = 2.5
+Choice:Jest & NpcArch:Outlaw = 1
+Choice:Jest & NpcSocial:Underworld = 1
+Choice:Jest & Holiday:JestersDay = 2
+Choice:Jest & Holiday:MadPelagius = 1.5
+Choice:Jest & KeenN == 1 = 1.5
+Choice:Jest & NpcGuild:Temple = -2
+Choice:Jest & NpcSocial:Nobility = -1
+Choice:Jest & NpcArch:Ruler = -1
+Choice:Jest & Is:SolemnToday = -4
+Choice:Jest & Is:Children = 0.5
+# the player's own people's custom: kin love it, the curious like it, the proud don't care
+Choice:Kin = 0.3
+Choice:Kin & SameRace >= 1 = 2.5
+Choice:Kin & NpcArch:Explorer = 1
+Choice:Kin & NpcArch:Sage = 0.5
+Choice:Kin & NpcSocial:Nobility = -0.5
+# tone (rule 18)
+Tone:Polite & Choice:Formal = 0.5
+Tone:Polite & Choice:Devout = 0.5
+Tone:Polite & NpcSocial:Nobility = 0.5
+Tone:Polite & NpcArch:Outlaw = -0.5
+Tone:Blunt & Choice:Devout = -1
+Tone:Blunt & Choice:Formal = -1
+Tone:Blunt & Choice:Jest = 0.5
+Tone:Blunt & NpcSocial:Nobility = -1
+Tone:Blunt & NpcSocial:Underworld = 0.5
+Tone:Blunt & Is:SolemnToday = -1
+
+# Good | Flat | Offended (own number Fit)
+[First:HolidayGreetOutcome]
+Fit >= 2 = Good
+Fit <= -1.5 = Offended
+Default = Flat
+
+# ================= v0.91.0: Cure Disease in the conversation (user go 2026-12-21 16:26 UTC, CureTalk.cs) =================
+# Own numbers: Price (the game's own price: 250 per disease, Arkay rank discount, temple quality, region, North Winds half,
+# bargaining), Diseases, Infection (1 = a vampire/were infection counted), Member (of this temple), Rank (-1 = outsider),
+# TempleRep, FreeHoliday (the game's free days today), HalfHoliday (North Winds Festival), Prejudice, Cowed, Level,
+# Vampire / Werebeast / Poisoned (the player; temples can't cure those). Choice = Cure.
+
+# 1 = cured for nothing.
+[Sum:CureFree]
+Base = 0
+# the game's own free days: South Winds Prayer, First Harvest, Second Harvest
+FreeHoliday >= 1 = +1
+# Arkay's high priests cure their order's senior members for nothing
+Member >= 1 & Rank >= 8 & NpcDeity:Arkay = +1
+# a devoted healer who is fond of a poor, low-level traveller
+NpcArch:Caregiver & NpcDisposition >= 60 & Level <= 3 = +1
+
+# Times the game's price (clamped 0.3..3 in code; the game's price already holds Arkay's rank discount).
+[Sum:CurePriceScale]
+Base = 1
+Tone:Polite = x0.95
+Tone:Blunt = x1.08
+NpcDisposition >= 50 = x0.92
+NpcDisposition >= 75 = x0.95
+NpcDisposition < 0 = x1.06
+NpcDisposition < -20 = x1.08
+Prejudice == 0 = x0.95
+Prejudice >= 2 = x1.1
+Prejudice >= 3 = x1.12
+Member >= 1 = x0.85
+Rank >= 3 = x0.95
+Rank >= 6 = x0.9
+TempleRep >= 40 = x0.95
+TempleRep < 0 = x1.1
+MemberGroup:Temple & Member < 1 = x0.95
+NpcArch:Caregiver = x0.9
+NpcArch:Sage = x0.97
+NpcArch:Ruler = x1.08
+NpcArch:Outlaw = x1.06
+NpcSocial:Underworld = x1.05
+LegalRep < -10 = x1.06
+# many sicknesses at once: a little off the total
+Diseases >= 3 = x0.9
+# gave in to raised fists earlier in this talk
+Cowed >= 1 = x0.6
+Min = 0.3
+Max = 2
+
+# How the quote sounds (Service:Cure:Quote:<band>), var Scale.
+[First:CurePriceBand]
+Scale < 0.95 = Deal
+Scale > 1.05 = Steep
+Default = Fair
+
+# 1 = the healer refuses (TONE RULE). Later rows override earlier ones.
+[Sum:CureRefuse]
+Base = 0
+Tone:Blunt & NpcDisposition < -30 = +1
+Tone:Blunt & Prejudice >= 3 = +1
+Tone:Normal & NpcDisposition < -60 = +1
+# a caregiver never turns the sick away
+NpcArch:Caregiver = set 0
+Member >= 1 = set 0
+
+# Chance that an outsider hears, once per healer, that the temple's own are healed for free (after a cure or no gold).
+[Sum:CureJoinHint]
+Base = 0.5
+MemberGroup:Temple = x0.5
+NpcDisposition < 0 = x0.5
+NpcArch:Caregiver = x1.3
+NpcArch:Ruler = x1.2
+Max = 1
+
+# ================= v0.92.0: the Lower portrait POSE (user go 2026-12-21 17:09 UTC, spec research/lower-pose-spec.md, LowerPose.cs) =================
+# Show = _Low_Hap (exposing), Normal = _Low (the Upper pose close up), Cover = _Low_Ang (covering up). Needs Dynamic Portraits 1.11.0.
+# The Upper face never moves it: only these moments do. Own numbers: Hostile (Face), CaughtPeeking (memory strength, 0 = none or
+# faded), Forgiven (1 = grudges forgiven, [Sum:GrudgeForgive] >= 1), Lower (1 = shown now). Web numbers BUSTED (busts today),
+# PEEKREFUSED, FEEL; conditions TagBand:<Tag>:<Band>, Cloth:<State> (the Lower art shown now) as everywhere.
+
+# Who covers up when they notice the look (Choice Noticed). Lewd folk never count.
+[Group:ModestLook]
+Any = NpcArch:Innocent, NpcSocial:Nobility, Cloth:Covering, Age:Elderly
+
+# The pose: Choice = the moment ("Rest" at every flick-down; Noticed, Busted:<kind>, PeekWarning, PeekOver, Hostile).
+# Show | Normal | Cover | Skip (Skip = no change; at Rest = Normal). First matching row wins.
+[First:LowerPose]
+# ---- at the flick-down: cover only with a reason ----
+Choice:Rest & Hostile >= 1 = Cover
+Choice:Rest & Busted >= 1 & !Is:Lewd = Cover
+Choice:Rest & CaughtPeeking > 0 & Forgiven < 1 & !Is:Lewd = Cover
+Choice:Rest & PeekRefused >= 1 = Cover
+Choice:Rest & TagBand:Creep:Known & !Is:Lewd = Cover
+Choice:Rest & TagBand:Creep:Notorious = Cover
+Choice:Rest & TagBand:Peeper:Known & !Is:Lewd & !NpcArch:Lover = Cover
+Choice:Rest & TagBand:Peeper:Notorious & !Is:Lewd = Cover
+# devout folk (not Dibella's) who have heard even a little of the player's peeping
+Choice:Rest & TagBand:Peeper:Noticed & NpcGuild:HolyOrder & !NpcDeity:Dibella = Cover
+Choice:Rest = Normal
+# ---- Lower moments ----
+Choice:Hostile = Cover
+Choice:Threat:GiveIn = Cover
+Choice:PeekWarning = Cover
+Choice:PeekOver = Normal
+Choice:Busted* & Is:Lewd & Hostile < 1 = Skip
+Choice:Busted* = Cover
+Choice:Noticed & Is:Lewd = Skip
+Choice:Noticed & NpcDeity:Dibella = Skip
+# v0.92.4 (spec: many witnesses) a crowd around (3+ bystanders within about 8 m) makes anyone not lewd cover up
+Choice:Noticed & Witnesses >= 3 = Cover
+Choice:Noticed & Is:ModestLook = Cover
+Choice:Noticed & NpcGuild:HolyOrder = Cover
+Choice:Noticed & DayMood:Grumpy & Feel <= -20 = Cover
+# v0.99.5 touch (open hand): a welcome touch shows, an unwelcome one covers
+Choice:Touched:Enjoy = Show
+Choice:Touched:Tease = Show
+Choice:Touched:* = Cover
+# v0.99.22 double down: a failed one covers up (a won one goes through [First:LowerPeekPose], Delighted)
+Choice:DoubleDown:Fail & Is:Lewd = Skip
+Choice:DoubleDown:Fail = Cover
+# v0.99.27 an accepted touch invitation shows
+Choice:TouchInvite:Accept = Show
+Default = Skip
+
+# The pose of an agreed peek / a welcomed look (Choice Peek:<Asked|Free|Paid|Threat|Punched> or LookWelcome). Own numbers
+# NormalSkin / ShowSkin (1 = that Lower art's clothing is in [List:LewdCloth], whole or per part), Delighted, Forced, Paid.
+[First:LowerPeekPose]
+# a forced peek (threat yield, punched) never shows more (user 17:50)
+Forced >= 1 = Normal
+# the plain pose shows nothing but the Show pose does: an agreed peek shows it
+NormalSkin < 1 & ShowSkin >= 1 = Show
+Delighted >= 1 = Show
+# a lewd mood: Lewd / Lover / Red Lantern with good feeling
+Is:Lewd & Feel >= 0 = Show
+NpcArch:Lover & Feel >= 20 = Show
+NpcDeity:Dibella & Feel >= 10 = Show
+Default = Normal
+
+# Seconds a pose holds (0 = while the Lower is shown; back up = it ends). Later rows override earlier ones.
+[Sum:LowerPoseHold]
+Base = 0
+# a startled cover relaxes after a while when they were only noticing
+Choice:Noticed = set 20
+Choice:Noticed & NpcArch:Innocent = set 40
+
+# ================= v0.99.14 Weeberfall censor, Mixed look (censor step 3) =================
+# WeeberfallCensor asks CM (CensorWeb.Chance) how likely an NPC with BOTH versions (censored + uncensored art) is to
+# show its censored version. Start = the censor's slider Censor > CensoredChance (default 50). [Sum:CensorOdds]
+# multiplies the censored ODDS: x4 turns 50% into 80%, x0.25 into 20%; slider 0 stays 0 and 100 stays 100. Read like a
+# witness: faction chain, archetype, Role (regular Look), deity, NpcTags/age. Stable per NPC, nothing saved.
+# PROVISIONAL numbers (Builder 2, not user-approved): lewd houses / Dibella / lovers rarely, temples / knights /
+# nobles / innocents more often.
+[Sum:CensorOdds]
+Base = 1
+Is:Lewd = x0.15
+NpcRole:Entertainer = x0.4
+NpcGuild:Bards = x0.6
+NpcDeity:Dibella = x0.35
+NpcGuild:Temple = x3
+NpcGuild:KnightlyOrder = x2.5
+NpcGuild:HolyOrder = x2.5
+NpcType:KnightlyGuard = x2
+NpcSocial:Nobility = x1.8
+NpcSocial:Scholars = x1.3
+NpcArch:Lover = x0.4
+NpcArch:Jester = x0.8
+NpcArch:Outlaw = x0.8
+NpcArch:Innocent = x1.8
+NpcArch:Caregiver = x1.4
+NpcArch:Sage = x1.4
+NpcArch:Ruler = x1.3
+Age:Elderly = x1.5
+Min = 0
+
+# The uncensored floor (user 01:08 #6): whatever the odds, at least this share (0-100) of NPCs with both versions show
+# uncensored, so the uncensored art is never wasted. PROVISIONAL (planner proposed ~10).
+[Sum:UncensoredFloor]
+Base = 10
+Min = 0
+Max = 100
+
+# ================= v0.99.22 DOUBLE DOWN (user go 2026-12-23 05:27 local, research/double-down-flirt-plan.md, FINAL) =================
+# Right after being caught staring or touching, the player answers with a bold compliment instead of an apology.
+# Choice = the trigger: Stare:Busted | Stare:EyesUp | Stare:Again (stare bust, Second chances row) | Stare:Noticed (a
+# tolerated stare the NPC noticed) | Touch:Enjoy | Touch:Tease | Touch:Flinch | Touch:Slap (never after Bust / Flee) |
+# Peek:Warn (the peek's warning, with the banter replies) | Cover (the Lower covers up at the flick-down). Not after
+# violence. Own numbers: FailsToday (failed double downs on this NPC today), InPeek (1 = during an agreed peek),
+# Squeeze (1 = the touch was a squeeze). Tone = the tone spoken. Children never (code guard + the group). Quest NPCs:
+# a failed one is words only (code). The act runs through [Sum:ActOdds] (Choice:DoubleDown: the tone taste at 40%, the
+# cap) and the quick-wit bonus. No limit on tries (user 05:16): every try is a fresh roll. All numbers PROVISIONAL.
+[Group:CanDoubleDown]
+All = !Is:Children, !Silent
+
+# Rough feel (spec): PER 50 / LUC 50 on an average NPC about 3%; PER 90 / LUC 70 about 33% before the archetype
+# (a normal Lover about 45%, a strong Ruler about 15%); PER 100 / LUC 100 on a lewd house worker hits the cap (0.6).
+[Sum:DoubleDownChance]
+Base = 0.03
+# the player: Personality leads, Luck a little, the social skill that fits a little (user 12-22: skills that fit)
+True = (PER - 50)/150
+True = (LUC - 50)/400
+Is:Lewd = max(Streetwise - 30, 0)/1500
+NpcSocial:Underworld & !Is:Lewd = max(Streetwise - 30, 0)/1500
+!Is:Lewd & !NpcSocial:Underworld = max(Etiquette - 30, 0)/1500
+# the archetype, scaled by its strength (mild x0.6, normal x1, strong x1.5; never a certain fail)
+NpcPrimary:Innocent = 0 - 0.10*max(ArchIntensity, 0.6)
+NpcPrimary:Ruler = 0 - 0.12*max(ArchIntensity, 0.6)
+NpcPrimary:Sage = 0 - 0.08*max(ArchIntensity, 0.6)
+NpcPrimary:Caregiver = 0 - 0.05*max(ArchIntensity, 0.6)
+NpcPrimary:Lover = 0.12*max(ArchIntensity, 0.6)
+NpcPrimary:Jester = 0.08*max(ArchIntensity, 0.6)
+NpcPrimary:Outlaw = 0.06*max(ArchIntensity, 0.6)
+NpcPrimary:Explorer = 0.05*max(ArchIntensity, 0.6)
+# who they are: the lewd houses and Dibella's faithful like boldness; nobility and royalty do not
+Is:Lewd = +0.12
+NpcDeity:Dibella & !Is:Lewd = +0.06
+NpcSocial:Nobility = -0.04
+NpcRoyal = -0.08
+Age:Elderly = -0.03
+# how they feel about the player, and what they have heard (hidden tags)
+True = clamp(Opinion/400, -0.1, 0.1)
+Trust >= 30 = +0.03
+Trust < -10 = -0.03
+True = Tag:Charmer/400
+True = 0 - Tag:Creep/300
+True = 0 - Tag:Peeper/400
+Prejudice >= 2 = -0.05
+Prejudice >= 3 = -0.05
+# people watching (the lewd houses don't mind)
+Witnesses >= 1 & !Is:Lewd = 0 - 0.02*min(Witnesses, 5)
+# what it answers: a stare is easier than a squeeze, a welcome touch easier than a slap
+Choice:Stare:Noticed = +0.02
+Choice:Touch:Enjoy = +0.04
+Choice:Touch:Tease = +0.02
+Choice:Touch:Flinch = -0.03
+Choice:Touch:Slap = -0.06
+Squeeze >= 1 = -0.03
+Choice:Peek:Warn = +0.02
+# the tone (Blunt is bolder: the Lover and the Outlaw like it, the proud don't; the general taste counts at 40%)
+Tone:Blunt & NpcPrimary:Lover = +0.04
+Tone:Blunt & NpcPrimary:Outlaw = +0.04
+Tone:Blunt & NpcPrimary:Ruler = -0.05
+Tone:Blunt & NpcSocial:Nobility = -0.05
+Tone:Polite & NpcSocial:Nobility = +0.02
+# each failed double down on this NPC today makes the next harder (user 05:16: no limit, but it costs)
+True = 0 - 0.05*FailsToday
+
+# Win | Flat | Fail (own numbers as above + Won, Odds, Roll). A win only comes from the roll (code). A near miss falls flat.
+[First:DoubleDownOutcome]
+Won >= 1 = Win
+Is:Lewd & Roll < Odds + 0.45 = Flat
+NpcPrimary:Lover & Roll < Odds + 0.35 = Flat
+NpcPrimary:Jester & Roll < Odds + 0.35 = Flat
+Choice:Touch:Enjoy & Roll < Odds + 0.35 = Flat
+Roll < Odds + 0.2 = Flat
+Default = Fail
+
+# What a failed one adds to the opinion loss (worse than the reaction it answered): Words (nothing more) | Bust (counted as
+# caught staring) | Slap | Escalate (the NPC's own consequence profile: fee, fine, spell...; in Second chances the usual
+# escalation roll) | Walk (they end the talk). Quest NPCs: Slap / Escalate / Walk become Words (code). First match wins.
+[First:DoubleDownFail]
+Choice:Touch:Slap = Slap
+Choice:Touch:Flinch & Is:Lewd = Words
+Choice:Touch:Flinch = Slap
+Choice:Touch:* = Words
+Choice:Peek:Warn = Words
+Choice:Stare:Noticed & Is:Lewd = Words
+Choice:Stare:Noticed = Bust
+Choice:Cover & Is:Lewd = Words
+Choice:Cover = Bust
+Choice:Stare:* & NpcRoyal = Walk
+Choice:Stare:Busted & Is:Lewd = Words
+Choice:Stare:* = Escalate
+Default = Words
+
+# The skill a try trains (the lewd houses and the underworld: Streetwise; everyone else: Etiquette).
+[First:DoubleDownSkill]
+Is:Lewd = Streetwise
+NpcSocial:Underworld = Streetwise
+Default = Etiquette
+
+# A win during a peek: patience onto the next roll and seconds before the next tick (twice a good banter reply).
+[Sum:DoubleDownPeekPatience]
+Base = 0.3
+[Sum:DoubleDownPeekTime]
+Base = 8
+
+# ================= v0.99.27 NPC TOUCH INVITES (user go 2026-12-23 06:33 local; research/touch-invite-plan.md FINAL) =================
+# A fitting NPC invites the player to Touch them (TouchInvite.cs). Choice of the invite tables = the trigger: Greeting |
+# Peek:Start | Peek:Idle | Look:Lower | Touch:Enjoy | DoubleDown:Win | Banter:Good | Idle (Busted = the Second chances row).
+# Own numbers: DeclinesToday (this NPC, today), InPeek, Delighted (Peek:Start), LowerArt (1 = the NPC has Lower art),
+# HasBreasts / HasButt / HasCrotch (the Lower tags), Touches (this talk), Round (follow-ups so far), Price / Offering
+# (1 = that kind), Gold (the player's gold), PartRoll (0..1). Children never (code + the group). ALL NUMBERS PROVISIONAL.
+[Group:CanTouchInvite]
+All = !Is:Children, !Silent
+
+# The chance per fitting moment (not once per talk; the gap below keeps it from repeating too soon).
+[Sum:TouchInviteChance]
+Base = 0
+Choice:Greeting = 0.01
+Choice:Peek:Start = 0.1
+Choice:Peek:Idle = 0.04
+Choice:Look:Lower = 0.02
+Choice:Touch:Enjoy = 0.12
+Choice:DoubleDown:Win = 0.2
+Choice:Banter:Good = 0.06
+Choice:Idle = 0.02
+Delighted >= 1 = +0.08
+# prostitutes (rule 34) ask far more: they want the money; Dibella's offering a little less
+Price >= 1 & Choice:Greeting = +0.2
+Price >= 1 & Choice:Look:Lower = +0.1
+Price >= 1 & Choice:Idle = +0.08
+Price >= 1 = x2
+Offering >= 1 & Choice:Greeting = +0.1
+Offering >= 1 = x1.6
+# who they are (whole web)
+NpcPrimary:Lover = x2
+NpcPrimary:Jester = x1.4
+NpcPrimary:Explorer = x1.2
+NpcPrimary:Outlaw = x1.1
+NpcPrimary:Innocent = x0.2
+NpcPrimary:Ruler = x0.3
+NpcPrimary:Sage = x0.4
+NpcPrimary:Caregiver = x0.5
+NpcDeity:Dibella & Offering < 1 = x1.5
+NpcGuild:HolyOrder & !NpcDeity:Dibella = x0.3
+NpcSocial:Nobility = x0.5
+NpcRoyal = x0.3
+Is:GuardLike = x0.3
+Age:Elderly = x0.5
+DayMood:Grumpy = x0.5
+DayMood:Cheerful = x1.2
+Holiday:HeartsDay = x1.5
+# how they feel about the player, and what they have heard
+Opinion < 0 & Price < 1 = x0.2
+Opinion >= 30 = x1.5
+Opinion >= 60 = x1.4
+Trust >= 30 = x1.3
+Trust < -10 = x0.5
+TagBand:Charmer:Known = x1.3
+TagBand:Creep:Known & !Is:Lewd = x0.3
+TagBand:Peeper:Known & !Is:Lewd & !NpcArch:Lover = x0.5
+Busted >= 1 & !Is:Lewd = x0.3
+Prejudice >= 2 = x0.3
+# privacy: most want few eyes on them (the lewd houses don't mind)
+Witnesses >= 1 & !Is:Lewd = x0.6
+Witnesses >= 2 & !Is:Lewd = x0.3
+# turned down today: free invites cool off; paid ones keep asking
+DeclinesToday >= 1 & Price < 1 & Offering < 1 = x0.4
+LowerArt < 1 = x0.6
+Min = 0
+Max = 0.6
+
+# Seconds before the same NPC may invite again (Choice = the kind). Grows with each decline today; liking shrinks it
+# (user 06:08: the right personality who likes the player asks more often); prostitutes ask much sooner.
+[Sum:TouchInviteGap]
+Base = 120
+True = 60*DeclinesToday
+Opinion >= 40 = x0.75
+Trust >= 30 = x0.8
+NpcPrimary:Lover = x0.7
+NpcPrimary:Jester = x0.85
+Choice:Price = x0.35
+Choice:Offering = x0.45
+Min = 20
+
+# Free (no price) | Price (Red Lantern workers, prostitutes, Courtesans: a plain price) | Offering (Dibellan sex workers:
+# an offering to the House of Dibella, user 06:08). PROVISIONAL reading: every Dibella temple member counts as a sex worker.
+[First:TouchInviteKind]
+Is:Lewd = Price
+NpcDeity:Dibella & NpcGuild:Temple = Offering
+Default = Free
+
+# The price in gold (rounded in code, at least 1). Choice = the kind, or Bribe:<kind> (the Busted row's offer to touch).
+[Sum:TouchInvitePrice]
+Base = 15
+True = 2*BuildingQuality
+Choice:Offering = +10
+Choice:Bribe:* = +10
+NpcSocial:Nobility = x2
+Opinion >= 30 = x0.85
+Opinion >= 60 = x0.8
+Choice:Bribe:Free = x3
+Min = 5
+
+# The part named in the invitation: Breasts | Butt | Chest | Any (only parts the Lower tags have; Chest = the Upper).
+[First:TouchInvitePart]
+Is:Lewd = Any
+Offering >= 1 = Any
+HasBreasts >= 1 & HasButt >= 1 & PartRoll < 0.5 = Breasts
+HasButt >= 1 & PartRoll >= 0.5 = Butt
+HasBreasts >= 1 = Breasts
+Default = Chest
+
+# Does the touched part count as the invited one? Choice = "<invited>:<touched>" (touched = Breasts Butt Crotch Chest Body).
+[First:TouchInviteMatch]
+Choice:Any:* = Yes
+Choice:Breasts:Breasts = Yes
+Choice:Breasts:Chest = Yes
+Choice:Chest:Chest = Yes
+Choice:Chest:Breasts = Yes
+Choice:Butt:Butt = Yes
+Default = No
+
+# The reply rows (Choice = the kind): Accept (free) | Pay (Price) | Offer (Offering) | Haggle (paid, once per offer) |
+# Tease | Decline. Pay / Offer only show when the player can afford it.
+[List:TouchInviteRows]
+Choice:Free = Accept
+Choice:Free = Tease
+Choice:Free = Decline
+Choice:Price = Pay
+Choice:Price = Haggle
+Choice:Price = Decline
+Choice:Offering = Offer
+Choice:Offering = Tease
+Choice:Offering = Decline
+
+# The invite window: seconds and touches, whichever ends first (Choice = the kind). A sweetened deal multiplies both.
+[Sum:TouchInviteWindow]
+Base = 20
+[Sum:TouchInviteTouches]
+Base = 4
+Choice:Price = +1
+Choice:Free & NpcPrimary:Lover = +1
+[Sum:TouchInviteSweeten]
+Base = 1.5
+
+# Haggling a price (Mercantile and Personality; Choice = the kind) and the price after a won haggle (a share).
+[Sum:TouchInviteHaggle]
+Base = 0.25
+True = (Mercantile - 30)/200
+True = (PER - 50)/300
+Opinion >= 30 = +0.1
+DeclinesToday >= 1 = +0.05
+Min = 0.02
+Max = 0.8
+[Sum:TouchInviteHaggleCut]
+Base = 0.7
+
+# Teasing back (a quick-wit roll through [Sum:ActOdds] Choice:TouchInviteTease).
+[Sum:TouchInviteTease]
+Base = 0.35
+True = (PER - 50)/200
+NpcPrimary:Jester = +0.15
+NpcPrimary:Lover = +0.1
+NpcPrimary:Ruler = -0.15
+Max = 0.9
+
+# Paid offers turned down may come back at once (user 06:08): Lower (the price x [Sum:TouchInviteDiscount]) | Sweeten
+# (longer window, same price) | Other (anywhere, same price) | None. Own numbers Roll, Round, DeclinesToday, Lapsed.
+[Sum:TouchInviteRounds]
+Base = 2
+Choice:Offering = set 1
+[First:TouchInviteFollowUp]
+Choice:Offering & Roll < 0.3 = Sweeten
+Choice:Offering = None
+Round < 1 & Roll < 0.45 = Lower
+Round < 1 & Roll < 0.65 = Sweeten
+Round < 1 & Roll < 0.8 = Other
+Round >= 1 & Roll < 0.3 = Lower
+Default = None
+[Sum:TouchInviteDiscount]
+Base = 0.75
+
+# Seconds from the moment to the invitation, and how long it may wait for a free moment (other rows, lines).
+[Sum:TouchInviteDelay]
+Base = 1.2
+Choice:Greeting = set 0.5
+[Sum:TouchInviteWait]
+Base = 10
+
+# A stare bust in Second chances: offer gold to touch instead of apologizing (user 06:08). Prostitutes take their price,
+# Dibella's an offering; anyone else rolls (an insult to most). Own numbers as above + Price, Severity. Choice = the kind.
+[Group:CanTouchBribe]
+All = !Is:Children, !NpcRoyal
+Any = Is:Lewd, NpcDeity:Dibella, NpcPrimary:Lover, NpcPrimary:Jester, NpcPrimary:Outlaw
+[Sum:TouchBribeChance]
+Choice:Price = set 1
+Choice:Offering = set 0.9
+Choice:Free = 0.1
+Choice:Free & NpcPrimary:Lover = +0.15
+Choice:Free & Opinion >= 30 = +0.1
+Choice:Free = 0 - 0.05*Severity
+Min = 0
+Max = 1

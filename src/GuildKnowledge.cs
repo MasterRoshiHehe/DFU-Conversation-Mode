@@ -78,6 +78,12 @@ namespace ConversationMode
                         if (n.SocialGroup < 0) n.SocialGroup = d.sgroup;
                         id = d.parent;
                     }
+                    // v0.99.14 (the bard fix): a replacer with a sidecar Look Role is no bard, so no fellow-bard knowledge
+                    // (the same rule as Social.ApplyRole; never for children).
+                    string role = ConversationModeMain.Instance != null ? ConversationModeMain.Instance.NpcRoleFor(tm.StaticNPC, -1) : null;
+                    if (role != null && !n.Factions.Contains(514)
+                        && !ConversationModeMain.Instance.NpcTagsFor(tm.StaticNPC).Exists(x => string.Equals(x, "Child", StringComparison.OrdinalIgnoreCase)))
+                        n.Groups.Remove((int)FactionFile.GuildGroups.Bards);
                 }
             }
             catch { }

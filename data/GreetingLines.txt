@@ -3606,3 +3606,508 @@ Hello, hello! Stay a while.
 Ha! Still turning heads at my age!
 Oh my, flattering an old one!
 Ha, I've still got it!
+
+# Role Prisoner (NPC Writer 2, CM 0.99.27 keys role-prisoner-keys-0.99.27.md, user OK 12-23 07:04 local): place variants then plain.
+
+[Greet:Happy:Role:Prisoner]
+A friendly face! Please, tell me you've come to get me out.
+Oh, thank the Divines, someone who isn't a captor.
+You've no idea how good it is to see a stranger.
+
+[Greet:Neutral:Role:Prisoner]
+Who are you? You're not one of them, are you?
+Please, if you've come to help, say so quickly.
+Another visitor. Are you here to free me, or to gawk?
+
+[Greet:Angry:Role:Prisoner]
+Come to gloat at the prisoner? Go on, then.
+What do you want? Can't you see I'm locked up?
+If you're not here to free me, leave me alone.
+
+[Greet:Neutral:Role:Prisoner:Castle]
+You're no guard. Did someone at court finally remember me?
+Quietly, please. The castle guard walk this way often.
+Are you from the court? Has my pardon come?
+
+[Greet:Neutral:Role:Prisoner:Prison]
+Visitor? The warden never allows visitors. Who are you?
+You're not wearing a gaoler's keys. What are you doing here?
+Another face in this prison. Friend or inmate?
+
+[Greet:Neutral:Role:Prisoner:Stronghold]
+Shh! The raiders are close. Are you here to get me out?
+You're not one of them. Thank the gods. Help me.
+Have you come with my ransom, or with a blade for these locks?
+
+[Greet:Neutral:Role:Prisoner:Lair]
+You're alive? Nobody walks in here alive. Please, help me.
+Are you real? They play tricks on us down here.
+Please, before they come back. Talk to me.
+
+[Greet:Neutral:Role:Prisoner:Crypt]
+A living soul among the dead! Please, help me.
+You're not a cultist, are you? Please say you're not.
+Quickly, before the next rite. Tell me there's hope.
+
+[Greet:Neutral:Role:Prisoner:Cave]
+A lantern! Someone from above. Please, help me.
+You're not an overseer. Who are you?
+Please, I've been in this dark for so long.
+
+[Greet:Neutral:Role:Prisoner:Ruin]
+Someone came through these old halls? Help me, please.
+You're not a bandit. Are you here for me?
+Please, tell someone I'm trapped in this crumbling place.
+
+[Greet:Neutral:Role:Prisoner:Town]
+You found me! Nobody ever comes down here.
+Please, whoever you are, don't leave me here alone.
+Someone locked me in here. Help me, please.
+
+[Greet:Neutral:Role:Prisoner:Outside]
+Please, stranger. Don't just walk past.
+Everyone else ignores me. Will you help?
+Look at these irons. Please, help me.
+
+[Greet:Happy:Role:Prisoner:Castle]
+A visitor in the royal cells! You've made my day. Are you here for me?
+Bless you for coming down here. Have you news from the court?
+Finally, someone kind in this cold castle.
+
+[Greet:Happy:Role:Prisoner:Prison]
+Ha! A friendly face in this prison. Tell me good news.
+You look like freedom. Please be freedom.
+You're a sight better than the gaolers.
+
+[Greet:Happy:Role:Prisoner:Stronghold]
+You got past the raiders? You're my hero already.
+Oh, please tell me you're here to break me out.
+A friend at last! Stay and talk a while, please.
+
+[Greet:Happy:Role:Prisoner:Lair]
+You're alive, and so am I. Let's keep it that way. Help me.
+A rescuer? In this place? Oh, thank the Divines.
+Please, tell me you've come to end this nightmare.
+
+[Greet:Happy:Role:Prisoner:Crypt]
+Warm blood and a kind face! You've come for me?
+Bless you. I thought only the dead walked here.
+A rescuer, among all these bones! Please.
+
+[Greet:Happy:Role:Prisoner:Cave]
+Light! And a friend with it! Please, help me.
+Oh, someone from the surface. You've come for me?
+You're the first good thing I've seen in this dark.
+
+[Greet:Happy:Role:Prisoner:Ruin]
+Someone found me in this wreck! Bless you.
+You've come for me? Please say you have.
+A friend in these ruins. I'd almost given up hope.
+
+[Greet:Happy:Role:Prisoner:Town]
+Oh, finally! Someone heard me.
+You found me! Please, don't go just yet.
+Bless you, I thought no one would ever come down here.
+
+[Greet:Happy:Role:Prisoner:Outside]
+A kind face in the crowd! Please, help me.
+You stopped! Nobody stops. Thank you.
+Please, you look like someone who'd help.
+
+[Greet:Angry:Role:Prisoner:Castle]
+Come to mock the crown's prisoner? Get out.
+Another courtier come to sneer? Go away.
+Unless you bring a pardon, leave me.
+
+[Greet:Angry:Role:Prisoner:Prison]
+Another gawker? This isn't a menagerie.
+Leave me be. I've had enough of this prison's visitors.
+What, here to see the inmates? Go.
+
+[Greet:Angry:Role:Prisoner:Stronghold]
+You one of their friends? Get away from me.
+If you're not here to free me, the raiders can have you.
+What do you want? Ransom's not paid, is it?
+
+[Greet:Angry:Role:Prisoner:Lair]
+Another trick of theirs? Leave me alone!
+Get away. I don't trust anything in this place.
+If you're not here to help, go before they get you too.
+
+[Greet:Angry:Role:Prisoner:Crypt]
+A cultist come to check on the sacrifice? Get away!
+Leave me to the dead, then.
+What, here to watch the rite? Go!
+
+[Greet:Angry:Role:Prisoner:Cave]
+Come to see the slaves dig? Go away.
+Leave me in the dark.
+Unless you've a key, get out of my sight.
+
+[Greet:Angry:Role:Prisoner:Ruin]
+Here to laugh at me in these ruins? Go.
+Leave me. The walls are better company.
+Get away from me, and stay away.
+
+[Greet:Angry:Role:Prisoner:Town]
+Who are you to come poking down here?
+Unless you've the key, leave me alone.
+Go away. I've had enough.
+
+[Greet:Angry:Role:Prisoner:Outside]
+Come to throw something, have you? Go on, then.
+Stop staring and move along.
+Another gawker. Leave me be.
+
+
+# Role Prisoner, Red Lantern (NPC Writer 2, CM 0.99.29 place word Role:Prisoner:Lantern, user go 12-23 08:08 local).
+[Greet:Happy:Role:Prisoner:Lantern]
+You're not a customer, are you? Please say you're not.
+A kind face under the red lantern. That's rare.
+Oh, someone who looks at my face first. Thank you.
+[Greet:Neutral:Role:Prisoner:Lantern]
+If you're here for the house, I've no say in it. If you're not, please talk to me.
+Another visitor. The owner keeps me locked up when I'm not working.
+Quietly. The house keepers listen everywhere.
+[Greet:Angry:Role:Prisoner:Lantern]
+Come to buy what they're selling? I'm not selling it.
+Get out. I'm not here by choice.
+You're one of their customers. Leave me alone.
+
+# Activity tag (NPC Writer 2, keys activity-keys-0.99.29.md, CM 0.99.30, user go 12-23 08:08 local): [<key>:Activity:<Word>(:<Male|Female>)]; partner lines only on :Male/:Female.
+[Greet:Happy:Activity:Standing]
+Hello there! I've been standing here hoping for some company.
+Oh, good, someone to talk to. My feet were getting bored.
+Hello! Come, stand with me a while.
+Ah, a friendly face. What can I do for you?
+Well met! I've stood here long enough to welcome anyone.
+Ah, someone to break the boredom. Hello!
+Hello there. I'll gladly stand and chat.
+[Greet:Neutral:Activity:Standing]
+Yes? I'm just standing about. What is it?
+Hm? Did you need something?
+You caught me idling. What do you want?
+Standing around, as usual. Go on, then.
+Hm. Standing here won't make the day go faster. What is it?
+You've found me where I always am. Yes?
+I'm not going anywhere. Speak.
+[Greet:Angry:Activity:Standing]
+What? Can't a person stand somewhere in peace?
+I'm not in the mood. Make it quick.
+You again? What now?
+Stand somewhere else if you've nothing to say.
+I'm standing here for my own reasons. What?
+Walk on, unless it's important.
+You're in my light. Out with it.
+[Greet:Happy:Activity:Sitting]
+Oh, hello! Sit down, sit down, stay a while.
+Ah, company! I was hoping someone would join me.
+Hello! Pull up a seat, if you like.
+Good to see you. I'll not get up, if you don't mind.
+Hello! I'd stand, but this seat's too good to give up.
+Welcome, welcome. Sit by me if there's room.
+Oh, company. Lovely. Sit, sit.
+[Greet:Neutral:Activity:Sitting]
+Hm? Don't mind me, I'm resting my legs. What is it?
+Yes? I'm sitting here for a reason.
+I'm not getting up, but go on, talk.
+You'll forgive me for not standing.
+I'm comfortable, so this had better be worth it.
+Yes? Speak, I'm listening from down here.
+Don't mind me sitting. What is it?
+[Greet:Angry:Activity:Sitting]
+I sat down to be left alone. What do you want?
+Do you mind? I'm resting.
+I'm not getting up for you. Say it and go.
+Can't a person sit in peace?
+Leave me to my seat. What do you want?
+I'm resting. Be quick.
+Of all the times to bother someone sitting down.
+[Greet:Happy:Activity:Dancing]
+Ha! Dance with me, or just watch, but don't stand there frowning!
+Hello! Don't mind me, I can't stop once I've started.
+Come, keep up! Talk while I dance.
+Ah, a visitor! Do you like the steps?
+Ah, a new face! Watch the steps and tell me what you think.
+Hello! The music's good, isn't it? Or is it just me?
+Come closer, I won't step on you. Probably.
+[Greet:Neutral:Activity:Dancing]
+I'm dancing, but I can listen. Go on.
+Hm? Keep it short, I'm in the middle of a step.
+Talk if you like. I'll not stop dancing for it.
+Yes? Mind your feet.
+Mind my elbows. What is it?
+I'm mid-step. Say it quickly.
+Hm? You're welcome to watch, but talk fast.
+[Greet:Angry:Activity:Dancing]
+You're putting me off my steps. What?
+I dance to be left alone. What do you want?
+Interrupting a dancer? Make it quick.
+Out of my way, unless it's important.
+Out of my space, unless you're dancing.
+You're crowding the floor. What?
+I'll not stop dancing for you. Speak.
+[Greet:Happy:Activity:BentOver]
+Oh! Hello there. You've caught me at quite an angle.
+Ha, don't mind the view. What can I do for you?
+Well, hello. I'll straighten up in a moment. Maybe.
+You've a talent for arriving at the perfect moment.
+Ha, you've found me in a rather undignified pose. Hello!
+Well, this is one way to meet. What can I do for you?
+Don't mind the angle. I'm friendly from this end too.
+[Greet:Neutral:Activity:BentOver]
+Yes? I'm a little bent over at the moment, as you can see.
+Hm? Talk to my face, it's down here somewhere.
+Can it wait? No? Go on, then.
+You're looking at the wrong end of me to start a conversation.
+I'm a little indisposed, as you can see. Yes?
+Hm? Talk to the right end of me, please.
+Give me a moment to straighten up. Or don't. What is it?
+[Greet:Angry:Activity:BentOver]
+Do you mind? I'm bent over for a reason, not for you.
+Eyes up, and make it quick.
+Of all the moments to walk in. What?
+Stop gawking and say what you want.
+Do you always walk up on people like this?
+Eyes up. What do you want?
+This is a terrible moment. Be quick.
+[Greet:Happy:Activity:PleasuringSelf]
+Oh! Well, you've caught me enjoying myself. Hello.
+Ha, don't look so shocked. Everyone does it.
+You've arrived at a very good moment for me. What is it?
+Oh my. Hello. I won't pretend I'm not busy.
+Oh my. Well, hello. You've a remarkable sense of timing.
+Ha! Caught in the act. Don't look so shocked.
+Hello there. I'll not pretend you saw nothing.
+[Greet:Neutral:Activity:PleasuringSelf]
+I'm in the middle of something private, if you hadn't noticed.
+Can't this wait a little? Clearly not.
+You do know what you've walked in on, don't you?
+Yes, yes, I see you. What is it?
+I'm in the middle of something private. What is it?
+You've arrived at a very inconvenient moment.
+Could you at least turn your head while you talk?
+[Greet:Angry:Activity:PleasuringSelf]
+Do you mind? Some things are private!
+Get out, or turn around, but don't just stand there!
+Have you no shame at all? I'm busy!
+Of all the moments to interrupt. What?
+You've no sense of privacy at all, have you?
+Leave me be! What could be so urgent?
+I'm busy. Go away, or be very quick.
+[Greet:Happy:Activity:PleasureOral]
+Mm? Oh, hello. Give us a moment, would you?
+Ha, you've caught us. Don't be shy, what is it?
+Hello! Mouth's a little busy, but I'll manage.
+You've a gift for timing, haven't you?
+Mm, hello. Excuse us, we're a little tied up.
+Oh! Well, you can stay a moment, I suppose.
+Ha, you've seen us. Don't run off, what is it?
+[Greet:Neutral:Activity:PleasureOral]
+Can't you see we're busy? What is it?
+I'm a bit occupied. This had better be important.
+Hm? Talk quickly, I'd like to get back to it.
+You've walked in on something. What do you want?
+We're in the middle of something. Make it quick.
+I can talk, just barely. What?
+This isn't a good moment. What is it?
+[Greet:Angry:Activity:PleasureOral]
+Do you mind? We're in the middle of something!
+Out! Or at least turn around!
+Unbelievable. Can't anyone get a moment's peace?
+What could possibly be so important right now?
+Can't you see we're occupied?
+What part of this looks like a good time to talk?
+Leave us alone, unless the house is on fire.
+[Greet:Happy:Activity:PleasureOral:Male]
+Oh, hello! Don't mind him, he'll keep.
+Ha, you've caught us. He won't mind the company.
+Hello there. He's enjoying himself, as you can see.
+Mm, a visitor. Sit, he can wait a moment.
+Mm, hello. He won't mind if I chat a moment.
+Ha, you've caught him and me. Hello!
+He's in good hands. Well, good mouth. What is it?
+[Greet:Neutral:Activity:PleasureOral:Male]
+He and I are busy. What is it?
+You've interrupted the two of us. This had better be good.
+Can't it wait until I've finished with him?
+What do you want? He's getting impatient.
+I'm a little busy with him. What is it?
+He won't wait long. Be quick.
+You've interrupted him at a bad moment.
+[Greet:Angry:Activity:PleasureOral:Male]
+Get out! Can't you see I'm busy with him?
+Do you mind? He was nearly there!
+Of all the moments to walk in. What is it?
+Turn around. He doesn't want an audience, and neither do I.
+Get out! He was nearly done!
+Can't you see I'm busy with him?
+He's furious, and so am I. What?
+[Greet:Happy:Activity:PleasureOral:Female]
+Oh, hello! Don't mind her, she'll keep.
+Ha, you've caught us. She won't mind the company.
+Hello there. She's enjoying herself, as you can see.
+Mm, a visitor. Sit, she can wait a moment.
+Mm, hello. She won't mind if I chat a moment.
+Ha, you've caught her and me. Hello!
+She's in good hands. Well, good mouth. What is it?
+[Greet:Neutral:Activity:PleasureOral:Female]
+She and I are busy. What is it?
+You've interrupted us. This had better be good.
+Can't it wait until I've finished with her?
+What do you want? She's getting impatient.
+I'm a little busy with her. What is it?
+She won't wait long. Be quick.
+You've interrupted her at a bad moment.
+[Greet:Angry:Activity:PleasureOral:Female]
+Get out! Can't you see she has my full attention?
+Do you mind? She was nearly there!
+Of all the moments. What is it?
+Turn around. She doesn't want an audience, and neither do I.
+Get out! She was nearly done!
+Can't you see I'm busy with her?
+She's furious, and so am I. What?
+[Greet:Happy:Activity:PleasureHands]
+Oh! Hello. My hands are busy, but my mouth isn't.
+Ha, you've caught us at it. What can I do for you?
+Hello! Don't mind us. Well, mind us a little.
+You've arrived at an interesting moment.
+Hello! Excuse the busy hands.
+Oh, a visitor. Don't mind what my hands are doing.
+Ha, you've caught us. Pleasant surprise, mostly.
+[Greet:Neutral:Activity:PleasureHands]
+My hands are full, as it were. What is it?
+Can you come back? No? Go on, then.
+I'm busy, obviously. Say what you need.
+Hm? Talk, I can listen and keep going.
+My hands are occupied. Speak quickly.
+We're busy, but go on.
+This isn't the best moment. What?
+[Greet:Angry:Activity:PleasureHands]
+Do you mind? We're occupied!
+Out! Some things aren't for watching!
+Not now, of all times! What?
+Have you no manners at all?
+Do you mind? Our hands are occupied!
+Go away, my hands are full!
+Not now, of all moments!
+[Greet:Happy:Activity:PleasureHands:Male]
+Oh, hello. Don't mind him, he's in good hands.
+Ha, you've caught us. He's not complaining.
+Hello there. He'll keep a moment. Probably.
+Mm, company. He won't mind.
+Hello! My hands are on him, but my ears are free.
+Ha, you've caught him in a good moment.
+Don't mind him. He's very happy right now.
+[Greet:Neutral:Activity:PleasureHands:Male]
+I'm busy with him. What is it?
+You've interrupted. He's not pleased, and neither am I.
+Can't it wait until he's finished?
+What do you want? Quickly, she's waiting.
+He's close, so be quick.
+I'm rather busy with him. Well?
+You've interrupted him and me. What?
+[Greet:Angry:Activity:PleasureHands:Male]
+Get out! Can't you see my hands are full of him?
+Do you mind? He was close!
+Honestly, of all the moments. What?
+Turn around. He doesn't want you watching.
+Out! He was so close, too!
+My hands are full of him. Go away!
+Can't you see my hands are on him?
+[Greet:Happy:Activity:PleasureHands:Female]
+Oh, hello. Don't mind her, she's in good hands.
+Ha, you've caught us. She's not complaining.
+Hello there. She'll keep a moment. Probably.
+Mm, company. She won't mind.
+Hello! My hands are on her, but my ears are free.
+Ha, you've caught her in a good moment.
+Don't mind her. She's very happy right now.
+[Greet:Neutral:Activity:PleasureHands:Female]
+I'm busy with her. What is it?
+You've interrupted. She's not pleased, and neither am I.
+Can't it wait until she's finished?
+What do you want? Quickly.
+She's close, so be quick.
+I'm rather busy with her. Well?
+You've interrupted her and me. What?
+[Greet:Angry:Activity:PleasureHands:Female]
+Get out! My hands are full of her, can't you see?
+Do you mind? She was close!
+Of every moment you could pick. What?
+Turn around. She doesn't want you watching.
+Out! She was so close, too!
+My hands are full of her. Go away!
+Can't you see my hands are on her?
+[Greet:Happy:Activity:Intercourse]
+Oh! Hello. You've caught us at it, I'm afraid.
+Ha, don't stand there blushing. What do you want?
+Well, this is awkward. Lovely, but awkward. Hello.
+You do pick your moments, don't you?
+Oh! Hello. Well, this is embarrassing, but lovely.
+Ha, you've walked in on us. Don't look so pale.
+Hello there. We'll not stop, but we'll listen.
+[Greet:Neutral:Activity:Intercourse]
+We're in the middle of something, if you hadn't noticed.
+Can this wait? It really should wait.
+You've walked in on us. Say it, then.
+Hm? Talk quickly. We'd like to finish.
+We're rather busy, as you can plainly see.
+Can you come back? No? Fine, what is it?
+Talk quickly. We're not stopping.
+[Greet:Angry:Activity:Intercourse]
+Get out! Have you no decency?
+Do you mind? We're busy!
+Unbelievable. Not now!
+Turn around or leave. Your choice.
+Out! Can't you see we're busy?
+Have you no decency at all?
+Get out before we lose our tempers.
+[Greet:Happy:Activity:Intercourse:Male]
+Oh, hello! Don't mind him, he's busy.
+Ha, you've caught us. He won't stop for you, I warn you.
+Hello there. He and I were just getting started.
+Mm, a visitor. He doesn't mind an audience, apparently.
+Oh! Hello. He won't stop, but I'll listen.
+Ha, you've caught him and me at it.
+Hello there. He's busy, but I'm friendly.
+[Greet:Neutral:Activity:Intercourse:Male]
+He and I are rather busy. What is it?
+You've walked in on the two of us. Make it worth it.
+Can it wait until he's done?
+What do you want? He's not stopping.
+He and I are in the middle of things. What is it?
+He's not stopping for you. Be quick.
+You've walked in on him and me. Well?
+[Greet:Angry:Activity:Intercourse:Male]
+Get out! Can't you see he's in the middle of me?
+Do you mind? He was nearly finished!
+Of all the moments, you pick the worst. What?
+Turn around, both of you. Well, you. He's busy.
+Get out! He's not stopping and I'm not talking!
+Can't you see he and I are busy?
+Out, before he gets up to throw you out.
+[Greet:Happy:Activity:Intercourse:Female]
+Oh, hello! Don't mind her, she's busy.
+Ha, you've caught us. She won't stop for you, I warn you.
+Hello there. She and I were just getting started.
+Mm, a visitor. She doesn't mind an audience, apparently.
+Oh! Hello. She won't stop, but I'll listen.
+Ha, you've caught her and me at it.
+Hello there. She's busy, but I'm friendly.
+[Greet:Neutral:Activity:Intercourse:Female]
+She and I are rather busy. What is it?
+You've walked in on us. This had better be worth it.
+Can it wait until she's done?
+What do you want? She's not stopping.
+She and I are in the middle of things. What is it?
+She's not stopping for you. Be quick.
+You've walked in on her and me. Well?
+[Greet:Angry:Activity:Intercourse:Female]
+Get out! Can't you see I'm busy with her?
+Do you mind? She was nearly finished!
+Of all the moments. What?
+Turn around. She's busy, and so am I.
+Get out! She's not stopping and I'm not talking!
+Can't you see she and I are busy?
+Out, before she gets up to throw you out.

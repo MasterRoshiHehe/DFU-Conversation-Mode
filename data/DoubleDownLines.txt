@@ -1,0 +1,946 @@
+# Double down (CM 0.99.22+), NPC Writer 2: the NPC's answer to the player's bold compliment after a stare bust, a touch,
+# the peek warning or covering up. [DoubleDown:<Win|Flat|Fail>:<Trigger>(:<Mood>)] > [DoubleDown:<Outcome>:<Family>(:<Mood>)]
+# > [DoubleDown:<Outcome>(:<Mood>)]; web-tag variants as usual. Keys: mods/ConversationMode/keys/double-down-keys-0.99.22.md.
+# Adults only (code guard). No lines yet = the built-in fallback.
+
+[DoubleDown:Win:Stare:Busted]
+Oh! Well, when you put it like that, I can hardly stay cross. Look, then.
+Ha! Caught staring and you answer with that? Fine, you've earned your look.
+My, what a tongue on you. I'll pretend I didn't catch you.
+
+[DoubleDown:Win:Stare:EyesUp]
+Hm. I was about to send you off, and now I'm smiling. Look all you like.
+Ha, you're shameless, and somehow it works. Go on, then.
+Oh, stop it. Fine. You may look a while longer.
+
+[DoubleDown:Win:Stare:Again]
+Again, and now with flattery? Ha, you win. Look your fill.
+Twice caught and still bold. I like that. Go ahead.
+You're impossible. Impossible and charming. Look, then.
+
+[DoubleDown:Win:Stare:Noticed]
+Oh, so you noticed me noticing? Well said. Keep looking.
+Ha, I saw you looking, and that answer was worth it.
+Mm, flattery and a wandering eye. I'll allow both today.
+
+[DoubleDown:Win:Touch:Enjoy]
+Mm, hands like that and a tongue like that? You're dangerous.
+Oh, you know just what to say after a touch like that.
+Ha, I liked the touch, and I like the words even more.
+
+[DoubleDown:Win:Touch:Tease]
+Ha, all right, you've talked your way out of that one.
+Cheeky hands, sweet words. I suppose I'll forgive you.
+Mm, that's a better answer than I expected. You're forgiven.
+
+[DoubleDown:Win:Touch:Flinch]
+Oh. I was ready to scold you, and now I don't know what to say.
+Hm, that's a bold way to make amends. It worked, a little.
+Well. I suppose I can forgive that, said so prettily.
+
+[DoubleDown:Win:Touch:Slap]
+Ha! Slapped and still flattering me? That takes nerve. Fine, you're forgiven.
+My hand stings and you're still smiling. Oh, all right.
+You've a cheek. Two, now. That was well said, though.
+
+[DoubleDown:Win:Peek:Warn]
+Oh, very well. A little longer, then. And a little more.
+Ha, flattery buys time, does it? It does today. Keep looking.
+Mm, you talk sweetly. I'll let you see a bit more.
+
+[DoubleDown:Win:Cover]
+Oh, you think so? Then I won't hide.
+Ha, all right, no more covering up. Look, then.
+Mm, said like that, I suppose there's no need to be shy.
+
+[DoubleDown:Flat:Stare:Busted]
+Smooth. Very smooth. My eyes are still up here.
+Is that meant to work? Eyes up.
+Nice try. Up here, please.
+
+[DoubleDown:Flat:Stare:EyesUp]
+Flattery won't buy you more looking. Eyes up.
+Charming. Still no. Up here.
+Right. My face is still where it was.
+
+[DoubleDown:Flat:Stare:Again]
+Again, and a line to go with it? Smooth. Still no.
+Practised that one, did you? Eyes up.
+That's twice now. The compliment doesn't change that.
+
+[DoubleDown:Flat:Stare:Noticed]
+Smooth. I noticed the looking, and now the line.
+Mm, very nice. Don't push it.
+Flattering. Doesn't change much, though.
+
+[DoubleDown:Flat:Touch:Enjoy]
+Ha, smooth. Don't let it go to your head.
+Sweet words. The touch was enough, thanks.
+Mm, nice line. Let's not get carried away.
+
+[DoubleDown:Flat:Touch:Tease]
+Smooth. Your hands still need manners.
+Nice try. Flattery doesn't excuse the hands.
+Ha, very smooth. Still cheeky.
+
+[DoubleDown:Flat:Touch:Flinch]
+That's not how an apology goes.
+Flattery? After that? Hm.
+Smooth. Keep your hands to yourself anyway.
+
+[DoubleDown:Flat:Touch:Slap]
+Smooth. My hand still stings, and so should your cheek.
+Ha. Nice line. Hands to yourself.
+You'll need more than a compliment after that.
+
+[DoubleDown:Flat:Peek:Warn]
+Smooth. Still nearly done.
+Nice try. Your time's still almost up.
+Flattery won't stretch it much, darling.
+
+[DoubleDown:Flat:Cover]
+Smooth. I'll stay covered, thank you.
+Nice try. Still covering up.
+Mm. Sweet of you. No.
+
+[DoubleDown:Fail:Stare:Busted]
+Stare at me and then say that? How dare you.
+Caught gawking, and you think a line fixes it? Disgusting.
+That's worse than the staring. Much worse.
+
+[DoubleDown:Fail:Stare:EyesUp]
+I told you to stop, and you answer with that? Vile.
+Enough. That was the last straw.
+You think that's charming? It's revolting.
+
+[DoubleDown:Fail:Stare:Again]
+Again, and now this? You're shameless in the worst way.
+Twice caught and still crude? Unbelievable.
+No. Just no. That's disgusting.
+
+[DoubleDown:Fail:Stare:Noticed]
+I let you look, and you repay me with that?
+So you're the leering sort after all.
+I was being kind. Not any more.
+
+[DoubleDown:Fail:Touch:Enjoy]
+That spoiled it entirely. How crude.
+I liked the touch. I don't like you any more.
+Ugh. That line ruined everything.
+
+[DoubleDown:Fail:Touch:Tease]
+Touch me and then say that? You've some nerve.
+Hands and a filthy tongue. Lovely.
+That's it. I've had quite enough of you and your mouth.
+
+[DoubleDown:Fail:Touch:Flinch]
+I told you no, and you answer with flattery? How dare you!
+That's not an apology, that's an insult!
+You touch me, and then this? That's it!
+
+[DoubleDown:Fail:Touch:Slap]
+One slap wasn't enough for you, was it?
+You're asking for another, saying that!
+Still at it? Then have it your way!
+
+[DoubleDown:Fail:Peek:Warn]
+I was being generous, and you answer with that? Done. Now.
+That's the end of the looking. Disgusting.
+You've ruined it. Cover's going on.
+
+[DoubleDown:Fail:Cover]
+I'm covering up for a reason, and you answer with that?
+Crude. I'm staying covered, and you're staying away.
+That's exactly why I cover up around people like you.
+
+[DoubleDown:Win:Stare:Happy]
+Ha! You're lucky I'm in such a good mood. Look all you like.
+Oh, you charmer. I was smiling already, and now you've made it worse.
+Go on, then. Today you can look.
+
+[DoubleDown:Win:Stare:Neutral]
+Hm. Bold. I'll allow it. Look, then.
+Well, that was smoother than I expected. Go ahead.
+All right, you've talked me round. Look your fill.
+
+[DoubleDown:Win:Stare:Angry]
+I was ready to bite your head off. Fine. You've earned a look.
+Hmph. That was annoyingly charming. Look, then.
+You've turned a foul mood round. Don't waste it.
+
+[DoubleDown:Win:Stare]
+Oh, you're a bold one. Look all you like, then.
+Ha, that's the right answer. Go ahead and look.
+Flattery works on me today. Lucky you.
+
+[DoubleDown:Win:Touch:Happy]
+Mm, you've made a good day better. Keep those hands warm.
+Ha! You've a way with words and hands both.
+Oh, you charmer. Do that again sometime.
+
+[DoubleDown:Win:Touch:Neutral]
+Hm. Well said. I'll forgive the hands.
+All right, that was charming. You're forgiven.
+Bold, but sweet. I'll allow it.
+
+[DoubleDown:Win:Touch:Angry]
+Hmph. I was cross, and you've made it hard to stay cross.
+Fine. That was well said. Don't push it.
+You've talked your way out of a slap. Impressive.
+
+[DoubleDown:Win:Touch]
+Oh, that's a lovely thing to say after a touch like that.
+Ha, you're forgiven, for that line alone.
+Mm, sweet words. I'll let the hands go.
+
+[DoubleDown:Win:Peek:Happy]
+Ha, keep talking like that and I'll keep showing.
+Oh, all right, a little more for you.
+Mm, you've earned more time, and a better view.
+
+[DoubleDown:Win:Peek:Neutral]
+Very well. A little longer.
+Hm, that was nicely said. Keep looking.
+All right. A bit more, then.
+
+[DoubleDown:Win:Peek:Angry]
+I was about to stop this. Fine. A little more.
+Hmph. You've bought yourself more time.
+That was annoyingly sweet. Keep looking, then.
+
+[DoubleDown:Win:Peek]
+Flattery like that deserves a little more. Look.
+Oh, go on, then. A little longer.
+Mm, all right. I'll show a bit more.
+
+[DoubleDown:Win:Cover:Happy]
+Ha, all right, I won't hide. You've made my day.
+Oh, you think so? Then look.
+Mm, no more covering. Lucky you.
+
+[DoubleDown:Win:Cover:Neutral]
+Hm. Well. Perhaps I won't cover up after all.
+All right, I'll stop hiding.
+Said nicely. I'll uncover.
+
+[DoubleDown:Win:Cover:Angry]
+Hmph. I meant to hide from you. That changed my mind.
+Fine. No covering. Don't make me regret it.
+That was annoyingly lovely. All right.
+
+[DoubleDown:Flat:Stare:Happy]
+Ha, smooth. I'm in too good a mood to scold you. Still, eyes up.
+Cute line. My face is up here, though.
+Ha, nice. Up here, please.
+
+[DoubleDown:Flat:Stare:Neutral]
+Smooth. Eyes up all the same.
+That's a line, not an apology. Up here.
+Nice try. My face, please.
+
+[DoubleDown:Flat:Stare:Angry]
+Spare me the flattery. Eyes up.
+Not in the mood for lines. Up here.
+Save it. My eyes are up here.
+
+[DoubleDown:Flat:Stare]
+Smooth. My eyes are still up here, though.
+Very nice. Eyes up anyway.
+Flattery noted. Up here.
+
+[DoubleDown:Flat:Touch:Happy]
+Ha, smooth. Hands to yourself, though.
+Sweet. Don't make a habit of the hands.
+Nice line. I'm still keeping an eye on you.
+
+[DoubleDown:Flat:Touch:Neutral]
+Smooth. Keep your hands back.
+Nice words. Hands to yourself, still.
+Hm. Flattery won't change much.
+
+[DoubleDown:Flat:Touch:Angry]
+Don't sweet-talk me after that.
+Save your lines. Hands off.
+Not impressed. Keep your distance.
+
+[DoubleDown:Flat:Touch]
+Smooth. Hands to yourself anyway.
+Nice line. The touch still wasn't asked for.
+Flattering. Don't do it again.
+
+[DoubleDown:Flat:Peek:Happy]
+Ha, sweet. Still nearly done, though.
+Nice try. Time's still almost up.
+Cute. No extra time, though.
+
+[DoubleDown:Flat:Peek:Neutral]
+Smooth. Almost done.
+Flattery doesn't buy time. Finish up.
+Nice. Still nearly over.
+
+[DoubleDown:Flat:Peek:Angry]
+Save it. You're nearly done.
+Not in the mood. Finish looking.
+Lines won't help. Almost over.
+
+[DoubleDown:Flat:Peek]
+Smooth. Still nearly done, though.
+Nice try. Wrap it up.
+Flattery won't stretch it. Almost over.
+
+[DoubleDown:Flat:Cover:Happy]
+Ha, sweet. I'll still cover up.
+Cute line. Not working.
+Nice. I'm staying covered.
+
+[DoubleDown:Flat:Cover:Neutral]
+Smooth. Still covering.
+Hm. No, but thank you for trying.
+Flattery won't make me uncover.
+
+[DoubleDown:Flat:Cover:Angry]
+Save your breath. I'm covering up.
+Not in the mood for that.
+Spare me. I'm staying covered.
+
+[DoubleDown:Fail:Stare:Happy]
+I was in a good mood. You've ruined it. How dare you.
+That's disgusting. And I was enjoying the talk.
+Well, there goes my good day. Crude thing.
+
+[DoubleDown:Fail:Stare:Neutral]
+How dare you say that to me.
+That's revolting, coming from you.
+You leer, and then that? Disgusting.
+
+[DoubleDown:Fail:Stare:Angry]
+I was already angry, and you say that?
+That's the last thing I needed to hear from you.
+You vile thing. Enough.
+
+[DoubleDown:Fail:Stare]
+How dare you. Keep your eyes and your mouth to yourself.
+That's worse than the looking.
+Crude. Utterly crude.
+
+[DoubleDown:Fail:Touch:Happy]
+I was in such a good mood. You've spoiled it.
+That ruins everything. How dare you.
+You've turned a fine day sour. Disgusting.
+
+[DoubleDown:Fail:Touch:Neutral]
+Touch me, then say that? How dare you.
+That's vile, and you know it.
+You've made it much worse.
+
+[DoubleDown:Fail:Touch:Angry]
+You dare say that, after touching me?
+I'm furious enough already!
+That's it. You've crossed the line.
+
+[DoubleDown:Fail:Touch]
+How dare you, after that touch.
+That's worse than the touch itself.
+Vile. Keep your hands and words away.
+
+[DoubleDown:Fail:Peek:Happy]
+I was enjoying this. Not any more.
+You've ruined a nice moment. Done.
+That's crude. Show's over.
+
+[DoubleDown:Fail:Peek:Neutral]
+That's enough. Done.
+Crude. Cover's going back on.
+You've spoiled it. No more.
+
+[DoubleDown:Fail:Peek:Angry]
+I was already cross. Now it's over.
+Done. Completely done.
+That's the end. Disgusting.
+
+[DoubleDown:Fail:Peek]
+Crude. That's the end of the looking.
+No. No more looking.
+You've spoiled it entirely.
+
+[DoubleDown:Fail:Cover:Happy]
+I was in a good mood. Now I'm covering up and keeping covered.
+That's crude. I'll stay covered.
+You've spoiled it. Covered, and staying covered.
+
+[DoubleDown:Fail:Cover:Neutral]
+That's exactly why I cover up.
+Crude. Staying covered.
+Disgusting. Keep away.
+
+[DoubleDown:Fail:Cover:Angry]
+I'm already angry. Now I'm disgusted too.
+Vile. Stay back from me.
+You're the reason I cover up.
+
+[DoubleDown:Win:Happy]
+Ha! You charmer. You've made my day even better.
+Oh, stop it. No, don't stop.
+Bold and sweet. I like you more by the moment.
+
+[DoubleDown:Win:Neutral]
+Hm. Well. That was rather lovely of you.
+Oh. I didn't expect that. I like it.
+You're a bold one. It suits you.
+
+[DoubleDown:Win:Angry]
+Hmph. I was cross, and now I can't remember why.
+Fine. That was charming. I'm still a little annoyed.
+You've talked me out of a temper. Not many can.
+
+[DoubleDown:Win]
+Oh! Well, aren't you a bold one. I think I like that.
+Ha, that's quite the thing to say. I'll allow it.
+You've a silver tongue. Go on, then, I'm listening.
+
+[DoubleDown:Flat:Happy]
+Ha, smooth. Don't push your luck.
+Sweet, but no. Still, I'm smiling.
+Nice try. I'm still smiling, at least.
+
+[DoubleDown:Flat:Neutral]
+Smooth. Very smooth.
+Was that supposed to work?
+Hm. Nice line. Nothing else.
+
+[DoubleDown:Flat:Angry]
+Save it. I'm not in the mood.
+Flattery won't fix this.
+Spare me the sweet talk.
+
+[DoubleDown:Flat]
+Smooth. Nothing more.
+Charming. Moving on.
+Very nice. Doesn't change a thing.
+
+[DoubleDown:Fail:Happy]
+I was in a good mood. Was.
+That's disgusting. You've spoiled everything.
+And I liked you until a moment ago.
+
+[DoubleDown:Fail:Neutral]
+How dare you say such a thing to me.
+Keep that filth to yourself.
+That's crude, and you should be ashamed.
+
+[DoubleDown:Fail:Angry]
+You think that helps? It makes it worse!
+I'm already furious, and you say that?
+You've no shame at all.
+
+[DoubleDown:Fail]
+How dare you. Keep that to yourself.
+That's not charming. It's disgusting.
+You've made it much worse with that mouth.
+
+[DoubleDown:Win:Arch:Innocent]
+Oh! Nobody has ever said such a thing to me. I don't mind you looking.
+Goodness. I'm all pink now. Thank you, I think.
+Oh my. That's the sweetest thing I've heard in years.
+
+[DoubleDown:Flat:Arch:Innocent]
+Oh. That's... very forward. Thank you, but please don't.
+Goodness, you say that to everyone, I expect.
+That's kind, I suppose. Still, mind your manners.
+
+[DoubleDown:Fail:Arch:Innocent]
+Oh! That's a horrid thing to say!
+I don't want to hear talk like that. Shame on you!
+How could you say that to me? I thought you were decent.
+
+[DoubleDown:Win:Arch:Everyman]
+Ha! Well, nobody's said that to me in a while. Go on, then.
+You know, I'll take that. Thanks, friend.
+That's made my day, that has. Fair enough, look all you like.
+
+[DoubleDown:Flat:Arch:Everyman]
+Ha. Smooth, friend. Not that smooth.
+Nice try. Pull the other one.
+Heard better at the tavern, but not bad.
+
+[DoubleDown:Fail:Arch:Everyman]
+Oi! Keep that sort of talk to yourself!
+That's foul, that is.
+You think that's charming? Folk round here won't.
+
+[DoubleDown:Win:Arch:Hero]
+Ha! Bold as a cavalry charge. I respect that. You win.
+You stand your ground even now? Fine. Well fought.
+That took courage. I'll reward it.
+
+[DoubleDown:Flat:Arch:Hero]
+Bold words. Hollow ones.
+You'll need more than flattery to win this field.
+Ha. Brave words, but no.
+
+[DoubleDown:Fail:Arch:Hero]
+That's not courage, that's crude. Shameful.
+I've struck down braver fools for less.
+Dishonourable words. Step back.
+
+[DoubleDown:Win:Arch:Explorer]
+Ha! Never met anyone like you on the road. I like it.
+That's a new one. I'll allow it, traveller.
+You've a way with words. Explore all you like.
+
+[DoubleDown:Flat:Arch:Explorer]
+Ha, I've heard that line in three provinces.
+Nice try, traveller. Keep moving.
+Smooth. I've seen smoother roads.
+
+[DoubleDown:Fail:Arch:Explorer]
+Crude talk, even for a tavern on the frontier.
+You've wandered too far this time.
+Find another road. That was foul.
+
+[DoubleDown:Win:Arch:Creator]
+Oh, how poetic. You've an artist's tongue.
+Ha, that was beautifully put. I'll allow it.
+Mm, I may sketch you later for that line.
+
+[DoubleDown:Flat:Arch:Creator]
+Hm. Unoriginal, but sweet.
+I've read better lines in cheap chapbooks.
+Nice phrasing. Lacks something, though.
+
+[DoubleDown:Fail:Arch:Creator]
+Crude and tasteless. Like bad art.
+That was ugly. Truly ugly.
+You've no craft at all, have you?
+
+[DoubleDown:Win:Arch:Ruler]
+Hm. Impertinent, but well spoken. I'll permit it.
+You've nerve. I reward nerve, on occasion.
+Very well. You've earned my indulgence.
+
+[DoubleDown:Flat:Arch:Ruler]
+Flattery is common currency. Yours is spent.
+Hm. Noted, and I remain unmoved.
+You'll have to do far better than that.
+
+[DoubleDown:Fail:Arch:Ruler]
+You forget your station. Remove yourself from my sight.
+That insolence will not be tolerated.
+How dare you speak to me so.
+
+[DoubleDown:Win:Arch:Magician]
+Ha! That was a potent little charm. I'm enchanted.
+You've woven a fine spell with those words.
+Mm, I felt that one. Well cast.
+
+[DoubleDown:Flat:Arch:Magician]
+A weak charm. Try another.
+Hm. That spell fizzled.
+Nice incantation. No effect.
+
+[DoubleDown:Fail:Arch:Magician]
+That was a curse, not a compliment.
+Vile words. I've banished better things.
+Speak like that again and see what happens.
+
+[DoubleDown:Win:Arch:Lover]
+Mm, now that's how you speak to me. Come closer.
+Oh, you know exactly what I like to hear. Look all you want.
+Ha! You've won me over. Completely.
+
+[DoubleDown:Flat:Arch:Lover]
+Sweet, darling, but I've heard sweeter.
+Mm, nice. Not quite enough.
+You'll have to woo me better than that.
+
+[DoubleDown:Fail:Arch:Lover]
+That's not romance, that's crude.
+Even I have standards, and you've just fallen below them.
+No. That was ugly. Go.
+
+[DoubleDown:Win:Arch:Caregiver]
+Oh, you dear thing. That was lovely to hear.
+Ha, bless you. Go on, then, I don't mind.
+You're sweeter than you look. All right.
+
+[DoubleDown:Flat:Arch:Caregiver]
+That's sweet, dear, but mind yourself.
+Nice of you. Now behave.
+Thank you, love. That's enough of that.
+
+[DoubleDown:Fail:Arch:Caregiver]
+That's no way to talk to anyone. Shame on you.
+I'm disappointed in you. Truly.
+Keep that talk away from me and mine.
+
+[DoubleDown:Win:Arch:Jester]
+Ha! You're funnier than me, and that's saying something. You win.
+Oh, that was good. Bravo! Look all you like.
+Ha, the audience laughs, and so do I. Well played.
+
+[DoubleDown:Flat:Arch:Jester]
+Ha. Weak joke. Next!
+Heard it before. Got a better one?
+Smooth. Not funny, though.
+
+[DoubleDown:Fail:Arch:Jester]
+That's not a joke. That's just foul.
+Nobody's laughing, friend.
+Ugh. Even I wouldn't say that.
+
+[DoubleDown:Win:Arch:Sage]
+Hm. An unexpected argument, and a persuasive one.
+Well reasoned, if rather forward. I concede.
+Interesting. I'll allow the point.
+
+[DoubleDown:Flat:Arch:Sage]
+A weak argument, poorly made.
+Hm. Flattery is the refuge of the unprepared.
+I've read that line in a dozen bad books.
+
+[DoubleDown:Fail:Arch:Sage]
+Crude and witless. Two faults at once.
+That was beneath even a novice.
+Ignorance and vulgarity. How tiresome.
+
+[DoubleDown:Win:Arch:Outlaw]
+Ha! You've got guts. I like guts. Go on, look.
+Bold as a highwayman. All right, you win.
+That's the kind of nerve I respect.
+
+[DoubleDown:Flat:Arch:Outlaw]
+Ha. Nice try. You're not that slick.
+Heard better from pickpockets.
+Smooth. Not smooth enough.
+
+[DoubleDown:Fail:Arch:Outlaw]
+Watch your mouth around me, friend.
+That's a stupid thing to say to me.
+You picked the wrong one to talk to like that.
+
+[DoubleDown:Win:RedLantern]
+Ha! Sweet talk like that gets a discount, darling. Look for free today.
+Mm, a charmer. The house likes charmers.
+Flattery and nerve. You'd be welcome upstairs.
+
+[DoubleDown:Flat:RedLantern]
+Sweet words don't pay, darling.
+Ha, everyone says that here. Coin talks louder.
+Nice line. Bring a fuller purse next time.
+
+[DoubleDown:Fail:RedLantern]
+Even here we have standards, and you're under them.
+Crude talk doesn't pay the house. Out of my sight.
+That's not how you speak to working folk.
+
+[DoubleDown:Win:Sly]
+Ha, slick. You'd do well in my line of work.
+Smooth as a cutpurse. I'll let it slide.
+Nerve and a quick tongue. I like you.
+
+[DoubleDown:Flat:Sly]
+Smooth. Not smooth enough to fool me.
+Heard better patter from street hustlers.
+Nice try, friend. Not buying.
+
+[DoubleDown:Fail:Sly]
+Talk like that gets people hurt in dark alleys.
+Bad move, friend. Real bad.
+You don't want me as an enemy. Too late.
+
+[DoubleDown:Win:Noble]
+How utterly forward. I find I quite enjoy it.
+My word, such boldness. You may stay.
+Scandalous, and rather charming. Very well.
+
+[DoubleDown:Flat:Noble]
+How quaint. Do they teach that line in the gutters?
+Charming, I'm sure. Now, mind yourself.
+Flattery. How very common.
+
+[DoubleDown:Fail:Noble]
+How dare a commoner speak to me so!
+My house will hear of this insolence.
+You are beneath contempt.
+
+[DoubleDown:Win:Dibella]
+The Lady loves a bold admirer. Look, and be blessed.
+Ha, beauty honoured with words. Dibella smiles on you.
+Mm, a worshipper with a tongue like that? Welcome.
+
+[DoubleDown:Flat:Dibella]
+Pretty words, but the Lady asks for more feeling.
+Sweet, but hollow. Try again with heart.
+Dibella hears many compliments. That one was ordinary.
+
+[DoubleDown:Fail:Dibella]
+That isn't devotion, that's vulgarity. The Lady weeps.
+You profane beauty with talk like that.
+Dibella's servants deserve better than your filth.
+
+[DoubleDown:Win:Mara]
+Mara bless you, you're a sweet one. All right.
+Oh, kind words go a long way with me.
+Ha, Mara teaches kindness, and you've shown some.
+
+[DoubleDown:Flat:Mara]
+Kind words, but mind your conduct.
+Mara asks for more than flattery.
+That's sweet. Now behave yourself.
+
+[DoubleDown:Fail:Mara]
+Mara would be ashamed of you.
+That's not love, that's lust, and crude lust at that.
+Keep that talk away from the Mother's faithful.
+
+[DoubleDown:Win:Stendarr]
+Hm. Stendarr teaches mercy. I'll show you some.
+Well said. I'll forgive the lapse.
+You've a kind tongue. I'll let it pass.
+
+[DoubleDown:Flat:Stendarr]
+Words don't excuse conduct.
+Stendarr asks for better behaviour than that.
+Nice words. Mind your actions.
+
+[DoubleDown:Fail:Stendarr]
+Stendarr's mercy has limits, and you've found them.
+Shameful talk. Repent of it.
+That was vile. I'll pray for your manners.
+
+[DoubleDown:Win:Royal]
+How bold, to speak so to royalty. We are amused. Look, then.
+Such impudence. We find it rather charming.
+You have courage. The crown rewards courage, on occasion.
+
+[DoubleDown:Flat:Royal]
+The crown has heard every flattery there is. That was not the best.
+Hm. Proceed with more care.
+We are not moved by such flattery.
+
+[DoubleDown:Fail:Royal]
+You dare speak so to the crown? This audience is ended.
+Insolence beyond measure. Away with you.
+We will not stay to hear such filth.
+
+[DoubleDown:Win:Role:Courtesan]
+Mm, darling, you know how to speak to a companion. Look all you like.
+Charming. You'd make a delightful patron.
+Ha, that was well done. You may enjoy the view.
+
+[DoubleDown:Flat:Role:Courtesan]
+Sweet, darling, but compliments are free. My company isn't.
+I hear that line nightly. Do better.
+Lovely words. Unremarkable, though.
+
+[DoubleDown:Fail:Role:Courtesan]
+Crude, darling. I keep refined company only.
+That's no way to address a companion.
+You've lost any chance of my company.
+
+[DoubleDown:Win:Role:Entertainer]
+Ha! A fan with a silver tongue. Enjoy the show.
+Oh, the crowd loves me, and so do you. Look, then.
+That's the best review I've had all season.
+
+[DoubleDown:Flat:Role:Entertainer]
+Ha, every admirer says that.
+Nice line. Clap instead.
+Heard that from the front row every night.
+
+[DoubleDown:Fail:Role:Entertainer]
+That's not a compliment, that's heckling.
+The show's not for crude mouths like yours.
+You've just lost your seat.
+
+[DoubleDown:Win:Race:Khajiit]
+Ha! This one likes a bold tongue. Look, then, if you must.
+Such sweet words. This one is charmed.
+This one will allow it. You speak like honey.
+
+[DoubleDown:Flat:Race:Khajiit]
+This one has heard sweeter words from traders.
+Smooth. This one is not so easily won.
+Nice try. This one is still watching you.
+
+[DoubleDown:Fail:Race:Khajiit]
+This one does not care for such talk.
+Crude words. This one's claws itch.
+You insult this one. Go away.
+
+[DoubleDown:Win:Race:Ohmes]
+This one is flattered. Go on, look.
+Ha, sweet words. This one will allow it.
+You charm this one. That is not easy.
+
+[DoubleDown:Flat:Race:Ohmes]
+This one has heard that before.
+Smooth, but this one is not moved.
+Nice try. This one says no.
+
+[DoubleDown:Fail:Race:Ohmes]
+This one will not hear such filth.
+You insult this one. Leave.
+Crude. This one is disgusted.
+
+[DoubleDown:Win:Race:Argonian]
+Hm. A warm compliment for a cold-blooded soul. I accept.
+You surprise me. I like surprises. Look, then.
+Ha, a rare thing to hear from your kind. Well said.
+
+[DoubleDown:Flat:Race:Argonian]
+Hm. Soft words. Little meaning.
+I have heard sweeter from marsh traders.
+Smooth. Like a riverstone, and as empty.
+
+[DoubleDown:Fail:Race:Argonian]
+Crude talk. Even in the marsh we know better.
+I will not forget that insult.
+You disgust me, warm-blood.
+
+
+# Activity tag (NPC Writer 2, keys activity-keys-0.99.29.md, CM 0.99.30, user go 12-23 08:08 local): [<key>:Activity:<Word>(:<Male|Female>)]; partner lines only on :Male/:Female.
+[DoubleDown:Win:Activity:Dancing]
+Ha! Say that again and I'll dance just for you.
+Bold talk for someone watching a dancer. I like it.
+Flattery and a good eye. Keep watching, then.
+[DoubleDown:Flat:Activity:Dancing]
+Pretty words. My feet don't care.
+Charming. Now let me dance.
+I've heard better from drunks at the edge of the floor.
+[DoubleDown:Fail:Activity:Dancing]
+Say that again and you can watch someone else dance.
+That's not how you talk to a dancer.
+You've spoiled the whole dance with that mouth.
+[DoubleDown:Win:Activity:BentOver]
+Ha! Well, you're honest about the view. I'll allow it.
+Bold of you to say it. I won't straighten up just yet.
+Cheeky. I like cheeky.
+[DoubleDown:Flat:Activity:BentOver]
+Very clever. I'm still bent over for work.
+Nice try. It changes nothing.
+Hm. Say it to my face, at least.
+[DoubleDown:Fail:Activity:BentOver]
+That's vile, even from back there.
+Say that again and you'll get a heel in the shin.
+You've made staring worse by talking.
+[DoubleDown:Win:Activity:PleasuringSelf]
+Mm, keep talking like that. It helps.
+Oh, bold. I think I'll let you stay.
+Well, that's one way to make me blush. Go on.
+[DoubleDown:Flat:Activity:PleasuringSelf]
+Charming, but I was doing fine on my own.
+Sweet. Now leave me to it.
+That doesn't change what you walked in on.
+[DoubleDown:Fail:Activity:PleasuringSelf]
+Disgusting. Get out.
+You walk in on this and say that?
+That's the last thing I wanted to hear right now.
+[DoubleDown:Win:Activity:PleasureOral]
+Ha! You're welcome to watch, after a line like that.
+Bold. We like bold, as it happens.
+Mm, that's a compliment we'll take.
+[DoubleDown:Flat:Activity:PleasureOral]
+Very nice. We're still busy.
+Pretty words, but we're occupied.
+Hm. That changes nothing.
+[DoubleDown:Fail:Activity:PleasureOral]
+Crude, even for this moment.
+Say that again and we'll throw you out.
+That was foul. Leave.
+[DoubleDown:Win:Activity:PleasureOral:Male]
+Ha! He liked that. So did I. Stay a while.
+Bold. He's laughing, so you can stay.
+Mm, a compliment while I'm busy with him? Thank you.
+[DoubleDown:Flat:Activity:PleasureOral:Male]
+He didn't hear you, and I don't care.
+Nice try. I'm busy with him.
+That doesn't change a thing between him and me.
+[DoubleDown:Fail:Activity:PleasureOral:Male]
+He's offended, and so am I. Out.
+Say that again and he'll throw you out.
+Foul. He and I want you gone.
+[DoubleDown:Win:Activity:PleasureOral:Female]
+Ha! She liked that. So did I. Stay a while.
+Bold. She's laughing, so you can stay.
+Mm, a compliment while I'm busy with her? Thank you.
+[DoubleDown:Flat:Activity:PleasureOral:Female]
+She didn't hear you, and I don't care.
+Nice try. I'm busy with her.
+That doesn't change a thing between her and me.
+[DoubleDown:Fail:Activity:PleasureOral:Female]
+She's offended, and so am I. Out.
+Say that again and she'll throw you out.
+Foul. She and I want you gone.
+[DoubleDown:Win:Activity:PleasureHands]
+Ha! Clever tongue. My hands approve.
+Bold. Fine, you can watch.
+Mm, that was rather sweet. Stay.
+[DoubleDown:Flat:Activity:PleasureHands]
+Charming. My hands are still busy.
+Nice words. Changes nothing.
+I've heard that one before.
+[DoubleDown:Fail:Activity:PleasureHands]
+That's filthy, and not the good kind.
+Say that again and my hands will find your face.
+Vile. Go away and take that mouth with you.
+[DoubleDown:Win:Activity:PleasureHands:Male]
+Ha! He liked that, and so did I.
+Bold. He's grinning, so you can stay.
+Mm. Keep talking, he likes it.
+[DoubleDown:Flat:Activity:PleasureHands:Male]
+He's not listening, and neither am I.
+Pretty words. I'm busy with him.
+That changes nothing for him or me.
+[DoubleDown:Fail:Activity:PleasureHands:Male]
+He's put off now, thanks to you. Go.
+That was foul. He wants you gone.
+Say that again and he'll deal with you.
+[DoubleDown:Win:Activity:PleasureHands:Female]
+Ha! She liked that, and so did I.
+Bold. She's grinning, so you can stay.
+Mm. Keep talking, she likes it.
+[DoubleDown:Flat:Activity:PleasureHands:Female]
+She's not listening, and neither am I.
+Pretty words. I'm busy with her.
+That changes nothing for her or me.
+[DoubleDown:Fail:Activity:PleasureHands:Female]
+She's put off now, thanks to you. Go.
+That was foul. She wants you gone.
+Say that again and she'll deal with you.
+[DoubleDown:Win:Activity:Intercourse]
+Ha! Well, after that, you can watch.
+Bold. We like that. Stay if you want.
+Mm, that's a compliment worth hearing right now.
+[DoubleDown:Flat:Activity:Intercourse]
+Charming. We're still busy.
+Very nice. Now go and let us finish.
+That changes nothing. We're occupied.
+[DoubleDown:Fail:Activity:Intercourse]
+That's vile. Get out.
+Say that again and we'll stop just to throw you out.
+Foul mouth. Leave us.
+[DoubleDown:Win:Activity:Intercourse:Male]
+Ha! He laughed. You can stay.
+Bold. He likes that, and so do I.
+Mm, keep that up. He's enjoying it.
+[DoubleDown:Flat:Activity:Intercourse:Male]
+He didn't even notice you. Neither did I.
+Pretty words. He's not stopping.
+That changes nothing between him and me.
+[DoubleDown:Fail:Activity:Intercourse:Male]
+He heard that. You'd better go.
+Foul. He's furious, and so am I.
+Say that again and he'll stop just to throw you out.
+[DoubleDown:Win:Activity:Intercourse:Female]
+Ha! She laughed. You can stay.
+Bold. She likes that, and so do I.
+Mm, keep that up. She's enjoying it.
+[DoubleDown:Flat:Activity:Intercourse:Female]
+She didn't even notice you. Neither did I.
+Pretty words. She's not stopping.
+That changes nothing between her and me.
+[DoubleDown:Fail:Activity:Intercourse:Female]
+She heard that. You'd better go.
+Foul. She's furious, and so am I.
+Say that again and she'll stop just to throw you out.

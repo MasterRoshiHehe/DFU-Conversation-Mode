@@ -2,6 +2,17 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.33 (2026-12-23)
+Summary of 0.86.7 - 0.99.33. All of these builds are untested in game.
+- Touch (0.99.5 - 0.99.29, Touch.cs): an open-hand mode in Interact; a click is a Tap, a hold is a Squeeze, with a squeeze sound (0.99.11) and a warp of the portrait under the fingers (0.99.15, shaped by the body mask from 0.99.21). Hands grow with zoom (0.99.7). Quest NPCs are protected. The portrait animation pauses while touching (0.99.26, needs Dynamic Portraits 1.14.0). Touch on a zoomed Lower portrait now hits the right spot, and the idle hand can leave the right edge (0.99.29).
+- Body masks (0.99.16 - 0.99.21, BodyMask.cs): painted Breasts / Butt / Crotch masks, read from the NPC sidecar json (0.99.17) with BodyMask_*.png as a fallback, decide which part a touch lands on.
+- Double down (0.99.22, DoubleDown.cs): after an Enjoy, Tease, Flinch or Slap reaction the player can push their luck.
+- Touch invites (0.99.27, TouchInvite.cs): NPCs may offer a touch: free, for a price (Red Lantern) or as an offering to Dibella's temple, with haggle, tease and decline rows. Accepting opens a timed window and switches to the Lower view (0.99.29).
+- Role Prisoner (0.99.27 - 0.99.29): sidecar Role Prisoner, with lines by place (castle, prison, stronghold, lair, crypt, cave, ruin, Red Lantern, town, outside).
+- Activity tag (0.99.30): sidecar Activity (Standing, Sitting, Dancing, BentOver and adult acts) and SecondPerson (Male / Female) open their own line keys and greetings; adult words never apply to children.
+- NPC sidecar json (0.99.14 - 0.99.30, NpcSidecar.cs): CM keys live in StreamingAssets/ConversationMode/<NPCFR json name>, shared with Dynamic Portraits and the Weeberfall censor; the censor asks CM for the censored chance per NPC (CensorWeb.cs).
+- Also: holidays (0.88, Holidays.cs), cure talk (0.91, CureTalk.cs), a performance pass (0.92), quick replies, lower pose, sentence split, sound and subtitle styles, faces, threat fists, and large NPC and player line batches (TouchLines, TouchInviteLines/Rows, DoubleDownLines/Rows, IdleWebLines, BanterRows, HolidayLines/Rows, CureLines and more).
+
 ## 0.86.6 (2026-12-21)
 Summary of 0.78.2 - 0.86.6, written from the version comments in the sources (no handoff file covers these versions).
 - Peek and money choices (0.84.0 - 0.86.3, Peek.cs, FistsDeal.cs): ask an NPC to let you look, pay or haggle (0.85.1), and raise your fists at a price or right after a refusal; Red Lantern workers sell the look and tolerate free looks less (0.85.8); gold is shown on every transaction (0.84.4).

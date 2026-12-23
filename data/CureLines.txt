@@ -1,0 +1,1413 @@
+# CureLines.txt: NPC lines for Cure Disease in the conversation (CM 0.91.0+). NPC Writer 2. Header only until the writer delivers.
+# Read via CureTalk.Line -> ContextualResponses.FindKeys ("<key>:<Mood>" then "<key>", variant sections first, incl. TempleMember Member|Outsider).
+# Lines: NPC Writer 2, 2026-12-21 (sources mods/ConversationMode/cure/, cgen.py). Variants: 8 deities + Temple, Member/Outsider, archetypes, races (Khajiit on every part), tone, rep, day mood, age, gender.
+
+[Service:Cure:NoDisease]
+You're as healthy as anyone who walks in here. There's nothing for me to cure.
+I've looked you over and found no sickness at all. Save your coin.
+No disease that I can find. Whatever ails you, it isn't that.
+
+[Service:Cure:NoDisease:Angry]
+There's nothing wrong with you. Don't waste the temple's time.
+You're perfectly healthy. Go and bother someone who isn't busy.
+No sickness. None. Was there anything else, or may I return to those who need me?
+
+[Service:Cure:NoDisease:Neutral]
+I find no disease in you. The gods have kept you well.
+Your blood is clean and your breath is clear. There's nothing to cure.
+You're in good health, as far as my art can tell.
+
+[Service:Cure:NoDisease:Happy]
+Good news! There's no sickness in you at all.
+You're as fit as a festival horse. Nothing to cure, I'm glad to say.
+Not a trace of disease. The gods are looking after you, it seems.
+
+[Service:Cure:Quote]
+Curing what you carry will cost %gold. The temple's work is not free, though it is fair.
+For %gold I can drive the sickness out of you.
+The price for your cure is %gold. Shall I begin?
+
+[Service:Cure:Quote:Angry]
+It'll cost %gold. Take it or leave it.
+%gold, and not a coin less. Well?
+The temple charges %gold for this. Decide quickly.
+
+[Service:Cure:Quote:Neutral]
+The sickness is in you, sure enough. %gold to drive it out.
+I can cure you, for %gold. The offering goes to the temple.
+That will be %gold for the cure. The gods ask little, but they do ask.
+
+[Service:Cure:Quote:Happy]
+I can help you, don't worry. It's %gold for the cure.
+You'll be right as rain soon. The temple asks %gold for it.
+Nothing I can't mend. %gold, and you'll walk out healthy.
+
+[Service:Cure:Quote:Holiday:Angry]
+It's North Wind's Prayer, so it's half price. %gold. Don't make me regret it.
+Temple services come cheap on this holy day. %gold, then.
+
+[Service:Cure:Quote:Holiday:Neutral]
+On North Wind's Prayer the temple asks only half. %gold for your cure.
+It's a holy day, so the price is halved. %gold.
+
+[Service:Cure:Quote:Holiday:Happy]
+You picked a blessed day to fall ill! North Wind's Prayer halves the price. %gold.
+The gods are generous on this holy day. Just %gold for your cure.
+
+[Service:Cure:Quote:Deal:Angry]
+%gold. That's less than I'd normally ask, so don't haggle.
+I'll do it for %gold. Cheaper than you deserve.
+
+[Service:Cure:Quote:Deal:Neutral]
+For you, %gold. That's below the usual offering.
+I'll ask only %gold. The temple can afford a little kindness.
+
+[Service:Cure:Quote:Deal:Happy]
+I'll make it %gold, which is less than I'd ask most folk.
+Just %gold. Consider the rest a gift from the temple.
+
+[Service:Cure:Quote:Fair:Angry]
+%gold. The usual offering, no more and no less.
+The standard price is %gold. Pay it or go.
+
+[Service:Cure:Quote:Fair:Neutral]
+The usual offering for a cure like yours is %gold.
+%gold is the fair price for a cure like this.
+
+[Service:Cure:Quote:Fair:Happy]
+The normal offering is %gold. A fair price for your health, I'd say.
+%gold, the same as anyone pays. Shall we begin?
+
+[Service:Cure:Quote:Steep:Angry]
+%gold. That's my price for you, and it isn't changing.
+I'll want %gold. Don't argue, it only makes it worse.
+
+[Service:Cure:Quote:Steep:Neutral]
+This will cost you %gold. More than most pay, I know.
+For you, the offering is %gold. The temple has its reasons.
+
+[Service:Cure:Quote:Steep:Happy]
+I'm afraid it's %gold this time. The temple's costs have been heavy.
+It will have to be %gold, I'm sorry to say. More than usual, I know.
+
+[Service:Cure:Cured]
+There. The sickness is gone. Look after yourself.
+It's done. Your blood is clean again.
+You're cured. Keep away from whatever gave you that.
+
+[Service:Cure:Cured:Angry]
+It's done. You're cured. Now let me be.
+There. The sickness is gone. Don't come back with another one.
+Cured. Try to stay that way this time, would you?
+
+[Service:Cure:Cured:Neutral]
+The sickness has left you. The gods be thanked.
+It's done. You'll feel your strength return soon enough.
+You're clean of it. Rest a while, if you can.
+
+[Service:Cure:Cured:Happy]
+There we are, good as new! How do you feel?
+The sickness is gone. I love this part of the work.
+All done! Go and enjoy your health, friend.
+
+[Service:Cure:HolidayFree]
+It's a holy day, and the temple heals the worthy for nothing. You're cured.
+No charge today. The gods' mercy is free on a day like this.
+The temple cures for free on this holy day. Go in health.
+
+[Service:Cure:HolidayFree:Angry]
+It's a holy day, so it's free. Count yourself lucky.
+No charge, by temple custom on this day. There. Done.
+
+[Service:Cure:HolidayFree:Neutral]
+On a holy day like this, the temple cures without payment. You're clean.
+No offering needed today. The sickness is gone.
+
+[Service:Cure:HolidayFree:Happy]
+The gods are generous today, and so is the temple. You're cured, free of charge!
+No coin needed on a blessed day like this. There, you're well again!
+
+[Service:Cure:NoGold]
+You haven't the %gold. I can't do it for nothing.
+The cure costs %gold, and you're short. Come back when you have it.
+Without %gold I can't help you, I'm afraid.
+
+[Service:Cure:NoGold:Angry]
+You haven't got %gold. Don't waste my time.
+No %gold, no cure. Come back when your purse is full.
+You can't afford %gold? Then why ask?
+
+[Service:Cure:NoGold:Neutral]
+You're short of the %gold. Come back when you have it.
+The offering is %gold, and you don't have it. I'm sorry.
+
+[Service:Cure:NoGold:Happy]
+Oh, you don't have the %gold. Come back when you do, I'll still be here.
+You're a little short of %gold. Don't wait too long, the sickness won't.
+
+[Service:Cure:FreeHeal]
+Let me see to those wounds first. There. Healed, as is your right in this temple.
+You're hurt. Hold still. There, that's better. Our own don't pay for that.
+Your wounds are mended. The temple looks after its own.
+
+[Service:Cure:FreeHeal:Angry]
+You're bleeding on the floor. Hold still. There, healed.
+Your wounds are seen to. Members' right, and I won't refuse it.
+
+[Service:Cure:FreeHeal:Neutral]
+You're wounded. Let me tend to that. There.
+Members are healed freely. Your wounds are closed.
+
+[Service:Cure:FreeHeal:Happy]
+Look at you, all battered! There, healed. Welcome back.
+Let me fix those cuts. There, much better. The temple looks after its own.
+
+[Service:Cure:AttrReset:Ask]
+Something still saps your strength. Ask, and I'll restore it.
+Your body's been drained, I can see it. I can put that right.
+Something has weakened you. The temple can restore what was lost.
+
+[Service:Cure:AttrReset:Ask:Angry]
+You're drained. If you want it fixed, ask.
+Something's sapped your strength. I can restore it, if you ask properly.
+
+[Service:Cure:AttrReset:Ask:Neutral]
+You've been weakened by something. I can restore you, if you wish.
+I sense something drained from you. Shall I restore it?
+
+[Service:Cure:AttrReset:Ask:Happy]
+Oh, you've been drained, haven't you? Let me restore you, if you like.
+You're not at full strength, I can tell. I can fix that.
+
+[Service:Cure:AttrReset:Done]
+There. Your strength is restored.
+You're restored. Whatever drained you, it's undone.
+All of it, back where it belongs. You should feel stronger already.
+
+[Service:Cure:AttrReset:Done:Angry]
+Restored. Try not to get drained again.
+There. You're whole. Off you go.
+
+[Service:Cure:AttrReset:Done:Neutral]
+Your strength has returned. The gods be thanked.
+You're restored to yourself again.
+
+[Service:Cure:AttrReset:Done:Happy]
+There we are, back to your full strength!
+All restored. You look better already.
+
+[Service:Cure:CantCure:Poison]
+That's poison, not disease. The temple's cure won't touch it.
+Poison runs in your veins. I can't draw it out with prayer. Find an antidote.
+I can cure sickness, but not poison. You need a potion, and quickly.
+
+[Service:Cure:CantCure:Poison:Angry]
+That's poison. Not my art. Go and find an alchemist.
+I can't help with poison. Stop wasting time and find a cure.
+
+[Service:Cure:CantCure:Poison:Neutral]
+You've been poisoned. The temple's cure is for disease, not venom.
+Poison isn't something I can cure. An alchemist may help.
+
+[Service:Cure:CantCure:Poison:Happy]
+Oh dear, that's poison, not disease. I'm sorry, find an antidote quickly.
+I wish I could help, but poison is beyond the cure. Go to an alchemist.
+
+[Service:Cure:CantCure:Vampire]
+No prayer of mine reaches that far into the blood. Your sickness has finished its work.
+It's too late for a cure. What you have has already claimed you.
+The vampire's curse has taken you fully. The temple cannot undo it.
+
+[Service:Cure:CantCure:Vampire:Angry]
+You're one of them. There's no cure for what you are. Leave.
+Get out of my temple. That curse can't be cured.
+
+[Service:Cure:CantCure:Vampire:Neutral]
+What's in your blood has already turned you. I can't cure it.
+The curse has run its course. No cure can reach it now.
+
+[Service:Cure:CantCure:Vampire:Happy]
+I'm sorry. It's gone too far. The temple can't cure you now.
+I wish I could help, but that curse has fully taken hold.
+
+[Service:Cure:CantCure:Werebeast]
+The beast is already in you, all the way. No cure can drive it out now.
+That's no fever. The beast has taken you, and it won't leave for prayer.
+You carry the curse of the hunt. The temple cannot cure it.
+
+[Service:Cure:CantCure:Werebeast:Angry]
+There's a beast in you, and I can't cure it. Go, before it wakes.
+I won't waste prayers on you. That curse is past curing.
+
+[Service:Cure:CantCure:Werebeast:Neutral]
+The curse has fully taken you. No cure can reach it now.
+The beast is part of you now. I'm sorry.
+
+[Service:Cure:CantCure:Werebeast:Happy]
+I'm sorry, the beast is already in your blood. I can't cure it.
+It's too late for a cure, I'm afraid. The curse has taken hold.
+
+[Service:Cure:JoinHint]
+Members of the temple are healed freely, you know. Something to consider.
+If you joined us, the temple would heal you without charge.
+Our own pay less and are healed at the door. Think on it.
+
+[Service:Cure:JoinHint:Angry]
+Join the temple and you won't need to pay. Not that I care either way.
+Members don't pay for healing. Just so you know.
+
+[Service:Cure:JoinHint:Neutral]
+The temple heals its members for nothing. You might think about joining.
+Members are healed at no charge. It's a fair bargain, joining.
+
+[Service:Cure:JoinHint:Happy]
+You know, if you joined the temple, you'd be healed for free!
+We'd love to have you as one of our own. Members are healed at no cost.
+
+[Service:Cure:Declined]
+As you wish. The sickness won't wait forever, mind. Come back before it worsens.
+Suit yourself. The offer stands.
+Your choice. But the illness won't cure itself.
+
+[Service:Cure:Declined:Angry]
+Fine. Go and suffer with it, then.
+Don't come crying when it gets worse.
+Your loss, not mine. Off you go, and close the door.
+
+[Service:Cure:Declined:Neutral]
+Very well. Come back if you change your mind.
+As you wish. The temple will be here.
+
+[Service:Cure:Declined:Happy]
+That's alright. Come back whenever you're ready.
+No trouble. Take care of yourself until then.
+
+[Service:Cure:Refuse]
+Speak to me like that and you can carry your fever elsewhere.
+I won't heal someone who talks to me that way.
+Mind your tone, or find another temple.
+
+[Service:Cure:Refuse:Angry]
+Speak to me like that and you can rot with your sickness. Get out.
+I'll not lay hands on you. Find another healer.
+With that tongue, you can keep your disease.
+
+[Service:Cure:Refuse:Neutral]
+I won't be spoken to that way, even by the sick. Go elsewhere.
+The temple heals the courteous. Come back with better manners.
+
+[Service:Cure:Refuse:Happy]
+Manners, please. I'll not cure anyone who speaks to me so rudely.
+Even a cheerful healer has limits. Find someone else.
+
+[Service:Cure:NoDisease:Akatosh]
+Akatosh has kept you whole. There's no sickness in you to cure.
+Time has been kind to your body. The Dragon's blessing, no doubt. I find nothing.
+
+[Service:Cure:Quote:Akatosh]
+The Dragon of Time asks an offering of %gold, and your sickness will be gone.
+%gold to the temple of Akatosh, and I'll turn back what's taken hold of you.
+
+[Service:Cure:Cured:Akatosh]
+By the grace of Akatosh, the sickness is gone. Your time is your own again.
+It's done. Akatosh grants you more days to spend well.
+
+[Service:Cure:NoGold:Akatosh]
+The temple of Akatosh needs %gold for this, and you haven't it. Come back in time.
+%gold is the offering. Without it, I must ask you to wait.
+
+[Service:Cure:Declined:Akatosh]
+Time runs on, friend. Don't let the sickness run with it.
+As you wish. Akatosh is patient, but disease is not.
+
+[Service:Cure:JoinHint:Akatosh]
+Those who serve Akatosh are healed without cost. The Dragon looks after its own.
+Join the faithful of Akatosh, and the temple will heal you freely.
+
+[Service:Cure:NoDisease:Arkay]
+Arkay holds your life steady. No sickness to drive out.
+You're well. Arkay hasn't called for you yet, nor will he soon.
+
+[Service:Cure:Quote:Arkay]
+Arkay keeps the cycle of life. For %gold, I'll keep yours from turning early.
+An offering of %gold, and Arkay's mercy will drive the sickness out.
+
+[Service:Cure:Cured:Arkay]
+Arkay's mercy has made you well. Live your life fully, as he wills.
+The sickness is gone. Arkay isn't ready for you yet.
+
+[Service:Cure:NoGold:Arkay]
+The offering is %gold, and Arkay's temple can't do it for less.
+Come back with %gold. Arkay will wait, but the sickness may not.
+
+[Service:Cure:Declined:Arkay]
+Arkay grants every soul its time. Don't shorten yours out of stubbornness.
+As you wish. But sickness ends lives Arkay meant to be long.
+
+[Service:Cure:JoinHint:Arkay]
+Arkay's faithful are healed without charge, and the senior ones for nothing at all.
+Join the Benevolence of Arkay, and you'll never pay for a cure again.
+
+[Service:Cure:NoDisease:Dibella]
+There's no sickness in you at all. You're as healthy as you are lovely.
+Dibella smiles on you. Your body is sound.
+
+[Service:Cure:Quote:Dibella]
+A body is a temple to Dibella. For %gold, I'll make yours whole again.
+%gold, and Dibella's touch will chase the sickness away.
+
+[Service:Cure:Cured:Dibella]
+There, beautiful and whole again. Dibella is pleased.
+The sickness is gone. Dibella loves a healthy soul.
+
+[Service:Cure:NoGold:Dibella]
+Dibella's temple asks %gold for this. You haven't enough, I'm sorry.
+Come back with %gold, and Dibella will restore you.
+
+[Service:Cure:Declined:Dibella]
+As you wish. But a sickly body hides your beauty. Come back soon.
+Your choice. Dibella will wait for you.
+
+[Service:Cure:JoinHint:Dibella]
+Dibella's faithful are healed freely. A beautiful bargain, I think.
+Join the House of Dibella, and the temple will always tend to you.
+
+[Service:Cure:NoDisease:Julianos]
+I've examined you thoroughly. No disease, by any measure I know.
+You're sound. My learning finds nothing to correct.
+
+[Service:Cure:Quote:Julianos]
+Reason and prayer together will cure this. %gold is the offering.
+For %gold, I'll apply Julianos's wisdom to your ailment.
+
+[Service:Cure:Cured:Julianos]
+Logic and faith have cured you. Julianos's way.
+It's done. The sickness was no match for proper method.
+
+[Service:Cure:NoGold:Julianos]
+The cure costs %gold. Logic dictates you come back when you have it.
+You're short of %gold. Return when your purse is wiser.
+
+[Service:Cure:Declined:Julianos]
+A poor choice, if you'll forgive me. Sickness only worsens with time.
+As you wish. Reflect on it, and come back.
+
+[Service:Cure:JoinHint:Julianos]
+The School of Julianos heals its own freely. A rational choice, joining.
+Members are cured without charge. Consider it carefully.
+
+[Service:Cure:NoDisease:Kynareth]
+You're as healthy as the open sky. No sickness at all.
+Kynareth's winds have kept you clean. I find nothing.
+
+[Service:Cure:Quote:Kynareth]
+For %gold, Kynareth's breath will blow the sickness clean away.
+An offering of %gold, and you'll breathe free again.
+
+[Service:Cure:Cured:Kynareth]
+There. Breathe deep. Kynareth has cleared the sickness from you.
+The sickness is gone, carried off on Kynareth's wind.
+
+[Service:Cure:NoGold:Kynareth]
+Kynareth's temple asks %gold, and you haven't it. I'm sorry.
+Come back with %gold, and the winds will carry your sickness off.
+
+[Service:Cure:Declined:Kynareth]
+As you wish. But don't let it settle in your lungs.
+Your choice. The wind will be here when you're ready.
+
+[Service:Cure:JoinHint:Kynareth]
+Kynareth's faithful are healed freely. The sky is generous to its own.
+Join the Temple of Kynareth, and you'll pay nothing for healing.
+
+[Service:Cure:NoDisease:Mara]
+Mara has kept you well. No sickness to cure, dear.
+You're healthy, I'm glad to say. Mara's love protects you.
+
+[Service:Cure:Quote:Mara]
+Mara's mercy asks an offering of %gold, and you'll be well again.
+%gold, dear, and I'll mend what ails you, with Mara's blessing.
+
+[Service:Cure:Cured:Mara]
+There, dear. Mara's love has made you well.
+All better. Mara watches over you, always.
+
+[Service:Cure:NoGold:Mara]
+The temple needs %gold for this, dear. Come back when you can.
+You're short of %gold. Mara would understand, but the temple must eat too.
+
+[Service:Cure:Declined:Mara]
+That's alright, dear. But don't wait too long.
+As you wish. Mara's door is always open.
+
+[Service:Cure:JoinHint:Mara]
+Mara's faithful are healed without charge, dear. You'd be welcome among us.
+Join the Temple of Mara, and you'll never pay for healing again.
+
+[Service:Cure:NoDisease:Stendarr]
+Stendarr's mercy has kept you sound. There's no sickness to cure.
+You're well. The Merciful One has guarded you.
+
+[Service:Cure:Quote:Stendarr]
+Stendarr's mercy asks %gold of you, and the sickness will be driven out.
+An offering of %gold, and Stendarr will restore you.
+
+[Service:Cure:Cured:Stendarr]
+Stendarr's mercy is upon you. You're cured.
+The sickness is gone. Stendarr is merciful.
+
+[Service:Cure:NoGold:Stendarr]
+The temple of Stendarr requires %gold. Return when you have it.
+You lack the %gold. Stendarr will wait for you.
+
+[Service:Cure:Declined:Stendarr]
+As you wish. Stendarr's mercy is always here for you.
+Your choice. But mercy delayed is suffering prolonged.
+
+[Service:Cure:JoinHint:Stendarr]
+The faithful of Stendarr are healed without charge. Join us.
+Stendarr's temple tends its own freely.
+
+[Service:Cure:NoDisease:Zenithar]
+No disease at all. A fit body is a good worker's best tool.
+You're healthy. Zenithar would approve.
+
+[Service:Cure:Quote:Zenithar]
+An honest price for honest work. %gold for the cure.
+Zenithar's temple asks %gold, and you'll be fit to work again.
+
+[Service:Cure:Cured:Zenithar]
+Done. You're fit for honest work again. Zenithar's blessing.
+The sickness is gone. Go and earn your keep.
+
+[Service:Cure:NoGold:Zenithar]
+The cure costs %gold. Zenithar teaches that work comes before reward.
+You're short of %gold. Earn it, and come back.
+
+[Service:Cure:Declined:Zenithar]
+As you wish. A sick worker earns little, though.
+Your choice. The temple's prices won't change.
+
+[Service:Cure:JoinHint:Zenithar]
+Zenithar's faithful are healed freely. A sound investment, joining.
+Members are cured at no cost. That's good business.
+
+[Service:Cure:FreeHeal:Temple]
+The temple tends its own. There, your wounds are closed.
+Hold still. There. No member of this temple walks out bleeding.
+
+[Service:Cure:HolidayFree:Temple]
+The gods are generous on a holy day, and the temple follows their example. You're cured.
+On this holy day the temple heals for nothing. Go in health.
+
+[Service:Cure:Quote:Member]
+For one of our own, %gold. The temple takes care of its faithful.
+You're one of us. %gold, and it's done.
+
+[Service:Cure:Cured:Member]
+There. One of our own, made whole again. The gods take care of their faithful.
+It's done. The temple looks after its own.
+
+[Service:Cure:NoGold:Member]
+Even for a member, the cure costs %gold. Come back when you have it.
+You're short of %gold, friend. The temple will wait for you.
+
+[Service:Cure:Declined:Member]
+As you wish. You know where to find us.
+Your choice. Your temple will be here.
+
+[Service:Cure:Quote:Outsider]
+You're not of this temple, so the offering is %gold.
+For one outside our faith, the cure is %gold.
+
+[Service:Cure:Cured:Outsider]
+It's done. The temple heals all who come in good faith.
+You're cured. The gods' mercy isn't only for their own.
+
+[Service:Cure:Refuse:Outsider]
+You're not one of ours, and with that tongue you never will be. Go.
+Outsiders are welcome here only if they're civil. You're not.
+
+[Service:Cure:NoDisease:Arch:Innocent]
+Oh, you're perfectly well! I was so worried for you.
+No sickness at all. I'm so glad!
+
+[Service:Cure:Quote:Arch:Innocent]
+I can help! The temple asks %gold. I'm sorry it costs anything at all.
+It'll be %gold. I wish it were less, truly.
+
+[Service:Cure:Cured:Arch:Innocent]
+There! You're all better. I'm so happy for you.
+It worked! You're well again, and I didn't even drop anything.
+
+[Service:Cure:Declined:Arch:Innocent]
+Oh, but you're sick! Please come back soon.
+Alright. Please take care of yourself.
+
+[Service:Cure:NoDisease:Arch:Everyman]
+You're fine. Nothing wrong with you that I can see.
+Healthy as a horse. No cure needed.
+
+[Service:Cure:Quote:Arch:Everyman]
+It'll be %gold for the cure. Fair price, I'd say.
+%gold, same as anyone. Shall I start?
+
+[Service:Cure:Cured:Arch:Everyman]
+There you go. Good as new, or near enough.
+All done. You'll be right soon enough.
+
+[Service:Cure:Declined:Arch:Everyman]
+Fair enough. Your coin, your choice.
+Alright. Come back if it gets worse.
+
+[Service:Cure:NoDisease:Arch:Hero]
+You're sound. Fit for any battle.
+No sickness. Your body's as strong as your spirit.
+
+[Service:Cure:Quote:Arch:Hero]
+Sickness is an enemy like any other. %gold, and I'll defeat it.
+For %gold, I'll fight this sickness for you.
+
+[Service:Cure:Cured:Arch:Hero]
+The sickness is beaten. Go and do good.
+Done. You're ready for whatever comes next.
+
+[Service:Cure:Declined:Arch:Hero]
+A fighter ignoring a wound. I've seen it before. It never ends well.
+As you wish. But don't let pride kill you.
+
+[Service:Cure:NoDisease:Arch:Outlaw]
+You're fine. Lucky, for someone who keeps your sort of company.
+No sickness. Try to keep it that way.
+
+[Service:Cure:Quote:Arch:Outlaw]
+%gold. Healing's not cheap, and neither am I.
+%gold, and I won't ask how you caught it.
+
+[Service:Cure:Cured:Arch:Outlaw]
+There. Clean as a whistle. Don't tell anyone how cheap I was.
+Done. Now off you go, and keep your mouth shut about the price.
+
+[Service:Cure:Declined:Arch:Outlaw]
+Your funeral, friend. I'll not be the one digging.
+Suit yourself. Plenty of others need curing.
+
+[Service:Cure:NoDisease:Arch:Explorer]
+Not a thing wrong with you, despite all your wandering.
+You're healthy. Remarkable, for a traveller.
+
+[Service:Cure:Quote:Arch:Explorer]
+I've seen this sickness on the road before. %gold to cure it.
+Travellers pick up all sorts. %gold, and you'll be ready to roam again.
+
+[Service:Cure:Cured:Arch:Explorer]
+There. You're fit for the road again.
+Done. Mind where you drink, out there.
+
+[Service:Cure:Declined:Arch:Explorer]
+As you wish. But the road is long, and sickness makes it longer.
+Your choice. Don't let it slow you down.
+
+[Service:Cure:NoDisease:Arch:Creator]
+You're well, as finely made as anything I've seen.
+No sickness at all. A sound piece of work, you are.
+
+[Service:Cure:Quote:Arch:Creator]
+Mending a body is delicate work. %gold, and I'll do it properly.
+For %gold, I'll make you whole again.
+
+[Service:Cure:Cured:Arch:Creator]
+There. A fine piece of mending, if I say so myself.
+You're whole again. I do enjoy this work.
+
+[Service:Cure:Declined:Arch:Creator]
+As you wish. A good healer never forces the work.
+Your choice. Come back when you're ready.
+
+[Service:Cure:NoDisease:Arch:Ruler]
+You're in perfect health. Don't waste the temple's time again.
+No sickness. You may go, and kindly don't trouble the temple needlessly.
+
+[Service:Cure:Quote:Arch:Ruler]
+The temple's fee is %gold. I trust you understand the value.
+%gold. A reasonable sum for the service.
+
+[Service:Cure:Cured:Arch:Ruler]
+The temple has restored you. You may go.
+You're cured. Do remember the temple's generosity.
+
+[Service:Cure:Declined:Arch:Ruler]
+Very well. The temple does not beg.
+As you wish. Others are waiting.
+
+[Service:Cure:NoDisease:Arch:Magician]
+My examination finds no disease. Quite healthy, really.
+No sickness. Your humours are perfectly balanced.
+
+[Service:Cure:Quote:Arch:Magician]
+A simple matter of restorative magic. %gold.
+For %gold, I'll purge the sickness with a proper spell.
+
+[Service:Cure:Cured:Arch:Magician]
+There. The spell has done its work.
+Purged. A neat bit of restoration, that.
+
+[Service:Cure:Declined:Arch:Magician]
+As you wish. The magic will still be here.
+Your choice. Don't wait until it's beyond even magic.
+
+[Service:Cure:NoDisease:Arch:Lover]
+You're perfectly healthy, and rather lovely with it.
+No sickness. Nothing to worry about, sweet.
+
+[Service:Cure:Quote:Arch:Lover]
+For %gold I'll take care of you. Gently, I promise.
+%gold, and I'll make you feel much better.
+
+[Service:Cure:Cured:Arch:Lover]
+There. All better. Come back and see me sometime, even when you're well.
+You're cured, sweet. Look after yourself for me.
+
+[Service:Cure:Declined:Arch:Lover]
+Oh, that's a shame. Come back if you change your mind.
+As you wish. I'll be here, waiting for you to change your mind.
+
+[Service:Cure:NoDisease:Arch:Caregiver]
+You're perfectly well, dear. No need to worry.
+No sickness. Have you been eating properly, though?
+
+[Service:Cure:Quote:Arch:Caregiver]
+It's %gold, dear. I'd do it for less if I could.
+The offering is %gold. Let's get you well again.
+
+[Service:Cure:Cured:Arch:Caregiver]
+There, dear. All better. Rest now, and drink plenty of water.
+You're cured. Take it easy for a day or two.
+
+[Service:Cure:Declined:Arch:Caregiver]
+Oh, dear, please don't wait too long.
+Alright. But please look after yourself.
+
+[Service:Cure:NoDisease:Arch:Jester]
+You're healthy! Disappointing. I had a joke ready about it.
+No sickness at all. Did you just want my company?
+
+[Service:Cure:Quote:Arch:Jester]
+%gold to cure you. I'll throw in a joke for free.
+%gold, and I promise not to laugh at your symptoms.
+
+[Service:Cure:Cured:Arch:Jester]
+There! Cured, and only slightly ridiculous.
+All done. You're well enough to laugh again.
+
+[Service:Cure:Declined:Arch:Jester]
+Your loss. The sickness thanks you.
+Fine, keep the fever, then. It suits your complexion.
+
+[Service:Cure:NoDisease:Arch:Sage]
+I've examined you carefully. No sign of any known disease.
+Healthy, by every measure I know.
+
+[Service:Cure:Quote:Arch:Sage]
+The cure for this is well documented. %gold.
+For %gold, I'll apply the proper treatment.
+
+[Service:Cure:Cured:Arch:Sage]
+There. The treatment was successful.
+You're cured. A textbook case, really.
+
+[Service:Cure:Declined:Arch:Sage]
+As you wish. Though the texts are clear on how this progresses.
+Your choice. Do reflect on it. The texts are not kind to the patient who waits.
+
+[Service:Cure:NoDisease:Race:Khajiit]
+This one finds no sickness in you. You are healthy, friend.
+No disease anywhere. This one is glad for you, friend.
+
+[Service:Cure:Quote:Race:Khajiit]
+This one can cure you, for %gold. A fair price, yes?
+For %gold, Khajiit will drive the sickness out.
+
+[Service:Cure:Quote:Angry:Race:Khajiit]
+%gold. This one does not haggle today.
+The price is %gold. Pay it, or go, but this one will not haggle.
+
+[Service:Cure:Quote:Happy:Race:Khajiit]
+Do not worry, friend. %gold, and this one will make you well.
+Ah, this one can fix that. Only %gold.
+
+[Service:Cure:Cured:Race:Khajiit]
+There. The sickness is gone. This one is pleased.
+You are cured. Khajiit do good work, yes?
+
+[Service:Cure:HolidayFree:Race:Khajiit]
+It is a holy day. This one cures you for nothing.
+No coin today. The gods are generous, and so is this one.
+
+[Service:Cure:NoGold:Race:Khajiit]
+You do not have %gold. This one is sorry.
+%gold is needed. Come back when your purse is heavier.
+
+[Service:Cure:FreeHeal:Race:Khajiit]
+Hold still. This one will close those wounds. There.
+Your wounds are healed. The temple looks after its own, and so does this one.
+
+[Service:Cure:AttrReset:Ask:Race:Khajiit]
+Something drains you. This one can restore it, if you ask.
+You are weakened. Ask, and this one will put it right.
+
+[Service:Cure:AttrReset:Done:Race:Khajiit]
+There. You are restored, every part of you.
+This one has returned your strength.
+
+[Service:Cure:CantCure:Poison:Race:Khajiit]
+That is poison, not sickness. This one cannot help. Find an antidote.
+Poison is beyond this one's cure. Go quickly to an alchemist.
+
+[Service:Cure:CantCure:Vampire:Race:Khajiit]
+The curse has taken you fully. This one cannot cure it.
+It is too late. This one is sorry.
+
+[Service:Cure:CantCure:Werebeast:Race:Khajiit]
+The beast is in your blood now. This one cannot drive it out.
+No cure for that, friend. This one is sorry.
+
+[Service:Cure:JoinHint:Race:Khajiit]
+Members of the temple are healed freely. This one only mentions it.
+Join the temple, and this one will heal you for nothing.
+
+[Service:Cure:Declined:Race:Khajiit]
+As you wish. This one will be here.
+Your choice, friend. Do not wait too long.
+
+[Service:Cure:Refuse:Race:Khajiit]
+This one does not heal those who speak so rudely.
+Go. This one will not help someone who speaks like that.
+
+[Service:Cure:NoDisease:Race:Argonian]
+You're healthy. Not even a marsh fever, and I'd know one.
+I find no sickness in you. Your blood runs clean as a spring.
+
+[Service:Cure:Quote:Race:Argonian]
+For %gold I'll cure you. My people know a great deal about sickness.
+%gold. I've cured worse than this, and in worse places.
+
+[Service:Cure:Cured:Race:Argonian]
+There. The sickness has left you, and it won't find its way back easily.
+It's done. You're clean, inside and out.
+
+[Service:Cure:NoDisease:Race:Breton]
+You're perfectly healthy. Lucky you, with all the fevers going round.
+No sickness at all. Go and enjoy yourself, you've earned it.
+
+[Service:Cure:Quote:Race:Breton]
+The cure will cost %gold. A fair price for your health, I'd say.
+%gold, and you'll be dancing in the square again in no time.
+
+[Service:Cure:Cured:Race:Breton]
+There! You're right as rain, and twice as lively.
+Cured. Go on, then, celebrate a little.
+
+[Service:Cure:NoDisease:Race:DarkElf]
+You're healthy, outlander. No cure needed, and no coin wasted.
+I find no sickness in you. You may go about your business.
+
+[Service:Cure:Quote:Race:DarkElf]
+%gold for the cure, outlander. I don't bargain over a person's health.
+I'll cure you for %gold. Don't haggle, it won't help.
+
+[Service:Cure:Cured:Race:DarkElf]
+It's done. The sickness is gone, and you may go.
+You're cured, outlander. Try to be more careful where you wander.
+
+[Service:Cure:NoDisease:Race:HighElf]
+You're quite healthy, for your kind. A short life, but a sound one.
+No sickness at all. Remarkable, given the state of most who come here.
+
+[Service:Cure:Quote:Race:HighElf]
+The cure is %gold. A trivial matter, really, for anyone properly trained.
+%gold. Simple enough work, and I'll do it properly.
+
+[Service:Cure:Cured:Race:HighElf]
+There. Even a human body can be mended, with enough skill.
+You're cured. You may thank the gods, and my training.
+
+[Service:Cure:NoDisease:Race:Imperial]
+You're in perfect health, citizen. The Empire could use more like you.
+No sickness at all. Sound as a legionary on parade.
+
+[Service:Cure:Quote:Race:Imperial]
+The temple's fee is %gold. The same in every temple across the Empire.
+%gold, citizen. A fair price, fixed and honest.
+
+[Service:Cure:Cured:Race:Imperial]
+You're cured, citizen. Go and serve the Empire well.
+It's done. The sickness is gone, and the temple is glad of it.
+
+[Service:Cure:NoDisease:Race:Nord]
+You're fit as a bear in spring. No sickness at all.
+Healthy. Nothing a good meal and a horn of mead won't keep that way.
+
+[Service:Cure:Quote:Race:Nord]
+%gold to cure you. Cheaper than a funeral, and less weeping.
+For %gold, I'll have you back on your feet and ready to brawl.
+
+[Service:Cure:Cured:Race:Nord]
+Done! Now go and drink to your health, as a Nord should.
+Cured. You're tougher than you look, I'll give you that.
+
+[Service:Cure:NoDisease:Race:Orc]
+Nothing wrong with you. Stop whining and get back to work.
+You're healthy. Strong blood. Go on, then.
+
+[Service:Cure:Quote:Race:Orc]
+%gold. Pay up, and I'll burn the sickness out of you.
+The cure costs %gold. Don't argue with me about it.
+
+[Service:Cure:Cured:Race:Orc]
+There. Fixed. Your blood's strong enough to keep it that way.
+It's done. You're strong again, as you should be.
+
+[Service:Cure:NoDisease:Race:Redguard]
+You're healthy, friend. Your body is as sound as a good blade.
+No sickness in you. No cure needed, and the gods be thanked.
+
+[Service:Cure:Quote:Race:Redguard]
+The cure costs %gold. A fair offering to the temple.
+%gold, and I'll make you well again. You have my word.
+
+[Service:Cure:Cured:Race:Redguard]
+There. You're cured. Go with the gods, and keep your strength.
+It's done. You're well again, as strong as ever.
+
+[Service:Cure:NoDisease:Race:WoodElf]
+You're fine! Healthy as a fox in the green.
+No sickness at all. Lucky you, with all the bad water around.
+
+[Service:Cure:Quote:Race:WoodElf]
+%gold for the cure. Not bad, is it? Better than a fever.
+For %gold I'll have you right as a robin.
+
+[Service:Cure:Cured:Race:WoodElf]
+All better! Go and eat something, you've earned it.
+Done! You're good as new, and probably hungry.
+
+[Service:Cure:Quote:Tone:Polite]
+Such courtesy. The offering is %gold, and I'll do my very best for you.
+You ask so kindly. %gold, and I'll begin at once.
+
+[Service:Cure:Declined:Tone:Polite]
+Of course. Thank you for asking so politely. Come back any time you like.
+No trouble at all. Take care of yourself until you return.
+
+[Service:Cure:Quote:Tone:Normal]
+The cure costs %gold. A fair offering for the work.
+%gold, and I'll get started straight away.
+
+[Service:Cure:Declined:Tone:Normal]
+Alright. Come back if you change your mind. The sickness won't.
+Fair enough. The offer stands while you think it over.
+
+[Service:Cure:Quote:Tone:Blunt]
+Blunt, aren't you? %gold, then, and mind your manners while I work.
+%gold. And a little courtesy wouldn't go amiss.
+
+[Service:Cure:Declined:Tone:Blunt]
+Fine. Go, then, and take your manners with you.
+Suit yourself. Next time, try asking nicely.
+
+[Service:Cure:Refuse:Tone:Blunt]
+Talk to me like that again and you'll never be healed in this temple.
+Not with that tongue. Find another healer, if one will have you.
+
+[Service:Cure:Quote:Rep:Low]
+I don't much like you, but the temple's price is %gold, all the same.
+%gold. I'd charge you more if the temple let me.
+
+[Service:Cure:Cured:Rep:Low]
+There. You're cured. Don't expect me to smile about it.
+It's done. Now go, and spare me the thanks.
+
+[Service:Cure:NoGold:Rep:Low]
+No %gold? Then no cure. Off you go, and close the door.
+You haven't got %gold. Pity. Not a great pity, but a pity.
+
+[Service:Cure:Quote:Rep:Neutral]
+For a stranger, the offering is %gold. The same as anyone.
+%gold, stranger. Shall I begin, or will you think on it?
+
+[Service:Cure:Cured:Rep:Neutral]
+There. You're well again, stranger. Safe travels.
+It's done. Go carefully, stranger, and mind what you drink.
+
+[Service:Cure:NoGold:Rep:Neutral]
+You're short of %gold, stranger. Come back when you have it.
+The cure needs %gold, stranger, and your purse won't stretch.
+
+[Service:Cure:Quote:Rep:High]
+For a friend, %gold. I wish it were less, truly.
+%gold, friend, and you'll be well in no time at all.
+
+[Service:Cure:Cured:Rep:High]
+There, friend. All better. I'm so glad I could help you.
+You're cured, friend. Now take better care of yourself.
+
+[Service:Cure:NoGold:Rep:High]
+Oh, friend, you're short of %gold. Come back soon, I'll be waiting.
+%gold, friend. I wish I could do it for nothing.
+
+[Service:Cure:NoDisease:DayMood:Grumpy]
+Nothing wrong with you at all. Next, and be quick about it.
+You're fine. Now let me get back to the truly sick.
+
+[Service:Cure:Quote:DayMood:Grumpy]
+%gold. Don't argue, I'm in no mood for it.
+%gold, and quickly, please. My patience is short.
+
+[Service:Cure:Cured:DayMood:Grumpy]
+There. Done. Don't thank me, just go.
+Cured. Off you go, I've no more words in me.
+
+[Service:Cure:NoDisease:DayMood:Cheerful]
+Good news, you're perfectly healthy! What a nice change.
+No sickness at all. What a lovely thing to say to someone.
+
+[Service:Cure:Quote:DayMood:Cheerful]
+Only %gold, and you'll be as cheerful as I am!
+%gold, and you'll feel wonderful by the time you leave.
+
+[Service:Cure:Cured:DayMood:Cheerful]
+There! Isn't that better? I love a good cure.
+All done! Go and have a lovely day, you've earned it.
+
+[Service:Cure:NoDisease:DayMood:Hurried]
+You're fine. Forgive me, I must hurry, others are waiting.
+No sickness at all. Next, please, the queue is long.
+
+[Service:Cure:Quote:DayMood:Hurried]
+%gold. Quickly, please, I've a dozen more to see.
+%gold, and let's be quick about it, if you don't mind.
+
+[Service:Cure:Cured:DayMood:Hurried]
+Done. You're cured. Next, please!
+Cured. Off you go, I'm terribly busy.
+
+[Service:Cure:NoDisease:DayMood:Tired]
+You're fine. I'm the one who needs a cure, frankly.
+No sickness. Lucky you. I'm worn to the bone.
+
+[Service:Cure:Quote:DayMood:Tired]
+%gold. I'll find the strength somehow, don't worry.
+%gold, and I'll try very hard to stay awake while I work.
+
+[Service:Cure:Cured:DayMood:Tired]
+There. Done. Gods, I need a rest after that one.
+Cured. Now, if you'll excuse me, I'm going to sit down.
+
+[Service:Cure:HolidayFree:Akatosh]
+On a holy day the Dragon's temple asks nothing. Your sickness is gone, and your time is your own.
+Akatosh grants this day freely, and so does his temple. You're cured.
+
+[Service:Cure:CantCure:Poison:Akatosh]
+That's poison, not disease. Time itself won't wait for you to find the antidote, so hurry.
+Akatosh can't turn back poison through my hands. Find an alchemist, quickly.
+
+[Service:Cure:CantCure:Vampire:Akatosh]
+The curse has stopped your time in its tracks. Akatosh's temple cannot restart it.
+What you are now stands outside the Dragon's flow of time. I cannot cure it.
+
+[Service:Cure:CantCure:Werebeast:Akatosh]
+The beast in you has its own seasons now. The Dragon's temple cannot cure that.
+That curse is woven too deep. Akatosh's healing won't reach it.
+
+[Service:Cure:Refuse:Akatosh]
+The Dragon is patient. I am not. Go, and come back with better words.
+Akatosh's temple does not serve those who speak so rudely.
+
+[Service:Cure:AttrReset:Ask:Akatosh]
+Something has worn you down before your time. Ask, and the Dragon's temple will restore you.
+You're drained. Akatosh can turn that back, if you ask.
+
+[Service:Cure:AttrReset:Done:Akatosh]
+There. What time and trouble took from you, Akatosh has returned.
+You're restored, as if those wearying days never happened.
+
+[Service:Cure:HolidayFree:Arkay]
+On a holy day Arkay's temple asks no offering. Live well, your sickness is gone.
+Arkay's mercy is free on this blessed day. You're cured.
+
+[Service:Cure:CantCure:Poison:Arkay]
+Poison, not disease. Arkay's cure won't touch it. Find an antidote before he comes for you.
+That's venom in your blood. Go to an alchemist, quickly. Arkay isn't ready for you.
+
+[Service:Cure:CantCure:Vampire:Arkay]
+You've crossed the line between life and death, and Arkay's temple cannot pull you back.
+The curse defies Arkay's cycle itself. No cure of mine can reach it.
+
+[Service:Cure:CantCure:Werebeast:Arkay]
+The beast is part of your life's cycle now. Arkay's temple cannot cure it.
+That curse is beyond Arkay's healing. I'm sorry.
+
+[Service:Cure:Refuse:Arkay]
+Arkay grants life to all, but I needn't heal those who mock his servants.
+Speak to Arkay's priests that way and you'll find no cure here.
+
+[Service:Cure:AttrReset:Ask:Arkay]
+Your vitality has been drained. Arkay can restore it, if you ask.
+Something has sapped the life from you. Ask, and Arkay will return it.
+
+[Service:Cure:AttrReset:Done:Arkay]
+Arkay has restored your vitality. Go and live well.
+There. Your strength is back where it belongs, by Arkay's grace.
+
+[Service:Cure:HolidayFree:Dibella]
+On a holy day, Dibella's gifts are free. You're cured, and lovely with it.
+No offering today. Dibella's temple heals all who come on this blessed day.
+
+[Service:Cure:CantCure:Poison:Dibella]
+That's poison, not sickness. Dibella can't draw it out through me. Hurry to an alchemist.
+Venom spoils the body. Dibella's cure is for disease, not poison.
+
+[Service:Cure:CantCure:Vampire:Dibella]
+The curse has taken your warmth for good. Dibella's temple can't restore it.
+It's too late for a cure. What's beautiful in you is still there, but the curse is part of you now.
+
+[Service:Cure:CantCure:Werebeast:Dibella]
+The beast is in you now, and Dibella's touch can't drive it out.
+That curse runs deeper than any cure. I'm sorry.
+
+[Service:Cure:Refuse:Dibella]
+Ugly words, and I'll not heal anyone who uses them.
+Dibella loves grace. You have none, so go.
+
+[Service:Cure:AttrReset:Ask:Dibella]
+You've been drained of your vigour. Dibella can restore it, if you ask.
+Something has dimmed you. Ask, and Dibella will bring back your glow.
+
+[Service:Cure:AttrReset:Done:Dibella]
+There. Your vigour is back, and you look the better for it.
+Restored. Dibella's touch never fails.
+
+[Service:Cure:HolidayFree:Julianos]
+On a holy day the School of Julianos asks nothing. Your ailment is corrected.
+No charge today. The logic of the holy day is generosity. You're cured.
+
+[Service:Cure:CantCure:Poison:Julianos]
+That's poison, not disease. My treatment simply doesn't apply. Find an antidote.
+Logic is clear: disease I can cure, poison I cannot. An alchemist, quickly.
+
+[Service:Cure:CantCure:Vampire:Julianos]
+The condition has progressed past any known cure. I'm sorry, but the texts are unanimous.
+That curse is beyond reasoning and beyond curing.
+
+[Service:Cure:CantCure:Werebeast:Julianos]
+The texts describe no cure for what you've become. I'm sorry.
+That curse is fully established. No treatment of mine can reverse it.
+
+[Service:Cure:Refuse:Julianos]
+An illogical way to ask for help. I decline.
+Courtesy is reason applied to people. You lack it, so go.
+
+[Service:Cure:AttrReset:Ask:Julianos]
+Your faculties have been drained. Julianos's wisdom can restore them, if you ask.
+You're weakened. A simple restoration will correct it, should you wish.
+
+[Service:Cure:AttrReset:Done:Julianos]
+Restored. Your faculties are as they should be.
+There. A precise correction, and you're whole.
+
+[Service:Cure:HolidayFree:Kynareth]
+On a holy day, Kynareth's winds blow freely, and so does her healing. You're cured.
+No offering today. The sky gives, and so does her temple.
+
+[Service:Cure:CantCure:Poison:Kynareth]
+Poison, not sickness. Kynareth's wind can't blow it out. Find an antidote.
+That's venom. The temple can't cure it. Hurry to an alchemist.
+
+[Service:Cure:CantCure:Vampire:Kynareth]
+The curse has shut you away from the open sky. Kynareth's temple can't cure that.
+It's gone too far. The winds can't carry that curse away.
+
+[Service:Cure:CantCure:Werebeast:Kynareth]
+The beast runs wild in you now. Kynareth's temple cannot tame it.
+That curse is part of the wild in you. I can't cure it.
+
+[Service:Cure:Refuse:Kynareth]
+Kynareth's winds carry kindness. Yours carry nothing worth healing. Go.
+Mind your tongue, or find another temple.
+
+[Service:Cure:AttrReset:Ask:Kynareth]
+You've been drained of your strength. Kynareth can restore it, if you ask.
+Something has weakened you. Ask, and the winds will bring it back.
+
+[Service:Cure:AttrReset:Done:Kynareth]
+There. Fresh as a mountain wind.
+Restored. Breathe deep and feel your strength return.
+
+[Service:Cure:HolidayFree:Mara]
+It's a holy day, dear, and Mara's temple heals for free. You're cured.
+No offering needed today. Mara's love is free on a blessed day.
+
+[Service:Cure:CantCure:Poison:Mara]
+Oh, dear, that's poison. Mara's cure won't help. Go to an alchemist, quickly.
+That's venom, not sickness. Please find an antidote, quickly.
+
+[Service:Cure:CantCure:Vampire:Mara]
+Oh, dear. The curse has taken you. Mara's temple can't cure it. I'm so sorry.
+It's too late, dear. Mara still loves you, but I can't cure that.
+
+[Service:Cure:CantCure:Werebeast:Mara]
+The beast is in your blood now, dear. Mara's temple can't drive it out.
+I'm sorry, dear. That curse is beyond my healing.
+
+[Service:Cure:Refuse:Mara]
+Mara asks for kindness, dear, and you've shown me none. Come back when you can.
+I'll not heal anyone who speaks so cruelly. Not even in Mara's name.
+
+[Service:Cure:AttrReset:Ask:Mara]
+You've been drained, dear. Mara can restore you, if you'd like.
+Something's sapped your strength. Ask, dear, and I'll put it right.
+
+[Service:Cure:AttrReset:Done:Mara]
+There, dear. You're restored. Mara's love never runs dry.
+All restored. Look after yourself, dear.
+
+[Service:Cure:HolidayFree:Stendarr]
+On a holy day, Stendarr's mercy is free. You're cured.
+No offering today. Stendarr's temple heals all who come on this blessed day.
+
+[Service:Cure:CantCure:Poison:Stendarr]
+Poison, not disease. Stendarr's mercy can't draw it out. Find an antidote.
+That's venom. Go to an alchemist, quickly.
+
+[Service:Cure:CantCure:Vampire:Stendarr]
+You're one of the undying now. Stendarr's temple cannot cure that.
+That curse is beyond mercy's reach. I'm sorry.
+
+[Service:Cure:CantCure:Werebeast:Stendarr]
+The beast has taken you fully. Stendarr's mercy cannot drive it out.
+That curse is past curing. I'm sorry.
+
+[Service:Cure:Refuse:Stendarr]
+Stendarr's mercy is great, but mine has limits. Go.
+I'll not heal someone who speaks to Stendarr's servants that way.
+
+[Service:Cure:AttrReset:Ask:Stendarr]
+You've been drained. Stendarr's mercy can restore you, if you ask.
+Something has weakened you. Ask, and Stendarr will set it right.
+
+[Service:Cure:AttrReset:Done:Stendarr]
+There. Stendarr's mercy has restored you.
+You're whole again. Stendarr is merciful.
+
+[Service:Cure:HolidayFree:Zenithar]
+On a holy day, even Zenithar's temple works for nothing. You're cured.
+No offering today. The holy day is the temple's gift to you.
+
+[Service:Cure:CantCure:Poison:Zenithar]
+That's poison, not disease. Wrong tool for the job. Find an alchemist.
+Poison's not something I can cure. Go and buy an antidote.
+
+[Service:Cure:CantCure:Vampire:Zenithar]
+That curse is past any honest cure. I'm sorry.
+It's gone too far. No amount of work will undo it.
+
+[Service:Cure:CantCure:Werebeast:Zenithar]
+The beast is in you now. No honest work of mine will drive it out.
+That curse is past curing, I'm afraid.
+
+[Service:Cure:Refuse:Zenithar]
+Zenithar values honest dealing. You haven't dealt honestly with me, so go.
+Rude customers get no service in Zenithar's temple.
+
+[Service:Cure:AttrReset:Ask:Zenithar]
+You've been drained of your strength. Zenithar's temple can restore it, if you ask.
+You're not fit for honest work like this. Ask, and I'll restore you.
+
+[Service:Cure:AttrReset:Done:Zenithar]
+There. Fit for a full day's honest work again.
+Restored. Now go and put that strength to good use.
+
+[Service:Cure:NoGold:Arch:Innocent]
+Oh no, you don't have %gold. I wish I could just do it for free.
+You're short of %gold. I'm so sorry. Please come back soon.
+
+[Service:Cure:JoinHint:Arch:Innocent]
+Did you know members get healed for free? You should join us, it's lovely here!
+If you joined the temple, you'd never have to pay. I'd like that.
+
+[Service:Cure:NoGold:Arch:Everyman]
+You're short of %gold, friend. Happens to all of us.
+Not enough coin for the %gold? Come back when you've got it.
+
+[Service:Cure:JoinHint:Arch:Everyman]
+Members get healed for nothing, you know. Worth thinking about.
+Join up, and you'll never pay for a cure again. Not a bad deal.
+
+[Service:Cure:NoGold:Arch:Hero]
+You're short of %gold. I'd pay it myself if the temple allowed.
+Come back with %gold. Don't let the sickness win in the meantime.
+
+[Service:Cure:JoinHint:Arch:Hero]
+The temple heals its own for free. A fighter could do worse than join.
+Join us, and the temple will always patch you up.
+
+[Service:Cure:NoGold:Arch:Outlaw]
+No %gold? Then no cure. I don't work for promises.
+You're short of %gold. Find it somewhere. I won't ask where.
+
+[Service:Cure:JoinHint:Arch:Outlaw]
+Members get it free, you know. Even the shady ones.
+Join the temple, and you'll pay nothing. Mind, they do expect you to behave.
+
+[Service:Cure:NoGold:Arch:Explorer]
+You're short of %gold. The road's been hard on your purse, I see.
+Come back with %gold, traveller. I'll still be here.
+
+[Service:Cure:JoinHint:Arch:Explorer]
+Members are healed freely, in temples all over the province. Useful for a traveller.
+Join us, and you'll be healed in any of our temples.
+
+[Service:Cure:NoGold:Arch:Creator]
+You're short of %gold. I can't do good work for nothing.
+Come back with %gold, and I'll do the job properly.
+
+[Service:Cure:JoinHint:Arch:Creator]
+Members are healed for free. A fine arrangement, I think.
+Join the temple, and you'll never pay for mending again.
+
+[Service:Cure:NoGold:Arch:Ruler]
+You lack the %gold. The temple does not extend credit.
+Return when you have %gold. Not before.
+
+[Service:Cure:JoinHint:Arch:Ruler]
+Members receive healing without charge. You may wish to consider it.
+The temple rewards loyalty. Members are healed freely.
+
+[Service:Cure:NoGold:Arch:Magician]
+You're short of %gold. Magic has its costs, I'm afraid.
+Come back with %gold, and I'll cast the cure.
+
+[Service:Cure:JoinHint:Arch:Magician]
+Members are cured without charge. An efficient arrangement.
+Join us, and the temple's magic is yours freely.
+
+[Service:Cure:NoGold:Arch:Lover]
+Oh, sweet, you're short of %gold. I wish I could help you anyway.
+Come back with %gold, and I'll take good care of you.
+
+[Service:Cure:JoinHint:Arch:Lover]
+Join us, sweet, and I could heal you whenever you like. For nothing.
+Members are healed freely. I'd love to see more of you.
+
+[Service:Cure:NoGold:Arch:Caregiver]
+Oh, dear, you're short of %gold. Please come back soon, don't let it worsen.
+You don't have %gold, dear. Rest, and come back when you can.
+
+[Service:Cure:JoinHint:Arch:Caregiver]
+Members are healed for free, dear. We'd take good care of you.
+Join us, dear, and you'll never have to worry about the cost.
+
+[Service:Cure:NoGold:Arch:Jester]
+No %gold? Then you'll have to stay sick. Sorry, that's the joke.
+You're short of %gold. I'd cure you for a good joke, but the temple won't.
+
+[Service:Cure:JoinHint:Arch:Jester]
+Join the temple and get healed for free! Also, the robes are very fetching.
+Members get free healing. And free sermons. Mostly the healing's worth it.
+
+[Service:Cure:NoGold:Arch:Sage]
+You're short of %gold. Unfortunate, but the temple's rules are clear.
+Return with %gold, and I'll apply the treatment.
+
+[Service:Cure:JoinHint:Arch:Sage]
+Members are healed without charge. A sensible choice, joining.
+The temple heals its faithful freely. Consider it.
+
+[Service:Cure:Quote:Age:Young]
+It's %gold for the cure. I've only just started here, but I know what I'm doing.
+%gold. Don't look so worried, I've done this before.
+
+[Service:Cure:Cured:Age:Young]
+There! It worked. You're cured, and I'm a little proud of myself.
+Done! You're well again. That went perfectly.
+
+[Service:Cure:Quote:Age:Mature]
+%gold for the cure. I've done this a thousand times.
+The offering is %gold. You're in experienced hands.
+
+[Service:Cure:Cured:Age:Mature]
+There. You're cured. Years of practice.
+It's done. You'll feel better soon.
+
+[Service:Cure:Quote:Age:Elderly]
+%gold, young one. I've been curing folk since before you were born.
+The offering is %gold. My hands are old, but they're steady.
+
+[Service:Cure:Cured:Age:Elderly]
+There. Cured. These old hands still have it.
+It's done. You'll outlive me yet.
+
+[Service:Cure:Cured:Gender:Female]
+There. You're cured. My mother was a healer too, and her mother before her.
+It's done. Healing runs in my family's blood.
+
+[Service:Cure:Cured:Gender:Male]
+There. You're cured. My father taught me this art.
+It's done. My family has healed folk in this town for generations.
+
+[Service:Cure:NoGold:DayMood:Grumpy]
+No %gold? Then why are you bothering me at all?
+You haven't got %gold. Come back when you have.
+
+[Service:Cure:Declined:DayMood:Grumpy]
+Fine. Waste my time, then. It's only the whole day.
+Suit yourself. I've better things to do.
+
+[Service:Cure:NoGold:DayMood:Cheerful]
+Oh, you're short of %gold. Come back soon, I'll still be smiling.
+You don't have %gold? Don't worry, come back when you do.
+
+[Service:Cure:Declined:DayMood:Cheerful]
+That's alright! Come back anytime.
+No trouble at all. Have a lovely day.
+
+[Service:Cure:NoGold:DayMood:Hurried]
+No %gold? Come back later, I'm busy.
+You're short of %gold. Next, please.
+
+[Service:Cure:Declined:DayMood:Hurried]
+Fine, then. Next, please, the queue won't wait!
+As you wish. I must hurry, there are others who need me.
+
+[Service:Cure:NoGold:DayMood:Tired]
+No %gold? Just as well, I'm exhausted.
+You're short of %gold. Come back when I've rested.
+
+[Service:Cure:Declined:DayMood:Tired]
+Alright. I'll sit down for a moment, then. Gods know I need it.
+As you wish. I need a rest anyway.
+
+[Service:Cure:Declined:Rep:Low]
+Good. I didn't want to cure you anyway.
+Fine. Leave, then, and don't come back coughing.
+
+[Service:Cure:JoinHint:Rep:Low]
+Members get healed for free. Not that I'd want you as one.
+Join the temple and it's free. Though I doubt they'd have you.
+
+[Service:Cure:Declined:Rep:Neutral]
+As you wish, stranger. The offer stands.
+Your choice, stranger. The temple will be here if you need it.
+
+[Service:Cure:JoinHint:Rep:Neutral]
+Members are healed freely, stranger. Something to think on.
+Join the temple, stranger, and healing is free.
+
+[Service:Cure:Declined:Rep:High]
+Alright, friend. But please don't wait too long.
+As you wish, friend. I'll be here.
+
+[Service:Cure:JoinHint:Rep:High]
+Join us, friend, and I'd heal you for free whenever you liked.
+Members are healed freely, friend. I'd love to have you.

@@ -54,6 +54,7 @@ namespace ConversationMode
             public bool pinned;             // v0.19.6: a copy left in the world (Eyes up here: the Lower picture)
             public float rot;               // v0.29.0: degrees clockwise around the rect centre (lip-sync mouth)
             public bool mouth;
+            public bool grid;               // v0.99.15: the mesh is the squeeze warp grid right now (else the 4-corner quad)
         }
 
         // v0.19.6: Eyes up here keeps the Lower picture where it is in the world (pinned copies of the live
@@ -984,6 +985,8 @@ namespace ConversationMode
         static void Sig(Vector3 v) { sigNow.Add(v.x); sigNow.Add(v.y); sigNow.Add(v.z); }
 
         // 0 nothing changed, 1 only the mouth changed, 2 full render.
+        static readonly int ColorId = Shader.PropertyToID("_Color");   // v0.92.2 perf: same as .color / HasProperty("_Color"), without the name lookup
+
         static int RenderDue(Camera main)
         {
             sigNow.Clear();
@@ -1014,7 +1017,7 @@ namespace ConversationMode
                 Bounds b = sl.mr.bounds;
                 Sig(b.center); Sig(b.extents);
                 sigNow.Add(sl.mat != null ? sl.mat.renderQueue : 0);
-                if (sl.mat != null && sl.mat.HasProperty("_Color")) { Color mc = sl.mat.color; sigNow.Add(mc.r); sigNow.Add(mc.g); sigNow.Add(mc.b); sigNow.Add(mc.a); }
+                if (sl.mat != null && sl.mat.HasProperty(ColorId)) { Color mc = sl.mat.GetColor(ColorId); sigNow.Add(mc.r); sigNow.Add(mc.g); sigNow.Add(mc.b); sigNow.Add(mc.a); }   // v0.92.2 perf: cached property id (every frame)
                 sigNow.Add(sl.mat != null && sl.mat.mainTexture != null ? sl.mat.mainTexture.GetInstanceID() : 0);
             }
             bool same = RenderCache && sigNow.Count == sigLast.Count && Time.realtimeSinceStartup - lastFullRender < MaxStale;
@@ -1118,6 +1121,47 @@ namespace ConversationMode
                 if (go != null) UnityEngine.Object.Destroy(go);
                 if (m != null) UnityEngine.Object.Destroy(m);
                 if (mm != null) UnityEngine.Object.Destroy(mm);
+                InvalidateRender();
+            }
+            return sw.Elapsed.TotalMilliseconds;
+        }
+
+        // v0.86.8: draw a shader once on a hidden quad in front of the camera so its first real use doesn't compile it.
+        // Returns ms, or -1 when it could not run (no camera / layer yet).
+        public static double WarmShader(Camera main, Shader shader, Texture tex)
+        {
+            if (main == null || shader == null) return -1;
+            FindShaders();
+            if (PortraitLayer() < 0) return -1;
+            System.Diagnostics.Stopwatch sw = System.Diagnostics.Stopwatch.StartNew();
+            EnsureCamera(main);
+            GameObject go = null;
+            Material m = null;
+            try
+            {
+                go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                Collider col = go.GetComponent<Collider>();
+                if (col != null) UnityEngine.Object.Destroy(col);
+                go.name = "ConversationMode Shader Warm";
+                go.layer = portraitLayer;
+                go.transform.position = main.transform.position + main.transform.forward * 2f;
+                go.transform.rotation = Quaternion.LookRotation(main.transform.forward, Vector3.up);
+                m = new Material(shader);
+                if (tex != null) m.mainTexture = tex;
+                Color c = m.HasProperty("_Color") ? m.color : Color.white; c.a = 0.5f; if (m.HasProperty("_Color")) m.color = c;
+                go.GetComponent<MeshRenderer>().sharedMaterial = m;
+                portraitCam.transform.position = main.transform.position;
+                portraitCam.transform.rotation = main.transform.rotation;
+                portraitCam.worldToCameraMatrix = main.worldToCameraMatrix;
+                portraitCam.projectionMatrix = main.projectionMatrix;
+                portraitCam.clearFlags = CameraClearFlags.SolidColor;
+                portraitCam.Render();
+            }
+            catch (Exception ex) { Debug.LogWarning("[ConversationMode] Shader warm-up: " + ex.Message); return -1; }
+            finally
+            {
+                if (go != null) UnityEngine.Object.Destroy(go);
+                if (m != null) UnityEngine.Object.Destroy(m);
                 InvalidateRender();
             }
             return sw.Elapsed.TotalMilliseconds;
@@ -1228,8 +1272,8 @@ namespace ConversationMode
             else capScale = Mathf.Lerp(capScale, target, Mathf.Clamp01(Time.unscaledDeltaTime * 4f));
             Color tint = new Color(capScale, capScale, capScale, 1f);
             foreach (Slot s in slots.Values)
-                if (s.mat != null && s.mat.HasProperty("_Color"))
-                    s.mat.color = tint;
+                if (s.mat != null && s.mat.HasProperty(ColorId))
+                    s.mat.SetColor(ColorId, tint);   // v0.92.2 perf: cached property id
         }
 
         static void RestoreLights()
@@ -1538,18 +1582,25 @@ namespace ConversationMode
         // v0.27.0 (user, Stardew style): a quick sideways shake when the NPC thinks less of the player.
         static float shakeStart = -10f;
         const float ShakeTime = 0.4f, ShakeHz = 14f, ShakeWidth = 0.012f;   // amplitude: share of the view's width
-        public static void Shake() { shakeStart = Time.realtimeSinceStartup; }
+        public static void Shake() { shakeStart = Time.realtimeSinceStartup; shakeTime = ShakeTime; shakeHz = ShakeHz; shakeWidth = ShakeWidth; }
+        // v0.86.7 (user): the NPC casting a spell = a longer, faster tremble (time and width from Web [Sum:SpellCastShake*]).
+        public static void CastShake(float time, float width)
+        {
+            if (time <= 0f || width <= 0f) return;
+            shakeStart = Time.realtimeSinceStartup; shakeTime = time; shakeHz = 24f; shakeWidth = width;
+        }
+        static float shakeTime = ShakeTime, shakeHz = ShakeHz, shakeWidth = ShakeWidth;
 
         static Vector3 ShakeOffset(Vector3 a, Vector3 b)
         {
             float t = Time.realtimeSinceStartup - shakeStart;
-            if (t < 0f || t > ShakeTime) return Vector3.zero;
+            if (t < 0f || t > shakeTime) return Vector3.zero;
             Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
             if (cam == null) return Vector3.zero;
             float d = Vector3.Distance(cam.transform.position, (a + b) * 0.5f);
             float viewWidth = 2f * d * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * cam.aspect;
-            float amp = viewWidth * ShakeWidth * (1f - t / ShakeTime);
-            return cam.transform.right * amp * Mathf.Sin(t * ShakeHz * 2f * Mathf.PI);
+            float amp = viewWidth * shakeWidth * (1f - t / shakeTime);
+            return cam.transform.right * amp * Mathf.Sin(t * shakeHz * 2f * Mathf.PI);
         }
 
         static void Apply(Slot s, Vector3 normal)
@@ -1570,6 +1621,10 @@ namespace ConversationMode
             Vector3 shake = ShakeOffset(verts[0], verts[3]);   // v0.27.0: after the frozen copy, so it never sticks
             if (shake != Vector3.zero)
                 for (int i = 0; i < 4; i++) verts[i] += shake;
+            // v0.99.15 squeeze warp (test build): while a warp runs, the live portrait quads (not the mouth, not pinned
+            // copies) become a grid whose points are the bilinear mix of these 4 corners, pushed around the click.
+            if (!s.mouth && !s.pinned && WarpAmount() != 0f) { ApplyGrid(s, normal); return; }
+            if (s.grid) { s.mesh.Clear(); s.grid = false; }   // back to the quad (fewer vertices than the grid's triangles)
             s.mesh.vertices = verts;
             s.mesh.normals = normals;
             if (s.mesh.vertexCount != 4 || s.mesh.GetIndexCount(0) != 6)
@@ -1580,6 +1635,191 @@ namespace ConversationMode
                 s.mesh.triangles = tris;
             }
             s.mesh.RecalculateBounds();
+        }
+
+        // ---------------- v0.99.15 squeeze warp (TEST build, user 12-23 04:07 local via the hands thread: "yes we do a small
+        // test now to make sure it works in game"; spec research/squeeze-warp-research.md option 1). A click-centred dent
+        // (points pulled toward the fingers) inside a bulge ring (pushed out), in while the squeeze starts, held, then a
+        // spring back with a small overshoot on release. Radius from Web rows per part (no body masks yet). Same shader,
+        // no texture copies: only the mesh changes. Grid of WarpN x WarpN cells.
+        const int WarpN = 64;   // v0.99.16 (hands thread review): 20 made a faceted dent at 0.09-0.12 radius; 64 = 4225 verts, 16-bit indices
+        static readonly Vector3[] gridVerts = new Vector3[(WarpN + 1) * (WarpN + 1)];
+        static readonly Vector3[] gridNormals = new Vector3[(WarpN + 1) * (WarpN + 1)];
+        static readonly Vector2[] gridUvs = new Vector2[(WarpN + 1) * (WarpN + 1)];
+        static readonly Color[] gridColors = new Color[(WarpN + 1) * (WarpN + 1)];
+        static readonly int[] gridTris = new int[WarpN * WarpN * 6];
+        static bool gridBuilt;
+        static bool warpOn, warpReleased;
+        static float warpU, warpV, warpR, warpDepth, warpBulge, warpIn, warpSpring, warpStart, warpReleaseAt, warpAtRelease;
+        // v0.99.21 (user 12-23 05:27 local): the shape from the body mask. An ellipse in portrait UV (semi-axes warpA / warpB,
+        // major axis along warpCos / warpSin) around the click, and a weight field (the painted area, blurred) that fades the
+        // push outside the area by warpMix. A linear map of the round warp, so it never folds either (python check 12-23).
+        static bool warpShaped;
+        static float warpA, warpB, warpCos = 1f, warpSin, warpMix;
+        static float[] warpW;
+        static int warpWW, warpWH;
+
+        /// <summary>Starts the squeeze warp at a portrait point (u left..right, v top..bottom, 0..1). radius = share of the
+        /// portrait height; depth / bulge = share of the radius; inTime / spring = seconds.</summary>
+        public static void WarpSqueeze(float u, float v, float radius, float depth, float bulge, float inTime, float spring)
+        {
+            warpU = Mathf.Clamp01(u); warpV = Mathf.Clamp01(v);
+            warpR = Mathf.Clamp(radius, 0.02f, 0.6f);
+            warpDepth = Mathf.Clamp(depth, 0f, 0.22f);   // more folds the grid at the centre (slope 1 - 4 x depth)
+            warpBulge = Mathf.Clamp(bulge, 0f, 0.13f);   // more folds it at the rim (slope 1 - 6.75 x bulge)
+            warpIn = Mathf.Max(0.01f, inTime); warpSpring = Mathf.Max(0.05f, spring);
+            warpStart = Time.realtimeSinceStartup; warpReleased = false; warpOn = true;
+            warpShaped = false; warpW = null;
+        }
+
+        /// <summary>v0.99.21: after WarpSqueeze, shape it from the body mask area (UV ellipse + weight field W x H, row 0 = top;
+        /// mix 0 = the weight does nothing, 1 = no push outside the area).</summary>
+        public static void WarpShape(float a, float b, float cos, float sin, float[] weight, int w, int h, float mix)
+        {
+            if (!warpOn || a <= 0f || b <= 0f) return;
+            warpA = Mathf.Clamp(a, 0.02f, 0.6f); warpB = Mathf.Clamp(b, 0.02f, 0.6f);
+            float len = Mathf.Sqrt(cos * cos + sin * sin);
+            warpCos = len > 1e-6f ? cos / len : 1f; warpSin = len > 1e-6f ? sin / len : 0f;
+            warpW = weight != null && w > 0 && h > 0 && weight.Length == w * h ? weight : null;
+            warpWW = w; warpWH = h; warpMix = Mathf.Clamp01(mix);
+            warpShaped = true;
+        }
+
+        /// <summary>The squeeze ends: spring back from where it is.</summary>
+        public static void WarpRelease()
+        {
+            if (!warpOn || warpReleased) return;
+            warpAtRelease = WarpAmount();
+            warpReleaseAt = Time.realtimeSinceStartup; warpReleased = true;
+        }
+
+        /// <summary>Stops the warp at once (talk end, touch reset).</summary>
+        public static void WarpStop() { warpOn = false; }
+
+        internal static bool WarpActive { get { return warpOn; } }
+
+        static float WarpAmount()
+        {
+            if (!warpOn) return 0f;
+            float now = Time.realtimeSinceStartup;
+            if (!warpReleased) return Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((now - warpStart) / warpIn));
+            float t = (now - warpReleaseAt) / warpSpring;
+            if (t >= 1.5f) { warpOn = false; return 0f; }
+            return warpAtRelease * Mathf.Exp(-3f * t) * Mathf.Cos(t * Mathf.PI * 2.2f);   // overshoot past flat, then settles
+        }
+
+        // Radial push of a portrait point (u, v top-down; aspect = width / height). Pure, for the self-test too.
+        internal static Vector2 WarpPoint(float u, float v, float aspect, float cu, float cv, float r, float depth, float bulge, float amount)
+        {
+            float dx = (u - cu) * aspect, dy = v - cv;
+            float dist = Mathf.Sqrt(dx * dx + dy * dy);
+            if (dist < 1e-6f || dist >= r || r <= 0f) return new Vector2(u, v);
+            float d = dist / r;
+            float push = r * amount * (-depth * 4f * d * (1f - d) * (1f - d) + bulge * 6.75f * d * d * (1f - d));
+            float k = (dist + push) / dist;
+            return new Vector2(cu + dx * k / aspect, cv + dy * k);
+        }
+
+        // v0.99.21: the ellipse push in UV (no aspect: the mask's own shape), amount already weighted. Pure, for the self-test.
+        internal static Vector2 WarpPointShaped(float u, float v, float cu, float cv, float a, float b, float cos, float sin, float depth, float bulge, float amount)
+        {
+            float dx = u - cu, dy = v - cv;
+            float px = dx * cos + dy * sin, py = -dx * sin + dy * cos;
+            float qx = px / a, qy = py / b;
+            float d = Mathf.Sqrt(qx * qx + qy * qy);
+            if (d < 1e-6f || d >= 1f) return new Vector2(u, v);
+            float f = amount * (-depth * 4f * d * (1f - d) * (1f - d) + bulge * 6.75f * d * d * (1f - d));
+            float k = (d + f) / d;
+            px = qx * k * a; py = qy * k * b;
+            return new Vector2(cu + px * cos - py * sin, cv + px * sin + py * cos);
+        }
+
+        static float WarpWeightAt(float u, float v)
+        {
+            if (warpW == null) return 1f;
+            float x = Mathf.Clamp(u * warpWW - 0.5f, 0f, warpWW - 1), y = Mathf.Clamp(v * warpWH - 0.5f, 0f, warpWH - 1);
+            int x0 = (int)x, y0 = (int)y, x1 = Mathf.Min(x0 + 1, warpWW - 1), y1 = Mathf.Min(y0 + 1, warpWH - 1);
+            float fx = x - x0, fy = y - y0;
+            float top = Mathf.Lerp(warpW[y0 * warpWW + x0], warpW[y0 * warpWW + x1], fx), bot = Mathf.Lerp(warpW[y1 * warpWW + x0], warpW[y1 * warpWW + x1], fx);
+            return 1f - warpMix + warpMix * Mathf.Lerp(top, bot, fy);
+        }
+
+        static void ApplyGrid(Slot s, Vector3 normal)
+        {
+            if (!gridBuilt)
+            {
+                gridBuilt = true;
+                int ti = 0;
+                for (int y = 0; y <= WarpN; y++)
+                    for (int x = 0; x <= WarpN; x++)
+                    {
+                        int i = y * (WarpN + 1) + x;
+                        gridUvs[i] = new Vector2(x / (float)WarpN, 1f - y / (float)WarpN);   // y = 0 is the top row (uv.y 1), like the quad
+                        gridColors[i] = Color.white;
+                        if (x < WarpN && y < WarpN)
+                        {
+                            int a = i, b = i + 1, c = i + WarpN + 1, d = i + WarpN + 2;
+                            gridTris[ti++] = a; gridTris[ti++] = b; gridTris[ti++] = c;   // same winding as the quad (0,1,2 / 2,1,3)
+                            gridTris[ti++] = c; gridTris[ti++] = b; gridTris[ti++] = d;
+                        }
+                    }
+            }
+            float amount = WarpAmount();
+            float aspect = s.rect.height > 1f ? s.rect.width / s.rect.height : 1f;
+            for (int y = 0; y <= WarpN; y++)
+                for (int x = 0; x <= WarpN; x++)
+                {
+                    int i = y * (WarpN + 1) + x;
+                    float gu = x / (float)WarpN, gv = y / (float)WarpN;
+                    Vector2 p = warpShaped
+                        ? WarpPointShaped(gu, gv, warpU, warpV, warpA, warpB, warpCos, warpSin, warpDepth, warpBulge, amount * WarpWeightAt(gu, gv))
+                        : WarpPoint(gu, gv, aspect, warpU, warpV, warpR, warpDepth, warpBulge, amount);
+                    Vector3 top = Vector3.LerpUnclamped(verts[0], verts[1], p.x), bottom = Vector3.LerpUnclamped(verts[2], verts[3], p.x);
+                    gridVerts[i] = Vector3.LerpUnclamped(top, bottom, p.y);
+                    gridNormals[i] = normal;
+                }
+            if (!s.grid) { s.mesh.Clear(); s.grid = true; }
+            s.mesh.vertices = gridVerts;
+            s.mesh.normals = gridNormals;
+            if (s.mesh.GetIndexCount(0) != gridTris.Length)
+            {
+                s.mesh.uv = gridUvs;
+                s.mesh.colors = gridColors;
+                s.mesh.triangles = gridTris;
+            }
+            s.mesh.RecalculateBounds();
+        }
+
+        // Self-test (Touch self-check): the push keeps the click and the rim, pulls in near the centre, pushes out near the
+        // rim, and never folds the grid at the clamped limits.
+        internal static string WarpTestRun()
+        {
+            Vector2 c = WarpPoint(0.5f, 0.5f, 1f, 0.5f, 0.5f, 0.2f, 0.22f, 0.13f, 1f);
+            if (c != new Vector2(0.5f, 0.5f)) return "click point moved";
+            if (WarpPoint(0.75f, 0.5f, 1f, 0.5f, 0.5f, 0.2f, 0.22f, 0.13f, 1f) != new Vector2(0.75f, 0.5f)) return "outside the radius moved";
+            if (WarpPoint(0.55f, 0.5f, 1f, 0.5f, 0.5f, 0.2f, 0.2f, 0f, 1f).x >= 0.55f) return "no dent near the click";
+            if (WarpPoint(0.65f, 0.5f, 1f, 0.5f, 0.5f, 0.2f, 0f, 0.1f, 1f).x <= 0.65f) return "no bulge near the rim";
+            float last = 0.5f;
+            for (int i = 1; i <= 200; i++)
+            {
+                float x = WarpPoint(0.5f + i * 0.001f, 0.5f, 1f, 0.5f, 0.5f, 0.2f, 0.22f, 0.13f, 1f).x;
+                if (x < last - 1e-6f) return "the grid folds at " + i;
+                last = x;
+            }
+            // v0.99.21 shaped: the click stays, outside the ellipse stays, a tilted ellipse never folds along its major axis
+            if (WarpPointShaped(0.4f, 0.4f, 0.4f, 0.4f, 0.12f, 0.06f, 1f, 0f, 0.22f, 0.13f, 1f) != new Vector2(0.4f, 0.4f)) return "shaped: click point moved";
+            if (WarpPointShaped(0.4f, 0.48f, 0.4f, 0.4f, 0.12f, 0.06f, 1f, 0f, 0.22f, 0.13f, 1f) != new Vector2(0.4f, 0.48f)) return "shaped: outside the minor axis moved";
+            if (WarpPointShaped(0.5f, 0.4f, 0.4f, 0.4f, 0.12f, 0.06f, 1f, 0f, 0.22f, 0.13f, 1f) == new Vector2(0.5f, 0.4f)) return "shaped: inside the major axis did not move";
+            float c45 = Mathf.Sqrt(0.5f), prev = -1f;
+            for (int i = 0; i <= 200; i++)
+            {
+                float t = i * 0.0006f;
+                Vector2 q = WarpPointShaped(0.4f + t * c45, 0.4f + t * c45, 0.4f, 0.4f, 0.12f, 0.06f, c45, c45, 0.22f, 0.13f, 1f);
+                float along = (q.x - 0.4f) * c45 + (q.y - 0.4f) * c45;
+                if (along < prev - 1e-6f) return "shaped: the grid folds at " + i;
+                prev = along;
+            }
+            return "ok";
         }
 
         static bool PlaceSkewed(Slot s, Camera cam)

@@ -3394,3 +3394,372 @@ Earlier is a find I'd rather forget. No.
 [Earlier:Guild:RedLantern]
 After earlier? Not even for coin.
 Earlier costs extra, and you can't afford it today.
+
+# Role Prisoner (NPC Writer 2, CM 0.99.27 keys role-prisoner-keys-0.99.27.md, user OK 12-23 07:04 local): place variants then plain.
+
+[Role:Prisoner]
+I won't talk to you. For all I know, you're one of them.
+Leave me alone. Talking never got me out of here.
+No. I've nothing to say to anyone who won't free me.
+
+[Role:Prisoner:Castle]
+Not a word. Every word I said put me in these royal cells.
+I'll say nothing. The court has ears everywhere.
+No. Talk got me imprisoned in the first place.
+
+[Role:Prisoner:Prison]
+I don't talk to strangers in here. That's how you get a knife in the ribs.
+Leave me be. The gaolers punish talkers.
+No. Inmates who talk don't last.
+
+[Role:Prisoner:Stronghold]
+Quiet! If they hear me talking, they'll beat me again.
+No. The raiders are listening.
+I can't talk. Not here, not now.
+
+[Role:Prisoner:Lair]
+I won't speak. They hear everything in this place.
+No. Last time I spoke, they came for me.
+Leave me. Talking only draws them.
+
+[Role:Prisoner:Crypt]
+Silence. The cultists punish any noise.
+I won't talk. The dead are listening.
+No. Leave me to my prayers.
+
+[Role:Prisoner:Cave]
+No time for talk. The overseers will see.
+Keep digging, and keep quiet. That's the rule.
+I can't. They'll whip us both.
+
+[Role:Prisoner:Ruin]
+Not now. The bandits will hear.
+No. Go away before they find you.
+I've nothing to say. Leave.
+
+[Role:Prisoner:Town]
+I won't talk. You might be the one who locked me in.
+No. Go away, whoever you are.
+Leave me be. I don't trust anyone here.
+
+[Role:Prisoner:Outside]
+I'm not here to chat. Move along.
+Leave me. I'm a spectacle, not a conversation.
+No. Go away and stop staring.
+
+
+# Role Prisoner, Red Lantern (NPC Writer 2, CM 0.99.29 place word Role:Prisoner:Lantern, user go 12-23 08:08 local).
+[Role:Prisoner:Lantern]
+I'm not allowed to talk unless you're paying.
+No. The house keepers punish idle chatter.
+Leave me. Talking only gets me in trouble here.
+
+# Activity tag (NPC Writer 2, keys activity-keys-0.99.29.md, CM 0.99.30, user go 12-23 08:08 local): [<key>:Activity:<Word>(:<Male|Female>)]; partner lines only on :Male/:Female.
+[Activity:Standing]
+Not now. I'm waiting for someone.
+Move along, please. I've no time to chat.
+I'm standing here to think, not to talk.
+I'm busy standing here thinking. Leave me to it.
+Some other time. I'm not in a talking mood.
+[Activity:Sitting]
+I sat down to rest, not to talk.
+Leave me be. I'm not getting up for anyone.
+Not now. Let me sit in peace.
+I'd rather sit quietly, thank you.
+Not now. I've only just sat down.
+[Activity:Dancing]
+I'm dancing. Find someone who isn't.
+Not now, you'll throw off my rhythm.
+Out of the way. I'm busy dancing.
+Can't stop, won't stop. Talk later.
+Not while the music's going.
+[Activity:BentOver]
+Not now. I'm bent over for a reason.
+Talk to me when I'm upright. Not before.
+No. Go away and stop looking at me like that.
+I'm in no position to talk, as you see.
+Not from this angle. Go away.
+[Activity:PleasuringSelf]
+Absolutely not. Can't you see I'm busy?
+Go away! This is private!
+Leave. Now. I'm not talking like this.
+Turn around and walk away. Now.
+You've seen enough. Leave me alone.
+[Activity:PleasureOral]
+We're busy. Go away.
+Not now, for pity's sake!
+Leave us alone. Come back much later.
+We're a little tied up. Go away.
+Later. Much later. Or never.
+[Activity:PleasureOral:Male]
+Go away, he's nearly finished.
+Not now. I'm busy with him.
+Leave us. He won't wait, and neither will I.
+He'd like you gone, and so would I.
+Not while I'm busy with him.
+[Activity:PleasureOral:Female]
+Go away, she's nearly finished.
+Not now. I'm busy with her.
+Leave us. She won't wait, and neither will I.
+She'd like you gone, and so would I.
+Not while I'm busy with her.
+[Activity:PleasureHands]
+My hands are busy. So am I. Go away.
+Not now. Can't you see we're occupied?
+Leave us be, we're rather occupied.
+My hands are full and my patience is short.
+Not now. Find someone free.
+[Activity:PleasureHands:Male]
+Not now, he's close. Go away.
+I'm busy with him. Leave.
+Go away. He doesn't want to stop, and I don't either.
+He's nearly there. Don't you dare interrupt.
+My hands are on him, not on you. Go.
+[Activity:PleasureHands:Female]
+Not now, she's close. Go away.
+I'm busy with her. Leave.
+Go away. She doesn't want to stop, and I don't either.
+She's nearly there. Don't you dare interrupt.
+My hands are on her, not on you. Go.
+[Activity:Intercourse]
+Get out. We're busy.
+Not now! Can't you see?
+Go away. We'll talk later, if ever.
+We're in the middle of it. Leave!
+Absolutely not. Out.
+[Activity:Intercourse:Male]
+Get out. He and I are busy.
+Not now, he's not stopping for you.
+Go away, and don't come back.
+He's not stopping, so neither am I. Go.
+Not while he's with me, you won't.
+[Activity:Intercourse:Female]
+Get out. She and I are busy.
+Not now, she's not stopping for you.
+Go away, and don't look back.
+She's not stopping, so neither am I. Go.
+Not with her right here, you won't.
+[Press1:Activity:Standing]
+I said not now. I'm busy standing here.
+Still here? I told you, I don't want to talk.
+Please, just leave me be.
+[Press1:Activity:Sitting]
+I told you, I'm resting. Go away.
+You're still here? Let me sit.
+Not now, I said. Let me rest.
+[Press1:Activity:Dancing]
+Still at it? So am I. Go away.
+I said I'm dancing. Move.
+You're in my way, still.
+[Press1:Activity:BentOver]
+Still standing there looking? Go away.
+I told you, not now.
+You're not helping. Leave.
+[Press1:Activity:PleasuringSelf]
+You're still here? Get out!
+I said go away. Now!
+Are you deaf? Leave me alone!
+[Press1:Activity:PleasureOral]
+Still here? We said go away.
+You're making this awkward for everyone. Leave.
+Out, I said! I mean it this time.
+[Press1:Activity:PleasureOral:Male]
+He's still waiting, and you're still here. Go.
+Leave us, I said. He's waiting.
+Out, before he loses patience.
+[Press1:Activity:PleasureOral:Female]
+She's still waiting, and you're still here. Go.
+Leave us, I said. She's waiting.
+Out, before she loses patience.
+[Press1:Activity:PleasureHands]
+I told you, we're busy. Go away.
+Still watching? Get out.
+Out, now, and stop staring.
+[Press1:Activity:PleasureHands:Male]
+He's nearly there, and you're still here. Leave!
+Go away, I said. He's close.
+Out. He's not stopping.
+[Press1:Activity:PleasureHands:Female]
+She's nearly there, and you're still here. Leave!
+Go away, I said. She's close.
+Out. She's not stopping.
+[Press1:Activity:Intercourse]
+Still here? Get out!
+We told you to go. Go!
+Leave, before I lose my temper.
+[Press1:Activity:Intercourse:Male]
+He's not stopping and neither am I. Get out!
+I told you to go. Why are you still here?
+Leave us, now! He won't wait!
+[Press1:Activity:Intercourse:Female]
+She's not stopping and neither am I. Get out!
+I told you to go. Are you deaf?
+Leave us, now! She won't wait!
+[Press2:Activity:Standing]
+Enough! Go bother someone else.
+I won't say it again. Leave me alone.
+This is the last time: go away.
+[Press2:Activity:Sitting]
+Enough. I'm not getting up and I'm not talking.
+Leave, or I'll call the guard.
+I've nothing more to say. Go.
+[Press2:Activity:Dancing]
+Enough! You'll make me trip. Go!
+Last time. Out of my way!
+Leave me to my dancing!
+[Press2:Activity:BentOver]
+That's enough. Leave, or I'll call someone.
+Go away, and take your eyes with you.
+Last warning. Leave.
+[Press2:Activity:PleasuringSelf]
+Enough! Get out before I scream!
+Leave, or I'll call the guard!
+Last time. Out, before I scream!
+[Press2:Activity:PleasureOral]
+That's it. Get out, or there'll be trouble.
+Enough! Leave us alone!
+Last warning. Go, or we'll make you!
+[Press2:Activity:PleasureOral:Male]
+He's had enough of you, and so have I. Out!
+Leave, or he'll throw you out himself.
+This is your last warning! Leave!
+[Press2:Activity:PleasureOral:Female]
+She's had enough of you, and so have I. Out!
+Leave, or she'll throw you out herself.
+You've had your last warning! Go!
+[Press2:Activity:PleasureHands]
+Enough! Leave us be!
+Get out, or I'll call someone!
+Last time I'll say it. Go!
+[Press2:Activity:PleasureHands:Male]
+He's lost the mood thanks to you. Get out!
+Leave, now, before he gets up!
+I've had enough of you! Out!
+[Press2:Activity:PleasureHands:Female]
+She's lost the mood thanks to you. Get out!
+Leave, now, before she gets up!
+We've had enough of you! Out!
+[Press2:Activity:Intercourse]
+That's it! Out, before I call the guard!
+Enough! Get out of here, I said!
+Leave, or there'll be blood!
+[Press2:Activity:Intercourse:Male]
+He's ready to throw you out, and I'll help. Go!
+Out! Enough of this! He's furious!
+This is your last warning. Leave us!
+[Press2:Activity:Intercourse:Female]
+She's ready to throw you out, and I'll help. Go!
+Out! Enough of this! She's furious!
+Last warning. Leave us!
+[Press3:Activity:Standing]
+You're still pestering me? I'll find somewhere else to stand.
+No means no, even standing still.
+I'm not budging, and I'm not talking.
+[Press3:Activity:Sitting]
+Do I have to get up and leave to be rid of you?
+Asking again won't get me out of this seat.
+I'm sitting, I'm resting, and I'm done with you.
+[Press3:Activity:Dancing]
+You're stepping on my patience now. Go!
+I'll dance right over you if you don't move.
+Not another word. Off my floor.
+[Press3:Activity:BentOver]
+Keep asking and I'll stand up and make you sorry.
+You're testing me. Leave.
+I've said no from every angle. Go!
+[Press3:Activity:PleasuringSelf]
+You're still here asking? Shameless!
+I said no, and no again. Get out!
+One more word and I scream for the guard.
+[Press3:Activity:PleasureOral]
+Still asking? We're stopping only to throw you out.
+Enough pestering! Out!
+You've ruined it. Go away!
+[Press3:Activity:PleasureOral:Male]
+He's getting up to deal with you. Go!
+He's lost his patience, and I've lost mine.
+Leave him and me alone, I said!
+[Press3:Activity:PleasureOral:Female]
+She's getting up to deal with you. Go!
+She's lost her patience, and I've lost mine.
+Leave her and me alone, I said!
+[Press3:Activity:PleasureHands]
+Ask again and my hands will find your face.
+Still here? Shameless. Go!
+I'll not tell you again.
+[Press3:Activity:PleasureHands:Male]
+He's fuming, and I'm about to be. Leave!
+Ask once more and he'll make you sorry.
+Leave him be, and me too!
+[Press3:Activity:PleasureHands:Female]
+She's fuming, and I'm about to be. Leave!
+Ask once more and she'll make you sorry.
+Leave her be, and me too!
+[Press3:Activity:Intercourse]
+You're still asking? Unbelievable. Out!
+We're stopping, and it's your fault. Get out!
+Ask once more and there'll be trouble.
+[Press3:Activity:Intercourse:Male]
+He's stopped, and he's not happy. Run.
+He'll throw you out himself if you ask again.
+Leave him and me alone!
+[Press3:Activity:Intercourse:Female]
+She's stopped, and she's not happy. Run.
+She'll throw you out herself if you ask again.
+Leave her and me alone!
+[Press4:Activity:Standing]
+Guard! This pest won't leave me alone!
+That's it. I'm calling someone.
+Go, or I'll have you dragged off.
+[Press4:Activity:Sitting]
+Guard! Someone's pestering me!
+I'm calling for help if you say one more word.
+Go away, or I'll have you thrown out.
+[Press4:Activity:Dancing]
+Guard! Get this pest off the floor!
+That's it, someone fetch the guard!
+Leave now, or I'll make a scene.
+[Press4:Activity:BentOver]
+Guard! This lecher won't leave!
+That's the end of it. Someone help me!
+Go, or I'll scream the street down.
+[Press4:Activity:PleasuringSelf]
+Help! Someone get this pervert away from me!
+Guard! Guard! Someone, help me!
+I'm screaming next. Last chance.
+[Press4:Activity:PleasureOral]
+Guard! There's a pervert in here!
+That's it, we're calling for help!
+Go, or we'll have you dragged off!
+[Press4:Activity:PleasureOral:Male]
+He's going for the guard. Run while you can.
+Help! He and I want this pest gone!
+Last chance before he loses his temper.
+[Press4:Activity:PleasureOral:Female]
+She's going for the guard. Run while you can.
+Help! She and I want this pest gone!
+Last chance before she loses her temper.
+[Press4:Activity:PleasureHands]
+Guard! Get this lecher away from us!
+Help! We've a pervert here!
+Go, or I'll scream the place down.
+[Press4:Activity:PleasureHands:Male]
+He's shouting for the guard now. Go!
+Help! He and I won't be pestered!
+That's it, he's had enough.
+[Press4:Activity:PleasureHands:Female]
+She's shouting for the guard now. Go!
+Help! She and I won't be pestered!
+That's it, she's had enough.
+[Press4:Activity:Intercourse]
+Guard! Get this pervert out of here!
+Help! Someone help us!
+Go, or we scream the place down.
+[Press4:Activity:Intercourse:Male]
+He's up and he's coming for you. Run.
+Help! He and I won't be watched!
+Guard! He wants this lecher gone!
+[Press4:Activity:Intercourse:Female]
+She's up and she's coming for you. Run.
+Help! She and I won't be watched!
+Guard! She wants this lecher gone!

@@ -155,6 +155,12 @@ namespace ConversationMode
                     if (r != null && r.sharedMaterial != null && r.sharedMaterial.mainTexture != null) sample = r.sharedMaterial;
                 }
                 renderMs = InWorldPortrait.Prewarm(GameManager.Instance.MainCamera, sample);
+                yield return null;
+                if (activeWindow == null && hideNpcSprite && spriteFade)
+                {
+                    double fms = WarmFadeShader(sample);   // v0.86.8: no shader compile in the middle of the first zoom-in
+                    renderMs += System.Math.Max(0, fms);
+                }
             }
             Debug.Log(string.Format(LogTag + "Prewarm ({0}): portrait spots {1:0.0} ms, HUD mod scan {2:0.0} ms ({3} OnGUI components), portrait camera + warm-up render {4:0.0} ms, {5} HUD mod OnGUI gate(s) added in {6:0.0} ms.",
                 why, focusMs, hudMs, onGuiCache.Count, renderMs, gated, gateMs));

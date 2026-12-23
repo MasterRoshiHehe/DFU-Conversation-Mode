@@ -190,7 +190,9 @@ namespace ConversationMode
                 lastFrame = int.Parse(m.Groups["f"].Value);
                 string suf = m.Groups["suf"].Value.ToLowerInvariant();
                 // v0.78.0: a censored frame ("_Cen" in the loaded name, or DP's name of a censored portrait) uses MouthOverlayCen
-                bool cen = suf.EndsWith("_cen") || CensorBridge.IsCensoredPortrait(rec);
+                // v0.99.14 (censor step 3): in the Mixed look the loaded name says it (DP names censored frames "..._Cen-N");
+                // a Lower borrowed from the regular set (sidecar CenLowerFrom) keeps its regular name and mouth places.
+                bool cen = suf.EndsWith("_cen") || (CensorBridge.On && CensorBridge.IsCensoredPortrait(rec));
                 if (suf.EndsWith("_cen")) suf = suf.Substring(0, suf.Length - 4);
                 string part = suf.Contains("_low") ? "Lower" : "Upper";
                 suf = suf.Replace("_low", "");

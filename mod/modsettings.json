@@ -16,63 +16,63 @@
                     ],
                     "Value": 0,
                     "Name": "Mode",
-                    "Description": "Cinematic = zoom, hide NPC sprite, see-through window. Off = vanilla."
+                    "Description": "Cinematic = zoom, hide NPC sprite, see-through\rwindow. Off = vanilla."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "HideHUD",
-                    "Description": "Hide the HUD (crosshair, compass, vitals) while talking."
+                    "Description": "Hide the HUD (crosshair, compass, vitals) while\rtalking."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ServicesInDialogue",
-                    "Description": "Tavern, guild, shop and bank NPCs open the conversation directly; their services (room, food, training, trade...) are a sentence path of the dialogue list (\"Could you... repair my gear?\")."
+                    "Description": "Tavern, guild, shop and bank NPCs open the\rconversation directly; their services (room,\rfood, training, trade...) are a sentence path of\rthe dialogue list (\"Could you... repair my\rgear?\")."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": false,
                     "Name": "AbsorbNpcMenus",
-                    "Description": "Menus other mods open when you click an NPC (followers, custom NPCs: lists, button menus, yes/no boxes) open the conversation instead; their choices appear as rows in it."
+                    "Description": "Menus other mods open when you click an NPC\r(followers, custom NPCs: lists, button menus,\ryes/no boxes) open the conversation instead;\rtheir choices appear as rows in it."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "AlwaysTalk",
-                    "Description": "NPCs who refuse to talk still open the conversation and brush you off in the subtitles. Needs StreamingAssets/Mods/0Harmony.dll. Restart after changing."
+                    "Description": "NPCs who refuse to talk still open the\rconversation and brush you off in the subtitles.\rNeeds StreamingAssets/Mods/0Harmony.dll. Restart\rafter changing."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "CustomLines",
-                    "Description": "All custom greetings and refusals (GreetingLines.txt, RefusalLines.txt): lines that fit the NPC's mood, guild or faction, social standing, race and gender, the player, indoors or outdoors, and Lower portraits. Off = the game's own lines."
+                    "Description": "All custom greetings and refusals\r(GreetingLines.txt, RefusalLines.txt): lines\rthat fit the NPC's mood, guild or faction,\rsocial standing, race and gender, the player,\rindoors or outdoors, and Lower portraits. Off =\rthe game's own lines."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "QuestsInConversation",
-                    "Description": "Quest offers (and their replies) play out inside the conversation: offer as subtitles, Accept / Decline on the left, travel notes on the right."
+                    "Description": "Quest offers (and their replies) play out inside\rthe conversation: offer as subtitles, Accept /\rDecline on the left, travel notes on the right."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": false,
                     "Name": "TesterLog",
-                    "Description": "Tester log: writes the mod list, settings and a short report of every conversation to Player.log (lines start with [ConversationMode]), so testers can send the log with their bug report."
+                    "Description": "Tester log: writes the mod list, settings and a\rshort report of every conversation to Player.log\r(lines start with [ConversationMode]), so\rtesters can send the log with their bug report."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "OwnLogFile",
-                    "Description": "Own log file: while on, Conversation Mode's log lines go to CM-log.txt (next to Player.log) instead of Player.log; warnings and errors stay in both. Can be turned on and off while playing. The last session is kept as CM-log-prev.txt."
+                    "Description": "Own log file: while on, Conversation Mode's log\rlines go to CM-log.txt (next to Player.log)\rinstead of Player.log; warnings and errors stay\rin both. Can be turned on and off while playing.\rThe last session is kept as CM-log-prev.txt."
                 }
             ]
         },
@@ -96,7 +96,7 @@
                     "Max": 1.0,
                     "Value": 0.6,
                     "Name": "ZoomFactor",
-                    "Description": "Field of view while talking, as a fraction of your normal FOV. Lower = closer."
+                    "Description": "Field of view while talking, as a fraction of\ryour normal FOV. Lower = closer."
                 },
                 {
                     "$version": "v1",
@@ -114,28 +114,28 @@
                     "Max": 1.0,
                     "Value": 0.4,
                     "Name": "NoPortraitZoom",
-                    "Description": "Zoom for NPCs shown without a portrait (No Street / No Exterior Portraits, or portraits off): field of view as a fraction of your normal FOV. 1 = no zoom, lower = closer."
+                    "Description": "Zoom for NPCs shown without a portrait (No\rStreet / No Exterior Portraits, or portraits\roff): field of view as a fraction of your normal\rFOV. 1 = no zoom, lower = closer."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PortraitFocus",
-                    "Description": "Zoom to the portrait spot set in the Weeberfall Editor (PortraitFocus in NPC Flat Replacer JSON). NPCs without one use the normal zoom."
+                    "Description": "Zoom to the portrait spot set in the Weeberfall\rEditor (PortraitFocus in NPC Flat Replacer\rJSON). NPCs without one use the normal zoom."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SkewPortraits",
-                    "Description": "On: Skew portrait spots keep your own eye height (the room is seen from where you stand, the view only turns to face the NPC); the portrait itself is never stretched. Off: they are shown Level (the view moves to the portrait's height)."
+                    "Description": "On: Skew portrait spots keep your own eye height\r(the room is seen from where you stand, the view\ronly turns to face the NPC); the portrait itself\ris never stretched. Off: they are shown Level\r(the view moves to the portrait's height)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "UpperLevelOnly",
-                    "Description": "On: Upper portraits are always shown Level (the view moves to the portrait's height and looks straight at it), whatever angle, skew or viewpoint the spot asks for, so they are never warped. Lower portraits are unchanged. Off: Upper portraits use the angle set in the editor."
+                    "Description": "On: Upper portraits are always shown Level (the\rview moves to the portrait's height and looks\rstraight at it), whatever angle, skew or\rviewpoint the spot asks for, so they are never\rwarped. Lower portraits are unchanged. Off:\rUpper portraits use the angle set in the editor."
                 }
             ]
         },
@@ -157,7 +157,7 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ClickLower",
-                    "Description": "For NPCs with portrait spots (Weeberfall Editor): clicking inside the Lower portrait square on their sprite opens the Lower portrait, clicking anywhere else the Upper one (needs Dynamic Portraits 1.2.0 or newer, which does the detection). Off = Dynamic Portraits decides by how far you look down."
+                    "Description": "For NPCs with portrait spots (Weeberfall\rEditor): clicking inside the Lower portrait\rsquare on their sprite opens the Lower portrait,\rclicking anywhere else the Upper one (needs\rDynamic Portraits 1.2.0 or newer, which does the\rdetection). Off = Dynamic Portraits decides by\rhow far you look down."
                 },
                 {
                     "$version": "v1",
@@ -166,7 +166,7 @@
                     "Max": 50.0,
                     "Value": 12.0,
                     "Name": "MaxHideDistance",
-                    "Description": "Never hide an NPC farther away than this (metres)."
+                    "Description": "Never hide an NPC farther away than this\r(metres)."
                 }
             ]
         },
@@ -181,42 +181,42 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "CategoriesLeft",
-                    "Description": "On: Social (talk topics and social acts) and Ask are a menu in the left list. Ask is a sentence worded by your tone (Can I ask you about... the directions to... a pawn shop named...) and keeps that tone until the question is asked; < Back to return. Off: categories as tabs on the right."
+                    "Description": "On: Social (talk topics and social acts) and Ask\rare a menu in the left list. Ask is a sentence\rworded by your tone (Can I ask you about... the\rdirections to... a pawn shop named...) and keeps\rthat tone until the question is asked; < Back to\rreturn. Off: categories as tabs on the right."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ShortTopics",
-                    "Description": "Topics are listed by short names (\"Any news?\", \"The Mages Guild\", a person's name); the full question in your chosen tone is spoken when you ask. Off: every row is the full question."
+                    "Description": "Topics are listed by short names (\"Any news?\",\r\"The Mages Guild\", a person's name); the full\rquestion in your chosen tone is spoken when you\rask. Off: every row is the full question."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SmartTopicList",
-                    "Description": "Tidies the topic list: the many guild, temple and order topics sit behind one \"What do you know about...?\" row, new topics come first marked with +, and topics already asked sink to the bottom. Off: the list in the game's own order."
+                    "Description": "Tidies the topic list: the many guild, temple\rand order topics sit behind one \"What do you\rknow about...?\" row, new topics come first\rmarked with +, and topics already asked sink to\rthe bottom. Off: the list in the game's own\rorder."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "TopicRelevance",
-                    "Description": "Topics are ordered by what this person would know about: a priest lists their own temple and its kin first, a guild member their guild. Topics they turned out to know nothing about disappear once asked."
+                    "Description": "Topics are ordered by what this person would\rknow about: a priest lists their own temple and\rits kin first, a guild member their guild.\rTopics they turned out to know nothing about\rdisappear once asked."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "OneClickAsk",
-                    "Description": "Ask about a topic with one click (Oblivion style). Off = double click, as in vanilla."
+                    "Description": "Ask about a topic with one click (Oblivion\rstyle). Off = double click, as in vanilla."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "TalkingHidesUI",
-                    "Description": "When the NPC says a new line, hide everything but the portrait and subtitle until it is done (or you click / press a key)."
+                    "Description": "When the NPC says a new line, hide everything\rbut the portrait and subtitle until it is done\r(or you click / press a key)."
                 },
                 {
                     "$version": "v1",
@@ -229,14 +229,14 @@
                     ],
                     "Value": 1,
                     "Name": "TalkingTime",
-                    "Description": "How long each NPC line stays (UI hidden) before the menu returns. Short/Medium/Long scale with the length of the line; Until clicked waits for a click or key. Longer while a DynamicPortraits reaction or voice line plays."
+                    "Description": "How long each NPC line stays (UI hidden) before\rthe menu returns. Short/Medium/Long scale with\rthe length of the line; Until clicked waits for\ra click or key. Longer while a DynamicPortraits\rreaction or voice line plays."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PortraitLighting",
-                    "Description": "Tint the portrait with the light where the NPC stands (torches, daylight, darkness)."
+                    "Description": "Tint the portrait with the light where the NPC\rstands (torches, daylight, darkness)."
                 },
                 {
                     "$version": "v1",
@@ -261,7 +261,7 @@
                     "Max": 1.0,
                     "Value": 0.6,
                     "Name": "Opacity",
-                    "Description": "Opacity of the window boxes (Redesign) or window art (Classic)."
+                    "Description": "Opacity of the window boxes (Redesign) or window\rart (Classic)."
                 },
                 {
                     "$version": "v1",
@@ -277,42 +277,42 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "HideShadowedLayer",
-                    "Description": "Advanced Dialogue leaves a hidden vanilla window underneath its own; hide it so it does not show through."
+                    "Description": "Advanced Dialogue leaves a hidden vanilla window\runderneath its own; hide it so it does not show\rthrough."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ShowPortrait",
-                    "Description": "Show the NPC's portrait in the middle of the screen. Made for Weeberfall's full-body portraits; turn off for vanilla Daggerfall portraits. When off, the NPC's sprite stays visible instead."
+                    "Description": "Show the NPC's portrait in the middle of the\rscreen. Made for Weeberfall's full-body\rportraits; turn off for vanilla Daggerfall\rportraits. When off, the NPC's sprite stays\rvisible instead."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "HideSmallPortraits",
-                    "Description": "Portraits smaller than 256x256 (vanilla faces, e.g. from mods not made for full-body portraits) are not shown; you talk to the NPC's sprite with the close zoom instead."
+                    "Description": "Portraits smaller than 256x256 (vanilla faces,\re.g. from mods not made for full-body portraits)\rare not shown; you talk to the NPC's sprite with\rthe close zoom instead."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": false,
                     "Name": "NoStreetPortraits",
-                    "Description": "No portrait for commoners walking around towns (street NPCs); their sprite stays visible while you talk."
+                    "Description": "No portrait for commoners walking around towns\r(street NPCs); their sprite stays visible while\ryou talk."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "NoExteriorPortraits",
-                    "Description": "No portrait for any NPC you talk to outdoors (walking or standing); their sprite stays visible while you talk. Useful while flat replacers only cover interiors."
+                    "Description": "No portrait for any NPC you talk to outdoors\r(walking or standing); their sprite stays\rvisible while you talk. Useful while flat\rreplacers only cover interiors."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ShowDisposition",
-                    "Description": "Show the NPC's disposition toward you (the value behind the happy / neutral / angry portraits) under their name."
+                    "Description": "Show the NPC's disposition toward you (the value\rbehind the happy / neutral / angry portraits)\runder their name."
                 },
                 {
                     "$version": "v1",
@@ -324,21 +324,21 @@
                     ],
                     "Value": 2,
                     "Name": "DispositionDisplay",
-                    "Description": "How the disposition (vanilla + this NPC's opinion of you) is shown: +34, Warm, or Warm (+34). With Immersive mode on, a weak social read (Personality and Intelligence) shows only a rough word."
+                    "Description": "How the disposition (vanilla + this NPC's\ropinion of you) is shown: +34, Warm, or Warm\r(+34). With Immersive mode on, a weak social\rread (Personality and Intelligence) shows only a\rrough word."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PortraitInWorld",
-                    "Description": "Draw the portrait in the 3D world with the NPC sprite's own material, so the game's lights, shadows and effects light it exactly like the sprite. Off = drawn on top of the screen with an estimated tint."
+                    "Description": "Draw the portrait in the 3D world with the NPC\rsprite's own material, so the game's lights,\rshadows and effects light it exactly like the\rsprite. Off = drawn on top of the screen with an\restimated tint."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PortraitShadows",
-                    "Description": "In-world portraits receive the shadows the world casts on the NPC (walls, furniture). Turn off if a conversation runs slowly."
+                    "Description": "In-world portraits receive the shadows the world\rcasts on the NPC (walls, furniture). Turn off if\ra conversation runs slowly."
                 },
                 {
                     "$version": "v1",
@@ -347,42 +347,42 @@
                     "Max": 3.0,
                     "Value": 1.0,
                     "Name": "PortraitBrightnessCap",
-                    "Description": "Strongest light an in-world portrait may receive (1 = the picture at full brightness). Brighter spots are toned down evenly so strong or coloured lights (lighting mods) can't blow the portrait out. 3 = no cap."
+                    "Description": "Strongest light an in-world portrait may receive\r(1 = the picture at full brightness). Brighter\rspots are toned down evenly so strong or\rcoloured lights (lighting mods) can't blow the\rportrait out. 3 = no cap."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PopupsInConversation",
-                    "Description": "Simple pop-up messages that open during a conversation (Advanced Dialogue's \"You bought ... an ale\", \"not enough gold\") are shown as a line in the conversation instead of a box."
+                    "Description": "Simple pop-up messages that open during a\rconversation (Advanced Dialogue's \"You bought\r... an ale\", \"not enough gold\") are shown as a\rline in the conversation instead of a box."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "MetaFeed",
-                    "Description": "What happens to you during a conversation (gold paid or won back, slaps and punches with their damage, dodges, spells) is listed on the right side of the conversation, so nothing goes unseen until you leave."
+                    "Description": "What happens to you during a conversation (gold\rpaid or won back, slaps and punches with their\rdamage, dodges, spells) is listed on the right\rside of the conversation, so nothing goes unseen\runtil you leave."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Prewarm",
-                    "Description": "After entering or leaving a building or loading a game, prepare the portrait camera, shaders and NPC data in the background, so the first conversation opens without a hitch."
+                    "Description": "After entering or leaving a building or loading\ra game, prepare the portrait camera, shaders and\rNPC data in the background, so the first\rconversation opens without a hitch."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SpriteFade",
-                    "Description": "The NPC's sprite fades out during the last part of the zoom. Off = it disappears when the zoom ends."
+                    "Description": "The NPC's sprite fades out during the last part\rof the zoom. Off = it disappears when the zoom\rends."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PortraitFade",
-                    "Description": "The portrait fades in over the zoom. Off = it appears when the zoom ends. Sliding portraits never fade."
+                    "Description": "The portrait fades in over the zoom. Off = it\rappears when the zoom ends. Sliding portraits\rnever fade."
                 },
                 {
                     "$version": "v1",
@@ -391,7 +391,7 @@
                     "Max": 1.0,
                     "Value": 1.0,
                     "Name": "SpriteFadeStart",
-                    "Description": "When the sprite starts fading out, as a fraction of the zoom (0 = at the start, 1 = at the end)."
+                    "Description": "When the sprite starts fading out, as a fraction\rof the zoom (0 = at the start, 1 = at the end)."
                 },
                 {
                     "$version": "v1",
@@ -400,7 +400,7 @@
                     "Max": 1.0,
                     "Value": 0.5,
                     "Name": "PortraitFadeStart",
-                    "Description": "When the portrait starts fading in, as a fraction of the zoom (0 = at the start, 1 = at the end)."
+                    "Description": "When the portrait starts fading in, as a\rfraction of the zoom (0 = at the start, 1 = at\rthe end)."
                 },
                 {
                     "$version": "v1",
@@ -412,14 +412,14 @@
                     ],
                     "Value": 0,
                     "Name": "SlidePortrait",
-                    "Description": "Portrait slides up into view while zooming in and back down on exit. Per NPC = only NPCs whose portrait spot has Slide in ticked in the Weeberfall Editor; the others fade in at the end of the zoom."
+                    "Description": "Portrait slides up into view while zooming in\rand back down on exit. Per NPC = only NPCs whose\rportrait spot has Slide in ticked in the\rWeeberfall Editor; the others fade in at the end\rof the zoom."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PortraitEdgeScan",
-                    "Description": "Check whether the portrait's left and right edges are see-through. Portraits with solid edges (a painted background) use the fit below instead of a hard-edged square."
+                    "Description": "Check whether the portrait's left and right\redges are see-through. Portraits with solid\redges (a painted background) use the fit below\rinstead of a hard-edged square."
                 },
                 {
                     "$version": "v1",
@@ -431,14 +431,14 @@
                     ],
                     "Value": 2,
                     "Name": "SolidEdgeFit",
-                    "Description": "Portraits with solid edges: keep the square, stretch it to the screen width, or zoom it until it fills the screen width (the overflow is cut, mostly from the bottom)."
+                    "Description": "Portraits with solid edges: keep the square,\rstretch it to the screen width, or zoom it until\rit fills the screen width (the overflow is cut,\rmostly from the bottom)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ServiceIcons",
-                    "Description": "Services (trade, repair, training, rooms...) show as a row of icon buttons on stone squares. Off: text rows."
+                    "Description": "Services (trade, repair, training, rooms...)\rshow as a row of icon buttons on stone squares.\rOff: text rows."
                 },
                 {
                     "$version": "v1",
@@ -447,7 +447,7 @@
                     "Max": 8.0,
                     "Value": 4.0,
                     "Name": "LookZoomMax",
-                    "Description": "How far the mouse wheel can zoom into the portrait (1 = no zoom)."
+                    "Description": "How far the mouse wheel can zoom into the\rportrait (1 = no zoom)."
                 },
                 {
                     "$version": "v1",
@@ -456,7 +456,7 @@
                     "Max": 6.0,
                     "Value": 2.0,
                     "Name": "FlickSpeed",
-                    "Description": "How fast a flick must be to switch Upper/Lower, in screen heights per second. Slow drags only pan."
+                    "Description": "How fast a flick must be to switch Upper/Lower,\rin screen heights per second. Slow drags only\rpan."
                 },
                 {
                     "$version": "v1",
@@ -465,21 +465,21 @@
                     "Max": 0.5,
                     "Value": 0.12,
                     "Name": "FlickDistance",
-                    "Description": "How far a flick must travel to switch Upper/Lower, as a share of the screen height."
+                    "Description": "How far a flick must travel to switch\rUpper/Lower, as a share of the screen height."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "InteractionButtons",
-                    "Description": "Talk / View / Interact icons at the top, right of the tone. View hides the menus so you can look at the portrait (wheel zoom, drag, flick); subtitles and notices stay. Talk brings the menus back. Interact shows once physical acts exist."
+                    "Description": "Talk / View / Interact icons at the top, right\rof the tone. View hides the menus so you can\rlook at the portrait (wheel zoom, drag, flick);\rsubtitles and notices stay. Talk brings the\rmenus back. Interact shows once physical acts\rexist."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": false,
                     "Name": "BoxBackgrounds",
-                    "Description": "Dark see-through backgrounds behind the menu rows, the NPC's line, tone, info, notices and name; solid against the screen edge, soft fade elsewhere."
+                    "Description": "Dark see-through backgrounds behind the menu\rrows, the NPC's line, tone, info, notices and\rname; solid against the screen edge, soft fade\relsewhere."
                 },
                 {
                     "$version": "v1",
@@ -495,7 +495,7 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "DispositionFeedback",
-                    "Description": "When the NPC's disposition changes, the disposition readout glows red or green and shakes (left-right when it drops, up-down when it rises)."
+                    "Description": "When the NPC's disposition changes, the\rdisposition readout glows red or green and\rshakes (left-right when it drops, up-down when\rit rises)."
                 }
             ]
         },
@@ -517,7 +517,7 @@
                     ],
                     "Value": 0,
                     "Name": "Font",
-                    "Description": "Font of the conversation text. These are DFU's font slots, so a font mod you have installed shows up in the slot it replaces. Game default = whatever the talk window uses."
+                    "Description": "Font of the conversation text. These are DFU's\rfont slots, so a font mod you have installed\rshows up in the slot it replaces. Game default =\rwhatever the talk window uses."
                 },
                 {
                     "$version": "v1",
@@ -526,14 +526,21 @@
                     "Max": 1.6,
                     "Value": 1.0,
                     "Name": "FontSize",
-                    "Description": "Size of the conversation text (1 = normal). Topic lines get wider rows instead of being cut."
+                    "Description": "Size of the conversation text (1 = normal).\rTopic lines get wider rows instead of being cut."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "TypedSpeech",
-                    "Description": "NPC lines appear as if spoken: words come in breath groups with pauses at commas and sentence ends. Every NPC has its own pace and rhythm (always the same for that NPC). Click to show the rest of the line at once."
+                    "Description": "NPC lines appear as if spoken: words come in\rbreath groups with pauses at commas and sentence\rends. Every NPC has its own pace and rhythm\r(always the same for that NPC). Click to show\rthe rest of the line at once."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "OneSentencePerMessage",
+                    "Description": "Every NPC line (vanilla answers, this mod's\rlines, quest and other mods' text in the talk)\ris shown one sentence at a time. A click shows\rthe next sentence. History keeps the whole line\ras one entry."
                 },
                 {
                     "$version": "v1",
@@ -542,14 +549,14 @@
                     "Max": 2.5,
                     "Value": 1.0,
                     "Name": "TypingSpeed",
-                    "Description": "Overall speed of typed speech (1 = normal). Each NPC still keeps their own pace relative to others."
+                    "Description": "Overall speed of typed speech (1 = normal). Each\rNPC still keeps their own pace relative to\rothers."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "LipSync",
-                    "Description": "While a line types out, the portrait's mouth moves with the words (mouth shapes placed per portrait in the Weeberfall Editor). Needs Typed speech."
+                    "Description": "While a line types out, the portrait's mouth\rmoves with the words (mouth shapes placed per\rportrait in the Weeberfall Editor). Needs Typed\rspeech."
                 },
                 {
                     "$version": "v1",
@@ -561,14 +568,14 @@
                     ],
                     "Value": 2,
                     "Name": "Voice",
-                    "Description": "NPC voice while a line types out. Generic = a soft click on the letters, pitched per NPC. Race specific = short voice barks by the NPC's race and gender (falls back to Generic where a race has none yet). Needs Typed speech."
+                    "Description": "NPC voice while a line types out. Generic = a\rsoft click on the letters, pitched per NPC. Race\rspecific = short voice barks by the NPC's race\rand gender (falls back to Generic where a race\rhas none yet). Needs Typed speech."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": false,
                     "Name": "NyaVoices",
-                    "Description": "Race specific voices: use the playful \"Nya\" Khajiit barks instead of the normal ones. While a race only has Nya barks, they are used either way."
+                    "Description": "Race specific voices: use the playful \"Nya\"\rKhajiit barks instead of the normal ones. While\ra race only has Nya barks, they are used either\rway."
                 },
                 {
                     "$version": "v1",
@@ -577,14 +584,25 @@
                     "Max": 1.0,
                     "Value": 0.6,
                     "Name": "VoiceVolume",
-                    "Description": "Volume of the voice clicks (times the game's sound volume)."
+                    "Description": "Volume of the voice clicks (times the game's\rsound volume)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey",
+                    "Options": [
+                        "SD (90s)",
+                        "HD"
+                    ],
+                    "Value": 0,
+                    "Name": "SoundStyle",
+                    "Description": "Sound quality of the mod's own sounds (slap,\rpunch, voice clicks and race voices). SD =\rlow-quality copies that match Daggerfall's\roriginal sounds, for an authentic playthrough.\rHD = the original high-quality files, for\rplayers with sound overhauls."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SubtitleStyles",
-                    "Description": "NPC subtitles follow how the line is said: shouted, raised, shaky, quiet or whispered (from the moment and the kind of line). The settings below switch single parts off."
+                    "Description": "NPC subtitles follow how the line is said:\rshouted, raised, shaky, quiet or whispered (from\rthe moment and the kind of line). The settings\rbelow switch single parts off."
                 },
                 {
                     "$version": "v1",
@@ -598,7 +616,7 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SubtitleSize",
-                    "Description": "Loud lines are bigger, quiet and whispered lines smaller."
+                    "Description": "Loud lines are bigger, quiet and whispered lines\rsmaller."
                 },
                 {
                     "$version": "v1",
@@ -619,14 +637,14 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SubtitleVoice",
-                    "Description": "Typing speed and voice volume follow the style (shouts fast and loud, whispers slow and soft, scared lines hesitate)."
+                    "Description": "Typing speed and voice volume follow the style\r(shouts fast and loud, whispers slow and soft,\rscared lines hesitate)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SubtitleWhisperLean",
-                    "Description": "A whispering NPC's upper portrait leans in closer."
+                    "Description": "A whispering NPC's upper portrait leans in\rcloser."
                 }
             ]
         },
@@ -641,7 +659,21 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "DialogueMood",
-                    "Description": "Portrait mood follows the dialogue (needs Dynamic Portraits 1.3.0+): quest accept/decline and refusals react."
+                    "Description": "Portrait mood follows the dialogue (needs\rDynamic Portraits 1.3.0+): quest accept/decline\rand refusals react."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "FaceSystem",
+                    "Description": "One face engine decides the portrait face from\rwhat the NPC feels (Conversation Mode owns the\rface; Dynamic Portraits 1.10.0+ for the full\reffect). Off = the old fixed reactions."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "LowerPose",
+                    "Description": "The lower portrait is a pose, not a mood:\rnormal, showing (only when the NPC agreed to the\rlook) or covering up (only with a reason: they\rnoticed or caught you staring, refused a peek,\rthink you a creep, or you got violent). Smiles\rand frowns on the face no longer change it.\rNeeds Dynamic Portraits 1.11.0. Off = the lower\rportrait follows the mood as before."
                 }
             ]
         },
@@ -656,147 +688,161 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ImmersiveMode",
-                    "Description": "Master switch for the immersive social features below. What the game remembers (names, patience) is saved with your game."
+                    "Description": "Master switch for the immersive social features\rbelow. What the game remembers (names, patience)\ris saved with your game."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SharedDisposition",
-                    "Description": "Each NPC's opinion of you (from tone rolls, staring, hits, prying...) is added to the game's own disposition, so greetings, refusals and other talk mods see it too. Off: the opinion only affects this mod."
+                    "Description": "Each NPC's opinion of you (from tone rolls,\rstaring, hits, prying...) is added to the game's\rown disposition, so greetings, refusals and\rother talk mods see it too. Off: the opinion\ronly affects this mod."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "OpinionShake",
-                    "Description": "The NPC's portrait gives a quick sideways shake whenever they think less of you."
+                    "Description": "The NPC's portrait gives a quick sideways shake\rwhenever they think less of you."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "DodgePulse",
-                    "Description": "Dodging a slap or punch kicks the view out and back in."
+                    "Description": "Dodging a slap or punch kicks the view out and\rback in."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "HideNames",
-                    "Description": "NPC names stay hidden (shown as Stranger) until the NPC tells you its name in an answer, e.g. Advanced Dialogue's Who are you?."
+                    "Description": "NPC names stay hidden (shown as Stranger) until\rthe NPC tells you its name in an answer, e.g.\rAdvanced Dialogue's Who are you?."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "EyesUpHere",
-                    "Description": "Looking at the Lower portrait can get you caught (Stealth, Agility, Luck vs the NPC; disposition and Personality decide if they tolerate it). Busted: the view moves up. Needs Dynamic Portraits 1.4.0."
+                    "Description": "Looking at the Lower portrait can get you caught\r(Stealth, Agility, Luck vs the NPC; disposition\rand Personality decide if they tolerate it).\rBusted: the view moves up. Needs Dynamic\rPortraits 1.4.0."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Retaliation",
-                    "Description": "Eyes up here consequences. Every bust rolls the NPC's anger: disposition, its faction/temple/guild profile (RetaliationTable.txt), its own temperament, witnesses, tavern at night, how often you were busted today, vs your Personality, Etiquette/Streetwise, guild rank and level. Angry NPCs slap, punch, charge a fee, call a fine, curse or cast at you (by ruthlessness). Never lethal; quest NPCs and children never act."
+                    "Description": "Eyes up here consequences. Every bust rolls the\rNPC's anger: disposition, its\rfaction/temple/guild profile\r(RetaliationTable.txt), its own temperament,\rwitnesses, tavern at night, how often you were\rbusted today, vs your Personality,\rEtiquette/Streetwise, guild rank and level.\rAngry NPCs slap, punch, charge a fee, call a\rfine, curse or cast at you (by ruthlessness).\rNever lethal; quest NPCs and children never act."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Dismiss",
-                    "Description": "At the profile's dismiss bust (usually the third in a day) the NPC ends the conversation and refuses to talk to you until tomorrow. Some (guards, nobles, temples) also throw you out of the building."
+                    "Description": "At the profile's dismiss bust (usually the third\rin a day) the NPC ends the conversation and\rrefuses to talk to you until tomorrow. Some\r(guards, nobles, temples) also throw you out of\rthe building."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SilentTreatment",
-                    "Description": "Instead of acting, an angry NPC may stop answering you: every reply is '...' until the conversation ends. Mild NPCs (commoners, scholars) do it more often."
+                    "Description": "Instead of acting, an angry NPC may stop\ranswering you: every reply is '...' until the\rconversation ends. Mild NPCs (commoners,\rscholars) do it more often."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "DemandChoice",
-                    "Description": "When an NPC demands gold or fines you, you choose: pay, haggle, call it out or refuse. Refusing or ignoring it has consequences that depend on who the NPC is (guards, a slap, being thrown out, a spell, a grudge)."
+                    "Description": "When an NPC demands gold or fines you, you\rchoose: pay, haggle, call it out or refuse.\rRefusing or ignoring it has consequences that\rdepend on who the NPC is (guards, a slap, being\rthrown out, a spell, a grudge)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Recognition",
-                    "Description": "NPCs you have met before may greet you as someone they know, by how often and how recently you met and who they are. They never use your name."
+                    "Description": "NPCs you have met before may greet you as\rsomeone they know, by how often and how recently\ryou met and who they are. They never use your\rname."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "DayMood",
-                    "Description": "NPCs have good and bad days, and the time of day matters (tired late, busy at midday, chattier in the evening). It can colour what they say and how open they are to second chances. Hidden: it never changes the disposition you see."
+                    "Description": "NPCs have good and bad days, and the time of day\rmatters (tired late, busy at midday, chattier in\rthe evening). It can colour what they say and\rhow open they are to second chances. Hidden: it\rnever changes the disposition you see."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "Holidays",
+                    "Description": "Holidays and festivals: NPCs mention the day's\roccasion (and its eve and the day after) in\rtheir own way, by who they are: some love it,\rsome scorn it, some keep their own people's\rfestivals far from home. Ask about the occasion,\ror wish them well on the day (Say)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "CreatureVoices",
-                    "Description": "Creature NPCs (giants, ghosts, goblins, spriggans, flame atronachs, daedra seductresses) get their own voice colour: deeper, echoing, doubled or phased. Only Conversation Mode's own voice sounds change."
+                    "Description": "Creature NPCs (giants, ghosts, goblins,\rspriggans, flame atronachs, daedra seductresses)\rget their own voice colour: deeper, echoing,\rdoubled or phased. Only Conversation Mode's own\rvoice sounds change."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PeekRequest",
-                    "Description": "Adult NPCs with a Lower portrait can be asked for a peek (Services: \"Do you think you could...\"). Their answer depends on who they are, how they feel about you, your Personality, your tone, who is watching and money. A yes is a short interaction: look until they have had enough."
+                    "Description": "Adult NPCs with a Lower portrait can be asked\rfor a peek (Services: \"Do you think you\rcould...\"). Their answer depends on who they\rare, how they feel about you, your Personality,\ryour tone, who is watching and money. A yes is a\rshort interaction: look until they have had\renough."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "TrainingInTalk",
-                    "Description": "Guild and temple training runs in the conversation: you name the skill in your sentence (its current value shows beside it), the trainer quotes a price that tone, disposition, reputation, rank and prejudice move, then the screen fades out for the session and back in. Off = the game's own training boxes, answered in the talk."
+                    "Description": "Guild and temple training runs in the\rconversation: you name the skill in your\rsentence (its current value shows beside it),\rthe trainer quotes a price that tone,\rdisposition, reputation, rank and prejudice\rmove, then the screen fades out for the session\rand back in. Off = the game's own training\rboxes, answered in the talk."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "CureInTalk",
+                    "Description": "Temple healers cure disease in the conversation:\rthey check what ails you first (and say when it\ris poison or a curse no temple can lift), quote\ra price that tone, disposition, membership and\rprejudice move, and cure you on the spot. Temple\rmembers' free healing and attribute restoration\ralso happen in the talk. Off = the game's own\rboxes."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "KhajiitSpeech",
-                    "Description": "A Khajiit player speaks of itself as \"this one\" in dialogue choices, like Khajiit NPCs do (\"this one is sorry\", \"may this one ask about...\")."
+                    "Description": "A Khajiit player speaks of itself as \"this one\"\rin dialogue choices, like Khajiit NPCs do (\"this\rone is sorry\", \"may this one ask about...\")."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "TownGossip",
-                    "Description": "Towns remember what you did there (fights, fines, bribes, being thrown out) for a while; the talk fades over days. Groundwork for later features, nothing visible yet."
+                    "Description": "Towns remember what you did there (fights,\rfines, bribes, being thrown out) for a while;\rthe talk fades over days. Groundwork for later\rfeatures, nothing visible yet."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "EventStream",
-                    "Description": "The game keeps a short record of notable acts (punches, fines, bribes, peeking, threats, crowding) per NPC and town, fading after weeks. Groundwork for later features, nothing visible yet."
+                    "Description": "The game keeps a short record of notable acts\r(punches, fines, bribes, peeking, threats,\rcrowding) per NPC and town, fading after weeks.\rGroundwork for later features, nothing visible\ryet."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PlayerTags",
-                    "Description": "NPCs slowly hear what you are known for (brawling, bullying, bribing, peeking, crowding, generosity...) through their factions and region, and it shifts how they feel about you a little. Hidden: never shown on screen."
+                    "Description": "NPCs slowly hear what you are known for\r(brawling, bullying, bribing, peeking, crowding,\rgenerosity...) through their factions and\rregion, and it shifts how they feel about you a\rlittle. Hidden: never shown on screen."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "AskAboutThem",
-                    "Description": "Extra Talk rows: who are you, what do you do here, which guild, what are you, what do you think of my race. Each NPC always gives the same answers; touchy questions need good disposition."
+                    "Description": "Extra Talk rows: who are you, what do you do\rhere, which guild, what are you, what do you\rthink of my race. Each NPC always gives the same\ranswers; touchy questions need good disposition."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ShowKnownInfo",
-                    "Description": "Show what you have learned about the NPC (race, work, guild, opinion) under their name. Remembered per NPC with your save game."
+                    "Description": "Show what you have learned about the NPC (race,\rwork, guild, opinion) under their name.\rRemembered per NPC with your save game."
                 },
                 {
                     "$version": "v1",
@@ -808,7 +854,7 @@
                     ],
                     "Value": 0,
                     "Name": "HitStyle",
-                    "Description": "Auto: each NPC's profile decides (fighters, knights, guards, orcs, underworld punch; most others slap; temples never hit)."
+                    "Description": "Auto: each NPC's profile decides (fighters,\rknights, guards, orcs, underworld punch; most\rothers slap; temples never hit)."
                 },
                 {
                     "$version": "v1",
@@ -820,133 +866,193 @@
                     ],
                     "Value": 1,
                     "Name": "SkillFeedback",
-                    "Description": "Shows how your Polite (Etiquette) or Blunt (Streetwise) tone roll went, next to the tone buttons for a few seconds. Immersive: a narrator line (\"Your manners win them over.\"). Skill name: \"Etiquette: Passed\"."
+                    "Description": "Shows how your Polite (Etiquette) or Blunt\r(Streetwise) tone roll went, next to the tone\rbuttons for a few seconds. Immersive: a narrator\rline (\"Your manners win them over.\"). Skill\rname: \"Etiquette: Passed\"."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "GlanceChecks",
-                    "Description": "At the start of a talk you may read things off the NPC (temple robes, guard uniform, guild, nobility, mood; something off about a thief), shown under the name. Obvious things are certain, others depend on your skills. Secret guilds are never named."
+                    "Description": "At the start of a talk you may read things off\rthe NPC (temple robes, guard uniform, guild,\rnobility, mood; something off about a thief),\rshown under the name. Obvious things are\rcertain, others depend on your skills. Secret\rguilds are never named."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "IntelligenceGate",
-                    "Description": "Below Intelligence 40 even obvious things are only sometimes noticed (75/50/25 percent, below 10 never)."
+                    "Description": "Below Intelligence 40 even obvious things are\ronly sometimes noticed (75/50/25 percent, below\r10 never)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "RaceAffinity",
-                    "Description": "Your race affects glances: you know your own kind (even Bretons, Nords and Imperials), old enmities keep a sharp eye on each other (Dunmer and Argonians, Orcs and Bretons, Bosmer and Khajiit...), and High Elves overlook races they look down on."
+                    "Description": "Your race affects glances: you know your own\rkind (even Bretons, Nords and Imperials), old\renmities keep a sharp eye on each other (Dunmer\rand Argonians, Orcs and Bretons, Bosmer and\rKhajiit...), and High Elves overlook races they\rlook down on."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "LewdLines",
-                    "Description": "Adults only. NPCs whose Lower portrait is tagged Exposed (dressed to reveal) can answer your staring with bawdy, teasing lines. Never used for children."
+                    "Description": "Adults only. NPCs whose Lower portrait is tagged\rExposed (dressed to reveal) can answer your\rstaring with bawdy, teasing lines. Never used\rfor children."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Archetypes",
-                    "Description": "Every NPC gets a personality (one of 12 archetypes: Ruler, Jester, Lover, Sage...) from its name, weighted by its faction, temple and race. It shapes how they talk, how quickly they notice and forgive, what they like in you, and how much they like you before you earn more. Lore NPCs have fixed ones."
+                    "Description": "Every NPC gets a personality (one of 12\rarchetypes: Ruler, Jester, Lover, Sage...) from\rits name, weighted by its faction, temple and\rrace. It shapes how they talk, how quickly they\rnotice and forgive, what they like in you, and\rhow much they like you before you earn more.\rLore NPCs have fixed ones."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "TasteRemarks",
-                    "Description": "Now and then an NPC remarks on what it likes or dislikes about you: your guilds, temple, wealth, strength, wits, standing with the law. Tastes it would be dangerous to voice only come out once it trusts you. Needs Archetypes."
+                    "Description": "Now and then an NPC remarks on what it likes or\rdislikes about you: your guilds, temple, wealth,\rstrength, wits, standing with the law. Tastes it\rwould be dangerous to voice only come out once\rit trusts you. Needs Archetypes."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "GuildSecrecy",
-                    "Description": "NPCs only react to guild memberships they know about. Fellow members always know; public guilds (Fighters, Mages, temples, knights) are known by rank and fame; Bards and the Red Lantern mostly by members and regulars; secret ones (Thieves Guild, Dark Brotherhood, necromancers) only if word got around."
+                    "Description": "NPCs only react to guild memberships they know\rabout. Fellow members always know; public guilds\r(Fighters, Mages, temples, knights) are known by\rrank and fame; Bards and the Red Lantern mostly\rby members and regulars; secret ones (Thieves\rGuild, Dark Brotherhood, necromancers) only if\rword got around."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "FactionFeelings",
-                    "Description": "Groups have feelings about other groups you belong to: Mara's faithful frown on the Red Lantern, priests of Arkay loathe necromancers, guards dislike known thieves, nobles warm to knights. NPCs who know you're in the Dark Brotherhood or a necromancer cult grow careful: they let more slide but don't like you more. Editable in FactionFeelings.txt."
+                    "Description": "Groups have feelings about other groups you\rbelong to: Mara's faithful frown on the Red\rLantern, priests of Arkay loathe necromancers,\rguards dislike known thieves, nobles warm to\rknights. NPCs who know you're in the Dark\rBrotherhood or a necromancer cult grow careful:\rthey let more slide but don't like you more.\rEditable in FactionFeelings.txt."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "GuildEnvy",
-                    "Description": "Fellow members of your guild, order or temple judge your rank against their own. Ambitious ones (rulers, heroes, outlaws) resent being outranked and treat an equal as a rival; generous ones are proud of you; seniors may take a liking to an eager junior or look down on you. A promotion moves their opinion the next time you meet."
+                    "Description": "Fellow members of your guild, order or temple\rjudge your rank against their own. Ambitious\rones (rulers, heroes, outlaws) resent being\routranked and treat an equal as a rival;\rgenerous ones are proud of you; seniors may take\ra liking to an eager junior or look down on you.\rA promotion moves their opinion the next time\ryou meet."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "SecondChances",
-                    "Description": "Second chances: when something goes wrong in a conversation (a question brushed off, a refusal, caught staring, a slap, a fee or fine to pay or refuse, the silent treatment, being sent away), a few answers appear right after: apologise with an excuse that fits you, offer gold, make a threat, or talk your way out, depending on your skills, standing and ties. How the NPC takes it depends on its personality, opinion of you and how bad it was."
+                    "Description": "Second chances: when something goes wrong in a\rconversation (a question brushed off, a refusal,\rcaught staring, a slap, a fee or fine to pay or\rrefuse, the silent treatment, being sent away),\ra few answers appear right after: apologise with\ran excuse that fits you, offer gold, make a\rthreat, or talk your way out, depending on your\rskills, standing and ties. How the NPC takes it\rdepends on its personality, opinion of you and\rhow bad it was."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "ThreatFists",
+                    "Description": "Second chances threats come as two answers: a\rphysical threat, after which your fists come up\r(lower them and the threat plays out; punch and\rthe NPC may give in, or turn on you if they had\ralready given in), and a plain threat without\rfists. Raising your fists right after a plain\rthreat turns it into a physical one. Off: one\rthreat answer per means, as before."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "QuickReplies",
+                    "Description": "Second chances answers appear in the middle of\rthe right panel for a few seconds and fade as\rthe moment passes. Picking one that opens a step\rgives a short fresh window. Letting them fade\rmeans the moment goes by (a dismissal ends with\rthe NPC leaving). A quick, fitting answer helps\ra little. Off: the answers sit in the left menu\rwith no time limit, as before."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 0.5,
+                    "Max": 3.0,
+                    "Value": 1.0,
+                    "Name": "QuickReplyTime",
+                    "Description": "How long timed answers stay (1 = normal, 1.5 or\r2 = more time to read)."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
+                    "Min": 0.5,
+                    "Max": 4.0,
+                    "Value": 1.2,
+                    "Name": "HandSize",
+                    "Description": "How big your hand is drawn in Interact mode\r(open hand, fist and punches). 1 = the size of\rthe game's own hands."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "MinigameBanter",
+                    "Description": "During a moment like the peek, the NPC's teasing\ror impatient lines offer quick timed replies on\rthe right. A reply that suits the moment and who\rthey are buys you more patience or more time; a\rpoor one wears their patience thin. Say nothing\rand nothing changes. Never with children."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "ServiceComments",
-                    "Description": "After a service window you opened from the conversation closes (trading, selling, repairs, spell or item making, banking...), the NPC remarks on how it went: you only looked, you spent a fortune, you sold them a pile of goods. How they say it depends on who they are and how they feel about you."
+                    "Description": "After a service window you opened from the\rconversation closes (trading, selling, repairs,\rspell or item making, banking...), the NPC\rremarks on how it went: you only looked, you\rspent a fortune, you sold them a pile of goods.\rHow they say it depends on who they are and how\rthey feel about you."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "InteractMode",
-                    "Description": "The hand button on the conversation's mode strip: raise your fists (the NPC reacts to that alone) and click the portrait to throw a punch. Who laughs it off, respects a good hit, hits back, calls the guards or throws you out depends on who they are. Never with children."
+                    "Description": "The hand button on the conversation's mode\rstrip: raise your fists (the NPC reacts to that\ralone) and click the portrait to throw a punch.\rWho laughs it off, respects a good hit, hits\rback, calls the guards or throws you out depends\ron who they are. Never with children."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "Touch",
+                    "Description": "Interact mode with the open hand: click the\rNPC's portrait for a quick touch, or hold the\rclick to squeeze. Who welcomes it, teases,\rflinches, slaps you, calls for a fine or the\rguards, or walks off depends on who they are and\rhow they feel about you. Never with children;\rquest NPCs never leave or punish you over it."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "DoubleDown",
+                    "Description": "Caught staring or touching? Instead of saying\rsorry you can answer with a bold compliment. It\rrarely works and depends mostly on your\rPersonality and a little Luck, who they are and\rhow they feel about you. When it works they are\rcharmed and forgive you; when it fails it goes\rworse than before. Never with children."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "TouchInvites",
+                    "Description": "NPCs who like you, or who sell their company,\rmay invite you to touch them. Accept, tease back\ror decline in the timed replies. Red Lantern\rworkers name a price and haggle, Dibella's\rfaithful ask an offering to the House. Accepting\ropens Interact with the open hand for a short\rwhile. Never with children."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "AgeTag",
-                    "Description": "NPCs tagged with an age (Child, Young, Adult, Mature, Elderly in the NPC's NpcTags) speak and act their age, scaled to their race's lifespan, and you can ask how old they are. Untagged NPCs are adults."
+                    "Description": "NPCs tagged with an age (Child, Young, Adult,\rMature, Elderly in the NPC's NpcTags) speak and\ract their age, scaled to their race's lifespan,\rand you can ask how old they are. Untagged NPCs\rare adults."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "RacePrejudice",
-                    "Description": "NPCs remark on your race the way Elder Scrolls folk do: lore slurs, old grudges, kinship with their own kind. Some refuse to talk to races they despise. Children never do."
+                    "Description": "NPCs remark on your race the way Elder Scrolls\rfolk do: lore slurs, old grudges, kinship with\rtheir own kind. Some refuse to talk to races\rthey despise. Children never do."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "AskRepeat",
-                    "Description": "Ask the same NPC the same thing again on the same day and they notice: a patient reminder first, then annoyance, then they stop answering. How patient depends on their personality, mood, how they feel about you and your tone."
+                    "Description": "Ask the same NPC the same thing again on the\rsame day and they notice: a patient reminder\rfirst, then annoyance, then they stop answering.\rHow patient depends on their personality, mood,\rhow they feel about you and your tone."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Bribe",
-                    "Description": "Social category: offer the NPC gold. Greedy NPCs take it and warm to you; honest ones, priests and knights may take offence. Once per NPC per day."
+                    "Description": "Social category: offer the NPC gold. Greedy NPCs\rtake it and warm to you; honest ones, priests\rand knights may take offence. Once per NPC per\rday."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Intimidate",
-                    "Description": "Social category: threaten the NPC. Strength, level and Streetwise against its courage. A frightened NPC tells you what it knows but likes you less; a brave one stands up to you. Once per NPC per day."
+                    "Description": "Social category: threaten the NPC. Strength,\rlevel and Streetwise against its courage. A\rfrightened NPC tells you what it knows but likes\ryou less; a brave one stands up to you. Once per\rNPC per day."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "IdleComments",
-                    "Description": "NPCs speak up when you take too long to pick a topic or answer (\"...Hello?\", \"You were saying?\"), in three escalating stages. Lines fit the NPC's mood, faction, race, gender and what you are looking at."
+                    "Description": "NPCs speak up when you take too long to pick a\rtopic or answer (\"...Hello?\", \"You were\rsaying?\"), in three escalating stages. Lines fit\rthe NPC's mood, faction, race, gender and what\ryou are looking at."
                 },
                 {
                     "$version": "v1",
@@ -955,7 +1061,7 @@
                     "Max": 60.0,
                     "Value": 15.0,
                     "Name": "IdleDelay",
-                    "Description": "Seconds without input before the first idle comment."
+                    "Description": "Seconds without input before the first idle\rcomment."
                 },
                 {
                     "$version": "v1",
@@ -964,7 +1070,7 @@
                     "Max": 60.0,
                     "Value": 12.0,
                     "Name": "IdleStageGap",
-                    "Description": "Seconds between the escalating idle comments (three at most)."
+                    "Description": "Seconds between the escalating idle comments\r(three at most)."
                 },
                 {
                     "$version": "v1",
@@ -977,14 +1083,14 @@
                     ],
                     "Value": 3,
                     "Name": "MaxRuthlessness",
-                    "Description": "The worst an angry NPC may do. Profiles above this are capped."
+                    "Description": "The worst an angry NPC may do. Profiles above\rthis are capped."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": false,
                     "Name": "DeadlyRetaliation",
-                    "Description": "The Dark Brotherhood's throat cut (after a warning and a final warning, needs MaxRuthlessness 3) can kill you. Off: it takes 60-90% of your current health instead."
+                    "Description": "The Dark Brotherhood's throat cut (after a\rwarning and a final warning, needs\rMaxRuthlessness 3) can kill you. Off: it takes\r60-90% of your current health instead."
                 },
                 {
                     "$version": "v1",
@@ -995,28 +1101,28 @@
                     ],
                     "Value": 0,
                     "Name": "TempleBehaviour",
-                    "Description": "Per deity: each god's servants react their own way (Dibella laughs it off, Julianos clouds your mind, Stendarr calls a fine...). Temples never hurt you either way."
+                    "Description": "Per deity: each god's servants react their own\rway (Dibella laughs it off, Julianos clouds your\rmind, Stendarr calls a fine...). Temples never\rhurt you either way."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PortraitLook",
-                    "Description": "Look at the portrait yourself: mouse wheel over it zooms at the cursor, click-drag pans, a fast flick down or up switches to the Lower or Upper portrait. Looking closely at a Lower portrait can get you caught."
+                    "Description": "Look at the portrait yourself: mouse wheel over\rit zooms at the cursor, click-drag pans, a fast\rflick down or up switches to the Lower or Upper\rportrait. Looking closely at a Lower portrait\rcan get you caught."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "LookZoomSwitch",
-                    "Description": "Where the Upper and Lower portraits cover the same part of the NPC, zooming into that part of the Upper portrait switches to the Lower one at the same view, and zooming back out of the Lower one returns to the Upper one. Counts as looking down."
+                    "Description": "Where the Upper and Lower portraits cover the\rsame part of the NPC, zooming into that part of\rthe Upper portrait switches to the Lower one at\rthe same view, and zooming back out of the Lower\rone returns to the Upper one. Counts as looking\rdown."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PersonalSpace",
-                    "Description": "Zooming in on a portrait is leaning in: from 1.5x the NPC may notice how close you are and react (a remark, stepping back, a warning, ending the talk if you keep at it)."
+                    "Description": "Zooming in on a portrait is leaning in: from\r1.5x the NPC may notice how close you are and\rreact (a remark, stepping back, a warning,\rending the talk if you keep at it)."
                 }
             ]
         },
@@ -1031,70 +1137,70 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "Enabled",
-                    "Description": "Keyboard control of the conversation: mode keys, tone keys and the left menu. Only while the talk window is on top (typing boxes get every key). The game's own talk shortcuts on the same keys (A, W, F1-F3 by default) are switched off while a conversation is open."
+                    "Description": "Keyboard control of the conversation: mode keys,\rtone keys and the left menu. Only while the talk\rwindow is on top (typing boxes get every key).\rThe game's own talk shortcuts on the same keys\r(A, W, F1-F3 by default) are switched off while\ra conversation is open."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
                     "Value": "F1",
                     "Name": "Talk",
-                    "Description": "Switch to Talk mode. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                    "Description": "Switch to Talk mode. Unity key name (F1, Alpha1\ror just 1, Return, Q...)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
                     "Value": "F2",
                     "Name": "View",
-                    "Description": "Switch to View mode. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                    "Description": "Switch to View mode. Unity key name (F1, Alpha1\ror just 1, Return, Q...)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
                     "Value": "F3",
                     "Name": "Interact",
-                    "Description": "Switch to Interact mode (when an act is available). Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                    "Description": "Switch to Interact mode (when an act is\ravailable). Unity key name (F1, Alpha1 or just\r1, Return, Q...)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
                     "Value": "1",
                     "Name": "Polite",
-                    "Description": "Polite tone. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                    "Description": "Polite tone. Unity key name (F1, Alpha1 or just\r1, Return, Q...)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
                     "Value": "2",
                     "Name": "Normal",
-                    "Description": "Normal tone. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                    "Description": "Normal tone. Unity key name (F1, Alpha1 or just\r1, Return, Q...)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
                     "Value": "3",
                     "Name": "Blunt",
-                    "Description": "Blunt tone. Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                    "Description": "Blunt tone. Unity key name (F1, Alpha1 or just\r1, Return, Q...)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey",
                     "Value": "Return",
                     "Name": "Confirm",
-                    "Description": "Picks the highlighted row of the left menu (keypad Enter too when this is Return). Unity key name (F1, Alpha1 or just 1, Return, Q...)."
+                    "Description": "Picks the highlighted row of the left menu\r(keypad Enter too when this is Return). Unity\rkey name (F1, Alpha1 or just 1, Return, Q...)."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "MenuWASD",
-                    "Description": "W/S move through the left menu, A steps back, D opens a row that leads on (\"...\")."
+                    "Description": "W/S move through the left menu, A steps back, D\ropens a row that leads on (\"...\")."
                 },
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "MenuArrows",
-                    "Description": "The arrow keys do the same as W/A/S/D in the left menu."
+                    "Description": "The arrow keys do the same as W/A/S/D in the\rleft menu."
                 }
             ]
         }

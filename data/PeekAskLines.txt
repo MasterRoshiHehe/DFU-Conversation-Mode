@@ -120,7 +120,7 @@ get those breasts out, nice and slow, so I can enjoy them the way they're meant 
 
 [Peek:Ask:Look:Breasts:Per0:Blunt]
 sh-show me, um, those breasts, if that's alright, is it?
-um, get those breasts out, if that's, uh, fine?
+get those breasts out, um, if that's, uh, fine?
 show me, er, those breasts, or, uh, don't, but do?
 
 [Peek:Ask:Look:Breasts:Per10:Blunt]
@@ -290,7 +290,7 @@ bend over and stick that tush out, nice and slow, so I can enjoy it the way it's
 
 [Peek:Ask:Look:Butt:Per0:Blunt]
 sh-show me, um, that tush, if that's alright, is it?
-um, bend over and stick that tush out, if that's, uh, fine?
+bend over and stick that tush out, um, if that's, uh, fine?
 show me, er, that tush, or, uh, don't, but do?
 
 [Peek:Ask:Look:Butt:Per10:Blunt]
@@ -460,7 +460,7 @@ spread your legs, nice and slow, so I can enjoy the view the way it's meant to b
 
 [Peek:Ask:Look:Crotch:Per0:Blunt]
 sh-show me, um, what's between your legs, if that's alright, is it?
-um, spread your legs, if that's, uh, fine?
+spread your legs, um, if that's, uh, fine?
 show me, er, what's between your legs, or, uh, don't, but do?
 
 [Peek:Ask:Look:Crotch:Per10:Blunt]
@@ -630,7 +630,7 @@ strip off, nice and slow, so I can enjoy you the way you're meant to be enjoyed?
 
 [Peek:Ask:Look:Multi:Per0:Blunt]
 sh-show me, um, every bit of you, if that's alright, is it?
-um, strip, if that's, uh, fine?
+strip, um, if that's, uh, fine?
 show me, er, every bit of you, or, uh, don't, but do?
 
 [Peek:Ask:Look:Multi:Per10:Blunt]
@@ -800,7 +800,7 @@ strip off a little, nice and slow, so I can enjoy you the way you're meant to be
 
 [Peek:Ask:Per0:Blunt]
 sh-show me, um, a bit more of you, if that's alright, is it?
-um, strip a little, if that's, uh, fine?
+strip a little, um, if that's, uh, fine?
 show me, er, a bit more of you, or, uh, don't, but do?
 
 [Peek:Ask:Per10:Blunt]
@@ -992,3 +992,1417 @@ never mind, it's not worth it.
 [Peek:Haggle:No:Blunt]
 keep it covered, then.
 forget it.
+
+# ---- Peek beg (CM 0.88.1+): after an NPC "no", the Services row begs; continues the Services lead. First beg: Look > plain; later begs: Again.
+
+[Peek:Beg:Look:Breasts:Polite]
+let me see your bosom after all, just for a moment?
+bare your bosom for me after all, if I beg very nicely?
+take pity on me and let me see your bosom, just this once?
+
+[Peek:Beg:Look:Breasts:Normal]
+let me see those breasts after all, just for a second?
+get those breasts out after all, if I ask really nicely?
+change your mind and show me those breasts, just this once?
+
+[Peek:Beg:Look:Breasts:Blunt]
+get those breasts out, just once, that's all I'm asking.
+show me those breasts, just once, come on.
+let me see those breasts, just this once, and I won't ask again.
+
+[Peek:Beg:Look:Butt:Polite]
+turn and let me see your backside after all, just for a moment?
+present your backside for me after all, if I beg very nicely?
+take pity on me and let me see your backside, just this once?
+
+[Peek:Beg:Look:Butt:Normal]
+show me that tush after all, just one quick look?
+turn around and show me that tush after all, if I ask really nicely?
+change your mind and stick that tush out, just this once?
+
+[Peek:Beg:Look:Butt:Blunt]
+bend over and show me that tush, just once, come on.
+stick that tush out, just once, that's all I'm asking.
+show me that tush, just this once, and I won't ask again.
+
+[Peek:Beg:Look:Crotch:Polite]
+part your legs for me after all, just for a moment?
+let me see what's between your legs after all, if I beg very nicely?
+take pity on me and part your legs, just this once?
+
+[Peek:Beg:Look:Crotch:Normal]
+spread your legs for me after all, just for a second?
+show me what's between your legs after all, if I ask really nicely?
+change your mind and spread your legs, just this once?
+
+[Peek:Beg:Look:Crotch:Blunt]
+spread your legs, just once, that's all I'm asking.
+show me what's between your legs, just once, come on.
+spread your legs, just this once, and I won't ask again.
+
+[Peek:Beg:Look:Multi:Polite]
+undress for me after all, just for a moment?
+let me see all of you after all, if I beg very nicely?
+take pity on me and undress, just this once?
+
+[Peek:Beg:Look:Multi:Normal]
+strip off for me after all, just for a second?
+show me every bit of you after all, if I ask really nicely?
+change your mind and strip off, just this once?
+
+[Peek:Beg:Look:Multi:Blunt]
+strip, just once, that's all I'm asking.
+show me everything, just once, come on.
+strip, just this once, and I won't ask again.
+
+[Peek:Beg:Polite]
+let me see a little more of you after all, just this once?
+show me a little more of you after all, if I beg very nicely?
+take pity on me and undress a little after all, just for a moment?
+
+[Peek:Beg:Normal]
+show me a bit more of you after all, if I ask really nicely?
+give me a little peek after all, pretty please?
+change your mind and strip off a little, just this once?
+
+[Peek:Beg:Blunt]
+show me a bit more of you, just once, come on.
+strip a little, just this once, and I won't ask again.
+let me look at you, just once, that's all I'm asking.
+
+[Peek:Beg:Again:Polite]
+let me see a little more of you, just once more, and I'll never ask again?
+show me a little more of you, just once more, and I swear I'll never trouble you again?
+take pity on me just once more and undress a little, for a moment?
+
+[Peek:Beg:Again:Normal]
+give me a peek, just one, and I swear I'll never ask again?
+show me a bit more of you, just once, and I'll leave it at that?
+change your mind one last time and strip off a little, just for a moment?
+
+[Peek:Beg:Again:Blunt]
+show me a bit more of you, just once, and I swear I'll never ask again.
+strip a little, just this once, and then I'll drop it.
+let me look at you, just once, and I'll shut up about it for good.
+
+# ---- CM 0.99.18 breast-size variants (Player Writer 2, 12-23): Peek:Ask:Look:Breasts:Per<N>:<Tone>:Size:Breasts:<S> and Peek:Ask:Per<N>:<Tone>:Size:Breasts:<S>. Size shows on the Upper; still no Cloth and no Butt size here.
+
+[Peek:Ask:Look:Breasts:Per0:Polite:Size:Breasts:Small]
+l-let me, um, see your dainty bosom, er, if it isn't too improper?
+perhaps, um, bare your dainty bosom, if that's not too bold?
+allow me, er, a l-look at your dainty bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Breasts:Per0:Polite:Size:Breasts:Medium]
+l-let me, um, see your lovely bosom, er, if it isn't too improper?
+perhaps, um, bare your lovely bosom, if that's not too bold?
+allow me, er, a l-look at your lovely bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Breasts:Per0:Polite:Size:Breasts:Large]
+l-let me, um, see your generous bosom, er, if it isn't too improper?
+perhaps, um, bare your generous bosom, if that's not too bold?
+allow me, er, a l-look at your generous bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Breasts:Per0:Polite:Size:Breasts:Huge]
+l-let me, um, see your magnificent bosom, er, if it isn't too improper?
+perhaps, um, bare your magnificent bosom, if that's not too bold?
+allow me, er, a l-look at your magnificent bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Look:Breasts:Per0:Normal:Size:Breasts:Small]
+l-let me, um, see those perky little breasts, uh, is that weird?
+m-maybe, um, get those perky little breasts out, if that's, uh, not too strange?
+let me, er, s-see those perky little breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Breasts:Per0:Normal:Size:Breasts:Medium]
+l-let me, um, see those lovely breasts, uh, is that weird?
+m-maybe, um, get those lovely breasts out, if that's, uh, not too strange?
+let me, er, s-see those lovely breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Breasts:Per0:Normal:Size:Breasts:Large]
+l-let me, um, see those big breasts, uh, is that weird?
+m-maybe, um, get those big breasts out, if that's, uh, not too strange?
+let me, er, s-see those big breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Breasts:Per0:Normal:Size:Breasts:Huge]
+l-let me, um, see those enormous breasts, uh, is that weird?
+m-maybe, um, get those enormous breasts out, if that's, uh, not too strange?
+let me, er, s-see those enormous breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Look:Breasts:Per0:Blunt:Size:Breasts:Small]
+sh-show me, um, those perky little breasts, if that's alright, is it?
+get those perky little breasts out, um, if that's, uh, fine?
+show me, er, those perky little breasts, or, uh, don't, but do?
+
+[Peek:Ask:Look:Breasts:Per0:Blunt:Size:Breasts:Medium]
+sh-show me, um, those breasts, if that's alright, is it?
+get those breasts out, um, if that's, uh, fine?
+show me, er, those breasts, or, uh, don't, but do?
+
+[Peek:Ask:Look:Breasts:Per0:Blunt:Size:Breasts:Large]
+sh-show me, um, those big breasts, if that's alright, is it?
+get those big breasts out, um, if that's, uh, fine?
+show me, er, those big breasts, or, uh, don't, but do?
+
+[Peek:Ask:Look:Breasts:Per0:Blunt:Size:Breasts:Huge]
+sh-show me, um, those enormous breasts, if that's alright, is it?
+get those enormous breasts out, um, if that's, uh, fine?
+show me, er, those enormous breasts, or, uh, don't, but do?
+
+[Peek:Ask:Look:Breasts:Per10:Polite:Size:Breasts:Small]
+allow me, um, a look at your dainty bosom, if it's not too improper?
+perhaps, er, bare your dainty bosom, just briefly?
+allow me to, er, see your dainty bosom, if you'd not mind?
+
+[Peek:Ask:Look:Breasts:Per10:Polite:Size:Breasts:Medium]
+allow me, um, a look at your lovely bosom, if it's not too improper?
+perhaps, er, bare your lovely bosom, just briefly?
+allow me to, er, see your lovely bosom, if you'd not mind?
+
+[Peek:Ask:Look:Breasts:Per10:Polite:Size:Breasts:Large]
+allow me, um, a look at your generous bosom, if it's not too improper?
+perhaps, er, bare your generous bosom, just briefly?
+allow me to, er, see your generous bosom, if you'd not mind?
+
+[Peek:Ask:Look:Breasts:Per10:Polite:Size:Breasts:Huge]
+allow me, um, a look at your magnificent bosom, if it's not too improper?
+perhaps, er, bare your magnificent bosom, just briefly?
+allow me to, er, see your magnificent bosom, if you'd not mind?
+
+[Peek:Ask:Look:Breasts:Per10:Normal:Size:Breasts:Small]
+let me, um, take a look at those perky little breasts, if that's not too forward?
+maybe, uh, get those perky little breasts out, if that's alright?
+let me have a, um, quick look at those perky little breasts, if you don't mind?
+
+[Peek:Ask:Look:Breasts:Per10:Normal:Size:Breasts:Medium]
+let me, um, take a look at those lovely breasts, if that's not too forward?
+maybe, uh, get those lovely breasts out, if that's alright?
+let me have a, um, quick look at those lovely breasts, if you don't mind?
+
+[Peek:Ask:Look:Breasts:Per10:Normal:Size:Breasts:Large]
+let me, um, take a look at those big breasts, if that's not too forward?
+maybe, uh, get those big breasts out, if that's alright?
+let me have a, um, quick look at those big breasts, if you don't mind?
+
+[Peek:Ask:Look:Breasts:Per10:Normal:Size:Breasts:Huge]
+let me, um, take a look at those enormous breasts, if that's not too forward?
+maybe, uh, get those enormous breasts out, if that's alright?
+let me have a, um, quick look at those enormous breasts, if you don't mind?
+
+[Peek:Ask:Look:Breasts:Per10:Blunt:Size:Breasts:Small]
+show me, uh, those perky little breasts, if that's, you know, fine.
+get those perky little breasts out, um, if you don't mind.
+let me, um, see those perky little breasts, if that's alright.
+
+[Peek:Ask:Look:Breasts:Per10:Blunt:Size:Breasts:Medium]
+show me, uh, those breasts, if that's, you know, fine.
+get those breasts out, um, if you don't mind.
+let me, um, see those breasts, if that's alright.
+
+[Peek:Ask:Look:Breasts:Per10:Blunt:Size:Breasts:Large]
+show me, uh, those big breasts, if that's, you know, fine.
+get those big breasts out, um, if you don't mind.
+let me, um, see those big breasts, if that's alright.
+
+[Peek:Ask:Look:Breasts:Per10:Blunt:Size:Breasts:Huge]
+show me, uh, those enormous breasts, if that's, you know, fine.
+get those enormous breasts out, um, if you don't mind.
+let me, um, see those enormous breasts, if that's alright.
+
+[Peek:Ask:Look:Breasts:Per20:Polite:Size:Breasts:Small]
+perhaps allow me a glimpse of your dainty bosom, if you'd not mind terribly?
+bare your dainty bosom, if it's not too bold to ask?
+permit me, um, a brief look at your dainty bosom?
+
+[Peek:Ask:Look:Breasts:Per20:Polite:Size:Breasts:Medium]
+perhaps allow me a glimpse of your lovely bosom, if you'd not mind terribly?
+bare your lovely bosom, if it's not too bold to ask?
+permit me, um, a brief look at your lovely bosom?
+
+[Peek:Ask:Look:Breasts:Per20:Polite:Size:Breasts:Large]
+perhaps allow me a glimpse of your generous bosom, if you'd not mind terribly?
+bare your generous bosom, if it's not too bold to ask?
+permit me, um, a brief look at your generous bosom?
+
+[Peek:Ask:Look:Breasts:Per20:Polite:Size:Breasts:Huge]
+perhaps allow me a glimpse of your magnificent bosom, if you'd not mind terribly?
+bare your magnificent bosom, if it's not too bold to ask?
+permit me, um, a brief look at your magnificent bosom?
+
+[Peek:Ask:Look:Breasts:Per20:Normal:Size:Breasts:Small]
+maybe let me see those perky little breasts, if you don't mind?
+get those perky little breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those perky little breasts?
+
+[Peek:Ask:Look:Breasts:Per20:Normal:Size:Breasts:Medium]
+maybe let me see those lovely breasts, if you don't mind?
+get those lovely breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those lovely breasts?
+
+[Peek:Ask:Look:Breasts:Per20:Normal:Size:Breasts:Large]
+maybe let me see those big breasts, if you don't mind?
+get those big breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those big breasts?
+
+[Peek:Ask:Look:Breasts:Per20:Normal:Size:Breasts:Huge]
+maybe let me see those enormous breasts, if you don't mind?
+get those enormous breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those enormous breasts?
+
+[Peek:Ask:Look:Breasts:Per20:Blunt:Size:Breasts:Small]
+show me those perky little breasts, if you don't mind.
+get those perky little breasts out, just quickly.
+let me, uh, see those perky little breasts, if that's fine.
+
+[Peek:Ask:Look:Breasts:Per20:Blunt:Size:Breasts:Medium]
+show me those breasts, if you don't mind.
+get those breasts out, just quickly.
+let me, uh, see those breasts, if that's fine.
+
+[Peek:Ask:Look:Breasts:Per20:Blunt:Size:Breasts:Large]
+show me those big breasts, if you don't mind.
+get those big breasts out, just quickly.
+let me, uh, see those big breasts, if that's fine.
+
+[Peek:Ask:Look:Breasts:Per20:Blunt:Size:Breasts:Huge]
+show me those enormous breasts, if you don't mind.
+get those enormous breasts out, just quickly.
+let me, uh, see those enormous breasts, if that's fine.
+
+[Peek:Ask:Look:Breasts:Per30:Polite:Size:Breasts:Small]
+allow me a brief look at your dainty bosom?
+bare your dainty bosom, just for a moment?
+permit me a glimpse of your dainty bosom, if you're agreeable?
+
+[Peek:Ask:Look:Breasts:Per30:Polite:Size:Breasts:Medium]
+allow me a brief look at your lovely bosom?
+bare your lovely bosom, just for a moment?
+permit me a glimpse of your lovely bosom, if you're agreeable?
+
+[Peek:Ask:Look:Breasts:Per30:Polite:Size:Breasts:Large]
+allow me a brief look at your generous bosom?
+bare your generous bosom, just for a moment?
+permit me a glimpse of your generous bosom, if you're agreeable?
+
+[Peek:Ask:Look:Breasts:Per30:Polite:Size:Breasts:Huge]
+allow me a brief look at your magnificent bosom?
+bare your magnificent bosom, just for a moment?
+permit me a glimpse of your magnificent bosom, if you're agreeable?
+
+[Peek:Ask:Look:Breasts:Per30:Normal:Size:Breasts:Small]
+let me have a look at those perky little breasts, if that's alright?
+get those perky little breasts out for me, just for a moment?
+let me take a quick look at those perky little breasts, if you're willing?
+
+[Peek:Ask:Look:Breasts:Per30:Normal:Size:Breasts:Medium]
+let me have a look at those lovely breasts, if that's alright?
+get those lovely breasts out for me, just for a moment?
+let me take a quick look at those lovely breasts, if you're willing?
+
+[Peek:Ask:Look:Breasts:Per30:Normal:Size:Breasts:Large]
+let me have a look at those big breasts, if that's alright?
+get those big breasts out for me, just for a moment?
+let me take a quick look at those big breasts, if you're willing?
+
+[Peek:Ask:Look:Breasts:Per30:Normal:Size:Breasts:Huge]
+let me have a look at those enormous breasts, if that's alright?
+get those enormous breasts out for me, just for a moment?
+let me take a quick look at those enormous breasts, if you're willing?
+
+[Peek:Ask:Look:Breasts:Per30:Blunt:Size:Breasts:Small]
+let me see those perky little breasts, just for a moment.
+get those perky little breasts out, quickly.
+give me a look at those perky little breasts, just a short one.
+
+[Peek:Ask:Look:Breasts:Per30:Blunt:Size:Breasts:Medium]
+let me see those breasts, just for a moment.
+get those breasts out, quickly.
+give me a look at those breasts, just a short one.
+
+[Peek:Ask:Look:Breasts:Per30:Blunt:Size:Breasts:Large]
+let me see those big breasts, just for a moment.
+get those big breasts out, quickly.
+give me a look at those big breasts, just a short one.
+
+[Peek:Ask:Look:Breasts:Per30:Blunt:Size:Breasts:Huge]
+let me see those enormous breasts, just for a moment.
+get those enormous breasts out, quickly.
+give me a look at those enormous breasts, just a short one.
+
+[Peek:Ask:Look:Breasts:Per40:Polite:Size:Breasts:Small]
+permit me a discreet look at your dainty bosom?
+bare your dainty bosom, just between the two of us?
+grant me a brief glimpse of your dainty bosom?
+
+[Peek:Ask:Look:Breasts:Per40:Polite:Size:Breasts:Medium]
+permit me a discreet look at your lovely bosom?
+bare your lovely bosom, just between the two of us?
+grant me a brief glimpse of your lovely bosom?
+
+[Peek:Ask:Look:Breasts:Per40:Polite:Size:Breasts:Large]
+permit me a discreet look at your generous bosom?
+bare your generous bosom, just between the two of us?
+grant me a brief glimpse of your generous bosom?
+
+[Peek:Ask:Look:Breasts:Per40:Polite:Size:Breasts:Huge]
+permit me a discreet look at your magnificent bosom?
+bare your magnificent bosom, just between the two of us?
+grant me a brief glimpse of your magnificent bosom?
+
+[Peek:Ask:Look:Breasts:Per40:Normal:Size:Breasts:Small]
+let me sneak a look at those perky little breasts?
+get those perky little breasts out, just between us?
+let me have a peek at those perky little breasts, only for a moment?
+
+[Peek:Ask:Look:Breasts:Per40:Normal:Size:Breasts:Medium]
+let me sneak a look at those lovely breasts?
+get those lovely breasts out, just between us?
+let me have a peek at those lovely breasts, only for a moment?
+
+[Peek:Ask:Look:Breasts:Per40:Normal:Size:Breasts:Large]
+let me sneak a look at those big breasts?
+get those big breasts out, just between us?
+let me have a peek at those big breasts, only for a moment?
+
+[Peek:Ask:Look:Breasts:Per40:Normal:Size:Breasts:Huge]
+let me sneak a look at those enormous breasts?
+get those enormous breasts out, just between us?
+let me have a peek at those enormous breasts, only for a moment?
+
+[Peek:Ask:Look:Breasts:Per40:Blunt:Size:Breasts:Small]
+give me a quick look at those perky little breasts.
+get those perky little breasts out, just for a bit.
+let me have a peek at those perky little breasts.
+
+[Peek:Ask:Look:Breasts:Per40:Blunt:Size:Breasts:Medium]
+give me a quick look at those breasts.
+get those breasts out, just for a bit.
+let me have a peek at those breasts.
+
+[Peek:Ask:Look:Breasts:Per40:Blunt:Size:Breasts:Large]
+give me a quick look at those big breasts.
+get those big breasts out, just for a bit.
+let me have a peek at those big breasts.
+
+[Peek:Ask:Look:Breasts:Per40:Blunt:Size:Breasts:Huge]
+give me a quick look at those enormous breasts.
+get those enormous breasts out, just for a bit.
+let me have a peek at those enormous breasts.
+
+[Peek:Ask:Look:Breasts:Per50:Polite:Size:Breasts:Small]
+bare your dainty bosom for me, just for a moment?
+allow me a good long look at your dainty bosom?
+grant me a private view of your dainty bosom?
+
+[Peek:Ask:Look:Breasts:Per50:Polite:Size:Breasts:Medium]
+bare your lovely bosom for me, just for a moment?
+allow me a good long look at your lovely bosom?
+grant me a private view of your lovely bosom?
+
+[Peek:Ask:Look:Breasts:Per50:Polite:Size:Breasts:Large]
+bare your generous bosom for me, just for a moment?
+allow me a good long look at your generous bosom?
+grant me a private view of your generous bosom?
+
+[Peek:Ask:Look:Breasts:Per50:Polite:Size:Breasts:Huge]
+bare your magnificent bosom for me, just for a moment?
+allow me a good long look at your magnificent bosom?
+grant me a private view of your magnificent bosom?
+
+[Peek:Ask:Look:Breasts:Per50:Normal:Size:Breasts:Small]
+let me have a good look at those perky little breasts?
+get those perky little breasts out for me?
+give me a proper look at those perky little breasts?
+
+[Peek:Ask:Look:Breasts:Per50:Normal:Size:Breasts:Medium]
+let me have a good look at those lovely breasts?
+get those lovely breasts out for me?
+give me a proper look at those lovely breasts?
+
+[Peek:Ask:Look:Breasts:Per50:Normal:Size:Breasts:Large]
+let me have a good look at those big breasts?
+get those big breasts out for me?
+give me a proper look at those big breasts?
+
+[Peek:Ask:Look:Breasts:Per50:Normal:Size:Breasts:Huge]
+let me have a good look at those enormous breasts?
+get those enormous breasts out for me?
+give me a proper look at those enormous breasts?
+
+[Peek:Ask:Look:Breasts:Per50:Blunt:Size:Breasts:Small]
+get those perky little breasts out.
+show me those perky little breasts.
+let me get a good look at those perky little breasts.
+
+[Peek:Ask:Look:Breasts:Per50:Blunt:Size:Breasts:Medium]
+get those breasts out.
+show me those breasts.
+let me get a good look at those breasts.
+
+[Peek:Ask:Look:Breasts:Per50:Blunt:Size:Breasts:Large]
+get those big breasts out.
+show me those big breasts.
+let me get a good look at those big breasts.
+
+[Peek:Ask:Look:Breasts:Per50:Blunt:Size:Breasts:Huge]
+get those enormous breasts out.
+show me those enormous breasts.
+let me get a good look at those enormous breasts.
+
+[Peek:Ask:Look:Breasts:Per60:Polite:Size:Breasts:Small]
+bare your dainty bosom, and let me drink in the sight?
+favour me with a proper look at your dainty bosom?
+allow me the pleasure of your dainty bosom, if only for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Polite:Size:Breasts:Medium]
+bare your lovely bosom, and let me drink in the sight?
+favour me with a proper look at your lovely bosom?
+allow me the pleasure of your lovely bosom, if only for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Polite:Size:Breasts:Large]
+bare your generous bosom, and let me drink in the sight?
+favour me with a proper look at your generous bosom?
+allow me the pleasure of your generous bosom, if only for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, and let me drink in the sight?
+favour me with a proper look at your magnificent bosom?
+allow me the pleasure of your magnificent bosom, if only for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Normal:Size:Breasts:Small]
+get those perky little breasts out and let me have a proper look?
+let me get an eyeful of those perky little breasts?
+show me those perky little breasts, just for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Normal:Size:Breasts:Medium]
+get those lovely breasts out and let me have a proper look?
+let me get an eyeful of those lovely breasts?
+show me those lovely breasts, just for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Normal:Size:Breasts:Large]
+get those big breasts out and let me have a proper look?
+let me get an eyeful of those big breasts?
+show me those big breasts, just for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Normal:Size:Breasts:Huge]
+get those enormous breasts out and let me have a proper look?
+let me get an eyeful of those enormous breasts?
+show me those enormous breasts, just for a moment?
+
+[Peek:Ask:Look:Breasts:Per60:Blunt:Size:Breasts:Small]
+get those perky little breasts out, and don't be shy.
+give me an eyeful of those perky little breasts.
+show me those perky little breasts, just this once.
+
+[Peek:Ask:Look:Breasts:Per60:Blunt:Size:Breasts:Medium]
+get those breasts out, and don't be shy.
+give me an eyeful of those breasts.
+show me those breasts, just this once.
+
+[Peek:Ask:Look:Breasts:Per60:Blunt:Size:Breasts:Large]
+get those big breasts out, and don't be shy.
+give me an eyeful of those big breasts.
+show me those big breasts, just this once.
+
+[Peek:Ask:Look:Breasts:Per60:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, and don't be shy.
+give me an eyeful of those enormous breasts.
+show me those enormous breasts, just this once.
+
+[Peek:Ask:Look:Breasts:Per70:Polite:Size:Breasts:Small]
+bare your dainty bosom, and allow me to admire it properly?
+honour me with a long look at your dainty bosom?
+grant me a moment to admire your dainty bosom, discreetly, of course?
+
+[Peek:Ask:Look:Breasts:Per70:Polite:Size:Breasts:Medium]
+bare your lovely bosom, and allow me to admire it properly?
+honour me with a long look at your lovely bosom?
+grant me a moment to admire your lovely bosom, discreetly, of course?
+
+[Peek:Ask:Look:Breasts:Per70:Polite:Size:Breasts:Large]
+bare your generous bosom, and allow me to admire it properly?
+honour me with a long look at your generous bosom?
+grant me a moment to admire your generous bosom, discreetly, of course?
+
+[Peek:Ask:Look:Breasts:Per70:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, and allow me to admire it properly?
+honour me with a long look at your magnificent bosom?
+grant me a moment to admire your magnificent bosom, discreetly, of course?
+
+[Peek:Ask:Look:Breasts:Per70:Normal:Size:Breasts:Small]
+get those perky little breasts out, and I'll keep it our secret?
+treat me to a look at those perky little breasts, just this once?
+humour me and get those perky little breasts out?
+
+[Peek:Ask:Look:Breasts:Per70:Normal:Size:Breasts:Medium]
+get those lovely breasts out, and I'll keep it our secret?
+treat me to a look at those lovely breasts, just this once?
+humour me and get those lovely breasts out?
+
+[Peek:Ask:Look:Breasts:Per70:Normal:Size:Breasts:Large]
+get those big breasts out, and I'll keep it our secret?
+treat me to a look at those big breasts, just this once?
+humour me and get those big breasts out?
+
+[Peek:Ask:Look:Breasts:Per70:Normal:Size:Breasts:Huge]
+get those enormous breasts out, and I'll keep it our secret?
+treat me to a look at those enormous breasts, just this once?
+humour me and get those enormous breasts out?
+
+[Peek:Ask:Look:Breasts:Per70:Blunt:Size:Breasts:Small]
+get those perky little breasts out, and don't be shy about it.
+give me a look at those perky little breasts, since you know you want to.
+let me see those perky little breasts, and make it worth my while.
+
+[Peek:Ask:Look:Breasts:Per70:Blunt:Size:Breasts:Medium]
+get those breasts out, and don't be shy about it.
+give me a look at those breasts, since you know you want to.
+let me see those breasts, and make it worth my while.
+
+[Peek:Ask:Look:Breasts:Per70:Blunt:Size:Breasts:Large]
+get those big breasts out, and don't be shy about it.
+give me a look at those big breasts, since you know you want to.
+let me see those big breasts, and make it worth my while.
+
+[Peek:Ask:Look:Breasts:Per70:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, and don't be shy about it.
+give me a look at those enormous breasts, since you know you want to.
+let me see those enormous breasts, and make it worth my while.
+
+[Peek:Ask:Look:Breasts:Per80:Polite:Size:Breasts:Small]
+bare your dainty bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your dainty bosom?
+grant me the pleasure of seeing your dainty bosom, slowly?
+
+[Peek:Ask:Look:Breasts:Per80:Polite:Size:Breasts:Medium]
+bare your lovely bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your lovely bosom?
+grant me the pleasure of seeing your lovely bosom, slowly?
+
+[Peek:Ask:Look:Breasts:Per80:Polite:Size:Breasts:Large]
+bare your generous bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your generous bosom?
+grant me the pleasure of seeing your generous bosom, slowly?
+
+[Peek:Ask:Look:Breasts:Per80:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your magnificent bosom?
+grant me the pleasure of seeing your magnificent bosom, slowly?
+
+[Peek:Ask:Look:Breasts:Per80:Normal:Size:Breasts:Small]
+get those perky little breasts out, since I suspect I'll like what I see?
+let me admire those perky little breasts, nice and slow?
+show me those perky little breasts, and make my whole day?
+
+[Peek:Ask:Look:Breasts:Per80:Normal:Size:Breasts:Medium]
+get those lovely breasts out, since I suspect I'll like what I see?
+let me admire those lovely breasts, nice and slow?
+show me those lovely breasts, and make my whole day?
+
+[Peek:Ask:Look:Breasts:Per80:Normal:Size:Breasts:Large]
+get those big breasts out, since I suspect I'll like what I see?
+let me admire those big breasts, nice and slow?
+show me those big breasts, and make my whole day?
+
+[Peek:Ask:Look:Breasts:Per80:Normal:Size:Breasts:Huge]
+get those enormous breasts out, since I suspect I'll like what I see?
+let me admire those enormous breasts, nice and slow?
+show me those enormous breasts, and make my whole day?
+
+[Peek:Ask:Look:Breasts:Per80:Blunt:Size:Breasts:Small]
+get those perky little breasts out, since you'll enjoy it as much as I will.
+show me those perky little breasts, and enjoy being looked at.
+let me see those perky little breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Breasts:Per80:Blunt:Size:Breasts:Medium]
+get those breasts out, since you'll enjoy it as much as I will.
+show me those breasts, and enjoy being looked at.
+let me see those breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Breasts:Per80:Blunt:Size:Breasts:Large]
+get those big breasts out, since you'll enjoy it as much as I will.
+show me those big breasts, and enjoy being looked at.
+let me see those big breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Breasts:Per80:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, since you'll enjoy it as much as I will.
+show me those enormous breasts, and enjoy being looked at.
+let me see those enormous breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Look:Breasts:Per90:Polite:Size:Breasts:Small]
+bare your dainty bosom, so I might leave here smiling?
+indulge me with a long look at your dainty bosom, and I shall think of little else today?
+allow me to feast my eyes on your dainty bosom?
+
+[Peek:Ask:Look:Breasts:Per90:Polite:Size:Breasts:Medium]
+bare your lovely bosom, so I might leave here smiling?
+indulge me with a long look at your lovely bosom, and I shall think of little else today?
+allow me to feast my eyes on your lovely bosom?
+
+[Peek:Ask:Look:Breasts:Per90:Polite:Size:Breasts:Large]
+bare your generous bosom, so I might leave here smiling?
+indulge me with a long look at your generous bosom, and I shall think of little else today?
+allow me to feast my eyes on your generous bosom?
+
+[Peek:Ask:Look:Breasts:Per90:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, so I might leave here smiling?
+indulge me with a long look at your magnificent bosom, and I shall think of little else today?
+allow me to feast my eyes on your magnificent bosom?
+
+[Peek:Ask:Look:Breasts:Per90:Normal:Size:Breasts:Small]
+get those perky little breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those perky little breasts?
+give me a long look at those perky little breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Breasts:Per90:Normal:Size:Breasts:Medium]
+get those lovely breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those lovely breasts?
+give me a long look at those lovely breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Breasts:Per90:Normal:Size:Breasts:Large]
+get those big breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those big breasts?
+give me a long look at those big breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Breasts:Per90:Normal:Size:Breasts:Huge]
+get those enormous breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those enormous breasts?
+give me a long look at those enormous breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Look:Breasts:Per90:Blunt:Size:Breasts:Small]
+get those perky little breasts out, because you know you've been wanting to.
+give me a proper look at those perky little breasts, and don't hurry.
+show me those perky little breasts, and watch my face while you do it.
+
+[Peek:Ask:Look:Breasts:Per90:Blunt:Size:Breasts:Medium]
+get those breasts out, because you know you've been wanting to.
+give me a proper look at those breasts, and don't hurry.
+show me those breasts, and watch my face while you do it.
+
+[Peek:Ask:Look:Breasts:Per90:Blunt:Size:Breasts:Large]
+get those big breasts out, because you know you've been wanting to.
+give me a proper look at those big breasts, and don't hurry.
+show me those big breasts, and watch my face while you do it.
+
+[Peek:Ask:Look:Breasts:Per90:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, because you know you've been wanting to.
+give me a proper look at those enormous breasts, and don't hurry.
+show me those enormous breasts, and watch my face while you do it.
+
+[Peek:Ask:Look:Breasts:Per100:Polite:Size:Breasts:Small]
+bare your dainty bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your dainty bosom, and I promise you'll enjoy being admired?
+bare your dainty bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Breasts:Per100:Polite:Size:Breasts:Medium]
+bare your lovely bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your lovely bosom, and I promise you'll enjoy being admired?
+bare your lovely bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Breasts:Per100:Polite:Size:Breasts:Large]
+bare your generous bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your generous bosom, and I promise you'll enjoy being admired?
+bare your generous bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Breasts:Per100:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your magnificent bosom, and I promise you'll enjoy being admired?
+bare your magnificent bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Look:Breasts:Per100:Normal:Size:Breasts:Small]
+get those perky little breasts out, and I promise to make it worth the blush?
+show me those perky little breasts, since I'd wager they're the finest I'll see all year?
+get those perky little breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Look:Breasts:Per100:Normal:Size:Breasts:Medium]
+get those lovely breasts out, and I promise to make it worth the blush?
+show me those lovely breasts, since I'd wager they're the finest I'll see all year?
+get those lovely breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Look:Breasts:Per100:Normal:Size:Breasts:Large]
+get those big breasts out, and I promise to make it worth the blush?
+show me those big breasts, since I'd wager they're the finest I'll see all year?
+get those big breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Look:Breasts:Per100:Normal:Size:Breasts:Huge]
+get those enormous breasts out, and I promise to make it worth the blush?
+show me those enormous breasts, since I'd wager they're the finest I'll see all year?
+get those enormous breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Look:Breasts:Per100:Blunt:Size:Breasts:Small]
+get those perky little breasts out, and don't pretend you haven't thought about it.
+show me those perky little breasts, since you were always going to say yes.
+get those perky little breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Look:Breasts:Per100:Blunt:Size:Breasts:Medium]
+get those breasts out, and don't pretend you haven't thought about it.
+show me those breasts, since you were always going to say yes.
+get those breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Look:Breasts:Per100:Blunt:Size:Breasts:Large]
+get those big breasts out, and don't pretend you haven't thought about it.
+show me those big breasts, since you were always going to say yes.
+get those big breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Look:Breasts:Per100:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, and don't pretend you haven't thought about it.
+show me those enormous breasts, since you were always going to say yes.
+get those enormous breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Per0:Polite:Size:Breasts:Small]
+l-let me, um, see your dainty bosom, er, if it isn't too improper?
+perhaps, um, bare your dainty bosom, if that's not too bold?
+allow me, er, a l-look at your dainty bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Per0:Polite:Size:Breasts:Medium]
+l-let me, um, see your lovely bosom, er, if it isn't too improper?
+perhaps, um, bare your lovely bosom, if that's not too bold?
+allow me, er, a l-look at your lovely bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Per0:Polite:Size:Breasts:Large]
+l-let me, um, see your generous bosom, er, if it isn't too improper?
+perhaps, um, bare your generous bosom, if that's not too bold?
+allow me, er, a l-look at your generous bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Per0:Polite:Size:Breasts:Huge]
+l-let me, um, see your magnificent bosom, er, if it isn't too improper?
+perhaps, um, bare your magnificent bosom, if that's not too bold?
+allow me, er, a l-look at your magnificent bosom, if it's not, um, terribly forward?
+
+[Peek:Ask:Per0:Normal:Size:Breasts:Small]
+l-let me, um, see those perky little breasts, uh, is that weird?
+m-maybe, um, get those perky little breasts out, if that's, uh, not too strange?
+let me, er, s-see those perky little breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Per0:Normal:Size:Breasts:Medium]
+l-let me, um, see those lovely breasts, uh, is that weird?
+m-maybe, um, get those lovely breasts out, if that's, uh, not too strange?
+let me, er, s-see those lovely breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Per0:Normal:Size:Breasts:Large]
+l-let me, um, see those big breasts, uh, is that weird?
+m-maybe, um, get those big breasts out, if that's, uh, not too strange?
+let me, er, s-see those big breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Per0:Normal:Size:Breasts:Huge]
+l-let me, um, see those enormous breasts, uh, is that weird?
+m-maybe, um, get those enormous breasts out, if that's, uh, not too strange?
+let me, er, s-see those enormous breasts, if, um, you want, or not, whichever?
+
+[Peek:Ask:Per0:Blunt:Size:Breasts:Small]
+sh-show me, um, those perky little breasts, if that's alright, is it?
+get those perky little breasts out, um, if that's, uh, fine?
+show me, er, those perky little breasts, or, uh, don't, but do?
+
+[Peek:Ask:Per0:Blunt:Size:Breasts:Medium]
+sh-show me, um, those breasts, if that's alright, is it?
+get those breasts out, um, if that's, uh, fine?
+show me, er, those breasts, or, uh, don't, but do?
+
+[Peek:Ask:Per0:Blunt:Size:Breasts:Large]
+sh-show me, um, those big breasts, if that's alright, is it?
+get those big breasts out, um, if that's, uh, fine?
+show me, er, those big breasts, or, uh, don't, but do?
+
+[Peek:Ask:Per0:Blunt:Size:Breasts:Huge]
+sh-show me, um, those enormous breasts, if that's alright, is it?
+get those enormous breasts out, um, if that's, uh, fine?
+show me, er, those enormous breasts, or, uh, don't, but do?
+
+[Peek:Ask:Per10:Polite:Size:Breasts:Small]
+allow me, um, a look at your dainty bosom, if it's not too improper?
+perhaps, er, bare your dainty bosom, just briefly?
+allow me to, er, see your dainty bosom, if you'd not mind?
+
+[Peek:Ask:Per10:Polite:Size:Breasts:Medium]
+allow me, um, a look at your lovely bosom, if it's not too improper?
+perhaps, er, bare your lovely bosom, just briefly?
+allow me to, er, see your lovely bosom, if you'd not mind?
+
+[Peek:Ask:Per10:Polite:Size:Breasts:Large]
+allow me, um, a look at your generous bosom, if it's not too improper?
+perhaps, er, bare your generous bosom, just briefly?
+allow me to, er, see your generous bosom, if you'd not mind?
+
+[Peek:Ask:Per10:Polite:Size:Breasts:Huge]
+allow me, um, a look at your magnificent bosom, if it's not too improper?
+perhaps, er, bare your magnificent bosom, just briefly?
+allow me to, er, see your magnificent bosom, if you'd not mind?
+
+[Peek:Ask:Per10:Normal:Size:Breasts:Small]
+let me, um, take a look at those perky little breasts, if that's not too forward?
+maybe, uh, get those perky little breasts out, if that's alright?
+let me have a, um, quick look at those perky little breasts, if you don't mind?
+
+[Peek:Ask:Per10:Normal:Size:Breasts:Medium]
+let me, um, take a look at those lovely breasts, if that's not too forward?
+maybe, uh, get those lovely breasts out, if that's alright?
+let me have a, um, quick look at those lovely breasts, if you don't mind?
+
+[Peek:Ask:Per10:Normal:Size:Breasts:Large]
+let me, um, take a look at those big breasts, if that's not too forward?
+maybe, uh, get those big breasts out, if that's alright?
+let me have a, um, quick look at those big breasts, if you don't mind?
+
+[Peek:Ask:Per10:Normal:Size:Breasts:Huge]
+let me, um, take a look at those enormous breasts, if that's not too forward?
+maybe, uh, get those enormous breasts out, if that's alright?
+let me have a, um, quick look at those enormous breasts, if you don't mind?
+
+[Peek:Ask:Per10:Blunt:Size:Breasts:Small]
+show me, uh, those perky little breasts, if that's, you know, fine.
+get those perky little breasts out, um, if you don't mind.
+let me, um, see those perky little breasts, if that's alright.
+
+[Peek:Ask:Per10:Blunt:Size:Breasts:Medium]
+show me, uh, those breasts, if that's, you know, fine.
+get those breasts out, um, if you don't mind.
+let me, um, see those breasts, if that's alright.
+
+[Peek:Ask:Per10:Blunt:Size:Breasts:Large]
+show me, uh, those big breasts, if that's, you know, fine.
+get those big breasts out, um, if you don't mind.
+let me, um, see those big breasts, if that's alright.
+
+[Peek:Ask:Per10:Blunt:Size:Breasts:Huge]
+show me, uh, those enormous breasts, if that's, you know, fine.
+get those enormous breasts out, um, if you don't mind.
+let me, um, see those enormous breasts, if that's alright.
+
+[Peek:Ask:Per20:Polite:Size:Breasts:Small]
+perhaps allow me a glimpse of your dainty bosom, if you'd not mind terribly?
+bare your dainty bosom, if it's not too bold to ask?
+permit me, um, a brief look at your dainty bosom?
+
+[Peek:Ask:Per20:Polite:Size:Breasts:Medium]
+perhaps allow me a glimpse of your lovely bosom, if you'd not mind terribly?
+bare your lovely bosom, if it's not too bold to ask?
+permit me, um, a brief look at your lovely bosom?
+
+[Peek:Ask:Per20:Polite:Size:Breasts:Large]
+perhaps allow me a glimpse of your generous bosom, if you'd not mind terribly?
+bare your generous bosom, if it's not too bold to ask?
+permit me, um, a brief look at your generous bosom?
+
+[Peek:Ask:Per20:Polite:Size:Breasts:Huge]
+perhaps allow me a glimpse of your magnificent bosom, if you'd not mind terribly?
+bare your magnificent bosom, if it's not too bold to ask?
+permit me, um, a brief look at your magnificent bosom?
+
+[Peek:Ask:Per20:Normal:Size:Breasts:Small]
+maybe let me see those perky little breasts, if you don't mind?
+get those perky little breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those perky little breasts?
+
+[Peek:Ask:Per20:Normal:Size:Breasts:Medium]
+maybe let me see those lovely breasts, if you don't mind?
+get those lovely breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those lovely breasts?
+
+[Peek:Ask:Per20:Normal:Size:Breasts:Large]
+maybe let me see those big breasts, if you don't mind?
+get those big breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those big breasts?
+
+[Peek:Ask:Per20:Normal:Size:Breasts:Huge]
+maybe let me see those enormous breasts, if you don't mind?
+get those enormous breasts out, just for a moment, if that's alright?
+let me, uh, have a little look at those enormous breasts?
+
+[Peek:Ask:Per20:Blunt:Size:Breasts:Small]
+show me those perky little breasts, if you don't mind.
+get those perky little breasts out, just quickly.
+let me, uh, see those perky little breasts, if that's fine.
+
+[Peek:Ask:Per20:Blunt:Size:Breasts:Medium]
+show me those breasts, if you don't mind.
+get those breasts out, just quickly.
+let me, uh, see those breasts, if that's fine.
+
+[Peek:Ask:Per20:Blunt:Size:Breasts:Large]
+show me those big breasts, if you don't mind.
+get those big breasts out, just quickly.
+let me, uh, see those big breasts, if that's fine.
+
+[Peek:Ask:Per20:Blunt:Size:Breasts:Huge]
+show me those enormous breasts, if you don't mind.
+get those enormous breasts out, just quickly.
+let me, uh, see those enormous breasts, if that's fine.
+
+[Peek:Ask:Per30:Polite:Size:Breasts:Small]
+allow me a brief look at your dainty bosom?
+bare your dainty bosom, just for a moment?
+permit me a glimpse of your dainty bosom, if you're agreeable?
+
+[Peek:Ask:Per30:Polite:Size:Breasts:Medium]
+allow me a brief look at your lovely bosom?
+bare your lovely bosom, just for a moment?
+permit me a glimpse of your lovely bosom, if you're agreeable?
+
+[Peek:Ask:Per30:Polite:Size:Breasts:Large]
+allow me a brief look at your generous bosom?
+bare your generous bosom, just for a moment?
+permit me a glimpse of your generous bosom, if you're agreeable?
+
+[Peek:Ask:Per30:Polite:Size:Breasts:Huge]
+allow me a brief look at your magnificent bosom?
+bare your magnificent bosom, just for a moment?
+permit me a glimpse of your magnificent bosom, if you're agreeable?
+
+[Peek:Ask:Per30:Normal:Size:Breasts:Small]
+let me have a look at those perky little breasts, if that's alright?
+get those perky little breasts out for me, just for a moment?
+let me take a quick look at those perky little breasts, if you're willing?
+
+[Peek:Ask:Per30:Normal:Size:Breasts:Medium]
+let me have a look at those lovely breasts, if that's alright?
+get those lovely breasts out for me, just for a moment?
+let me take a quick look at those lovely breasts, if you're willing?
+
+[Peek:Ask:Per30:Normal:Size:Breasts:Large]
+let me have a look at those big breasts, if that's alright?
+get those big breasts out for me, just for a moment?
+let me take a quick look at those big breasts, if you're willing?
+
+[Peek:Ask:Per30:Normal:Size:Breasts:Huge]
+let me have a look at those enormous breasts, if that's alright?
+get those enormous breasts out for me, just for a moment?
+let me take a quick look at those enormous breasts, if you're willing?
+
+[Peek:Ask:Per30:Blunt:Size:Breasts:Small]
+let me see those perky little breasts, just for a moment.
+get those perky little breasts out, quickly.
+give me a look at those perky little breasts, just a short one.
+
+[Peek:Ask:Per30:Blunt:Size:Breasts:Medium]
+let me see those breasts, just for a moment.
+get those breasts out, quickly.
+give me a look at those breasts, just a short one.
+
+[Peek:Ask:Per30:Blunt:Size:Breasts:Large]
+let me see those big breasts, just for a moment.
+get those big breasts out, quickly.
+give me a look at those big breasts, just a short one.
+
+[Peek:Ask:Per30:Blunt:Size:Breasts:Huge]
+let me see those enormous breasts, just for a moment.
+get those enormous breasts out, quickly.
+give me a look at those enormous breasts, just a short one.
+
+[Peek:Ask:Per40:Polite:Size:Breasts:Small]
+permit me a discreet look at your dainty bosom?
+bare your dainty bosom, just between the two of us?
+grant me a brief glimpse of your dainty bosom?
+
+[Peek:Ask:Per40:Polite:Size:Breasts:Medium]
+permit me a discreet look at your lovely bosom?
+bare your lovely bosom, just between the two of us?
+grant me a brief glimpse of your lovely bosom?
+
+[Peek:Ask:Per40:Polite:Size:Breasts:Large]
+permit me a discreet look at your generous bosom?
+bare your generous bosom, just between the two of us?
+grant me a brief glimpse of your generous bosom?
+
+[Peek:Ask:Per40:Polite:Size:Breasts:Huge]
+permit me a discreet look at your magnificent bosom?
+bare your magnificent bosom, just between the two of us?
+grant me a brief glimpse of your magnificent bosom?
+
+[Peek:Ask:Per40:Normal:Size:Breasts:Small]
+let me sneak a look at those perky little breasts?
+get those perky little breasts out, just between us?
+let me have a peek at those perky little breasts, only for a moment?
+
+[Peek:Ask:Per40:Normal:Size:Breasts:Medium]
+let me sneak a look at those lovely breasts?
+get those lovely breasts out, just between us?
+let me have a peek at those lovely breasts, only for a moment?
+
+[Peek:Ask:Per40:Normal:Size:Breasts:Large]
+let me sneak a look at those big breasts?
+get those big breasts out, just between us?
+let me have a peek at those big breasts, only for a moment?
+
+[Peek:Ask:Per40:Normal:Size:Breasts:Huge]
+let me sneak a look at those enormous breasts?
+get those enormous breasts out, just between us?
+let me have a peek at those enormous breasts, only for a moment?
+
+[Peek:Ask:Per40:Blunt:Size:Breasts:Small]
+give me a quick look at those perky little breasts.
+get those perky little breasts out, just for a bit.
+let me have a peek at those perky little breasts.
+
+[Peek:Ask:Per40:Blunt:Size:Breasts:Medium]
+give me a quick look at those breasts.
+get those breasts out, just for a bit.
+let me have a peek at those breasts.
+
+[Peek:Ask:Per40:Blunt:Size:Breasts:Large]
+give me a quick look at those big breasts.
+get those big breasts out, just for a bit.
+let me have a peek at those big breasts.
+
+[Peek:Ask:Per40:Blunt:Size:Breasts:Huge]
+give me a quick look at those enormous breasts.
+get those enormous breasts out, just for a bit.
+let me have a peek at those enormous breasts.
+
+[Peek:Ask:Per50:Polite:Size:Breasts:Small]
+bare your dainty bosom for me, just for a moment?
+allow me a good long look at your dainty bosom?
+grant me a private view of your dainty bosom?
+
+[Peek:Ask:Per50:Polite:Size:Breasts:Medium]
+bare your lovely bosom for me, just for a moment?
+allow me a good long look at your lovely bosom?
+grant me a private view of your lovely bosom?
+
+[Peek:Ask:Per50:Polite:Size:Breasts:Large]
+bare your generous bosom for me, just for a moment?
+allow me a good long look at your generous bosom?
+grant me a private view of your generous bosom?
+
+[Peek:Ask:Per50:Polite:Size:Breasts:Huge]
+bare your magnificent bosom for me, just for a moment?
+allow me a good long look at your magnificent bosom?
+grant me a private view of your magnificent bosom?
+
+[Peek:Ask:Per50:Normal:Size:Breasts:Small]
+let me have a good look at those perky little breasts?
+get those perky little breasts out for me?
+give me a proper look at those perky little breasts?
+
+[Peek:Ask:Per50:Normal:Size:Breasts:Medium]
+let me have a good look at those lovely breasts?
+get those lovely breasts out for me?
+give me a proper look at those lovely breasts?
+
+[Peek:Ask:Per50:Normal:Size:Breasts:Large]
+let me have a good look at those big breasts?
+get those big breasts out for me?
+give me a proper look at those big breasts?
+
+[Peek:Ask:Per50:Normal:Size:Breasts:Huge]
+let me have a good look at those enormous breasts?
+get those enormous breasts out for me?
+give me a proper look at those enormous breasts?
+
+[Peek:Ask:Per50:Blunt:Size:Breasts:Small]
+get those perky little breasts out.
+show me those perky little breasts.
+let me get a good look at those perky little breasts.
+
+[Peek:Ask:Per50:Blunt:Size:Breasts:Medium]
+get those breasts out.
+show me those breasts.
+let me get a good look at those breasts.
+
+[Peek:Ask:Per50:Blunt:Size:Breasts:Large]
+get those big breasts out.
+show me those big breasts.
+let me get a good look at those big breasts.
+
+[Peek:Ask:Per50:Blunt:Size:Breasts:Huge]
+get those enormous breasts out.
+show me those enormous breasts.
+let me get a good look at those enormous breasts.
+
+[Peek:Ask:Per60:Polite:Size:Breasts:Small]
+bare your dainty bosom, and let me drink in the sight?
+favour me with a proper look at your dainty bosom?
+allow me the pleasure of your dainty bosom, if only for a moment?
+
+[Peek:Ask:Per60:Polite:Size:Breasts:Medium]
+bare your lovely bosom, and let me drink in the sight?
+favour me with a proper look at your lovely bosom?
+allow me the pleasure of your lovely bosom, if only for a moment?
+
+[Peek:Ask:Per60:Polite:Size:Breasts:Large]
+bare your generous bosom, and let me drink in the sight?
+favour me with a proper look at your generous bosom?
+allow me the pleasure of your generous bosom, if only for a moment?
+
+[Peek:Ask:Per60:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, and let me drink in the sight?
+favour me with a proper look at your magnificent bosom?
+allow me the pleasure of your magnificent bosom, if only for a moment?
+
+[Peek:Ask:Per60:Normal:Size:Breasts:Small]
+get those perky little breasts out and let me have a proper look?
+let me get an eyeful of those perky little breasts?
+show me those perky little breasts, just for a moment?
+
+[Peek:Ask:Per60:Normal:Size:Breasts:Medium]
+get those lovely breasts out and let me have a proper look?
+let me get an eyeful of those lovely breasts?
+show me those lovely breasts, just for a moment?
+
+[Peek:Ask:Per60:Normal:Size:Breasts:Large]
+get those big breasts out and let me have a proper look?
+let me get an eyeful of those big breasts?
+show me those big breasts, just for a moment?
+
+[Peek:Ask:Per60:Normal:Size:Breasts:Huge]
+get those enormous breasts out and let me have a proper look?
+let me get an eyeful of those enormous breasts?
+show me those enormous breasts, just for a moment?
+
+[Peek:Ask:Per60:Blunt:Size:Breasts:Small]
+get those perky little breasts out, and don't be shy.
+give me an eyeful of those perky little breasts.
+show me those perky little breasts, just this once.
+
+[Peek:Ask:Per60:Blunt:Size:Breasts:Medium]
+get those breasts out, and don't be shy.
+give me an eyeful of those breasts.
+show me those breasts, just this once.
+
+[Peek:Ask:Per60:Blunt:Size:Breasts:Large]
+get those big breasts out, and don't be shy.
+give me an eyeful of those big breasts.
+show me those big breasts, just this once.
+
+[Peek:Ask:Per60:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, and don't be shy.
+give me an eyeful of those enormous breasts.
+show me those enormous breasts, just this once.
+
+[Peek:Ask:Per70:Polite:Size:Breasts:Small]
+bare your dainty bosom, and allow me to admire it properly?
+honour me with a long look at your dainty bosom?
+grant me a moment to admire your dainty bosom, discreetly, of course?
+
+[Peek:Ask:Per70:Polite:Size:Breasts:Medium]
+bare your lovely bosom, and allow me to admire it properly?
+honour me with a long look at your lovely bosom?
+grant me a moment to admire your lovely bosom, discreetly, of course?
+
+[Peek:Ask:Per70:Polite:Size:Breasts:Large]
+bare your generous bosom, and allow me to admire it properly?
+honour me with a long look at your generous bosom?
+grant me a moment to admire your generous bosom, discreetly, of course?
+
+[Peek:Ask:Per70:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, and allow me to admire it properly?
+honour me with a long look at your magnificent bosom?
+grant me a moment to admire your magnificent bosom, discreetly, of course?
+
+[Peek:Ask:Per70:Normal:Size:Breasts:Small]
+get those perky little breasts out, and I'll keep it our secret?
+treat me to a look at those perky little breasts, just this once?
+humour me and get those perky little breasts out?
+
+[Peek:Ask:Per70:Normal:Size:Breasts:Medium]
+get those lovely breasts out, and I'll keep it our secret?
+treat me to a look at those lovely breasts, just this once?
+humour me and get those lovely breasts out?
+
+[Peek:Ask:Per70:Normal:Size:Breasts:Large]
+get those big breasts out, and I'll keep it our secret?
+treat me to a look at those big breasts, just this once?
+humour me and get those big breasts out?
+
+[Peek:Ask:Per70:Normal:Size:Breasts:Huge]
+get those enormous breasts out, and I'll keep it our secret?
+treat me to a look at those enormous breasts, just this once?
+humour me and get those enormous breasts out?
+
+[Peek:Ask:Per70:Blunt:Size:Breasts:Small]
+get those perky little breasts out, and don't be shy about it.
+give me a look at those perky little breasts, since you know you want to.
+let me see those perky little breasts, and make it worth my while.
+
+[Peek:Ask:Per70:Blunt:Size:Breasts:Medium]
+get those breasts out, and don't be shy about it.
+give me a look at those breasts, since you know you want to.
+let me see those breasts, and make it worth my while.
+
+[Peek:Ask:Per70:Blunt:Size:Breasts:Large]
+get those big breasts out, and don't be shy about it.
+give me a look at those big breasts, since you know you want to.
+let me see those big breasts, and make it worth my while.
+
+[Peek:Ask:Per70:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, and don't be shy about it.
+give me a look at those enormous breasts, since you know you want to.
+let me see those enormous breasts, and make it worth my while.
+
+[Peek:Ask:Per80:Polite:Size:Breasts:Small]
+bare your dainty bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your dainty bosom?
+grant me the pleasure of seeing your dainty bosom, slowly?
+
+[Peek:Ask:Per80:Polite:Size:Breasts:Medium]
+bare your lovely bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your lovely bosom?
+grant me the pleasure of seeing your lovely bosom, slowly?
+
+[Peek:Ask:Per80:Polite:Size:Breasts:Large]
+bare your generous bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your generous bosom?
+grant me the pleasure of seeing your generous bosom, slowly?
+
+[Peek:Ask:Per80:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, since I suspect it's worth every bit of the asking?
+let me admire, for one long moment, your magnificent bosom?
+grant me the pleasure of seeing your magnificent bosom, slowly?
+
+[Peek:Ask:Per80:Normal:Size:Breasts:Small]
+get those perky little breasts out, since I suspect I'll like what I see?
+let me admire those perky little breasts, nice and slow?
+show me those perky little breasts, and make my whole day?
+
+[Peek:Ask:Per80:Normal:Size:Breasts:Medium]
+get those lovely breasts out, since I suspect I'll like what I see?
+let me admire those lovely breasts, nice and slow?
+show me those lovely breasts, and make my whole day?
+
+[Peek:Ask:Per80:Normal:Size:Breasts:Large]
+get those big breasts out, since I suspect I'll like what I see?
+let me admire those big breasts, nice and slow?
+show me those big breasts, and make my whole day?
+
+[Peek:Ask:Per80:Normal:Size:Breasts:Huge]
+get those enormous breasts out, since I suspect I'll like what I see?
+let me admire those enormous breasts, nice and slow?
+show me those enormous breasts, and make my whole day?
+
+[Peek:Ask:Per80:Blunt:Size:Breasts:Small]
+get those perky little breasts out, since you'll enjoy it as much as I will.
+show me those perky little breasts, and enjoy being looked at.
+let me see those perky little breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Per80:Blunt:Size:Breasts:Medium]
+get those breasts out, since you'll enjoy it as much as I will.
+show me those breasts, and enjoy being looked at.
+let me see those breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Per80:Blunt:Size:Breasts:Large]
+get those big breasts out, since you'll enjoy it as much as I will.
+show me those big breasts, and enjoy being looked at.
+let me see those big breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Per80:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, since you'll enjoy it as much as I will.
+show me those enormous breasts, and enjoy being looked at.
+let me see those enormous breasts, since we both know you've been waiting for someone to ask.
+
+[Peek:Ask:Per90:Polite:Size:Breasts:Small]
+bare your dainty bosom, so I might leave here smiling?
+indulge me with a long look at your dainty bosom, and I shall think of little else today?
+allow me to feast my eyes on your dainty bosom?
+
+[Peek:Ask:Per90:Polite:Size:Breasts:Medium]
+bare your lovely bosom, so I might leave here smiling?
+indulge me with a long look at your lovely bosom, and I shall think of little else today?
+allow me to feast my eyes on your lovely bosom?
+
+[Peek:Ask:Per90:Polite:Size:Breasts:Large]
+bare your generous bosom, so I might leave here smiling?
+indulge me with a long look at your generous bosom, and I shall think of little else today?
+allow me to feast my eyes on your generous bosom?
+
+[Peek:Ask:Per90:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, so I might leave here smiling?
+indulge me with a long look at your magnificent bosom, and I shall think of little else today?
+allow me to feast my eyes on your magnificent bosom?
+
+[Peek:Ask:Per90:Normal:Size:Breasts:Small]
+get those perky little breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those perky little breasts?
+give me a long look at those perky little breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Per90:Normal:Size:Breasts:Medium]
+get those lovely breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those lovely breasts?
+give me a long look at those lovely breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Per90:Normal:Size:Breasts:Large]
+get those big breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those big breasts?
+give me a long look at those big breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Per90:Normal:Size:Breasts:Huge]
+get those enormous breasts out, so I've something lovely to remember today by?
+let me feast my eyes on those enormous breasts?
+give me a long look at those enormous breasts, and I'll be smiling for a week?
+
+[Peek:Ask:Per90:Blunt:Size:Breasts:Small]
+get those perky little breasts out, because you know you've been wanting to.
+give me a proper look at those perky little breasts, and don't hurry.
+show me those perky little breasts, and watch my face while you do it.
+
+[Peek:Ask:Per90:Blunt:Size:Breasts:Medium]
+get those breasts out, because you know you've been wanting to.
+give me a proper look at those breasts, and don't hurry.
+show me those breasts, and watch my face while you do it.
+
+[Peek:Ask:Per90:Blunt:Size:Breasts:Large]
+get those big breasts out, because you know you've been wanting to.
+give me a proper look at those big breasts, and don't hurry.
+show me those big breasts, and watch my face while you do it.
+
+[Peek:Ask:Per90:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, because you know you've been wanting to.
+give me a proper look at those enormous breasts, and don't hurry.
+show me those enormous breasts, and watch my face while you do it.
+
+[Peek:Ask:Per100:Polite:Size:Breasts:Small]
+bare your dainty bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your dainty bosom, and I promise you'll enjoy being admired?
+bare your dainty bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Per100:Polite:Size:Breasts:Medium]
+bare your lovely bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your lovely bosom, and I promise you'll enjoy being admired?
+bare your lovely bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Per100:Polite:Size:Breasts:Large]
+bare your generous bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your generous bosom, and I promise you'll enjoy being admired?
+bare your generous bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Per100:Polite:Size:Breasts:Huge]
+bare your magnificent bosom, since I'd wager it's the loveliest sight I'll see all year?
+grant me a single look at your magnificent bosom, and I promise you'll enjoy being admired?
+bare your magnificent bosom, slowly, and let me be the most grateful admirer you've ever had?
+
+[Peek:Ask:Per100:Normal:Size:Breasts:Small]
+get those perky little breasts out, and I promise to make it worth the blush?
+show me those perky little breasts, since I'd wager they're the finest I'll see all year?
+get those perky little breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Per100:Normal:Size:Breasts:Medium]
+get those lovely breasts out, and I promise to make it worth the blush?
+show me those lovely breasts, since I'd wager they're the finest I'll see all year?
+get those lovely breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Per100:Normal:Size:Breasts:Large]
+get those big breasts out, and I promise to make it worth the blush?
+show me those big breasts, since I'd wager they're the finest I'll see all year?
+get those big breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Per100:Normal:Size:Breasts:Huge]
+get those enormous breasts out, and I promise to make it worth the blush?
+show me those enormous breasts, since I'd wager they're the finest I'll see all year?
+get those enormous breasts out, nice and slow, so I can enjoy them the way they're meant to be enjoyed?
+
+[Peek:Ask:Per100:Blunt:Size:Breasts:Small]
+get those perky little breasts out, and don't pretend you haven't thought about it.
+show me those perky little breasts, since you were always going to say yes.
+get those perky little breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Per100:Blunt:Size:Breasts:Medium]
+get those breasts out, and don't pretend you haven't thought about it.
+show me those breasts, since you were always going to say yes.
+get those breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Per100:Blunt:Size:Breasts:Large]
+get those big breasts out, and don't pretend you haven't thought about it.
+show me those big breasts, since you were always going to say yes.
+get those big breasts out, slow, and we'll both have a better day for it.
+
+[Peek:Ask:Per100:Blunt:Size:Breasts:Huge]
+get those enormous breasts out, and don't pretend you haven't thought about it.
+show me those enormous breasts, since you were always going to say yes.
+get those enormous breasts out, slow, and we'll both have a better day for it.

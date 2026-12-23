@@ -3096,3 +3096,474 @@ Old as I am, I've known all kinds of %target.
 Ah, the %target! I knew some fine ones, long ago.
 The %target? Some of my oldest friends.
 Lovely folk, the %target. I've known them all my life.
+
+# Role Prisoner (NPC Writer 2, CM 0.99.27 keys role-prisoner-keys-0.99.27.md, user OK 12-23 07:04 local): place variants then plain.
+
+[About:Role:Happy:Role:Prisoner]
+Me? I'm a prisoner, but you've brightened the cell a little.
+What do I do? I wait for someone like you to free me.
+I'm a captive. Better company than most, though.
+
+[About:Role:Neutral:Role:Prisoner]
+I'm a prisoner. That's all I am now.
+I'm held here. Against my will, before you ask.
+My trade? Waiting in chains.
+
+[About:Role:Angry:Role:Prisoner]
+What does it look like? I'm a prisoner!
+I rot in chains. Satisfied?
+Isn't it obvious? I'm their captive.
+
+[About:Role:Neutral:Role:Prisoner:Castle]
+I'm the crown's prisoner. I said the wrong thing to the wrong noble.
+Political prisoner. My only crime was knowing too much.
+I serve the court now, as a guest of its dungeon.
+
+[About:Role:Neutral:Role:Prisoner:Prison]
+I'm serving a sentence I never earned.
+Inmate. The gaolers know me by a number, not a name.
+Thief, they say. I say I was hungry.
+
+[About:Role:Neutral:Role:Prisoner:Stronghold]
+I'm their ransom. Or their labour, if nobody pays.
+They took me on the road. Now I'm their captive.
+I'm worth gold to them, alive. That's all.
+
+[About:Role:Neutral:Role:Prisoner:Lair]
+I'm their larder. Or their next experiment. I'd rather not find out which.
+Captive of things that shouldn't exist.
+I'm kept for something. I don't want to know what.
+
+[About:Role:Neutral:Role:Prisoner:Crypt]
+I'm meant to be a sacrifice. The cultists keep saying so.
+The necromancers' prisoner. They say I'll be useful dead.
+Offering for some dark rite. Before you ask, I didn't volunteer.
+
+[About:Role:Neutral:Role:Prisoner:Cave]
+I dig. They make me dig, and I dig.
+Slave labour. Chained in the dark with a pick.
+I'm a prisoner, down here in the rock.
+
+[About:Role:Neutral:Role:Prisoner:Ruin]
+Bandits keep me in these old halls. I'm their captive.
+I'm held in this wreck of a castle.
+A prisoner among the ruins. Fitting, isn't it?
+
+[About:Role:Neutral:Role:Prisoner:Town]
+Someone locked me up in here. I'm their prisoner.
+I'm kept in this cellar. Nobody upstairs seems to care.
+I'm held here. The watch doesn't know, or doesn't care.
+
+[About:Role:Neutral:Role:Prisoner:Outside]
+Can't you see the irons? I'm a prisoner.
+They put me out here for everyone to see.
+I'm being punished. In public, as you can see.
+
+
+# Role Prisoner, Red Lantern (NPC Writer 2, CM 0.99.29 place word Role:Prisoner:Lantern, user go 12-23 08:08 local).
+[About:Role:Neutral:Role:Prisoner:Lantern]
+They call me a worker. I call myself a prisoner.
+I'm kept here under the red lantern. Not by choice.
+I work off a debt that never shrinks.
+
+# Activity tag (NPC Writer 2, keys activity-keys-0.99.29.md, CM 0.99.30, user go 12-23 08:08 local): [<key>:Activity:<Word>(:<Male|Female>)]; partner lines only on :Male/:Female.
+[About:Who:Happy:Activity:Standing]
+I'm %npc. Glad of the company, standing about like this.
+%npc. I'd shake your hand, but I'd rather keep leaning.
+The name's %npc. Stand with me a while.
+[About:Who:Neutral:Activity:Standing]
+%npc. I stand here most of the time.
+I'm %npc. Just passing the time on my feet.
+%npc, if it matters.
+[About:Who:Angry:Activity:Standing]
+%npc. Now let me stand in peace.
+%npc. Is that all you wanted?
+My name's %npc, and I'd like my spot back to myself.
+[About:Who:Happy:Activity:Sitting]
+I'm %npc. Forgive me for not getting up.
+%npc. Sit, sit, introductions are better sitting down.
+The name's %npc, and this is my favourite seat.
+[About:Who:Neutral:Activity:Sitting]
+%npc. I'm not getting up to say it.
+I'm %npc. Resting, as you see.
+%npc. Pull up a seat if you're staying.
+[About:Who:Angry:Activity:Sitting]
+%npc. And no, I'm not standing up for you.
+%npc. Now let me sit.
+It's %npc, and I'm resting.
+[About:Who:Happy:Activity:Dancing]
+%npc! Remember it, I'm the one with the best steps.
+I'm %npc. Dance with me and you'll never forget it.
+The name's %npc. Mind your feet.
+[About:Who:Neutral:Activity:Dancing]
+%npc. I dance, mostly.
+I'm %npc. Don't throw off my count.
+%npc, between steps.
+[About:Who:Angry:Activity:Dancing]
+%npc. Now out of my way.
+%npc. You're breaking my rhythm.
+It's %npc, and I'm busy dancing.
+[About:Who:Happy:Activity:BentOver]
+I'm %npc. You've met me from an odd angle.
+%npc. Not the usual introduction, is it?
+The name's %npc. My face is up here, somewhere.
+[About:Who:Neutral:Activity:BentOver]
+%npc. You might look at my face when I say it.
+I'm %npc. I'll stand up properly in a moment.
+%npc. A strange time to ask.
+[About:Who:Angry:Activity:BentOver]
+%npc, and stop staring at my backside.
+%npc. Now eyes up, if you please.
+My name's %npc. You've seen enough of me already.
+[About:Who:Happy:Activity:PleasuringSelf]
+I'm %npc. Well, you've seen more of me than my name.
+%npc. A memorable first meeting, I'd say.
+The name's %npc. You can forget the rest of what you saw.
+[About:Who:Neutral:Activity:PleasuringSelf]
+%npc. Now can I get back to what I was doing?
+I'm %npc. This isn't usually how I introduce myself.
+%npc. Can we talk names another time?
+[About:Who:Angry:Activity:PleasuringSelf]
+%npc, and you've no business knowing it.
+%npc. Now leave me to it.
+My name's %npc. Is that all you came in for?
+[About:Who:Happy:Activity:PleasureOral]
+I'm %npc. Excuse the mouth, it's been busy.
+%npc. Not my usual way to meet people.
+The name's %npc. We'll shake hands later.
+[About:Who:Neutral:Activity:PleasureOral]
+%npc. Can introductions wait?
+I'm %npc. Now, if you'll excuse us.
+%npc. We're a little occupied.
+[About:Who:Angry:Activity:PleasureOral]
+%npc. Now get out, the pair of us are busy.
+%npc, and that's all you'll get.
+It's %npc, and we were busy.
+[About:Who:Happy:Activity:PleasureOral:Male]
+I'm %npc. Him? Never mind about him.
+%npc. He won't introduce himself, he's busy.
+The name's %npc. He'll keep.
+[About:Who:Neutral:Activity:PleasureOral:Male]
+%npc. Can it wait until he's done?
+I'm %npc. He doesn't care what my name is right now.
+%npc. Now let me get back to him.
+[About:Who:Angry:Activity:PleasureOral:Male]
+%npc. Now leave him and me alone.
+%npc, and he'd like you gone quickly.
+It's %npc. He's waiting.
+[About:Who:Happy:Activity:PleasureOral:Female]
+I'm %npc. Her? Never mind about her.
+%npc. She won't introduce herself, she's busy.
+The name's %npc. She'll keep.
+[About:Who:Neutral:Activity:PleasureOral:Female]
+%npc. Can it wait until she's done?
+I'm %npc. She doesn't care what my name is right now.
+%npc. Now let me get back to her.
+[About:Who:Angry:Activity:PleasureOral:Female]
+%npc. Now leave her and me alone.
+%npc, and she'd like you gone quickly.
+It's %npc. She's waiting.
+[About:Who:Happy:Activity:PleasureHands]
+I'm %npc. I'd offer my hand, but it's taken.
+%npc. Pleased to meet you, in a manner of speaking.
+The name's %npc. Hands are busy, as you see.
+[About:Who:Neutral:Activity:PleasureHands]
+%npc. Can we save names for later?
+I'm %npc. A little occupied.
+%npc. Now, if you don't mind.
+[About:Who:Angry:Activity:PleasureHands]
+%npc. Now go and leave us to it.
+%npc, and you're interrupting.
+It's %npc, and my hands are full.
+[About:Who:Happy:Activity:PleasureHands:Male]
+I'm %npc. My hand's on him, I'm afraid, not free for shaking.
+%npc. He'd say hello, but he's distracted.
+The name's %npc. He won't remember you.
+[About:Who:Neutral:Activity:PleasureHands:Male]
+%npc. He's close, so be quick.
+I'm %npc. He doesn't need to know yours.
+%npc. Now let me finish with him.
+[About:Who:Angry:Activity:PleasureHands:Male]
+%npc. And he'd like you gone.
+%npc. Leave him and me be.
+It's %npc. Now go away and let him finish.
+[About:Who:Happy:Activity:PleasureHands:Female]
+I'm %npc. My hand's on her, I'm afraid, not free for shaking.
+%npc. She'd say hello, but she's distracted.
+The name's %npc. She won't remember you.
+[About:Who:Neutral:Activity:PleasureHands:Female]
+%npc. She's close, so be quick.
+I'm %npc. She doesn't need to know yours.
+%npc. Now let me finish with her.
+[About:Who:Angry:Activity:PleasureHands:Female]
+%npc. And she'd like you gone.
+%npc. Leave her and me be.
+It's %npc. Away with you.
+[About:Who:Happy:Activity:Intercourse]
+I'm %npc. Forgive me if I don't get up.
+%npc. The strangest introduction I've ever made.
+The name's %npc. You've caught me at my most honest.
+[About:Who:Neutral:Activity:Intercourse]
+%npc. Can introductions wait until we've finished?
+I'm %npc. Now, really, we're busy.
+%npc. Is this truly the moment?
+[About:Who:Angry:Activity:Intercourse]
+%npc, and now you can get out.
+%npc. That's all you're getting.
+It's %npc, and you're intruding.
+[About:Who:Happy:Activity:Intercourse:Male]
+I'm %npc. He's too busy for names.
+%npc. He'd introduce himself, but he's rather occupied.
+The name's %npc. Don't mind him.
+[About:Who:Neutral:Activity:Intercourse:Male]
+%npc. He's not stopping, so be quick.
+I'm %npc. Can this wait until he's done?
+%npc. He doesn't care, and neither do I.
+[About:Who:Angry:Activity:Intercourse:Male]
+%npc. Now leave him and me be.
+%npc, and he wants you gone.
+It's %npc. Now get out of here.
+[About:Who:Happy:Activity:Intercourse:Female]
+I'm %npc. She's too busy for names.
+%npc. She'd introduce herself, but she's rather occupied.
+The name's %npc. Don't mind her.
+[About:Who:Neutral:Activity:Intercourse:Female]
+%npc. She's not stopping, so be quick.
+I'm %npc. Can this wait until she's done?
+%npc. She doesn't care, and neither do I.
+[About:Who:Angry:Activity:Intercourse:Female]
+%npc. Now leave her and me be.
+%npc, and she wants you gone.
+It's %npc. Out with you.
+[About:Role:Happy:Activity:Dancing]
+I dance, of course! What else would I be doing?
+Dancing, mostly. Everything else is just waiting to dance.
+I keep people's eyes busy and my feet busier.
+[About:Role:Neutral:Activity:Dancing]
+I dance. You can see that much.
+Dancing pays, or it passes the time. Either way.
+I move. People watch. That's the work.
+[About:Role:Angry:Activity:Dancing]
+Isn't it obvious? I dance.
+What does it look like I do?
+I dance, and you're in my way.
+[About:Role:Happy:Activity:BentOver]
+What do I do? At the moment, I bend over, apparently.
+My trade? You've caught me in an awkward part of it.
+Ask me again when I'm upright and I'll tell you properly.
+[About:Role:Neutral:Activity:BentOver]
+My work isn't always done standing straight.
+Right now? Bending. Ask again later.
+Whatever I do, it's not this all the time.
+[About:Role:Angry:Activity:BentOver]
+Ask me when I'm upright.
+Not while you're staring at me like that.
+That's none of your business, from that angle.
+[About:Role:Happy:Activity:PleasuringSelf]
+Right now? You can see exactly what I do.
+My trade can wait. This can't.
+Ask me later, when I've finished and I'm thinking clearly.
+[About:Role:Neutral:Activity:PleasuringSelf]
+Can we talk about work some other time?
+What I do for coin is nothing to do with what you just saw.
+Not now. Really not now.
+[About:Role:Angry:Activity:PleasuringSelf]
+You walk in on this and ask about my trade?
+None of your business, in any sense.
+Go and ask someone with free hands.
+[About:Role:Happy:Activity:PleasureOral]
+At the moment? Something I'm rather good at.
+Ha! What do I do? You've just seen it.
+My trade can wait. My mouth is busy.
+[About:Role:Neutral:Activity:PleasureOral]
+Ask again later. We're occupied.
+My work and this are separate things.
+Not now. Some other time.
+[About:Role:Angry:Activity:PleasureOral]
+Can't you see we're busy?
+That can wait, and so can you, outside.
+That's none of your business at all.
+[About:Role:Happy:Activity:PleasureHands]
+Right now? Clever things with my hands.
+My trade? You've caught me practising something else.
+I'm good with my hands. As you can see.
+[About:Role:Neutral:Activity:PleasureHands]
+Ask later. My hands are full.
+Not the time for talk of trades.
+My work can wait a moment. This can't.
+[About:Role:Angry:Activity:PleasureHands]
+You'd ask about work now?
+Go away and ask someone else.
+Not your business, any of it.
+[About:Role:Happy:Activity:Intercourse]
+At the moment? Something very enjoyable.
+Ha! My trade can wait. We're busy.
+Ask me again when we've finished. I'll be more talkative.
+[About:Role:Neutral:Activity:Intercourse]
+This isn't the moment for that question.
+We're busy. Ask again later.
+My trade? Later. Much later.
+[About:Role:Angry:Activity:Intercourse]
+You barge in on this and ask about work?
+Out, and take your questions with you.
+None of your business.
+[About:Opinion:Happy:Activity:Dancing]
+%target? Can your kind dance? Show me!
+Every %target I've danced for clapped. So, good.
+I like anyone who stops to watch me dance.
+[About:Opinion:Neutral:Activity:Dancing]
+%target, hm? Depends whether they can keep a rhythm.
+I judge people by their feet. Ask me again after a dance.
+Some %target folk dance well, some don't.
+[About:Opinion:Angry:Activity:Dancing]
+%target folk always step on my toes.
+I've no opinion, and no time. I'm dancing.
+Ask someone who isn't busy.
+[About:Opinion:Happy:Activity:PleasuringSelf]
+Your kind? I'm in a very forgiving mood right now.
+I think rather well of everyone at the moment.
+%target? Ask me again when I'm thinking clearly.
+[About:Opinion:Neutral:Activity:PleasuringSelf]
+You want my opinion of %target folk now?
+I've no thoughts to spare for that right now.
+Ask me later. Please.
+[About:Opinion:Angry:Activity:PleasuringSelf]
+My opinion? Your kind have no manners.
+I think you should leave. That's my opinion.
+You walked in on this to ask that?
+[About:Opinion:Happy:Activity:PleasureOral]
+%target? Hm. I'm feeling generous to everyone at the moment.
+We like everyone right now.
+Your kind's fine, I suppose. Ask later.
+[About:Opinion:Neutral:Activity:PleasureOral]
+We're busy, and you want to talk about %target folk?
+That can surely wait a little.
+I've no opinions to share at this moment.
+[About:Opinion:Angry:Activity:PleasureOral]
+My opinion is that you should go.
+Your kind have terrible timing.
+Opinions? Not now, of all moments.
+[About:Opinion:Happy:Activity:Intercourse]
+Right now, I love everyone. Ask me again later.
+%target? Bless them all. I'm in a good mood.
+Your kind are fine. Lovely, even. Now go.
+[About:Opinion:Neutral:Activity:Intercourse]
+Is this really what you want to discuss right now?
+We're a little busy for opinions.
+Later, maybe, when we're decent.
+[About:Opinion:Angry:Activity:Intercourse]
+My opinion is that you're intruding.
+%target folk clearly have no shame.
+Get out, that's my opinion.
+[About:Repeat:Neutral:Activity:Dancing]
+I told you already, between steps.
+Same answer as before, still dancing.
+I've said it. Keep up.
+[About:Repeat:Angry:Activity:Dancing]
+I already told you. Let me dance.
+Asking again won't stop my feet.
+Asked and answered. Move.
+[About:Repeat:Neutral:Activity:PleasuringSelf]
+I already answered you. Can I carry on?
+Same as before. Now please let me be.
+I told you. Now let me finish.
+[About:Repeat:Angry:Activity:PleasuringSelf]
+You heard me the first time. Get out!
+I'm not saying it again, not like this.
+Asked and answered. Leave!
+[About:Repeat:Neutral:Activity:PleasureOral]
+We told you already. Can we get back to it?
+Same answer as before. Now, please.
+You've had your answer.
+[About:Repeat:Angry:Activity:PleasureOral]
+We answered you. Now go away!
+Ask again and you'll regret it.
+Enough questions. Out!
+[About:Repeat:Neutral:Activity:PleasureHands]
+I told you already. My hands are still busy.
+Same as before. May I continue?
+You've asked that. I've answered.
+[About:Repeat:Angry:Activity:PleasureHands]
+I already told you! Leave us!
+Again? Get out, I've answered you.
+Not saying it twice. Go!
+[About:Repeat:Neutral:Activity:Intercourse]
+We told you. We're still busy.
+Same answer. Can we finish now?
+You've had your answer. Twice now.
+[About:Repeat:Angry:Activity:Intercourse]
+We answered you. Leave!
+Ask once more and we'll call the guard.
+Enough questions! Get out of here!
+[About:Opinion:Happy:Activity:Standing]
+%target? I've stood beside plenty. Decent folk, mostly.
+I like anyone who'll stand and chat a while.
+Your kind? Fine company for an idle moment.
+[About:Opinion:Neutral:Activity:Standing]
+%target folk pass by here often enough. No complaints.
+I've no strong opinion. I just stand and watch them go by.
+Some good, some bad. Like everyone who walks past.
+[About:Opinion:Angry:Activity:Standing]
+%target folk never stop shoving past me.
+I don't think much of your kind, standing here.
+Ask someone in a better mood.
+[About:Opinion:Happy:Activity:Sitting]
+Your kind? Sit down and I'll tell you all good things.
+%target folk are fine company over a rest.
+I like anyone who'll sit and talk.
+[About:Opinion:Neutral:Activity:Sitting]
+I've no thoughts on that worth getting up for.
+%target? They're people. Some sit, some don't.
+Ask me when I've rested.
+[About:Opinion:Angry:Activity:Sitting]
+Your kind never let a body sit in peace.
+I've no kind words for %target folk.
+Leave me to my seat and my opinions.
+[About:Opinion:Happy:Activity:BentOver]
+Ask me again when I'm upright. But fine, I like your kind.
+%target? Friendly enough, mostly.
+You're polite from back there. Good sign.
+[About:Opinion:Neutral:Activity:BentOver]
+Strange time to ask, from this angle.
+%target folk are fine. Can I stand up now?
+No real opinion. I'm busy.
+[About:Opinion:Angry:Activity:BentOver]
+Your kind stare too much, that's my opinion.
+%target folk have no manners. Clearly.
+Go away and take your questions.
+[About:Opinion:Happy:Activity:PleasureHands]
+Your kind? Mm, I'm fond of everyone right now.
+%target? Lovely folk, I'm sure.
+Ask me later, but the answer's good.
+[About:Opinion:Neutral:Activity:PleasureHands]
+My hands are busy and so is my head.
+%target folk are fine. Can I get on?
+I'll think about it when I'm finished.
+[About:Opinion:Angry:Activity:PleasureHands]
+Your kind have no shame, that's what I think.
+My opinion? You're intruding.
+%target folk clearly don't knock.
+[About:Repeat:Neutral:Activity:Standing]
+I told you already. Still standing here.
+Same answer as before.
+You've had your answer, standing or not.
+[About:Repeat:Angry:Activity:Standing]
+I already told you. Let me be.
+Asking twice won't change it.
+Asked and answered. Move along.
+[About:Repeat:Neutral:Activity:Sitting]
+I told you. I'm still sitting, and it's still true.
+Same as before, still sitting.
+I've answered that already.
+[About:Repeat:Angry:Activity:Sitting]
+I've told you once. Let me rest.
+Again? I'm not getting up for this.
+You've had your answer. Go.
+[About:Repeat:Neutral:Activity:BentOver]
+I've told you, from this very angle.
+Same as before. Still bent over.
+Asked and answered, upside down or not.
+[About:Repeat:Angry:Activity:BentOver]
+I already said! Stop staring and go.
+Again? Really, from back there?
+Not saying it twice, especially like this.

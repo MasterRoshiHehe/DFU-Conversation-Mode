@@ -16,7 +16,7 @@ namespace ConversationMode
 {
     public static class CMTest
     {
-        public const int ApiVersion = 6;   // v0.77.6: + PickedKeys, State, RaiseFists, Zoom, Moment; v0.77.8: + Stare, IdleNow; v0.77.10: + PanelLines, Zoom switches to View
+        public const int ApiVersion = 10;   // v0.99.16: + SetMaskPart, MaskAt (v0.99.17: MaskAt reads the talk NPC's sidecar mask); v0.88.0: + HolidayState, HolidayDate; v0.87.0: + FaceState; v0.86.8: + ExitState; v0.77.6: + PickedKeys, State, RaiseFists, Zoom, Moment; v0.77.8: + Stare, IdleNow; v0.77.10: + PanelLines, Zoom switches to View
 
         // ---------------- Sandbox ----------------
         public static bool Sandbox;                                   // set by the companion for the length of its run
@@ -378,7 +378,33 @@ namespace ConversationMode
         public static void SetLowerTags(string[] variants) { FakeLowerTags = variants != null ? new List<string>(variants) : null; }
         public static void ClearLower() { FakeLower = -1; FakeLowerTags = null; }
 
+        // v0.99.16 (ApiVersion 10): fake body mask for Touch. Sandbox only. SetMaskPart(0 none painted, 1 Breasts, 2 Butt,
+        // 3 Crotch) makes TouchVars see a mask with that part under every click (HasMask 1); -1 (or Sandbox off) = the real masks.
+        internal static int FakeMaskPart = -1;
+        public static void SetMaskPart(int part) { FakeMaskPart = part < 0 || part > 3 ? -1 : part; }
+        // The mask lookup on its own for the open talk's NPC (v0.99.17: from its sidecar record): "where|part" for a frame
+        // name (decides Upper/Lower, mood, Cen) at u,v (0..1, top-left), or "none".
+        public static string MaskAt(string frame, float u, float v)
+        {
+            ConversationModeMain cm = ConversationModeMain.Instance;
+            DaggerfallWorkshop.Game.TalkManager tm = DaggerfallWorkshop.Game.TalkManager.Instance;
+            DaggerfallWorkshop.Game.StaticNPC npc = tm != null && tm.CurrentNPCType == DaggerfallWorkshop.Game.TalkManager.NPCType.Static ? tm.StaticNPC : null;
+            BodyMask.Mask m = (cm != null ? cm.BodyMaskFor(npc, frame) : null) ?? BodyMask.FromPng(frame);
+            return m == null ? "none" : m.File + "|" + BodyMask.PartAt(m, u, v);
+        }
+
         // Texture, Frame (DP frame name), DpLower, LowerShown, Lower (what the rules read), SpotUpper, Anchor, LowerTags.
+        // API 7 (v0.86.8): the smooth-exit state (settling, a held asset unload, how many were held, the animation step cap).
+        public static Dictionary<string, string> ExitState()
+        {
+            return new Dictionary<string, string>
+            {
+                { "Settling", ConversationModeMain.exitSettling ? "1" : "0" },
+                { "DeferredUnloads", ConversationModeMain.DeferredUnloads.ToString() },
+                { "AnimDtCap", (1f / 30f).ToString("0.0000", System.Globalization.CultureInfo.InvariantCulture) },
+            };
+        }
+
         public static Dictionary<string, string> PortraitState()
         {
             ConversationModeMain m = ConversationModeMain.Instance;
@@ -387,6 +413,16 @@ namespace ConversationMode
 
         // Shape (X = none), Frame, HasEntry, Why, Records.
         public static Dictionary<string, string> MouthState() { return MouthOverlay.TestState(); }
+
+        // v0.87.0 (ApiVersion 8): the face engine (Face.cs): Rest / Lasting / Timed / TimedLeft / Shown (Ang|Hap|Neutral|Rep),
+        // Feel / FeelStart / Intensity (hidden inner state), LastMoment / LastFace, Requests / Skipped, DpOwner (DP 1.10.0+ owner API).
+        public static Dictionary<string, string> FaceState() { return Face.State(); }
+
+        // v0.88.0 (ApiVersion 9): holidays (Holidays.cs). HolidayState: Enabled, DayOfYear, Region, Town (the region's occasions
+        // today), and for the open talk Occasions ("Name:Day|Eve|After:Keen[:R]"), Prime, Occasion (Ask row), GreetOccasion,
+        // GreetRow, Lines. HolidayDate(doy, region): pin the calendar's day of year / region index (-1 = real); clears the caches.
+        public static Dictionary<string, string> HolidayState() { return Holidays.State(Social.Current); }
+        public static void HolidayDate(int doy, int region) { Holidays.TestDoy = doy; Holidays.TestRegion = region; Holidays.Reset(); }
 
         // The saved record of any NPC by key (from Npcs() or State()), without opening a talk. Empty when the NPC has no
         // record yet. Same field names as State() where they overlap.

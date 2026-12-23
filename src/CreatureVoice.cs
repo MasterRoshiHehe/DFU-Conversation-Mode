@@ -26,6 +26,45 @@ namespace ConversationMode
             public float Pitch = 1f, ClickPitch = 1f, Volume = 1f, Cadence = 1f;
             public string Reverb = "Off";
             public float ReverbMix = 1f, Echo, EchoDecay = 0.4f, EchoWet = 0.3f, Distortion, LowPass, Chorus, Phaser;
+            public float Tail;   // v0.86.7: seconds the reverb/echo keep ringing after the last bark (and past the talk's end)
+            public bool Rings { get { return Echo > 0f || Chorus > 0f || Phaser > 0f || (Reverb != "Off" && ReverbMix > 0f); } }
+        }
+
+        // v0.86.7 (user 2026-12-21: effects seemed cut off by the next bark): Unity runs an AudioSource's filter chain only
+        // while the source plays something, so between barks (and when the last bark ends) the reverb/echo tail stopped dead
+        // and the next bark restarted it from nothing. While a ringing profile is on, the voice source plays a silent loop so
+        // the filters never stop; when the talk ends the filters stay on for the profile's Tail, then the loop stops.
+        static AudioClip silence;
+        static float tailUntil = -1f;
+        static AudioClip Silence()
+        {
+            if (silence != null) return silence;
+            int n = 4410;
+            silence = AudioClip.Create("CMVoiceSilence", n, 1, 44100, false);
+            silence.SetData(new float[n], 0);
+            return silence;
+        }
+        static void KeepAlive(AudioSource s, bool on)
+        {
+            if (s == null) return;
+            bool ours = s.clip != null && s.clip == silence;
+            if (on)
+            {
+                if (ours && s.isPlaying) return;
+                s.clip = Silence(); s.loop = true; s.volume = 1f; s.Play();
+            }
+            else if (ours)
+            {
+                s.Stop(); s.loop = false; s.clip = null;
+            }
+        }
+        // From LateUpdate every frame (cheap when no tail is pending): ends a talk's tail once it has rung out.
+        public static void TickTail()
+        {
+            if (tailUntil < 0f || Time.unscaledTime < tailUntil) return;
+            tailUntil = -1f;
+            if (appliedFor != null) return;   // a new talk took the source over
+            try { SetFilters(null, null); } catch { }
         }
 
         static string appliedFor;     // NPC key the filters are set for
@@ -71,6 +110,7 @@ namespace ConversationMode
             p.LowPass = Mathf.Clamp(Web.Sum("VoiceLowPass", c, 0f, Web.NoBuiltIn, null, -1, w), 0f, 22000f);
             p.Chorus = Mathf.Clamp01(Web.Sum("VoiceChorus", c, 0f, Web.NoBuiltIn, null, -1, w));
             p.Phaser = Mathf.Clamp01(Web.Sum("VoicePhaser", c, 0f, Web.NoBuiltIn, null, -1, w));
+            p.Tail = Mathf.Clamp(Web.Sum("VoiceTail", c, 0f, Web.NoBuiltIn, null, -1, w), 0f, 8f);
             return p;
         }
 
@@ -79,8 +119,9 @@ namespace ConversationMode
         {
             string who = c != null && c.Npc != null ? c.Npc.Key : null;
             if (!Enabled || who == null) { if (appliedFor != null) Clear(); return null; }
-            if (who == appliedFor) return current;
+            if (who == appliedFor) { if (current != null && current.Rings) KeepAlive(s, true); return current; }
             appliedFor = who;
+            tailUntil = -1f;
             current = null;
             try { current = Build(c, KeyFor(c)); }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Creature voice: profile failed: " + e.Message); }
@@ -102,10 +143,14 @@ namespace ConversationMode
             return p.Absolute ? p.ClickPitch : npcPitch * p.ClickPitch;
         }
 
+        // Talk ended: a ringing profile keeps its filters (and the silent loop) for its Tail, then TickTail switches them off.
         public static void Clear()
         {
+            Profile was = current;
             appliedFor = null;
             current = null;
+            if (was != null && was.Rings && was.Tail > 0f && filtersOn != null) { tailUntil = Time.unscaledTime + was.Tail; return; }
+            tailUntil = -1f;
             try { SetFilters(null, null); } catch { }
         }
 
@@ -141,6 +186,7 @@ namespace ConversationMode
                 if (chorus != null) chorus.enabled = false;
                 if (echo != null) echo.enabled = false;
                 if (reverb != null) reverb.enabled = false;
+                try { KeepAlive(filtersOn.GetComponent<AudioSource>(), false); } catch { }
                 return;
             }
             Ensure(s);
@@ -176,6 +222,7 @@ namespace ConversationMode
                     reverb.reflectionsLevel = Mathf.Clamp(reverb.reflectionsLevel + mb, -10000f, 1000f);
                 }
             }
+            KeepAlive(s, p.Rings);
         }
 
         internal static bool TryPreset(string word, out AudioReverbPreset rp)
@@ -214,6 +261,13 @@ namespace ConversationMode
             if (Build(c, "FlameAtronach").Phaser <= 0f) return "Flame Atronach has no phaser";
             if (Build(c, "Vampire") != null) return "Vampire has a voice profile";
             if (Build(c, "Dremora") != null) return "Dremora has a profile (user: waits)";
+            foreach (string must in new[] { "Ghost", "FlameAtronach", "DaedraSeductress", "Spriggan" })
+            {
+                Profile r = Build(c, must);
+                if (!r.Rings) return must + ": no reverb/echo/chorus/phaser (user: effects must be noticeable)";
+                if (r.Tail <= 0f) return must + ": no tail time (VoiceTail)";
+            }
+            if (Build(c, "Ghost").Echo <= 0f || Build(c, "Ghost").EchoWet < 0.4f) return "Ghost echo too faint";
             string ph = VoicePhaser.SelfTest();
             if (ph != "ok") return "phaser: " + ph;
             return "ok";

@@ -91,13 +91,15 @@ namespace ConversationMode
             return Mathf.Clamp(1f + shape + wobble + jitter, 0.6f, 1.5f);
         }
 
+        static AudioClip clipSD;   // v1.0 Text > SoundStyle: CMVoiceClick_SD (Daggerfall-style copy)
         static AudioClip Clip()
         {
-            if (loaded) return clip;
+            if (loaded) return SoundStyle.Pick(clip, clipSD);
             loaded = true;
             try { clip = mod != null ? mod.GetAsset<AudioClip>("CMVoiceClick") : null; } catch { clip = null; }
             if (clip == null) Debug.LogWarning("[ConversationMode] Voice clicks: CMVoiceClick not loaded.");
-            return clip;
+            clipSD = SoundStyle.LoadSD(mod, "CMVoiceClick");
+            return SoundStyle.Pick(clip, clipSD);
         }
 
         internal static AudioSource Source()

@@ -94,7 +94,7 @@ namespace ConversationMode
                 // The time-away lines are one flavour among others: [Sum:RecognitionWhenChance] (else Band:Mood with its
                 // race / social / children variants).
                 if (when != null && SocialActs.Roll(c, "recogwhen") >= Web.Sum("RecognitionWhenChance", c, 0f, Web.NoBuiltIn, v)) when = null;
-                string m = mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
+                string m = Face.LineMood(mood);   // v0.90.2
                 var kinds = new List<string>();
                 if (!string.IsNullOrEmpty(when)) { kinds.Add("Recognize:" + band + ":" + when + ":" + m); kinds.Add("Recognize:" + band + ":" + when); }
                 kinds.Add("Recognize:" + band + ":" + m);

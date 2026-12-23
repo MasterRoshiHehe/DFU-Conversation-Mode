@@ -1,0 +1,3712 @@
+# Double down (CM 0.99.22+), Player Writer 2: the bold compliment row (a whole spoken line).
+# [Row:DoubleDown:<Trigger>:<Tone>] > [Row:DoubleDown:<Family>:<Tone>] > [Row:DoubleDown:<Tone>]; variants as usual.
+# Keys: mods/ConversationMode/keys/double-down-keys-0.99.22.md. Adults only (code guard). Khajiit: auto-converted, hand :Khajiit sections where it reads badly.
+
+[Row:DoubleDown:Polite]
+I will not pretend otherwise. You are the loveliest sight I have seen in a long while.
+Call it admiration, then. You are truly beautiful.
+I will not lie to you. You are worth every bit of the attention.
+
+[Row:DoubleDown:Polite:Khajiit]
+This one will not pretend otherwise. You are the loveliest sight it has seen in a long while.
+Call it admiration, then. You are truly beautiful.
+This one will not lie to you. You are worth every bit of the attention.
+
+[Row:DoubleDown:Normal]
+Can you blame me? You're the finest sight in this city.
+I'm not going to pretend. You look incredible.
+What can I say? You're hard to ignore.
+
+[Row:DoubleDown:Blunt]
+I'd do it again. You look too damn good.
+You're gorgeous, and you know it.
+Can't help it. You're worth the trouble.
+
+[Row:DoubleDown:Stare:Polite]
+Can you blame me? You are well worth staring at.
+I confess I was staring. You are far too lovely not to.
+My eyes have never wandered to anything finer.
+
+[Row:DoubleDown:Stare:Normal]
+Can you blame me? You're the finest sight in this city.
+I was looking. You're worth looking at.
+Hard not to stare when you look like that.
+
+[Row:DoubleDown:Stare:Blunt]
+Can't help it. You're worth looking at.
+Yes, I was staring. Have you seen yourself?
+I'd stare again. You've got a body worth staring at.
+
+[Row:DoubleDown:Stare:Busted:Polite]
+I was, and I will not deny it. You are a vision.
+Guilty, I admit. Beauty like yours deserves an audience.
+I could hardly look anywhere else with you standing there.
+
+[Row:DoubleDown:Stare:Busted:Normal]
+Caught me. Can you blame me, though?
+Guilty. You're the best-looking thing in this town.
+I was. You'd stare too if you saw what I see.
+
+[Row:DoubleDown:Stare:Busted:Normal:Khajiit]
+Caught this one. Can you blame it, though?
+Guilty. You're the best-looking thing in this town.
+This one was. You'd stare too if you saw what this one sees.
+
+[Row:DoubleDown:Stare:Busted:Blunt]
+Course I was staring. Look at you.
+Caught me. Worth it, too.
+I was staring, and I'll keep staring. You're a feast for the eyes.
+
+[Row:DoubleDown:Stare:EyesUp:Polite]
+Your eyes are lovely too, but the rest of you is just as fine.
+I know where your eyes are. I simply admire all of you.
+Your eyes are beautiful, though they have stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Khajiit]
+Your eyes are lovely too, but the rest of you is just as fine.
+This one knows where your eyes are. It simply admires all of you.
+Your eyes are beautiful, though they have stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Normal]
+I know. The rest of you is just as worth looking at.
+Your eyes are lovely. So is everything else.
+Up there, down there, you look good everywhere.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt]
+I know where your eyes are. Mine like the view lower down.
+Eyes are nice. The rest is better.
+Sure, but your eyes aren't the best part of you.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Khajiit]
+This one knows where your eyes are. It prefers the view lower down.
+Eyes are nice. The rest is better.
+Sure, but your eyes aren't the best part of you.
+
+[Row:DoubleDown:Stare:Again:Polite]
+Again, yes. I find I cannot help it around you.
+Twice now, I know. You are simply that captivating.
+I would be a liar to promise it will not happen a third time.
+
+[Row:DoubleDown:Stare:Again:Normal]
+Yes, again. You keep giving me reasons.
+What can I say? I can't stop. You're that good-looking.
+Twice now. Blame yourself for looking like that.
+
+[Row:DoubleDown:Stare:Again:Normal:Khajiit]
+Yes, again. You keep giving this one reasons.
+What can this one say? It cannot stop. You're that good-looking.
+Twice now. Blame yourself for looking like that.
+
+[Row:DoubleDown:Stare:Again:Blunt]
+Again, and I'm not stopping. You look too good.
+Yep, still looking. Get used to it.
+You keep catching me because I keep looking. You're worth it.
+
+[Row:DoubleDown:Stare:Noticed:Polite]
+Since you have noticed, I will say it plainly. You are beautiful.
+You caught my eye and kept it. Take that as the compliment it is.
+I see you noticed. I would be a fool to look anywhere else.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Khajiit]
+Since you have noticed, this one will say it plainly. You are beautiful.
+You caught this one's eye and kept it. Take that as the compliment it is.
+This one sees you noticed. It would be a fool to look anywhere else.
+
+[Row:DoubleDown:Stare:Noticed:Normal]
+Yes, I'm looking. You're worth it.
+You noticed? Good. You should know how good you look.
+Since you caught me, I'll say it. You're gorgeous.
+
+[Row:DoubleDown:Stare:Noticed:Blunt]
+Yeah, I'm looking. Hard not to.
+You saw that, did you? Good, because I like what I see.
+Noticed me looking? Then you know you're worth a good long stare.
+
+[Row:DoubleDown:Touch:Polite]
+I could not keep my hands to myself. You are stunning.
+Beauty like yours tempts a touch, and I am only mortal.
+I will not take it back. You are worth the risk.
+
+[Row:DoubleDown:Touch:Normal]
+Couldn't help myself. You're stunning.
+Can you blame me? You're irresistible.
+One touch wasn't nearly enough, you know.
+
+[Row:DoubleDown:Touch:Normal:Khajiit]
+This one couldn't help itself. You're stunning.
+Can you blame this one? You're irresistible.
+One touch wasn't nearly enough, you know.
+
+[Row:DoubleDown:Touch:Blunt]
+Couldn't keep my hands to myself. You're gorgeous.
+Can't help it. You feel as good as you look.
+My hands know a good thing when they find one.
+
+[Row:DoubleDown:Touch:Blunt:Khajiit]
+This one couldn't keep its hands to itself. You're gorgeous.
+Can't help it. You feel as good as you look.
+This one's hands know a good thing when they find one.
+
+[Row:DoubleDown:Touch:Enjoy:Polite]
+I am glad it pleased you, because you are a delight to touch.
+You seem to like that, and I like you very much.
+If that pleased you, imagine what else I could do.
+
+[Row:DoubleDown:Touch:Enjoy:Normal]
+Liked that, did you? So did I.
+You're as soft as you are beautiful.
+Feels like we both enjoyed that.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt]
+You liked that. I could tell.
+You feel even better than you look.
+Want more? I'm happy to oblige.
+
+[Row:DoubleDown:Touch:Tease:Polite]
+Tease me all you wish. You are still worth every bit of it.
+You may laugh, but I meant every bit of that touch.
+You are lovely when you tease, did you know that?
+
+[Row:DoubleDown:Touch:Tease:Normal]
+Tease all you like. I'd do it again.
+Laugh if you want. You're still gorgeous.
+You're cute when you tease. Very cute.
+
+[Row:DoubleDown:Touch:Tease:Blunt]
+Keep teasing and I'll keep touching.
+Mock me all you want. You've got a body made for touching.
+Laugh it up. My hands aren't done admiring you.
+
+[Row:DoubleDown:Touch:Flinch:Polite]
+I startled you, but I could not resist someone so lovely.
+Easy. I mean only admiration. You are beautiful.
+Even your startle is graceful, I must say.
+
+[Row:DoubleDown:Touch:Flinch:Normal]
+Easy there. You're just too lovely not to touch.
+Jumpy, aren't you? Can't blame me, looking like that.
+Easy. I only touch what I admire.
+
+[Row:DoubleDown:Touch:Flinch:Blunt]
+Jumpy. Doesn't change how good you feel.
+Easy. You're too fine to leave alone.
+Flinch all you like. Worth it.
+
+[Row:DoubleDown:Touch:Slap:Polite]
+A fair blow, and still worth it for a beauty such as you.
+Strike me again if you wish. You are still magnificent.
+I would risk a hundred slaps for one more moment near you.
+
+[Row:DoubleDown:Touch:Slap:Normal]
+Worth it. Every bit of it.
+Hit me again if you like. You're still gorgeous.
+That stung. You're still the best thing I've touched all year.
+
+[Row:DoubleDown:Touch:Slap:Blunt]
+Worth the slap. Easily.
+Good arm. Better body.
+Slap me all you want. I'd do it again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Khajiit]
+Worth the slap. Easily.
+Good arm. Better body.
+Slap this one all you want. It would do it again.
+
+[Row:DoubleDown:Peek:Polite]
+How could anyone look away from you?
+Enough? I have barely begun to admire you.
+Grant me a moment longer. Beauty like yours is rare.
+
+[Row:DoubleDown:Peek:Normal]
+You're far too lovely to stop looking at.
+Enough? Not even close.
+Just a little longer. You're worth every moment.
+
+[Row:DoubleDown:Peek:Blunt]
+Not done looking. You're too good to stop.
+Enough? I could look at you all night.
+Not a chance. I'm enjoying the view too much.
+
+[Row:DoubleDown:Cover:Polite]
+There is no need to hide something so lovely.
+Hiding only makes me wish to see more of you.
+You have nothing to be shy about, truly.
+
+[Row:DoubleDown:Cover:Normal]
+Don't hide. You've nothing to be shy about.
+Covering up? That's a shame. You look wonderful.
+No need for that. I like what I see.
+
+[Row:DoubleDown:Cover:Blunt]
+Don't cover up. You look too good for that.
+Hiding it won't stop me thinking about it.
+Why cover the best part?
+
+# ---- Tag variants (after the tone): Size:Breasts:<S>, Size:Butt:Big, Cloth:<State>, Role:<Courtesan|Entertainer>, on the 10 keys the code reaches first ----
+
+[Row:DoubleDown:Stare:Busted:Polite:Size:Breasts:Small]
+I was, and I will not deny it. Who could look away from so dainty a bosom?
+Guilty, I admit. So dainty a bosom deserves an audience.
+I could hardly look anywhere else, with so dainty a bosom so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Size:Breasts:Medium]
+I was, and I will not deny it. Who could look away from so lovely a bosom?
+Guilty, I admit. So lovely a bosom deserves an audience.
+I could hardly look anywhere else, with so lovely a bosom so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Size:Breasts:Large]
+I was, and I will not deny it. Who could look away from so generous a bosom?
+Guilty, I admit. So generous a bosom deserves an audience.
+I could hardly look anywhere else, with so generous a bosom so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Size:Breasts:Huge]
+I was, and I will not deny it. Who could look away from so magnificent a bosom?
+Guilty, I admit. So magnificent a bosom deserves an audience.
+I could hardly look anywhere else, with so magnificent a bosom so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Size:Butt:Big]
+I was, and I will not deny it. Who could look away from so shapely a backside?
+Guilty, I admit. So shapely a backside deserves an audience.
+I could hardly look anywhere else, with so shapely a backside so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Cloth:Clothed]
+I was, and I will not deny it. Who could look away from what lies beneath your clothes?
+Guilty, I admit. What lies beneath your clothes deserves an audience.
+I could hardly look anywhere else, with what lies beneath your clothes so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Cloth:Bare]
+I was, and I will not deny it. Who could look away from such bare beauty?
+Guilty, I admit. Such bare beauty deserves an audience.
+I could hardly look anywhere else, with such bare beauty so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Cloth:Covering]
+I was, and I will not deny it. Who could look away from the beauty you are hiding?
+Guilty, I admit. The beauty you are hiding deserves an audience.
+I could hardly look anywhere else, with the beauty you are hiding so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Cloth:Exposed]
+I was, and I will not deny it. Who could look away from all that you are showing?
+Guilty, I admit. All that you are showing deserves an audience.
+I could hardly look anywhere else, with all that you are showing so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Cloth:Skimpy]
+I was, and I will not deny it. Who could look away from all that your attire reveals?
+Guilty, I admit. All that your attire reveals deserves an audience.
+I could hardly look anywhere else, with all that your attire reveals so near.
+
+[Row:DoubleDown:Stare:Busted:Polite:Role:Courtesan]
+A courtesan as lovely as you must be used to admiring eyes.
+Surely a courtesan of your grace expects to be looked at.
+Admiring you is the least a courtesan of your beauty deserves.
+
+[Row:DoubleDown:Stare:Busted:Polite:Role:Entertainer]
+A performer as lovely as you surely draws every eye.
+You hold a crowd's gaze for a living. Mine is no different.
+Admiring a performer of your beauty is only fitting.
+
+[Row:DoubleDown:Stare:Busted:Normal:Size:Breasts:Small]
+Can you blame me, with a sweet little bosom like yours right there?
+Guilty. A sweet little bosom like yours is hard to ignore.
+I was. Anyone would stare at a sweet little bosom like yours.
+
+[Row:DoubleDown:Stare:Busted:Normal:Size:Breasts:Medium]
+Can you blame me, with a bosom like yours right there?
+Guilty. A bosom like yours is hard to ignore.
+I was. Anyone would stare at a bosom like yours.
+
+[Row:DoubleDown:Stare:Busted:Normal:Size:Breasts:Large]
+Can you blame me, with a bosom as full as yours right there?
+Guilty. A bosom as full as yours is hard to ignore.
+I was. Anyone would stare at a bosom as full as yours.
+
+[Row:DoubleDown:Stare:Busted:Normal:Size:Breasts:Huge]
+Can you blame me, with a bosom as big as yours right there?
+Guilty. A bosom as big as yours is hard to ignore.
+I was. Anyone would stare at a bosom as big as yours.
+
+[Row:DoubleDown:Stare:Busted:Normal:Size:Butt:Big]
+Can you blame me, with a backside as round as yours right there?
+Guilty. A backside as round as yours is hard to ignore.
+I was. Anyone would stare at a backside as round as yours.
+
+[Row:DoubleDown:Stare:Busted:Normal:Cloth:Clothed]
+Can you blame me, with what's under all those clothes right there?
+Guilty. What's under all those clothes is hard to ignore.
+I was. Anyone would stare at what's under all those clothes.
+
+[Row:DoubleDown:Stare:Busted:Normal:Cloth:Bare]
+Can you blame me, with so much bare skin right there?
+Guilty. So much bare skin is hard to ignore.
+I was. Anyone would stare at so much bare skin.
+
+[Row:DoubleDown:Stare:Busted:Normal:Cloth:Covering]
+Can you blame me, with what you're trying to hide right there?
+Guilty. What you're trying to hide is hard to ignore.
+I was. Anyone would stare at what you're trying to hide.
+
+[Row:DoubleDown:Stare:Busted:Normal:Cloth:Exposed]
+Can you blame me, with everything you're showing right there?
+Guilty. Everything you're showing is hard to ignore.
+I was. Anyone would stare at everything you're showing.
+
+[Row:DoubleDown:Stare:Busted:Normal:Cloth:Skimpy]
+Can you blame me, with everything that outfit shows off right there?
+Guilty. Everything that outfit shows off is hard to ignore.
+I was. Anyone would stare at everything that outfit shows off.
+
+[Row:DoubleDown:Stare:Busted:Normal:Role:Courtesan]
+You're a courtesan. Being looked at comes with the trade, doesn't it?
+Can you blame me? You're the finest courtesan in town.
+Looking is half the fun with a courtesan like you.
+
+[Row:DoubleDown:Stare:Busted:Normal:Role:Entertainer]
+You're a performer. People are supposed to watch you.
+Can you blame me? You put on a show just standing there.
+Performers like you are made to be watched.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Size:Breasts:Small]
+Course I was staring. Look at a perky little pair like that.
+Caught me. A perky little pair like that is worth it.
+I was staring, and I'll keep staring at a perky little pair like that.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Size:Breasts:Medium]
+Course I was staring. Look at a fine pair like that.
+Caught me. A fine pair like that is worth it.
+I was staring, and I'll keep staring at a fine pair like that.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Size:Breasts:Large]
+Course I was staring. Look at a big pair like that.
+Caught me. A big pair like that is worth it.
+I was staring, and I'll keep staring at a big pair like that.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Size:Breasts:Huge]
+Course I was staring. Look at an enormous pair like that.
+Caught me. An enormous pair like that is worth it.
+I was staring, and I'll keep staring at an enormous pair like that.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Size:Butt:Big]
+Course I was staring. Look at a big round tush like that.
+Caught me. A big round tush like that is worth it.
+I was staring, and I'll keep staring at a big round tush like that.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Cloth:Clothed]
+Course I was staring. Look at what's under those clothes.
+Caught me. What's under those clothes is worth it.
+I was staring, and I'll keep staring at what's under those clothes.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Cloth:Bare]
+Course I was staring. Look at all that bare skin.
+Caught me. All that bare skin is worth it.
+I was staring, and I'll keep staring at all that bare skin.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Cloth:Covering]
+Course I was staring. Look at what you're covering up.
+Caught me. What you're covering up is worth it.
+I was staring, and I'll keep staring at what you're covering up.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Cloth:Exposed]
+Course I was staring. Look at everything you've got on show.
+Caught me. Everything you've got on show is worth it.
+I was staring, and I'll keep staring at everything you've got on show.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Cloth:Skimpy]
+Course I was staring. Look at everything that little outfit shows.
+Caught me. Everything that little outfit shows is worth it.
+I was staring, and I'll keep staring at everything that little outfit shows.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Role:Courtesan]
+You're a courtesan. Get used to the staring.
+Best-looking courtesan in town. Of course I'm staring.
+A courtesan that fine? I'm going to look.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Role:Entertainer]
+You perform for a living. I'm watching.
+Best show in town, and it's free.
+Get used to it. A performer that fine gets stared at.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Size:Breasts:Small]
+Your eyes are lovely, but so is so dainty a bosom.
+My gaze keeps falling to so dainty a bosom.
+Your eyes are beautiful, though so dainty a bosom is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Size:Breasts:Medium]
+Your eyes are lovely, but so is so lovely a bosom.
+My gaze keeps falling to so lovely a bosom.
+Your eyes are beautiful, though so lovely a bosom is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Size:Breasts:Large]
+Your eyes are lovely, but so is so generous a bosom.
+My gaze keeps falling to so generous a bosom.
+Your eyes are beautiful, though so generous a bosom is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Size:Breasts:Huge]
+Your eyes are lovely, but so is so magnificent a bosom.
+My gaze keeps falling to so magnificent a bosom.
+Your eyes are beautiful, though so magnificent a bosom is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Size:Butt:Big]
+Your eyes are lovely, but so is so shapely a backside.
+My gaze keeps falling to so shapely a backside.
+Your eyes are beautiful, though so shapely a backside is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Cloth:Clothed]
+Your eyes are lovely, but so is what lies beneath your clothes.
+My gaze keeps falling to what lies beneath your clothes.
+Your eyes are beautiful, though what lies beneath your clothes is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Cloth:Bare]
+Your eyes are lovely, but so is such bare beauty.
+My gaze keeps falling to such bare beauty.
+Your eyes are beautiful, though such bare beauty is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Cloth:Covering]
+Your eyes are lovely, but so is the beauty you are hiding.
+My gaze keeps falling to the beauty you are hiding.
+Your eyes are beautiful, though the beauty you are hiding is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Cloth:Exposed]
+Your eyes are lovely, but so is all that you are showing.
+My gaze keeps falling to all that you are showing.
+Your eyes are beautiful, though all that you are showing is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Cloth:Skimpy]
+Your eyes are lovely, but so is all that your attire reveals.
+My gaze keeps falling to all that your attire reveals.
+Your eyes are beautiful, though all that your attire reveals is stiff competition.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Role:Courtesan]
+A courtesan as lovely as you must be used to admiring eyes.
+Surely a courtesan of your grace expects to be looked at.
+Admiring you is the least a courtesan of your beauty deserves.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Role:Entertainer]
+A performer as lovely as you surely draws every eye.
+You hold a crowd's gaze for a living. Mine is no different.
+Admiring a performer of your beauty is only fitting.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Size:Breasts:Small]
+I know. But a sweet little bosom like yours is just as worth looking at.
+Your eyes are nice. So is a sweet little bosom like yours.
+Sure, but a sweet little bosom like yours keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Size:Breasts:Medium]
+I know. But a bosom like yours is just as worth looking at.
+Your eyes are nice. So is a bosom like yours.
+Sure, but a bosom like yours keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Size:Breasts:Large]
+I know. But a bosom as full as yours is just as worth looking at.
+Your eyes are nice. So is a bosom as full as yours.
+Sure, but a bosom as full as yours keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Size:Breasts:Huge]
+I know. But a bosom as big as yours is just as worth looking at.
+Your eyes are nice. So is a bosom as big as yours.
+Sure, but a bosom as big as yours keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Size:Butt:Big]
+I know. But a backside as round as yours is just as worth looking at.
+Your eyes are nice. So is a backside as round as yours.
+Sure, but a backside as round as yours keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Cloth:Clothed]
+I know. But what's under all those clothes is just as worth looking at.
+Your eyes are nice. So is what's under all those clothes.
+Sure, but what's under all those clothes keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Cloth:Bare]
+I know. But so much bare skin is just as worth looking at.
+Your eyes are nice. So is so much bare skin.
+Sure, but so much bare skin keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Cloth:Covering]
+I know. But what you're trying to hide is just as worth looking at.
+Your eyes are nice. So is what you're trying to hide.
+Sure, but what you're trying to hide keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Cloth:Exposed]
+I know. But everything you're showing is just as worth looking at.
+Your eyes are nice. So is everything you're showing.
+Sure, but everything you're showing keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Cloth:Skimpy]
+I know. But everything that outfit shows off is just as worth looking at.
+Your eyes are nice. So is everything that outfit shows off.
+Sure, but everything that outfit shows off keeps pulling my eyes down.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Role:Courtesan]
+You're a courtesan. Being looked at comes with the trade, doesn't it?
+Can you blame me? You're the finest courtesan in town.
+Looking is half the fun with a courtesan like you.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Role:Entertainer]
+You're a performer. People are supposed to watch you.
+Can you blame me? You put on a show just standing there.
+Performers like you are made to be watched.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Size:Breasts:Small]
+My eyes are on a perky little pair like that, not yours.
+Eyes are nice. A perky little pair like that is better.
+Sure, but your eyes can't compete with a perky little pair like that.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Size:Breasts:Medium]
+My eyes are on a fine pair like that, not yours.
+Eyes are nice. A fine pair like that is better.
+Sure, but your eyes can't compete with a fine pair like that.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Size:Breasts:Large]
+My eyes are on a big pair like that, not yours.
+Eyes are nice. A big pair like that is better.
+Sure, but your eyes can't compete with a big pair like that.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Size:Breasts:Huge]
+My eyes are on an enormous pair like that, not yours.
+Eyes are nice. An enormous pair like that is better.
+Sure, but your eyes can't compete with an enormous pair like that.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Size:Butt:Big]
+My eyes are on a big round tush like that, not yours.
+Eyes are nice. A big round tush like that is better.
+Sure, but your eyes can't compete with a big round tush like that.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Cloth:Clothed]
+My eyes are on what's under those clothes, not yours.
+Eyes are nice. What's under those clothes is better.
+Sure, but your eyes can't compete with what's under those clothes.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Cloth:Bare]
+My eyes are on all that bare skin, not yours.
+Eyes are nice. All that bare skin is better.
+Sure, but your eyes can't compete with all that bare skin.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Cloth:Covering]
+My eyes are on what you're covering up, not yours.
+Eyes are nice. What you're covering up is better.
+Sure, but your eyes can't compete with what you're covering up.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Cloth:Exposed]
+My eyes are on everything you've got on show, not yours.
+Eyes are nice. Everything you've got on show is better.
+Sure, but your eyes can't compete with everything you've got on show.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Cloth:Skimpy]
+My eyes are on everything that little outfit shows, not yours.
+Eyes are nice. Everything that little outfit shows is better.
+Sure, but your eyes can't compete with everything that little outfit shows.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Role:Courtesan]
+You're a courtesan. Get used to the staring.
+Best-looking courtesan in town. Of course I'm staring.
+A courtesan that fine? I'm going to look.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Role:Entertainer]
+You perform for a living. I'm watching.
+Best show in town, and it's free.
+Get used to it. A performer that fine gets stared at.
+
+[Row:DoubleDown:Stare:Again:Polite:Size:Breasts:Small]
+Again, yes. I cannot help it with so dainty a bosom before me.
+Twice now, I know. So dainty a bosom is simply that captivating.
+I would be a liar to promise I will stop looking at so dainty a bosom.
+
+[Row:DoubleDown:Stare:Again:Polite:Size:Breasts:Medium]
+Again, yes. I cannot help it with so lovely a bosom before me.
+Twice now, I know. So lovely a bosom is simply that captivating.
+I would be a liar to promise I will stop looking at so lovely a bosom.
+
+[Row:DoubleDown:Stare:Again:Polite:Size:Breasts:Large]
+Again, yes. I cannot help it with so generous a bosom before me.
+Twice now, I know. So generous a bosom is simply that captivating.
+I would be a liar to promise I will stop looking at so generous a bosom.
+
+[Row:DoubleDown:Stare:Again:Polite:Size:Breasts:Huge]
+Again, yes. I cannot help it with so magnificent a bosom before me.
+Twice now, I know. So magnificent a bosom is simply that captivating.
+I would be a liar to promise I will stop looking at so magnificent a bosom.
+
+[Row:DoubleDown:Stare:Again:Polite:Size:Butt:Big]
+Again, yes. I cannot help it with so shapely a backside before me.
+Twice now, I know. So shapely a backside is simply that captivating.
+I would be a liar to promise I will stop looking at so shapely a backside.
+
+[Row:DoubleDown:Stare:Again:Polite:Cloth:Clothed]
+Again, yes. I cannot help it with what lies beneath your clothes before me.
+Twice now, I know. What lies beneath your clothes is simply that captivating.
+I would be a liar to promise I will stop looking at what lies beneath your clothes.
+
+[Row:DoubleDown:Stare:Again:Polite:Cloth:Bare]
+Again, yes. I cannot help it with such bare beauty before me.
+Twice now, I know. Such bare beauty is simply that captivating.
+I would be a liar to promise I will stop looking at such bare beauty.
+
+[Row:DoubleDown:Stare:Again:Polite:Cloth:Covering]
+Again, yes. I cannot help it with the beauty you are hiding before me.
+Twice now, I know. The beauty you are hiding is simply that captivating.
+I would be a liar to promise I will stop looking at the beauty you are hiding.
+
+[Row:DoubleDown:Stare:Again:Polite:Cloth:Exposed]
+Again, yes. I cannot help it with all that you are showing before me.
+Twice now, I know. All that you are showing is simply that captivating.
+I would be a liar to promise I will stop looking at all that you are showing.
+
+[Row:DoubleDown:Stare:Again:Polite:Cloth:Skimpy]
+Again, yes. I cannot help it with all that your attire reveals before me.
+Twice now, I know. All that your attire reveals is simply that captivating.
+I would be a liar to promise I will stop looking at all that your attire reveals.
+
+[Row:DoubleDown:Stare:Again:Polite:Role:Courtesan]
+A courtesan as lovely as you must be used to admiring eyes.
+Surely a courtesan of your grace expects to be looked at.
+Admiring you is the least a courtesan of your beauty deserves.
+
+[Row:DoubleDown:Stare:Again:Polite:Role:Entertainer]
+A performer as lovely as you surely draws every eye.
+You hold a crowd's gaze for a living. Mine is no different.
+Admiring a performer of your beauty is only fitting.
+
+[Row:DoubleDown:Stare:Again:Normal:Size:Breasts:Small]
+Yes, again. A sweet little bosom like yours keeps giving me reasons.
+What can I say? A sweet little bosom like yours is impossible to stop looking at.
+Twice now. Blame a sweet little bosom like yours.
+
+[Row:DoubleDown:Stare:Again:Normal:Size:Breasts:Medium]
+Yes, again. A bosom like yours keeps giving me reasons.
+What can I say? A bosom like yours is impossible to stop looking at.
+Twice now. Blame a bosom like yours.
+
+[Row:DoubleDown:Stare:Again:Normal:Size:Breasts:Large]
+Yes, again. A bosom as full as yours keeps giving me reasons.
+What can I say? A bosom as full as yours is impossible to stop looking at.
+Twice now. Blame a bosom as full as yours.
+
+[Row:DoubleDown:Stare:Again:Normal:Size:Breasts:Huge]
+Yes, again. A bosom as big as yours keeps giving me reasons.
+What can I say? A bosom as big as yours is impossible to stop looking at.
+Twice now. Blame a bosom as big as yours.
+
+[Row:DoubleDown:Stare:Again:Normal:Size:Butt:Big]
+Yes, again. A backside as round as yours keeps giving me reasons.
+What can I say? A backside as round as yours is impossible to stop looking at.
+Twice now. Blame a backside as round as yours.
+
+[Row:DoubleDown:Stare:Again:Normal:Cloth:Clothed]
+Yes, again. What's under all those clothes keeps giving me reasons.
+What can I say? What's under all those clothes is impossible to stop looking at.
+Twice now. Blame what's under all those clothes.
+
+[Row:DoubleDown:Stare:Again:Normal:Cloth:Bare]
+Yes, again. So much bare skin keeps giving me reasons.
+What can I say? So much bare skin is impossible to stop looking at.
+Twice now. Blame so much bare skin.
+
+[Row:DoubleDown:Stare:Again:Normal:Cloth:Covering]
+Yes, again. What you're trying to hide keeps giving me reasons.
+What can I say? What you're trying to hide is impossible to stop looking at.
+Twice now. Blame what you're trying to hide.
+
+[Row:DoubleDown:Stare:Again:Normal:Cloth:Exposed]
+Yes, again. Everything you're showing keeps giving me reasons.
+What can I say? Everything you're showing is impossible to stop looking at.
+Twice now. Blame everything you're showing.
+
+[Row:DoubleDown:Stare:Again:Normal:Cloth:Skimpy]
+Yes, again. Everything that outfit shows off keeps giving me reasons.
+What can I say? Everything that outfit shows off is impossible to stop looking at.
+Twice now. Blame everything that outfit shows off.
+
+[Row:DoubleDown:Stare:Again:Normal:Role:Courtesan]
+You're a courtesan. Being looked at comes with the trade, doesn't it?
+Can you blame me? You're the finest courtesan in town.
+Looking is half the fun with a courtesan like you.
+
+[Row:DoubleDown:Stare:Again:Normal:Role:Entertainer]
+You're a performer. People are supposed to watch you.
+Can you blame me? You put on a show just standing there.
+Performers like you are made to be watched.
+
+[Row:DoubleDown:Stare:Again:Blunt:Size:Breasts:Small]
+Again, and I'm not stopping. Not with a perky little pair like that.
+Yep, still looking at a perky little pair like that. Get used to it.
+You keep catching me because a perky little pair like that keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Size:Breasts:Medium]
+Again, and I'm not stopping. Not with a fine pair like that.
+Yep, still looking at a fine pair like that. Get used to it.
+You keep catching me because a fine pair like that keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Size:Breasts:Large]
+Again, and I'm not stopping. Not with a big pair like that.
+Yep, still looking at a big pair like that. Get used to it.
+You keep catching me because a big pair like that keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Size:Breasts:Huge]
+Again, and I'm not stopping. Not with an enormous pair like that.
+Yep, still looking at an enormous pair like that. Get used to it.
+You keep catching me because an enormous pair like that keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Size:Butt:Big]
+Again, and I'm not stopping. Not with a big round tush like that.
+Yep, still looking at a big round tush like that. Get used to it.
+You keep catching me because a big round tush like that keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Cloth:Clothed]
+Again, and I'm not stopping. Not with what's under those clothes.
+Yep, still looking at what's under those clothes. Get used to it.
+You keep catching me because what's under those clothes keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Cloth:Bare]
+Again, and I'm not stopping. Not with all that bare skin.
+Yep, still looking at all that bare skin. Get used to it.
+You keep catching me because all that bare skin keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Cloth:Covering]
+Again, and I'm not stopping. Not with what you're covering up.
+Yep, still looking at what you're covering up. Get used to it.
+You keep catching me because what you're covering up keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Cloth:Exposed]
+Again, and I'm not stopping. Not with everything you've got on show.
+Yep, still looking at everything you've got on show. Get used to it.
+You keep catching me because everything you've got on show keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Cloth:Skimpy]
+Again, and I'm not stopping. Not with everything that little outfit shows.
+Yep, still looking at everything that little outfit shows. Get used to it.
+You keep catching me because everything that little outfit shows keeps catching my eye.
+
+[Row:DoubleDown:Stare:Again:Blunt:Role:Courtesan]
+You're a courtesan. Get used to the staring.
+Best-looking courtesan in town. Of course I'm staring.
+A courtesan that fine? I'm going to look.
+
+[Row:DoubleDown:Stare:Again:Blunt:Role:Entertainer]
+You perform for a living. I'm watching.
+Best show in town, and it's free.
+Get used to it. A performer that fine gets stared at.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Size:Breasts:Small]
+Since you have noticed, I will say it plainly. So dainty a bosom is worth every glance.
+You caught me admiring so dainty a bosom. Take it as the compliment it is.
+You noticed. Only a fool would look away from so dainty a bosom.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Size:Breasts:Medium]
+Since you have noticed, I will say it plainly. So lovely a bosom is worth every glance.
+You caught me admiring so lovely a bosom. Take it as the compliment it is.
+You noticed. Only a fool would look away from so lovely a bosom.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Size:Breasts:Large]
+Since you have noticed, I will say it plainly. So generous a bosom is worth every glance.
+You caught me admiring so generous a bosom. Take it as the compliment it is.
+You noticed. Only a fool would look away from so generous a bosom.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Size:Breasts:Huge]
+Since you have noticed, I will say it plainly. So magnificent a bosom is worth every glance.
+You caught me admiring so magnificent a bosom. Take it as the compliment it is.
+You noticed. Only a fool would look away from so magnificent a bosom.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Size:Butt:Big]
+Since you have noticed, I will say it plainly. So shapely a backside is worth every glance.
+You caught me admiring so shapely a backside. Take it as the compliment it is.
+You noticed. Only a fool would look away from so shapely a backside.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Cloth:Clothed]
+Since you have noticed, I will say it plainly. What lies beneath your clothes is worth every glance.
+You caught me admiring what lies beneath your clothes. Take it as the compliment it is.
+You noticed. Only a fool would look away from what lies beneath your clothes.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Cloth:Bare]
+Since you have noticed, I will say it plainly. Such bare beauty is worth every glance.
+You caught me admiring such bare beauty. Take it as the compliment it is.
+You noticed. Only a fool would look away from such bare beauty.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Cloth:Covering]
+Since you have noticed, I will say it plainly. The beauty you are hiding is worth every glance.
+You caught me admiring the beauty you are hiding. Take it as the compliment it is.
+You noticed. Only a fool would look away from the beauty you are hiding.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Cloth:Exposed]
+Since you have noticed, I will say it plainly. All that you are showing is worth every glance.
+You caught me admiring all that you are showing. Take it as the compliment it is.
+You noticed. Only a fool would look away from all that you are showing.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Cloth:Skimpy]
+Since you have noticed, I will say it plainly. All that your attire reveals is worth every glance.
+You caught me admiring all that your attire reveals. Take it as the compliment it is.
+You noticed. Only a fool would look away from all that your attire reveals.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Role:Courtesan]
+A courtesan as lovely as you must be used to admiring eyes.
+Surely a courtesan of your grace expects to be looked at.
+Admiring you is the least a courtesan of your beauty deserves.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Role:Entertainer]
+A performer as lovely as you surely draws every eye.
+You hold a crowd's gaze for a living. Mine is no different.
+Admiring a performer of your beauty is only fitting.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Size:Breasts:Small]
+Yes, I'm looking. A sweet little bosom like yours is worth it.
+You noticed? Good. A sweet little bosom like yours deserves the attention.
+Since you caught me, I'll admit a sweet little bosom like yours has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Size:Breasts:Medium]
+Yes, I'm looking. A bosom like yours is worth it.
+You noticed? Good. A bosom like yours deserves the attention.
+Since you caught me, I'll admit a bosom like yours has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Size:Breasts:Large]
+Yes, I'm looking. A bosom as full as yours is worth it.
+You noticed? Good. A bosom as full as yours deserves the attention.
+Since you caught me, I'll admit a bosom as full as yours has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Size:Breasts:Huge]
+Yes, I'm looking. A bosom as big as yours is worth it.
+You noticed? Good. A bosom as big as yours deserves the attention.
+Since you caught me, I'll admit a bosom as big as yours has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Size:Butt:Big]
+Yes, I'm looking. A backside as round as yours is worth it.
+You noticed? Good. A backside as round as yours deserves the attention.
+Since you caught me, I'll admit a backside as round as yours has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Cloth:Clothed]
+Yes, I'm looking. What's under all those clothes is worth it.
+You noticed? Good. What's under all those clothes deserves the attention.
+Since you caught me, I'll admit what's under all those clothes has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Cloth:Bare]
+Yes, I'm looking. So much bare skin is worth it.
+You noticed? Good. So much bare skin deserves the attention.
+Since you caught me, I'll admit so much bare skin has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Cloth:Covering]
+Yes, I'm looking. What you're trying to hide is worth it.
+You noticed? Good. What you're trying to hide deserves the attention.
+Since you caught me, I'll admit what you're trying to hide has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Cloth:Exposed]
+Yes, I'm looking. Everything you're showing is worth it.
+You noticed? Good. Everything you're showing deserves the attention.
+Since you caught me, I'll admit everything you're showing has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Cloth:Skimpy]
+Yes, I'm looking. Everything that outfit shows off is worth it.
+You noticed? Good. Everything that outfit shows off deserves the attention.
+Since you caught me, I'll admit everything that outfit shows off has my full attention.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Role:Courtesan]
+You're a courtesan. Being looked at comes with the trade, doesn't it?
+Can you blame me? You're the finest courtesan in town.
+Looking is half the fun with a courtesan like you.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Role:Entertainer]
+You're a performer. People are supposed to watch you.
+Can you blame me? You put on a show just standing there.
+Performers like you are made to be watched.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Size:Breasts:Small]
+Yeah, I'm looking. Hard not to, with a perky little pair like that.
+You saw that, did you? Good, because I like a perky little pair like that.
+Noticed me looking? A perky little pair like that deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Size:Breasts:Medium]
+Yeah, I'm looking. Hard not to, with a fine pair like that.
+You saw that, did you? Good, because I like a fine pair like that.
+Noticed me looking? A fine pair like that deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Size:Breasts:Large]
+Yeah, I'm looking. Hard not to, with a big pair like that.
+You saw that, did you? Good, because I like a big pair like that.
+Noticed me looking? A big pair like that deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Size:Breasts:Huge]
+Yeah, I'm looking. Hard not to, with an enormous pair like that.
+You saw that, did you? Good, because I like an enormous pair like that.
+Noticed me looking? An enormous pair like that deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Size:Butt:Big]
+Yeah, I'm looking. Hard not to, with a big round tush like that.
+You saw that, did you? Good, because I like a big round tush like that.
+Noticed me looking? A big round tush like that deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Cloth:Clothed]
+Yeah, I'm looking. Hard not to, with what's under those clothes.
+You saw that, did you? Good, because I like what's under those clothes.
+Noticed me looking? What's under those clothes deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Cloth:Bare]
+Yeah, I'm looking. Hard not to, with all that bare skin.
+You saw that, did you? Good, because I like all that bare skin.
+Noticed me looking? All that bare skin deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Cloth:Covering]
+Yeah, I'm looking. Hard not to, with what you're covering up.
+You saw that, did you? Good, because I like what you're covering up.
+Noticed me looking? What you're covering up deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Cloth:Exposed]
+Yeah, I'm looking. Hard not to, with everything you've got on show.
+You saw that, did you? Good, because I like everything you've got on show.
+Noticed me looking? Everything you've got on show deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Cloth:Skimpy]
+Yeah, I'm looking. Hard not to, with everything that little outfit shows.
+You saw that, did you? Good, because I like everything that little outfit shows.
+Noticed me looking? Everything that little outfit shows deserves a good long stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Role:Courtesan]
+You're a courtesan. Get used to the staring.
+Best-looking courtesan in town. Of course I'm staring.
+A courtesan that fine? I'm going to look.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Role:Entertainer]
+You perform for a living. I'm watching.
+Best show in town, and it's free.
+Get used to it. A performer that fine gets stared at.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Size:Breasts:Small]
+I am glad it pleased you. So dainty a bosom is a delight to touch.
+You seem to like that, and I adore so dainty a bosom.
+I could spend all evening admiring so dainty a bosom.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Size:Breasts:Medium]
+I am glad it pleased you. So lovely a bosom is a delight to touch.
+You seem to like that, and I adore so lovely a bosom.
+I could spend all evening admiring so lovely a bosom.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Size:Breasts:Large]
+I am glad it pleased you. So generous a bosom is a delight to touch.
+You seem to like that, and I adore so generous a bosom.
+I could spend all evening admiring so generous a bosom.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Size:Breasts:Huge]
+I am glad it pleased you. So magnificent a bosom is a delight to touch.
+You seem to like that, and I adore so magnificent a bosom.
+I could spend all evening admiring so magnificent a bosom.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Size:Butt:Big]
+I am glad it pleased you. So shapely a backside is a delight to touch.
+You seem to like that, and I adore so shapely a backside.
+I could spend all evening admiring so shapely a backside.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Cloth:Clothed]
+I am glad it pleased you. What lies beneath your clothes is a delight to touch.
+You seem to like that, and I adore what lies beneath your clothes.
+I could spend all evening admiring what lies beneath your clothes.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Cloth:Bare]
+I am glad it pleased you. Such bare beauty is a delight to touch.
+You seem to like that, and I adore such bare beauty.
+I could spend all evening admiring such bare beauty.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Cloth:Covering]
+I am glad it pleased you. The beauty you are hiding is a delight to touch.
+You seem to like that, and I adore the beauty you are hiding.
+I could spend all evening admiring the beauty you are hiding.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Cloth:Exposed]
+I am glad it pleased you. All that you are showing is a delight to touch.
+You seem to like that, and I adore all that you are showing.
+I could spend all evening admiring all that you are showing.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Cloth:Skimpy]
+I am glad it pleased you. All that your attire reveals is a delight to touch.
+You seem to like that, and I adore all that your attire reveals.
+I could spend all evening admiring all that your attire reveals.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Role:Courtesan]
+A courtesan of your grace is bound to tempt a touch.
+I could not resist. You are every bit the courtesan they say.
+Touching a courtesan as fine as you is worth any risk.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Role:Entertainer]
+A performer of your beauty is hard to admire from afar.
+I could not keep my hands to myself around so fine a performer.
+Your audience may only watch. I could not.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Size:Breasts:Small]
+Liked that, did you? So did I. A sweet little bosom like yours feels wonderful.
+I can't get enough of a sweet little bosom like yours.
+Feels like we both enjoyed that. A sweet little bosom like yours is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Size:Breasts:Medium]
+Liked that, did you? So did I. A bosom like yours feels wonderful.
+I can't get enough of a bosom like yours.
+Feels like we both enjoyed that. A bosom like yours is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Size:Breasts:Large]
+Liked that, did you? So did I. A bosom as full as yours feels wonderful.
+I can't get enough of a bosom as full as yours.
+Feels like we both enjoyed that. A bosom as full as yours is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Size:Breasts:Huge]
+Liked that, did you? So did I. A bosom as big as yours feels wonderful.
+I can't get enough of a bosom as big as yours.
+Feels like we both enjoyed that. A bosom as big as yours is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Size:Butt:Big]
+Liked that, did you? So did I. A backside as round as yours feels wonderful.
+I can't get enough of a backside as round as yours.
+Feels like we both enjoyed that. A backside as round as yours is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Cloth:Clothed]
+Liked that, did you? So did I. What's under all those clothes feels wonderful.
+I can't get enough of what's under all those clothes.
+Feels like we both enjoyed that. What's under all those clothes is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Cloth:Bare]
+Liked that, did you? So did I. So much bare skin feels wonderful.
+I can't get enough of so much bare skin.
+Feels like we both enjoyed that. So much bare skin is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Cloth:Covering]
+Liked that, did you? So did I. What you're trying to hide feels wonderful.
+I can't get enough of what you're trying to hide.
+Feels like we both enjoyed that. What you're trying to hide is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Cloth:Exposed]
+Liked that, did you? So did I. Everything you're showing feels wonderful.
+I can't get enough of everything you're showing.
+Feels like we both enjoyed that. Everything you're showing is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Cloth:Skimpy]
+Liked that, did you? So did I. Everything that outfit shows off feels wonderful.
+I can't get enough of everything that outfit shows off.
+Feels like we both enjoyed that. Everything that outfit shows off is a treat.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Role:Courtesan]
+You're a courtesan. A touch is part of the charm.
+Couldn't help it. You're the finest courtesan in town.
+Best courtesan I've ever laid a hand on.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Role:Entertainer]
+Couldn't help it. You're the best show in town.
+Watching a performer is fine. Touching one is better.
+You put on a show just standing there. I had to.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Size:Breasts:Small]
+You liked that. I could tell. A perky little pair like that is made for touching.
+A perky little pair like that feels even better than it looks.
+Want more? I'm not done with a perky little pair like that.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Size:Breasts:Medium]
+You liked that. I could tell. A fine pair like that is made for touching.
+A fine pair like that feels even better than it looks.
+Want more? I'm not done with a fine pair like that.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Size:Breasts:Large]
+You liked that. I could tell. A big pair like that is made for touching.
+A big pair like that feels even better than it looks.
+Want more? I'm not done with a big pair like that.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Size:Breasts:Huge]
+You liked that. I could tell. An enormous pair like that is made for touching.
+An enormous pair like that feels even better than it looks.
+Want more? I'm not done with an enormous pair like that.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Size:Butt:Big]
+You liked that. I could tell. A big round tush like that is made for touching.
+A big round tush like that feels even better than it looks.
+Want more? I'm not done with a big round tush like that.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Cloth:Clothed]
+You liked that. I could tell. What's under those clothes is made for touching.
+What's under those clothes feels even better than it looks.
+Want more? I'm not done with what's under those clothes.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Cloth:Bare]
+You liked that. I could tell. All that bare skin is made for touching.
+All that bare skin feels even better than it looks.
+Want more? I'm not done with all that bare skin.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Cloth:Covering]
+You liked that. I could tell. What you're covering up is made for touching.
+What you're covering up feels even better than it looks.
+Want more? I'm not done with what you're covering up.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Cloth:Exposed]
+You liked that. I could tell. Everything you've got on show is made for touching.
+Everything you've got on show feels even better than it looks.
+Want more? I'm not done with everything you've got on show.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Cloth:Skimpy]
+You liked that. I could tell. Everything that little outfit shows is made for touching.
+Everything that little outfit shows feels even better than it looks.
+Want more? I'm not done with everything that little outfit shows.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Role:Courtesan]
+You're a courtesan. Touching's the point, isn't it?
+Finest courtesan in town, and I got a feel.
+A courtesan that fine? My hands had no choice.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Role:Entertainer]
+Best show in town, and I got a feel.
+A performer that fine? Watching wasn't enough.
+Your crowd only gets to look. I got more.
+
+[Row:DoubleDown:Touch:Tease:Polite:Size:Breasts:Small]
+Tease all you wish. So dainty a bosom is worth every bit of it.
+You may laugh, but I would touch so dainty a bosom again in a heartbeat.
+You are lovely when you tease, and so dainty a bosom is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Size:Breasts:Medium]
+Tease all you wish. So lovely a bosom is worth every bit of it.
+You may laugh, but I would touch so lovely a bosom again in a heartbeat.
+You are lovely when you tease, and so lovely a bosom is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Size:Breasts:Large]
+Tease all you wish. So generous a bosom is worth every bit of it.
+You may laugh, but I would touch so generous a bosom again in a heartbeat.
+You are lovely when you tease, and so generous a bosom is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Size:Breasts:Huge]
+Tease all you wish. So magnificent a bosom is worth every bit of it.
+You may laugh, but I would touch so magnificent a bosom again in a heartbeat.
+You are lovely when you tease, and so magnificent a bosom is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Size:Butt:Big]
+Tease all you wish. So shapely a backside is worth every bit of it.
+You may laugh, but I would touch so shapely a backside again in a heartbeat.
+You are lovely when you tease, and so shapely a backside is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Cloth:Clothed]
+Tease all you wish. What lies beneath your clothes is worth every bit of it.
+You may laugh, but I would touch what lies beneath your clothes again in a heartbeat.
+You are lovely when you tease, and what lies beneath your clothes is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Cloth:Bare]
+Tease all you wish. Such bare beauty is worth every bit of it.
+You may laugh, but I would touch such bare beauty again in a heartbeat.
+You are lovely when you tease, and such bare beauty is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Cloth:Covering]
+Tease all you wish. The beauty you are hiding is worth every bit of it.
+You may laugh, but I would touch the beauty you are hiding again in a heartbeat.
+You are lovely when you tease, and the beauty you are hiding is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Cloth:Exposed]
+Tease all you wish. All that you are showing is worth every bit of it.
+You may laugh, but I would touch all that you are showing again in a heartbeat.
+You are lovely when you tease, and all that you are showing is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Cloth:Skimpy]
+Tease all you wish. All that your attire reveals is worth every bit of it.
+You may laugh, but I would touch all that your attire reveals again in a heartbeat.
+You are lovely when you tease, and all that your attire reveals is lovelier still.
+
+[Row:DoubleDown:Touch:Tease:Polite:Role:Courtesan]
+A courtesan of your grace is bound to tempt a touch.
+I could not resist. You are every bit the courtesan they say.
+Touching a courtesan as fine as you is worth any risk.
+
+[Row:DoubleDown:Touch:Tease:Polite:Role:Entertainer]
+A performer of your beauty is hard to admire from afar.
+I could not keep my hands to myself around so fine a performer.
+Your audience may only watch. I could not.
+
+[Row:DoubleDown:Touch:Tease:Normal:Size:Breasts:Small]
+Tease all you like. I'd touch a sweet little bosom like yours again.
+Laugh if you want. A sweet little bosom like yours is still gorgeous.
+Keep teasing. A sweet little bosom like yours is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Size:Breasts:Medium]
+Tease all you like. I'd touch a bosom like yours again.
+Laugh if you want. A bosom like yours is still gorgeous.
+Keep teasing. A bosom like yours is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Size:Breasts:Large]
+Tease all you like. I'd touch a bosom as full as yours again.
+Laugh if you want. A bosom as full as yours is still gorgeous.
+Keep teasing. A bosom as full as yours is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Size:Breasts:Huge]
+Tease all you like. I'd touch a bosom as big as yours again.
+Laugh if you want. A bosom as big as yours is still gorgeous.
+Keep teasing. A bosom as big as yours is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Size:Butt:Big]
+Tease all you like. I'd touch a backside as round as yours again.
+Laugh if you want. A backside as round as yours is still gorgeous.
+Keep teasing. A backside as round as yours is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Cloth:Clothed]
+Tease all you like. I'd touch what's under all those clothes again.
+Laugh if you want. What's under all those clothes is still gorgeous.
+Keep teasing. What's under all those clothes is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Cloth:Bare]
+Tease all you like. I'd touch so much bare skin again.
+Laugh if you want. So much bare skin is still gorgeous.
+Keep teasing. So much bare skin is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Cloth:Covering]
+Tease all you like. I'd touch what you're trying to hide again.
+Laugh if you want. What you're trying to hide is still gorgeous.
+Keep teasing. What you're trying to hide is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Cloth:Exposed]
+Tease all you like. I'd touch everything you're showing again.
+Laugh if you want. Everything you're showing is still gorgeous.
+Keep teasing. Everything you're showing is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Cloth:Skimpy]
+Tease all you like. I'd touch everything that outfit shows off again.
+Laugh if you want. Everything that outfit shows off is still gorgeous.
+Keep teasing. Everything that outfit shows off is worth it.
+
+[Row:DoubleDown:Touch:Tease:Normal:Role:Courtesan]
+You're a courtesan. A touch is part of the charm.
+Couldn't help it. You're the finest courtesan in town.
+Best courtesan I've ever laid a hand on.
+
+[Row:DoubleDown:Touch:Tease:Normal:Role:Entertainer]
+Couldn't help it. You're the best show in town.
+Watching a performer is fine. Touching one is better.
+You put on a show just standing there. I had to.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Size:Breasts:Small]
+Keep teasing and I'll keep touching a perky little pair like that.
+Mock all you want. My hands aren't done with a perky little pair like that.
+Laugh it up. I'd grab a perky little pair like that again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Size:Breasts:Medium]
+Keep teasing and I'll keep touching a fine pair like that.
+Mock all you want. My hands aren't done with a fine pair like that.
+Laugh it up. I'd grab a fine pair like that again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Size:Breasts:Large]
+Keep teasing and I'll keep touching a big pair like that.
+Mock all you want. My hands aren't done with a big pair like that.
+Laugh it up. I'd grab a big pair like that again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Size:Breasts:Huge]
+Keep teasing and I'll keep touching an enormous pair like that.
+Mock all you want. My hands aren't done with an enormous pair like that.
+Laugh it up. I'd grab an enormous pair like that again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Size:Butt:Big]
+Keep teasing and I'll keep touching a big round tush like that.
+Mock all you want. My hands aren't done with a big round tush like that.
+Laugh it up. I'd grab a big round tush like that again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Cloth:Clothed]
+Keep teasing and I'll keep touching what's under those clothes.
+Mock all you want. My hands aren't done with what's under those clothes.
+Laugh it up. I'd grab what's under those clothes again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Cloth:Bare]
+Keep teasing and I'll keep touching all that bare skin.
+Mock all you want. My hands aren't done with all that bare skin.
+Laugh it up. I'd grab all that bare skin again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Cloth:Covering]
+Keep teasing and I'll keep touching what you're covering up.
+Mock all you want. My hands aren't done with what you're covering up.
+Laugh it up. I'd grab what you're covering up again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Cloth:Exposed]
+Keep teasing and I'll keep touching everything you've got on show.
+Mock all you want. My hands aren't done with everything you've got on show.
+Laugh it up. I'd grab everything you've got on show again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Cloth:Skimpy]
+Keep teasing and I'll keep touching everything that little outfit shows.
+Mock all you want. My hands aren't done with everything that little outfit shows.
+Laugh it up. I'd grab everything that little outfit shows again.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Role:Courtesan]
+You're a courtesan. Touching's the point, isn't it?
+Finest courtesan in town, and I got a feel.
+A courtesan that fine? My hands had no choice.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Role:Entertainer]
+Best show in town, and I got a feel.
+A performer that fine? Watching wasn't enough.
+Your crowd only gets to look. I got more.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Size:Breasts:Small]
+I startled you, but so dainty a bosom is too lovely to resist.
+Easy. I mean only admiration for so dainty a bosom.
+Easy. No one could keep their hands from so dainty a bosom.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Size:Breasts:Medium]
+I startled you, but so lovely a bosom is too lovely to resist.
+Easy. I mean only admiration for so lovely a bosom.
+Easy. No one could keep their hands from so lovely a bosom.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Size:Breasts:Large]
+I startled you, but so generous a bosom is too lovely to resist.
+Easy. I mean only admiration for so generous a bosom.
+Easy. No one could keep their hands from so generous a bosom.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Size:Breasts:Huge]
+I startled you, but so magnificent a bosom is too lovely to resist.
+Easy. I mean only admiration for so magnificent a bosom.
+Easy. No one could keep their hands from so magnificent a bosom.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Size:Butt:Big]
+I startled you, but so shapely a backside is too lovely to resist.
+Easy. I mean only admiration for so shapely a backside.
+Easy. No one could keep their hands from so shapely a backside.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Cloth:Clothed]
+I startled you, but what lies beneath your clothes is too lovely to resist.
+Easy. I mean only admiration for what lies beneath your clothes.
+Easy. No one could keep their hands from what lies beneath your clothes.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Cloth:Bare]
+I startled you, but such bare beauty is too lovely to resist.
+Easy. I mean only admiration for such bare beauty.
+Easy. No one could keep their hands from such bare beauty.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Cloth:Covering]
+I startled you, but the beauty you are hiding is too lovely to resist.
+Easy. I mean only admiration for the beauty you are hiding.
+Easy. No one could keep their hands from the beauty you are hiding.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Cloth:Exposed]
+I startled you, but all that you are showing is too lovely to resist.
+Easy. I mean only admiration for all that you are showing.
+Easy. No one could keep their hands from all that you are showing.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Cloth:Skimpy]
+I startled you, but all that your attire reveals is too lovely to resist.
+Easy. I mean only admiration for all that your attire reveals.
+Easy. No one could keep their hands from all that your attire reveals.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Role:Courtesan]
+A courtesan of your grace is bound to tempt a touch.
+I could not resist. You are every bit the courtesan they say.
+Touching a courtesan as fine as you is worth any risk.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Role:Entertainer]
+A performer of your beauty is hard to admire from afar.
+I could not keep my hands to myself around so fine a performer.
+Your audience may only watch. I could not.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Size:Breasts:Small]
+Easy there. A sweet little bosom like yours is just too tempting.
+Jumpy, aren't you? Can't blame me, with a sweet little bosom like yours.
+Easy. I only touch what I admire, and I admire a sweet little bosom like yours.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Size:Breasts:Medium]
+Easy there. A bosom like yours is just too tempting.
+Jumpy, aren't you? Can't blame me, with a bosom like yours.
+Easy. I only touch what I admire, and I admire a bosom like yours.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Size:Breasts:Large]
+Easy there. A bosom as full as yours is just too tempting.
+Jumpy, aren't you? Can't blame me, with a bosom as full as yours.
+Easy. I only touch what I admire, and I admire a bosom as full as yours.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Size:Breasts:Huge]
+Easy there. A bosom as big as yours is just too tempting.
+Jumpy, aren't you? Can't blame me, with a bosom as big as yours.
+Easy. I only touch what I admire, and I admire a bosom as big as yours.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Size:Butt:Big]
+Easy there. A backside as round as yours is just too tempting.
+Jumpy, aren't you? Can't blame me, with a backside as round as yours.
+Easy. I only touch what I admire, and I admire a backside as round as yours.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Cloth:Clothed]
+Easy there. What's under all those clothes is just too tempting.
+Jumpy, aren't you? Can't blame me, with what's under all those clothes.
+Easy. I only touch what I admire, and I admire what's under all those clothes.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Cloth:Bare]
+Easy there. So much bare skin is just too tempting.
+Jumpy, aren't you? Can't blame me, with so much bare skin.
+Easy. I only touch what I admire, and I admire so much bare skin.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Cloth:Covering]
+Easy there. What you're trying to hide is just too tempting.
+Jumpy, aren't you? Can't blame me, with what you're trying to hide.
+Easy. I only touch what I admire, and I admire what you're trying to hide.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Cloth:Exposed]
+Easy there. Everything you're showing is just too tempting.
+Jumpy, aren't you? Can't blame me, with everything you're showing.
+Easy. I only touch what I admire, and I admire everything you're showing.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Cloth:Skimpy]
+Easy there. Everything that outfit shows off is just too tempting.
+Jumpy, aren't you? Can't blame me, with everything that outfit shows off.
+Easy. I only touch what I admire, and I admire everything that outfit shows off.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Role:Courtesan]
+You're a courtesan. A touch is part of the charm.
+Couldn't help it. You're the finest courtesan in town.
+Best courtesan I've ever laid a hand on.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Role:Entertainer]
+Couldn't help it. You're the best show in town.
+Watching a performer is fine. Touching one is better.
+You put on a show just standing there. I had to.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Size:Breasts:Small]
+Jumpy. Doesn't change how good a perky little pair like that feels.
+Easy. A perky little pair like that is too fine to leave alone.
+Flinch all you like. A perky little pair like that was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Size:Breasts:Medium]
+Jumpy. Doesn't change how good a fine pair like that feels.
+Easy. A fine pair like that is too fine to leave alone.
+Flinch all you like. A fine pair like that was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Size:Breasts:Large]
+Jumpy. Doesn't change how good a big pair like that feels.
+Easy. A big pair like that is too fine to leave alone.
+Flinch all you like. A big pair like that was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Size:Breasts:Huge]
+Jumpy. Doesn't change how good an enormous pair like that feels.
+Easy. An enormous pair like that is too fine to leave alone.
+Flinch all you like. An enormous pair like that was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Size:Butt:Big]
+Jumpy. Doesn't change how good a big round tush like that feels.
+Easy. A big round tush like that is too fine to leave alone.
+Flinch all you like. A big round tush like that was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Cloth:Clothed]
+Jumpy. Doesn't change how good what's under those clothes feels.
+Easy. What's under those clothes is too fine to leave alone.
+Flinch all you like. What's under those clothes was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Cloth:Bare]
+Jumpy. Doesn't change how good all that bare skin feels.
+Easy. All that bare skin is too fine to leave alone.
+Flinch all you like. All that bare skin was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Cloth:Covering]
+Jumpy. Doesn't change how good what you're covering up feels.
+Easy. What you're covering up is too fine to leave alone.
+Flinch all you like. What you're covering up was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Cloth:Exposed]
+Jumpy. Doesn't change how good everything you've got on show feels.
+Easy. Everything you've got on show is too fine to leave alone.
+Flinch all you like. Everything you've got on show was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Cloth:Skimpy]
+Jumpy. Doesn't change how good everything that little outfit shows feels.
+Easy. Everything that little outfit shows is too fine to leave alone.
+Flinch all you like. Everything that little outfit shows was worth it.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Role:Courtesan]
+You're a courtesan. Touching's the point, isn't it?
+Finest courtesan in town, and I got a feel.
+A courtesan that fine? My hands had no choice.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Role:Entertainer]
+Best show in town, and I got a feel.
+A performer that fine? Watching wasn't enough.
+Your crowd only gets to look. I got more.
+
+[Row:DoubleDown:Touch:Slap:Polite:Size:Breasts:Small]
+A fair blow, and still worth it for so dainty a bosom.
+Strike me again if you wish. So dainty a bosom is worth it.
+I would risk a hundred slaps for so dainty a bosom.
+
+[Row:DoubleDown:Touch:Slap:Polite:Size:Breasts:Medium]
+A fair blow, and still worth it for so lovely a bosom.
+Strike me again if you wish. So lovely a bosom is worth it.
+I would risk a hundred slaps for so lovely a bosom.
+
+[Row:DoubleDown:Touch:Slap:Polite:Size:Breasts:Large]
+A fair blow, and still worth it for so generous a bosom.
+Strike me again if you wish. So generous a bosom is worth it.
+I would risk a hundred slaps for so generous a bosom.
+
+[Row:DoubleDown:Touch:Slap:Polite:Size:Breasts:Huge]
+A fair blow, and still worth it for so magnificent a bosom.
+Strike me again if you wish. So magnificent a bosom is worth it.
+I would risk a hundred slaps for so magnificent a bosom.
+
+[Row:DoubleDown:Touch:Slap:Polite:Size:Butt:Big]
+A fair blow, and still worth it for so shapely a backside.
+Strike me again if you wish. So shapely a backside is worth it.
+I would risk a hundred slaps for so shapely a backside.
+
+[Row:DoubleDown:Touch:Slap:Polite:Cloth:Clothed]
+A fair blow, and still worth it for what lies beneath your clothes.
+Strike me again if you wish. What lies beneath your clothes is worth it.
+I would risk a hundred slaps for what lies beneath your clothes.
+
+[Row:DoubleDown:Touch:Slap:Polite:Cloth:Bare]
+A fair blow, and still worth it for such bare beauty.
+Strike me again if you wish. Such bare beauty is worth it.
+I would risk a hundred slaps for such bare beauty.
+
+[Row:DoubleDown:Touch:Slap:Polite:Cloth:Covering]
+A fair blow, and still worth it for the beauty you are hiding.
+Strike me again if you wish. The beauty you are hiding is worth it.
+I would risk a hundred slaps for the beauty you are hiding.
+
+[Row:DoubleDown:Touch:Slap:Polite:Cloth:Exposed]
+A fair blow, and still worth it for all that you are showing.
+Strike me again if you wish. All that you are showing is worth it.
+I would risk a hundred slaps for all that you are showing.
+
+[Row:DoubleDown:Touch:Slap:Polite:Cloth:Skimpy]
+A fair blow, and still worth it for all that your attire reveals.
+Strike me again if you wish. All that your attire reveals is worth it.
+I would risk a hundred slaps for all that your attire reveals.
+
+[Row:DoubleDown:Touch:Slap:Polite:Role:Courtesan]
+A courtesan of your grace is bound to tempt a touch.
+I could not resist. You are every bit the courtesan they say.
+Touching a courtesan as fine as you is worth any risk.
+
+[Row:DoubleDown:Touch:Slap:Polite:Role:Entertainer]
+A performer of your beauty is hard to admire from afar.
+I could not keep my hands to myself around so fine a performer.
+Your audience may only watch. I could not.
+
+[Row:DoubleDown:Touch:Slap:Normal:Size:Breasts:Small]
+Worth it. A sweet little bosom like yours is worth every slap.
+Hit as hard as you like. I'd still reach for a sweet little bosom like yours.
+That stung, but a sweet little bosom like yours was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Size:Breasts:Medium]
+Worth it. A bosom like yours is worth every slap.
+Hit as hard as you like. I'd still reach for a bosom like yours.
+That stung, but a bosom like yours was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Size:Breasts:Large]
+Worth it. A bosom as full as yours is worth every slap.
+Hit as hard as you like. I'd still reach for a bosom as full as yours.
+That stung, but a bosom as full as yours was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Size:Breasts:Huge]
+Worth it. A bosom as big as yours is worth every slap.
+Hit as hard as you like. I'd still reach for a bosom as big as yours.
+That stung, but a bosom as big as yours was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Size:Butt:Big]
+Worth it. A backside as round as yours is worth every slap.
+Hit as hard as you like. I'd still reach for a backside as round as yours.
+That stung, but a backside as round as yours was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Cloth:Clothed]
+Worth it. What's under all those clothes is worth every slap.
+Hit as hard as you like. I'd still reach for what's under all those clothes.
+That stung, but what's under all those clothes was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Cloth:Bare]
+Worth it. So much bare skin is worth every slap.
+Hit as hard as you like. I'd still reach for so much bare skin.
+That stung, but so much bare skin was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Cloth:Covering]
+Worth it. What you're trying to hide is worth every slap.
+Hit as hard as you like. I'd still reach for what you're trying to hide.
+That stung, but what you're trying to hide was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Cloth:Exposed]
+Worth it. Everything you're showing is worth every slap.
+Hit as hard as you like. I'd still reach for everything you're showing.
+That stung, but everything you're showing was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Cloth:Skimpy]
+Worth it. Everything that outfit shows off is worth every slap.
+Hit as hard as you like. I'd still reach for everything that outfit shows off.
+That stung, but everything that outfit shows off was worth it.
+
+[Row:DoubleDown:Touch:Slap:Normal:Role:Courtesan]
+You're a courtesan. A touch is part of the charm.
+Couldn't help it. You're the finest courtesan in town.
+Best courtesan I've ever laid a hand on.
+
+[Row:DoubleDown:Touch:Slap:Normal:Role:Entertainer]
+Couldn't help it. You're the best show in town.
+Watching a performer is fine. Touching one is better.
+You put on a show just standing there. I had to.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Size:Breasts:Small]
+Worth the slap, for a perky little pair like that.
+Good arm. Still worth it for a perky little pair like that.
+Slap all you want. I'd touch a perky little pair like that again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Size:Breasts:Medium]
+Worth the slap, for a fine pair like that.
+Good arm. Still worth it for a fine pair like that.
+Slap all you want. I'd touch a fine pair like that again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Size:Breasts:Large]
+Worth the slap, for a big pair like that.
+Good arm. Still worth it for a big pair like that.
+Slap all you want. I'd touch a big pair like that again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Size:Breasts:Huge]
+Worth the slap, for an enormous pair like that.
+Good arm. Still worth it for an enormous pair like that.
+Slap all you want. I'd touch an enormous pair like that again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Size:Butt:Big]
+Worth the slap, for a big round tush like that.
+Good arm. Still worth it for a big round tush like that.
+Slap all you want. I'd touch a big round tush like that again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Cloth:Clothed]
+Worth the slap, for what's under those clothes.
+Good arm. Still worth it for what's under those clothes.
+Slap all you want. I'd touch what's under those clothes again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Cloth:Bare]
+Worth the slap, for all that bare skin.
+Good arm. Still worth it for all that bare skin.
+Slap all you want. I'd touch all that bare skin again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Cloth:Covering]
+Worth the slap, for what you're covering up.
+Good arm. Still worth it for what you're covering up.
+Slap all you want. I'd touch what you're covering up again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Cloth:Exposed]
+Worth the slap, for everything you've got on show.
+Good arm. Still worth it for everything you've got on show.
+Slap all you want. I'd touch everything you've got on show again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Cloth:Skimpy]
+Worth the slap, for everything that little outfit shows.
+Good arm. Still worth it for everything that little outfit shows.
+Slap all you want. I'd touch everything that little outfit shows again.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Role:Courtesan]
+You're a courtesan. Touching's the point, isn't it?
+Finest courtesan in town, and I got a feel.
+A courtesan that fine? My hands had no choice.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Role:Entertainer]
+Best show in town, and I got a feel.
+A performer that fine? Watching wasn't enough.
+Your crowd only gets to look. I got more.
+
+[Row:DoubleDown:Peek:Polite:Size:Breasts:Small]
+Enough? I have barely begun to admire so dainty a bosom.
+Grant me a moment longer. So dainty a bosom deserves more than a glance.
+How could anyone look away from so dainty a bosom?
+
+[Row:DoubleDown:Peek:Polite:Size:Breasts:Medium]
+Enough? I have barely begun to admire so lovely a bosom.
+Grant me a moment longer. So lovely a bosom deserves more than a glance.
+How could anyone look away from so lovely a bosom?
+
+[Row:DoubleDown:Peek:Polite:Size:Breasts:Large]
+Enough? I have barely begun to admire so generous a bosom.
+Grant me a moment longer. So generous a bosom deserves more than a glance.
+How could anyone look away from so generous a bosom?
+
+[Row:DoubleDown:Peek:Polite:Size:Breasts:Huge]
+Enough? I have barely begun to admire so magnificent a bosom.
+Grant me a moment longer. So magnificent a bosom deserves more than a glance.
+How could anyone look away from so magnificent a bosom?
+
+[Row:DoubleDown:Peek:Polite:Size:Butt:Big]
+Enough? I have barely begun to admire so shapely a backside.
+Grant me a moment longer. So shapely a backside deserves more than a glance.
+How could anyone look away from so shapely a backside?
+
+[Row:DoubleDown:Peek:Polite:Cloth:Clothed]
+Enough? I have barely begun to admire what lies beneath your clothes.
+Grant me a moment longer. What lies beneath your clothes deserves more than a glance.
+How could anyone look away from what lies beneath your clothes?
+
+[Row:DoubleDown:Peek:Polite:Cloth:Bare]
+Enough? I have barely begun to admire such bare beauty.
+Grant me a moment longer. Such bare beauty deserves more than a glance.
+How could anyone look away from such bare beauty?
+
+[Row:DoubleDown:Peek:Polite:Cloth:Covering]
+Enough? I have barely begun to admire the beauty you are hiding.
+Grant me a moment longer. The beauty you are hiding deserves more than a glance.
+How could anyone look away from the beauty you are hiding?
+
+[Row:DoubleDown:Peek:Polite:Cloth:Exposed]
+Enough? I have barely begun to admire all that you are showing.
+Grant me a moment longer. All that you are showing deserves more than a glance.
+How could anyone look away from all that you are showing?
+
+[Row:DoubleDown:Peek:Polite:Cloth:Skimpy]
+Enough? I have barely begun to admire all that your attire reveals.
+Grant me a moment longer. All that your attire reveals deserves more than a glance.
+How could anyone look away from all that your attire reveals?
+
+[Row:DoubleDown:Peek:Polite:Role:Courtesan]
+Enough? A courtesan of your beauty deserves a longer look.
+Grant me a moment more. You are every bit the courtesan they say.
+Surely a courtesan knows the value of a lingering look.
+
+[Row:DoubleDown:Peek:Polite:Role:Entertainer]
+Enough? Surely a performer of your beauty allows an encore.
+A moment more, please. No performer has held my eye like this.
+A performance this fine deserves a longer audience.
+
+[Row:DoubleDown:Peek:Normal:Size:Breasts:Small]
+Enough? Not with a sweet little bosom like yours in front of me.
+Just a little longer. A sweet little bosom like yours is worth every moment.
+I could look at a sweet little bosom like yours all day.
+
+[Row:DoubleDown:Peek:Normal:Size:Breasts:Medium]
+Enough? Not with a bosom like yours in front of me.
+Just a little longer. A bosom like yours is worth every moment.
+I could look at a bosom like yours all day.
+
+[Row:DoubleDown:Peek:Normal:Size:Breasts:Large]
+Enough? Not with a bosom as full as yours in front of me.
+Just a little longer. A bosom as full as yours is worth every moment.
+I could look at a bosom as full as yours all day.
+
+[Row:DoubleDown:Peek:Normal:Size:Breasts:Huge]
+Enough? Not with a bosom as big as yours in front of me.
+Just a little longer. A bosom as big as yours is worth every moment.
+I could look at a bosom as big as yours all day.
+
+[Row:DoubleDown:Peek:Normal:Size:Butt:Big]
+Enough? Not with a backside as round as yours in front of me.
+Just a little longer. A backside as round as yours is worth every moment.
+I could look at a backside as round as yours all day.
+
+[Row:DoubleDown:Peek:Normal:Cloth:Clothed]
+Enough? Not with what's under all those clothes in front of me.
+Just a little longer. What's under all those clothes is worth every moment.
+I could look at what's under all those clothes all day.
+
+[Row:DoubleDown:Peek:Normal:Cloth:Bare]
+Enough? Not with so much bare skin in front of me.
+Just a little longer. So much bare skin is worth every moment.
+I could look at so much bare skin all day.
+
+[Row:DoubleDown:Peek:Normal:Cloth:Covering]
+Enough? Not with what you're trying to hide in front of me.
+Just a little longer. What you're trying to hide is worth every moment.
+I could look at what you're trying to hide all day.
+
+[Row:DoubleDown:Peek:Normal:Cloth:Exposed]
+Enough? Not with everything you're showing in front of me.
+Just a little longer. Everything you're showing is worth every moment.
+I could look at everything you're showing all day.
+
+[Row:DoubleDown:Peek:Normal:Cloth:Skimpy]
+Enough? Not with everything that outfit shows off in front of me.
+Just a little longer. Everything that outfit shows off is worth every moment.
+I could look at everything that outfit shows off all day.
+
+[Row:DoubleDown:Peek:Normal:Role:Courtesan]
+Enough? Not with the finest courtesan in town in front of me.
+You're a courtesan. A little longer won't hurt.
+Come on, a courtesan like you can spare a bit more.
+
+[Row:DoubleDown:Peek:Normal:Role:Entertainer]
+Encore? You're too good a show to end.
+Just a little longer. Best show I've seen.
+You're a performer. Give your audience a bit more.
+
+[Row:DoubleDown:Peek:Blunt:Size:Breasts:Small]
+Not done looking at a perky little pair like that.
+Enough? I could stare at a perky little pair like that all night.
+Not a chance. A perky little pair like that is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Size:Breasts:Medium]
+Not done looking at a fine pair like that.
+Enough? I could stare at a fine pair like that all night.
+Not a chance. A fine pair like that is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Size:Breasts:Large]
+Not done looking at a big pair like that.
+Enough? I could stare at a big pair like that all night.
+Not a chance. A big pair like that is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Size:Breasts:Huge]
+Not done looking at an enormous pair like that.
+Enough? I could stare at an enormous pair like that all night.
+Not a chance. An enormous pair like that is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Size:Butt:Big]
+Not done looking at a big round tush like that.
+Enough? I could stare at a big round tush like that all night.
+Not a chance. A big round tush like that is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Cloth:Clothed]
+Not done looking at what's under those clothes.
+Enough? I could stare at what's under those clothes all night.
+Not a chance. What's under those clothes is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Cloth:Bare]
+Not done looking at all that bare skin.
+Enough? I could stare at all that bare skin all night.
+Not a chance. All that bare skin is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Cloth:Covering]
+Not done looking at what you're covering up.
+Enough? I could stare at what you're covering up all night.
+Not a chance. What you're covering up is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Cloth:Exposed]
+Not done looking at everything you've got on show.
+Enough? I could stare at everything you've got on show all night.
+Not a chance. Everything you've got on show is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Cloth:Skimpy]
+Not done looking at everything that little outfit shows.
+Enough? I could stare at everything that little outfit shows all night.
+Not a chance. Everything that little outfit shows is too good to stop looking at.
+
+[Row:DoubleDown:Peek:Blunt:Role:Courtesan]
+Not done. A courtesan that fine gets a long look.
+Enough? You're a courtesan. Give me a bit more.
+Not a chance. Best courtesan I've ever looked at.
+
+[Row:DoubleDown:Peek:Blunt:Role:Entertainer]
+Not done. Best show in town.
+Encore. I'm not leaving yet.
+Enough? From a performer that fine? Not a chance.
+
+[Row:DoubleDown:Cover:Polite:Size:Breasts:Small]
+There is no need to hide so dainty a bosom.
+Hiding only makes me long for so dainty a bosom.
+So dainty a bosom is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Size:Breasts:Medium]
+There is no need to hide so lovely a bosom.
+Hiding only makes me long for so lovely a bosom.
+So lovely a bosom is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Size:Breasts:Large]
+There is no need to hide so generous a bosom.
+Hiding only makes me long for so generous a bosom.
+So generous a bosom is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Size:Breasts:Huge]
+There is no need to hide so magnificent a bosom.
+Hiding only makes me long for so magnificent a bosom.
+So magnificent a bosom is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Size:Butt:Big]
+There is no need to hide so shapely a backside.
+Hiding only makes me long for so shapely a backside.
+So shapely a backside is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Cloth:Clothed]
+There is no need to hide what lies beneath your clothes.
+Hiding only makes me long for what lies beneath your clothes.
+What lies beneath your clothes is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Cloth:Bare]
+There is no need to hide such bare beauty.
+Hiding only makes me long for such bare beauty.
+Such bare beauty is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Cloth:Exposed]
+There is no need to hide all that you are showing.
+Hiding only makes me long for all that you are showing.
+All that you are showing is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Cloth:Skimpy]
+There is no need to hide all that your attire reveals.
+Hiding only makes me long for all that your attire reveals.
+All that your attire reveals is nothing to be shy about.
+
+[Row:DoubleDown:Cover:Polite:Role:Courtesan]
+A courtesan of your beauty has nothing to hide.
+Hiding seems unlike a courtesan of your grace.
+No courtesan should hide something so lovely.
+
+[Row:DoubleDown:Cover:Polite:Role:Entertainer]
+A performer of your beauty need not hide from an audience.
+Hiding seems unlike a performer of your talents.
+No performer should hide from an admirer.
+
+[Row:DoubleDown:Cover:Normal:Size:Breasts:Small]
+Don't hide a sweet little bosom like yours.
+Covering up? Shame. A sweet little bosom like yours is wonderful.
+No need for that. I like a sweet little bosom like yours.
+
+[Row:DoubleDown:Cover:Normal:Size:Breasts:Medium]
+Don't hide a bosom like yours.
+Covering up? Shame. A bosom like yours is wonderful.
+No need for that. I like a bosom like yours.
+
+[Row:DoubleDown:Cover:Normal:Size:Breasts:Large]
+Don't hide a bosom as full as yours.
+Covering up? Shame. A bosom as full as yours is wonderful.
+No need for that. I like a bosom as full as yours.
+
+[Row:DoubleDown:Cover:Normal:Size:Breasts:Huge]
+Don't hide a bosom as big as yours.
+Covering up? Shame. A bosom as big as yours is wonderful.
+No need for that. I like a bosom as big as yours.
+
+[Row:DoubleDown:Cover:Normal:Size:Butt:Big]
+Don't hide a backside as round as yours.
+Covering up? Shame. A backside as round as yours is wonderful.
+No need for that. I like a backside as round as yours.
+
+[Row:DoubleDown:Cover:Normal:Cloth:Clothed]
+Don't hide what's under all those clothes.
+Covering up? Shame. What's under all those clothes is wonderful.
+No need for that. I like what's under all those clothes.
+
+[Row:DoubleDown:Cover:Normal:Cloth:Bare]
+Don't hide so much bare skin.
+Covering up? Shame. So much bare skin is wonderful.
+No need for that. I like so much bare skin.
+
+[Row:DoubleDown:Cover:Normal:Cloth:Exposed]
+Don't hide everything you're showing.
+Covering up? Shame. Everything you're showing is wonderful.
+No need for that. I like everything you're showing.
+
+[Row:DoubleDown:Cover:Normal:Cloth:Skimpy]
+Don't hide everything that outfit shows off.
+Covering up? Shame. Everything that outfit shows off is wonderful.
+No need for that. I like everything that outfit shows off.
+
+[Row:DoubleDown:Cover:Normal:Role:Courtesan]
+A courtesan covering up? That's a waste.
+Don't hide. You're the finest courtesan in town.
+You're a courtesan. Why hide now?
+
+[Row:DoubleDown:Cover:Normal:Role:Entertainer]
+A performer, covering up? Bad show.
+Don't hide. You're the best show in town.
+You're a performer. Give your audience a look.
+
+[Row:DoubleDown:Cover:Blunt:Size:Breasts:Small]
+Don't cover up a perky little pair like that.
+Hiding it won't stop me thinking about a perky little pair like that.
+Why hide a perky little pair like that?
+
+[Row:DoubleDown:Cover:Blunt:Size:Breasts:Medium]
+Don't cover up a fine pair like that.
+Hiding it won't stop me thinking about a fine pair like that.
+Why hide a fine pair like that?
+
+[Row:DoubleDown:Cover:Blunt:Size:Breasts:Large]
+Don't cover up a big pair like that.
+Hiding it won't stop me thinking about a big pair like that.
+Why hide a big pair like that?
+
+[Row:DoubleDown:Cover:Blunt:Size:Breasts:Huge]
+Don't cover up an enormous pair like that.
+Hiding it won't stop me thinking about an enormous pair like that.
+Why hide an enormous pair like that?
+
+[Row:DoubleDown:Cover:Blunt:Size:Butt:Big]
+Don't cover up a big round tush like that.
+Hiding it won't stop me thinking about a big round tush like that.
+Why hide a big round tush like that?
+
+[Row:DoubleDown:Cover:Blunt:Cloth:Clothed]
+Don't cover up what's under those clothes.
+Hiding it won't stop me thinking about what's under those clothes.
+Why hide what's under those clothes?
+
+[Row:DoubleDown:Cover:Blunt:Cloth:Bare]
+Don't cover up all that bare skin.
+Hiding it won't stop me thinking about all that bare skin.
+Why hide all that bare skin?
+
+[Row:DoubleDown:Cover:Blunt:Cloth:Exposed]
+Don't cover up everything you've got on show.
+Hiding it won't stop me thinking about everything you've got on show.
+Why hide everything you've got on show?
+
+[Row:DoubleDown:Cover:Blunt:Cloth:Skimpy]
+Don't cover up everything that little outfit shows.
+Hiding it won't stop me thinking about everything that little outfit shows.
+Why hide everything that little outfit shows?
+
+[Row:DoubleDown:Cover:Blunt:Role:Courtesan]
+A courtesan, covering up? Come on.
+Don't hide. You're a courtesan.
+A courtesan that fine shouldn't be hiding anything.
+
+[Row:DoubleDown:Cover:Blunt:Role:Entertainer]
+Covering up? Worst show in town.
+Don't hide. You perform for a living.
+A performer that fine, hiding? Come on.
+
+# ---- Activity variants (CM 0.99.30+): <trigger key>:<Tone>:Activity:<Word>(:<Male|Female>) ----
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:Sitting]
+Even seated, you are worth every glance.
+You make sitting still look like an art.
+I could watch you sit there all day.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:Sitting]
+Can you blame me? You look good just sitting there.
+Even sitting down, you're the best sight here.
+You sit there looking like that and expect me not to stare?
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:Sitting]
+You're sitting right there looking like that. Of course I'm staring.
+Sit like that and people stare.
+Hard not to look when you sit like that.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:Sitting]
+Even seated, you are worth every glance.
+You make sitting still look like an art.
+I could watch you sit there all day.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:Sitting]
+Can you blame me? You look good just sitting there.
+Even sitting down, you're the best sight here.
+You sit there looking like that and expect me not to stare?
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:Sitting]
+You're sitting right there looking like that. Of course I'm staring.
+Sit like that and people stare.
+Hard not to look when you sit like that.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:Sitting]
+Even seated, you are worth every glance.
+You make sitting still look like an art.
+I could watch you sit there all day.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:Sitting]
+Can you blame me? You look good just sitting there.
+Even sitting down, you're the best sight here.
+You sit there looking like that and expect me not to stare?
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:Sitting]
+You're sitting right there looking like that. Of course I'm staring.
+Sit like that and people stare.
+Hard not to look when you sit like that.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:Sitting]
+Even seated, you are worth every glance.
+You make sitting still look like an art.
+I could watch you sit there all day.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:Sitting]
+Can you blame me? You look good just sitting there.
+Even sitting down, you're the best sight here.
+You sit there looking like that and expect me not to stare?
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:Sitting]
+You're sitting right there looking like that. Of course I'm staring.
+Sit like that and people stare.
+Hard not to look when you sit like that.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:Dancing]
+You dance like that and expect no one to watch?
+Your dancing deserves an audience, and I am it.
+Who could look away from dancing like yours?
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:Dancing]
+You're dancing. Of course I'm watching.
+Can you blame me? You move beautifully.
+Dance like that and people are going to stare.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:Dancing]
+You're dancing like that. I'm watching.
+Keep moving like that and I'll keep staring.
+Dancing like that? I'm not looking anywhere else.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:Dancing]
+You dance like that and expect no one to watch?
+Your dancing deserves an audience, and I am it.
+Who could look away from dancing like yours?
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:Dancing]
+You're dancing. Of course I'm watching.
+Can you blame me? You move beautifully.
+Dance like that and people are going to stare.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:Dancing]
+You're dancing like that. I'm watching.
+Keep moving like that and I'll keep staring.
+Dancing like that? I'm not looking anywhere else.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:Dancing]
+You dance like that and expect no one to watch?
+Your dancing deserves an audience, and I am it.
+Who could look away from dancing like yours?
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:Dancing]
+You're dancing. Of course I'm watching.
+Can you blame me? You move beautifully.
+Dance like that and people are going to stare.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:Dancing]
+You're dancing like that. I'm watching.
+Keep moving like that and I'll keep staring.
+Dancing like that? I'm not looking anywhere else.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:Dancing]
+You dance like that and expect no one to watch?
+Your dancing deserves an audience, and I am it.
+Who could look away from dancing like yours?
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:Dancing]
+You're dancing. Of course I'm watching.
+Can you blame me? You move beautifully.
+Dance like that and people are going to stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:Dancing]
+You're dancing like that. I'm watching.
+Keep moving like that and I'll keep staring.
+Dancing like that? I'm not looking anywhere else.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:BentOver]
+Bent over like that, you can hardly blame me for looking.
+That is quite the view you are offering, bent over so.
+Bending like that, you leave an admirer little choice.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:BentOver]
+You're bent over like that and you expect me not to look?
+Can you blame me, with you bent over like that?
+Bend like that and of course I'll stare.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:BentOver]
+Bent over like that? Course I'm looking.
+You bend over like that, I stare. Simple.
+Stay bent like that and I'll keep looking.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:BentOver]
+Bent over like that, you can hardly blame me for looking.
+That is quite the view you are offering, bent over so.
+Bending like that, you leave an admirer little choice.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:BentOver]
+You're bent over like that and you expect me not to look?
+Can you blame me, with you bent over like that?
+Bend like that and of course I'll stare.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:BentOver]
+Bent over like that? Course I'm looking.
+You bend over like that, I stare. Simple.
+Stay bent like that and I'll keep looking.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:BentOver]
+Bent over like that, you can hardly blame me for looking.
+That is quite the view you are offering, bent over so.
+Bending like that, you leave an admirer little choice.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:BentOver]
+You're bent over like that and you expect me not to look?
+Can you blame me, with you bent over like that?
+Bend like that and of course I'll stare.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:BentOver]
+Bent over like that? Course I'm looking.
+You bend over like that, I stare. Simple.
+Stay bent like that and I'll keep looking.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:BentOver]
+Bent over like that, you can hardly blame me for looking.
+That is quite the view you are offering, bent over so.
+Bending like that, you leave an admirer little choice.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:BentOver]
+You're bent over like that and you expect me not to look?
+Can you blame me, with you bent over like that?
+Bend like that and of course I'll stare.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:BentOver]
+Bent over like that? Course I'm looking.
+You bend over like that, I stare. Simple.
+Stay bent like that and I'll keep looking.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:PleasuringSelf]
+You are pleasuring yourself in plain sight. Who could look away?
+I could hardly look elsewhere, with you enjoying yourself so.
+Enjoying yourself so openly, you can hardly blame an admirer.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:PleasuringSelf]
+You're touching yourself right there. Of course I'm looking.
+Can you blame me? You're putting on quite a show.
+Enjoying yourself like that, you can't expect me to look away.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:PleasuringSelf]
+You're playing with yourself right there. I'm going to watch.
+Don't stop. I'm enjoying the show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:PleasuringSelf]
+You are pleasuring yourself in plain sight. Who could look away?
+I could hardly look elsewhere, with you enjoying yourself so.
+Enjoying yourself so openly, you can hardly blame an admirer.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:PleasuringSelf]
+You're touching yourself right there. Of course I'm looking.
+Can you blame me? You're putting on quite a show.
+Enjoying yourself like that, you can't expect me to look away.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:PleasuringSelf]
+You're playing with yourself right there. I'm going to watch.
+Don't stop. I'm enjoying the show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:PleasuringSelf]
+You are pleasuring yourself in plain sight. Who could look away?
+I could hardly look elsewhere, with you enjoying yourself so.
+Enjoying yourself so openly, you can hardly blame an admirer.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:PleasuringSelf]
+You're touching yourself right there. Of course I'm looking.
+Can you blame me? You're putting on quite a show.
+Enjoying yourself like that, you can't expect me to look away.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:PleasuringSelf]
+You're playing with yourself right there. I'm going to watch.
+Don't stop. I'm enjoying the show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:PleasuringSelf]
+You are pleasuring yourself in plain sight. Who could look away?
+I could hardly look elsewhere, with you enjoying yourself so.
+Enjoying yourself so openly, you can hardly blame an admirer.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:PleasuringSelf]
+You're touching yourself right there. Of course I'm looking.
+Can you blame me? You're putting on quite a show.
+Enjoying yourself like that, you can't expect me to look away.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:PleasuringSelf]
+You're playing with yourself right there. I'm going to watch.
+Don't stop. I'm enjoying the show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:PleasureOral]
+You are rather busy with your mouth. I could not help but watch.
+Who could look away from a mouth as devoted as yours?
+Your lucky partner has my envy, and you have my eyes.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:PleasureOral]
+You're busy with that mouth. Of course I'm watching.
+Can you blame me? Your partner's a lucky one.
+Hard not to watch a mouth that talented.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:PleasureOral]
+Your mouth's busy and I'm watching. Problem?
+Lucky partner. I'm just enjoying the view.
+Keep that mouth going. I'm watching.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:PleasureOral]
+You are rather busy with your mouth. I could not help but watch.
+Who could look away from a mouth as devoted as yours?
+Your lucky partner has my envy, and you have my eyes.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:PleasureOral]
+You're busy with that mouth. Of course I'm watching.
+Can you blame me? Your partner's a lucky one.
+Hard not to watch a mouth that talented.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:PleasureOral]
+Your mouth's busy and I'm watching. Problem?
+Lucky partner. I'm just enjoying the view.
+Keep that mouth going. I'm watching.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:PleasureOral]
+You are rather busy with your mouth. I could not help but watch.
+Who could look away from a mouth as devoted as yours?
+Your lucky partner has my envy, and you have my eyes.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:PleasureOral]
+You're busy with that mouth. Of course I'm watching.
+Can you blame me? Your partner's a lucky one.
+Hard not to watch a mouth that talented.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:PleasureOral]
+Your mouth's busy and I'm watching. Problem?
+Lucky partner. I'm just enjoying the view.
+Keep that mouth going. I'm watching.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:PleasureOral]
+You are rather busy with your mouth. I could not help but watch.
+Who could look away from a mouth as devoted as yours?
+Your lucky partner has my envy, and you have my eyes.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:PleasureOral]
+You're busy with that mouth. Of course I'm watching.
+Can you blame me? Your partner's a lucky one.
+Hard not to watch a mouth that talented.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:PleasureOral]
+Your mouth's busy and I'm watching. Problem?
+Lucky partner. I'm just enjoying the view.
+Keep that mouth going. I'm watching.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:PleasureHands]
+Such clever hands. I could not help but watch.
+Your partner is in skilled hands, and I could not look away.
+Who could look away from hands as busy as yours?
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:PleasureHands]
+Those hands of yours are busy. Of course I'm watching.
+Can you blame me? You've got clever hands.
+Hard not to watch hands that skilled.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:PleasureHands]
+Busy hands. I'm watching.
+Keep those hands working. I'm enjoying this.
+Lucky partner. Nice hands.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:PleasureHands]
+Such clever hands. I could not help but watch.
+Your partner is in skilled hands, and I could not look away.
+Who could look away from hands as busy as yours?
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:PleasureHands]
+Those hands of yours are busy. Of course I'm watching.
+Can you blame me? You've got clever hands.
+Hard not to watch hands that skilled.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:PleasureHands]
+Busy hands. I'm watching.
+Keep those hands working. I'm enjoying this.
+Lucky partner. Nice hands.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:PleasureHands]
+Such clever hands. I could not help but watch.
+Your partner is in skilled hands, and I could not look away.
+Who could look away from hands as busy as yours?
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:PleasureHands]
+Those hands of yours are busy. Of course I'm watching.
+Can you blame me? You've got clever hands.
+Hard not to watch hands that skilled.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:PleasureHands]
+Busy hands. I'm watching.
+Keep those hands working. I'm enjoying this.
+Lucky partner. Nice hands.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:PleasureHands]
+Such clever hands. I could not help but watch.
+Your partner is in skilled hands, and I could not look away.
+Who could look away from hands as busy as yours?
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:PleasureHands]
+Those hands of yours are busy. Of course I'm watching.
+Can you blame me? You've got clever hands.
+Hard not to watch hands that skilled.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:PleasureHands]
+Busy hands. I'm watching.
+Keep those hands working. I'm enjoying this.
+Lucky partner. Nice hands.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:Intercourse]
+Such passion deserves a witness, and I could not look away.
+You make quite the sight together. I had to watch.
+You are hardly hiding it. Who could look away?
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:Intercourse]
+You're doing that right out in the open. Of course I'm watching.
+Can you blame me? You two are quite a show.
+Hard not to watch, the way you're going at it.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:Intercourse]
+You're going at it right there. I'm watching.
+Don't stop on my account. Great show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:Intercourse]
+Such passion deserves a witness, and I could not look away.
+You make quite the sight together. I had to watch.
+You are hardly hiding it. Who could look away?
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:Intercourse]
+You're doing that right out in the open. Of course I'm watching.
+Can you blame me? You two are quite a show.
+Hard not to watch, the way you're going at it.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:Intercourse]
+You're going at it right there. I'm watching.
+Don't stop on my account. Great show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:Intercourse]
+Such passion deserves a witness, and I could not look away.
+You make quite the sight together. I had to watch.
+You are hardly hiding it. Who could look away?
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:Intercourse]
+You're doing that right out in the open. Of course I'm watching.
+Can you blame me? You two are quite a show.
+Hard not to watch, the way you're going at it.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:Intercourse]
+You're going at it right there. I'm watching.
+Don't stop on my account. Great show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:Intercourse]
+Such passion deserves a witness, and I could not look away.
+You make quite the sight together. I had to watch.
+You are hardly hiding it. Who could look away?
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:Intercourse]
+You're doing that right out in the open. Of course I'm watching.
+Can you blame me? You two are quite a show.
+Hard not to watch, the way you're going at it.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:Intercourse]
+You're going at it right there. I'm watching.
+Don't stop on my account. Great show.
+Keep going. I'm not looking away.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:Sitting]
+You looked far too lovely sitting there to leave untouched.
+Seated so prettily, you were impossible to resist.
+I could not pass you sitting there without a touch.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:Sitting]
+You looked too good sitting there. Couldn't help it.
+Sitting there like that? I had to.
+Couldn't walk past you sitting like that.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:Sitting]
+You sit like that, I touch. Simple.
+Sitting there looking like that? Had to.
+Couldn't keep my hands off you sitting there.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:Sitting]
+You looked far too lovely sitting there to leave untouched.
+Seated so prettily, you were impossible to resist.
+I could not pass you sitting there without a touch.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:Sitting]
+You looked too good sitting there. Couldn't help it.
+Sitting there like that? I had to.
+Couldn't walk past you sitting like that.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:Sitting]
+You sit like that, I touch. Simple.
+Sitting there looking like that? Had to.
+Couldn't keep my hands off you sitting there.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:Sitting]
+You looked far too lovely sitting there to leave untouched.
+Seated so prettily, you were impossible to resist.
+I could not pass you sitting there without a touch.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:Sitting]
+You looked too good sitting there. Couldn't help it.
+Sitting there like that? I had to.
+Couldn't walk past you sitting like that.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:Sitting]
+You sit like that, I touch. Simple.
+Sitting there looking like that? Had to.
+Couldn't keep my hands off you sitting there.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:Sitting]
+You looked far too lovely sitting there to leave untouched.
+Seated so prettily, you were impossible to resist.
+I could not pass you sitting there without a touch.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:Sitting]
+You looked too good sitting there. Couldn't help it.
+Sitting there like that? I had to.
+Couldn't walk past you sitting like that.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:Sitting]
+You sit like that, I touch. Simple.
+Sitting there looking like that? Had to.
+Couldn't keep my hands off you sitting there.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:Dancing]
+Dancing like that, you tempt any hand.
+I could not resist joining the dance, if only for a moment.
+Your dancing drew my hand like a moth to a flame.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:Dancing]
+You were dancing like that. Couldn't help myself.
+Had to touch. You move too well.
+Dance like that and hands will wander.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:Dancing]
+Dance like that and I touch. Simple.
+You were shaking it. Had to.
+Couldn't keep my hands off a dancer like you.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:Dancing]
+Dancing like that, you tempt any hand.
+I could not resist joining the dance, if only for a moment.
+Your dancing drew my hand like a moth to a flame.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:Dancing]
+You were dancing like that. Couldn't help myself.
+Had to touch. You move too well.
+Dance like that and hands will wander.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:Dancing]
+Dance like that and I touch. Simple.
+You were shaking it. Had to.
+Couldn't keep my hands off a dancer like you.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:Dancing]
+Dancing like that, you tempt any hand.
+I could not resist joining the dance, if only for a moment.
+Your dancing drew my hand like a moth to a flame.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:Dancing]
+You were dancing like that. Couldn't help myself.
+Had to touch. You move too well.
+Dance like that and hands will wander.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:Dancing]
+Dance like that and I touch. Simple.
+You were shaking it. Had to.
+Couldn't keep my hands off a dancer like you.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:Dancing]
+Dancing like that, you tempt any hand.
+I could not resist joining the dance, if only for a moment.
+Your dancing drew my hand like a moth to a flame.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:Dancing]
+You were dancing like that. Couldn't help myself.
+Had to touch. You move too well.
+Dance like that and hands will wander.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:Dancing]
+Dance like that and I touch. Simple.
+You were shaking it. Had to.
+Couldn't keep my hands off a dancer like you.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:BentOver]
+Bent over like that, you left me no choice.
+Such an invitation, bent over so. I could not refuse.
+You bent so temptingly. My hand simply followed.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:BentOver]
+You were bent over like that. What was I supposed to do?
+Bend over like that and you'll get touched.
+Couldn't help it. You were bent right over.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:BentOver]
+You bent over. I touched. Fair's fair.
+Bend over like that, expect hands.
+That was an invitation if I ever saw one.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:BentOver]
+Bent over like that, you left me no choice.
+Such an invitation, bent over so. I could not refuse.
+You bent so temptingly. My hand simply followed.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:BentOver]
+You were bent over like that. What was I supposed to do?
+Bend over like that and you'll get touched.
+Couldn't help it. You were bent right over.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:BentOver]
+You bent over. I touched. Fair's fair.
+Bend over like that, expect hands.
+That was an invitation if I ever saw one.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:BentOver]
+Bent over like that, you left me no choice.
+Such an invitation, bent over so. I could not refuse.
+You bent so temptingly. My hand simply followed.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:BentOver]
+You were bent over like that. What was I supposed to do?
+Bend over like that and you'll get touched.
+Couldn't help it. You were bent right over.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:BentOver]
+You bent over. I touched. Fair's fair.
+Bend over like that, expect hands.
+That was an invitation if I ever saw one.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:BentOver]
+Bent over like that, you left me no choice.
+Such an invitation, bent over so. I could not refuse.
+You bent so temptingly. My hand simply followed.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:BentOver]
+You were bent over like that. What was I supposed to do?
+Bend over like that and you'll get touched.
+Couldn't help it. You were bent right over.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:BentOver]
+You bent over. I touched. Fair's fair.
+Bend over like that, expect hands.
+That was an invitation if I ever saw one.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:PleasuringSelf]
+You seemed to want a hand. I merely offered mine.
+Enjoying yourself so openly, you tempted me to join in.
+I could not watch you pleasure yourself and keep my hands still.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:PleasuringSelf]
+You were already touching yourself. I thought I'd help.
+Looked like you could use a hand.
+Couldn't just watch you enjoy yourself.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:PleasuringSelf]
+You were playing with yourself. I helped.
+Figured you could use a hand.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:PleasuringSelf]
+You seemed to want a hand. I merely offered mine.
+Enjoying yourself so openly, you tempted me to join in.
+I could not watch you pleasure yourself and keep my hands still.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:PleasuringSelf]
+You were already touching yourself. I thought I'd help.
+Looked like you could use a hand.
+Couldn't just watch you enjoy yourself.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:PleasuringSelf]
+You were playing with yourself. I helped.
+Figured you could use a hand.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:PleasuringSelf]
+You seemed to want a hand. I merely offered mine.
+Enjoying yourself so openly, you tempted me to join in.
+I could not watch you pleasure yourself and keep my hands still.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:PleasuringSelf]
+You were already touching yourself. I thought I'd help.
+Looked like you could use a hand.
+Couldn't just watch you enjoy yourself.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:PleasuringSelf]
+You were playing with yourself. I helped.
+Figured you could use a hand.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:PleasuringSelf]
+You seemed to want a hand. I merely offered mine.
+Enjoying yourself so openly, you tempted me to join in.
+I could not watch you pleasure yourself and keep my hands still.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:PleasuringSelf]
+You were already touching yourself. I thought I'd help.
+Looked like you could use a hand.
+Couldn't just watch you enjoy yourself.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:PleasuringSelf]
+You were playing with yourself. I helped.
+Figured you could use a hand.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:PleasureOral]
+Your partner should not have all the attention.
+With your mouth so busy, I could not resist a touch.
+Someone had to see to you while you see to them.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:PleasureOral]
+Your partner's getting all the fun. Thought I'd share.
+Mouth busy, hands free. Couldn't help it.
+Thought you deserved some attention too.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:PleasureOral]
+Your mouth's busy. My hands aren't.
+Your partner's having fun. Why not me?
+Busy mouth, free body. Had to.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:PleasureOral]
+Your partner should not have all the attention.
+With your mouth so busy, I could not resist a touch.
+Someone had to see to you while you see to them.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:PleasureOral]
+Your partner's getting all the fun. Thought I'd share.
+Mouth busy, hands free. Couldn't help it.
+Thought you deserved some attention too.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:PleasureOral]
+Your mouth's busy. My hands aren't.
+Your partner's having fun. Why not me?
+Busy mouth, free body. Had to.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:PleasureOral]
+Your partner should not have all the attention.
+With your mouth so busy, I could not resist a touch.
+Someone had to see to you while you see to them.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:PleasureOral]
+Your partner's getting all the fun. Thought I'd share.
+Mouth busy, hands free. Couldn't help it.
+Thought you deserved some attention too.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:PleasureOral]
+Your mouth's busy. My hands aren't.
+Your partner's having fun. Why not me?
+Busy mouth, free body. Had to.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:PleasureOral]
+Your partner should not have all the attention.
+With your mouth so busy, I could not resist a touch.
+Someone had to see to you while you see to them.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:PleasureOral]
+Your partner's getting all the fun. Thought I'd share.
+Mouth busy, hands free. Couldn't help it.
+Thought you deserved some attention too.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:PleasureOral]
+Your mouth's busy. My hands aren't.
+Your partner's having fun. Why not me?
+Busy mouth, free body. Had to.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:PleasureHands]
+Your hands are busy, so mine kept you company.
+With your hands so occupied, I could not resist.
+Someone had to see to you while your hands are busy.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:PleasureHands]
+Your hands are busy. Mine weren't.
+Thought you deserved some attention too.
+Hands busy? I'll help out.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:PleasureHands]
+Your hands are busy. Mine aren't.
+Figured I'd join in.
+You're busy. I'm helping.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:PleasureHands]
+Your hands are busy, so mine kept you company.
+With your hands so occupied, I could not resist.
+Someone had to see to you while your hands are busy.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:PleasureHands]
+Your hands are busy. Mine weren't.
+Thought you deserved some attention too.
+Hands busy? I'll help out.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:PleasureHands]
+Your hands are busy. Mine aren't.
+Figured I'd join in.
+You're busy. I'm helping.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:PleasureHands]
+Your hands are busy, so mine kept you company.
+With your hands so occupied, I could not resist.
+Someone had to see to you while your hands are busy.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:PleasureHands]
+Your hands are busy. Mine weren't.
+Thought you deserved some attention too.
+Hands busy? I'll help out.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:PleasureHands]
+Your hands are busy. Mine aren't.
+Figured I'd join in.
+You're busy. I'm helping.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:PleasureHands]
+Your hands are busy, so mine kept you company.
+With your hands so occupied, I could not resist.
+Someone had to see to you while your hands are busy.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:PleasureHands]
+Your hands are busy. Mine weren't.
+Thought you deserved some attention too.
+Hands busy? I'll help out.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:PleasureHands]
+Your hands are busy. Mine aren't.
+Figured I'd join in.
+You're busy. I'm helping.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:Intercourse]
+You were already in the throes of it. A touch seemed only fitting.
+Such passion is catching. I could not keep my hands still.
+Seeing you like this, no hand could stay still.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:Intercourse]
+You're already at it. Thought I'd join in.
+Couldn't just watch you two.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:Intercourse]
+You're at it anyway. Room for one more?
+Couldn't keep my hands out of it.
+Watching wasn't cutting it.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:Intercourse]
+You were already in the throes of it. A touch seemed only fitting.
+Such passion is catching. I could not keep my hands still.
+Seeing you like this, no hand could stay still.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:Intercourse]
+You're already at it. Thought I'd join in.
+Couldn't just watch you two.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:Intercourse]
+You're at it anyway. Room for one more?
+Couldn't keep my hands out of it.
+Watching wasn't cutting it.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:Intercourse]
+You were already in the throes of it. A touch seemed only fitting.
+Such passion is catching. I could not keep my hands still.
+Seeing you like this, no hand could stay still.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:Intercourse]
+You're already at it. Thought I'd join in.
+Couldn't just watch you two.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:Intercourse]
+You're at it anyway. Room for one more?
+Couldn't keep my hands out of it.
+Watching wasn't cutting it.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:Intercourse]
+You were already in the throes of it. A touch seemed only fitting.
+Such passion is catching. I could not keep my hands still.
+Seeing you like this, no hand could stay still.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:Intercourse]
+You're already at it. Thought I'd join in.
+Couldn't just watch you two.
+Watching wasn't enough.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:Intercourse]
+You're at it anyway. Room for one more?
+Couldn't keep my hands out of it.
+Watching wasn't cutting it.
+
+[Row:DoubleDown:Peek:Polite:Activity:Sitting]
+Enough? Not while you sit there looking like that.
+A moment longer. You sit so prettily.
+How could anyone look away from you sitting there?
+
+[Row:DoubleDown:Peek:Normal:Activity:Sitting]
+Enough? Not with you sitting like that.
+Just a little longer. You look too good sitting there.
+Can't stop now, not with you sitting like that.
+
+[Row:DoubleDown:Peek:Blunt:Activity:Sitting]
+Not done. You're sitting right there.
+Enough? You look too good sitting there.
+Sit still a bit longer. I'm not done.
+
+[Row:DoubleDown:Peek:Polite:Activity:Dancing]
+Enough? Not while you dance like that.
+A moment longer. I want to see the rest of the dance.
+How could anyone stop watching dancing like yours?
+
+[Row:DoubleDown:Peek:Normal:Activity:Dancing]
+Keep dancing. I'm not done looking.
+Enough? Not mid-dance.
+Just one more turn. Please.
+
+[Row:DoubleDown:Peek:Blunt:Activity:Dancing]
+Keep dancing. I'm watching.
+Not done. Keep moving.
+Enough? You're still dancing.
+
+[Row:DoubleDown:Peek:Polite:Activity:BentOver]
+Enough? Not while you are bent so temptingly.
+A moment longer. That view deserves it.
+How could anyone look away with you bent like that?
+
+[Row:DoubleDown:Peek:Normal:Activity:BentOver]
+Enough? Not with you bent over like that.
+Stay bent a little longer.
+Can't stop looking while you're bent like that.
+
+[Row:DoubleDown:Peek:Blunt:Activity:BentOver]
+Stay bent over. I'm not done.
+Enough? Not with that view.
+Not a chance. Stay like that.
+
+[Row:DoubleDown:Peek:Polite:Activity:PleasuringSelf]
+Enough? Not while you are enjoying yourself so.
+A moment longer. Do not stop on my account.
+How could anyone look away from you pleasuring yourself?
+
+[Row:DoubleDown:Peek:Normal:Activity:PleasuringSelf]
+Enough? You're still going.
+Don't stop. I'm not done watching.
+Keep going. I'm enjoying this.
+
+[Row:DoubleDown:Peek:Blunt:Activity:PleasuringSelf]
+Keep going. I'm not done.
+Enough? You're not finished either.
+Don't stop now.
+
+[Row:DoubleDown:Cover:Polite:Activity:Sitting]
+No need to hide, sitting so prettily.
+Do not cover yourself. You look lovely sitting there.
+Hiding while you sit? There is no need.
+
+[Row:DoubleDown:Cover:Normal:Activity:Sitting]
+Don't hide. You look great sitting there.
+Covering up? Not while you sit like that.
+No need for that. Just sit and let me look.
+
+[Row:DoubleDown:Cover:Blunt:Activity:Sitting]
+Don't cover up. Just sit there.
+Hiding? You're sitting right there.
+Hands down. Sit pretty.
+
+[Row:DoubleDown:Cover:Polite:Activity:Dancing]
+Do not hide mid-dance. It is too lovely.
+Covering yourself spoils such a fine dance.
+Dance on, and do not hide.
+
+[Row:DoubleDown:Cover:Normal:Activity:Dancing]
+Don't stop dancing to cover up.
+Covering up mid-dance? Shame.
+Keep dancing. Don't hide.
+
+[Row:DoubleDown:Cover:Blunt:Activity:Dancing]
+Hands down. Keep dancing.
+Don't cover up. Dance.
+Hiding ruins the dance.
+
+[Row:DoubleDown:Cover:Polite:Activity:BentOver]
+No need to hide. That pose suits you.
+Do not cover yourself. Stay just as you were.
+Hiding now, bent so? There is no need.
+
+[Row:DoubleDown:Cover:Normal:Activity:BentOver]
+Don't cover up. Stay bent like that.
+Covering up? You were bent right over.
+No need to hide. I liked that view.
+
+[Row:DoubleDown:Cover:Blunt:Activity:BentOver]
+Hands off. Stay bent over.
+Don't cover up. Bend back down.
+Hiding? You were just bent over.
+
+[Row:DoubleDown:Cover:Polite:Activity:PleasuringSelf]
+No need to hide. Carry on.
+Do not cover yourself on my account.
+Hiding now? You were enjoying yourself so.
+
+[Row:DoubleDown:Cover:Normal:Activity:PleasuringSelf]
+Don't stop and hide. Keep going.
+No need to cover up. Carry on.
+You were enjoying yourself. Don't hide now.
+
+[Row:DoubleDown:Cover:Blunt:Activity:PleasuringSelf]
+Don't stop. Don't hide.
+Hands back where they were.
+Keep going. Forget hiding.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:PleasureOral:Male]
+He is a fortunate one, and I could not help but watch.
+I envy him, I confess, and I could not look away.
+Who could blame me? He looks well looked after.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:PleasureOral:Male]
+Lucky man. Can you blame me for watching?
+He's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with him.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:PleasureOral:Male]
+Lucky him. I'm watching.
+He's lucky, I'm watching. Fair trade.
+Wish I were him. Watching will do for now.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:PleasureOral:Male]
+He is a fortunate one, and I could not help but watch.
+I envy him, I confess, and I could not look away.
+Who could blame me? He looks well looked after.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:PleasureOral:Male]
+Lucky man. Can you blame me for watching?
+He's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with him.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:PleasureOral:Male]
+Lucky him. I'm watching.
+He's lucky, I'm watching. Fair trade.
+Wish I were him. Watching will do for now.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:PleasureOral:Male]
+He is a fortunate one, and I could not help but watch.
+I envy him, I confess, and I could not look away.
+Who could blame me? He looks well looked after.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:PleasureOral:Male]
+Lucky man. Can you blame me for watching?
+He's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with him.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:PleasureOral:Male]
+Lucky him. I'm watching.
+He's lucky, I'm watching. Fair trade.
+Wish I were him. Watching will do for now.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:PleasureOral:Male]
+He is a fortunate one, and I could not help but watch.
+I envy him, I confess, and I could not look away.
+Who could blame me? He looks well looked after.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:PleasureOral:Male]
+Lucky man. Can you blame me for watching?
+He's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with him.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:PleasureOral:Male]
+Lucky him. I'm watching.
+He's lucky, I'm watching. Fair trade.
+Wish I were him. Watching will do for now.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:PleasureOral:Female]
+She is a fortunate one, and I could not help but watch.
+I envy her, I confess, and I could not look away.
+Who could blame me? She looks well looked after.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:PleasureOral:Female]
+Lucky lass. Can you blame me for watching?
+She's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with her.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:PleasureOral:Female]
+Lucky her. I'm watching.
+She's lucky, I'm watching. Fair trade.
+Wish I were her. Watching will do for now.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:PleasureOral:Female]
+She is a fortunate one, and I could not help but watch.
+I envy her, I confess, and I could not look away.
+Who could blame me? She looks well looked after.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:PleasureOral:Female]
+Lucky lass. Can you blame me for watching?
+She's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with her.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:PleasureOral:Female]
+Lucky her. I'm watching.
+She's lucky, I'm watching. Fair trade.
+Wish I were her. Watching will do for now.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:PleasureOral:Female]
+She is a fortunate one, and I could not help but watch.
+I envy her, I confess, and I could not look away.
+Who could blame me? She looks well looked after.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:PleasureOral:Female]
+Lucky lass. Can you blame me for watching?
+She's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with her.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:PleasureOral:Female]
+Lucky her. I'm watching.
+She's lucky, I'm watching. Fair trade.
+Wish I were her. Watching will do for now.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:PleasureOral:Female]
+She is a fortunate one, and I could not help but watch.
+I envy her, I confess, and I could not look away.
+Who could blame me? She looks well looked after.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:PleasureOral:Female]
+Lucky lass. Can you blame me for watching?
+She's having a good day, and I'm enjoying the view.
+No shame in it. I'd trade places with her.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:PleasureOral:Female]
+Lucky her. I'm watching.
+She's lucky, I'm watching. Fair trade.
+Wish I were her. Watching will do for now.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:PleasureHands:Male]
+He is in skilled hands, and I could not look away.
+He is fortunate in your hands. I had to watch.
+I envy him those hands of yours.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:PleasureHands:Male]
+Lucky man, in hands like yours. Can you blame me for watching?
+He's in good hands. I'm just watching.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:PleasureHands:Male]
+Lucky him, with those hands busy.
+He's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:PleasureHands:Male]
+He is in skilled hands, and I could not look away.
+He is fortunate in your hands. I had to watch.
+I envy him those hands of yours.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:PleasureHands:Male]
+Lucky man, in hands like yours. Can you blame me for watching?
+He's in good hands. I'm just watching.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:PleasureHands:Male]
+Lucky him, with those hands busy.
+He's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:PleasureHands:Male]
+He is in skilled hands, and I could not look away.
+He is fortunate in your hands. I had to watch.
+I envy him those hands of yours.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:PleasureHands:Male]
+Lucky man, in hands like yours. Can you blame me for watching?
+He's in good hands. I'm just watching.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:PleasureHands:Male]
+Lucky him, with those hands busy.
+He's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:PleasureHands:Male]
+He is in skilled hands, and I could not look away.
+He is fortunate in your hands. I had to watch.
+I envy him those hands of yours.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:PleasureHands:Male]
+Lucky man, in hands like yours. Can you blame me for watching?
+He's in good hands. I'm just watching.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:PleasureHands:Male]
+Lucky him, with those hands busy.
+He's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:PleasureHands:Female]
+She is in skilled hands, and I could not look away.
+She is fortunate in your hands. I had to watch.
+I envy her those hands of yours.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:PleasureHands:Female]
+Lucky lass, in hands like yours. Can you blame me for watching?
+She's in good hands. I'm just watching.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:PleasureHands:Female]
+Lucky her, with those hands busy.
+She's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:PleasureHands:Female]
+She is in skilled hands, and I could not look away.
+She is fortunate in your hands. I had to watch.
+I envy her those hands of yours.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:PleasureHands:Female]
+Lucky lass, in hands like yours. Can you blame me for watching?
+She's in good hands. I'm just watching.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:PleasureHands:Female]
+Lucky her, with those hands busy.
+She's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:PleasureHands:Female]
+She is in skilled hands, and I could not look away.
+She is fortunate in your hands. I had to watch.
+I envy her those hands of yours.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:PleasureHands:Female]
+Lucky lass, in hands like yours. Can you blame me for watching?
+She's in good hands. I'm just watching.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:PleasureHands:Female]
+Lucky her, with those hands busy.
+She's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:PleasureHands:Female]
+She is in skilled hands, and I could not look away.
+She is fortunate in your hands. I had to watch.
+I envy her those hands of yours.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:PleasureHands:Female]
+Lucky lass, in hands like yours. Can you blame me for watching?
+She's in good hands. I'm just watching.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:PleasureHands:Female]
+Lucky her, with those hands busy.
+She's in good hands. I'm watching.
+Wish those hands were on me instead.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:Intercourse:Male]
+I envy him, and I could not look away.
+He is a lucky one, and you are a sight.
+Who could look away? He certainly can't complain.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:Intercourse:Male]
+Lucky man. Can you blame me for watching?
+He's having the time of his life, and I'm enjoying the view.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:Intercourse:Male]
+Lucky him. I'm watching.
+He's lucky, and I'm watching. Fair trade.
+Wish I were him. Watching will do.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:Intercourse:Male]
+I envy him, and I could not look away.
+He is a lucky one, and you are a sight.
+Who could look away? He certainly can't complain.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:Intercourse:Male]
+Lucky man. Can you blame me for watching?
+He's having the time of his life, and I'm enjoying the view.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:Intercourse:Male]
+Lucky him. I'm watching.
+He's lucky, and I'm watching. Fair trade.
+Wish I were him. Watching will do.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:Intercourse:Male]
+I envy him, and I could not look away.
+He is a lucky one, and you are a sight.
+Who could look away? He certainly can't complain.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:Intercourse:Male]
+Lucky man. Can you blame me for watching?
+He's having the time of his life, and I'm enjoying the view.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:Intercourse:Male]
+Lucky him. I'm watching.
+He's lucky, and I'm watching. Fair trade.
+Wish I were him. Watching will do.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:Intercourse:Male]
+I envy him, and I could not look away.
+He is a lucky one, and you are a sight.
+Who could look away? He certainly can't complain.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:Intercourse:Male]
+Lucky man. Can you blame me for watching?
+He's having the time of his life, and I'm enjoying the view.
+I'd trade places with him in a heartbeat.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:Intercourse:Male]
+Lucky him. I'm watching.
+He's lucky, and I'm watching. Fair trade.
+Wish I were him. Watching will do.
+
+[Row:DoubleDown:Stare:Busted:Polite:Activity:Intercourse:Female]
+I envy her, and I could not look away.
+She is a lucky one, and you are a sight.
+Who could look away? She certainly can't complain.
+
+[Row:DoubleDown:Stare:Busted:Normal:Activity:Intercourse:Female]
+Lucky lass. Can you blame me for watching?
+She's having the time of her life, and I'm enjoying the view.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:Busted:Blunt:Activity:Intercourse:Female]
+Lucky her. I'm watching.
+She's lucky, and I'm watching. Fair trade.
+Wish I were her. Watching will do.
+
+[Row:DoubleDown:Stare:EyesUp:Polite:Activity:Intercourse:Female]
+I envy her, and I could not look away.
+She is a lucky one, and you are a sight.
+Who could look away? She certainly can't complain.
+
+[Row:DoubleDown:Stare:EyesUp:Normal:Activity:Intercourse:Female]
+Lucky lass. Can you blame me for watching?
+She's having the time of her life, and I'm enjoying the view.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:EyesUp:Blunt:Activity:Intercourse:Female]
+Lucky her. I'm watching.
+She's lucky, and I'm watching. Fair trade.
+Wish I were her. Watching will do.
+
+[Row:DoubleDown:Stare:Again:Polite:Activity:Intercourse:Female]
+I envy her, and I could not look away.
+She is a lucky one, and you are a sight.
+Who could look away? She certainly can't complain.
+
+[Row:DoubleDown:Stare:Again:Normal:Activity:Intercourse:Female]
+Lucky lass. Can you blame me for watching?
+She's having the time of her life, and I'm enjoying the view.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:Again:Blunt:Activity:Intercourse:Female]
+Lucky her. I'm watching.
+She's lucky, and I'm watching. Fair trade.
+Wish I were her. Watching will do.
+
+[Row:DoubleDown:Stare:Noticed:Polite:Activity:Intercourse:Female]
+I envy her, and I could not look away.
+She is a lucky one, and you are a sight.
+Who could look away? She certainly can't complain.
+
+[Row:DoubleDown:Stare:Noticed:Normal:Activity:Intercourse:Female]
+Lucky lass. Can you blame me for watching?
+She's having the time of her life, and I'm enjoying the view.
+I'd trade places with her in a heartbeat.
+
+[Row:DoubleDown:Stare:Noticed:Blunt:Activity:Intercourse:Female]
+Lucky her. I'm watching.
+She's lucky, and I'm watching. Fair trade.
+Wish I were her. Watching will do.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:PleasureOral:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:PleasureOral:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:PleasureOral:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:PleasureOral:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:PleasureOral:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:PleasureOral:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:PleasureOral:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:PleasureOral:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:PleasureOral:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:PleasureOral:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:PleasureOral:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:PleasureOral:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:PleasureOral:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:PleasureOral:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:PleasureOral:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:PleasureOral:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:PleasureOral:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:PleasureOral:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:PleasureOral:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:PleasureOral:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:PleasureOral:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:PleasureOral:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:PleasureOral:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:PleasureOral:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:PleasureHands:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:PleasureHands:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:PleasureHands:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:PleasureHands:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:PleasureHands:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:PleasureHands:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:PleasureHands:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:PleasureHands:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:PleasureHands:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:PleasureHands:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:PleasureHands:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:PleasureHands:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:PleasureHands:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:PleasureHands:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:PleasureHands:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:PleasureHands:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:PleasureHands:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:PleasureHands:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:PleasureHands:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:PleasureHands:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:PleasureHands:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:PleasureHands:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:PleasureHands:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:PleasureHands:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:Intercourse:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:Intercourse:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:Intercourse:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:Intercourse:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:Intercourse:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:Intercourse:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:Intercourse:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:Intercourse:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:Intercourse:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:Intercourse:Male]
+He should not be the only one enjoying himself.
+With him so well looked after, someone had to see to you.
+I envy him, so I helped myself.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:Intercourse:Male]
+He's getting all the fun. Thought I'd share.
+He's not the only one who gets to enjoy you.
+Figured he wouldn't mind.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:Intercourse:Male]
+He's busy enjoying himself. So am I.
+He won't mind. He's a bit distracted.
+Lucky him. Lucky me too.
+
+[Row:DoubleDown:Touch:Enjoy:Polite:Activity:Intercourse:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Enjoy:Normal:Activity:Intercourse:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Enjoy:Blunt:Activity:Intercourse:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Tease:Polite:Activity:Intercourse:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Tease:Normal:Activity:Intercourse:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Tease:Blunt:Activity:Intercourse:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Flinch:Polite:Activity:Intercourse:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Flinch:Normal:Activity:Intercourse:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Flinch:Blunt:Activity:Intercourse:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.
+
+[Row:DoubleDown:Touch:Slap:Polite:Activity:Intercourse:Female]
+She should not be the only one enjoying herself.
+With her so well looked after, someone had to see to you.
+I envy her, so I helped myself.
+
+[Row:DoubleDown:Touch:Slap:Normal:Activity:Intercourse:Female]
+She's getting all the fun. Thought I'd share.
+She's not the only one who gets to enjoy you.
+Figured she wouldn't mind.
+
+[Row:DoubleDown:Touch:Slap:Blunt:Activity:Intercourse:Female]
+She's busy enjoying herself. So am I.
+She won't mind. She's a bit distracted.
+Lucky her. Lucky me too.

@@ -367,6 +367,13 @@ namespace ConversationMode
                 int opinion = r != null ? r.Opinion : 0;
                 Parts parts = Compose(tm, baseReaction, r);
                 int total = Total(parts, opinion);
+                // v0.99.4: this mod never lowers a quest NPC's reaction below the game's own, so it can't push one into refusing
+                // the talk (which also skips the quest greeting)
+                if (total < baseReaction && tm.CurrentNPCType == TalkManager.NPCType.Static && Retaliation.IsQuestNpcObject(tm.StaticNPC))
+                {
+                    Retaliation.QuestBlocked("greeting lowered from " + baseReaction + " to " + total);
+                    total = baseReaction;
+                }
                 f.SetValue(tm, total);
                 if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Disposition " + (r != null ? r.Key : "?") + ": " + Breakdown2(parts, opinion)
                     + "; knows your guilds: " + GuildKnowledge.Describe(tm));
@@ -477,18 +484,20 @@ namespace ConversationMode
             if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Opinion {0}: {1} -> {2} ({3:+0;-0}, tier {4}, {5}); disposition {6} -> {7}.",
                 r.Key, old, now, delta, tier, reason, before, after));
             NoteToday(r.Key, now - old);
+            if (now != old && ReferenceEquals(c, Social.Current))   // v0.87.0 face engine: the inner feel moves with every opinion change
+                try { Face.Shift("Opinion", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Delta", now - old } }); } catch { }
             if (now < old && ReferenceEquals(c, Social.Current) && ShakeOnLoss)
                 InWorldPortrait.Shake();   // v0.27.0 (user): the portrait shakes when the NPC thinks less of you
             if (moodAfter != moodBefore && ReferenceEquals(c, Social.Current) && !ConversationModeMain.Refused)
-                DpMood.Mood(moodAfter < 0 ? "Ang" : moodAfter > 0 ? "Hap" : "", 0f, "opinion " + reason);
+                Face.Request(moodAfter < 0 ? "OpinionBand:Low" : moodAfter > 0 ? "OpinionBand:High" : "OpinionBand:Mid", moodAfter < 0 ? "Ang" : moodAfter > 0 ? "Hap" : "", 0f, "opinion " + reason);
             // v0.67.18 (user): any opinion drop during the talk shows a negative portrait, even when the mood band
             // stays the same. The Los reaction also cuts off a positive reaction from vanilla's answer roll.
             if (now < old && ReferenceEquals(c, Social.Current) && !ConversationModeMain.Refused)
             {
                 try
                 {
-                    if (moodAfter == moodBefore) DpMood.Mood("Ang", 4f, "opinion drop: " + reason);
-                    DpMood.React("Los", "opinion drop: " + reason);
+                    if (moodAfter == moodBefore) Face.Request("OpinionDrop", "Ang", 4f, "opinion drop: " + reason);
+                    Face.Overlay("OpinionDrop", "Los", "opinion drop: " + reason);
                 }
                 catch { }
             }

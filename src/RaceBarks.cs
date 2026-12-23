@@ -33,7 +33,7 @@ namespace ConversationMode
             return spanVal;
         }
 
-        class Bark { public string Asset, Race, Gender, Tag, Pitch; public float Comp = float.NaN; public AudioClip Clip; public bool Tried, Raw; public string StepClip, StepPlay; }
+        class Bark { public string Asset, Race, Gender, Tag, Pitch; public float Comp = float.NaN; public AudioClip Clip, ClipSD; public bool Tried, TriedSD, Raw; public string StepClip, StepPlay; }
         static List<Bark> all;
         internal static readonly Dictionary<string, int> lastPick = new Dictionary<string, int>();
         static float lastGap = 0.055f;
@@ -75,7 +75,7 @@ namespace ConversationMode
             if (all == null) return true;
             foreach (Bark b in all)
             {
-                if (b.Tried) continue;
+                if (b.Tried && (!SoundStyle.SD || b.TriedSD)) continue;   // v1.0: build the active sound style's clip
                 FreezeWatch.Step("RaceBarks preload " + b.Asset);
                 ClipOf(b);
                 return false;
@@ -214,6 +214,25 @@ namespace ConversationMode
 
         static AudioClip ClipOf(Bark b)
         {
+            // v1.0 Text > SoundStyle SD: the bark's Daggerfall-style copy (Voices/CMVoiceSD_*.bytes), built the same way;
+            // no SD copy (or it fails) -> the HD clip below.
+            if (SoundStyle.SD && b.Raw)
+            {
+                if (!b.TriedSD)
+                {
+                    b.TriedSD = true;
+                    string sd = SoundStyle.BarkSD(b.Asset);
+                    try
+                    {
+                        TextAsset t = sd != null && VoiceClick.mod.HasAsset(sd) ? VoiceClick.mod.GetAsset<TextAsset>(sd) : null;
+                        b.ClipSD = t != null ? FromWav(sd, t.bytes) : null;
+                        if (b.ClipSD != null && (b.ClipSD.length <= 0f || b.ClipSD.length > 5f)) b.ClipSD = null;
+                        if (b.ClipSD != null) Debug.Log(string.Format("[ConversationMode] Voice bark {0}: SD ready ({1:0.000} s).", sd, b.ClipSD.length));
+                    }
+                    catch (Exception e) { b.ClipSD = null; Debug.LogWarning("[ConversationMode] Voice bark " + sd + " not loaded: " + e.Message); }
+                }
+                if (b.ClipSD != null) return b.ClipSD;
+            }
             if (b.Tried) return b.Clip;
             b.Tried = true;
             try
@@ -288,7 +307,7 @@ namespace ConversationMode
             }
             // v0.67.8: clips are built at prewarm; one not ready yet is built now only for a raw (.bytes) bark
             FreezeWatch.Step(chosen.StepClip ?? (chosen.StepClip = "RaceBarks clip " + chosen.Asset));
-            AudioClip a = chosen.Tried || chosen.Raw ? ClipOf(chosen) : null;
+            AudioClip a = chosen.Tried || chosen.TriedSD || chosen.Raw ? ClipOf(chosen) : null;
             if (a == null) return false;
             lastAt = now;
             AudioSource s = VoiceClick.Source();

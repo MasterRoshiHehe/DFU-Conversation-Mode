@@ -403,10 +403,22 @@ namespace ConversationMode
             // v0.77.8 (CM Auto Test finding: [List:ChildWarnLiftKinds] had no live source): an accepted apology is an act the
             // event stream keeps (Web [First:EventKind] ApologyAccepted -> Apologised): lifts a child's warning, may be a memory
             if (how == "Apology") TownTalk.Record(c, "ApologyAccepted");
+            if (how == "Apology") Face.Request("ApologyAccepted", null, 0f, "apology accepted");   // v0.87.3 face engine: a grudge face softens
             if (allowLook) AllowLook(c);
-            ConversationLayout.Meta(allowLook ? "They let you look" : "They let it go", ConversationLayout.MetaGood);   // v0.43.0
-            DpMood.React("Win", "response " + how);
+            // v0.89.4 (user rule 28, 12-21 17:16): no notice about the NPC's state of mind ("They let it go")
+            Face.Overlay("Response:Win:" + how, "Win", "response " + how);   // v0.90.0: the act travels with the moment (rows Choice:Response:Win:<How>, then Response:Win:*)
             Debug.Log("[ConversationMode] Second chances: " + how + " worked on " + e.K + (allowLook ? ", the look is allowed" : "") + ".");
+        }
+
+        // v0.99.22 double down: the look allowed for today without the camera moving (pan = false), or as AllowLook.
+        internal static void AllowLookToday(SocialContext c, bool pan)
+        {
+            if (c == null || c.Npc == null) return;
+            if (pan && c.Main != null) { AllowLook(c); return; }
+            lookAllowed[c.Npc.Key] = Social.Today();
+            c.Npc.EyesUp = false;
+            c.Npc.Patience = 99;
+            c.Tolerated = true;
         }
 
         static void AllowLook(SocialContext c)
@@ -427,7 +439,7 @@ namespace ConversationMode
             cost = Mathf.RoundToInt(Web.Sum("FailCost", c, 0f, cost, new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Extra", extra } }, e, -1, how));
             cost = Mathf.Clamp(cost, 1, 8);
             NpcDisposition.Adjust(c, -cost, 1, "response failed (" + how + ", " + e.K + ")");
-            DpMood.React("Los", "response " + how);
+            Face.Overlay("Response:Los:" + how, "Los", "response " + how);   // v0.90.0
             if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Second chances: " + how + " failed on " + e.K + ", opinion -" + cost + ".");
         }
 
@@ -436,7 +448,7 @@ namespace ConversationMode
         public static string Escalate(Ev e, float anger, bool endTalk)
         {
             SocialContext c = e.C;
-            if (!Retaliation.Enabled || Retaliation.IsQuestor()) return null;
+            if (!Retaliation.Enabled || Retaliation.IsQuestNpc(c)) return null;   // v0.99.4: any quest NPC (was the questor only)
             Retaliation.Read r = Retaliation.Assess(c);
             string acted = null;
             float roll = UnityEngine.Random.value;
@@ -463,7 +475,7 @@ namespace ConversationMode
                 NpcDisposition.Change(c, "ResponseEnded", 2, "ended the conversation after a failed response");
                 bool throwOut = Retaliation.ThrowsOut(c, r);
                 c.Main.ScheduleWalkOut(2.4f, throwOut);
-                DpMood.Mood("Ang", 0f, "response escalation");
+                Face.Request("ResponseEscalation", "Ang", 0f, "response escalation");
                 e.Closed = true;
                 Debug.Log("[ConversationMode] Second chances: the NPC ends the conversation" + (throwOut ? " and throws you out." : "."));
                 string end = EyesUpHere.Line(c, throwOut ? "ThrowOut" : "Dismiss");
@@ -566,6 +578,18 @@ namespace ConversationMode
             return true;
         }
 
+        // v0.96.0: a whole player reply (not a path fragment): any capital, more than one sentence and openers are fine;
+        // only text that can't be shown as a spoken reply is refused (stage directions, brackets, markup, a lead "...").
+        public static bool WholeValid(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return false;
+            string f = s.Trim();
+            if (f.Length == 0 || f.Length > 160) return false;
+            if (f.IndexOfAny(new[] { '[', ']', '{', '}', '<', '>', '*', '(', ')' }) >= 0) return false;
+            if (f.EndsWith("...") || f.EndsWith("\u2026") || f.StartsWith("...")) return false;
+            return true;
+        }
+
         // A fragment as a row shows it: without the leading "..." that joins it to the sentence.
         public static string RowText(string f)
         {
@@ -637,7 +661,7 @@ namespace ConversationMode
         public static void LoadLines(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
             ctxLines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-            string text = RefusalLines.ReadLines(mod, "ContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ContextPathLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ServiceLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ServiceDoneLines.txt") + "\n" + RefusalLines.ReadLines(mod, "InteractLines.txt") + "\n" + RefusalLines.ReadLines(mod, "InnLines.txt") + "\n" + RefusalLines.ReadLines(mod, "AskRepeatLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WhyLines.txt") + "\n" + RefusalLines.ReadLines(mod, "DonationLines.txt") + "\n" + RefusalLines.ReadLines(mod, "MemoryLines.txt") + "\n" + RefusalLines.ReadLines(mod, "MemoryIdleLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ChildWarnLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WitnessLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WitnessHeardLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WitnessAvengeLines.txt") + "\n" + RefusalLines.ReadLines(mod, "AreaLines.txt") + "\n" + RefusalLines.ReadLines(mod, "SecondChanceWebLines.txt") + "\n" + RefusalLines.ReadLines(mod, "PeekAskLines.txt") + "\n" + RefusalLines.ReadLines(mod, "PeekLines.txt") + "\n" + RefusalLines.ReadLines(mod, "TrainAskLines.txt") + "\n" + RefusalLines.ReadLines(mod, "TrainLines.txt");   // v0.85.0: + training (player rows, NPC lines)   // v0.84.0: + peek request (player rows, NPC lines)   // v0.82.2: + Second chances replies per web tag   // v0.81.0: + avenge / approve   // v0.80.1: + heard-not-seen witnesses   // v0.76.0: + witness reactions   // v0.74.0: + long-term memory   // v0.67.19: + what did I do?   // v0.67.13: + ask repeat   // v0.67.1: + innkeeper quote   // v0.63.1: + interact   // v0.62.2: + service comments   // v0.44.0: + services   // v0.43.0: + sentence paths
+            string text = RefusalLines.ReadLines(mod, "ContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchContextLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ContextPathLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ServiceLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ServiceDoneLines.txt") + "\n" + RefusalLines.ReadLines(mod, "InteractLines.txt") + "\n" + RefusalLines.ReadLines(mod, "InnLines.txt") + "\n" + RefusalLines.ReadLines(mod, "AskRepeatLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WhyLines.txt") + "\n" + RefusalLines.ReadLines(mod, "DonationLines.txt") + "\n" + RefusalLines.ReadLines(mod, "MemoryLines.txt") + "\n" + RefusalLines.ReadLines(mod, "MemoryIdleLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ChildWarnLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WitnessLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WitnessHeardLines.txt") + "\n" + RefusalLines.ReadLines(mod, "WitnessAvengeLines.txt") + "\n" + RefusalLines.ReadLines(mod, "AreaLines.txt") + "\n" + RefusalLines.ReadLines(mod, "SecondChanceWebLines.txt") + "\n" + RefusalLines.ReadLines(mod, "PeekAskLines.txt") + "\n" + RefusalLines.ReadLines(mod, "PeekLines.txt") + "\n" + RefusalLines.ReadLines(mod, "TrainAskLines.txt") + "\n" + RefusalLines.ReadLines(mod, "TrainLines.txt") + "\n" + RefusalLines.ReadLines(mod, "HolidayRows.txt") + "\n" + RefusalLines.ReadLines(mod, "CureLines.txt") + "\n" + RefusalLines.ReadLines(mod, "CureAskLines.txt") + "\n" + RefusalLines.ReadLines(mod, "TouchLines.txt") + "\n" + RefusalLines.ReadLines(mod, "BanterRows.txt") + "\n" + RefusalLines.ReadLines(mod, "DoubleDownLines.txt") + "\n" + RefusalLines.ReadLines(mod, "DoubleDownRows.txt") + "\n" + RefusalLines.ReadLines(mod, "TouchInviteLines.txt") + "\n" + RefusalLines.ReadLines(mod, "TouchInviteRows.txt");   // v0.99.27: + touch invites   // v0.99.22: + double down (NPC Writer 2 lines, Player Writer 2 rows)   // v0.99.13: + peek banter replies (Player Writer 2, user go 12-23 03:13)   // v0.99.7: + open-hand touch (NPC Writer 2)   // v0.91.0: + cure in talk (NPC lines, player rows)   // v0.88.0: + festive greeting rows   // v0.85.0: + training (player rows, NPC lines)   // v0.84.0: + peek request (player rows, NPC lines)   // v0.82.2: + Second chances replies per web tag   // v0.81.0: + avenge / approve   // v0.80.1: + heard-not-seen witnesses   // v0.76.0: + witness reactions   // v0.74.0: + long-term memory   // v0.67.19: + what did I do?   // v0.67.13: + ask repeat   // v0.67.1: + innkeeper quote   // v0.63.1: + interact   // v0.62.2: + service comments   // v0.44.0: + services   // v0.43.0: + sentence paths
             List<string> cur = null;
             foreach (string raw in (text ?? "").Split('\n'))
             {
@@ -676,7 +700,7 @@ namespace ConversationMode
 
         // v0.52.0: the window's mood as a line-key word (Angry / Neutral / Happy). Fix: the writer's [Retry:Accept|Refuse:<Mood>]
         // sections were never looked up (the reply asked for Retry:Accept without the mood).
-        public static string MoodWord() { int m; ConversationModeMain.Disposition(out m); return m < 0 ? "Angry" : m > 0 ? "Happy" : "Neutral"; }
+        public static string MoodWord() { int m; ConversationModeMain.Disposition(out m); return Face.LineMood(m); }   // v0.90.2
 
         public static string ToneName(int tone) { return tone == 0 ? "Polite" : tone == 2 ? "Blunt" : "Normal"; }
 
@@ -725,7 +749,17 @@ namespace ConversationMode
             if (c == null || keys == null) return fallback;
             int always;
             List<string> variants = EyesUpHere.Variants(c, out always);
-            return Pick(keys, variants, always) ?? fallback;
+            // v0.99.18: noSorry is left over from the last Find (thread-static); FindKeys has no player cause to judge, so it
+            // never filters (Touch "Sore" lines say "sore", which the sorry filter would drop)
+            bool keep = noSorry;
+            noSorry = false;
+            try { return Pick(keys, variants, always) ?? fallback; }
+            finally { noSorry = keep; }
+        }
+
+        static int AlwaysMinLines()
+        {
+            try { return Mathf.Max(1, Mathf.RoundToInt(Web.Sum("AlwaysMinLines", null, 0f, 3f))); } catch { return 3; }
         }
 
         static string Pick(List<string> keys, List<string> variants, int always)
@@ -735,7 +769,9 @@ namespace ConversationMode
                 {
                     List<string> pool;
                     if (!ctxLines.TryGetValue(k + ":" + variants[i], out pool) || (pool = NoSorryPool(pool)).Count == 0) continue;
-                    if (i < always || UnityEngine.Random.value < Web.VariantChance()) { CMTest.Picked(k + ":" + variants[i]); return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]); }
+                    // v0.89.0 (user 15:57, the Bards' one "sad song" line every time): an always-step wins outright only
+                    // with at least [Sum:AlwaysMinLines] lines; a thinner one takes the usual variant roll.
+                    if ((i < always && pool.Count >= AlwaysMinLines()) || UnityEngine.Random.value < Web.VariantChance()) { CMTest.Picked(k + ":" + variants[i]); return RefusalLines.PlayerTokens(pool[UnityEngine.Random.Range(0, pool.Count)]); }
                 }
             foreach (string k in keys)
             {
@@ -774,7 +810,7 @@ namespace ConversationMode
             if (e.WaivedHow != null)
             {
                 int wm; ConversationModeMain.Disposition(out wm);
-                string wmood = wm < 0 ? "Angry" : wm > 0 ? "Happy" : "Neutral", wk = "Demand:Waived:" + e.WaivedHow;
+                string wmood = Face.LineMood(wm), wk = "Demand:Waived:" + e.WaivedHow;
                 var fk = new List<string>();
                 if (e.Demand != null && e.Demand.Fine) { fk.Add(wk + ":Fine:" + wmood); fk.Add(wk + ":Fine"); }
                 fk.Add(wk + ":" + wmood); fk.Add(wk);
@@ -932,7 +968,7 @@ namespace ConversationMode
             {
                 // v0.41.0: rows left over from a finished event (conversation ended, event closed elsewhere)
                 ConversationLayout l0 = CurrentLayout();
-                if (l0 != null && l0.HasResponseRows && !l0.ServiceRows && (ContextualResponses.Active == null || ContextualResponses.Active.Closed)) l0.ClearResponseRows();
+                if (l0 != null && l0.HasResponseRows && !l0.ServiceRows && !BanterShowing(l0) && (ContextualResponses.Active == null || ContextualResponses.Active.Closed)) l0.ClearResponseRows();   // v0.96.0: banter rows have no event
                 return;
             }
             ConversationLayout lay = CurrentLayout();
@@ -940,6 +976,7 @@ namespace ConversationMode
             if (lay == null) return;   // v0.60.9 (audit): first talk of a session, the layout is built next frame
             if (lay.IsTalking || SpeechQueuePending || BustSequenceActive || EyesUpBusy || lay.OfferActive) return;
             if (e.K != ContextualResponses.Kind.Dismiss && WalkOutPending) { ContextualResponses.Pending = null; return; }
+            if (QuickDropNew(lay, e)) { ContextualResponses.Pending = null; return; }   // v0.95.0 priority
             ContextualResponses.Pending = null;
             ContextualResponses.Active = e;
             ContextualResponses.Shown(e);
@@ -1078,6 +1115,14 @@ namespace ConversationMode
                     list.Add(new ConversationLayout.ResponseRow { Labels = w, Opens = true, Act = () => SmoothMenu(e, k, new List<string> { w[Tone()] }) });
                 }
             }
+            // v0.99.22 DOUBLE DOWN (user go 12-23 05:27): a bold compliment instead of an apology after a stare bust
+            {
+                ConversationLayout.ResponseRow dd = DoubleDownMomentRow(e);
+                if (dd != null) list.Add(dd);
+            }
+            // v0.99.27 TOUCH INVITES (user 06:08): offer gold to touch instead of apologizing
+            ConversationLayout.ResponseRow tb = TouchBribeRow(e);
+            if (tb != null) list.Add(tb);
             // v0.41.0 (user): the rows sit in the normal menu, so "let it go" = say something else. Only a dismissal keeps
             // it (the NPC is waiting to walk out).
             if (e.K == ContextualResponses.Kind.Dismiss && (e.Demand == null || e.Demand.Done))
@@ -1089,8 +1134,10 @@ namespace ConversationMode
             foreach (var rr in list)
                 if (rr.Labels != null) { var f = new string[rr.Labels.Length]; for (int t = 0; t < f.Length; t++) f[t] = ContextualResponses.HeaderText(ContextualResponses.Fill(e, rr.Labels[t], t)); rr.Labels = f; }
             lay.SetResponseRows(list, false);
+            QuickOffer(lay, e, false);   // v0.95.0 timed replies (right panel)
             if (e.K == ContextualResponses.Kind.Refused || e.K == ContextualResponses.Kind.Deflect) NoteDenied(e.C, "SecondChances", null, false, e);   // v0.86.3: fists now = the threat
-            if (e.Demand != null && !e.Demand.Done) { ConversationLayout.GoldHud = true; MarkFistsDeal("SecondChances", list, 0, null, null, null, e); }   // v0.85.0 user rule: gold shown on every transaction; v0.86.0 fists = a threat
+            if (e.Demand != null && !e.Demand.Done) { ConversationLayout.GoldHud = true; MarkFistsDeal("SecondChances", list, 0, null, null, null, e); }
+            else if (tb != null && lay.HasRow(tb)) ConversationLayout.GoldHud = true;   // v0.99.27 rule 26: the offer to touch names a price   // v0.85.0 user rule: gold shown on every transaction; v0.86.0 fists = a threat
             lay.OnOtherChoice = () => { Debug.Log("[ConversationMode] Second chances: the player moved on (" + e.K + ")."); CloseResponses(e, true, false); };
             // v0.64.4: why each row is there (user report: apology options on a first meeting)
             var kinds = new List<string>();
@@ -1102,6 +1149,7 @@ namespace ConversationMode
                 if (CanBribe(e)) kinds.Add("Bribe");
                 if (CanIntimidate(e)) kinds.Add("Intimidate");
                 if (CanSmooth(e)) kinds.Add("Smooth:" + string.Join("/", SmoothKinds(e).ToArray()));
+                if (e.Peek && e.K == ContextualResponses.Kind.Bust && !e.Used.Contains("DoubleDown") && DoubleDownCan(e.C, "Stare:" + (e.Action == "EyesUp" || e.Action == "Again" ? e.Action : "Busted"))) kinds.Add("DoubleDown");   // v0.99.22
             }
             else kinds.Add("Retry");
             SocialContext dc = e.C;
@@ -1156,7 +1204,7 @@ namespace ConversationMode
             int tone = Tone();
             int mood;
             Disposition(out mood);
-            string m = mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
+            string m = Face.LineMood(mood);   // v0.90.2
             string cause = ContextualResponses.NoCause(e) ? "NoCause" : ContextualResponses.EarlierSaid && e.K == ContextualResponses.Kind.Refused ? "Earlier" : (e.Cause ?? e.K.ToString());
             float chance = Web.Sum("WhyExplainChance", e.C, 0f, Web.NoBuiltIn, e, tone, cause);
             bool explain = ContextualResponses.RollPublic(e, "why", e.Serial) < chance;
@@ -1254,6 +1302,7 @@ namespace ConversationMode
             string head = ConversationLayout.Lead(ContextualResponses.HeaderText(Said(e, frags, clause)));
             string[] h = { head, head, head };
             lay.SetResponseRows(rows, true, ConversationLayout.CategoriesLeft ? h : null, back);
+            QuickOffer(lay, e, true);   // v0.95.0 timed replies: a step = a fresh, shorter window, no Back
             if (gold) { ConversationLayout.GoldHud = true; MarkFistsDeal("SecondChances", rows, 0, null, null, null, e); }   // v0.85.0 user rule: the held gold shows on every transaction; v0.86.0 fists = a threat
             lay.OnOtherChoice = () => { Debug.Log("[ConversationMode] Second chances: the player moved on (" + e.K + ")."); CloseResponses(e, true, false); };
         }
@@ -1290,7 +1339,7 @@ namespace ConversationMode
             Retaliation.Demand d = e.Demand;
             int mood;
             Disposition(out mood);
-            string m = mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
+            string m = Face.LineMood(mood);   // v0.90.2
             var first = new List<string>();
             if (d != null && d.Fine) { first.Add(what + ":Fine:" + m); first.Add(what + ":Fine"); }
             first.Add(what + ":" + m);
@@ -1302,6 +1351,7 @@ namespace ConversationMode
 
         void DemandMenu(ContextualResponses.Ev e, List<string> frags)
         {
+            quickStep = "Demand";   // v0.95.0 timed replies
             Retaliation.Demand d = e.Demand;
             if (d == null || d.Done) { ShowResponses(e); return; }
             int tone = Tone();
@@ -1406,8 +1456,10 @@ namespace ConversationMode
             if (c == null || c.Npc == null) return "Grudge";
             var v = DemandVars(d);
             string outcome = Web.FirstWord("DemandRefuse", c, "Grudge", e, CurTone(), choice, v) ?? "Grudge";
+            bool questNpc = Retaliation.IsQuestNpc(c);   // v0.99.4: a quest NPC only holds a grudge
+            if (questNpc && outcome != "Grudge") { Retaliation.QuestBlocked("refused demand " + outcome); outcome = "Grudge"; }
             NpcDisposition.Change(c, choice == "Ignored" ? "DemandIgnored" : "DemandRefused", 2, (d.Fine ? "fine " : "demand ") + choice.ToLowerInvariant(), v);
-            if (d.Fine)
+            if (d.Fine && !questNpc)
             {
                 int loss = Mathf.RoundToInt(d.LegalLoss * Web.Sum("DemandRefuseLegal", c, 0f, Web.NoBuiltIn, v, e, -1, choice));
                 try
@@ -1475,6 +1527,7 @@ namespace ConversationMode
 
         void RetryMenu(ContextualResponses.Ev e, List<string> frags)
         {
+            quickStep = "Retry";   // v0.95.0 timed replies
             int tone = Tone();
             var rows = new List<ConversationLayout.ResponseRow>();
             Action self = () => RetryMenu(e, frags);
@@ -1523,6 +1576,7 @@ namespace ConversationMode
         // fitting first; "Let me make it up to you..." (bribe as an apology); a plain sorry.
         void ApologyMenu(ContextualResponses.Ev e, List<string> frags)
         {
+            quickStep = "Apology";   // v0.95.0 timed replies
             int tone = Tone();
             var rows = new List<ConversationLayout.ResponseRow>();
             var fits = ContextualResponses.ExcusesFor(e);
@@ -1594,6 +1648,7 @@ namespace ConversationMode
         // apology from the Apologize step).
         void BribeMenu(ContextualResponses.Ev e, string purpose, List<string> frags, Action back = null)
         {
+            quickStep = "Bribe";   // v0.95.0 timed replies
             int tone = Tone();
             var rows = new List<ConversationLayout.ResponseRow>();
             Action self = () => BribeMenu(e, purpose, frags, back);
@@ -1664,7 +1719,7 @@ namespace ConversationMode
                 e.Used.Add("Bribe");
                 e.Offended = true;
                 NpcDisposition.Change(e.C, "BribeAskedOffended", 1, "bribe asked for (offended)");
-                DpMood.Mood("Ang", 0f, "offended by a bribe");
+                Face.Request("BribeOffended", "Ang", 0f, "offended by a bribe");
                 string reply = ContextualResponses.Reply(e, "Bribe:Offended", "How dare you.", "Bribe:Offended:" + purpose);
                 if (e.Peek) { string act = ContextualResponses.Escalate(e, Web.Sum("EscalationAnger", e.C, 0f, 0.1f, null, e, -1, "BribeOffended"), false); if (act != null) reply = reply + " " + act; }
                 Speak(line, reply, () => AfterTry(e, false));
@@ -1686,6 +1741,7 @@ namespace ConversationMode
                 }
                 string no = Word(e, "Path:Bribe:Decline", RowBribeDecline, tone, -1, false);
                 rows.Add(Fixed(Shown(e, no), () => Speak(Shown(e, no), ContextualResponses.Reply(e, "Bribe:Declined", "Suit yourself."), () => AfterTry(e, false))));
+                quickStep = "BribeCounter";   // v0.95.0
                 OpenStep(e, rows, new List<string> { line }, () => AfterTry(e, false), false, true);
             });
         }
@@ -1695,8 +1751,30 @@ namespace ConversationMode
             SocialActs.BribeDeal(e.C, amount);
             e.Used.Add("Bribe");
             bool look = purpose == "Look" || (purpose != "Silence" && LookEvent(e));
+            bool reveal = RevealsReason(e, purpose);
             ContextualResponses.Win(e, purpose == "Silence" ? "Apology" : "Bribe", look);
-            Speak(line, ContextualResponses.Reply(e, "Bribe:Accept", look ? "Hmph. Look, then. You've paid for it." : "Well, now. That changes things.", "Bribe:Accept:" + purpose), () => AfterPaidLook(e, look, amount, "bribe"));
+            string why = reveal ? PaidReason(e) : null;
+            Speak(line, why ?? ContextualResponses.Reply(e, "Bribe:Accept", look ? "Hmph. Look, then. You've paid for it." : "Well, now. That changes things.", "Bribe:Accept:" + purpose), () => AfterPaidLook(e, look, amount, "bribe"));
+        }
+
+        // v0.89.0 (user pick 15:39): gold paid on a brush-off with no cause the player knows buys the real reason
+        // (BrushReason, Web [First:BrushReason]), not only an open talk. No meta hint (user 15:42: no flavour notices).
+        static bool RevealsReason(ContextualResponses.Ev e, string purpose)
+        {
+            return purpose == "Talk" && e.K == ContextualResponses.Kind.Refused && ContextualResponses.NoCause(e);
+        }
+        string PaidReason(ContextualResponses.Ev e)
+        {
+            try
+            {
+                int mood;
+                Disposition(out mood);
+                string m = Face.LineMood(mood);   // v0.90.2
+                string r = BrushReason.Of(e.C, e);
+                if (HiddenLog) Debug.Log("[ConversationMode] Second chances: paid brush-off reason " + r + " (race " + BrushReason.Race + ", fear " + BrushReason.Fear + ", hard " + BrushReason.Hard + ", roll " + BrushReason.Roll + ").");
+                return BrushReason.Line(e, r, m);
+            }
+            catch (Exception ex) { Debug.Log("[ConversationMode] Paid reason: " + ex.Message); return null; }
         }
 
         // v0.85.8 (user 06:07): a look paid for after a bust starts the peek (after the Second chances step closed).
@@ -1715,8 +1793,10 @@ namespace ConversationMode
             {
                 e.Used.Add("Bribe");
                 bool look = purpose == "Look" || (purpose != "Silence" && LookEvent(e));
+                bool reveal = RevealsReason(e, purpose);
                 ContextualResponses.Win(e, purpose == "Silence" ? "Apology" : "Bribe", look);
-                Speak(line, ContextualResponses.Reply(e, "Bribe:" + kind, look ? "Hmph. Look, then. You've paid for it." : "Well, now. That changes things.", "Bribe:" + kind + ":" + purpose), () => AfterPaidLook(e, look, amount, "bribe"));
+                string why = reveal ? PaidReason(e) : null;
+                Speak(line, why ?? ContextualResponses.Reply(e, "Bribe:" + kind, look ? "Hmph. Look, then. You've paid for it." : "Well, now. That changes things.", "Bribe:" + kind + ":" + purpose), () => AfterPaidLook(e, look, amount, "bribe"));
                 return;
             }
             if (e.K == ContextualResponses.Kind.Refused) ContextualResponses.MarkRefusedTried(e.C);
@@ -1737,8 +1817,31 @@ namespace ConversationMode
         // "If you don't shut your mouth..." > one threat per means the player really has (strength, blade, magic, shadow,
         // a feared guild, rank, fame), each with its own odds (ContextualResponses.MeansPower). After a fee or fine the
         // lead demands the gold back. A failed threat ends every other way (user).
+        // v0.94.0 (user go 12-22 16:35, research/threat-fists-spec.md): TWO rows. Physical (Strength odds; the fists come up
+        // after the NPC's outcome line, the result plays out when they go down; ThreatFists.cs) and Plain (one general threat,
+        // no fists, odds from the player's strongest [List:ThreatMeans] power, hidden). The means-tailored rows are parked.
+        // Children never get here (CanIntimidate); Physical needs the fist (FistAllowed), else it resolves at once as before.
+        static readonly string[] RowThreatPlain = { "...you will come to regret it.", "...you'll regret it.", "...you'll be sorry." };
         void IntimidateMenu(ContextualResponses.Ev e, Retaliation.FeeRecord fee, List<string> frags)
         {
+            quickStep = "Intimidate";   // v0.95.0 timed replies
+            if (!ThreatFistsOn) { IntimidateMenuMeans(e, fee, frags); return; }
+            int tone = Tone();
+            var rows = new List<ConversationLayout.ResponseRow>();
+            string[] sfb = ThreatMeansWords["Strength"];
+            string strengthKey = "Path:Intimidate:Means:Strength" + (fee != null ? ":Refund" : "");
+            string[] strength = { Word(e, strengthKey, sfb, 0), Word(e, strengthKey, sfb, 1), Word(e, strengthKey, sfb, 2) };
+            string phys = Word(e, "Path:Intimidate:Physical" + (fee != null ? ":Refund" : ""), strength, tone);
+            rows.Add(Fixed(Shown(e, phys), () => ThreatSayAs(e, "Strength", "Strength", Said(e, With(frags, phys), true), fee, 1)));
+            string plain = Word(e, "Path:Intimidate:Plain" + (fee != null ? ":Refund" : ""), RowThreatPlain, tone);
+            rows.Add(Fixed(Shown(e, plain), () => ThreatSayAs(e, "Plain", BestThreatMeans(e), Said(e, With(frags, plain), true), fee, 2)));
+            OpenStep(e, rows, frags, null, true);
+        }
+
+        // Setting Immersive > ThreatFists off: one row per means (the pre-0.94 menu).
+        void IntimidateMenuMeans(ContextualResponses.Ev e, Retaliation.FeeRecord fee, List<string> frags)
+        {
+            quickStep = "Intimidate";   // v0.95.0 timed replies
             int tone = Tone();
             var rows = new List<ConversationLayout.ResponseRow>();
             foreach (string m in ContextualResponses.ThreatMeans(e))
@@ -1753,18 +1856,52 @@ namespace ConversationMode
             OpenStep(e, rows, frags, null, true);
         }
 
+        // The means behind a plain threat: the one with the most power for this NPC ([Sum:IntimidatePower] + [Sum:ThreatMeansPower]).
+        internal static string BestThreatMeans(ContextualResponses.Ev e)
+        {
+            string best = "Strength";
+            float top = float.MinValue;
+            foreach (string m in ContextualResponses.ThreatMeans(e))
+            {
+                float pw = 0f;
+                try { pw = Web.Sum("IntimidatePower", e.C, 0f, Web.NoBuiltIn, null, null, -1, m) + ContextualResponses.MeansPower(e.C, m); } catch { }
+                if (pw > top) { top = pw; best = m; }
+            }
+            return best;
+        }
+
+        // The old one-step threat (raised fists at a money choice / after a denial: the fists are already up).
         void ThreatSay(ContextualResponses.Ev e, string threat, string line, Retaliation.FeeRecord refund = null)
+        {
+            ThreatSayAs(e, threat, threat, line, refund, 0);
+        }
+
+        // mode 0 = resolve now (old), 1 = Physical (fist session), 2 = Plain (resolve now, raised fists may escalate it).
+        // threat = the reply key part (Strength, Plain, ...); odds = the means the odds use.
+        void ThreatSayAs(ContextualResponses.Ev e, string threat, string odds, string line, Retaliation.FeeRecord refund, int mode)
         {
             int tone = Tone();
             e.Used.Add("Intimidate");
-            string kind = SocialActs.Intimidate(e.C, threat);
+            string kind = SocialActs.Intimidate(e.C, odds);
             // A legal fine is the law's money: handing it back takes more fear (rank and a feared guild carry weight).
             // v0.43.1: Web.txt [Sum:RefundFineFail], Choice = the threat kind.
             if (refund != null && kind == "Success" && refund.Fine
-                && ContextualResponses.RollPublic(e, "refundFine", 0) < Web.Sum("RefundFineFail", e.C, 0f, threat != "Rank" && threat != "Guild" ? 0.35f : 0f, null, e, tone, threat))
+                && ContextualResponses.RollPublic(e, "refundFine", 0) < Web.Sum("RefundFineFail", e.C, 0f, odds != "Rank" && odds != "Guild" ? 0.35f : 0f, null, e, tone, odds))
                 kind = "Fail";
             if (e.C.Npc.Flags != null && !e.C.Npc.Flags.Contains("threatened")) e.C.Npc.Flags.Add("threatened");
-            if (refund != null && kind == "Success")
+            if (mode == 1 && FistAllowed(e.C) && CurrentLayout() != null) { StartThreatFists(e, threat, line, refund, kind); return; }
+            ThreatPlayOut(e, threat, line, refund, kind, false);
+            if (mode == 2) NotePlainThreat(e, refund, kind);
+        }
+
+        // The threat's result. lineSaid = the outcome line was already spoken (a fist session ending): only the payoff /
+        // escalation runs and only the escalation's own words are said.
+        // npcLine = said instead of the outcome line (a give-in under the fists).
+        void ThreatPlayOut(ContextualResponses.Ev e, string threat, string line, Retaliation.FeeRecord refund, string kind, bool lineSaid, string npcLine = null)
+        {
+            int tone = Tone();
+            string outLine = npcLine ?? (lineSaid ? null : ThreatOutcomeLine(e, threat, refund, kind));   // before the payoff changes the demand / refund
+            if (refund != null && refund.Amount > 0 && kind == "Success")
             {
                 try { SocialActs.Player.GoldPieces += refund.Amount; } catch { }
                 SocialActs.Coin();
@@ -1772,7 +1909,7 @@ namespace ConversationMode
                 Debug.Log("[ConversationMode] Second chances: threat (" + threat + ") won back " + refund.Amount + " gold" + (refund.Fine ? " (fine; legal standing unchanged)" : "") + ".");
                 refund.Amount = 0;
                 ContextualResponses.Win(e, "Intimidate", false);
-                Speak(line, ContextualResponses.Reply(e, "Intimidate:Success:Refund", "Fine! Take your gold, then.", "Intimidate:Success:" + threat + ":Refund"), () => AfterTry(e, true));
+                Speak(line, outLine, () => AfterTry(e, true));
                 return;
             }
             if (kind == "Success" && e.Demand != null && !e.Demand.Done)
@@ -1781,14 +1918,13 @@ namespace ConversationMode
                 Retaliation.CloseDemand(e.Demand);
                 ConversationLayout.Meta("They drop the demand", ConversationLayout.MetaGood);
                 ContextualResponses.Win(e, "Intimidate", LookEvent(e));
-                Speak(line, ContextualResponses.Reply(e, "Intimidate:Success:Demand", "Alright! Alright. Keep your coin.", "Intimidate:Success:" + threat + ":Demand"), () => AfterTry(e, true));
+                Speak(line, outLine, () => AfterTry(e, true));
                 return;
             }
             if (kind == "Success")
             {
-                bool look = LookEvent(e);
-                ContextualResponses.Win(e, "Intimidate", look);
-                Speak(line, ContextualResponses.Reply(e, "Intimidate:Success", look ? "Fine. Fine. Look all you want." : "Alright. Alright. No need for that.", "Intimidate:Success:" + threat), () => AfterTry(e, true));
+                ContextualResponses.Win(e, "Intimidate", LookEvent(e));
+                Speak(line, outLine, () => AfterTry(e, true));
                 return;
             }
             // A failed threat ends the exchange: the NPC may strike, cast, or end the conversation.
@@ -1798,13 +1934,42 @@ namespace ConversationMode
             float endCh = Web.Sum("ThreatEnd", e.C, 0f, Web.NoBuiltIn, null, e, tone, kind);
             bool end = e.K != ContextualResponses.Kind.Dismiss && ContextualResponses.RollPublic(e, "threatEnd", 0) < endCh;
             string act = ContextualResponses.Escalate(e, anger, end);
-            string reply = ContextualResponses.Reply(e, "Intimidate:" + kind, kind == "Brave" ? "You don't frighten me." : "Is that meant to scare me?",
-                refund != null ? "Intimidate:" + kind + ":" + threat + ":Refund" : null, refund != null ? "Intimidate:" + kind + ":Refund" : null, "Intimidate:" + kind + ":" + threat);
-            if (act != null) reply = reply + " " + act;
+            string reply = outLine ?? "";
+            if (act != null) reply = (reply + " " + act).Trim();
+            // v0.86.9 (balance report): a failed threat within earshot of a guard calls the guards. Web [First:ThreatFailGuards]
+            // (Choice = Fail | Brave). The shout reuses NPC Writer 2's Fists:Deal:Escalate:Guards lines.
+            bool callGuards = false;
+            if (!Web.IsChild(e.C) && !Retaliation.IsQuestNpc(e.C)) { try { callGuards = Web.FirstWord("ThreatFailGuards", e.C, "None", e, tone, kind) == "Guards"; } catch { } }
+            if (callGuards)
+            {
+                string mood = ContextualResponses.MoodWord();
+                string shout = ContextualResponses.FindKeys(e.C, new List<string> { "Fists:Deal:Escalate:Guards:" + mood, "Fists:Deal:Escalate:Guards" }, "Guards! Guards!");
+                if (!string.IsNullOrEmpty(shout)) reply = (reply + " " + shout).Trim();
+                Retaliation.Read rr = null;
+                try { rr = Retaliation.Assess(e.C); } catch { }
+                if (rr != null && Retaliation.Do(e.C, rr, "Arrest") != null) { e.C.Npc.WalkedOut = true; ScheduleWalkOut(2.4f, false); }
+                Debug.Log("[ConversationMode] Second chances: failed threat with a guard in earshot -> the guards are called.");
+            }
             if (e.K == ContextualResponses.Kind.Refused) ContextualResponses.MarkRefusedTried(e.C);
-            ConversationLayout.Meta(kind == "Brave" ? "They stand up to you" : "They aren't scared", ConversationLayout.MetaBad);
+            // v0.89.4 (user rule 28): no "They aren't scared" / "They stand up to you" notice
             e.Closed = true;
             Speak(line, reply, () => AfterTry(e, true));
+        }
+
+        // The NPC's answer to the threat itself (no payoff, no escalation): the same keys as before.
+        string ThreatOutcomeLine(ContextualResponses.Ev e, string threat, Retaliation.FeeRecord refund, string kind)
+        {
+            if (kind == "Success")
+            {
+                if (refund != null)
+                    return ContextualResponses.Reply(e, "Intimidate:Success:Refund", "Fine! Take your gold, then.", "Intimidate:Success:" + threat + ":Refund");
+                if (e.Demand != null && !e.Demand.Done)
+                    return ContextualResponses.Reply(e, "Intimidate:Success:Demand", "Alright! Alright. Keep your coin.", "Intimidate:Success:" + threat + ":Demand");
+                bool look = LookEvent(e);
+                return ContextualResponses.Reply(e, "Intimidate:Success", look ? "Fine. Fine. Look all you want." : "Alright. Alright. No need for that.", "Intimidate:Success:" + threat);
+            }
+            return ContextualResponses.Reply(e, "Intimidate:" + kind, kind == "Brave" ? "You don't frighten me." : "Is that meant to scare me?",
+                refund != null ? "Intimidate:" + kind + ":" + threat + ":Refund" : null, refund != null ? "Intimidate:" + kind + ":Refund" : null, "Intimidate:" + kind + ":" + threat);
         }
 
         // ---------------- Smooth talk ----------------
@@ -1813,6 +1978,7 @@ namespace ConversationMode
         // ends smooth talk and may anger the NPC. A won look where looks are welcome shows the happy portrait.
         void SmoothMenu(ContextualResponses.Ev e, string kind, List<string> frags)
         {
+            quickStep = "Smooth";   // v0.95.0 timed replies
             int tone = Tone();
             var rows = new List<ConversationLayout.ResponseRow>();
             foreach (string w0 in ContextualResponses.SmoothWays(e, kind))
@@ -1856,9 +2022,10 @@ namespace ConversationMode
                 e.Used.Add("Smooth");
                 ContextualResponses.Win(e, "Smooth", look);
                 NpcArch a = Archetypes.For(e.C);
-                bool welcome = look && (Web.Is("LooksWelcome", e.C, e.C.InChain(1300) || e.C.InChain(512) || Retaliation.Deity(e.C) == "Dibella")
+                bool welcome = look && (Web.Is("LooksWelcome", e.C, e.C.InChain(1300) || e.C.InChain(512) || e.C.Role == "Courtesan" || Retaliation.Deity(e.C) == "Dibella")
                     || (a != null && a.Primary.ToString() == "Lover"));
-                if (welcome) DpMood.Mood("Hap", 0f, "a welcomed look");   // user: the happy Lower portrait where it exists
+                if (welcome) Face.Request("LookWelcome", "Hap", 0f, "a welcomed look");   // user: the happy Lower portrait where it exists
+                if (welcome) LowerPose.Peek(e.C, "LookWelcome", false, false, false);   // v0.92.0: an invited look shows by the skin rule
                 string fb = look ? (welcome ? "Mm. Since you ask so sweetly, I don't mind at all." : "Hmph. Since you ask so sweetly. Look, then.") : "Hm. Fair enough. Let's move on.";
                 Speak(line, ContextualResponses.Reply(e, "Smooth:Success", fb, welcome ? "Smooth:Success:Look:Welcome" : null, "Smooth:Success:" + kind + ":" + way, "Smooth:Success:" + kind + ":" + e.K), () => AfterTry(e, true));
                 return;

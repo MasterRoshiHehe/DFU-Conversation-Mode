@@ -1,0 +1,792 @@
+# Touch invites (CM 0.99.27+), NPC Writer 2: the NPC invites the player to Touch them, and answers the reply.
+# [Interact:TouchInvite:<Step>:<Family>:<Kind>:<Part>:<Mood>] and shorter (see the keys doc); web-tag variants as usual.
+# Steps: Offer, FollowUp:<Lower|Sweeten|Other>, Haggle:<Win|Fail>, Fists:Discount, Accepted, Declined, Lapse, Tease:<Win|Fail>,
+# NoGold, End:<Time|Used>, End, Bribe:<Win|Fail>. Kinds: Free | Price (%gold, plain price) | Offering (%gold, an offering to
+# the House of Dibella, never "price"). Keys: mods/ConversationMode/keys/touch-invite-keys-0.99.27.md. Adults only (code guard).
+# No lines yet = the built-in wording (Lapse: silence).
+
+[Interact:TouchInvite:Offer:Free:Breasts]
+Go on. You can touch them, if you like.
+You keep looking at my bosom. Why not touch, instead?
+I don't mind your hands on them. Go ahead.
+If you want to touch them, I'll allow it.
+
+[Interact:TouchInvite:Offer:Free:Butt]
+You've been eyeing my backside. Go on, touch it.
+I wouldn't mind a hand on my behind, you know.
+Go ahead, give it a squeeze. I'll allow it.
+You can touch my rump, if you're brave enough.
+
+[Interact:TouchInvite:Offer:Free:Chest]
+Here, you can put your hand on my chest, if you like.
+Go on. A hand over my heart won't hurt anyone.
+I don't mind a touch. Go ahead.
+If you'd like to touch me, I'll let you.
+
+[Interact:TouchInvite:Offer:Free:Breasts:Happy]
+Ha, I'm in a generous mood. Touch them, if you like.
+Go on, I'm feeling bold. You can touch.
+You've made me smile. Here, touch them.
+
+[Interact:TouchInvite:Offer:Free:Breasts:Neutral]
+If you want to touch them, go ahead.
+You can, if you like. I won't stop you.
+Go on. A touch, if you want one.
+
+[Interact:TouchInvite:Offer:Free:Breasts:Angry]
+I'm not in the best mood, but you've earned a touch. Go on.
+Fine. You can touch them. Quickly.
+Hmph. Go on, then. I won't bite.
+
+[Interact:TouchInvite:Offer:Free:Butt:Happy]
+Ha, go on, give my backside a pat. I won't mind.
+I'm feeling cheeky. Touch my behind, if you dare.
+You've put me in a good mood. Go ahead.
+
+[Interact:TouchInvite:Offer:Free:Butt:Neutral]
+If you'd like a feel of my backside, go on.
+You can touch my behind. Just this once.
+Go ahead. I don't mind.
+
+[Interact:TouchInvite:Offer:Free:Butt:Angry]
+I'm cross, but not with you. Go on, touch.
+Fine. A quick touch. Go on.
+Hmph. If you must, go ahead.
+
+[Interact:TouchInvite:Offer:Free:Chest:Happy]
+Ha, here, feel how my heart's going.
+I'm in a fine mood. Go on, touch.
+You've earned it. A hand on my chest, if you like.
+
+[Interact:TouchInvite:Offer:Free:Chest:Neutral]
+You can touch, if you like.
+Go on. Put your hand here.
+I don't mind. Go ahead.
+
+[Interact:TouchInvite:Offer:Free:Chest:Angry]
+I'm in a foul mood, but go on. A touch might help.
+Fine. You can touch. Go on.
+Hmph. Go ahead, then.
+
+[Interact:TouchInvite:Offer:Greeting:Free]
+Ah, you again. You know, you're welcome to touch, if you'd like.
+Hello, you. I've been hoping you'd want to touch me.
+There you are. I'd not mind your hands on me, if you're offering.
+
+[Interact:TouchInvite:Offer:Peek:Free]
+Since you're looking already, you may as well touch.
+Looking's nice. Touching's nicer. Go on.
+You've seen them. Want to feel them too?
+
+[Interact:TouchInvite:Offer:Look:Free]
+Your eyes keep wandering down. Why not let your hand follow?
+You're looking. Would you like to touch, instead?
+I saw where you looked. Go on, touch, if you want to.
+
+[Interact:TouchInvite:Offer:Touch:Free]
+Mm, I liked that. Do it again, properly this time.
+That was nice. You can keep going, if you like.
+Don't stop there. Go on, touch me again.
+
+[Interact:TouchInvite:Offer:DoubleDown:Free]
+Talk like that earns more than a look. Go on, touch.
+After that? You can touch, if you like.
+Flatterer. Fine, you can touch me.
+
+[Interact:TouchInvite:Offer:Banter:Free]
+Ha, I like your wit. You can touch, if you like.
+Clever. Clever enough to earn a touch.
+That made me laugh. Go on, then, a touch.
+
+[Interact:TouchInvite:Offer:Idle:Free]
+You know, I wouldn't mind if you touched me.
+It's quiet. Why not put your hand on me?
+Go on, if you've been wanting to touch me. I won't mind.
+
+[Interact:TouchInvite:Offer:Price:Any]
+For %gold, you can touch anywhere you like.
+%gold, and your hands can wander. Interested?
+Touching costs %gold, sweet. Worth every coin.
+Want a feel? %gold, and I'm yours for a little while.
+
+[Interact:TouchInvite:Offer:Price:Any:Happy]
+I'm in a good mood, so it's only %gold for a touch.
+Ha, for you, %gold. Go on, you know you want to.
+%gold, and I'll smile the whole time. Deal?
+
+[Interact:TouchInvite:Offer:Price:Any:Neutral]
+%gold for a touch. Take it or leave it.
+It's %gold to touch. Fair price, I'd say.
+For %gold, you can have your hands on me.
+
+[Interact:TouchInvite:Offer:Price:Any:Angry]
+It's been a rotten day. %gold, and don't haggle.
+%gold for a touch. I'm in no mood for bargaining.
+You want to touch? %gold. Quickly.
+
+[Interact:TouchInvite:Offer:Greeting:Price]
+Looking for company? %gold buys you a touch.
+Welcome, sweet. %gold, and you can touch whatever you like.
+Hello there. Under the lantern, %gold buys a lot of attention.
+
+[Interact:TouchInvite:Offer:Peek:Price]
+Like the view? For %gold, you can touch it too.
+Looking's free, sweet. Touching costs %gold.
+%gold more, and you can do more than look.
+
+[Interact:TouchInvite:Offer:Look:Price]
+Your eyes are free. Your hands cost %gold.
+I saw that look. %gold, and you can touch instead.
+Wondering how it feels? %gold to find out.
+
+[Interact:TouchInvite:Offer:Touch:Price]
+Liked that? The next one costs %gold.
+That one was free. More is %gold.
+Want to keep going? %gold, sweet.
+
+[Interact:TouchInvite:Offer:DoubleDown:Price]
+Sweet talk gets you a discount. %gold for a touch.
+Flattery's nice. Coin's nicer. %gold.
+Charming. %gold and you can touch.
+
+[Interact:TouchInvite:Offer:Banter:Price]
+Clever tongue. Clever enough for %gold?
+Ha, you're fun. %gold, and you can touch.
+I like you. %gold, and you can show me how much you like me.
+
+[Interact:TouchInvite:Offer:Idle:Price]
+Bored? %gold buys you a touch.
+Quiet, isn't it? %gold would liven things up.
+You're still here. %gold, and you can touch.
+
+[Interact:TouchInvite:Offer:Offering:Any]
+An offering of %gold to the House, and you may touch. Dibella loves a generous heart.
+The Lady teaches through touch. An offering of %gold, and you may learn.
+Give %gold to the House of Dibella, and my body is yours to honour, for a while.
+For an offering of %gold, I'll share the Dibellan Arts with your hands.
+
+[Interact:TouchInvite:Offer:Offering:Any:Happy]
+The Lady smiles on us. An offering of %gold, and you may touch.
+Such a joyful mood. Make an offering of %gold to the House, and touch.
+Dibella's blessing is warm today. %gold for the House, and come closer.
+
+[Interact:TouchInvite:Offer:Offering:Any:Neutral]
+An offering of %gold to the House, and you may touch.
+The House asks %gold. In return, the Lady's gift is yours to touch.
+%gold for the temple, and you may lay hands on me.
+
+[Interact:TouchInvite:Offer:Offering:Any:Angry]
+Even out of sorts, I serve the Lady. %gold for the House, and you may touch.
+An offering of %gold. Then touch, and be gentle.
+The House still welcomes offerings. %gold, and you may.
+
+[Interact:TouchInvite:Offer:Greeting:Offering]
+Welcome, seeker of beauty. An offering of %gold to the House, and you may touch.
+Blessings of Dibella. Would you honour the Lady with %gold, and with your hands?
+Come, the Lady welcomes you. %gold for the House opens the way.
+
+[Interact:TouchInvite:Offer:Peek:Offering]
+Beauty is meant to be shared. An offering of %gold, and you may touch it too.
+You've looked upon the Lady's gift. For %gold to the House, you may feel it.
+Looking is devotion. Touch is deeper devotion. %gold for the House.
+
+[Interact:TouchInvite:Offer:Look:Offering]
+Your eyes worship already. An offering of %gold, and your hands may too.
+Drawn to beauty? Dibella understands. %gold for the House, and touch.
+The Lady sees your longing. %gold to the House, and you may touch.
+
+[Interact:TouchInvite:Offer:Touch:Offering]
+The Lady liked that. An offering of %gold, and you may continue.
+That was a fine start. For %gold to the House, there is more.
+Go on, with an offering of %gold to the temple.
+
+[Interact:TouchInvite:Offer:Idle:Offering]
+The House is quiet. An offering of %gold, and you may touch.
+Would you honour the Lady? %gold to the House, and your hands are welcome.
+Dibella rewards the generous. %gold for the House, and touch.
+
+[Interact:TouchInvite:FollowUp:Lower:Price]
+Alright, for you, %gold. Last offer.
+Fine, fine. %gold, and that's practically charity.
+Don't walk off. %gold, then?
+Since it's you, %gold. Don't tell the others.
+
+[Interact:TouchInvite:FollowUp:Lower:Offering]
+The Lady is generous. A smaller offering of %gold will do.
+Dibella turns no seeker away. %gold to the House, then.
+Even a modest offering honours the Lady. %gold, perhaps?
+
+[Interact:TouchInvite:FollowUp:Sweeten:Price]
+Same price, and I'll give you longer. How's that?
+Same coin, but I'll make it last. Tempted now?
+Same price, sweet, but I'll be very patient with you.
+
+[Interact:TouchInvite:FollowUp:Sweeten:Offering]
+The same offering, and the Lady grants you longer.
+For the same gift to the House, I'll not rush you.
+Same offering, but take all the time you need.
+
+[Interact:TouchInvite:FollowUp:Other:Price]
+Something else, then? Anywhere you like, same price.
+Not your taste? Pick any part of me, same coin.
+Anywhere you fancy, same price. Better?
+
+[Interact:TouchInvite:FollowUp:Other:Offering]
+Perhaps elsewhere? The whole of the Lady's gift, same offering.
+Wherever your hands wish, for the same offering.
+Any part of me may be honoured, for the same gift to the House.
+
+[Interact:TouchInvite:Haggle:Win:Price]
+Haggling, are we? Fine. %gold.
+Ha, you drive a hard bargain. %gold, then.
+Alright, alright. %gold, and not a coin less.
+
+[Interact:TouchInvite:Haggle:Fail:Price]
+It's %gold. Take it or leave it.
+I don't haggle, sweet. %gold.
+Nice try. Still %gold.
+
+[Interact:TouchInvite:Haggle:Win:Offering]
+The Lady asks only what the heart can give. %gold will do.
+A humbler offering, then. %gold, given gladly.
+Dibella is not greedy. %gold for the House.
+
+[Interact:TouchInvite:Haggle:Fail:Offering]
+One does not bargain with the Lady. %gold to the House.
+The offering is %gold. The House does not haggle.
+Devotion isn't haggled over. It remains %gold.
+
+[Interact:TouchInvite:Fists:Discount:Price]
+Easy! Easy. %gold, then, and put those away.
+Alright, no need for that. %gold.
+Fine, %gold. Just keep your fists down.
+
+[Interact:TouchInvite:Fists:Discount:Offering]
+Violence in the Lady's presence? Fine. %gold, and calm yourself.
+Put those down. %gold for the House, then.
+The Lady abhors fists. %gold, and peace.
+
+[Interact:TouchInvite:NoGold:Price]
+Come back when your purse is heavier.
+No coin, no touching, sweet.
+Empty purse? Then hands off.
+
+[Interact:TouchInvite:NoGold:Offering]
+The House will wait until you can make your offering.
+Return when you can honour the Lady properly.
+No offering, no touch. Dibella is patient.
+
+[Interact:TouchInvite:Accepted:Free]
+Mm. Go on, then, touch me.
+Gently, now. Go ahead.
+Ha, I hoped you'd say that. Come here.
+Go on. I'm all yours, for a little while.
+
+[Interact:TouchInvite:Accepted:Free:Breasts]
+Go on, they're waiting for you.
+Mm, gently. That's it.
+Here, then. Touch them.
+
+[Interact:TouchInvite:Accepted:Free:Butt]
+Go on, then. Don't be shy.
+Ha, I knew you'd say yes. Go ahead.
+Here, give it a good feel.
+
+[Interact:TouchInvite:Accepted:Free:Chest]
+Here. Put your hand on me.
+Go on. I won't break.
+Mm, come closer, then.
+
+[Interact:TouchInvite:Accepted:Price]
+Pleasure doing business. Go on, then.
+Coin first, then hands. Lovely. Go ahead.
+Paid in full. Enjoy yourself.
+Mm, generous. Your hands are welcome.
+
+[Interact:TouchInvite:Accepted:Offering]
+The House thanks you. Now, honour the Lady with your touch.
+Dibella sees your gift. Go on, gently.
+Blessings upon you. You may touch.
+Your offering is received. Come, then.
+
+[Interact:TouchInvite:Declined:Free]
+Suit yourself. I won't ask twice.
+Your loss, then. It was a kind offer.
+Hm. Another time, perhaps.
+Shy, are we? Fine, keep your hands.
+
+[Interact:TouchInvite:Declined:Free:Happy]
+Ha, suit yourself. The offer was kind.
+Your loss. I'm still smiling.
+No? Alright. Perhaps another time.
+
+[Interact:TouchInvite:Declined:Free:Neutral]
+Suit yourself, then.
+Fine. Forget I offered.
+Alright. No harm in asking.
+
+[Interact:TouchInvite:Declined:Free:Angry]
+Hmph. Fine. I won't offer again soon.
+Don't flatter yourself, then.
+Your loss. I'm in no mood anyway.
+
+[Interact:TouchInvite:Declined:Price]
+Your loss, sweet. The offer stands.
+Fine. You know where to find me.
+Not my customer, then. Pity.
+Suit yourself. Plenty of others will pay.
+
+[Interact:TouchInvite:Declined:Offering]
+The House is patient. The Lady will wait.
+Perhaps another time. Dibella's House stays open.
+As you wish. Blessings anyway.
+The offer remains, when your heart is ready.
+
+[Interact:TouchInvite:Lapse:Free]
+Nothing? Alright, then.
+Hm. Lost your tongue? Never mind.
+Too slow. The moment's gone.
+
+[Interact:TouchInvite:Lapse:Price]
+Thinking it over? Don't take too long.
+Silence costs nothing, I suppose.
+I'll take that as a maybe.
+
+[Interact:TouchInvite:Lapse:Offering]
+Take your time. The Lady is patient.
+Silence is its own kind of prayer.
+Consider it. The House will wait.
+
+[Interact:TouchInvite:Tease:Win:Free]
+Ha! Cheeky. I like that.
+Oh, you want me to ask nicely? Please, then. Go on.
+Ha, you're a tease. Fine, come here.
+
+[Interact:TouchInvite:Tease:Fail:Free]
+Suit yourself. The offer's gone.
+Ha. No, I won't beg. Forget it.
+Too clever by half. Never mind.
+
+[Interact:TouchInvite:Tease:Win:Offering]
+Ha, a playful worshipper. The Lady loves play. Come.
+Mm, Dibella enjoys a little teasing. Go on.
+Playful. That pleases the House.
+
+[Interact:TouchInvite:Tease:Fail:Offering]
+The Lady does not beg. The offer is withdrawn.
+Hm. Devotion isn't a game. Never mind.
+Mockery isn't worship. Another time.
+
+[Interact:TouchInvite:End:Time:Free]
+That's enough for now.
+Mm, that'll do. Hands back, please.
+Alright, time's up. That was nice.
+
+[Interact:TouchInvite:End:Used:Free]
+That's plenty, I think.
+Ha, greedy hands. That's enough.
+Enough now. Don't get carried away.
+
+[Interact:TouchInvite:End:Free]
+That's enough for now. Thank you.
+Alright, that'll do.
+Hands back, now. That was lovely.
+
+[Interact:TouchInvite:End:Time:Price]
+Time's up, sweet. More costs more.
+That's what you paid for. Want another round?
+Your coin's run out. Pay again for more.
+
+[Interact:TouchInvite:End:Used:Price]
+That's your lot. Another %gold for more.
+Hands are done for that price.
+That's all the coin covered, sweet.
+
+[Interact:TouchInvite:End:Price]
+That's your touch paid for. Come again.
+Done. Pleasure doing business.
+That's all, unless you've more coin.
+
+[Interact:TouchInvite:End:Time:Offering]
+The Lady's gift has been shared. Go in peace.
+That is enough. Dibella thanks you.
+The rite is done. Blessings upon you.
+
+[Interact:TouchInvite:End:Used:Offering]
+Your offering is honoured in full. That is enough.
+Enough now. The Lady is content.
+That completes your devotion. Thank you.
+
+[Interact:TouchInvite:End:Offering]
+That's enough for now. The House thanks you.
+The Lady is pleased. Hands back, gently.
+Done. May Dibella keep you.
+
+[Interact:TouchInvite:Bribe:Win:Free]
+Hm. Well, since you're offering. Go on, then.
+You'd pay to touch me? Ha. Alright, I'll forget the staring.
+Gold and nerve. Fine, go on.
+
+[Interact:TouchInvite:Bribe:Fail:Free]
+You think you can buy your way out of this? How dare you.
+I'm not for sale. Put your coin away.
+Insulting. Absolutely insulting.
+
+[Interact:TouchInvite:Bribe:Win:Price]
+Now you're talking my language. Go on, then.
+Ha, a paying customer. All is forgiven.
+Coin mends most things. Touch away.
+
+[Interact:TouchInvite:Bribe:Fail:Price]
+Not from you. Not after that.
+I choose my customers, and you're not one.
+Keep your coin. You've lost your chance.
+
+[Interact:TouchInvite:Bribe:Win:Offering]
+An offering to the House? The Lady forgives. You may touch.
+Your gift turns rudeness into devotion. Come.
+Dibella accepts. Go on, gently.
+
+[Interact:TouchInvite:Bribe:Fail:Offering]
+The Lady does not take gifts from the rude.
+An offering cannot buy forgiveness for that.
+Take your coin away. The House refuses it.
+
+[Interact:TouchInvite:Offer:Free:Arch:Lover]
+Come here. I've wanted your hands on me since you walked in.
+Go on, touch me. I promise I won't mind.
+Mm, don't make me wait. You can touch.
+
+[Interact:TouchInvite:Offer:Free:Arch:Jester]
+Ha, go on, give us a squeeze. I won't tell anyone. Probably.
+Fancy a touch? Free of charge. For you, always free.
+Go on, touch. I dare you. Double dare you.
+
+[Interact:TouchInvite:Offer:Free:Arch:Explorer]
+Feeling adventurous? Go on, touch.
+New ground to explore, if you're brave.
+I like a curious hand. Go ahead.
+
+[Interact:TouchInvite:Offer:Free:Arch:Outlaw]
+Rules? Forget them. Go on, touch me.
+Nobody's watching. Go ahead.
+Take what you want. I'm offering.
+
+[Interact:TouchInvite:Offer:Free:Arch:Everyman]
+Go on, then. A touch won't hurt anyone.
+I don't mind, if you want to.
+Ha, why not? Go ahead.
+
+[Interact:TouchInvite:Offer:Free:Arch:Hero]
+You've earned it. Go on, touch.
+Bold folk deserve a reward. Here.
+Go ahead. I trust your hands.
+
+[Interact:TouchInvite:Offer:Free:Arch:Creator]
+Go on. Every artist should know the shape of things.
+Touch, if you like. Learn the form.
+I don't mind your hands. Go ahead.
+
+[Interact:TouchInvite:Offer:Free:Arch:Magician]
+There's a certain magic in touch. Go on, try it.
+Curious? Go ahead, touch. I won't hex you.
+Mm, go on. Let's see what sparks.
+
+[Interact:TouchInvite:Offer:Free:Arch:Caregiver]
+Go on, dear, if you'd like to.
+You look like you need a little comfort. Go ahead.
+It's alright, you can touch. I don't mind.
+
+[Interact:TouchInvite:Offer:Free:Arch:Sage]
+Experience teaches more than books. Go on, touch.
+I'll allow it, purely for your education.
+A practical lesson, then. Go ahead.
+
+[Interact:TouchInvite:Offer:Free:Arch:Ruler]
+You may touch. Consider it a rare favour.
+I grant you leave to touch. Don't waste it.
+Go on. I permit it, this once.
+
+[Interact:TouchInvite:Offer:Free:Arch:Innocent]
+I, um. You can touch, if you want. I think I'd like that.
+Oh, goodness. Go on, if you'd like to.
+I've never offered this before. You may touch.
+
+[Interact:TouchInvite:Offer:Free:Race:Khajiit]
+This one would not mind your hands. Go on.
+Touch, if you wish. This one allows it.
+This one's fur is soft. Feel for yourself.
+
+[Interact:TouchInvite:Offer:Free:Race:Ohmes]
+This one invites your touch. Go ahead.
+You may touch this one, if you like.
+This one would enjoy that. Go on.
+
+[Interact:TouchInvite:Offer:Free:Role:Entertainer]
+Want to feel what all that dancing does? Go on.
+A private show, and you can touch.
+The crowd only watches. You can touch.
+
+[Interact:TouchInvite:Offer:Free:Breasts:Size:Breasts:Small]
+They're small, but they'd like your hands. Go on.
+Not much there, but you can touch them.
+Go on, touch them. Little things like attention too.
+
+[Interact:TouchInvite:Offer:Free:Breasts:Size:Breasts:Medium]
+Go on, they'll fit nicely in your hands.
+A handful each. Want to see? Touch them.
+Touch them, if you like. They don't bite.
+
+[Interact:TouchInvite:Offer:Free:Breasts:Size:Breasts:Large]
+You've been eyeing them. Go on, touch.
+They're heavy. Want to hold them a moment?
+Go on, get your hands on them. I know you want to.
+
+[Interact:TouchInvite:Offer:Free:Breasts:Size:Breasts:Huge]
+You'll need both hands. Go on.
+Everyone looks. You get to touch.
+Go ahead. Try to hold them, if you can.
+
+[Interact:TouchInvite:Offer:Free:Butt:Size:Butt:Big]
+There's plenty back there. Go on, grab a handful.
+You keep looking at my behind. Touch it.
+Go on, give my big rump a squeeze.
+
+[Interact:TouchInvite:Offer:Price:Role:Courtesan]
+For %gold, darling, my company and your hands.
+A refined touch costs %gold. Worth every coin.
+%gold, and I'll make it a few moments to remember.
+
+[Interact:TouchInvite:Offer:Price:Race:Khajiit]
+For %gold, this one lets you touch. Good price.
+This one's touch costs %gold. Very fair.
+%gold, and this one is yours to touch.
+
+[Interact:TouchInvite:Offer:Price:Race:Ohmes]
+This one asks %gold for a touch.
+%gold, and you may touch this one.
+This one's price is %gold.
+
+[Interact:TouchInvite:Offer:Offering:Race:Khajiit]
+This one serves the Lady. An offering of %gold, and you may touch.
+Dibella's gift, through this one. %gold for the House.
+This one welcomes your offering of %gold.
+
+[Interact:TouchInvite:Offer:Offering:Race:Ohmes]
+An offering of %gold to the House, and this one is yours to honour.
+This one serves Dibella. %gold for the temple.
+The Lady asks %gold. Then you may touch this one.
+
+[Interact:TouchInvite:Accepted:Race:Khajiit]
+Good. Go on, this one is waiting.
+Gently, friend. This one likes gentle.
+Ha, this one knew you would say yes.
+
+[Interact:TouchInvite:Declined:Race:Khajiit]
+Your loss. This one does not ask twice. Often.
+Hm. This one will find someone braver.
+As you wish. This one shrugs.
+
+[Interact:TouchInvite:End:Race:Khajiit]
+Enough now. This one is content.
+That is all. This one thanks you.
+Hands back, friend. This one has had enough.
+
+[Interact:TouchInvite:Tease:Win:Race:Khajiit]
+Ha! You tease this one? Come here, then.
+Clever. This one likes clever. Go on.
+You make this one ask? Very well. Please.
+
+[Interact:TouchInvite:Tease:Fail:Race:Khajiit]
+This one does not beg. Forget it.
+Too clever. This one changes its mind.
+Ha. No. This one is done asking.
+
+[Interact:TouchInvite:FollowUp:Lower:Race:Khajiit]
+For you, %gold. This one is too generous.
+Alright, %gold. Do not tell the others.
+This one lowers it to %gold. Final.
+
+[Interact:TouchInvite:Haggle:Win:Race:Khajiit]
+You haggle like a caravan master. %gold, then.
+Ha, this one respects a bargainer. %gold.
+Fine, fine. %gold, and this one is still kind.
+
+[Interact:TouchInvite:Haggle:Fail:Race:Khajiit]
+This one does not haggle on this. %gold.
+Nice try, friend. Still %gold.
+%gold. This one has spoken.
+
+[Interact:TouchInvite:NoGold:Race:Khajiit]
+No coin? This one cannot help you.
+Come back with a heavier purse, friend.
+This one is not a charity.
+
+[Interact:TouchInvite:Bribe:Win:Race:Khajiit]
+Hm. Coin for a touch? This one forgives the looking. Go on.
+You pay, this one forgets. Fair trade.
+Ha, clever. This one accepts.
+
+[Interact:TouchInvite:Bribe:Fail:Race:Khajiit]
+This one is not for sale after that.
+Keep your coin. This one is insulted.
+No. This one will not be bought.
+
+[Interact:TouchInvite:Accepted:Race:Ohmes]
+Go on. This one is ready.
+Good. This one welcomes your hands.
+This one is glad you said yes.
+
+[Interact:TouchInvite:Declined:Race:Ohmes]
+As you wish. This one will not ask again soon.
+Hm. Your loss, not this one's.
+Very well. This one understands.
+
+[Interact:TouchInvite:End:Race:Ohmes]
+That is enough. This one thanks you.
+Enough now. This one is satisfied.
+This one asks you to stop now.
+
+[Interact:TouchInvite:Tease:Win:Race:Ohmes]
+Ha, you make this one smile. Come, then.
+Playful. This one likes that.
+Very well, this one asks nicely.
+
+[Interact:TouchInvite:Tease:Fail:Race:Ohmes]
+This one will not plead. Never mind.
+Hm. This one withdraws the offer.
+Clever, but this one is done.
+
+[Interact:TouchInvite:FollowUp:Lower:Race:Ohmes]
+This one will accept %gold. Last offer.
+For you, %gold. This one is generous.
+This one asks only %gold now.
+
+[Interact:TouchInvite:Haggle:Win:Race:Ohmes]
+Fine. %gold, and this one is content.
+This one agrees. %gold.
+You bargain well. %gold.
+
+[Interact:TouchInvite:Haggle:Fail:Race:Ohmes]
+This one says %gold. No less.
+%gold. This one will not move.
+The sum is %gold. Final.
+
+[Interact:TouchInvite:NoGold:Race:Ohmes]
+This one needs coin, friend.
+Come back when you can pay this one.
+No coin, no touch for you.
+
+[Interact:TouchInvite:Bribe:Win:Race:Ohmes]
+This one accepts. The looking is forgiven.
+Coin and a touch. This one agrees.
+Very well. Go on, touch this one.
+
+[Interact:TouchInvite:Bribe:Fail:Race:Ohmes]
+This one refuses your coin.
+No. This one is offended.
+This one will not be bought so cheaply.
+
+[Interact:TouchInvite:Declined:Free:Arch:Lover]
+Oh. I see. I thought you wanted me.
+That stings, you know. Fine.
+No? Well. Don't expect me to offer again soon.
+
+[Interact:TouchInvite:Declined:Free:Arch:Jester]
+Ha! Rejected! I'll survive. Probably.
+Your loss, friend. The offer was a good one.
+Turned down? Fine, I'll tell myself a joke instead.
+
+[Interact:TouchInvite:Declined:Free:Arch:Outlaw]
+Suit yourself. Plenty of others would.
+Scared? Fine. Keep your hands to yourself.
+Your loss. I don't offer twice.
+
+[Interact:TouchInvite:Declined:Free:Arch:Explorer]
+Not adventurous, then? Pity.
+Another road, another time.
+Fine. I'll find someone braver.
+
+[Interact:TouchInvite:Declined:Free:Arch:Ruler]
+You refuse my favour? Remarkable.
+Very well. It won't be offered again.
+How unusual. Most would be grateful.
+
+[Interact:TouchInvite:Declined:Free:Arch:Innocent]
+Oh. Alright. I'm sorry I asked.
+That's alright. I was being silly.
+Oh. Never mind, then.
+
+# Activity tag (NPC Writer 2, keys activity-keys-0.99.29.md, CM 0.99.30, user go 12-23 08:08 local): [<key>:Activity:<Word>(:<Male|Female>)]; partner lines only on :Male/:Female.
+[Interact:TouchInvite:Accepted:Activity:Dancing]
+Come on, then. Keep up with me while you do.
+Good. Mind the rhythm, and mind my feet.
+There. Dance with your hands, if not your feet.
+[Interact:TouchInvite:Declined:Activity:Dancing]
+Your loss. I'll keep dancing without you.
+Fine. Watch from the edge, then.
+Suit yourself. The dance goes on.
+[Interact:TouchInvite:End:Activity:Dancing]
+That's the end of the song, and of that.
+Enough. Back to dancing alone.
+That'll do. The steps need me now.
+[Interact:TouchInvite:Accepted:Activity:BentOver]
+Go on, then. I'm already in position.
+Good. Don't keep me bent over for nothing.
+There. Gently, I'm not built of iron.
+[Interact:TouchInvite:Declined:Activity:BentOver]
+Shame. I was already bent over for you.
+Fine. I'll straighten up, then.
+Suit yourself. You can still look, I suppose.
+[Interact:TouchInvite:End:Activity:BentOver]
+That's enough. I'm getting up now.
+Done. My back's had all it can take.
+That'll do. Upright again.
+[Interact:TouchInvite:Accepted:Activity:PleasuringSelf]
+Mm, good. Your hands instead of mine for a while.
+There. Don't stop until I say.
+Go on, then. Help me along.
+[Interact:TouchInvite:Declined:Activity:PleasuringSelf]
+Fine. I'll manage on my own, as I was.
+Your loss. I'm not stopping.
+Suit yourself. I was doing well enough alone.
+[Interact:TouchInvite:End:Activity:PleasuringSelf]
+That's enough. I'll finish this myself.
+Done. Hands back to yourself.
+That'll do. Leave the rest to me.
+[Interact:TouchInvite:Accepted:Activity:PleasureOral]
+Mm, good. More hands while we're busy.
+There. Don't distract us too much.
+Go on, then. Join in a little.
+[Interact:TouchInvite:Declined:Activity:PleasureOral]
+Fine. We'll carry on without you.
+Your loss. We're still busy.
+Suit yourself. We were managing.
+[Interact:TouchInvite:End:Activity:PleasureOral]
+That's enough. Back to the two of us.
+Done. Leave us to finish.
+That'll do. Hands back to yourself.
+[Interact:TouchInvite:Accepted:Activity:PleasureHands]
+Good. My hands are busy, so use yours.
+There. Gently, while I work.
+Go on, then. Two pairs of hands are better.
+[Interact:TouchInvite:Declined:Activity:PleasureHands]
+Fine. My hands are enough.
+Your loss. I'll keep going.
+Suit yourself. We'll manage.
+[Interact:TouchInvite:End:Activity:PleasureHands]
+That's enough. My hands can finish.
+Done. Back off a little.
+That'll do. Let us be now.
+[Interact:TouchInvite:Accepted:Activity:Intercourse]
+Mm, good. Join in, then.
+There. Don't put us off our rhythm.
+Go on, then. Gently.
+[Interact:TouchInvite:Declined:Activity:Intercourse]
+Fine. We're busy enough anyway.
+Your loss. We're not stopping.
+Suit yourself. We'll carry on.
+[Interact:TouchInvite:End:Activity:Intercourse]
+That's enough. Leave us to finish.
+Done. Back to just the two of us.
+That'll do. Hands to yourself now.

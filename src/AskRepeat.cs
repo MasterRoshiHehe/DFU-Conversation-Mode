@@ -51,7 +51,7 @@ namespace ConversationMode
             int stage = st == "3" ? 3 : st == "2" ? 2 : 1;
             int mood;
             ConversationModeMain.Disposition(out mood);
-            string m = mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
+            string m = Face.LineMood(mood);   // v0.90.2
             string[] b = BuiltIn[stage - 1];
             string line = ContextualResponses.FindKeys(c, new List<string> { "Ask:Repeat:" + stage + ":" + m, "Ask:Repeat:" + stage },
                 b[UnityEngine.Random.Range(0, b.Length)]);
@@ -63,7 +63,7 @@ namespace ConversationMode
                 // v0.67.17 (user): patience gone = the NPC just says "..." (no letters, so no voice and no mouth
                 // movement) with the angry portrait. The opinion cost comes once per question, not every time.
                 if (exhausted.Add(key)) NpcDisposition.Change(c, "AskRepeatRefused", 0, "kept asking the same thing");
-                try { DpMood.Mood("Ang", 4f, "asked the same thing again"); DpMood.React("Los", "patience gone"); } catch { }
+                try { Face.Request("AskRepeat", "Ang", 4f, "asked the same thing again"); Face.Overlay("AskRepeat", "Los", "patience gone"); } catch { }
                 return "...";
             }
             return line + " " + answer;

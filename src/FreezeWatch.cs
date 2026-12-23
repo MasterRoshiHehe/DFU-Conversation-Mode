@@ -48,10 +48,22 @@ namespace ConversationMode
                 thread = new Thread(Run) { IsBackground = true, Name = "CM freeze watch" };
                 thread.Start();
                 // v0.60.11: name the camera being rendered, so a hang after "frame end" says whether it is in a render.
-                Camera.onPreRender += c => { if (watching) Step(c == null ? "render (camera)" : "render camera " + c.name); };
+                Camera.onPreRender += c => { if (watching) Step(c == null ? "render (camera)" : CamStep(c)); };
                 Camera.onPostRender += c => { if (watching) Step("render done (UI / next frame next)"); };
                 Debug.Log("[ConversationMode] Freeze watch running; a stuck conversation frame is also written to " + (reportPath ?? "(no file)") + ".");
             }
+        }
+
+        // v0.92.2 perf: the breadcrumb per camera is built once per camera (was a name read + new string per render while talking)
+        static readonly System.Collections.Generic.Dictionary<Camera, string> camSteps = new System.Collections.Generic.Dictionary<Camera, string>();
+        static string CamStep(Camera c)
+        {
+            string s;
+            if (camSteps.TryGetValue(c, out s)) return s;
+            s = "render camera " + c.name;
+            if (camSteps.Count > 64) camSteps.Clear();   // destroyed cameras: keep it small
+            camSteps[c] = s;
+            return s;
         }
 
         // v0.60.11: tester freeze #3 left no FREEZE WATCH line, so the report no longer relies on Debug.Log alone (it may
@@ -100,6 +112,7 @@ namespace ConversationMode
             catch { trace = null; }
         }
 
+        static int reports;
         static void Run()
         {
             long nextReport = 0;
@@ -121,6 +134,8 @@ namespace ConversationMode
                         if (r != null) sb.Append(sb.Length > 0 ? " > " : "").Append(r);
                     }
                     line = "[ConversationMode] FREEZE WATCH: no frame for " + (age / 1000) + " s during a conversation. Stuck in: " + step + ". Last steps: " + sb;
+                    // v0.93.1: memory at the stall (a gap between reports = this thread was held too, e.g. a GC pause)
+                    try { line += ". Managed heap " + (GC.GetTotalMemory(false) / 1048576) + " MB, GC count " + GC.CollectionCount(0) + "/" + GC.CollectionCount(GC.MaxGeneration) + ", watch thread report " + (++reports); } catch { }
                 }
                 catch { line = "[ConversationMode] FREEZE WATCH: no frame for " + (age / 1000) + " s. Stuck in: " + step; }
                 if (reportPath != null)

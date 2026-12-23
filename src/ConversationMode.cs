@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.86.3 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.33 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -113,6 +113,7 @@ namespace ConversationMode
             IdleTalk.LoadLines(initParams.Mod);
             Prejudice.LoadLines(initParams.Mod);   // v0.66.0
             DayMood.LoadLines(initParams.Mod);     // v0.79.0 day mood asides
+            Holidays.LoadLines(initParams.Mod);    // v0.88.0 holiday asides, idle, explain, greeting replies
             Web.Load(initParams.Mod);          // v0.41.0 Web.txt (groups and tables every feature reads)
             Archetypes.Load(initParams.Mod);   // v0.33.0
             Tastes.Load(initParams.Mod);       // v0.34.1
@@ -196,6 +197,7 @@ namespace ConversationMode
             ConversationLayout.TopicRelevance = Get(() => settings.GetBool("Window", "TopicRelevance"), ConversationLayout.TopicRelevance);
             noStreetPortraits = Get(() => settings.GetBool("Window", "NoStreetPortraits"), noStreetPortraits);
             DpMood.Enabled = Get(() => settings.GetBool("Mood", "DialogueMood"), DpMood.Enabled);
+            Face.Enabled = Get(() => settings.GetBool("Mood", "FaceSystem"), Face.Enabled);   // v0.87.0 face engine
             noExteriorPortraits = Get(() => settings.GetBool("Window", "NoExteriorPortraits"), noExteriorPortraits);
             LitPanel.ShowPortraits = Get(() => settings.GetBool("Window", "ShowPortrait"), LitPanel.ShowPortraits);
             slideMode = Get(() => settings.GetInt("Window", "SlidePortrait"), slideMode);
@@ -215,8 +217,11 @@ namespace ConversationMode
             Witness.Enabled = Get(() => settings.GetBool("Immersive", "WitnessReactions"), Witness.Enabled);   // v0.76.0 system 8
             AreaOpinion.Enabled = Get(() => settings.GetBool("Immersive", "AreaOpinion"), AreaOpinion.Enabled);   // v0.76.1 system 9
             DayMood.Enabled = Get(() => settings.GetBool("Immersive", "DayMood"), DayMood.Enabled);   // v0.79.0 day mood
+            Holidays.Enabled = Get(() => settings.GetBool("Immersive", "Holidays"), Holidays.Enabled);   // v0.88.0 holidays
             CreatureVoice.Enabled = Get(() => settings.GetBool("Immersive", "CreatureVoices"), CreatureVoice.Enabled);   // v0.82.0 creature voice profiles
             Peek.Enabled = Get(() => settings.GetBool("Immersive", "PeekRequest"), Peek.Enabled);
+            CureTalk.Enabled = Get(() => settings.GetBool("Immersive", "CureInTalk"), CureTalk.Enabled);
+            LowerPose.Enabled = Get(() => settings.GetBool("Mood", "LowerPose"), LowerPose.Enabled);   // v0.92.0 Lower portrait pose   // v0.91.0 cure disease in the talk
             Training.Enabled = Get(() => settings.GetBool("Immersive", "TrainingInTalk"), Training.Enabled);   // v0.85.0 training in the sentence path   // v0.84.0 peek request + interaction moment
             TownTalk.Enabled = Get(() => settings.GetBool("Immersive", "TownGossip"), TownTalk.Enabled);   // v0.53.0
             ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
@@ -250,6 +255,7 @@ namespace ConversationMode
             Retaliation.DodgePulseEnabled = Get(() => settings.GetBool("Immersive", "DodgePulse"), Retaliation.DodgePulseEnabled);
             AboutTalk.ShowKnown = Get(() => settings.GetBool("Immersive", "ShowKnownInfo"), AboutTalk.ShowKnown);
             TypedLabel.TypingOn = Get(() => settings.GetBool("Text", "TypedSpeech"), TypedLabel.TypingOn);
+            ConversationLayout.OneSentence = Get(() => settings.GetBool("Text", "OneSentencePerMessage"), ConversationLayout.OneSentence);   // v0.93.0
             // v0.83.0 tone-styled subtitles
             SubtitleStyle.On = Get(() => settings.GetBool("Text", "SubtitleStyles"), SubtitleStyle.On);
             SubtitleStyle.CapsOn = Get(() => settings.GetBool("Text", "SubtitleCaps"), SubtitleStyle.CapsOn);
@@ -263,13 +269,22 @@ namespace ConversationMode
             VoiceClick.Enabled = VoiceClick.Mode > 0;
             RaceBarks.Nya = Get(() => settings.GetBool("Text", "NyaVoices"), RaceBarks.Nya);   // v0.48.3
             VoiceClick.Volume = Get(() => settings.GetFloat("Text", "VoiceVolume"), VoiceClick.Volume);
+            SoundStyle.SD = Get(() => settings.GetInt("Text", "SoundStyle"), SoundStyle.SD ? 0 : 1) == 0;   // v0.99.9 (user go 12-23 02:03, sound toggle thread): 0 = SD (90s), 1 = HD
             TypedLabel.Speed = Mathf.Clamp(Get(() => settings.GetFloat("Text", "TypingSpeed"), TypedLabel.Speed), 0.5f, 2.5f);
             Social.Enabled = Get(() => settings.GetBool("Immersive", "ImmersiveMode"), Social.Enabled);
             ImmersiveNames.HideNames = Get(() => settings.GetBool("Immersive", "HideNames"), ImmersiveNames.HideNames);
             EyesUpHere.Enabled = Get(() => settings.GetBool("Immersive", "EyesUpHere"), EyesUpHere.Enabled);
             ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "ContextualResponses"), ContextualResponses.Enabled);
             ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "SecondChances"), ContextualResponses.Enabled);   // v0.50.4 (user): the feature is called "Second chances"; old key still read
+            ThreatFistsOn = Get(() => settings.GetBool("Immersive", "ThreatFists"), ThreatFistsOn);   // v0.94.0
+            ConversationLayout.QuickPanel = Get(() => settings.GetBool("Immersive", "QuickReplies"), ConversationLayout.QuickPanel);   // v0.95.0
+            ConversationLayout.QuickTimeScale = Get(() => settings.GetFloat("Immersive", "QuickReplyTime"), ConversationLayout.QuickTimeScale);   // v0.95.0
+            ConversationLayout.HandSize = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "HandSize"), ConversationLayout.HandSize), 0.5f, 4f);   // v0.97.6
+            MinigameBanterOn = Get(() => settings.GetBool("Immersive", "MinigameBanter"), MinigameBanterOn);   // v0.96.0
             InteractEnabled = Get(() => settings.GetBool("Immersive", "InteractMode"), InteractEnabled);   // v0.63.0
+            TouchEnabled = Get(() => settings.GetBool("Immersive", "Touch"), TouchEnabled);   // v0.99.5 touch Phase 1
+            DoubleDownOn = Get(() => settings.GetBool("Immersive", "DoubleDown"), DoubleDownOn);   // v0.99.22 double down
+            TouchInviteOn = Get(() => settings.GetBool("Immersive", "TouchInvites"), TouchInviteOn);   // v0.99.27 touch invites
             ServiceComments = Get(() => settings.GetBool("Immersive", "ServiceComments"), ServiceComments);   // v0.62.0
             Retaliation.Enabled = Get(() => settings.GetBool("Immersive", "Retaliation"), Retaliation.Enabled);
             Retaliation.DismissEnabled = Get(() => settings.GetBool("Immersive", "Dismiss"), Retaliation.DismissEnabled);
@@ -313,6 +328,10 @@ namespace ConversationMode
         // in OnGUI, so changes made here are in place before the first frame is drawn.
         void LateUpdate()
         {
+            try { CreatureVoice.TickTail(); } catch { }   // v0.86.7: creature voice reverb/echo ring out after the talk
+            try { Retaliation.TickCasts(); } catch { }   // v0.86.7: a spell reaction lands after its cast delay
+            try { TickExitSettle(); } catch { }   // v0.86.8: held-back work after the zoom-out
+            try { Face.Tick(); } catch { }   // v0.87.0 face engine: timed faces end, the inner feel settles
             try
             {
                 Tick();
@@ -440,6 +459,7 @@ namespace ConversationMode
                     socialStarted = true;
                     if (debugLog) Debug.Log("[ConversationMode] [Test] open step done: names applied, talk start next");
                     Social.TalkStart(this);
+                    TouchInviteQueue(Social.Current, "Greeting");   // v0.99.27 a greeting about their body or service
                     TesterTalkStart();
                 }
                 FreezeWatch.Step("TrySkin");   // v0.60.11
@@ -457,7 +477,7 @@ namespace ConversationMode
                     // A per-portrait slide delay holds the slide (and the sprite fade at its end) after the talk opens.
                     bool delayed = (slideIn && Time.unscaledTime - talkOpenedAt < npcSlideDelay) || OfferSettingUp;
                     if (!delayed)
-                        swapT = Mathf.Min(1f, swapT + Time.unscaledDeltaTime / swapDuration);
+                        swapT = Mathf.Min(1f, swapT + AnimDt() / swapDuration);
                     // v0.46.6 (user: portraitless NPCs faded out and back in): while the portrait check is still deciding
                     // (missing / too small / vanilla face, up to 0.75 s) the sprite fade is held, so an NPC that ends up
                     // without a portrait never loses its sprite.
@@ -530,6 +550,8 @@ namespace ConversationMode
                 TickResponses();   // v0.40.0
                 FreezeWatch.Step("TickIdle");
                 TickIdle();
+                FreezeWatch.Step("TouchInviteTick");
+                TouchInviteTick();   // v0.99.27
                 FreezeWatch.Step("TickDodgePulse");
                 TickDodgePulse();
                 FreezeWatch.Step("VoiceClick.Tick");
@@ -544,6 +566,7 @@ namespace ConversationMode
                 TickInteract();   // v0.63.0
                 FreezeWatch.Step("Peek.TickLower");
                 try { Peek.TickLower(this); } catch (Exception pe) { Debug.LogWarning("[ConversationMode] Peek lower tick: " + pe.Message); }   // v0.84.0
+                try { LowerPose.Tick(Social.Current); } catch (Exception lp) { Debug.LogWarning("[ConversationMode] Lower pose tick: " + lp.Message); }   // v0.92.0
             }
             FreezeWatch.Step("Moments.Tick");
             try { Moments.Tick(this); } catch (Exception me) { Debug.LogWarning("[ConversationMode] Moment tick: " + me.Message); }   // v0.84.0 interaction moments
@@ -655,7 +678,7 @@ namespace ConversationMode
         {
             if (slideOutT >= 1f || slideOutTex.Count == 0 || Event.current.type != EventType.Repaint)
                 return;
-            slideOutT = Mathf.Min(1f, slideOutT + Time.unscaledDeltaTime / slideOutDuration);
+            slideOutT = Mathf.Min(1f, slideOutT + AnimDt() / slideOutDuration);
             if (slideOutT >= SpriteReturnAt)
                 FinishPendingRestore(); // sprite comes back while the slide-out finishes
             float s = slideOutT * slideOutT * (3f - 2f * slideOutT);
@@ -821,10 +844,17 @@ namespace ConversationMode
             }
             Step(sw, ref steps, "portrait");
             EnsureCameraHooks();
+            if (!fadeShaderWarm && hideNpcSprite && spriteFade)   // v0.86.8: only if prewarm hasn't done it yet
+            {
+                double wms = -1;
+                try { wms = WarmFadeShader(NpcSampleMaterial()); } catch { }
+                if (DebugLogOn) Debug.Log(LogTag + "Sprite fade shader warmed at open (" + wms.ToString("0.0") + " ms), before the zoom moves.");
+            }
             if (zoomEnabled)
                 StartZoomIn();
             Step(sw, ref steps, "zoom");
 
+            FreezeWatch.Step("open: light position");   // v0.93.1 (Atlas hang between zoom and hide HUD): finer breadcrumbs
             npcLightPos = FindNpcLightPosition();
             PortraitLighting.Reset();
             lightSnap = true;
@@ -841,6 +871,7 @@ namespace ConversationMode
             spriteHiddenEarly = false;
             if (slideIn && hideNpcSprite && LitPanel.Visible && !PortraitCheckPending)
             {
+                FreezeWatch.Step("open: hide NPC sprite");
                 HideNpc();
                 spriteHiddenEarly = true;
             }
@@ -912,7 +943,7 @@ namespace ConversationMode
             Safe(() => EndDodgePulse(true), "dodge pulse");
             Safe(ResetEyesUp, "eyes up");
             Safe(EndInteractReaction, "interact reaction");   // v0.63.7: a pending punch/fist reaction still counts
-            Safe(() => { ConversationLayout l = CurrentLayout(); if (l != null) l.SetMode(0); ConversationLayout.ResetModeFlags(); }, "mode strip");   // v0.63.5 (user): always back to Talk
+            Safe(() => { ConversationLayout.FistGraceUntil = -1f; ConversationLayout l = CurrentLayout(); if (l != null) l.SetMode(0); ConversationLayout.ResetModeFlags(); }, "mode strip");   // v0.63.5 (user): always back to Talk
             Safe(() => StartSlideOut(CurrentLayout()), "slide out");
             LitPanel.SkewMap = null;
             InWorldPortrait.SkewWorld = null;
@@ -944,6 +975,7 @@ namespace ConversationMode
                 hudDisabledByUs = false;
             }
             StartZoomOut();
+            BeginExitSettle();   // v0.86.8
             Step(sw, ref steps, "npc/zoom");
             lastSteps = steps;
         }
@@ -965,7 +997,9 @@ namespace ConversationMode
             if (!log && Time.unscaledTime < nextHudScan)
                 return;
             nextHudScan = Time.unscaledTime + 1f;   // v0.60.9 (audit): was 0.5 s (scene scans)
+            if (log) FreezeWatch.Step("open: OnGUI mods");
             HideOnGuiMods(log);
+            if (log) FreezeWatch.Step("open: canvas scan");
 
             if (canvasType == null)
                 canvasType = Type.GetType("UnityEngine.Canvas, UnityEngine.UIModule");
@@ -982,6 +1016,7 @@ namespace ConversationMode
                     PropertyInfo isRoot = canvasIsRoot;
                     if (isRoot != null && !(bool)isRoot.GetValue(b, null))
                         continue;
+                    if (log) FreezeWatch.Step("open: disable canvas " + b.gameObject.name);
                     b.enabled = false;
                     hiddenHudBehaviours.Add(b);
                     if (hidLogged.Add("canvas|" + b.gameObject.name))
@@ -990,6 +1025,7 @@ namespace ConversationMode
             }
 
             Camera main = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
+            if (log) FreezeWatch.Step("open: overlay cameras");
             foreach (Camera cam in Camera.allCameras)
             {
                 if (cam == null || cam == main || !cam.enabled || cam.targetTexture != null)
@@ -1065,7 +1101,10 @@ namespace ConversationMode
         void HideOnGuiMods(bool opening)
         {
             if (onGuiCacheAt < 0f || (opening && Time.realtimeSinceStartup - onGuiCacheAt > OnGuiRescan))
+            {
+                if (opening) FreezeWatch.Step("open: OnGUI scene scan");
                 ScanOnGuiMods();
+            }
             TalkPatches.SuppressModGui = true;
             foreach (MonoBehaviour mb in onGuiCache)
             {
@@ -1073,6 +1112,7 @@ namespace ConversationMode
                     continue;
                 if (HarmonyLoader.IsGuiGated(mb.GetType()))
                     continue;   // its OnGUI is skipped while talking; nothing to disable or re-enable
+                if (opening) FreezeWatch.Step("open: disable " + mb.GetType().FullName);   // runs that mod's OnDisable
                 mb.enabled = false;
                 hiddenHudBehaviours.Add(mb);
                 Type t = mb.GetType();
@@ -1124,6 +1164,73 @@ namespace ConversationMode
                 zoomCamera.fieldOfView = originalFov;
             focusBlend = 0f;
             focusActive = false;
+        }
+
+        // ---------------- Smooth entry / exit (v0.86.8, user 2026-12-21: lag when leaving, "whatever is necessary to make
+        // entering and exiting feel smooth") ----------------
+        // Measured in the user's CM-log (06:42-06:49): every exit hitch (76-584 ms) came 0.24-0.76 s after the close with
+        // Conversation Mode itself at 0.0 ms; they were the throw-out's move to the street (exterior load) landing in the
+        // middle of the zoom-out. Every window close also runs the game's own asset unload (DaggerfallGC, at most every
+        // 180 s), whose spike lands in the zoom-out the same way. The first talk of a session had a 657 ms frame right after
+        // the sprite-fade shader was first used (shader compile), mid zoom-in. So:
+        //  - a slow frame never makes the zoom, fade or slide jump: each frame moves them by at most 1/30 s (AnimDt);
+        //  - the throw-out waits for the zoom-out to finish (TickEject);
+        //  - the game's asset unload asked for while the talk closes waits until the zoom-out (and a throw-out) is done;
+        //  - the sprite-fade shader is warmed at prewarm, or, only if that hasn't happened yet, in the open frame before
+        //    the zoom moves.
+        const float MaxAnimStep = 1f / 30f;
+        internal static float AnimDt() { return Mathf.Min(Time.unscaledDeltaTime, MaxAnimStep); }
+        internal static bool exitSettling;
+        static bool unloadDeferred;
+        static float exitSettleUntil = -1f;
+        internal static int DeferredUnloads;   // count, for CMTest / the self-check
+
+        // From the DaggerfallGC.ThrottledUnloadUnusedAssets prefix: true = hold it until the exit has settled.
+        internal static bool DeferUnload()
+        {
+            ConversationModeMain m = Instance;
+            if (m == null) return false;
+            bool closingTalk = false;
+            try { closingTalk = m.activeWindow != null && DaggerfallUI.UIManager != null && !DaggerfallUI.UIManager.ContainsWindow(m.activeWindow); } catch { }
+            if (!closingTalk && !exitSettling) return false;
+            if (!unloadDeferred) DeferredUnloads++;
+            unloadDeferred = true;
+            if (!exitSettling) { exitSettling = true; exitSettleUntil = Time.realtimeSinceStartup + 5f; }
+            return true;
+        }
+
+        void BeginExitSettle()
+        {
+            exitSettling = true;
+            exitSettleUntil = Time.realtimeSinceStartup + 5f;   // never longer than this
+        }
+
+        // Every frame: once the zoom-out, the slide-out and any throw-out are done, run what was held back.
+        void TickExitSettle()
+        {
+            if (!exitSettling) return;
+            if (activeWindow != null) { exitSettleUntil = Time.realtimeSinceStartup + 5f; return; }   // a new talk opened: hold until it closes
+            bool busy = (restoringFov && fovT < 1f) || slideOutT < 1f || ejectAt >= 0f;
+            if (busy && Time.realtimeSinceStartup < exitSettleUntil) return;
+            exitSettling = false;
+            exitSettleUntil = -1f;
+            if (unloadDeferred)
+            {
+                unloadDeferred = false;
+                try { DaggerfallWorkshop.DaggerfallGC.ThrottledUnloadUnusedAssets(); } catch { }
+                if (DebugLogOn) Debug.Log(LogTag + "Exit settled: the game's asset unload runs now.");
+            }
+        }
+
+        // Self-check: the animation step cap and the settle state machine.
+        public static string SmoothTestRun()
+        {
+            if (MaxAnimStep <= 0f || MaxAnimStep > 0.05f) return "animation step cap " + MaxAnimStep;
+            if (AnimDt() > MaxAnimStep + 0.0001f) return "AnimDt above the cap";
+            if (Instance == null) return "ok";
+            if (exitSettling) return "ok";   // a real exit is settling; don't disturb it
+            if (Instance.activeWindow == null && DeferUnload()) { exitSettling = false; unloadDeferred = false; return "unload deferred with no talk closing"; }
+            return "ok";
         }
 
         // ---------------- Camera ----------------
@@ -1178,7 +1285,7 @@ namespace ConversationMode
 
             if (!restoringFov && OfferSettingUp)
                 return;   // v0.23.16: hold the zoom while a quest offer is being generated (see OfferSettingUp)
-            fovT = zoomTime > 0f ? Mathf.Min(1f, fovT + Time.unscaledDeltaTime / zoomTime) : 1f;
+            fovT = zoomTime > 0f ? Mathf.Min(1f, fovT + AnimDt() / zoomTime) : 1f;
             float s = fovT * fovT * (3f - 2f * fovT); // smoothstep
             zoomCamera.fieldOfView = Mathf.Lerp(fovFrom, fovTo, s);
             focusBlend = Mathf.Lerp(focusBlendFrom, focusBlendTo, s);
@@ -1255,9 +1362,9 @@ namespace ConversationMode
         static Shader fadeShader;
         static bool fadeShaderSearched;
 
-        void StartSpriteFade()
+        static bool fadeShaderWarm;
+        internal static Shader FadeShader()
         {
-            EndSpriteFade();
             if (!fadeShaderSearched)
             {
                 fadeShaderSearched = true;
@@ -1273,7 +1380,24 @@ namespace ConversationMode
                 if (fadeShader == null)
                     Debug.Log(LogTag + "No transparent shader found; the sprite will switch off without a fade.");
             }
-            if (fadeShader == null)
+            return fadeShader;
+        }
+
+        // v0.86.8: the first use of the fade shader compiled it mid zoom-in (657 ms frame). Draw it once off screen first.
+        internal static double WarmFadeShader(Material sample)
+        {
+            if (fadeShaderWarm) return 0;
+            Shader sh = FadeShader();
+            if (sh == null) { fadeShaderWarm = true; return 0; }
+            double ms = InWorldPortrait.WarmShader(GameManager.Instance != null ? GameManager.Instance.MainCamera : null, sh, sample != null ? sample.mainTexture : null);
+            if (ms >= 0) fadeShaderWarm = true;
+            return ms;
+        }
+
+        void StartSpriteFade()
+        {
+            EndSpriteFade();
+            if (FadeShader() == null)
                 return;
 
             GameObject target = NpcObject();
@@ -1304,6 +1428,15 @@ namespace ConversationMode
                 fadeOriginals.Add(new KeyValuePair<Renderer, Material[]>(r, originals));
                 r.sharedMaterials = copies;
             }
+        }
+
+        Material NpcSampleMaterial()
+        {
+            GameObject target = NpcObject();
+            if (target == null) return null;
+            foreach (Renderer r in target.GetComponentsInChildren<Renderer>())
+                if (r != null && r.sharedMaterial != null && r.sharedMaterial.mainTexture != null) return r.sharedMaterial;
+            return null;
         }
 
         void SetSpriteAlpha(float a)

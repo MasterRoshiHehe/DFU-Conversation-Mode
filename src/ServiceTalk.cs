@@ -165,6 +165,22 @@ namespace ConversationMode
             return s;
         }
 
+        // v0.96.0 (Player Writer 2 bug report 12-22): a WHOLE player reply row (training / cure Accept-Decline, banter) is a
+        // complete reply, not a sentence-path fragment: capitals, two sentences and openers ("Fine. Get on with it.") are
+        // allowed; only the safety check (ContextualResponses.WholeValid). RowSay keeps the fragment rule for path rows.
+        internal static string RowSayWhole(string name, int tone, string[] fallback)
+        {
+            SocialContext c = Social.Current;
+            string npc = c != null && c.Npc != null ? c.Npc.Key : "";
+            if (npc != menuNpc) { menuSaid.Clear(); menuNpc = npc; }
+            string k = "RowW|" + name + "|" + tone;
+            string s;
+            if (menuSaid.TryGetValue(k, out s)) return s;
+            s = SvcFill(SvcSayWhole(name, tone, fallback), tone, -1, null);
+            if (c != null) menuSaid[k] = s;
+            return s;
+        }
+
         public static string ServiceLeadText(int tone)
         {
             return SvcFill(SvcSay("Service:Lead", tone, SvcLead, true), tone, -1, null);
@@ -175,7 +191,7 @@ namespace ConversationMode
         {
             int mood;
             Disposition(out mood);
-            string b = Refused ? "Angry" : mood < 0 ? "Angry" : mood > 0 ? "Happy" : "Neutral";
+            string b = Refused ? "Angry" : Face.LineMood(mood);   // v0.90.2
             return Web.FirstWord("ServiceMood", Social.Current, b, null, CurTone(), null,   // v0.52.0: tone counts
                 new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Mood", mood } }) ?? b;
         }
@@ -242,6 +258,16 @@ namespace ConversationMode
             return ok ? s : fb;
         }
 
+        // v0.96.0: a whole-reply row (see RowSayWhole).
+        static string SvcSayWhole(string key, int tone, string[] fallback)
+        {
+            string fb = fallback[Mathf.Clamp(tone, 0, fallback.Length - 1)];
+            ContextualResponses.Ev e = SvcEv();
+            if (e == null) return fb;
+            string s = ContextualResponses.Say(e, key, tone, fallback);
+            return ContextualResponses.WholeValid(s) ? s : fb;
+        }
+
         // NPC line "<key>:<Kind>:<Mood>", then "<generic>:<Mood>", with the usual variants; else the built-in.
         static string SvcReply(string specific, string generic, string fallback)
         {
@@ -305,6 +331,13 @@ namespace ConversationMode
                     try { tr = TrainRow(entry, frags, tone); } catch (Exception te) { Debug.LogWarning("[ConversationMode] Training row: " + te.Message); }
                     if (tr != null) { rows.Add(tr); continue; }
                 }
+                if (kind == "CureDisease")
+                {
+                    // v0.91.0: Cure Disease in the conversation (CureTalk.cs): pre-checks, quote, cure
+                    ConversationLayout.ResponseRow cr = null;
+                    try { cr = CureRow(entry, frags, tone); } catch (Exception ce) { Debug.LogWarning("[ConversationMode] Cure row: " + ce.Message); }
+                    if (cr != null) { rows.Add(cr); continue; }
+                }
                 string[] fb;
                 if (!SvcRows.TryGetValue(kind, out fb)) fb = SvcRows["Custom"];
                 if (kind == "Donate")
@@ -321,6 +354,8 @@ namespace ConversationMode
                 string frag = SvcSay("Service:" + kind, tone, fb, false);
                 rows.Add(Row(SvcFill(ContextualResponses.RowText(frag), tone, -1, entry), false, () => SpeakService(entry, With(frags, frag), -1, 0)));
             }
+            // v0.91.0: a temple member's attribute reset, taken from the game's box at the popup (CureTalk.cs)
+            try { var ar = AttrRow(frags, tone); if (ar != null) rows.Add(ar); } catch (Exception ae) { Debug.LogWarning("[ConversationMode] Attribute row: " + ae.Message); }
             peekRowShown = null;
             if (peek) { try { var pr = PeekRow(frags, tone); rows.Add(pr); peekRowShown = pr; } catch (Exception pe) { Debug.LogWarning("[ConversationMode] Peek row: " + pe.Message); } }
             if (rows.Count == 0) return;

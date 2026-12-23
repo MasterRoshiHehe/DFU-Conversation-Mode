@@ -42,7 +42,8 @@ namespace ConversationMode
             lines = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
             string text = RefusalLines.ReadLines(mod, "IdleLines.txt") + "\n" + RefusalLines.ReadLines(mod, "ArchIdleLines.txt")
                 + "\n" + RefusalLines.ReadLines(mod, "SkimpyLines.txt")   // v0.78.3: Idle:Lower:<n>:Cloth:...Skimpy sections
-                + "\n" + RefusalLines.ReadLines(mod, "DayMoodLines.txt");   // v0.79.0: Idle:<Mood>:<n>:DayMood:<Word> sections
+                + "\n" + RefusalLines.ReadLines(mod, "DayMoodLines.txt")   // v0.79.0: Idle:<Mood>:<n>:DayMood:<Word> sections
+                + "\n" + RefusalLines.ReadLines(mod, "IdleWebLines.txt");   // v0.91.3: NPC Writer 2's web-tag idle batch (same-named sections append)
             if (string.IsNullOrEmpty(text)) return;
             List<string> cur = null;
             foreach (string raw in text.Split('\n'))
@@ -95,7 +96,7 @@ namespace ConversationMode
         {
             if (lines == null || lines.Count == 0 || c == null) return null;
             string band = NpcDisposition.Band(c, c.Disposition);   // v0.46.0: Web.txt [First:MoodBand]
-            string mood = refused ? "Angry" : band == "Low" ? "Angry" : band == "High" ? "Happy" : "Neutral";
+            string mood = refused ? "Angry" : Face.LineMoodWord(band == "Low" ? "Angry" : band == "High" ? "Happy" : "Neutral");   // v0.90.2
             bool child = Web.IsChild(c);   // v0.41.0
             if (child && Ripple.Warned(c)) { string cw = Ripple.Line(c, "Idle"); if (!string.IsNullOrEmpty(cw)) return cw; }   // v0.75.0 ripple
             // v0.32.0 (user): Lower lines only once the NPC knows about the look; an unaware NPC just finds the
@@ -110,6 +111,8 @@ namespace ConversationMode
                 if (!string.IsNullOrEmpty(mi)) return mi;
                 string ai = AreaOpinion.Line(c, "Idle");   // v0.76.1 system 9: town / region talk (once per talk)
                 if (!string.IsNullOrEmpty(ai)) return ai;
+                string hi = Holidays.IdleLine(c);   // v0.88.0 holidays (once per talk)
+                if (!string.IsNullOrEmpty(hi)) return hi;
                 string pi = Prejudice.Maybe(c, "Idle");
                 if (!string.IsNullOrEmpty(pi)) return pi;
             }
@@ -170,6 +173,7 @@ namespace ConversationMode
     public partial class ConversationModeMain
     {
         float idleSince = -1f;
+        internal float IdleFor { get { return idleSince < 0f ? 0f : Time.realtimeSinceStartup - idleSince; } }   // v0.87.3 face idle drift
         int idleStage;
         SocialContext idleCtx;   // v0.77.17: the talk the idle stage belongs to
         bool idleForce;   // v0.77.8 CM Auto Test (CMTest.IdleNow): the next idle stage fires on the next free frame
@@ -225,7 +229,7 @@ namespace ConversationMode
                 {
                     ml = SvcFill(ml, CurTone(), -1, null);
                     if (BustSequenceActive || EyesUpBusy || WalkOutPending) AddSocialLine(ml);
-                    else lay.AddNpcLineKeepMenu(ml);
+                    else { lay.AddNpcLineKeepMenu(ml); BanterOffer(c, lay); if (Moments.Name == "Peek") TouchInviteQueue(c, "Peek:Idle"); }   // v0.96.0 timed banter replies; v0.99.27 invite
                 }
                 return;
             }
@@ -238,7 +242,7 @@ namespace ConversationMode
             idleSince = now;
             // v0.32.0 (user): idling on the Lower portrait risks a stare check, at a lower chance than an answer.
             // A bust or tolerated remark takes the idle line's place (the bust plays its usual sequence).
-            if (ConversationLayout.InteractMode)
+            if (ConversationLayout.FistsUp)   // v0.97.0: the fists' idle lines need the fist (not the open hand)
             {
                 string il = null;
                 try { il = InteractIdle(c, idleStage); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Interact idle: " + e.Message); }
@@ -269,6 +273,7 @@ namespace ConversationMode
             if (line == null) return;
             if (debugLog) Debug.Log("[ConversationMode] Idle comment, stage " + idleStage + ": " + line);
             lay.AddNpcLineKeepMenu(line);   // v0.32.2 (user): idle comments never hide the menu
+            TouchInviteQueue(c, "Idle");   // v0.99.27 a warm idle moment may become an invitation (Web decides)
         }
     }
 }

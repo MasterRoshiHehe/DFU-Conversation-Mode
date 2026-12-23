@@ -154,7 +154,9 @@ namespace ConversationMode
             int g = CensorBridge.Generation;   // v0.78.0: Weeberfall's look switched: Lower art differs per look
             if (g != lowArtGen) { lowArtGen = g; lowArt.Clear(); }
             bool has;
-            if (lowArt.TryGetValue(baseName, out has)) return has;
+            // v0.99.11: in Weeberfall's Mixed look the same portrait can be censored for one NPC and not for another
+            string key = !CensorBridge.On && CensorBridge.TalkPortrait >= 0 && baseName.EndsWith("_" + CensorBridge.TalkPortrait) ? baseName + "|Cen" : baseName;
+            if (lowArt.TryGetValue(key, out has)) return has;
             has = false;
             foreach (string suffix in new[] { "_Low", "_Low_Neu", "_Low_Hap", "_Low_Ang" })
             {
@@ -169,7 +171,7 @@ namespace ConversationMode
                 }
                 catch { has = true; break; }   // can't tell: keep the old wait
             }
-            lowArt[baseName] = has;
+            lowArt[key] = has;
             return has;
         }
 

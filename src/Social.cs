@@ -61,6 +61,7 @@ namespace ConversationMode
         public bool Tolerated; // v0.32.0: a look was noticed and tolerated in this conversation (idle line variant)
         public bool Noticed;  // v0.28.0: a lewd-faction notice line was said in this conversation
         public bool FistsRaised, Punched;
+        public int Touches; public string TouchReaction;   // v0.99.5 touch: touches in this talk, the last reaction
         public string FistsReaction, PunchReaction;   // v0.67.19: this talk's [First:FistsRaised] / [First:PunchReaction] result (Interact idle lines)   // v0.67.19: fists raised / a punch landed in this conversation
         public int SpaceStrikes;   // v0.58.0: personal-space reactions in this conversation
         public int NetAtOpen, BustedAtOpen, DismissedAtOpen;   // v0.60.6: today's marks before this conversation
@@ -77,6 +78,10 @@ namespace ConversationMode
         public int Race = -1;             // StaticNPC race (Races enum), -1 unknown
         public string RaceShown;          // v0.22.3: race as the player sees it, from the name bank (NPCFR sets it), e.g. "Orc", "Imperial"
         public int Gender = -1;           // v0.19.3: StaticNPC gender (Genders enum), -1 unknown
+        public List<string> Activities;   // v0.99.29: the sidecar Activity words (lewd ones never for children), null = none
+        public string SecondPerson;       // v0.99.29: Male | Female (the partner shown in the same sprite), null = none
+        public bool HasActivity(string w) { return Activities != null && Activities.Exists(x => string.Equals(x, w, StringComparison.OrdinalIgnoreCase)); }
+        public string Role;               // v0.99.14: the replacer's sidecar Look Role (Courtesan, Entertainer...), null = vanilla job
         // v0.44.1 (user bug: an NPC with no Lower portrait opened with "eyes up here"): Lower only counts when the shown
         // portrait really is a _Low texture. DP can be in Lower mode (camera pitch / click) for an NPC that has none.
         public bool Lower { get { if (CMTest.Sandbox && CMTest.FakeLower >= 0) return CMTest.FakeLower == 1; return SocialDp.IsLower() && ConversationModeMain.LowerTextureShown(); } }   // v0.77.13: CMTest.ShowLower
@@ -147,6 +152,55 @@ namespace ConversationMode
         // v0.44.4: a faction's guild group as the game means it. The Merchants (510) are marked FightersGuild (11) in
         // FACTION.TXT; DFU's GuildManager.GetGuildGroup hard-codes them to None, so do we (shopkeepers were "fighters").
         public static int GGroup(DaggerfallConnect.Arena2.FactionFile.FactionData d) { return d.id == 510 ? -1 : d.ggroup; }
+
+        // v0.99.14 (censor step 3, the bard fix; format doc research/npc-sidecar-format.md): a replacer's Look Role
+        // overrides the vanilla job. Any Role turns the Bards guild group off (no bard lines, bard knowledge or "Bard" job
+        // answer; the entry becomes None so GuildGroups stays aligned with FactionChain). What the Role turns ON lives in
+        // Web.txt (NpcRole:<word>; Courtesan joins [Group:Lewd] = the Red Lantern's lines and rules). Never for children.
+        // No Role = nothing changes.
+        // v0.99.29: children never keep a lewd Activity word or a SecondPerson (code guard, like ApplyRole)
+        internal static void SetActivity(SocialContext c, List<string> acts, string second)
+        {
+            c.Activities = null; c.SecondPerson = null;
+            if (acts == null && second == null) return;
+            bool child = c.InChain(514);
+            if (!child)
+            {
+                try
+                {
+                    List<string> tags = c.NpcTags;
+                    if (tags == null && c.Tm != null && c.Tm.CurrentNPCType == TalkManager.NPCType.Static && ConversationModeMain.Instance != null)
+                        tags = ConversationModeMain.Instance.NpcTagsFor(c.Tm.StaticNPC);
+                    if (tags != null && tags.Exists(x => string.Equals(x, "Child", StringComparison.OrdinalIgnoreCase))) child = true;
+                }
+                catch { }
+            }
+            if (acts != null)
+            {
+                var keep = new List<string>();
+                foreach (string a in acts) if (!child || Array.IndexOf(ConversationModeMain.ActivityLewd, a) < 0) keep.Add(a);
+                if (keep.Count > 0) c.Activities = keep;
+            }
+            if (!child) c.SecondPerson = second;
+        }
+
+        internal static void ApplyRole(SocialContext c, string role)
+        {
+            if (c == null || string.IsNullOrEmpty(role)) return;
+            if (c.InChain(514)) return;   // children: a Role never applies
+            try
+            {
+                // the editor's Age tag Child too (read without filling c.NpcTags: those are read later, once the portrait is known)
+                List<string> tags = c.NpcTags;
+                if (tags == null && c.Tm != null && c.Tm.CurrentNPCType == TalkManager.NPCType.Static && ConversationModeMain.Instance != null)
+                    tags = ConversationModeMain.Instance.NpcTagsFor(c.Tm.StaticNPC);
+                if (tags != null && tags.Exists(x => string.Equals(x, "Child", StringComparison.OrdinalIgnoreCase))) return;
+            }
+            catch { }
+            c.Role = role;
+            for (int i = 0; i < c.GuildGroups.Count; i++)
+                if (c.GuildGroups[i] == (int)FactionFile.GuildGroups.Bards) c.GuildGroups[i] = (int)FactionFile.GuildGroups.None;
+        }
         public static SocialNpcRecord Last;
 
         // v0.51.0: the NPC facts of a context (faction chain, race, gender), shared by TalkStart and the greeting-time
@@ -173,6 +227,16 @@ namespace ConversationMode
                         if (ctx.SocialGroup < 0) ctx.SocialGroup = d.sgroup;
                         id = d.parent;
                     }
+                    string role = null;
+                    try { if (ConversationModeMain.Instance != null) role = ConversationModeMain.Instance.NpcRoleFor(tm.StaticNPC, -1); } catch { }
+                    ApplyRole(ctx, role);   // v0.99.14 the bard fix
+                    try   // v0.99.29 Activity + SecondPerson
+                    {
+                        string sec = null;
+                        List<string> acts = ConversationModeMain.Instance != null ? ConversationModeMain.Instance.NpcActivityFor(tm.StaticNPC, out sec) : null;
+                        SetActivity(ctx, acts, sec);
+                    }
+                    catch { }
                 }
                 else if (tm.CurrentNPCType == TalkManager.NPCType.Mobile && tm.MobileNPC != null)
                 {
@@ -216,6 +280,7 @@ namespace ConversationMode
             try { AboutTalk.Glance(ctx); } catch (Exception e) { Debug.Log("[ConversationMode] Race glance: " + e.Message); }
             try { GlanceChecks.TalkStart(ctx); } catch (Exception e) { Debug.Log("[ConversationMode] Glance checks: " + e.Message); }
             if (m != null && m.DebugLogOn && Web.Loaded) { Debug.Log("[ConversationMode] [Test] Web: " + Web.Describe(ctx)); Debug.Log("[ConversationMode] [Test] Web player: " + Web.DescribePlayer(ctx)); }   // v0.41.0, player side v0.46.0
+            try { Face.Begin(ctx); } catch (Exception e) { Debug.Log("[ConversationMode] Face start: " + e.Message); }   // v0.87.0 face engine
             if (!Enabled)
             {
                 ctx = null;
@@ -237,6 +302,7 @@ namespace ConversationMode
                 return;
             shownFired = true;
             Each(rule => rule.OnPortraitShown(ctx));
+            try { Face.OnPortraitShown(); } catch { }   // v0.87.3 face engine: greeting moment faces
         }
 
         // v0.23.14: set when a rule replaced the answer entirely (eyes-up bust); the layout un-marks the topic.
@@ -296,6 +362,7 @@ namespace ConversationMode
             try { if (!ConversationModeMain.TrainSessionRunning) ScreenFade.Clear(); } catch { }   // v0.85.0: no black screen outlives a talk   // v0.84.0: an interaction moment never outlives its talk
             try { CreatureVoice.Clear(); } catch { }   // v0.82.0: creature voice filters off when the talk ends
             try { SubtitleStyle.ResetNow(); } catch { }   // v0.83.0: next talk starts plain
+            try { Face.End(); } catch { }   // v0.87.0: DP decides the face again outside CM talks
             Current = null;
             try { AboutTalk.TalkEnd(); } catch { }
             if (ctx != null)
@@ -412,6 +479,7 @@ namespace ConversationMode
         {
             try
             {
+                if (amount < 0 && Retaliation.IsQuestNpc(c)) { Retaliation.QuestBlocked("faction reputation " + amount); return; }   // v0.99.4
                 if (c.NpcFaction != 0)
                     GameManager.Instance.PlayerEntity.FactionData.ChangeReputation(c.NpcFaction, amount);
             }
@@ -503,7 +571,7 @@ namespace ConversationMode
         // literal variant key); "!" = always tried (no 70% roll) while it is at the top. The built-in order is the
         // fallback and the parity check. Khajiit and Argonians try Race:<R> right after Arch:<A>:Race:<R>
         // (their voice changes the grammar: "this one"), before the plain Arch:<A> lines (user lore rule).
-        static readonly string[] StepOrder = { "Unique!", "Royal!", "Deity!", "Temple!", "GuildGroup!", "Vampire", "Children!", "ArchLewd", "ArchRace", "Arch",
+        static readonly string[] StepOrder = { "Unique!", "Royal!", "TempleMember!", "Deity!", "Temple!", "GuildGroup!", "Vampire", "Children!", "ArchLewd", "ArchRace", "Arch",
             "Age", "DayMood", "TagsLewd", "TagsWeb", "Tags", "Flavour", "Social", "Race", "Gender", "Rep", "Night", "Tired", "PlayerRace", "Player", "PlayerClass" };
 
         // v0.54.0 (user): Web.txt [First:RaceLineKey] may give an NPC another race key for its race line variants, e.g.
@@ -541,6 +609,8 @@ namespace ConversationMode
             }
             string deity = Retaliation.Deity(c);
             if (deity != null) { st["Deity"].Add(deity); st["Temple"].Add("Temple"); }
+            // v0.91.0 (NPC Writer 2, cure in talk): a temple NPC speaks differently to its own members ("<kind>:Member" / ":Outsider")
+            if (deity != null) { bool mem; Retaliation.GuildRank(c, out mem); st["TempleMember"].Add(mem ? "Member" : "Outsider"); }
             foreach (int g in c.GuildGroups)
                 if (Enum.IsDefined(typeof(FactionFile.GuildGroups), g)) st["GuildGroup"].Add(Enum.GetName(typeof(FactionFile.GuildGroups), g));
             child = Web.IsChild(c);   // v0.41.0: Web.txt [Group:Children]
@@ -595,7 +665,7 @@ namespace ConversationMode
                     {
                         // v0.23.10: faction flavour for the whole-portrait lewd lines (ExposedLewdFactionLines.txt)
                         var lewdFlavours = new List<string>();
-                        if (c.InChain(RedLantern) || c.InChain(Prostitutes)) lewdFlavours.Add("RedLantern");
+                        if (c.InChain(RedLantern) || c.InChain(Prostitutes) || c.Role == "Courtesan") lewdFlavours.Add("RedLantern");
                         if (deity != null && deity.IndexOf("Dibella", StringComparison.OrdinalIgnoreCase) >= 0) lewdFlavours.Add("Dibella");
                         if (c.GuildGroups.Contains((int)FactionFile.GuildGroups.Bards)) lewdFlavours.Add("Bards");
                         if (c.SocialGroup == (int)FactionFile.SocialGroups.Nobility) lewdFlavours.Add("Noble");
@@ -615,7 +685,7 @@ namespace ConversationMode
                 }
             }
             catch { }
-            string flavour = c.InChain(RedLantern) || c.InChain(Prostitutes) ? "RedLantern"
+            string flavour = c.InChain(RedLantern) || c.InChain(Prostitutes) || c.Role == "Courtesan" ? "RedLantern"
                 : c.InChain(ThievesGuild) || c.InChain(DarkBrotherhood) || c.SocialGroup == (int)FactionFile.SocialGroups.Underworld ? "Sly"
                 : c.SocialGroup == (int)FactionFile.SocialGroups.Nobility ? "Noble" : null;
             flavour = Web.First("LineFlavour", c);   // v0.41.0: Web.txt [First:LineFlavour]
@@ -699,6 +769,13 @@ namespace ConversationMode
                 var old = new SocialContext { Npc = rec, NpcTags = new List<string> { "Elderly" }, Gender = 1 };
                 if (NpcAge.Enabled && !Variants(old, out a).Contains("Age:Elderly")) bad.Add("ageElderly");
                 if (Variants(plain, out a).Exists(k => k.StartsWith("Age:"))) bad.Add("ageUntagged");
+                // v0.99.18: size tags and the Look Role as line variants
+                var sized = new SocialContext { Npc = rec, NpcTags = new List<string> { "Breasts:Huge", "Butt:Big" }, Gender = 1, Role = "Entertainer" };
+                List<string> sv = Variants(sized, out a);
+                if (!sv.Contains("Size:Breasts:Huge")) bad.Add("sizeBreasts");
+                if (!sv.Contains("Size:Butt:Big")) bad.Add("sizeButt");
+                if (!sv.Contains("Role:Entertainer")) bad.Add("roleEntertainer");
+                if (Variants(plain, out a).Exists(k => k.StartsWith("Size:") || k.StartsWith("Role:"))) bad.Add("sizeUntagged");
                 var kid = new SocialContext { Npc = rec, NpcTags = new List<string> { "Elderly", "Vampire" }, Gender = 0 };
                 kid.FactionChain.Add(514);
                 List<string> kv = Variants(kid, out a);
@@ -814,7 +891,7 @@ namespace ConversationMode
         static string NoticeLine(SocialContext c)
         {
             if (!LewdLines || lines == null || c.InChain(Children) || c.Main == null) return null;
-            string fb = c.InChain(RedLantern) || c.InChain(Prostitutes) ? "RedLantern"
+            string fb = c.InChain(RedLantern) || c.InChain(Prostitutes) || c.Role == "Courtesan" ? "RedLantern"
                 : Retaliation.Deity(c) == "Dibella" ? "Dibella" : null;
             string faction = Web.FirstWord("NoticeVoice", c, fb);   // v0.46.0: Web.txt [First:NoticeVoice]
             if (faction == null) return null;
@@ -892,7 +969,8 @@ namespace ConversationMode
 
         bool Watching(SocialContext c)
         {
-            return c.Lower && LitPanel.Visible && !Web.IsChild(c) && SocialDp.Available && !c.Main.EyesUpBusy && !c.Main.BustSequenceActive;   // v0.24.5: not again while a bust is still playing
+            return c.Lower && LitPanel.Visible && !Web.IsChild(c) && SocialDp.Available && !c.Main.EyesUpBusy && !c.Main.BustSequenceActive   // v0.24.5: not again while a bust is still playing
+                && !c.Main.TouchInviteWindowOn(c);   // v0.99.29: the NPC invited the touch, so no stare check while the window runs
         }
 
         // v0.77.8 CM Auto Test (CMTest.Stare): one stare check on the open talk as if the player looked at the Lower portrait,
@@ -1111,6 +1189,7 @@ namespace ConversationMode
             {
                 c.Npc.Patience--;
                 c.Tolerated = true;
+                LowerPose.Moment(c, "Noticed");   // v0.92.0: a modest NPC covers up when it notices the look
                 if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Eyes up here ({0}): noticed, tolerated (catch {1:0%}, tolerance {2:0%}), patience left {3}.", when, p, t, c.Npc.Patience));
                 if (c.Npc.Patience <= 0)
                 {
@@ -1119,6 +1198,7 @@ namespace ConversationMode
                     NpcDisposition.Change(c, "BustedPatience", 1, "busted staring (patience ran out)");
                     return Retaliate(c, "EyesUp", -2, "EyesUp");
                 }
+                try { if (c.Main != null) c.Main.DoubleDownOffer(c, "Stare:Noticed"); } catch (Exception ex) { Debug.LogWarning("[ConversationMode] Double down offer (noticed): " + ex.Message); }   // v0.99.22
                 // v0.28.0 (user): lewd factions (Red Lantern/Prostitutes, Dibella) speak up on their own when they
                 // notice the look ("Like what you see?"). Always the first time in a conversation, then half the time.
                 // An opening notice is said as the opening line; during a question it follows the answer (the answer
@@ -1145,7 +1225,7 @@ namespace ConversationMode
         // profile's Dismiss bust it ends the conversation (maybe acting first, maybe throwing you out).
         string Retaliate(SocialContext c, string kind, int disposition, string lineKind)
         {
-            if (!Retaliation.Enabled || Retaliation.IsQuestor())
+            if (!Retaliation.Enabled || Retaliation.IsQuestNpc(c))   // v0.99.4: any quest NPC (was the questor only)
             {
                 ContextualResponses.Raise(c, ContextualResponses.Kind.Bust, kind, true);
                 return Bust(c, kind, disposition, lineKind);
@@ -1165,7 +1245,7 @@ namespace ConversationMode
                 {
                     c.Silent = true;
                     if (disposition != 0) Social.ChangeDisposition(c, disposition);
-                    DpMood.Mood("Ang", 0f, "silent treatment");
+                    Face.Request("SilentTreatment", "Ang", 0f, "silent treatment");
                     Debug.Log("[ConversationMode] Consequences: silent treatment for the rest of the conversation.");
                     ContextualResponses.Raise(c, ContextualResponses.Kind.Silent, null, true);
                     return "...";
@@ -1203,7 +1283,7 @@ namespace ConversationMode
                 NpcDisposition.Change(c, "Dismissed", 2, "dismissed the player (strike " + strike + ")");
                 bool throwOut = !arrested && Retaliation.ThrowsOut(c, r);
                 c.Main.ScheduleWalkOut(2.4f, throwOut);
-                DpMood.Mood("Ang", 0f, "dismissed");
+                Face.Request("Dismissed", "Ang", 0f, "dismissed");
                 if (!arrested) ContextualResponses.Raise(c, ContextualResponses.Kind.Dismiss, acted, true, throwOut);
                 if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Consequences: strike " + strike + ", the NPC ends the conversation" + (throwOut ? " and throws you out" : "") + " (grudge " + c.Npc.Dismissed + " today).");
                 string end = arrested ? null : Line(c, throwOut ? "ThrowOut" : "Dismiss") ?? Line(c, "Dismiss") ?? Line(c, lineKind);
@@ -1263,6 +1343,7 @@ namespace ConversationMode
 
         string Bust(SocialContext c, string kind, int disposition, string lineKind)
         {
+            LowerPose.Moment(c, "Busted:" + kind);   // v0.92.0: caught staring covers up
             if (disposition != 0)
                 Social.ChangeDisposition(c, disposition);
             if (!NoPan) c.Main.QueueEyesUp(kind != "Again");   // v0.24.5: played by the bust sequence, after the line by default
@@ -1339,6 +1420,13 @@ namespace ConversationMode
         public void ScheduleWalkOut(float seconds, bool throwOut = false)
         {
             if (CMTest.Block("WalkOut", throwOut ? "thrown out" : "")) return;   // v0.75.1 CM Auto Test sandbox: the talk stays open
+            // v0.99.4: a quest NPC never ends the talk or throws the player out (the flag set by the caller is undone)
+            if (Retaliation.IsQuestNpc(Social.Current))
+            {
+                if (Social.Current != null && Social.Current.Npc != null) Social.Current.Npc.WalkedOut = false;
+                Retaliation.QuestBlocked(throwOut ? "throw-out" : "walk-out");
+                return;
+            }
             walkOutAt = Time.realtimeSinceStartup + seconds;
             ejectAfter = throwOut;
         }
@@ -1348,6 +1436,7 @@ namespace ConversationMode
         {
             if (ejectAt < 0f || activeWindow != null || Time.realtimeSinceStartup < ejectAt) return;
             if (slideOutT < 1f && Time.realtimeSinceStartup < ejectAt + 2f) return;   // v0.20.11: let the conversation finish tearing down first
+            if (restoringFov && fovT < 1f && Time.realtimeSinceStartup < ejectAt + 2f) return;   // v0.86.8: the street loads after the zoom-out, not in the middle of it
             ejectAt = -1f;
             if (CMTest.Block("ThrownOut")) return;   // v0.75.1 CM Auto Test sandbox
             try
@@ -1393,7 +1482,7 @@ namespace ConversationMode
             HitFeedbackScan.Run();
             HitFeedbackScan.Trigger(punch);
             Recoil(punch);
-            DpMood.Mood("Ang", 5f, punch ? "punch" : "slap");
+            Face.Request(punch ? "Punch" : "Slap", "Ang", 5f, punch ? "punch" : "slap");
         }
 
         // ---- Bust sequence (v0.24.5, user): the pieces of a bust play one after another instead of at once.
@@ -1528,10 +1617,11 @@ namespace ConversationMode
                 {
                     if (Time.frameCount < bustStepFrame + 3) return false;   // the layout picks the line up first
                     if (t > 30f) return true;
-                    if (ConversationLayout.KeySkip())
-                        return true;
                     ConversationLayout lay = CurrentLayout();
                     if (lay == null) return true;
+                    // v0.93.0: a click shows the next sentence first; the step ends after the line's last one
+                    if (ConversationLayout.KeySkip() && !lay.SentencesPending && !lay.SentenceClickedNow)
+                        return true;
                     return TypedLabel.TypingOn ? !lay.SpeechTyping : !lay.IsTalking;
                 }
             }
@@ -1699,7 +1789,7 @@ namespace ConversationMode
                 InWorldPortrait.ExpectLowerPicture = eyesToLower;
                 if (!eyesToLower) SocialDp.SetLower(false);
                 if (eyesAngry)
-                    DpMood.Mood("Ang", 5f, "eyes up here");
+                    Face.Request("EyesUp", "Ang", 5f, "eyes up here");
                 eUpperInWorld = ok && InWorldPortrait.SkewWorld != null && InWorldPortrait.HasPinned;
                 if (eUpperInWorld)
                 {
@@ -1781,7 +1871,7 @@ namespace ConversationMode
                     HideNpc();
             }
             if (eyesAngry)
-                DpMood.React("Los", "eyes up here");
+                Face.Overlay("EyesUp", "Los", "eyes up here");
             ResetEyesUp();
         }
     }
@@ -1956,6 +2046,7 @@ namespace ConversationMode
                 Debug.Log("[ConversationMode] Eject line said, but you can't be thrown out here: \"" + text + "\"");
                 return;
             }
+            if (Retaliation.IsQuestNpc(Social.Current)) { Retaliation.QuestBlocked("eject line"); return; }   // v0.99.4
             if (!m.WalkOutPending) Social.NoteDismissed();   // the Dismiss path already counted it
             TownTalk.Record(Social.Current, "ThrownOut");   // v0.53.0 town talk groundwork
             m.ScheduleWalkOut(0.2f, true);

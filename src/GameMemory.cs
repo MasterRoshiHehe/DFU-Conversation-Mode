@@ -38,16 +38,19 @@ namespace ConversationMode
                 AskRepeat.counts.Clear(); AskRepeat.exhausted.Clear(); AskRepeat.day = -1;
                 ContextualResponses.lookAllowed.Clear(); ContextualResponses.refusedTried.Clear();
                 ConversationLayout.asked.Clear(); ConversationLayout.askedDay.Clear(); ConversationLayout.seenTopics.Clear();
-                NpcDisposition.today.Clear(); NpcDisposition.awayAtOpen.Clear(); LongMemory.Reset(); Witness.Reset(); AreaOpinion.Reset(); DayMood.Reset();   // v0.74.0, v0.76.0, v0.76.1, v0.79.0
+                NpcDisposition.today.Clear(); NpcDisposition.awayAtOpen.Clear(); LongMemory.Reset(); Witness.Reset(); AreaOpinion.Reset(); DayMood.Reset(); Holidays.Reset();   // v0.74.0, v0.76.0, v0.76.1, v0.79.0, v0.88.0
                 Ripple.marks.Clear(); Ripple.ResetCache();   // v0.75.0
                 Peek.Reset(); Moments.Reset();   // v0.84.0
+                CureTalk.Reset();   // v0.91.0
                 GuildEnvy.remarkDay.Clear();
-                Retaliation.LastFee.Clear();
+                Retaliation.LastFee.Clear(); Retaliation.DropCasts();   // v0.86.7: a pending spell never lands in another save
                 ConversationModeMain.menuSaid.Clear(); ConversationModeMain.menuNpc = null;
                 SocialActs.ResetRolls(); SocialActs.bribeDay.Clear(); SocialActs.intimidateDay.Clear();
-                SocialActs.openDay.Clear(); SocialActs.scaredDay.Clear(); SocialActs.bonus.Clear();
+                SocialActs.openDay.Clear(); SocialActs.scaredDay.Clear(); SocialActs.bonus.Clear(); SocialActs.threatCount.Clear();
                 Tastes.triedDay.Clear(); ConversationModeMain.ResetDonations();
                 EyesUpHere.lastNotice.Clear();
+                ConversationModeMain.ddFails.Clear();   // v0.99.22 double down
+                ConversationModeMain.tiNext.Clear(); ConversationModeMain.tiDeclines.Clear();   // v0.99.27 touch invites
                 IdleTalk.lastLine.Clear(); Prejudice.lastLine.Clear(); RaceBarks.lastPick.Clear(); RaceBarks.ResetPicks();
                 Social.Current = null;
                 Debug.Log("[ConversationMode] Game memory cleared (" + why + ").");
@@ -63,7 +66,7 @@ namespace ConversationMode
         // here: that would wipe the live game's memory; CM Auto Test covers the save round trip and new game.)
         static readonly string[] PerSave =
         {
-            "AboutTalk.openedUp", "AboutTalk.learned", "AboutTalk.sessionFacts", "AboutTalk.pried", "AreaOpinion.spokeDay", "DayMood.cache", "DayMood.spoke",
+            "AboutTalk.openedUp", "AboutTalk.learned", "AboutTalk.sessionFacts", "AboutTalk.pried", "AreaOpinion.spokeDay", "DayMood.cache", "DayMood.spoke", "Holidays.cache", "Holidays.spoke", "Holidays.greeted", "Holidays.townCache",
             "AskRepeat.counts", "AskRepeat.exhausted", "ContextualResponses.lookAllowed", "ContextualResponses.refusedTried",
             "ConversationLayout.asked", "ConversationLayout.askedDay", "ConversationLayout.seenTopics",
             "ConversationModeMain.menuSaid", "ConversationModeMain.donations", "Events.list", "EyesUpHere.lastNotice",
@@ -71,8 +74,11 @@ namespace ConversationMode
             "NpcDisposition.awayAtOpen", "NpcDisposition.today", "PlayerTags.factionRegions", "PlayerTags.factions",
             "PlayerTags.regions", "PlayerTags.news", "Prejudice.lastLine", "RaceBarks.lastPick", "Retaliation.LastFee",
             "Ripple.marks", "Ripple.viewCache", "Social.npcs", "SocialActs.bribeDay", "SocialActs.intimidateDay",
-            "SocialActs.openDay", "SocialActs.scaredDay", "SocialActs.bonus", "SocialActs.rollCount", "Tastes.triedDay",
+            "SocialActs.openDay", "SocialActs.scaredDay", "SocialActs.threatCount", "SocialActs.bonus", "SocialActs.rollCount", "Tastes.triedDay",
             "TownTalk.towns", "Witness.daily",
+            "CureTalk.hinted",   // v0.91.0 join hint once per NPC
+            "ConversationModeMain.ddFails",   // v0.99.22 double down (moved from Shared in 0.99.27: it is cleared per save)
+            "ConversationModeMain.tiNext", "ConversationModeMain.tiDeclines",   // v0.99.27 touch invites
         };
         static readonly string[] Shared =
         {
@@ -119,8 +125,17 @@ namespace ConversationMode
             "Web.TestSeen", "Web.TestBad", "Web.TestExamples", "Web.ParityRules", "Web.TestFallback", "Expr.Unknown",
             "WebSelfTest.errorKinds", "WebSelfTest.errorExamples", "WebSelfTest.wire",
             "CreatureRace.hidden", "SubtitleStyle.picks", "SubtitleStyle.tagged",   // v0.81.2 / v0.83.0
+            "ConversationModeMain.DdRowFb", "ConversationModeMain.DdNpcFb",   // v0.99.22 double down built-in wording (was unclassified)
+            "ConversationModeMain.TiNpcFb", "ConversationModeMain.TiRowFb",   // v0.99.27 touch invites built-in wording
+            "ConversationModeMain.handTex", "ConversationModeMain.handSize", "ConversationModeMain.LewdClothBuiltIn",   // hand art cache (v0.97) + built-in list, found unclassified in 0.99.27
             "Peek.asked",   // v0.84.0
             "Peek.lastEnd",   // v0.85.1
+            "Peek.begs", "ConversationModeMain.PeekBegLineFb",   // v0.88.1
+            "BrushReason.PaidFb",   // v0.89.0
+            "ConversationModeMain.CureFb",   // v0.91.0 built-in wording
+            "Face.Unmapped",   // v0.90.3 coverage (diagnostic, session-wide)
+            "Holidays.lines", "Holidays.AdultOnly", "Holidays.Display", "Holidays.Lore", "Holidays.GreetReplyFb", "ConversationModeMain.HolGreetFb",   // v0.88.0
+            "Web.sumTables", "Web.firstTables", "Web.listTables", "Web.bestTables", "Web.numNames", "Web.kindMemo", "FreezeWatch.camSteps", "CensorBridge.noCensor", "SentenceSplit.Abbrev", "NpcSidecar.sides", "BodyMask.pngCache",   // v0.92.2 perf caches (+ v0.93.0 abbreviation list) (rebuilt from Web.txt / engine objects, same in every save)
         };
 
         public static string TestRun()

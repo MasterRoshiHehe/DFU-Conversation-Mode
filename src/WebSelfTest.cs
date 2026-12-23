@@ -472,7 +472,22 @@ namespace ConversationMode
                 Check("Moments", () => Moments.TestRun());   // v0.84.0 interaction moment engine
                 Check("Peek", () => Peek.TestRun());   // v0.84.0 peek request
                 Check("FistsDeal", () => ConversationModeMain.FistsDealTestRun());   // v0.86.0 fists at a money choice
+                Check("SpellCast", () => Retaliation.CastTestRun(c));
+                Check("SmoothExit", () => ConversationModeMain.SmoothTestRun());
+                Check("IntimidateBalance", () => SocialActs.BalanceTestRun());   // v0.86.9 balance report rows   // v0.86.8 smooth entry/exit   // v0.86.7 spell reaction cast delay + tremble
+                Check("Face", Face.TestRun);   // v0.87.0 face engine step 1 (same faces, stack, inner state)
                 Check("WebConditions", () => Web.BadConditions());
+                Check("SentenceSplit", () => SentenceSplit.TestRun());   // v0.93.0 one sentence per message
+                Check("LowerPose", () => LowerPose.TestRun());   // v0.92.0 Lower portrait pose
+                Check("ThreatFists", () => ConversationModeMain.ThreatFistsTestRun());   // v0.94.0 threats open the fists
+                Check("QuickReply", () => ConversationModeMain.QuickReplyTestRun());   // v0.95.0 timed replies
+                Check("OpenHand", () => ConversationModeMain.OpenHandTestRun());   // v0.97.0 Interact open hand
+                Check("QuestNpc", () => ConversationModeMain.QuestGuardTestRun());   // v0.99.4 quest NPCs always protected
+                Check("Touch", () => ConversationModeMain.TouchTestRun());   // v0.99.5 touch Phase 1
+                Check("DoubleDown", () => ConversationModeMain.DoubleDownTestRun());   // v0.99.22 double down
+                Check("TouchInvite", () => ConversationModeMain.TouchInviteTestRun());   // v0.99.27 touch invites
+                Check("CureTalk", () => CureTalk.TestRun());   
+                Check("LookOddsTags", () => LookOddsTags(c));   // v0.91.1 look-check odds by web tags   // v0.91.0 cure disease in the talk
                 Check("Training", () => Training.TestRun());   // v0.85.0 training in the sentence path   // v0.84.4 every Web.txt condition is readable
                 // v0.71.0 system 3: trust score + band (and its recursion guard)
                 Call("Trust", () => NpcTrust.Score(c, tone).ToString("0.0"));
@@ -511,9 +526,13 @@ namespace ConversationMode
                     Check("Services", SystemChecks.Services);
                     Check("OrgKind", SystemChecks.OrgKind);   // v0.77.19
                     Check("CensorBridge", CensorBridge.TestRun);   // v0.78.0 Weeberfall censored look
+                    Check("NpcSidecar", NpcSidecar.TestRun);   // v0.99.11 sidecar files (ConversationMode)
+                    Check("CensorWeb", CensorWeb.TestRun);   // v0.99.14 censor Mixed chance + the bard fix (Role)
                     Check("CreatureRace", CreatureRace.TestRun);   // v0.78.1 creature race tag
                     Check("LowerCloth", ConversationModeMain.ClothTestRun);   // v0.78.2 Skimpy Lower tag
                     Check("DayMood", DayMood.TestRun);   // v0.79.0 daily / time-of-day mood
+                    Check("Holidays", Holidays.TestRun);   // v0.88.0 calendar, keenness, greeting fit
+                    Check("BrushReason", BrushReason.TestRun);   // v0.89.0 paid brush-off reason
                     Check("ServiceAfter", SystemChecks.ServiceAfter);
                     Check("Donations", SystemChecks.Donations);
                     Check("Prejudice", SystemChecks.Prejudice);
@@ -684,6 +703,23 @@ namespace ConversationMode
         }
 
         // ---------------- The report ----------------
+        // v0.91.1: a guard-like NPC catches a look more often than a jester; zoom 2 scores above fit; no row is broken.
+        static string LookOddsTags(SocialContext c)
+        {
+            var bad = new List<string>();
+            float g = Web.RowFactor("LookCatchScale", "Is:GuardLike"), j = Web.RowFactor("LookCatchScale", "NpcArch:Jester");
+            if (float.IsNaN(g) || float.IsNaN(j)) bad.Add("tag rows missing");
+            else if (!(g > 1f && j < 1f && g > j)) bad.Add("guard " + g + " vs jester " + j);
+            if (c != null)
+            {
+                float z1 = Web.Sum("LookCatchScale", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 1f }, { "LookSeconds", 0f } });
+                float z2 = Web.Sum("LookCatchScale", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2f }, { "LookSeconds", 0f } });
+                if (!(z2 > z1)) bad.Add("zoom 2 " + z2 + " <= fit " + z1);
+                if (z2 > 0.6f + 1e-4f) bad.Add("over max " + z2);
+            }
+            return bad.Count == 0 ? "ok" : "FAIL " + string.Join(",", bad.ToArray());
+        }
+
         static void Report(int factions, int contexts, double seconds, double wall, string partial)
         {
             int bad = 0;

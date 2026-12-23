@@ -26,6 +26,9 @@ namespace ConversationMode
         // v0.85.1 (user 05:24): when this NPC's last peek ended (world seconds) and how: 0 shown, 1 refused, 2 declined to pay. Memory only, per save.
         internal static readonly Dictionary<string, double[]> lastEnd = new Dictionary<string, double[]>();
         static readonly string[] EndKinds = { "Shown", "Refused", "Declined" };
+        // v0.88.1 (user 2026-12-21 15:59): after an NPC "no" the row turns into a BEG (lower odds, web-tagged reactions) instead
+        // of going grey. Begs per NPC today (memory only, per save: GameMemory).
+        internal static readonly Dictionary<string, int[]> begs = new Dictionary<string, int[]>();
         static SocialContext rowCtx;
         static bool rowArt, rowAdult, askedThisTalk;
         static float rowRecheck;
@@ -38,9 +41,10 @@ namespace ConversationMode
 
         // CM Auto Test / log
         public static string LastOutcome, LastRowKey, LastPart;
+        public static int LastBeg;   // v0.88.1
         public static int LastPrice;
 
-        public static void Reset() { asked.Clear(); lastEnd.Clear(); rowCtx = null; askedThisTalk = false; showCtx = null; angCtx = null; lowerCtx = null; }
+        public static void Reset() { asked.Clear(); lastEnd.Clear(); begs.Clear(); rowCtx = null; askedThisTalk = false; showCtx = null; angCtx = null; lowerCtx = null; }
 
         public static int AskedToday(SocialContext c)
         {
@@ -71,6 +75,38 @@ namespace ConversationMode
             float soon = Web.Sum("PeekAgainSoon", c, 0f, Web.NoBuiltIn, v, null, ConversationModeMain.CurTone());
             return minutes < soon ? EndKinds[k] : null;
         }
+        public static int BegsToday(SocialContext c)
+        {
+            int[] a;
+            return c != null && c.Npc != null && begs.TryGetValue(c.Npc.Key, out a) && a[0] == Social.Today() ? a[1] : 0;
+        }
+        internal static void NoteBeg(SocialContext c)
+        {
+            if (c == null || c.Npc == null) return;
+            begs[c.Npc.Key] = new[] { Social.Today(), BegsToday(c) + 1 };
+        }
+        // A beg is offered after an NPC "no" (SoftNo, Busted, a refused haggle...) while begs are left today ([Sum:PeekBegMax],
+        // own number Begs). Children never (the row never shows for them).
+        public static bool CanBeg(SocialContext c)
+        {
+            if (!Enabled || c == null || c.Npc == null || Web.IsChild(c)) return false;
+            var v = V(); v["Begs"] = BegsToday(c);
+            float max = Web.Sum("PeekBegMax", c, 0f, Web.NoBuiltIn, v, null, ConversationModeMain.CurTone());
+            return BegsToday(c) < max;
+        }
+        // The beg row's key (no tone): [Peek:Beg:Again] after the first beg; else [Peek:Beg:Look:<Look>] for the neutral Lower's
+        // Look tags, then [Peek:Beg]. Only keys with a section are used (tone or Khajiit form).
+        public static string BegKey(SocialContext c, List<string> tags, int tone)
+        {
+            string t = ContextualResponses.ToneName(tone);
+            var keys = new List<string>();
+            if (BegsToday(c) > 0) keys.Add("Peek:Beg:Again");
+            if (tags != null) foreach (string g in tags) if (g.StartsWith("Look:")) keys.Add("Peek:Beg:" + g);
+            foreach (string k in keys)
+                if (ContextualResponses.HasSection(k + ":" + t) || ContextualResponses.HasSection(k + ":" + t + ":Khajiit")) return k;
+            return "Peek:Beg";
+        }
+
         static void NoteAsked(SocialContext c)
         {
             if (c == null || c.Npc == null) return;
@@ -120,16 +156,16 @@ namespace ConversationMode
             {
                 try { m.PeekRowHide(); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Peek row hide: " + e.Message); }
                 refusedNow = RefusedActive(c);
-                if (refusedNow && !Showing(c) && !Web.IsChild(c) && DpMood.Lasting == null)
+                if (refusedNow && !Showing(c) && !Web.IsChild(c) && Face.Lasting == null)
                 {
-                    DpMood.Mood("Ang", 0f, "peek refused earlier: expects the look");
+                    Face.Request("PeekExpected", "Ang", 0f, "peek refused earlier: expects the look");
                     angCtx = c;
                 }
             }
             else if (ReferenceEquals(angCtx, c))
             {
                 angCtx = null;
-                if (DpMood.Lasting == "Ang") DpMood.Mood("", 0f, "back on the Upper portrait");
+                if (Face.Lasting == "Ang") Face.Request("PeekUpper", "", 0f, "back on the Upper portrait");
             }
         }
 
@@ -193,12 +229,18 @@ namespace ConversationMode
         }
 
         // The NPC's answer. price: the asking price when the outcome is Price.
-        public static string Decide(SocialContext c, int tone, out int price)
+        public static string Decide(SocialContext c, int tone, out int price) { return Decide(c, tone, out price, 0); }
+
+        // beg = 1 for the first beg after a "no", 2 for the next... (0 = a normal ask). A beg scales the willingness by
+        // [Sum:PeekBegChance] (own numbers Beg, Begs); every other table can read Beg too (PeekHardNo, PeekPayWant...).
+        public static string Decide(SocialContext c, int tone, out int price, int beg)
         {
             var v = V();
             v["AskedToday"] = AskedToday(c);
             v["Witnesses"] = Retaliation.Witnesses();
+            v["Beg"] = beg;
             float chance = Web.Sum("PeekChance", c, 0f, Web.NoBuiltIn, v, null, tone);
+            if (beg > 0) { v["Begs"] = beg; chance *= Mathf.Max(0f, Web.Sum("PeekBegChance", c, 0.5f, Web.NoBuiltIn, v, null, tone)); }
             float pay = Web.Sum("PeekPayWant", c, 0f, Web.NoBuiltIn, v, null, tone);
             float free = Web.Sum("PeekFirstFree", c, 0f, Web.NoBuiltIn, v, null, tone);
             float delight = Web.Sum("PeekDelight", c, 0f, Web.NoBuiltIn, v, null, tone);
@@ -215,7 +257,7 @@ namespace ConversationMode
             if (Web.IsChild(c)) o = "SoftNo";   // child safety (the row never shows for children anyway)
             price = 0;
             if (o == "Price") price = Mathf.Max(1, Mathf.RoundToInt(Web.Sum("PeekPrice", c, 0f, Web.NoBuiltIn, v, null, tone)));
-            LastOutcome = o; LastPrice = price;
+            LastOutcome = o; LastPrice = price; LastBeg = beg;
             if (ConversationModeMain.HiddenLog)
                 Debug.Log(string.Format("[ConversationMode] Peek: chance {0:0.00} (roll {1:0.00}), pay {2:0.00}, free {3:0.00}, delight {4:0.00}, hard {5:0.00}, for coin {9:0.00} (roll {10:0.00}), asked {6}x today -> {7}{8}.",
                     chance, v["Roll"], pay, free, delight, hard, v["AskedToday"], o, o == "Price" ? " " + price : "", coin, v["CoinRoll"]));
@@ -247,6 +289,7 @@ namespace ConversationMode
             {
                 Name = "Peek",
                 ArriveTimeout = 6f,
+                Banter = true,   // v0.96.0 (user go 18:32): idle / warn lines offer timed banter replies
                 Arrived = c => c.Lower && !m.EyesUpBusy,
                 StillOn = c => c.Lower || m.EyesUpBusy,
                 Vars = c =>
@@ -267,7 +310,8 @@ namespace ConversationMode
                         case "Idle": return Line(c, null, "Moment:Peek:Idle:" + tag, "Moment:Peek:Idle:" + mood, "Moment:Peek:Idle");
                         case "Warn":
                             // USER ADDITION 04:26: the final warning shows the Lower Ang portrait
-                            if (DpMood.Lasting == null || DpMood.Lasting == "Hap") { DpMood.Mood("Ang", 0f, "peek warning"); showAng = true; }
+                            if (Face.Lasting == null || Face.Lasting == "Hap") { Face.Request("PeekWarning", "Ang", 0f, "peek warning"); showAng = true; }
+                            LowerPose.Moment(c, "PeekWarning");   // v0.92.0: covers up
                             return Line(c, "That's about enough looking, I think.", "Moment:Peek:Warn:" + tag, "Moment:Peek:Warn:" + mood, "Moment:Peek:Warn");
                         case "End": return Line(c, "Alright, that's enough now.", "Moment:Peek:End:" + tag, "Moment:Peek:End:" + mood, "Moment:Peek:End");
                         case "Done": return Line(c, null, "Moment:Peek:Done:" + tag, "Moment:Peek:Done:" + mood, "Moment:Peek:Done");
@@ -282,9 +326,14 @@ namespace ConversationMode
                 },
                 Ended = (c, why) =>
                 {
-                    if (showDelighted || showAng) DpMood.Mood("", 0f, "peek over");
+                    if (showDelighted || showAng) Face.Request("PeekOver", "", 0f, "peek over");
+                    LowerPose.Moment(c, "PeekOver");   // v0.92.0
                     NoteEnd(c, 0);   // v0.85.1
                     try { ConversationLayout lay = m.CurrentLayout(); if (lay != null && m.TalkOpen) lay.SetMode(0); } catch { }   // v0.85.3: back to Talk
+                    // v0.94.0 (user bug 12-22 16:43: zoomed out at the bottom of the Lower, the zoom switch cut to the Upper
+                    // with the same part of the NPC kept on screen, the peek ended "Left" and the view stayed looking at the
+                    // ground): every end brings the view home to the normal Upper framing (Overstay already pans it up).
+                    if (why != "Overstay" && why != "Closed" && m.TalkOpen) m.PeekViewHome("peek " + why);
                     showCtx = null; showAng = false;
                 },
             };
@@ -304,6 +353,14 @@ namespace ConversationMode
                 var v = V();
                 if (!Web.HasTable("Sum", "PeekForCoin")) sb.Append("missing PeekForCoin ");
                 foreach (string t in new[] { "PeekAgainSoon", "PeekRateUp", "PeekRateUpPrice" }) if (!Web.HasTable("Sum", t)) sb.Append("missing " + t + " ");
+                // v0.88.1 beg: tables, a first beg is a long shot (below 1x), a later beg lower still, ordinary NPCs allow one at least
+                foreach (string t in new[] { "PeekBegChance", "PeekBegMax" }) if (!Web.HasTable("Sum", t)) sb.Append("missing " + t + " ");
+                var bv1 = V(); bv1["Beg"] = 1; bv1["Begs"] = 1;
+                var bv2 = V(); bv2["Beg"] = 2; bv2["Begs"] = 2;
+                float b1 = Web.Sum("PeekBegChance", c, 0.5f, Web.NoBuiltIn, bv1, null, 1), b2 = Web.Sum("PeekBegChance", c, 0.5f, Web.NoBuiltIn, bv2, null, 1);
+                if (b1 >= 1f) sb.Append("beg not below a normal ask (" + b1 + ") ");
+                if (b2 >= b1) sb.Append("second beg not lower (" + b2 + " vs " + b1 + ") ");
+                if (Web.Sum("PeekBegMax", c, 0f, Web.NoBuiltIn, V(), null, 1) < 1f) sb.Append("no beg for an ordinary NPC ");
                 // v0.85.10 fists at the price
                 if (!Web.HasTable("Sum", "PeekThreatDiscount")) sb.Append("missing PeekThreatDiscount ");
                 foreach (string t in new[] { "PeekThreatOutcome", "PeekThreatEscalate", "PeekPunchOutcome" }) if (!Web.HasTable("First", t)) sb.Append("missing " + t + " ");
@@ -377,6 +434,14 @@ namespace ConversationMode
             Peek.LastRowKey = key;
             string frag = RowSay(key, tone, PeekAskFallback);
             string soon = Peek.SoonKind(c);
+            if (soon == "Refused" && Peek.CanBeg(c))
+            {
+                // v0.88.1 (user 15:59): after a "no" the player can beg (lower odds, the NPC's own reactions), not a grey row
+                string bk = Peek.BegKey(c, tags, tone);
+                Peek.LastRowKey = bk;
+                string bf = RowSay(bk, tone, bk == "Peek:Beg:Again" ? PeekBegAgainFallback : PeekBegFallback);
+                return Row(SvcFill(ContextualResponses.RowText(bf), tone, -1, null), false, () => AskPeek(With(frags, bf), Peek.BegsToday(c) + 1));
+            }
             if (soon != null)
             {
                 // v0.85.1 (user 05:24): the row stays after a peek, greyed; asking again so soon gets a line about it
@@ -417,7 +482,14 @@ namespace ConversationMode
         bool peekHaggled;   // v0.85.1: the "aw, come on..." second chance is offered once per ask
         bool peekRateUp;    // v0.85.1: the price menu now open is the raised rate (RateUp:Paid / RateUp:Declined lines)
 
-        void AskPeek(List<string> frags)
+        // v0.88.1: the player's beg, completing the Services lead ("Do you think you could..." > "...")
+        // v0.88.2 (Player Writer 2): one-sentence rows, no Openers words (they follow the peek lead)
+        static readonly string[] PeekBegFallback = { "let me see a little more of you after all, just this once?", "show me a bit more of you after all, if I ask really nicely?", "show me a bit more of you, just once, come on." };
+        static readonly string[] PeekBegAgainFallback = { "let me see a little more of you, just this one time, and I'll never ask again?", "give me a peek, just one, and I swear I'll never ask again?", "show me a bit more of you, just once, and I swear I'll never ask again." };
+
+        void AskPeek(List<string> frags) { AskPeek(frags, 0); }
+
+        void AskPeek(List<string> frags, int beg)
         {
             peekHaggled = false; peekRateUp = false;
             ConversationLayout lay = CurrentLayout();
@@ -427,32 +499,47 @@ namespace ConversationMode
             string said = SvcFill(ContextualResponses.JoinSentence(frags, false), tone, -1, null);
             Peek.MarkAsked();
             int price;
-            string o = Peek.Decide(c, tone, out price);
+            string o = Peek.Decide(c, tone, out price, beg);
             Peek.NoteAskedPublic(c);
             TownTalk.Record(c, "PeekAsked");
             string mood = Peek.Mood();
+            // v0.88.1 beg: [Peek:Beg:<Outcome>:<Mood>] > [Peek:Beg:<Outcome>] first (web-tag variants as everywhere), then the
+            // normal lines; a beg costs a little opinion ([Sum:OpinionChange] Choice:PeekBeg, own numbers Beg, Yes).
+            string bo = null;
+            if (beg > 0)
+            {
+                Peek.NoteBeg(c);
+                bool yes = o == "Yes" || o == "Delighted" || o == "Free" || o == "Price";
+                NpcDisposition.Change(c, "PeekBeg", 1, "begged for a peek (" + o + ")",
+                    new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Beg", beg }, { "Yes", yes ? 1f : 0f } });
+                string bfb;
+                PeekBegLineFb.TryGetValue(o, out bfb);
+                bo = Peek.Line(c, null, "Peek:Beg:" + o + ":" + mood, "Peek:Beg:" + o);
+                if (string.IsNullOrEmpty(bo)) bo = bfb;
+                Debug.Log("[ConversationMode] Peek: begged (" + beg + "), outcome " + o + ".");
+            }
             switch (o)
             {
                 case "Yes":
                 case "Delighted":
                 {
                     bool d = o == "Delighted";
-                    string line = d ? Peek.Line(c, "Ha! Well, since you asked so nicely...", "Peek:Delighted:" + mood, "Peek:Delighted", "Peek:Yes:" + mood, "Peek:Yes")
-                                    : Peek.Line(c, "Oh... alright, then. Just a look.", "Peek:Yes:" + mood, "Peek:Yes");
+                    string line = bo ?? (d ? Peek.Line(c, "Ha! Well, since you asked so nicely...", "Peek:Delighted:" + mood, "Peek:Delighted", "Peek:Yes:" + mood, "Peek:Yes")
+                                    : Peek.Line(c, "Oh... alright, then. Just a look.", "Peek:Yes:" + mood, "Peek:Yes"));
                     NpcDisposition.Change(c, "PeekShown", 1, "showed the player (peek)");
                     PeekSpeak(said, SvcFill(line, tone, -1, null), () => StartPeek(c, "Asked", d, 0, 0));
                     break;
                 }
                 case "Free":
                 {
-                    string line = Peek.Line(c, "Normally that costs. The first one's free.", "Peek:Free:" + mood, "Peek:Free");
+                    string line = bo ?? Peek.Line(c, "Normally that costs. The first one's free.", "Peek:Free:" + mood, "Peek:Free");
                     NpcDisposition.Change(c, "PeekShown", 1, "showed the player, first time free (peek)");
                     PeekSpeak(said, SvcFill(line, tone, -1, null), () => StartPeek(c, "Free", false, 0, 0));
                     break;
                 }
                 case "Price":
                 {
-                    string line = Peek.Line(c, "It'll cost you. %gold.", Web.Is("PeekPoor", c) ? "Peek:Price:Poor" : null, "Peek:Price:" + mood, "Peek:Price");
+                    string line = bo ?? Peek.Line(c, "It'll cost you. %gold.", Web.Is("PeekPoor", c) ? "Peek:Price:Poor" : null, "Peek:Price:" + mood, "Peek:Price");
                     PeekSpeak(said, SvcFill(line, tone, price, null), () => OpenPeekPay(c, price));
                     break;
                 }
@@ -465,7 +552,7 @@ namespace ConversationMode
                     try { acted = rule != null ? rule.PeekBust(c, "PeekBusted") : null; }
                     catch (Exception e) { Debug.LogWarning("[ConversationMode] Peek bust: " + e.Message); }
                     Peek.NoteEnd(c, 1);
-                    string line = Peek.Line(c, "How dare you ask me that!", "Peek:Busted:" + mood, "Peek:Busted");
+                    string line = bo ?? Peek.Line(c, "How dare you ask me that!", "Peek:Busted:" + mood, "Peek:Busted");
                     if (!string.IsNullOrEmpty(acted) && acted != "...") line = line + " " + acted;
                     else if (acted == "...") line = "...";   // the silent treatment
                     PeekSpeak(said, SvcFill(line, tone, -1, null), null);
@@ -473,8 +560,8 @@ namespace ConversationMode
                 }
                 default:
                 {
-                    string line = Peek.Line(c, "Ha! No. Nice try, though.", "Peek:SoftNo:" + mood, "Peek:SoftNo");
-                    NpcDisposition.Change(c, "PeekSoftNo", 1, "turned down a peek request");
+                    string line = bo ?? Peek.Line(c, "Ha! No. Nice try, though.", "Peek:SoftNo:" + mood, "Peek:SoftNo");
+                    if (beg == 0) NpcDisposition.Change(c, "PeekSoftNo", 1, "turned down a peek request");
                     Peek.NoteRefused(c);
                     Peek.NoteEnd(c, 1);
                     PeekSpeak(said, SvcFill(line, tone, -1, null), null);
@@ -482,6 +569,17 @@ namespace ConversationMode
                 }
             }
         }
+
+        // v0.88.1 built-in beg answers, used only when the writer's normal outcome lines are missing too
+        static readonly Dictionary<string, string> PeekBegLineFb = new Dictionary<string, string>
+        {
+            { "Yes", "Oh, stop it. Fine. One look, and then you hush." },
+            { "Delighted", "Ha! Look at you. Alright, you've earned it." },
+            { "Free", "Gods, that face. Fine, this one's free." },
+            { "Price", "Begging is cheap. A look isn't. %gold." },
+            { "SoftNo", "Begging won't help you." },
+            { "Busted", "Have you no shame at all?" },
+        };
 
         void OpenPeekPay(SocialContext c, int price)
         {
@@ -790,7 +888,11 @@ namespace ConversationMode
             c.Npc.EyesUp = false;
             c.Tolerated = true;
             if (!Moments.Start(c, Peek.Def(this), tag)) { Peek.showCtx = null; return; }
-            if (delighted) DpMood.Mood("Hap", 0f, "peek, delighted");
+            if (delighted) Face.Request("PeekDelighted", "Hap", 0f, "peek, delighted");
+            if (tag != "Threat" && tag != "Punched")   // v0.99.27: never after a forced peek
+                TouchInviteQueue(c, "Peek:Start", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Delighted", delighted ? 1f : 0f } });
+            // v0.92.0 Lower pose: Show only by consent (skin rule); a forced peek (threat / punch) stays Normal
+            LowerPose.Peek(c, "Peek:" + tag, delighted, tag == "Threat" || tag == "Punched", tag == "Paid");
             if (!PeekPan(true)) { Moments.Stop("NoLower"); return; }
             // v0.85.3 (user 05:30): the peek starts in View mode (the other modes stay pressable); it ends back in Talk
             try { ConversationLayout lay = CurrentLayout(); if (lay != null && ConversationLayout.ModeStripOn) lay.SetMode(1); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Peek view mode: " + e.Message); }
@@ -811,10 +913,21 @@ namespace ConversationMode
                 LookBackDown();
                 return true;
             }
-            if (!lower && (c == null || !c.Lower)) return true;
+            if (!lower && (c == null || !c.Lower) && !LookTransformActive) return true;   // v0.94.0: a zoomed / panned Upper view comes home too
             ResetLook("switch");
             if (!RequestLookPan(false)) LookBackUp();
             return true;
+        }
+
+        // v0.94.0: after a peek, the view goes back to the plain Upper framing (no look zoom / pan left over), unless a bust
+        // or eyes-up pan already owns the camera.
+        internal void PeekViewHome(string why)
+        {
+            if (activeWindow == null || EyesUpBusy || BustSequenceActive) return;
+            bool lower = ConversationLayout.PortraitIsLower;
+            if (!lower && !LookTransformActive && switchT < 0f) return;
+            Debug.Log(LogTag + "Portrait look: view back to the Upper portrait (" + why + (lower ? ", was Lower" : ", look zoom " + lookZ.ToString("0.00")) + ").");
+            PeekPan(false);
         }
     }
 }

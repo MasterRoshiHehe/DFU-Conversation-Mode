@@ -45,6 +45,24 @@ namespace ConversationMode
             Debug.Log("[ConversationMode] Taste lines: " + lines.Count + " sections.");
         }
 
+        // v0.90.3 (face audit E): Web number Taste = what this NPC's archetype likes minus dislikes about the player
+        // (groups and traits), scaled by its intensity. Hidden; used by [Sum:FeelStart].
+        public static float Score(SocialContext c)
+        {
+            try
+            {
+                if (!Enabled || !Archetypes.Enabled || c == null || c.Tm == null) return 0f;
+                NpcArch a = Archetypes.For(c);
+                if (a == null) return 0f;
+                ArchParams p = Archetypes.Get(a.Primary);
+                float s = 0f;
+                foreach (string g in p.Likes) s += NpcDisposition.PlayerIn(g, c.Tm);
+                foreach (string g in p.Dislikes) s -= NpcDisposition.PlayerIn(g, c.Tm);
+                return Mathf.Clamp(s * a.Intensity, -3f, 3f);
+            }
+            catch { return 0f; }
+        }
+
         // A remark for this answer, or null. Rolled once per NPC per day (on its first answer of the day).
         public static string Remark(SocialContext c)
         {

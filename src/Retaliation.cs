@@ -78,13 +78,41 @@ namespace ConversationMode
         static readonly int[] Divines = { 21, 22, 24, 26, 27, 29, 33, 35 };
         public static int[] DivineIds { get { return Divines; } }
 
-        // v0.18.1: the slap sound (SlapLQ.wav, bundled).
+        // v0.18.1: the slap sound (bundled; Slap.wav since v0.99.3, was SlapLQ.wav).
         public static AudioClip SlapClip;
+        // v0.95.7 (user 12-22 17:41): the punch sound (PunchHit.wav, bundled from src\SFX\Punch Sound Effect - Gaming SFX.mp3,
+        // leading silence trimmed); the game's melee hits sound like blades. Used for every landed punch, either way.
+        public static AudioClip PunchClip;
+        // v1.0 Text > SoundStyle: Daggerfall-style copies (Slap_SD / PunchHit_SD); SoundStyle.Pick chooses at play time.
+        public static AudioClip SlapClipSD, PunchClipSD;
+        public static void PlayPunch(SoundClips fallback)
+        {
+            try
+            {
+                AudioClip pc = SoundStyle.Pick(PunchClip, PunchClipSD);
+                if (pc != null) DaggerfallUI.Instance.PlayOneShot(pc);
+                else DaggerfallUI.Instance.PlayOneShot(fallback);
+            }
+            catch { }
+        }
         public static void LoadSounds(DaggerfallWorkshop.Game.Utility.ModSupport.Mod mod)
         {
-            try { if (mod != null) SlapClip = mod.GetAsset<AudioClip>("SlapLQ"); } catch (Exception e) { Debug.LogWarning("[ConversationMode] SlapLQ not loaded: " + e.Message); }
+            // v0.99.3 (user 12-22 23:12: "I've added a new slap sound effect, use that one and remove the other one"): Slap.wav,
+            // from src\SFX\SLAP SOUND EFFECT.mp3 (16-bit PCM, converted on the PC); SlapLQ.wav is gone from the pack.
+            try { if (mod != null) SlapClip = mod.GetAsset<AudioClip>("Slap"); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Slap not loaded: " + e.Message); }
             Debug.Log("[ConversationMode] Slap sound " + (SlapClip != null ? "loaded." : "missing, using the game's hit sounds."));
+            try { if (mod != null) PunchClip = mod.GetAsset<AudioClip>("PunchHit"); } catch (Exception e) { Debug.LogWarning("[ConversationMode] PunchHit not loaded: " + e.Message); }
+            Debug.Log("[ConversationMode] Punch sound " + (PunchClip != null ? "loaded." : "missing, using the game's hit sounds."));
+            SlapClipSD = SoundStyle.LoadSD(mod, "Slap");
+            PunchClipSD = SoundStyle.LoadSD(mod, "PunchHit");
+            Debug.Log("[ConversationMode] SD sounds: slap " + (SlapClipSD != null ? "yes" : "no") + ", punch " + (PunchClipSD != null ? "yes" : "no") + ".");
+            // v0.99.11 (user 12-23 02:18: "wobbly sound ... used when squeeze is activated"): SqueezeWobble.wav from
+            // src\SFX\Wobbly Sound.mp3 (leading silence trimmed), plus its SD copy. Played by Touch when a squeeze starts.
+            try { if (mod != null) SqueezeClip = mod.GetAsset<AudioClip>("SqueezeWobble"); } catch (Exception e) { Debug.LogWarning("[ConversationMode] SqueezeWobble not loaded: " + e.Message); }
+            SqueezeClipSD = SoundStyle.LoadSD(mod, "SqueezeWobble");
+            Debug.Log("[ConversationMode] Squeeze sound " + (SqueezeClip != null ? "loaded" : "missing") + (SqueezeClipSD != null ? " (SD yes)." : " (SD no)."));
         }
+        public static AudioClip SqueezeClip, SqueezeClipSD;
 
         // ---------------- Table ----------------
         static Dictionary<string, RetProfile> table;
@@ -233,6 +261,76 @@ namespace ConversationMode
             catch { return false; }
         }
 
+        // v0.99.4 QUEST NPCs ARE ALWAYS PROTECTED (user 12-22 23:46: "quest npcs are always protected. ALWAYS from any aspect of
+        // this mod, we don't want to break quests at all"; 23:50 scope = anyone in an ACTIVE quest). True for the NPC of this
+        // context when it is: the questor of an unfinished quest, a quest-placed Person of an unfinished quest (targets,
+        // contacts: QuestResourceBehaviour on the NPC), or a lore individual used by an unfinished quest. Such an NPC still
+        // talks, reacts with words and faces and keeps an opinion, but never walks out, throws the player out, calls guards,
+        // flees, hits back or retaliates, refuses the talk because of this mod, or costs faction/legal reputation.
+        // Every consequence path checks it (audit research/quest-npc-protection-audit.md). Cached per NPC per frame.
+        public static int QuestNpcTestForce = -1;   // self-check / Auto Test hook: 1 = treat every NPC as a quest NPC, 0 = none, -1 = real check
+        public static bool IsQuestNpc(SocialContext c)
+        {
+            if (QuestNpcTestForce >= 0) return QuestNpcTestForce == 1;
+            try
+            {
+                StaticNPC s = c != null && c.Tm != null && c.Tm.CurrentNPCType == TalkManager.NPCType.Static ? c.Tm.StaticNPC : null;
+                if (s == null && c != null && c.Tm == null && TalkManager.Instance != null && TalkManager.Instance.CurrentNPCType == TalkManager.NPCType.Static)
+                    s = TalkManager.Instance.StaticNPC;
+                return IsQuestNpcObject(s);
+            }
+            catch { return false; }
+        }
+        static int questFrame = -1, questId;
+        static bool questAns;
+        public static bool IsQuestNpcObject(StaticNPC s)
+        {
+            if (QuestNpcTestForce >= 0) return QuestNpcTestForce == 1;
+            if (s == null) return false;
+            int id = s.GetInstanceID();
+            if (questFrame == Time.frameCount && questId == id) return questAns;
+            bool ans = false;
+            try
+            {
+                var qm = DaggerfallWorkshop.Game.Questing.QuestMachine.Instance;
+                if (qm != null)
+                {
+                    var qrb = s.GetComponent<DaggerfallWorkshop.Game.Questing.QuestResourceBehaviour>();
+                    if (qrb != null && qrb.TargetResource is DaggerfallWorkshop.Game.Questing.Person)
+                    {
+                        var q = qm.GetQuest(qrb.QuestUID);
+                        if (q != null && !q.QuestComplete && !q.QuestTombstoned) ans = true;
+                    }
+                    if (!ans)
+                        foreach (ulong uid in qm.GetAllActiveQuests())
+                        {
+                            var q = qm.GetQuest(uid);
+                            if (q == null || q.QuestComplete || q.QuestTombstoned) continue;
+                            var people = q.GetAllResources(typeof(DaggerfallWorkshop.Game.Questing.Person));
+                            if (people == null) continue;
+                            foreach (var res in people)
+                            {
+                                var p = res as DaggerfallWorkshop.Game.Questing.Person;
+                                if (p == null) continue;
+                                if (p.IsQuestor && qm.IsNPCDataEqual(p.QuestorData, s.Data)) { ans = true; break; }
+                                if (p.IsIndividualNPC && p.FactionData.id != 0 && p.FactionData.id == s.Data.factionID) { ans = true; break; }
+                            }
+                            if (ans) break;
+                        }
+                }
+            }
+            catch (Exception e) { Debug.Log("[ConversationMode] Quest NPC check failed: " + e.Message); ans = false; }
+            if (ans && !(questFrame == Time.frameCount - 1 && questId == id && questAns) && questLogged != id)
+            {
+                questLogged = id;
+                Debug.Log("[ConversationMode] Quest NPC: " + s.name + " is part of an active quest, so it is protected from this mod's consequences.");
+            }
+            questFrame = Time.frameCount; questId = id; questAns = ans;
+            return ans;
+        }
+        static int questLogged = 0;
+        internal static void QuestBlocked(string what) { Debug.Log("[ConversationMode] Quest NPC protected: " + what + " skipped."); }
+
         static float SeedTemper(SocialContext c)
         {
             // Stable per NPC: some are hot-headed, some are easy-going (-0.12 .. +0.12).
@@ -241,8 +339,12 @@ namespace ConversationMode
             return ((h % 1000) / 1000f - 0.5f) * 0.24f;
         }
 
+        // v0.92.4: cached for the frame (the global Web number WITNESSES reads it too)
+        static int witFrame = -1, witCount;
         internal static int Witnesses()   // v0.84.0: internal (peek request odds)
         {
+            if (witFrame == Time.frameCount) return witCount;
+            witFrame = Time.frameCount;
             int n = 0;
             try
             {
@@ -254,6 +356,41 @@ namespace ConversationMode
                     if (m.isActiveAndEnabled && (m.transform.position - pos).sqrMagnitude < 64f) n++;
             }
             catch { }
+            witCount = n;
+            return n;
+        }
+
+        // v0.86.9: guards within earshot (about 12 m): street guards, the city watch, and knightly-guard faction NPCs inside.
+        // Cached for the frame (rows may read it several times).
+        static int guardsFrame = -1, guardsCount;
+        internal static int GuardsNear()
+        {
+            if (guardsFrame == Time.frameCount) return guardsCount;
+            guardsFrame = Time.frameCount;
+            int n = 0;
+            try
+            {
+                Vector3 pos = GameManager.Instance.PlayerObject.transform.position;
+                const float R2 = 144f;
+                foreach (MobilePersonNPC m in UnityEngine.Object.FindObjectsOfType<MobilePersonNPC>())
+                    if (m.isActiveAndEnabled && m.IsGuard && (m.transform.position - pos).sqrMagnitude < R2) n++;
+                foreach (DaggerfallEnemy de in UnityEngine.Object.FindObjectsOfType<DaggerfallEnemy>())
+                {
+                    if (de == null || !de.isActiveAndEnabled || (de.transform.position - pos).sqrMagnitude >= R2) continue;
+                    DaggerfallEntityBehaviour eb = de.GetComponent<DaggerfallEntityBehaviour>();
+                    EnemyEntity ee = eb != null ? eb.Entity as EnemyEntity : null;
+                    if (ee != null && ee.MobileEnemy.ID == (int)MobileTypes.Knight_CityWatch) n++;
+                }
+                StaticNPC talking = TalkManager.Instance.StaticNPC;
+                foreach (StaticNPC s in SceneCache.Statics())
+                {
+                    if (s == null || s == talking || !s.isActiveAndEnabled || (s.transform.position - pos).sqrMagnitude >= R2) continue;
+                    FactionFile.FactionData fd;
+                    if (GameManager.Instance.PlayerEntity.FactionData.GetFactionData(s.Data.factionID, out fd) && fd.type == (int)FactionFile.FactionTypes.KnightlyGuard) n++;
+                }
+            }
+            catch { }
+            guardsCount = n;
             return n;
         }
 
@@ -487,6 +624,7 @@ namespace ConversationMode
         // ---------------- Actions. Each returns the line section to say, or null when it could not happen now. ----------------
         public static string Do(SocialContext c, Read r, string action)
         {
+            if (IsQuestNpc(c)) { QuestBlocked("retaliation " + action); return null; }   // v0.99.4
             string done = DoAct(c, r, action);
             if (done != null) TownTalk.Record(c, "Retaliation" + done);   // v0.53.0: e.g. RetaliationFine, RetaliationSpell
             return done;
@@ -689,7 +827,8 @@ namespace ConversationMode
                 p.DecreaseFatigue(h.Fatigue, true);
             try
             {
-                if (!h.Punch && SlapClip != null) DaggerfallUI.Instance.PlayOneShot(SlapClip);
+                if (!h.Punch && SlapClip != null) DaggerfallUI.Instance.PlayOneShot(SoundStyle.Pick(SlapClip, SlapClipSD));
+                else if (h.Punch) PlayPunch((SoundClips)((int)SoundClips.Hit1 + UnityEngine.Random.Range(0, 5)));   // v0.95.7
                 else DaggerfallUI.Instance.PlayOneShot((SoundClips)((int)SoundClips.Hit1 + UnityEngine.Random.Range(0, 5)));
             }
             catch { }
@@ -795,36 +934,124 @@ namespace ConversationMode
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Consequences: spell " + key + " failed: " + e.Message); return false; }
         }
 
+        // v0.86.7 (user 2026-12-21: spells landed the instant the line started, too rushed): the act is decided now (so the
+        // line and the fallbacks stay as they were) but the spell itself lands after Web [Sum:SpellCastDelay] seconds, with a
+        // casting tremble on the portrait ([Sum:SpellCastShake*]). A cast still pending when the talk closes lands on time
+        // anyway (TickCasts runs every frame); a save load drops it.
+        static Action pendingCast;
+        static float pendingCastAt = -1f;
+        static string pendingCastWhat;
+        internal static bool CastPending { get { return pendingCast != null; } }
+
+        static void QueueCast(SocialContext c, string kind, string what, Action fire)
+        {
+            if (pendingCast != null) FireCast();   // one at a time: an older one lands now
+            var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+            float delay = 1.2f;
+            try { delay = Web.Sum("SpellCastDelay", c, 1.2f, Web.NoBuiltIn, v, null, -1, kind); } catch { }
+            delay = Mathf.Clamp(delay, 0f, 5f);
+            float shakeTime = 0.6f, shakeWidth = 0.02f;
+            try
+            {
+                shakeTime = Mathf.Clamp(Web.Sum("SpellCastShakeTime", c, 0.6f, Web.NoBuiltIn, v, null, -1, kind), 0f, 2f);
+                shakeWidth = Mathf.Clamp(Web.Sum("SpellCastShakeWidth", c, 0.02f, Web.NoBuiltIn, v, null, -1, kind), 0f, 0.06f);
+            }
+            catch { }
+            float st = shakeTime, sw = shakeWidth;
+            pendingCastWhat = what;
+            pendingCast = () => { try { InWorldPortrait.CastShake(st, sw); } catch { } fire(); };
+            pendingCastAt = Time.unscaledTime + delay;
+            Debug.Log("[ConversationMode] Consequences: " + what + " is being cast, lands in " + delay.ToString("0.0") + " s.");
+            if (delay <= 0f) FireCast();
+        }
+
+        static void FireCast()
+        {
+            Action a = pendingCast;
+            pendingCast = null; pendingCastAt = -1f;
+            if (a == null) return;
+            try { a(); }
+            catch (Exception e) { Debug.LogWarning("[ConversationMode] Consequences: " + pendingCastWhat + " failed: " + e.Message); }
+        }
+
+        // From LateUpdate every frame (cheap when nothing is pending).
+        public static void TickCasts()
+        {
+            if (pendingCast == null || Time.unscaledTime < pendingCastAt) return;
+            FireCast();
+        }
+        public static void DropCasts() { pendingCast = null; pendingCastAt = -1f; }
+
+        // Self-test: the cast delay and tremble read from Web, in range, for every kind; a queued cast waits, then lands once.
+        public static string CastTestRun(SocialContext c)
+        {
+            foreach (string k in new[] { "Spell", "Curse", "Drain" })
+            {
+                float d = Web.Sum("SpellCastDelay", c, 1.2f, Web.NoBuiltIn, null, null, -1, k);
+                if (d < 0.3f || d > 5f) return k + ": cast delay " + d + " outside 0.3..5 s";
+                float t = Web.Sum("SpellCastShakeTime", c, 0.6f, Web.NoBuiltIn, null, null, -1, k);
+                float w = Web.Sum("SpellCastShakeWidth", c, 0.02f, Web.NoBuiltIn, null, null, -1, k);
+                if (t <= 0f || w <= 0f) return k + ": no cast tremble";
+            }
+            if (pendingCast != null) return "ok";   // a real cast is pending; don't disturb it
+            int fired = 0;
+            pendingCast = () => fired++; pendingCastAt = Time.unscaledTime + 60f;
+            TickCasts();
+            if (fired != 0) { DropCasts(); return "cast landed before its delay"; }
+            pendingCastAt = Time.unscaledTime - 1f;
+            TickCasts(); TickCasts();
+            DropCasts();
+            if (fired != 1) return "cast landed " + fired + " times";
+            return "ok";
+        }
+
+        static bool CanCast(string key)
+        {
+            if (CMTest.Block("Spell", key)) return true;
+            try { return GameManager.Instance.PlayerEffectManager != null && GameManager.Instance.EntityEffectBroker.GetEffectTemplate(key) != null; }
+            catch { return false; }
+        }
+
         // Curse = mild (temples): short and weak. Spell = a real if small spell.
         static string Spell(SocialContext c, Read r, bool mild)
         {
             PlayerEntity p = GameManager.Instance.PlayerEntity;
             if (r.P.Spells.Count == 0) return null;
             string key = r.P.Spells[SocialActs.RollRange(c, "spell", 0, r.P.Spells.Count)];
+            string lk = key.ToLowerInvariant();
             bool ok;
-            switch (key.ToLowerInvariant())
+            Func<bool> fire;
+            switch (lk)
             {
                 case "shock": case "burn": case "frost":
-                    if (!PlayerHurtable(p, HurtFloor(c))) return null;
-                    Damage(p, Mathf.Max(1, Mathf.RoundToInt(p.MaxHealth * (0.05f + 0.05f * SocialActs.Roll(c, "spelldmg")))), false);
-                    string lk = key.ToLowerInvariant();
-                    try { DaggerfallUI.Instance.PlayOneShot(lk == "burn" ? SoundClips.SpellImpactFire : lk == "frost" ? SoundClips.SpellImpactCold : SoundClips.SpellImpactShock); } catch { }
-                    c.Main.HitFeedback(false);
-                    ok = true;
+                    ok = PlayerHurtable(p, HurtFloor(c));
+                    int dmg = ok ? Mathf.Max(1, Mathf.RoundToInt(p.MaxHealth * (0.05f + 0.05f * SocialActs.Roll(c, "spelldmg")))) : 0;
+                    fire = () =>
+                    {
+                        Damage(GameManager.Instance.PlayerEntity, dmg, false);
+                        try { DaggerfallUI.Instance.PlayOneShot(lk == "burn" ? SoundClips.SpellImpactFire : lk == "frost" ? SoundClips.SpellImpactCold : SoundClips.SpellImpactShock); } catch { }
+                        try { if (Social.Current != null) c.Main.HitFeedback(false); } catch { }
+                        return true;
+                    };
                     break;
-                case "paralyze": ok = Cast("Paralyze", mild ? 1 : 2, 1, 1); break;
-                case "silence": ok = Cast("Silence", mild ? 5 : 15, 1, 1); break;
-                case "damage-fatigue": ok = Cast("Damage-Fatigue", 1, mild ? 5 : 10, mild ? 10 : 25); break;
+                case "paralyze": ok = CanCast("Paralyze"); fire = () => Cast("Paralyze", mild ? 1 : 2, 1, 1); break;
+                case "silence": ok = CanCast("Silence"); fire = () => Cast("Silence", mild ? 5 : 15, 1, 1); break;
+                case "damage-fatigue": ok = CanCast("Damage-Fatigue"); fire = () => Cast("Damage-Fatigue", 1, mild ? 5 : 10, mild ? 10 : 25); break;
                 default:
-                    ok = key.StartsWith("Drain-", StringComparison.OrdinalIgnoreCase)
-                        ? Cast(key, 1, 1, mild ? 1 : 3)
-                        : Cast(key, mild ? 3 : 8, 1, mild ? 2 : 5);
+                    ok = CanCast(key);
+                    if (key.StartsWith("Drain-", StringComparison.OrdinalIgnoreCase)) fire = () => Cast(key, 1, 1, mild ? 1 : 3);
+                    else fire = () => Cast(key, mild ? 3 : 8, 1, mild ? 2 : 5);
                     break;
             }
             Debug.Log("[ConversationMode] Consequences: " + (mild ? "curse " : "spell ") + key + (ok ? "" : " (not available)") + ".");
             if (!ok) return null;
-            ConversationLayout.Meta(SpellMeta(key, mild), ConversationLayout.MetaBad);   // v0.42.1
-            try { DaggerfallUI.Instance.PlayOneShot(SoundClips.CastSpell1); } catch { }
+            string meta = SpellMeta(key, mild);
+            QueueCast(c, mild ? "Curse" : "Spell", (mild ? "curse " : "spell ") + key, () =>
+            {
+                if (!fire()) { Debug.Log("[ConversationMode] Consequences: " + key + " could not land."); return; }
+                ConversationLayout.Meta(meta, ConversationLayout.MetaBad);   // v0.42.1
+                try { DaggerfallUI.Instance.PlayOneShot(SoundClips.CastSpell1); } catch { }
+            });
             return mild ? "Curse" : "Spell";
         }
 
@@ -842,10 +1069,14 @@ namespace ConversationMode
         static string Drain(SocialContext c, Read r)
         {
             string stat = DrainStats[SocialActs.RollRange(c, "drain", 0, DrainStats.Length)];
-            bool ok = Cast("Drain-" + stat, 1, 1, 3);
+            bool ok = CanCast("Drain-" + stat);
             Debug.Log("[ConversationMode] Consequences: drain " + stat + (ok ? "" : " (not available)") + ".");
-            if (ok) ConversationLayout.Meta("Drained of " + stat, ConversationLayout.MetaBad);   // v0.42.1
-            return ok ? "Drain" : null;
+            if (!ok) return null;
+            QueueCast(c, "Drain", "drain " + stat, () =>   // v0.86.7: lands after the cast delay
+            {
+                if (Cast("Drain-" + stat, 1, 1, 3)) ConversationLayout.Meta("Drained of " + stat, ConversationLayout.MetaBad);   // v0.42.1
+            });
+            return "Drain";
         }
 
         // v0.46.0: Web.txt [Sum:ThroatDodge].

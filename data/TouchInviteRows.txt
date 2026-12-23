@@ -1,0 +1,4029 @@
+# Touch invite player rows (CM 0.99.27+), Player Writer 2: one whole spoken line per row; %gold = the price or offering.
+# [Row:TouchInvite:<Row>:<Kind>:<Tone>] > [Row:TouchInvite:<Row>:<Tone>]. Keys: mods/ConversationMode/keys/touch-invite-keys-0.99.27.md.
+# Offering rows never say price or pay. Adults only (code guard). Khajiit: auto-converted.
+
+[Row:TouchInvite:Accept:Polite]
+I would like that very much.
+It would be my pleasure, truly.
+How could I refuse such a generous invitation?
+
+[Row:TouchInvite:Accept:Normal]
+I'd like that.
+You don't have to ask me twice.
+Well, since you're offering, I'd love to.
+
+[Row:TouchInvite:Accept:Blunt]
+Don't mind if I do.
+Finally. Come here.
+I've been wanting to get my hands on you.
+
+[Row:TouchInvite:Pay:Polite]
+Very well, %gold it is.
+A fair sum for such company. Here is %gold.
+Agreed. Please take %gold.
+
+[Row:TouchInvite:Pay:Normal]
+Deal. Here's %gold.
+Worth every coin. Here's %gold.
+%gold it is. Let's not waste it.
+
+[Row:TouchInvite:Pay:Blunt]
+Here's %gold.
+%gold. Now let me at you.
+Here's %gold. Worth every coin.
+
+[Row:TouchInvite:Offer:Polite]
+Gladly. Please accept %gold for the House.
+May Dibella accept this offering of %gold.
+It is an honour to give %gold to the House of Dibella.
+
+[Row:TouchInvite:Offer:Normal]
+Here's %gold for the House.
+%gold for Dibella, with my thanks.
+Here's %gold for the goddess, gladly.
+
+[Row:TouchInvite:Offer:Blunt]
+%gold for the House. Here.
+Here's %gold for Dibella. Generous enough?
+%gold for the House, and my thanks to the goddess.
+
+[Row:TouchInvite:Haggle:Polite]
+Surely that is a little steep?
+A lovely offer, but perhaps a kinder sum?
+I would gladly pay, if the sum were a touch lower.
+
+[Row:TouchInvite:Haggle:Normal]
+Bit steep, isn't it?
+Come on, knock a little off for me.
+That much? How about a better price?
+
+[Row:TouchInvite:Haggle:Blunt]
+Too much.
+That's robbery. Lower it.
+For that much I'd want more than a touch.
+
+[Row:TouchInvite:Tease:Free:Polite]
+Only if you ask me nicely.
+And here I thought I would have to ask you.
+So forward. I think I like you.
+
+[Row:TouchInvite:Tease:Free:Normal]
+Maybe, if you ask nicely.
+Someone's eager today.
+You want this more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Blunt]
+Ask me properly.
+Beg a little first.
+Eager, aren't you?
+
+[Row:TouchInvite:Tease:Offering:Polite]
+Does Dibella always send such tempting messengers?
+I think the goddess is testing my resolve.
+Ask me again, sweetly, and perhaps I shall.
+
+[Row:TouchInvite:Tease:Offering:Normal]
+Dibella chose her servants well.
+Tempting. Tell me more about this goddess of yours.
+Maybe, if you ask nicely.
+
+[Row:TouchInvite:Tease:Offering:Blunt]
+Ask me properly, then.
+Dibella will have to try harder than that.
+Tell the goddess I'm thinking about it.
+
+[Row:TouchInvite:Decline:Free:Polite]
+Thank you, but no.
+A tempting offer, but I must decline.
+Another time, perhaps. You are kind to offer.
+
+[Row:TouchInvite:Decline:Free:Normal]
+Maybe another time.
+Not right now, but thanks.
+Tempting, but no.
+
+[Row:TouchInvite:Decline:Free:Blunt]
+No thanks.
+Not now.
+Pass.
+
+[Row:TouchInvite:Decline:Price:Polite]
+Thank you, but no.
+Not today, I think.
+A fine offer, but my purse says otherwise.
+
+[Row:TouchInvite:Decline:Price:Normal]
+Maybe another time.
+Not for that much.
+I'll pass, thanks.
+
+[Row:TouchInvite:Decline:Price:Blunt]
+No thanks.
+Not worth it.
+Not interested.
+
+[Row:TouchInvite:Decline:Offering:Polite]
+Thank you, but not today. Dibella's blessings on you.
+I must decline, with all respect to the House.
+Perhaps another day, when I am more worthy of the House.
+
+[Row:TouchInvite:Decline:Offering:Normal]
+Maybe another time.
+Not today, but give my regards to the goddess.
+I'll pass this time. Blessings to the House.
+
+[Row:TouchInvite:Decline:Offering:Blunt]
+No thanks.
+Not today.
+Dibella can wait.
+
+[Row:TouchInvite:Bribe:Free:Polite]
+Perhaps %gold would ease the offence, and buy me a touch?
+Let %gold make amends, and let me touch instead of looking.
+Would %gold persuade you to let me do more than look?
+
+[Row:TouchInvite:Bribe:Free:Normal]
+How about %gold, and we call it even with a touch?
+I'll give you %gold to let me touch instead.
+%gold says looking isn't enough. Let me touch.
+
+[Row:TouchInvite:Bribe:Free:Blunt]
+%gold says you let me touch instead.
+Here's %gold. Forget the staring and let me touch.
+Looking's not enough. %gold for a touch.
+
+[Row:TouchInvite:Bribe:Price:Polite]
+Then let me pay your price, %gold, for a touch instead.
+Rather than words, allow me to pay %gold for a touch.
+Call it business, then. %gold for a touch.
+
+[Row:TouchInvite:Bribe:Price:Normal]
+How about I pay %gold for a touch instead?
+Fine, you caught me. %gold for a touch?
+Looking's free, I know. Here's %gold for a touch.
+
+[Row:TouchInvite:Bribe:Price:Blunt]
+%gold for a touch. Call it even.
+Quit glaring. %gold, and I touch.
+You're selling, I'm buying. %gold for a touch.
+
+[Row:TouchInvite:Bribe:Offering:Polite]
+Allow me to make an offering of %gold to the House, for a touch.
+Let me honour Dibella with %gold, and you with a touch.
+Surely the goddess smiles on admiring eyes. %gold for the House, and a touch?
+
+[Row:TouchInvite:Bribe:Offering:Normal]
+How about %gold for the House, and a touch?
+Dibella loves an admirer. %gold for the House, and let me touch.
+%gold to the House should make up for the staring, and earn me a touch.
+
+[Row:TouchInvite:Bribe:Offering:Blunt]
+%gold for the House. And a touch.
+%gold for Dibella. Now let me touch.
+Put %gold in the House's coffers and let me touch.
+
+# ---- Role variants (after the tone): Role:Courtesan / Role:Entertainer ----
+
+[Row:TouchInvite:Accept:Polite:Role:Courtesan]
+An invitation from a courtesan of your grace? I would be honoured.
+I never thought a courtesan would offer so freely. Gladly.
+From so fine a courtesan, how could I refuse?
+
+[Row:TouchInvite:Accept:Normal:Role:Courtesan]
+A free touch from a courtesan? I'd like that.
+You don't have to ask me twice, not when it's a courtesan like you.
+The finest courtesan in town, offering? Gladly.
+
+[Row:TouchInvite:Accept:Blunt:Role:Courtesan]
+A courtesan giving it away? Don't mind if I do.
+Free, from a courtesan? I'm not saying no.
+Finest courtesan in town, and it's free? Come here.
+
+[Row:TouchInvite:Pay:Polite:Role:Courtesan]
+For a courtesan of your grace, %gold is a bargain.
+Very well, %gold. A courtesan as fine as you is worth it.
+Here is %gold, with my compliments to so fine a courtesan.
+
+[Row:TouchInvite:Pay:Normal:Role:Courtesan]
+Here's %gold. Best courtesan in town, after all.
+Deal. %gold for the finest courtesan I've met.
+%gold, well spent on a courtesan like you.
+
+[Row:TouchInvite:Pay:Blunt:Role:Courtesan]
+Here's %gold. Best money I'll spend all week.
+%gold for a courtesan that fine? Done.
+Take the %gold. I know what a good courtesan's worth.
+
+[Row:TouchInvite:Haggle:Polite:Role:Courtesan]
+A lovely offer, but surely a courtesan can spare a kinder sum?
+Even for a courtesan of your grace, that seems steep.
+Perhaps a courtesan might favour an admirer with a better sum?
+
+[Row:TouchInvite:Haggle:Normal:Role:Courtesan]
+Bit steep, even for a courtesan.
+Come on, every courtesan haggles a little.
+That's a noble's rate. How about mine?
+
+[Row:TouchInvite:Haggle:Blunt:Role:Courtesan]
+Too much, courtesan or not.
+That's robbery, even for a courtesan.
+Lower it. You're good, but not that good.
+
+[Row:TouchInvite:Tease:Free:Polite:Role:Courtesan]
+A courtesan offering for free? Now I wonder what the catch is.
+Such generosity from a courtesan. Ask me nicely, and perhaps.
+Do all courtesans tease so sweetly?
+
+[Row:TouchInvite:Tease:Free:Normal:Role:Courtesan]
+Free, from a courtesan? You must really like me.
+A courtesan giving it away? Ask nicely.
+You're spoiling me, courtesan.
+
+[Row:TouchInvite:Tease:Free:Blunt:Role:Courtesan]
+A courtesan, giving it away? Beg a little.
+Free? Business must be slow.
+Ask properly, courtesan.
+
+[Row:TouchInvite:Decline:Free:Polite:Role:Courtesan]
+A kind offer from a courtesan, but not today.
+Thank you, but I will not take a courtesan's gift for nothing.
+Another time, perhaps. It is a rare courtesan who offers so freely.
+
+[Row:TouchInvite:Decline:Free:Normal:Role:Courtesan]
+Tempting, coming from a courtesan, but no.
+Keep it for your regulars. Maybe another time.
+Maybe another time, courtesan. Thanks, though.
+
+[Row:TouchInvite:Decline:Free:Blunt:Role:Courtesan]
+Save it for the paying customers.
+Not now, courtesan.
+No thanks, courtesan.
+
+[Row:TouchInvite:Decline:Price:Polite:Role:Courtesan]
+A courtesan of your quality deserves a richer patron than I.
+Not today. My purse cannot keep up with so fine a courtesan.
+Thank you, but I must pass, however tempting a courtesan you are.
+
+[Row:TouchInvite:Decline:Price:Normal:Role:Courtesan]
+Too rich for me, courtesan.
+Not today. Courtesan prices are beyond me.
+Not today. Maybe when my purse is heavier.
+
+[Row:TouchInvite:Decline:Price:Blunt:Role:Courtesan]
+Not paying courtesan prices.
+No thanks. Find a richer mark.
+Too steep, courtesan. Not interested.
+
+[Row:TouchInvite:Accept:Polite:Role:Entertainer]
+From a performer of your beauty? I would like that very much.
+What an encore. Gladly.
+I have watched many performers. None ever offered this. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Role:Entertainer]
+Best show in town, and now this? I'd love to.
+A performer offering a touch? You don't have to ask me twice.
+A front-row seat and a touch? Gladly.
+
+[Row:TouchInvite:Accept:Blunt:Role:Entertainer]
+Best show in town, and I get a feel? Yes.
+Don't mind if I do, star.
+Finally, a show I get to touch.
+
+[Row:TouchInvite:Pay:Polite:Role:Entertainer]
+Very well, %gold for a private performance.
+Here is %gold. A fine performer deserves fair coin.
+%gold, gladly. Consider it applause.
+
+[Row:TouchInvite:Pay:Normal:Role:Entertainer]
+Here's %gold. Call it a tip.
+Deal. %gold for the best show in town.
+%gold, and worth every coin.
+
+[Row:TouchInvite:Pay:Blunt:Role:Entertainer]
+Here's %gold. Better than any show.
+%gold. Private show, then.
+Take the %gold. Best ticket I've ever bought.
+
+[Row:TouchInvite:Haggle:Polite:Role:Entertainer]
+Surely a performer could offer an admirer a gentler sum?
+That is quite the ticket price for one admirer.
+A lovely offer, but perhaps a kinder sum for a devoted admirer?
+
+[Row:TouchInvite:Haggle:Normal:Role:Entertainer]
+Bit steep for one show, isn't it?
+Come on, give your biggest admirer a discount.
+That much? A whole crowd pays less than that.
+
+[Row:TouchInvite:Haggle:Blunt:Role:Entertainer]
+Too much for one show.
+Lower it. I've seen cheaper shows.
+For that much I want an encore.
+
+[Row:TouchInvite:Tease:Free:Polite:Role:Entertainer]
+A performer, offering for free? You must enjoy an audience.
+Do you give every admirer such an encore?
+Ask me again, sweetly, and I may take my seat.
+
+[Row:TouchInvite:Tease:Free:Normal:Role:Entertainer]
+Free? You really like your audience, don't you?
+Always performing, aren't you?
+Maybe, if you ask nicely. Like you mean it.
+
+[Row:TouchInvite:Tease:Free:Blunt:Role:Entertainer]
+Always putting on a show.
+Beg a little, star.
+Ask properly, and maybe.
+
+[Row:TouchInvite:Decline:Free:Polite:Role:Entertainer]
+A generous encore, but I must decline.
+Thank you, but I will settle for watching.
+Another time, perhaps. The show was enough.
+
+[Row:TouchInvite:Decline:Free:Normal:Role:Entertainer]
+I'll just watch, thanks.
+Maybe another time, star.
+Tempting, but the show's enough.
+
+[Row:TouchInvite:Decline:Free:Blunt:Role:Entertainer]
+I'll stick to watching.
+Not now, star.
+No thanks, star.
+
+[Row:TouchInvite:Decline:Price:Polite:Role:Entertainer]
+A fine offer, but my purse only stretches to watching.
+Not today. I will be content in the audience.
+Thank you, but that is beyond my means.
+
+[Row:TouchInvite:Decline:Price:Normal:Role:Entertainer]
+I'll stick to the free show, thanks.
+Too rich for me, star.
+Maybe another time. The show's enough.
+
+[Row:TouchInvite:Decline:Price:Blunt:Role:Entertainer]
+Not paying for that.
+I'll watch for free.
+No thanks, star.
+
+# ---- Part keys (CM 0.99.29+): [Row:TouchInvite:<Row>(:<Kind>):<Part>:<Tone>] with Size and Role variants after the tone. Any = the part-less keys above. ----
+
+[Row:TouchInvite:Accept:Breasts:Polite]
+I would like that very much. Your bosom deserves gentle hands.
+How could I refuse your bosom?
+It would be an honour to touch your bosom.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Size:Breasts:Small]
+I would like that very much. So dainty a bosom deserves gentle hands.
+How could I refuse so dainty a bosom?
+It would be an honour to touch so dainty a bosom.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Size:Breasts:Medium]
+I would like that very much. So lovely a bosom deserves gentle hands.
+How could I refuse so lovely a bosom?
+It would be an honour to touch so lovely a bosom.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Size:Breasts:Large]
+I would like that very much. So generous a bosom deserves gentle hands.
+How could I refuse so generous a bosom?
+It would be an honour to touch so generous a bosom.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Size:Breasts:Huge]
+I would like that very much. So magnificent a bosom deserves gentle hands.
+How could I refuse so magnificent a bosom?
+It would be an honour to touch so magnificent a bosom.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Role:Courtesan]
+An invitation from a courtesan of your grace? I would be honoured.
+I never thought a courtesan would offer so freely. Gladly.
+From so fine a courtesan, how could I refuse?
+
+[Row:TouchInvite:Accept:Breasts:Polite:Role:Entertainer]
+From a performer of your beauty? I would like that very much.
+What an encore. Gladly.
+I have watched many performers. None ever offered this. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Normal]
+That sounds wonderful. I've been eyeing that bosom all along.
+You don't have to ask twice, not with that bosom.
+Gladly. That bosom is hard to say no to.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Size:Breasts:Small]
+That sounds wonderful. I've been eyeing a sweet little bosom like yours all along.
+You don't have to ask twice, not with a sweet little bosom like yours.
+Gladly. A sweet little bosom like yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Size:Breasts:Medium]
+That sounds wonderful. I've been eyeing a bosom like yours all along.
+You don't have to ask twice, not with a bosom like yours.
+Gladly. A bosom like yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Size:Breasts:Large]
+That sounds wonderful. I've been eyeing a bosom as full as yours all along.
+You don't have to ask twice, not with a bosom as full as yours.
+Gladly. A bosom as full as yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Size:Breasts:Huge]
+That sounds wonderful. I've been eyeing a bosom as big as yours all along.
+You don't have to ask twice, not with a bosom as big as yours.
+Gladly. A bosom as big as yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Role:Courtesan]
+A free touch from a courtesan? I'd like that.
+You don't have to ask me twice, not when it's a courtesan like you.
+The finest courtesan in town, offering? Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Role:Entertainer]
+Best show in town, and now this? I'd love to.
+A performer offering a touch? You don't have to ask me twice.
+A front-row seat and a touch? Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Blunt]
+About time. I've wanted my hands on that pair of yours all along.
+Finally. That pair of yours is all mine for a bit.
+I'm not saying no to that pair of yours.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Size:Breasts:Small]
+About time. I've wanted my hands on a perky little pair like that all along.
+Finally. A perky little pair like that is all mine for a bit.
+I'm not saying no to a perky little pair like that.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Size:Breasts:Medium]
+About time. I've wanted my hands on a fine pair like that all along.
+Finally. A fine pair like that is all mine for a bit.
+I'm not saying no to a fine pair like that.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Size:Breasts:Large]
+About time. I've wanted my hands on a big pair like that all along.
+Finally. A big pair like that is all mine for a bit.
+I'm not saying no to a big pair like that.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Size:Breasts:Huge]
+About time. I've wanted my hands on an enormous pair like that all along.
+Finally. An enormous pair like that is all mine for a bit.
+I'm not saying no to an enormous pair like that.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Role:Courtesan]
+A courtesan giving it away? Don't mind if I do.
+Free, from a courtesan? I'm not saying no.
+Finest courtesan in town, and it's free? Come here.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Role:Entertainer]
+Best show in town, and I get a feel? Yes.
+Don't mind if I do, star.
+Finally, a show I get to touch.
+
+[Row:TouchInvite:Accept:Butt:Polite]
+I would like that very much. Your backside deserves gentle hands.
+How could I refuse your backside?
+It would be an honour to touch your backside.
+
+[Row:TouchInvite:Accept:Butt:Polite:Size:Butt:Big]
+I would like that very much. So shapely a backside deserves gentle hands.
+How could I refuse so shapely a backside?
+It would be an honour to touch so shapely a backside.
+
+[Row:TouchInvite:Accept:Butt:Polite:Role:Courtesan]
+An invitation from a courtesan of your grace? I would be honoured.
+I never thought a courtesan would offer so freely. Gladly.
+From so fine a courtesan, how could I refuse?
+
+[Row:TouchInvite:Accept:Butt:Polite:Role:Entertainer]
+From a performer of your beauty? I would like that very much.
+What an encore. Gladly.
+I have watched many performers. None ever offered this. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Normal]
+That sounds wonderful. I've been eyeing that backside all along.
+You don't have to ask twice, not with that backside.
+Gladly. That backside is hard to say no to.
+
+[Row:TouchInvite:Accept:Butt:Normal:Size:Butt:Big]
+That sounds wonderful. I've been eyeing a backside as round as yours all along.
+You don't have to ask twice, not with a backside as round as yours.
+Gladly. A backside as round as yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Butt:Normal:Role:Courtesan]
+A free touch from a courtesan? I'd like that.
+You don't have to ask me twice, not when it's a courtesan like you.
+The finest courtesan in town, offering? Gladly.
+
+[Row:TouchInvite:Accept:Butt:Normal:Role:Entertainer]
+Best show in town, and now this? I'd love to.
+A performer offering a touch? You don't have to ask me twice.
+A front-row seat and a touch? Gladly.
+
+[Row:TouchInvite:Accept:Butt:Blunt]
+About time. I've wanted my hands on that tush of yours all along.
+Finally. That tush of yours is all mine for a bit.
+I'm not saying no to that tush of yours.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Size:Butt:Big]
+About time. I've wanted my hands on a big round tush like that all along.
+Finally. A big round tush like that is all mine for a bit.
+I'm not saying no to a big round tush like that.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Role:Courtesan]
+A courtesan giving it away? Don't mind if I do.
+Free, from a courtesan? I'm not saying no.
+Finest courtesan in town, and it's free? Come here.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Role:Entertainer]
+Best show in town, and I get a feel? Yes.
+Don't mind if I do, star.
+Finally, a show I get to touch.
+
+[Row:TouchInvite:Accept:Chest:Polite]
+I would like that very much. Your chest deserves gentle hands.
+How could I refuse your chest?
+It would be an honour to touch your chest.
+
+[Row:TouchInvite:Accept:Chest:Polite:Size:Breasts:Small]
+I would like that very much. So dainty a bosom deserves gentle hands.
+How could I refuse so dainty a bosom?
+It would be an honour to touch so dainty a bosom.
+
+[Row:TouchInvite:Accept:Chest:Polite:Size:Breasts:Medium]
+I would like that very much. So lovely a bosom deserves gentle hands.
+How could I refuse so lovely a bosom?
+It would be an honour to touch so lovely a bosom.
+
+[Row:TouchInvite:Accept:Chest:Polite:Size:Breasts:Large]
+I would like that very much. So generous a bosom deserves gentle hands.
+How could I refuse so generous a bosom?
+It would be an honour to touch so generous a bosom.
+
+[Row:TouchInvite:Accept:Chest:Polite:Size:Breasts:Huge]
+I would like that very much. So magnificent a bosom deserves gentle hands.
+How could I refuse so magnificent a bosom?
+It would be an honour to touch so magnificent a bosom.
+
+[Row:TouchInvite:Accept:Chest:Polite:Role:Courtesan]
+An invitation from a courtesan of your grace? I would be honoured.
+I never thought a courtesan would offer so freely. Gladly.
+From so fine a courtesan, how could I refuse?
+
+[Row:TouchInvite:Accept:Chest:Polite:Role:Entertainer]
+From a performer of your beauty? I would like that very much.
+What an encore. Gladly.
+I have watched many performers. None ever offered this. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Normal]
+That sounds wonderful. I've been eyeing that chest all along.
+You don't have to ask twice, not with that chest.
+Gladly. That chest is hard to say no to.
+
+[Row:TouchInvite:Accept:Chest:Normal:Size:Breasts:Small]
+That sounds wonderful. I've been eyeing a sweet little bosom like yours all along.
+You don't have to ask twice, not with a sweet little bosom like yours.
+Gladly. A sweet little bosom like yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Chest:Normal:Size:Breasts:Medium]
+That sounds wonderful. I've been eyeing a bosom like yours all along.
+You don't have to ask twice, not with a bosom like yours.
+Gladly. A bosom like yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Chest:Normal:Size:Breasts:Large]
+That sounds wonderful. I've been eyeing a bosom as full as yours all along.
+You don't have to ask twice, not with a bosom as full as yours.
+Gladly. A bosom as full as yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Chest:Normal:Size:Breasts:Huge]
+That sounds wonderful. I've been eyeing a bosom as big as yours all along.
+You don't have to ask twice, not with a bosom as big as yours.
+Gladly. A bosom as big as yours is hard to say no to.
+
+[Row:TouchInvite:Accept:Chest:Normal:Role:Courtesan]
+A free touch from a courtesan? I'd like that.
+You don't have to ask me twice, not when it's a courtesan like you.
+The finest courtesan in town, offering? Gladly.
+
+[Row:TouchInvite:Accept:Chest:Normal:Role:Entertainer]
+Best show in town, and now this? I'd love to.
+A performer offering a touch? You don't have to ask me twice.
+A front-row seat and a touch? Gladly.
+
+[Row:TouchInvite:Accept:Chest:Blunt]
+About time. I've wanted my hands on that chest of yours all along.
+Finally. That chest of yours is all mine for a bit.
+I'm not saying no to that chest of yours.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Size:Breasts:Small]
+About time. I've wanted my hands on a perky little pair like that all along.
+Finally. A perky little pair like that is all mine for a bit.
+I'm not saying no to a perky little pair like that.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Size:Breasts:Medium]
+About time. I've wanted my hands on a fine pair like that all along.
+Finally. A fine pair like that is all mine for a bit.
+I'm not saying no to a fine pair like that.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Size:Breasts:Large]
+About time. I've wanted my hands on a big pair like that all along.
+Finally. A big pair like that is all mine for a bit.
+I'm not saying no to a big pair like that.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Size:Breasts:Huge]
+About time. I've wanted my hands on an enormous pair like that all along.
+Finally. An enormous pair like that is all mine for a bit.
+I'm not saying no to an enormous pair like that.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Role:Courtesan]
+A courtesan giving it away? Don't mind if I do.
+Free, from a courtesan? I'm not saying no.
+Finest courtesan in town, and it's free? Come here.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Role:Entertainer]
+Best show in town, and I get a feel? Yes.
+Don't mind if I do, star.
+Finally, a show I get to touch.
+
+[Row:TouchInvite:Pay:Breasts:Polite]
+Very well, %gold. Your bosom is worth every coin.
+Here is %gold, gladly, for your bosom.
+%gold for your bosom is a bargain.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Size:Breasts:Small]
+Very well, %gold. So dainty a bosom is worth every coin.
+Here is %gold, gladly, for so dainty a bosom.
+%gold for so dainty a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Size:Breasts:Medium]
+Very well, %gold. So lovely a bosom is worth every coin.
+Here is %gold, gladly, for so lovely a bosom.
+%gold for so lovely a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Size:Breasts:Large]
+Very well, %gold. So generous a bosom is worth every coin.
+Here is %gold, gladly, for so generous a bosom.
+%gold for so generous a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Size:Breasts:Huge]
+Very well, %gold. So magnificent a bosom is worth every coin.
+Here is %gold, gladly, for so magnificent a bosom.
+%gold for so magnificent a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Role:Courtesan]
+For a courtesan of your grace, %gold is a bargain.
+Very well, %gold. A courtesan as fine as you is worth it.
+Here is %gold, with my compliments to so fine a courtesan.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Role:Entertainer]
+Very well, %gold for a private performance.
+Here is %gold. A fine performer deserves fair coin.
+%gold, gladly. Consider it applause.
+
+[Row:TouchInvite:Pay:Breasts:Normal]
+Deal. %gold for that bosom? Worth it.
+Here's %gold. That bosom is worth every coin.
+%gold it is. I'd pay that for that bosom any day.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Size:Breasts:Small]
+Deal. %gold for a sweet little bosom like yours? Worth it.
+Here's %gold. A sweet little bosom like yours is worth every coin.
+%gold it is. I'd pay that for a sweet little bosom like yours any day.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Size:Breasts:Medium]
+Deal. %gold for a bosom like yours? Worth it.
+Here's %gold. A bosom like yours is worth every coin.
+%gold it is. I'd pay that for a bosom like yours any day.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Size:Breasts:Large]
+Deal. %gold for a bosom as full as yours? Worth it.
+Here's %gold. A bosom as full as yours is worth every coin.
+%gold it is. I'd pay that for a bosom as full as yours any day.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Size:Breasts:Huge]
+Deal. %gold for a bosom as big as yours? Worth it.
+Here's %gold. A bosom as big as yours is worth every coin.
+%gold it is. I'd pay that for a bosom as big as yours any day.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Role:Courtesan]
+Here's %gold. Best courtesan in town, after all.
+Deal. %gold for the finest courtesan I've met.
+%gold, well spent on a courtesan like you.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Role:Entertainer]
+Here's %gold. Call it a tip.
+Deal. %gold for the best show in town.
+%gold, and worth every coin.
+
+[Row:TouchInvite:Pay:Breasts:Blunt]
+Here's %gold. Now let me at that pair of yours.
+%gold for that pair of yours? Done.
+Take the %gold. That pair of yours is mine for a bit.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Size:Breasts:Small]
+Here's %gold. Now let me at a perky little pair like that.
+%gold for a perky little pair like that? Done.
+Take the %gold. A perky little pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Size:Breasts:Medium]
+Here's %gold. Now let me at a fine pair like that.
+%gold for a fine pair like that? Done.
+Take the %gold. A fine pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Size:Breasts:Large]
+Here's %gold. Now let me at a big pair like that.
+%gold for a big pair like that? Done.
+Take the %gold. A big pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Size:Breasts:Huge]
+Here's %gold. Now let me at an enormous pair like that.
+%gold for an enormous pair like that? Done.
+Take the %gold. An enormous pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Role:Courtesan]
+Here's %gold. Best money I'll spend all week.
+%gold for a courtesan that fine? Done.
+Take the %gold. I know what a good courtesan's worth.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Role:Entertainer]
+Here's %gold. Better than any show.
+%gold. Private show, then.
+Take the %gold. Best ticket I've ever bought.
+
+[Row:TouchInvite:Pay:Butt:Polite]
+Very well, %gold. Your backside is worth every coin.
+Here is %gold, gladly, for your backside.
+%gold for your backside is a bargain.
+
+[Row:TouchInvite:Pay:Butt:Polite:Size:Butt:Big]
+Very well, %gold. So shapely a backside is worth every coin.
+Here is %gold, gladly, for so shapely a backside.
+%gold for so shapely a backside is a bargain.
+
+[Row:TouchInvite:Pay:Butt:Polite:Role:Courtesan]
+For a courtesan of your grace, %gold is a bargain.
+Very well, %gold. A courtesan as fine as you is worth it.
+Here is %gold, with my compliments to so fine a courtesan.
+
+[Row:TouchInvite:Pay:Butt:Polite:Role:Entertainer]
+Very well, %gold for a private performance.
+Here is %gold. A fine performer deserves fair coin.
+%gold, gladly. Consider it applause.
+
+[Row:TouchInvite:Pay:Butt:Normal]
+Deal. %gold for that backside? Worth it.
+Here's %gold. That backside is worth every coin.
+%gold it is. I'd pay that for that backside any day.
+
+[Row:TouchInvite:Pay:Butt:Normal:Size:Butt:Big]
+Deal. %gold for a backside as round as yours? Worth it.
+Here's %gold. A backside as round as yours is worth every coin.
+%gold it is. I'd pay that for a backside as round as yours any day.
+
+[Row:TouchInvite:Pay:Butt:Normal:Role:Courtesan]
+Here's %gold. Best courtesan in town, after all.
+Deal. %gold for the finest courtesan I've met.
+%gold, well spent on a courtesan like you.
+
+[Row:TouchInvite:Pay:Butt:Normal:Role:Entertainer]
+Here's %gold. Call it a tip.
+Deal. %gold for the best show in town.
+%gold, and worth every coin.
+
+[Row:TouchInvite:Pay:Butt:Blunt]
+Here's %gold. Now let me at that tush of yours.
+%gold for that tush of yours? Done.
+Take the %gold. That tush of yours is mine for a bit.
+
+[Row:TouchInvite:Pay:Butt:Blunt:Size:Butt:Big]
+Here's %gold. Now let me at a big round tush like that.
+%gold for a big round tush like that? Done.
+Take the %gold. A big round tush like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Butt:Blunt:Role:Courtesan]
+Here's %gold. Best money I'll spend all week.
+%gold for a courtesan that fine? Done.
+Take the %gold. I know what a good courtesan's worth.
+
+[Row:TouchInvite:Pay:Butt:Blunt:Role:Entertainer]
+Here's %gold. Better than any show.
+%gold. Private show, then.
+Take the %gold. Best ticket I've ever bought.
+
+[Row:TouchInvite:Pay:Chest:Polite]
+Very well, %gold. Your chest is worth every coin.
+Here is %gold, gladly, for your chest.
+%gold for your chest is a bargain.
+
+[Row:TouchInvite:Pay:Chest:Polite:Size:Breasts:Small]
+Very well, %gold. So dainty a bosom is worth every coin.
+Here is %gold, gladly, for so dainty a bosom.
+%gold for so dainty a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Chest:Polite:Size:Breasts:Medium]
+Very well, %gold. So lovely a bosom is worth every coin.
+Here is %gold, gladly, for so lovely a bosom.
+%gold for so lovely a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Chest:Polite:Size:Breasts:Large]
+Very well, %gold. So generous a bosom is worth every coin.
+Here is %gold, gladly, for so generous a bosom.
+%gold for so generous a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Chest:Polite:Size:Breasts:Huge]
+Very well, %gold. So magnificent a bosom is worth every coin.
+Here is %gold, gladly, for so magnificent a bosom.
+%gold for so magnificent a bosom is a bargain.
+
+[Row:TouchInvite:Pay:Chest:Polite:Role:Courtesan]
+For a courtesan of your grace, %gold is a bargain.
+Very well, %gold. A courtesan as fine as you is worth it.
+Here is %gold, with my compliments to so fine a courtesan.
+
+[Row:TouchInvite:Pay:Chest:Polite:Role:Entertainer]
+Very well, %gold for a private performance.
+Here is %gold. A fine performer deserves fair coin.
+%gold, gladly. Consider it applause.
+
+[Row:TouchInvite:Pay:Chest:Normal]
+Deal. %gold for that chest? Worth it.
+Here's %gold. That chest is worth every coin.
+%gold it is. I'd pay that for that chest any day.
+
+[Row:TouchInvite:Pay:Chest:Normal:Size:Breasts:Small]
+Deal. %gold for a sweet little bosom like yours? Worth it.
+Here's %gold. A sweet little bosom like yours is worth every coin.
+%gold it is. I'd pay that for a sweet little bosom like yours any day.
+
+[Row:TouchInvite:Pay:Chest:Normal:Size:Breasts:Medium]
+Deal. %gold for a bosom like yours? Worth it.
+Here's %gold. A bosom like yours is worth every coin.
+%gold it is. I'd pay that for a bosom like yours any day.
+
+[Row:TouchInvite:Pay:Chest:Normal:Size:Breasts:Large]
+Deal. %gold for a bosom as full as yours? Worth it.
+Here's %gold. A bosom as full as yours is worth every coin.
+%gold it is. I'd pay that for a bosom as full as yours any day.
+
+[Row:TouchInvite:Pay:Chest:Normal:Size:Breasts:Huge]
+Deal. %gold for a bosom as big as yours? Worth it.
+Here's %gold. A bosom as big as yours is worth every coin.
+%gold it is. I'd pay that for a bosom as big as yours any day.
+
+[Row:TouchInvite:Pay:Chest:Normal:Role:Courtesan]
+Here's %gold. Best courtesan in town, after all.
+Deal. %gold for the finest courtesan I've met.
+%gold, well spent on a courtesan like you.
+
+[Row:TouchInvite:Pay:Chest:Normal:Role:Entertainer]
+Here's %gold. Call it a tip.
+Deal. %gold for the best show in town.
+%gold, and worth every coin.
+
+[Row:TouchInvite:Pay:Chest:Blunt]
+Here's %gold. Now let me at that chest of yours.
+%gold for that chest of yours? Done.
+Take the %gold. That chest of yours is mine for a bit.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Size:Breasts:Small]
+Here's %gold. Now let me at a perky little pair like that.
+%gold for a perky little pair like that? Done.
+Take the %gold. A perky little pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Size:Breasts:Medium]
+Here's %gold. Now let me at a fine pair like that.
+%gold for a fine pair like that? Done.
+Take the %gold. A fine pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Size:Breasts:Large]
+Here's %gold. Now let me at a big pair like that.
+%gold for a big pair like that? Done.
+Take the %gold. A big pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Size:Breasts:Huge]
+Here's %gold. Now let me at an enormous pair like that.
+%gold for an enormous pair like that? Done.
+Take the %gold. An enormous pair like that is mine for a bit.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Role:Courtesan]
+Here's %gold. Best money I'll spend all week.
+%gold for a courtesan that fine? Done.
+Take the %gold. I know what a good courtesan's worth.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Role:Entertainer]
+Here's %gold. Better than any show.
+%gold. Private show, then.
+Take the %gold. Best ticket I've ever bought.
+
+[Row:TouchInvite:Haggle:Breasts:Polite]
+Your bosom is lovely, but surely a kinder sum?
+Even for your bosom, that is a little steep.
+I would gladly pay for your bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Breasts:Polite:Size:Breasts:Small]
+So dainty a bosom is lovely, but surely a kinder sum?
+Even for so dainty a bosom, that is a little steep.
+I would gladly pay for so dainty a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Breasts:Polite:Size:Breasts:Medium]
+So lovely a bosom is lovely, but surely a kinder sum?
+Even for so lovely a bosom, that is a little steep.
+I would gladly pay for so lovely a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Breasts:Polite:Size:Breasts:Large]
+So generous a bosom is lovely, but surely a kinder sum?
+Even for so generous a bosom, that is a little steep.
+I would gladly pay for so generous a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Breasts:Polite:Size:Breasts:Huge]
+So magnificent a bosom is lovely, but surely a kinder sum?
+Even for so magnificent a bosom, that is a little steep.
+I would gladly pay for so magnificent a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Breasts:Polite:Role:Courtesan]
+A lovely offer, but surely a courtesan can spare a kinder sum?
+Even for a courtesan of your grace, that seems steep.
+Perhaps a courtesan might favour an admirer with a better sum?
+
+[Row:TouchInvite:Haggle:Breasts:Polite:Role:Entertainer]
+Surely a performer could offer an admirer a gentler sum?
+That is quite the ticket price for one admirer.
+A lovely offer, but perhaps a kinder sum for a devoted admirer?
+
+[Row:TouchInvite:Haggle:Breasts:Normal]
+Even for that bosom, that's steep.
+Come on, knock a little off. I'll still want that bosom.
+That much? That bosom is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Breasts:Normal:Size:Breasts:Small]
+Even for a sweet little bosom like yours, that's steep.
+Come on, knock a little off. I'll still want a sweet little bosom like yours.
+That much? A sweet little bosom like yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Breasts:Normal:Size:Breasts:Medium]
+Even for a bosom like yours, that's steep.
+Come on, knock a little off. I'll still want a bosom like yours.
+That much? A bosom like yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Breasts:Normal:Size:Breasts:Large]
+Even for a bosom as full as yours, that's steep.
+Come on, knock a little off. I'll still want a bosom as full as yours.
+That much? A bosom as full as yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Breasts:Normal:Size:Breasts:Huge]
+Even for a bosom as big as yours, that's steep.
+Come on, knock a little off. I'll still want a bosom as big as yours.
+That much? A bosom as big as yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Breasts:Normal:Role:Courtesan]
+Bit steep, even for a courtesan.
+Come on, every courtesan haggles a little.
+That's a noble's rate. How about mine?
+
+[Row:TouchInvite:Haggle:Breasts:Normal:Role:Entertainer]
+Bit steep for one show, isn't it?
+Come on, give your biggest admirer a discount.
+That much? A whole crowd pays less than that.
+
+[Row:TouchInvite:Haggle:Breasts:Blunt]
+Too much, even for that pair of yours.
+That pair of yours is nice, but not that nice.
+Lower it, and I'll take that pair of yours right now.
+
+[Row:TouchInvite:Haggle:Breasts:Blunt:Size:Breasts:Small]
+Too much, even for a perky little pair like that.
+A perky little pair like that is nice, but not that nice.
+Lower it, and I'll take a perky little pair like that right now.
+
+[Row:TouchInvite:Haggle:Breasts:Blunt:Size:Breasts:Medium]
+Too much, even for a fine pair like that.
+A fine pair like that is nice, but not that nice.
+Lower it, and I'll take a fine pair like that right now.
+
+[Row:TouchInvite:Haggle:Breasts:Blunt:Size:Breasts:Large]
+Too much, even for a big pair like that.
+A big pair like that is nice, but not that nice.
+Lower it, and I'll take a big pair like that right now.
+
+[Row:TouchInvite:Haggle:Breasts:Blunt:Size:Breasts:Huge]
+Too much, even for an enormous pair like that.
+An enormous pair like that is nice, but not that nice.
+Lower it, and I'll take an enormous pair like that right now.
+
+[Row:TouchInvite:Haggle:Breasts:Blunt:Role:Courtesan]
+Too much, courtesan or not.
+That's robbery, even for a courtesan.
+Lower it. You're good, but not that good.
+
+[Row:TouchInvite:Haggle:Breasts:Blunt:Role:Entertainer]
+Too much for one show.
+Lower it. I've seen cheaper shows.
+For that much I want an encore.
+
+[Row:TouchInvite:Haggle:Butt:Polite]
+Your backside is lovely, but surely a kinder sum?
+Even for your backside, that is a little steep.
+I would gladly pay for your backside, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Butt:Polite:Size:Butt:Big]
+So shapely a backside is lovely, but surely a kinder sum?
+Even for so shapely a backside, that is a little steep.
+I would gladly pay for so shapely a backside, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Butt:Polite:Role:Courtesan]
+A lovely offer, but surely a courtesan can spare a kinder sum?
+Even for a courtesan of your grace, that seems steep.
+Perhaps a courtesan might favour an admirer with a better sum?
+
+[Row:TouchInvite:Haggle:Butt:Polite:Role:Entertainer]
+Surely a performer could offer an admirer a gentler sum?
+That is quite the ticket price for one admirer.
+A lovely offer, but perhaps a kinder sum for a devoted admirer?
+
+[Row:TouchInvite:Haggle:Butt:Normal]
+Even for that backside, that's steep.
+Come on, knock a little off. I'll still want that backside.
+That much? That backside is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Butt:Normal:Size:Butt:Big]
+Even for a backside as round as yours, that's steep.
+Come on, knock a little off. I'll still want a backside as round as yours.
+That much? A backside as round as yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Butt:Normal:Role:Courtesan]
+Bit steep, even for a courtesan.
+Come on, every courtesan haggles a little.
+That's a noble's rate. How about mine?
+
+[Row:TouchInvite:Haggle:Butt:Normal:Role:Entertainer]
+Bit steep for one show, isn't it?
+Come on, give your biggest admirer a discount.
+That much? A whole crowd pays less than that.
+
+[Row:TouchInvite:Haggle:Butt:Blunt]
+Too much, even for that tush of yours.
+That tush of yours is nice, but not that nice.
+Lower it, and I'll take that tush of yours right now.
+
+[Row:TouchInvite:Haggle:Butt:Blunt:Size:Butt:Big]
+Too much, even for a big round tush like that.
+A big round tush like that is nice, but not that nice.
+Lower it, and I'll take a big round tush like that right now.
+
+[Row:TouchInvite:Haggle:Butt:Blunt:Role:Courtesan]
+Too much, courtesan or not.
+That's robbery, even for a courtesan.
+Lower it. You're good, but not that good.
+
+[Row:TouchInvite:Haggle:Butt:Blunt:Role:Entertainer]
+Too much for one show.
+Lower it. I've seen cheaper shows.
+For that much I want an encore.
+
+[Row:TouchInvite:Haggle:Chest:Polite]
+Your chest is lovely, but surely a kinder sum?
+Even for your chest, that is a little steep.
+I would gladly pay for your chest, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Chest:Polite:Size:Breasts:Small]
+So dainty a bosom is lovely, but surely a kinder sum?
+Even for so dainty a bosom, that is a little steep.
+I would gladly pay for so dainty a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Chest:Polite:Size:Breasts:Medium]
+So lovely a bosom is lovely, but surely a kinder sum?
+Even for so lovely a bosom, that is a little steep.
+I would gladly pay for so lovely a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Chest:Polite:Size:Breasts:Large]
+So generous a bosom is lovely, but surely a kinder sum?
+Even for so generous a bosom, that is a little steep.
+I would gladly pay for so generous a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Chest:Polite:Size:Breasts:Huge]
+So magnificent a bosom is lovely, but surely a kinder sum?
+Even for so magnificent a bosom, that is a little steep.
+I would gladly pay for so magnificent a bosom, if the sum were lower.
+
+[Row:TouchInvite:Haggle:Chest:Polite:Role:Courtesan]
+A lovely offer, but surely a courtesan can spare a kinder sum?
+Even for a courtesan of your grace, that seems steep.
+Perhaps a courtesan might favour an admirer with a better sum?
+
+[Row:TouchInvite:Haggle:Chest:Polite:Role:Entertainer]
+Surely a performer could offer an admirer a gentler sum?
+That is quite the ticket price for one admirer.
+A lovely offer, but perhaps a kinder sum for a devoted admirer?
+
+[Row:TouchInvite:Haggle:Chest:Normal]
+Even for that chest, that's steep.
+Come on, knock a little off. I'll still want that chest.
+That much? That chest is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Chest:Normal:Size:Breasts:Small]
+Even for a sweet little bosom like yours, that's steep.
+Come on, knock a little off. I'll still want a sweet little bosom like yours.
+That much? A sweet little bosom like yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Chest:Normal:Size:Breasts:Medium]
+Even for a bosom like yours, that's steep.
+Come on, knock a little off. I'll still want a bosom like yours.
+That much? A bosom like yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Chest:Normal:Size:Breasts:Large]
+Even for a bosom as full as yours, that's steep.
+Come on, knock a little off. I'll still want a bosom as full as yours.
+That much? A bosom as full as yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Chest:Normal:Size:Breasts:Huge]
+Even for a bosom as big as yours, that's steep.
+Come on, knock a little off. I'll still want a bosom as big as yours.
+That much? A bosom as big as yours is lovely, but come on.
+
+[Row:TouchInvite:Haggle:Chest:Normal:Role:Courtesan]
+Bit steep, even for a courtesan.
+Come on, every courtesan haggles a little.
+That's a noble's rate. How about mine?
+
+[Row:TouchInvite:Haggle:Chest:Normal:Role:Entertainer]
+Bit steep for one show, isn't it?
+Come on, give your biggest admirer a discount.
+That much? A whole crowd pays less than that.
+
+[Row:TouchInvite:Haggle:Chest:Blunt]
+Too much, even for that chest of yours.
+That chest of yours is nice, but not that nice.
+Lower it, and I'll take that chest of yours right now.
+
+[Row:TouchInvite:Haggle:Chest:Blunt:Size:Breasts:Small]
+Too much, even for a perky little pair like that.
+A perky little pair like that is nice, but not that nice.
+Lower it, and I'll take a perky little pair like that right now.
+
+[Row:TouchInvite:Haggle:Chest:Blunt:Size:Breasts:Medium]
+Too much, even for a fine pair like that.
+A fine pair like that is nice, but not that nice.
+Lower it, and I'll take a fine pair like that right now.
+
+[Row:TouchInvite:Haggle:Chest:Blunt:Size:Breasts:Large]
+Too much, even for a big pair like that.
+A big pair like that is nice, but not that nice.
+Lower it, and I'll take a big pair like that right now.
+
+[Row:TouchInvite:Haggle:Chest:Blunt:Size:Breasts:Huge]
+Too much, even for an enormous pair like that.
+An enormous pair like that is nice, but not that nice.
+Lower it, and I'll take an enormous pair like that right now.
+
+[Row:TouchInvite:Haggle:Chest:Blunt:Role:Courtesan]
+Too much, courtesan or not.
+That's robbery, even for a courtesan.
+Lower it. You're good, but not that good.
+
+[Row:TouchInvite:Haggle:Chest:Blunt:Role:Entertainer]
+Too much for one show.
+Lower it. I've seen cheaper shows.
+For that much I want an encore.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite]
+Only if you ask me nicely, even with your bosom on offer.
+And here I thought I would have to ask for your bosom.
+So forward. I think I like you, and your bosom.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Size:Breasts:Small]
+Only if you ask me nicely, even with so dainty a bosom on offer.
+And here I thought I would have to ask for so dainty a bosom.
+So forward. I think I like you, and so dainty a bosom.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Size:Breasts:Medium]
+Only if you ask me nicely, even with so lovely a bosom on offer.
+And here I thought I would have to ask for so lovely a bosom.
+So forward. I think I like you, and so lovely a bosom.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Size:Breasts:Large]
+Only if you ask me nicely, even with so generous a bosom on offer.
+And here I thought I would have to ask for so generous a bosom.
+So forward. I think I like you, and so generous a bosom.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Size:Breasts:Huge]
+Only if you ask me nicely, even with so magnificent a bosom on offer.
+And here I thought I would have to ask for so magnificent a bosom.
+So forward. I think I like you, and so magnificent a bosom.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Role:Courtesan]
+A courtesan offering for free? Now I wonder what the catch is.
+Such generosity from a courtesan. Ask me nicely, and perhaps.
+Do all courtesans tease so sweetly?
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Role:Entertainer]
+A performer, offering for free? You must enjoy an audience.
+Do you give every admirer such an encore?
+Ask me again, sweetly, and I may take my seat.
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal]
+Maybe, if you ask nicely. That bosom can wait a moment.
+Someone's eager to show off that bosom.
+You want my hands on that bosom more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Size:Breasts:Small]
+Maybe, if you ask nicely. A sweet little bosom like yours can wait a moment.
+Someone's eager to show off a sweet little bosom like yours.
+You want my hands on a sweet little bosom like yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Size:Breasts:Medium]
+Maybe, if you ask nicely. A bosom like yours can wait a moment.
+Someone's eager to show off a bosom like yours.
+You want my hands on a bosom like yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Size:Breasts:Large]
+Maybe, if you ask nicely. A bosom as full as yours can wait a moment.
+Someone's eager to show off a bosom as full as yours.
+You want my hands on a bosom as full as yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Size:Breasts:Huge]
+Maybe, if you ask nicely. A bosom as big as yours can wait a moment.
+Someone's eager to show off a bosom as big as yours.
+You want my hands on a bosom as big as yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Role:Courtesan]
+Free, from a courtesan? You must really like me.
+A courtesan giving it away? Ask nicely.
+You're spoiling me, courtesan.
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Role:Entertainer]
+Free? You really like your audience, don't you?
+Always performing, aren't you?
+Maybe, if you ask nicely. Like you mean it.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt]
+Beg a little first. That pair of yours can wait.
+Eager, aren't you? That pair of yours isn't going anywhere.
+Ask properly, and that pair of yours gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Size:Breasts:Small]
+Beg a little first. A perky little pair like that can wait.
+Eager, aren't you? A perky little pair like that isn't going anywhere.
+Ask properly, and a perky little pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Size:Breasts:Medium]
+Beg a little first. A fine pair like that can wait.
+Eager, aren't you? A fine pair like that isn't going anywhere.
+Ask properly, and a fine pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Size:Breasts:Large]
+Beg a little first. A big pair like that can wait.
+Eager, aren't you? A big pair like that isn't going anywhere.
+Ask properly, and a big pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Size:Breasts:Huge]
+Beg a little first. An enormous pair like that can wait.
+Eager, aren't you? An enormous pair like that isn't going anywhere.
+Ask properly, and an enormous pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Role:Courtesan]
+A courtesan, giving it away? Beg a little.
+Free? Business must be slow.
+Ask properly, courtesan.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Role:Entertainer]
+Always putting on a show.
+Beg a little, star.
+Ask properly, and maybe.
+
+[Row:TouchInvite:Tease:Free:Butt:Polite]
+Only if you ask me nicely, even with your backside on offer.
+And here I thought I would have to ask for your backside.
+So forward. I think I like you, and your backside.
+
+[Row:TouchInvite:Tease:Free:Butt:Polite:Size:Butt:Big]
+Only if you ask me nicely, even with so shapely a backside on offer.
+And here I thought I would have to ask for so shapely a backside.
+So forward. I think I like you, and so shapely a backside.
+
+[Row:TouchInvite:Tease:Free:Butt:Polite:Role:Courtesan]
+A courtesan offering for free? Now I wonder what the catch is.
+Such generosity from a courtesan. Ask me nicely, and perhaps.
+Do all courtesans tease so sweetly?
+
+[Row:TouchInvite:Tease:Free:Butt:Polite:Role:Entertainer]
+A performer, offering for free? You must enjoy an audience.
+Do you give every admirer such an encore?
+Ask me again, sweetly, and I may take my seat.
+
+[Row:TouchInvite:Tease:Free:Butt:Normal]
+Maybe, if you ask nicely. That backside can wait a moment.
+Someone's eager to show off that backside.
+You want my hands on that backside more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Butt:Normal:Size:Butt:Big]
+Maybe, if you ask nicely. A backside as round as yours can wait a moment.
+Someone's eager to show off a backside as round as yours.
+You want my hands on a backside as round as yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Butt:Normal:Role:Courtesan]
+Free, from a courtesan? You must really like me.
+A courtesan giving it away? Ask nicely.
+You're spoiling me, courtesan.
+
+[Row:TouchInvite:Tease:Free:Butt:Normal:Role:Entertainer]
+Free? You really like your audience, don't you?
+Always performing, aren't you?
+Maybe, if you ask nicely. Like you mean it.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt]
+Beg a little first. That tush of yours can wait.
+Eager, aren't you? That tush of yours isn't going anywhere.
+Ask properly, and that tush of yours gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt:Size:Butt:Big]
+Beg a little first. A big round tush like that can wait.
+Eager, aren't you? A big round tush like that isn't going anywhere.
+Ask properly, and a big round tush like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt:Role:Courtesan]
+A courtesan, giving it away? Beg a little.
+Free? Business must be slow.
+Ask properly, courtesan.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt:Role:Entertainer]
+Always putting on a show.
+Beg a little, star.
+Ask properly, and maybe.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite]
+Only if you ask me nicely, even with your chest on offer.
+And here I thought I would have to ask for your chest.
+So forward. I think I like you, and your chest.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Size:Breasts:Small]
+Only if you ask me nicely, even with so dainty a bosom on offer.
+And here I thought I would have to ask for so dainty a bosom.
+So forward. I think I like you, and so dainty a bosom.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Size:Breasts:Medium]
+Only if you ask me nicely, even with so lovely a bosom on offer.
+And here I thought I would have to ask for so lovely a bosom.
+So forward. I think I like you, and so lovely a bosom.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Size:Breasts:Large]
+Only if you ask me nicely, even with so generous a bosom on offer.
+And here I thought I would have to ask for so generous a bosom.
+So forward. I think I like you, and so generous a bosom.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Size:Breasts:Huge]
+Only if you ask me nicely, even with so magnificent a bosom on offer.
+And here I thought I would have to ask for so magnificent a bosom.
+So forward. I think I like you, and so magnificent a bosom.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Role:Courtesan]
+A courtesan offering for free? Now I wonder what the catch is.
+Such generosity from a courtesan. Ask me nicely, and perhaps.
+Do all courtesans tease so sweetly?
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Role:Entertainer]
+A performer, offering for free? You must enjoy an audience.
+Do you give every admirer such an encore?
+Ask me again, sweetly, and I may take my seat.
+
+[Row:TouchInvite:Tease:Free:Chest:Normal]
+Maybe, if you ask nicely. That chest can wait a moment.
+Someone's eager to show off that chest.
+You want my hands on that chest more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Size:Breasts:Small]
+Maybe, if you ask nicely. A sweet little bosom like yours can wait a moment.
+Someone's eager to show off a sweet little bosom like yours.
+You want my hands on a sweet little bosom like yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Size:Breasts:Medium]
+Maybe, if you ask nicely. A bosom like yours can wait a moment.
+Someone's eager to show off a bosom like yours.
+You want my hands on a bosom like yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Size:Breasts:Large]
+Maybe, if you ask nicely. A bosom as full as yours can wait a moment.
+Someone's eager to show off a bosom as full as yours.
+You want my hands on a bosom as full as yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Size:Breasts:Huge]
+Maybe, if you ask nicely. A bosom as big as yours can wait a moment.
+Someone's eager to show off a bosom as big as yours.
+You want my hands on a bosom as big as yours more than I do, don't you?
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Role:Courtesan]
+Free, from a courtesan? You must really like me.
+A courtesan giving it away? Ask nicely.
+You're spoiling me, courtesan.
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Role:Entertainer]
+Free? You really like your audience, don't you?
+Always performing, aren't you?
+Maybe, if you ask nicely. Like you mean it.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt]
+Beg a little first. That chest of yours can wait.
+Eager, aren't you? That chest of yours isn't going anywhere.
+Ask properly, and that chest of yours gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Size:Breasts:Small]
+Beg a little first. A perky little pair like that can wait.
+Eager, aren't you? A perky little pair like that isn't going anywhere.
+Ask properly, and a perky little pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Size:Breasts:Medium]
+Beg a little first. A fine pair like that can wait.
+Eager, aren't you? A fine pair like that isn't going anywhere.
+Ask properly, and a fine pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Size:Breasts:Large]
+Beg a little first. A big pair like that can wait.
+Eager, aren't you? A big pair like that isn't going anywhere.
+Ask properly, and a big pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Size:Breasts:Huge]
+Beg a little first. An enormous pair like that can wait.
+Eager, aren't you? An enormous pair like that isn't going anywhere.
+Ask properly, and an enormous pair like that gets all my attention.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Role:Courtesan]
+A courtesan, giving it away? Beg a little.
+Free? Business must be slow.
+Ask properly, courtesan.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Role:Entertainer]
+Always putting on a show.
+Beg a little, star.
+Ask properly, and maybe.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite]
+Thank you, but no, lovely as your bosom is.
+A tempting offer, and your bosom is lovely, but I must decline.
+Another time, perhaps. Your bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Size:Breasts:Small]
+Thank you, but no, lovely as so dainty a bosom is.
+A tempting offer, and so dainty a bosom is lovely, but I must decline.
+Another time, perhaps. So dainty a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Size:Breasts:Medium]
+Thank you, but no, lovely as so lovely a bosom is.
+A tempting offer, and so lovely a bosom is lovely, but I must decline.
+Another time, perhaps. So lovely a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Size:Breasts:Large]
+Thank you, but no, lovely as so generous a bosom is.
+A tempting offer, and so generous a bosom is lovely, but I must decline.
+Another time, perhaps. So generous a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Size:Breasts:Huge]
+Thank you, but no, lovely as so magnificent a bosom is.
+A tempting offer, and so magnificent a bosom is lovely, but I must decline.
+Another time, perhaps. So magnificent a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Role:Courtesan]
+A kind offer from a courtesan, but not today.
+Thank you, but I will not take a courtesan's gift for nothing.
+Another time, perhaps. It is a rare courtesan who offers so freely.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Role:Entertainer]
+A generous encore, but I must decline.
+Thank you, but I will settle for watching.
+Another time, perhaps. The show was enough.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal]
+Tempting, with that bosom, but no.
+Maybe another time. That bosom will keep.
+Not right now, as much as I'd like that bosom.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Size:Breasts:Small]
+Tempting, with a sweet little bosom like yours, but no.
+Maybe another time. A sweet little bosom like yours will keep.
+Not right now, as much as I'd like a sweet little bosom like yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Size:Breasts:Medium]
+Tempting, with a bosom like yours, but no.
+Maybe another time. A bosom like yours will keep.
+Not right now, as much as I'd like a bosom like yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Size:Breasts:Large]
+Tempting, with a bosom as full as yours, but no.
+Maybe another time. A bosom as full as yours will keep.
+Not right now, as much as I'd like a bosom as full as yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Size:Breasts:Huge]
+Tempting, with a bosom as big as yours, but no.
+Maybe another time. A bosom as big as yours will keep.
+Not right now, as much as I'd like a bosom as big as yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Role:Courtesan]
+Tempting, coming from a courtesan, but no.
+Keep it for your regulars. Maybe another time.
+Maybe another time, courtesan. Thanks, though.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Role:Entertainer]
+I'll just watch, thanks.
+Maybe another time, star.
+Tempting, but the show's enough.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt]
+Not now, even for that pair of yours.
+Pass, for now. That pair of yours will keep.
+Not today, but don't think I'm not tempted by that pair of yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Size:Breasts:Small]
+Not now, even for a perky little pair like that.
+Pass, for now. A perky little pair like that will keep.
+Not today, but don't think I'm not tempted by a perky little pair like that.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Size:Breasts:Medium]
+Not now, even for a fine pair like that.
+Pass, for now. A fine pair like that will keep.
+Not today, but don't think I'm not tempted by a fine pair like that.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Size:Breasts:Large]
+Not now, even for a big pair like that.
+Pass, for now. A big pair like that will keep.
+Not today, but don't think I'm not tempted by a big pair like that.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Size:Breasts:Huge]
+Not now, even for an enormous pair like that.
+Pass, for now. An enormous pair like that will keep.
+Not today, but don't think I'm not tempted by an enormous pair like that.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Role:Courtesan]
+Save it for the paying customers.
+Not now, courtesan.
+No thanks, courtesan.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Role:Entertainer]
+I'll stick to watching.
+Not now, star.
+No thanks, star.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite]
+Thank you, but no, lovely as your backside is.
+A tempting offer, and your backside is lovely, but I must decline.
+Another time, perhaps. Your backside deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Size:Butt:Big]
+Thank you, but no, lovely as so shapely a backside is.
+A tempting offer, and so shapely a backside is lovely, but I must decline.
+Another time, perhaps. So shapely a backside deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Role:Courtesan]
+A kind offer from a courtesan, but not today.
+Thank you, but I will not take a courtesan's gift for nothing.
+Another time, perhaps. It is a rare courtesan who offers so freely.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Role:Entertainer]
+A generous encore, but I must decline.
+Thank you, but I will settle for watching.
+Another time, perhaps. The show was enough.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal]
+Tempting, with that backside, but no.
+Maybe another time. That backside will keep.
+Not right now, as much as I'd like that backside.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Size:Butt:Big]
+Tempting, with a backside as round as yours, but no.
+Maybe another time. A backside as round as yours will keep.
+Not right now, as much as I'd like a backside as round as yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Role:Courtesan]
+Tempting, coming from a courtesan, but no.
+Keep it for your regulars. Maybe another time.
+Maybe another time, courtesan. Thanks, though.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Role:Entertainer]
+I'll just watch, thanks.
+Maybe another time, star.
+Tempting, but the show's enough.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt]
+Not now, even for that tush of yours.
+Pass, for now. That tush of yours will keep.
+Not today, but don't think I'm not tempted by that tush of yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Size:Butt:Big]
+Not now, even for a big round tush like that.
+Pass, for now. A big round tush like that will keep.
+Not today, but don't think I'm not tempted by a big round tush like that.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Role:Courtesan]
+Save it for the paying customers.
+Not now, courtesan.
+No thanks, courtesan.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Role:Entertainer]
+I'll stick to watching.
+Not now, star.
+No thanks, star.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite]
+Thank you, but no, lovely as your chest is.
+A tempting offer, and your chest is lovely, but I must decline.
+Another time, perhaps. Your chest deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Size:Breasts:Small]
+Thank you, but no, lovely as so dainty a bosom is.
+A tempting offer, and so dainty a bosom is lovely, but I must decline.
+Another time, perhaps. So dainty a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Size:Breasts:Medium]
+Thank you, but no, lovely as so lovely a bosom is.
+A tempting offer, and so lovely a bosom is lovely, but I must decline.
+Another time, perhaps. So lovely a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Size:Breasts:Large]
+Thank you, but no, lovely as so generous a bosom is.
+A tempting offer, and so generous a bosom is lovely, but I must decline.
+Another time, perhaps. So generous a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Size:Breasts:Huge]
+Thank you, but no, lovely as so magnificent a bosom is.
+A tempting offer, and so magnificent a bosom is lovely, but I must decline.
+Another time, perhaps. So magnificent a bosom deserves more time than I have.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Role:Courtesan]
+A kind offer from a courtesan, but not today.
+Thank you, but I will not take a courtesan's gift for nothing.
+Another time, perhaps. It is a rare courtesan who offers so freely.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Role:Entertainer]
+A generous encore, but I must decline.
+Thank you, but I will settle for watching.
+Another time, perhaps. The show was enough.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal]
+Tempting, with that chest, but no.
+Maybe another time. That chest will keep.
+Not right now, as much as I'd like that chest.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Size:Breasts:Small]
+Tempting, with a sweet little bosom like yours, but no.
+Maybe another time. A sweet little bosom like yours will keep.
+Not right now, as much as I'd like a sweet little bosom like yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Size:Breasts:Medium]
+Tempting, with a bosom like yours, but no.
+Maybe another time. A bosom like yours will keep.
+Not right now, as much as I'd like a bosom like yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Size:Breasts:Large]
+Tempting, with a bosom as full as yours, but no.
+Maybe another time. A bosom as full as yours will keep.
+Not right now, as much as I'd like a bosom as full as yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Size:Breasts:Huge]
+Tempting, with a bosom as big as yours, but no.
+Maybe another time. A bosom as big as yours will keep.
+Not right now, as much as I'd like a bosom as big as yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Role:Courtesan]
+Tempting, coming from a courtesan, but no.
+Keep it for your regulars. Maybe another time.
+Maybe another time, courtesan. Thanks, though.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Role:Entertainer]
+I'll just watch, thanks.
+Maybe another time, star.
+Tempting, but the show's enough.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt]
+Not now, even for that chest of yours.
+Pass, for now. That chest of yours will keep.
+Not today, but don't think I'm not tempted by that chest of yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Size:Breasts:Small]
+Not now, even for a perky little pair like that.
+Pass, for now. A perky little pair like that will keep.
+Not today, but don't think I'm not tempted by a perky little pair like that.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Size:Breasts:Medium]
+Not now, even for a fine pair like that.
+Pass, for now. A fine pair like that will keep.
+Not today, but don't think I'm not tempted by a fine pair like that.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Size:Breasts:Large]
+Not now, even for a big pair like that.
+Pass, for now. A big pair like that will keep.
+Not today, but don't think I'm not tempted by a big pair like that.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Size:Breasts:Huge]
+Not now, even for an enormous pair like that.
+Pass, for now. An enormous pair like that will keep.
+Not today, but don't think I'm not tempted by an enormous pair like that.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Role:Courtesan]
+Save it for the paying customers.
+Not now, courtesan.
+No thanks, courtesan.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Role:Entertainer]
+I'll stick to watching.
+Not now, star.
+No thanks, star.
+
+[Row:TouchInvite:Decline:Price:Breasts:Polite]
+Your bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as your bosom is.
+A fine offer, but my purse is lighter than your bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Breasts:Polite:Size:Breasts:Small]
+So dainty a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so dainty a bosom is.
+A fine offer, but my purse is lighter than so dainty a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Breasts:Polite:Size:Breasts:Medium]
+So lovely a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so lovely a bosom is.
+A fine offer, but my purse is lighter than so lovely a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Breasts:Polite:Size:Breasts:Large]
+So generous a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so generous a bosom is.
+A fine offer, but my purse is lighter than so generous a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Breasts:Polite:Size:Breasts:Huge]
+So magnificent a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so magnificent a bosom is.
+A fine offer, but my purse is lighter than so magnificent a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Breasts:Polite:Role:Courtesan]
+A courtesan of your quality deserves a richer patron than I.
+Not today. My purse cannot keep up with so fine a courtesan.
+Thank you, but I must pass, however tempting a courtesan you are.
+
+[Row:TouchInvite:Decline:Price:Breasts:Polite:Role:Entertainer]
+A fine offer, but my purse only stretches to watching.
+Not today. I will be content in the audience.
+Thank you, but that is beyond my means.
+
+[Row:TouchInvite:Decline:Price:Breasts:Normal]
+Not for that much, even with that bosom.
+Too rich for me, as nice as that bosom is.
+Maybe another time. That bosom is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Breasts:Normal:Size:Breasts:Small]
+Not for that much, even with a sweet little bosom like yours.
+Too rich for me, as nice as a sweet little bosom like yours is.
+Maybe another time. A sweet little bosom like yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Breasts:Normal:Size:Breasts:Medium]
+Not for that much, even with a bosom like yours.
+Too rich for me, as nice as a bosom like yours is.
+Maybe another time. A bosom like yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Breasts:Normal:Size:Breasts:Large]
+Not for that much, even with a bosom as full as yours.
+Too rich for me, as nice as a bosom as full as yours is.
+Maybe another time. A bosom as full as yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Breasts:Normal:Size:Breasts:Huge]
+Not for that much, even with a bosom as big as yours.
+Too rich for me, as nice as a bosom as big as yours is.
+Maybe another time. A bosom as big as yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Breasts:Normal:Role:Courtesan]
+Too rich for me, courtesan.
+Not today. Courtesan prices are beyond me.
+Not today. Maybe when my purse is heavier.
+
+[Row:TouchInvite:Decline:Price:Breasts:Normal:Role:Entertainer]
+I'll stick to the free show, thanks.
+Too rich for me, star.
+Maybe another time. The show's enough.
+
+[Row:TouchInvite:Decline:Price:Breasts:Blunt]
+Not worth that much, even for that pair of yours.
+Too steep. Even that pair of yours isn't worth that.
+No thanks. That pair of yours isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Breasts:Blunt:Size:Breasts:Small]
+Not worth that much, even for a perky little pair like that.
+Too steep. Even a perky little pair like that isn't worth that.
+No thanks. A perky little pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Breasts:Blunt:Size:Breasts:Medium]
+Not worth that much, even for a fine pair like that.
+Too steep. Even a fine pair like that isn't worth that.
+No thanks. A fine pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Breasts:Blunt:Size:Breasts:Large]
+Not worth that much, even for a big pair like that.
+Too steep. Even a big pair like that isn't worth that.
+No thanks. A big pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Breasts:Blunt:Size:Breasts:Huge]
+Not worth that much, even for an enormous pair like that.
+Too steep. Even an enormous pair like that isn't worth that.
+No thanks. An enormous pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Breasts:Blunt:Role:Courtesan]
+Not paying courtesan prices.
+No thanks. Find a richer mark.
+Too steep, courtesan. Not interested.
+
+[Row:TouchInvite:Decline:Price:Breasts:Blunt:Role:Entertainer]
+Not paying for that.
+I'll watch for free.
+No thanks, star.
+
+[Row:TouchInvite:Decline:Price:Butt:Polite]
+Your backside is lovely, but the sum is beyond me.
+Not today, I think, lovely as your backside is.
+A fine offer, but my purse is lighter than your backside deserves.
+
+[Row:TouchInvite:Decline:Price:Butt:Polite:Size:Butt:Big]
+So shapely a backside is lovely, but the sum is beyond me.
+Not today, I think, lovely as so shapely a backside is.
+A fine offer, but my purse is lighter than so shapely a backside deserves.
+
+[Row:TouchInvite:Decline:Price:Butt:Polite:Role:Courtesan]
+A courtesan of your quality deserves a richer patron than I.
+Not today. My purse cannot keep up with so fine a courtesan.
+Thank you, but I must pass, however tempting a courtesan you are.
+
+[Row:TouchInvite:Decline:Price:Butt:Polite:Role:Entertainer]
+A fine offer, but my purse only stretches to watching.
+Not today. I will be content in the audience.
+Thank you, but that is beyond my means.
+
+[Row:TouchInvite:Decline:Price:Butt:Normal]
+Not for that much, even with that backside.
+Too rich for me, as nice as that backside is.
+Maybe another time. That backside is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Butt:Normal:Size:Butt:Big]
+Not for that much, even with a backside as round as yours.
+Too rich for me, as nice as a backside as round as yours is.
+Maybe another time. A backside as round as yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Butt:Normal:Role:Courtesan]
+Too rich for me, courtesan.
+Not today. Courtesan prices are beyond me.
+Not today. Maybe when my purse is heavier.
+
+[Row:TouchInvite:Decline:Price:Butt:Normal:Role:Entertainer]
+I'll stick to the free show, thanks.
+Too rich for me, star.
+Maybe another time. The show's enough.
+
+[Row:TouchInvite:Decline:Price:Butt:Blunt]
+Not worth that much, even for that tush of yours.
+Too steep. Even that tush of yours isn't worth that.
+No thanks. That tush of yours isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Butt:Blunt:Size:Butt:Big]
+Not worth that much, even for a big round tush like that.
+Too steep. Even a big round tush like that isn't worth that.
+No thanks. A big round tush like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Butt:Blunt:Role:Courtesan]
+Not paying courtesan prices.
+No thanks. Find a richer mark.
+Too steep, courtesan. Not interested.
+
+[Row:TouchInvite:Decline:Price:Butt:Blunt:Role:Entertainer]
+Not paying for that.
+I'll watch for free.
+No thanks, star.
+
+[Row:TouchInvite:Decline:Price:Chest:Polite]
+Your chest is lovely, but the sum is beyond me.
+Not today, I think, lovely as your chest is.
+A fine offer, but my purse is lighter than your chest deserves.
+
+[Row:TouchInvite:Decline:Price:Chest:Polite:Size:Breasts:Small]
+So dainty a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so dainty a bosom is.
+A fine offer, but my purse is lighter than so dainty a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Chest:Polite:Size:Breasts:Medium]
+So lovely a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so lovely a bosom is.
+A fine offer, but my purse is lighter than so lovely a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Chest:Polite:Size:Breasts:Large]
+So generous a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so generous a bosom is.
+A fine offer, but my purse is lighter than so generous a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Chest:Polite:Size:Breasts:Huge]
+So magnificent a bosom is lovely, but the sum is beyond me.
+Not today, I think, lovely as so magnificent a bosom is.
+A fine offer, but my purse is lighter than so magnificent a bosom deserves.
+
+[Row:TouchInvite:Decline:Price:Chest:Polite:Role:Courtesan]
+A courtesan of your quality deserves a richer patron than I.
+Not today. My purse cannot keep up with so fine a courtesan.
+Thank you, but I must pass, however tempting a courtesan you are.
+
+[Row:TouchInvite:Decline:Price:Chest:Polite:Role:Entertainer]
+A fine offer, but my purse only stretches to watching.
+Not today. I will be content in the audience.
+Thank you, but that is beyond my means.
+
+[Row:TouchInvite:Decline:Price:Chest:Normal]
+Not for that much, even with that chest.
+Too rich for me, as nice as that chest is.
+Maybe another time. That chest is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Chest:Normal:Size:Breasts:Small]
+Not for that much, even with a sweet little bosom like yours.
+Too rich for me, as nice as a sweet little bosom like yours is.
+Maybe another time. A sweet little bosom like yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Chest:Normal:Size:Breasts:Medium]
+Not for that much, even with a bosom like yours.
+Too rich for me, as nice as a bosom like yours is.
+Maybe another time. A bosom like yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Chest:Normal:Size:Breasts:Large]
+Not for that much, even with a bosom as full as yours.
+Too rich for me, as nice as a bosom as full as yours is.
+Maybe another time. A bosom as full as yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Chest:Normal:Size:Breasts:Huge]
+Not for that much, even with a bosom as big as yours.
+Too rich for me, as nice as a bosom as big as yours is.
+Maybe another time. A bosom as big as yours is worth saving up for.
+
+[Row:TouchInvite:Decline:Price:Chest:Normal:Role:Courtesan]
+Too rich for me, courtesan.
+Not today. Courtesan prices are beyond me.
+Not today. Maybe when my purse is heavier.
+
+[Row:TouchInvite:Decline:Price:Chest:Normal:Role:Entertainer]
+I'll stick to the free show, thanks.
+Too rich for me, star.
+Maybe another time. The show's enough.
+
+[Row:TouchInvite:Decline:Price:Chest:Blunt]
+Not worth that much, even for that chest of yours.
+Too steep. Even that chest of yours isn't worth that.
+No thanks. That chest of yours isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Chest:Blunt:Size:Breasts:Small]
+Not worth that much, even for a perky little pair like that.
+Too steep. Even a perky little pair like that isn't worth that.
+No thanks. A perky little pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Chest:Blunt:Size:Breasts:Medium]
+Not worth that much, even for a fine pair like that.
+Too steep. Even a fine pair like that isn't worth that.
+No thanks. A fine pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Chest:Blunt:Size:Breasts:Large]
+Not worth that much, even for a big pair like that.
+Too steep. Even a big pair like that isn't worth that.
+No thanks. A big pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Chest:Blunt:Size:Breasts:Huge]
+Not worth that much, even for an enormous pair like that.
+Too steep. Even an enormous pair like that isn't worth that.
+No thanks. An enormous pair like that isn't worth that much.
+
+[Row:TouchInvite:Decline:Price:Chest:Blunt:Role:Courtesan]
+Not paying courtesan prices.
+No thanks. Find a richer mark.
+Too steep, courtesan. Not interested.
+
+[Row:TouchInvite:Decline:Price:Chest:Blunt:Role:Entertainer]
+Not paying for that.
+I'll watch for free.
+No thanks, star.
+
+# ---- Activity variants (CM 0.99.30+), also on the part keys so part lines don't hide them ----
+
+[Row:TouchInvite:Accept:Polite:Activity:Sitting]
+I would like that very much. Stay just as you are.
+Gladly. You look lovely sitting there.
+How could I refuse someone sitting so prettily?
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:Sitting]
+I would like that very much. Stay just as you are.
+Gladly. You look lovely sitting there.
+How could I refuse someone sitting so prettily?
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:Sitting]
+I would like that very much. Stay just as you are.
+Gladly. You look lovely sitting there.
+How could I refuse someone sitting so prettily?
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:Sitting]
+I would like that very much. Stay just as you are.
+Gladly. You look lovely sitting there.
+How could I refuse someone sitting so prettily?
+
+[Row:TouchInvite:Accept:Normal:Activity:Sitting]
+I'd like that. Stay sitting.
+Gladly. Don't get up.
+Don't mind if I do. Stay right there.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:Sitting]
+I'd like that. Stay sitting.
+Gladly. Don't get up.
+Don't mind if I do. Stay right there.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:Sitting]
+I'd like that. Stay sitting.
+Gladly. Don't get up.
+Don't mind if I do. Stay right there.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:Sitting]
+I'd like that. Stay sitting.
+Gladly. Don't get up.
+Don't mind if I do. Stay right there.
+
+[Row:TouchInvite:Accept:Blunt:Activity:Sitting]
+Don't get up. I'm coming over.
+Stay sitting. I'll handle the rest.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:Sitting]
+Don't get up. I'm coming over.
+Stay sitting. I'll handle the rest.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:Sitting]
+Don't get up. I'm coming over.
+Stay sitting. I'll handle the rest.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:Sitting]
+Don't get up. I'm coming over.
+Stay sitting. I'll handle the rest.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Polite:Activity:Dancing]
+I would be delighted. Keep dancing.
+Gladly. Do not stop dancing on my account.
+A touch mid-dance? I would like that very much.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:Dancing]
+I would be delighted. Keep dancing.
+Gladly. Do not stop dancing on my account.
+A touch mid-dance? I would like that very much.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:Dancing]
+I would be delighted. Keep dancing.
+Gladly. Do not stop dancing on my account.
+A touch mid-dance? I would like that very much.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:Dancing]
+I would be delighted. Keep dancing.
+Gladly. Do not stop dancing on my account.
+A touch mid-dance? I would like that very much.
+
+[Row:TouchInvite:Accept:Normal:Activity:Dancing]
+I'd like that. Keep dancing.
+Gladly. Don't stop moving.
+You don't have to ask me twice. Keep dancing.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:Dancing]
+I'd like that. Keep dancing.
+Gladly. Don't stop moving.
+You don't have to ask me twice. Keep dancing.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:Dancing]
+I'd like that. Keep dancing.
+Gladly. Don't stop moving.
+You don't have to ask me twice. Keep dancing.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:Dancing]
+I'd like that. Keep dancing.
+Gladly. Don't stop moving.
+You don't have to ask me twice. Keep dancing.
+
+[Row:TouchInvite:Accept:Blunt:Activity:Dancing]
+Keep dancing. I'm in.
+Don't stop moving. Yes.
+Don't mind if I do. Keep it up.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:Dancing]
+Keep dancing. I'm in.
+Don't stop moving. Yes.
+Don't mind if I do. Keep it up.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:Dancing]
+Keep dancing. I'm in.
+Don't stop moving. Yes.
+Don't mind if I do. Keep it up.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:Dancing]
+Keep dancing. I'm in.
+Don't stop moving. Yes.
+Don't mind if I do. Keep it up.
+
+[Row:TouchInvite:Accept:Polite:Activity:BentOver]
+Gladly. Do stay just like that.
+I would like that very much. Do not move.
+Bent so invitingly? I could hardly refuse.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:BentOver]
+Gladly. Do stay just like that.
+I would like that very much. Do not move.
+Bent so invitingly? I could hardly refuse.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:BentOver]
+Gladly. Do stay just like that.
+I would like that very much. Do not move.
+Bent so invitingly? I could hardly refuse.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:BentOver]
+Gladly. Do stay just like that.
+I would like that very much. Do not move.
+Bent so invitingly? I could hardly refuse.
+
+[Row:TouchInvite:Accept:Normal:Activity:BentOver]
+I'd like that. Stay bent over.
+Don't move. Gladly.
+Stay just like that. Yes.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:BentOver]
+I'd like that. Stay bent over.
+Don't move. Gladly.
+Stay just like that. Yes.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:BentOver]
+I'd like that. Stay bent over.
+Don't move. Gladly.
+Stay just like that. Yes.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:BentOver]
+I'd like that. Stay bent over.
+Don't move. Gladly.
+Stay just like that. Yes.
+
+[Row:TouchInvite:Accept:Blunt:Activity:BentOver]
+Stay bent over. I'm in.
+Don't move. Yes.
+Don't mind if I do. Stay like that.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:BentOver]
+Stay bent over. I'm in.
+Don't move. Yes.
+Don't mind if I do. Stay like that.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:BentOver]
+Stay bent over. I'm in.
+Don't move. Yes.
+Don't mind if I do. Stay like that.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:BentOver]
+Stay bent over. I'm in.
+Don't move. Yes.
+Don't mind if I do. Stay like that.
+
+[Row:TouchInvite:Accept:Polite:Activity:PleasuringSelf]
+Gladly. Allow me to lend a hand.
+I would like that very much. Do carry on.
+It would be my pleasure to help.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:PleasuringSelf]
+Gladly. Allow me to lend a hand.
+I would like that very much. Do carry on.
+It would be my pleasure to help.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:PleasuringSelf]
+Gladly. Allow me to lend a hand.
+I would like that very much. Do carry on.
+It would be my pleasure to help.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:PleasuringSelf]
+Gladly. Allow me to lend a hand.
+I would like that very much. Do carry on.
+It would be my pleasure to help.
+
+[Row:TouchInvite:Accept:Normal:Activity:PleasuringSelf]
+I'd like that. Happy to help.
+Gladly. Don't stop.
+Need a hand? Happy to.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:PleasuringSelf]
+I'd like that. Happy to help.
+Gladly. Don't stop.
+Need a hand? Happy to.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:PleasuringSelf]
+I'd like that. Happy to help.
+Gladly. Don't stop.
+Need a hand? Happy to.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:PleasuringSelf]
+I'd like that. Happy to help.
+Gladly. Don't stop.
+Need a hand? Happy to.
+
+[Row:TouchInvite:Accept:Blunt:Activity:PleasuringSelf]
+Don't stop. I'm helping.
+Move over. My turn to help.
+Yes. Keep going.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:PleasuringSelf]
+Don't stop. I'm helping.
+Move over. My turn to help.
+Yes. Keep going.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:PleasuringSelf]
+Don't stop. I'm helping.
+Move over. My turn to help.
+Yes. Keep going.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:PleasuringSelf]
+Don't stop. I'm helping.
+Move over. My turn to help.
+Yes. Keep going.
+
+[Row:TouchInvite:Accept:Polite:Activity:PleasureOral]
+Gladly. Do not stop on my account.
+I would like that very much. Carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:PleasureOral]
+Gladly. Do not stop on my account.
+I would like that very much. Carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:PleasureOral]
+Gladly. Do not stop on my account.
+I would like that very much. Carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:PleasureOral]
+Gladly. Do not stop on my account.
+I would like that very much. Carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:PleasureOral]
+I'd like that. Don't stop.
+Gladly. Keep your mouth busy.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:PleasureOral]
+I'd like that. Don't stop.
+Gladly. Keep your mouth busy.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:PleasureOral]
+I'd like that. Don't stop.
+Gladly. Keep your mouth busy.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:PleasureOral]
+I'd like that. Don't stop.
+Gladly. Keep your mouth busy.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Blunt:Activity:PleasureOral]
+Keep that mouth busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do. Keep going.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:PleasureOral]
+Keep that mouth busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do. Keep going.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:PleasureOral]
+Keep that mouth busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do. Keep going.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:PleasureOral]
+Keep that mouth busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do. Keep going.
+
+[Row:TouchInvite:Accept:Polite:Activity:PleasureHands]
+Gladly. Keep your hands busy.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:PleasureHands]
+Gladly. Keep your hands busy.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:PleasureHands]
+Gladly. Keep your hands busy.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:PleasureHands]
+Gladly. Keep your hands busy.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:PleasureHands]
+I'd like that. Don't stop.
+Gladly. Keep those hands working.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:PleasureHands]
+I'd like that. Don't stop.
+Gladly. Keep those hands working.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:PleasureHands]
+I'd like that. Don't stop.
+Gladly. Keep those hands working.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:PleasureHands]
+I'd like that. Don't stop.
+Gladly. Keep those hands working.
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Blunt:Activity:PleasureHands]
+Keep those hands busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:PleasureHands]
+Keep those hands busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:PleasureHands]
+Keep those hands busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:PleasureHands]
+Keep those hands busy. I'm in.
+Don't stop. Yes.
+Don't mind if I do.
+
+[Row:TouchInvite:Accept:Polite:Activity:Intercourse]
+Gladly, if I am not intruding.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:Intercourse]
+Gladly, if I am not intruding.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:Intercourse]
+Gladly, if I am not intruding.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:Intercourse]
+Gladly, if I am not intruding.
+I would like that very much. Do carry on.
+Your partner will not mind, I trust. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:Intercourse]
+I'd like that. Don't stop.
+Gladly. Room for one more hand?
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:Intercourse]
+I'd like that. Don't stop.
+Gladly. Room for one more hand?
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:Intercourse]
+I'd like that. Don't stop.
+Gladly. Room for one more hand?
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:Intercourse]
+I'd like that. Don't stop.
+Gladly. Room for one more hand?
+Don't mind if I do. Carry on.
+
+[Row:TouchInvite:Accept:Blunt:Activity:Intercourse]
+Don't stop. I'm in.
+Room for one more? Good.
+Yes. Keep going.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:Intercourse]
+Don't stop. I'm in.
+Room for one more? Good.
+Yes. Keep going.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:Intercourse]
+Don't stop. I'm in.
+Room for one more? Good.
+Yes. Keep going.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:Intercourse]
+Don't stop. I'm in.
+Room for one more? Good.
+Yes. Keep going.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:Sitting]
+Thank you, but I shall let you rest.
+Another time. Stay comfortable.
+A kind offer, but do keep your seat.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:Sitting]
+Thank you, but I shall let you rest.
+Another time. Stay comfortable.
+A kind offer, but do keep your seat.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:Sitting]
+Thank you, but I shall let you rest.
+Another time. Stay comfortable.
+A kind offer, but do keep your seat.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:Sitting]
+Thank you, but I shall let you rest.
+Another time. Stay comfortable.
+A kind offer, but do keep your seat.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:Sitting]
+Maybe later. Stay comfortable.
+Not now. Enjoy your seat.
+Tempting, but I'll let you sit.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:Sitting]
+Maybe later. Stay comfortable.
+Not now. Enjoy your seat.
+Tempting, but I'll let you sit.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:Sitting]
+Maybe later. Stay comfortable.
+Not now. Enjoy your seat.
+Tempting, but I'll let you sit.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:Sitting]
+Maybe later. Stay comfortable.
+Not now. Enjoy your seat.
+Tempting, but I'll let you sit.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:Sitting]
+Not now. Stay put.
+Pass. Enjoy the seat.
+No thanks. Keep sitting.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:Sitting]
+Not now. Stay put.
+Pass. Enjoy the seat.
+No thanks. Keep sitting.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:Sitting]
+Not now. Stay put.
+Pass. Enjoy the seat.
+No thanks. Keep sitting.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:Sitting]
+Not now. Stay put.
+Pass. Enjoy the seat.
+No thanks. Keep sitting.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:Dancing]
+Thank you, but I shall not interrupt your dance.
+Another time. Dance on.
+A kind offer, but the dance is yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:Dancing]
+Thank you, but I shall not interrupt your dance.
+Another time. Dance on.
+A kind offer, but the dance is yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:Dancing]
+Thank you, but I shall not interrupt your dance.
+Another time. Dance on.
+A kind offer, but the dance is yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:Dancing]
+Thank you, but I shall not interrupt your dance.
+Another time. Dance on.
+A kind offer, but the dance is yours.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:Dancing]
+Maybe later. Keep dancing.
+Not now. Don't let me stop the dance.
+Tempting, but I'll just watch.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:Dancing]
+Maybe later. Keep dancing.
+Not now. Don't let me stop the dance.
+Tempting, but I'll just watch.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:Dancing]
+Maybe later. Keep dancing.
+Not now. Don't let me stop the dance.
+Tempting, but I'll just watch.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:Dancing]
+Maybe later. Keep dancing.
+Not now. Don't let me stop the dance.
+Tempting, but I'll just watch.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:Dancing]
+Not now. Dance.
+Pass. Keep moving.
+No thanks. I'll watch.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:Dancing]
+Not now. Dance.
+Pass. Keep moving.
+No thanks. I'll watch.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:Dancing]
+Not now. Dance.
+Pass. Keep moving.
+No thanks. I'll watch.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:Dancing]
+Not now. Dance.
+Pass. Keep moving.
+No thanks. I'll watch.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:BentOver]
+Thank you, but I shall leave you to it.
+Another time, perhaps, tempting as the view is.
+Tempting, but I must decline.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:BentOver]
+Thank you, but I shall leave you to it.
+Another time, perhaps, tempting as the view is.
+Tempting, but I must decline.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:BentOver]
+Thank you, but I shall leave you to it.
+Another time, perhaps, tempting as the view is.
+Tempting, but I must decline.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:BentOver]
+Thank you, but I shall leave you to it.
+Another time, perhaps, tempting as the view is.
+Tempting, but I must decline.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:BentOver]
+Maybe later. Carry on.
+Not now, tempting as that is.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:BentOver]
+Maybe later. Carry on.
+Not now, tempting as that is.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:BentOver]
+Maybe later. Carry on.
+Not now, tempting as that is.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:BentOver]
+Maybe later. Carry on.
+Not now, tempting as that is.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:BentOver]
+Not now.
+Pass. Carry on.
+No thanks. Tempting, though.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:BentOver]
+Not now.
+Pass. Carry on.
+No thanks. Tempting, though.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:BentOver]
+Not now.
+Pass. Carry on.
+No thanks. Tempting, though.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:BentOver]
+Not now.
+Pass. Carry on.
+No thanks. Tempting, though.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:PleasuringSelf]
+Thank you, but I shall leave you to your pleasure.
+Another time. Do carry on.
+You seem well able to manage alone. I shall leave you to it.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:PleasuringSelf]
+Thank you, but I shall leave you to your pleasure.
+Another time. Do carry on.
+You seem well able to manage alone. I shall leave you to it.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:PleasuringSelf]
+Thank you, but I shall leave you to your pleasure.
+Another time. Do carry on.
+You seem well able to manage alone. I shall leave you to it.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:PleasuringSelf]
+Thank you, but I shall leave you to your pleasure.
+Another time. Do carry on.
+You seem well able to manage alone. I shall leave you to it.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:PleasuringSelf]
+Maybe later. Carry on.
+You look like you're doing fine on your own.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:PleasuringSelf]
+Maybe later. Carry on.
+You look like you're doing fine on your own.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:PleasuringSelf]
+Maybe later. Carry on.
+You look like you're doing fine on your own.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:PleasuringSelf]
+Maybe later. Carry on.
+You look like you're doing fine on your own.
+I'll leave you to it.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:PleasuringSelf]
+Carry on. I'll pass.
+You're doing fine alone.
+Not now. Keep at it.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:PleasuringSelf]
+Carry on. I'll pass.
+You're doing fine alone.
+Not now. Keep at it.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:PleasuringSelf]
+Carry on. I'll pass.
+You're doing fine alone.
+Not now. Keep at it.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:PleasuringSelf]
+Carry on. I'll pass.
+You're doing fine alone.
+Not now. Keep at it.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:PleasureOral]
+Thank you, but I shall leave you two to it.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:PleasureOral]
+Thank you, but I shall leave you two to it.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:PleasureOral]
+Thank you, but I shall leave you two to it.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:PleasureOral]
+Thank you, but I shall leave you two to it.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:PleasureOral]
+Maybe later. You look busy.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:PleasureOral]
+Maybe later. You look busy.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:PleasureOral]
+Maybe later. You look busy.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:PleasureOral]
+Maybe later. You look busy.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:PleasureOral]
+You're busy. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:PleasureOral]
+You're busy. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:PleasureOral]
+You're busy. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:PleasureOral]
+You're busy. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:PleasureHands]
+Thank you, but your hands are quite full.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:PleasureHands]
+Thank you, but your hands are quite full.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:PleasureHands]
+Thank you, but your hands are quite full.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:PleasureHands]
+Thank you, but your hands are quite full.
+Another time. Your partner needs you.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:PleasureHands]
+Maybe later. Your hands are full.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:PleasureHands]
+Maybe later. Your hands are full.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:PleasureHands]
+Maybe later. Your hands are full.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:PleasureHands]
+Maybe later. Your hands are full.
+I'll leave you two to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:PleasureHands]
+Your hands are full. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:PleasureHands]
+Your hands are full. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:PleasureHands]
+Your hands are full. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:PleasureHands]
+Your hands are full. I'll pass.
+Carry on, you two.
+Not now. Get back to it.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:Intercourse]
+Thank you, but I shall leave you two be.
+Another time. Do carry on.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:Intercourse]
+Thank you, but I shall leave you two be.
+Another time. Do carry on.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:Intercourse]
+Thank you, but I shall leave you two be.
+Another time. Do carry on.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:Intercourse]
+Thank you, but I shall leave you two be.
+Another time. Do carry on.
+I would not dream of intruding.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:Intercourse]
+Maybe later. You two carry on.
+I'll leave you to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:Intercourse]
+Maybe later. You two carry on.
+I'll leave you to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:Intercourse]
+Maybe later. You two carry on.
+I'll leave you to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:Intercourse]
+Maybe later. You two carry on.
+I'll leave you to it.
+Not now. Don't let me interrupt.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:Intercourse]
+Carry on, you two.
+Not now. Get back to it.
+Pass. Don't stop on my account.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:Intercourse]
+Carry on, you two.
+Not now. Get back to it.
+Pass. Don't stop on my account.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:Intercourse]
+Carry on, you two.
+Not now. Get back to it.
+Pass. Don't stop on my account.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:Intercourse]
+Carry on, you two.
+Not now. Get back to it.
+Pass. Don't stop on my account.
+
+[Row:TouchInvite:Pay:Polite:Activity:Sitting]
+Very well, %gold. Stay seated.
+Here is %gold. Do not get up.
+%gold it is, and you need not rise.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Activity:Sitting]
+Very well, %gold. Stay seated.
+Here is %gold. Do not get up.
+%gold it is, and you need not rise.
+
+[Row:TouchInvite:Pay:Butt:Polite:Activity:Sitting]
+Very well, %gold. Stay seated.
+Here is %gold. Do not get up.
+%gold it is, and you need not rise.
+
+[Row:TouchInvite:Pay:Chest:Polite:Activity:Sitting]
+Very well, %gold. Stay seated.
+Here is %gold. Do not get up.
+%gold it is, and you need not rise.
+
+[Row:TouchInvite:Pay:Normal:Activity:Sitting]
+Deal. %gold, and stay sitting.
+Here's %gold. Don't get up.
+%gold it is. Stay comfortable.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Activity:Sitting]
+Deal. %gold, and stay sitting.
+Here's %gold. Don't get up.
+%gold it is. Stay comfortable.
+
+[Row:TouchInvite:Pay:Butt:Normal:Activity:Sitting]
+Deal. %gold, and stay sitting.
+Here's %gold. Don't get up.
+%gold it is. Stay comfortable.
+
+[Row:TouchInvite:Pay:Chest:Normal:Activity:Sitting]
+Deal. %gold, and stay sitting.
+Here's %gold. Don't get up.
+%gold it is. Stay comfortable.
+
+[Row:TouchInvite:Pay:Blunt:Activity:Sitting]
+%gold. Stay put.
+Here's %gold. Don't move.
+Take the %gold. Stay sitting.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Activity:Sitting]
+%gold. Stay put.
+Here's %gold. Don't move.
+Take the %gold. Stay sitting.
+
+[Row:TouchInvite:Pay:Butt:Blunt:Activity:Sitting]
+%gold. Stay put.
+Here's %gold. Don't move.
+Take the %gold. Stay sitting.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Activity:Sitting]
+%gold. Stay put.
+Here's %gold. Don't move.
+Take the %gold. Stay sitting.
+
+[Row:TouchInvite:Pay:Polite:Activity:Dancing]
+Very well, %gold. Keep dancing.
+Here is %gold, for the dancer.
+%gold it is. Do not stop the dance.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Activity:Dancing]
+Very well, %gold. Keep dancing.
+Here is %gold, for the dancer.
+%gold it is. Do not stop the dance.
+
+[Row:TouchInvite:Pay:Butt:Polite:Activity:Dancing]
+Very well, %gold. Keep dancing.
+Here is %gold, for the dancer.
+%gold it is. Do not stop the dance.
+
+[Row:TouchInvite:Pay:Chest:Polite:Activity:Dancing]
+Very well, %gold. Keep dancing.
+Here is %gold, for the dancer.
+%gold it is. Do not stop the dance.
+
+[Row:TouchInvite:Pay:Normal:Activity:Dancing]
+Deal. %gold, and keep dancing.
+Here's %gold. Keep moving.
+%gold it is. Don't stop dancing.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Activity:Dancing]
+Deal. %gold, and keep dancing.
+Here's %gold. Keep moving.
+%gold it is. Don't stop dancing.
+
+[Row:TouchInvite:Pay:Butt:Normal:Activity:Dancing]
+Deal. %gold, and keep dancing.
+Here's %gold. Keep moving.
+%gold it is. Don't stop dancing.
+
+[Row:TouchInvite:Pay:Chest:Normal:Activity:Dancing]
+Deal. %gold, and keep dancing.
+Here's %gold. Keep moving.
+%gold it is. Don't stop dancing.
+
+[Row:TouchInvite:Pay:Blunt:Activity:Dancing]
+%gold. Keep dancing.
+Here's %gold. Keep moving.
+Take the %gold. Dance.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Activity:Dancing]
+%gold. Keep dancing.
+Here's %gold. Keep moving.
+Take the %gold. Dance.
+
+[Row:TouchInvite:Pay:Butt:Blunt:Activity:Dancing]
+%gold. Keep dancing.
+Here's %gold. Keep moving.
+Take the %gold. Dance.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Activity:Dancing]
+%gold. Keep dancing.
+Here's %gold. Keep moving.
+Take the %gold. Dance.
+
+[Row:TouchInvite:Pay:Polite:Activity:BentOver]
+Very well, %gold. Stay just so.
+Here is %gold. Do not move.
+%gold it is. Stay as you are.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Activity:BentOver]
+Very well, %gold. Stay just so.
+Here is %gold. Do not move.
+%gold it is. Stay as you are.
+
+[Row:TouchInvite:Pay:Butt:Polite:Activity:BentOver]
+Very well, %gold. Stay just so.
+Here is %gold. Do not move.
+%gold it is. Stay as you are.
+
+[Row:TouchInvite:Pay:Chest:Polite:Activity:BentOver]
+Very well, %gold. Stay just so.
+Here is %gold. Do not move.
+%gold it is. Stay as you are.
+
+[Row:TouchInvite:Pay:Normal:Activity:BentOver]
+Deal. %gold, and stay bent over.
+Here's %gold. Don't move.
+%gold it is. Stay like that.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Activity:BentOver]
+Deal. %gold, and stay bent over.
+Here's %gold. Don't move.
+%gold it is. Stay like that.
+
+[Row:TouchInvite:Pay:Butt:Normal:Activity:BentOver]
+Deal. %gold, and stay bent over.
+Here's %gold. Don't move.
+%gold it is. Stay like that.
+
+[Row:TouchInvite:Pay:Chest:Normal:Activity:BentOver]
+Deal. %gold, and stay bent over.
+Here's %gold. Don't move.
+%gold it is. Stay like that.
+
+[Row:TouchInvite:Pay:Blunt:Activity:BentOver]
+%gold. Stay bent over.
+Here's %gold. Don't move.
+Take the %gold. Stay put.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Activity:BentOver]
+%gold. Stay bent over.
+Here's %gold. Don't move.
+Take the %gold. Stay put.
+
+[Row:TouchInvite:Pay:Butt:Blunt:Activity:BentOver]
+%gold. Stay bent over.
+Here's %gold. Don't move.
+Take the %gold. Stay put.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Activity:BentOver]
+%gold. Stay bent over.
+Here's %gold. Don't move.
+Take the %gold. Stay put.
+
+[Row:TouchInvite:Pay:Polite:Activity:PleasuringSelf]
+Very well, %gold. Do carry on.
+Here is %gold. Do not stop.
+%gold it is, and please continue.
+
+[Row:TouchInvite:Pay:Breasts:Polite:Activity:PleasuringSelf]
+Very well, %gold. Do carry on.
+Here is %gold. Do not stop.
+%gold it is, and please continue.
+
+[Row:TouchInvite:Pay:Butt:Polite:Activity:PleasuringSelf]
+Very well, %gold. Do carry on.
+Here is %gold. Do not stop.
+%gold it is, and please continue.
+
+[Row:TouchInvite:Pay:Chest:Polite:Activity:PleasuringSelf]
+Very well, %gold. Do carry on.
+Here is %gold. Do not stop.
+%gold it is, and please continue.
+
+[Row:TouchInvite:Pay:Normal:Activity:PleasuringSelf]
+Deal. %gold, and keep going.
+Here's %gold. Don't stop.
+%gold it is. Carry on.
+
+[Row:TouchInvite:Pay:Breasts:Normal:Activity:PleasuringSelf]
+Deal. %gold, and keep going.
+Here's %gold. Don't stop.
+%gold it is. Carry on.
+
+[Row:TouchInvite:Pay:Butt:Normal:Activity:PleasuringSelf]
+Deal. %gold, and keep going.
+Here's %gold. Don't stop.
+%gold it is. Carry on.
+
+[Row:TouchInvite:Pay:Chest:Normal:Activity:PleasuringSelf]
+Deal. %gold, and keep going.
+Here's %gold. Don't stop.
+%gold it is. Carry on.
+
+[Row:TouchInvite:Pay:Blunt:Activity:PleasuringSelf]
+%gold. Keep going.
+Here's %gold. Don't stop.
+Take the %gold. Keep at it.
+
+[Row:TouchInvite:Pay:Breasts:Blunt:Activity:PleasuringSelf]
+%gold. Keep going.
+Here's %gold. Don't stop.
+Take the %gold. Keep at it.
+
+[Row:TouchInvite:Pay:Butt:Blunt:Activity:PleasuringSelf]
+%gold. Keep going.
+Here's %gold. Don't stop.
+Take the %gold. Keep at it.
+
+[Row:TouchInvite:Pay:Chest:Blunt:Activity:PleasuringSelf]
+%gold. Keep going.
+Here's %gold. Don't stop.
+Take the %gold. Keep at it.
+
+[Row:TouchInvite:Tease:Free:Polite:Activity:Sitting]
+Only if you stay seated so prettily.
+You will have to rise and ask me properly.
+So forward, and without even getting up.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Activity:Sitting]
+Only if you stay seated so prettily.
+You will have to rise and ask me properly.
+So forward, and without even getting up.
+
+[Row:TouchInvite:Tease:Free:Butt:Polite:Activity:Sitting]
+Only if you stay seated so prettily.
+You will have to rise and ask me properly.
+So forward, and without even getting up.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Activity:Sitting]
+Only if you stay seated so prettily.
+You will have to rise and ask me properly.
+So forward, and without even getting up.
+
+[Row:TouchInvite:Tease:Free:Normal:Activity:Sitting]
+Too lazy to get up and ask?
+Maybe, if you ask nicely from there.
+Offering from your seat? Bold.
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Activity:Sitting]
+Too lazy to get up and ask?
+Maybe, if you ask nicely from there.
+Offering from your seat? Bold.
+
+[Row:TouchInvite:Tease:Free:Butt:Normal:Activity:Sitting]
+Too lazy to get up and ask?
+Maybe, if you ask nicely from there.
+Offering from your seat? Bold.
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Activity:Sitting]
+Too lazy to get up and ask?
+Maybe, if you ask nicely from there.
+Offering from your seat? Bold.
+
+[Row:TouchInvite:Tease:Free:Blunt:Activity:Sitting]
+Get up and ask properly.
+Not even getting up for me?
+Beg a little first.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Activity:Sitting]
+Get up and ask properly.
+Not even getting up for me?
+Beg a little first.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt:Activity:Sitting]
+Get up and ask properly.
+Not even getting up for me?
+Beg a little first.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Activity:Sitting]
+Get up and ask properly.
+Not even getting up for me?
+Beg a little first.
+
+[Row:TouchInvite:Tease:Free:Polite:Activity:Dancing]
+Only if you keep dancing.
+Dance a little longer, and perhaps.
+Such an offer, mid-dance. I may need convincing.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Activity:Dancing]
+Only if you keep dancing.
+Dance a little longer, and perhaps.
+Such an offer, mid-dance. I may need convincing.
+
+[Row:TouchInvite:Tease:Free:Butt:Polite:Activity:Dancing]
+Only if you keep dancing.
+Dance a little longer, and perhaps.
+Such an offer, mid-dance. I may need convincing.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Activity:Dancing]
+Only if you keep dancing.
+Dance a little longer, and perhaps.
+Such an offer, mid-dance. I may need convincing.
+
+[Row:TouchInvite:Tease:Free:Normal:Activity:Dancing]
+Keep dancing and maybe.
+Dance a bit more first.
+Offering mid-dance? Show me more.
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Activity:Dancing]
+Keep dancing and maybe.
+Dance a bit more first.
+Offering mid-dance? Show me more.
+
+[Row:TouchInvite:Tease:Free:Butt:Normal:Activity:Dancing]
+Keep dancing and maybe.
+Dance a bit more first.
+Offering mid-dance? Show me more.
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Activity:Dancing]
+Keep dancing and maybe.
+Dance a bit more first.
+Offering mid-dance? Show me more.
+
+[Row:TouchInvite:Tease:Free:Blunt:Activity:Dancing]
+Dance first.
+Keep moving and we'll see.
+Earn it. Dance.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Activity:Dancing]
+Dance first.
+Keep moving and we'll see.
+Earn it. Dance.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt:Activity:Dancing]
+Dance first.
+Keep moving and we'll see.
+Earn it. Dance.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Activity:Dancing]
+Dance first.
+Keep moving and we'll see.
+Earn it. Dance.
+
+[Row:TouchInvite:Tease:Free:Polite:Activity:BentOver]
+Only if you stay bent just so.
+Such a bold offer, from such a pose.
+Ask me nicely, and stay as you are.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Activity:BentOver]
+Only if you stay bent just so.
+Such a bold offer, from such a pose.
+Ask me nicely, and stay as you are.
+
+[Row:TouchInvite:Tease:Free:Butt:Polite:Activity:BentOver]
+Only if you stay bent just so.
+Such a bold offer, from such a pose.
+Ask me nicely, and stay as you are.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Activity:BentOver]
+Only if you stay bent just so.
+Such a bold offer, from such a pose.
+Ask me nicely, and stay as you are.
+
+[Row:TouchInvite:Tease:Free:Normal:Activity:BentOver]
+Stay bent over and maybe.
+Bold, offering like that.
+Ask nicely. Don't get up.
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Activity:BentOver]
+Stay bent over and maybe.
+Bold, offering like that.
+Ask nicely. Don't get up.
+
+[Row:TouchInvite:Tease:Free:Butt:Normal:Activity:BentOver]
+Stay bent over and maybe.
+Bold, offering like that.
+Ask nicely. Don't get up.
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Activity:BentOver]
+Stay bent over and maybe.
+Bold, offering like that.
+Ask nicely. Don't get up.
+
+[Row:TouchInvite:Tease:Free:Blunt:Activity:BentOver]
+Stay like that and ask again.
+Beg a little, bent over like that.
+Ask properly. Stay put.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Activity:BentOver]
+Stay like that and ask again.
+Beg a little, bent over like that.
+Ask properly. Stay put.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt:Activity:BentOver]
+Stay like that and ask again.
+Beg a little, bent over like that.
+Ask properly. Stay put.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Activity:BentOver]
+Stay like that and ask again.
+Beg a little, bent over like that.
+Ask properly. Stay put.
+
+[Row:TouchInvite:Tease:Free:Polite:Activity:PleasuringSelf]
+You seem to be managing well enough alone.
+Ask me nicely, and do not stop.
+Such generosity, and you are already so busy.
+
+[Row:TouchInvite:Tease:Free:Breasts:Polite:Activity:PleasuringSelf]
+You seem to be managing well enough alone.
+Ask me nicely, and do not stop.
+Such generosity, and you are already so busy.
+
+[Row:TouchInvite:Tease:Free:Butt:Polite:Activity:PleasuringSelf]
+You seem to be managing well enough alone.
+Ask me nicely, and do not stop.
+Such generosity, and you are already so busy.
+
+[Row:TouchInvite:Tease:Free:Chest:Polite:Activity:PleasuringSelf]
+You seem to be managing well enough alone.
+Ask me nicely, and do not stop.
+Such generosity, and you are already so busy.
+
+[Row:TouchInvite:Tease:Free:Normal:Activity:PleasuringSelf]
+Looks like you've got it handled.
+Ask nicely. Don't stop.
+You seem to be doing fine on your own.
+
+[Row:TouchInvite:Tease:Free:Breasts:Normal:Activity:PleasuringSelf]
+Looks like you've got it handled.
+Ask nicely. Don't stop.
+You seem to be doing fine on your own.
+
+[Row:TouchInvite:Tease:Free:Butt:Normal:Activity:PleasuringSelf]
+Looks like you've got it handled.
+Ask nicely. Don't stop.
+You seem to be doing fine on your own.
+
+[Row:TouchInvite:Tease:Free:Chest:Normal:Activity:PleasuringSelf]
+Looks like you've got it handled.
+Ask nicely. Don't stop.
+You seem to be doing fine on your own.
+
+[Row:TouchInvite:Tease:Free:Blunt:Activity:PleasuringSelf]
+You're doing fine alone.
+Beg first. Keep going.
+Ask nicely. Hands busy, though.
+
+[Row:TouchInvite:Tease:Free:Breasts:Blunt:Activity:PleasuringSelf]
+You're doing fine alone.
+Beg first. Keep going.
+Ask nicely. Hands busy, though.
+
+[Row:TouchInvite:Tease:Free:Butt:Blunt:Activity:PleasuringSelf]
+You're doing fine alone.
+Beg first. Keep going.
+Ask nicely. Hands busy, though.
+
+[Row:TouchInvite:Tease:Free:Chest:Blunt:Activity:PleasuringSelf]
+You're doing fine alone.
+Beg first. Keep going.
+Ask nicely. Hands busy, though.
+
+[Row:TouchInvite:Accept:Polite:Activity:PleasureOral:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:PleasureOral:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:PleasureOral:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:PleasureOral:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:PleasureOral:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:PleasureOral:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:PleasureOral:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:PleasureOral:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Blunt:Activity:PleasureOral:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:PleasureOral:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:PleasureOral:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:PleasureOral:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Polite:Activity:PleasureOral:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:PleasureOral:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:PleasureOral:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:PleasureOral:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:PleasureOral:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:PleasureOral:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:PleasureOral:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:PleasureOral:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Blunt:Activity:PleasureOral:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:PleasureOral:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:PleasureOral:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:PleasureOral:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:PleasureOral:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:PleasureOral:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:PleasureOral:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:PleasureOral:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:PleasureOral:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:PleasureOral:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:PleasureOral:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:PleasureOral:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:PleasureOral:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:PleasureOral:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:PleasureOral:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:PleasureOral:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:PleasureOral:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:PleasureOral:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:PleasureOral:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:PleasureOral:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:PleasureOral:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:PleasureOral:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:PleasureOral:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:PleasureOral:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:PleasureOral:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:PleasureOral:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:PleasureOral:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:PleasureOral:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Accept:Polite:Activity:PleasureHands:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:PleasureHands:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:PleasureHands:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:PleasureHands:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:PleasureHands:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:PleasureHands:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:PleasureHands:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:PleasureHands:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Blunt:Activity:PleasureHands:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:PleasureHands:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:PleasureHands:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:PleasureHands:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Polite:Activity:PleasureHands:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:PleasureHands:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:PleasureHands:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:PleasureHands:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:PleasureHands:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:PleasureHands:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:PleasureHands:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:PleasureHands:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Blunt:Activity:PleasureHands:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:PleasureHands:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:PleasureHands:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:PleasureHands:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:PleasureHands:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:PleasureHands:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:PleasureHands:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:PleasureHands:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:PleasureHands:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:PleasureHands:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:PleasureHands:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:PleasureHands:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:PleasureHands:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:PleasureHands:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:PleasureHands:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:PleasureHands:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:PleasureHands:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:PleasureHands:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:PleasureHands:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:PleasureHands:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:PleasureHands:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:PleasureHands:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:PleasureHands:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:PleasureHands:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:PleasureHands:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:PleasureHands:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:PleasureHands:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:PleasureHands:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Accept:Polite:Activity:Intercourse:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:Intercourse:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:Intercourse:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:Intercourse:Male]
+Gladly, if he does not mind sharing.
+I would like that very much, as long as he keeps you busy.
+He will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:Intercourse:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:Intercourse:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:Intercourse:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:Intercourse:Male]
+I'd like that, if he doesn't mind.
+Gladly. Don't stop on his account.
+He looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Blunt:Activity:Intercourse:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:Intercourse:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:Intercourse:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:Intercourse:Male]
+He won't mind. I'm in.
+He's busy. So am I, now.
+Keep him happy. I'm in.
+
+[Row:TouchInvite:Accept:Polite:Activity:Intercourse:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Breasts:Polite:Activity:Intercourse:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Butt:Polite:Activity:Intercourse:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Chest:Polite:Activity:Intercourse:Female]
+Gladly, if she does not mind sharing.
+I would like that very much, as long as she keeps you busy.
+She will hardly notice. Gladly.
+
+[Row:TouchInvite:Accept:Normal:Activity:Intercourse:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Breasts:Normal:Activity:Intercourse:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Butt:Normal:Activity:Intercourse:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Chest:Normal:Activity:Intercourse:Female]
+I'd like that, if she doesn't mind.
+Gladly. Don't stop on her account.
+She looks too busy to mind. Yes.
+
+[Row:TouchInvite:Accept:Blunt:Activity:Intercourse:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Breasts:Blunt:Activity:Intercourse:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Butt:Blunt:Activity:Intercourse:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Accept:Chest:Blunt:Activity:Intercourse:Female]
+She won't mind. I'm in.
+She's busy. So am I, now.
+Keep her happy. I'm in.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:Intercourse:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:Intercourse:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:Intercourse:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:Intercourse:Male]
+Thank you, but I shall leave you to him.
+Another time. He needs you more.
+I would not dream of intruding on him.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:Intercourse:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:Intercourse:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:Intercourse:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:Intercourse:Male]
+Maybe later. He looks like he needs you.
+I'll leave you two to it.
+Not now. Don't keep him waiting.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:Intercourse:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:Intercourse:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:Intercourse:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:Intercourse:Male]
+Get back to him. I'll pass.
+He's waiting. Carry on.
+Not now. He's all yours.
+
+[Row:TouchInvite:Decline:Free:Polite:Activity:Intercourse:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Breasts:Polite:Activity:Intercourse:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Butt:Polite:Activity:Intercourse:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Chest:Polite:Activity:Intercourse:Female]
+Thank you, but I shall leave you to her.
+Another time. She needs you more.
+I would not dream of intruding on her.
+
+[Row:TouchInvite:Decline:Free:Normal:Activity:Intercourse:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Breasts:Normal:Activity:Intercourse:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Butt:Normal:Activity:Intercourse:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Chest:Normal:Activity:Intercourse:Female]
+Maybe later. She looks like she needs you.
+I'll leave you two to it.
+Not now. Don't keep her waiting.
+
+[Row:TouchInvite:Decline:Free:Blunt:Activity:Intercourse:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Breasts:Blunt:Activity:Intercourse:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Butt:Blunt:Activity:Intercourse:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
+
+[Row:TouchInvite:Decline:Free:Chest:Blunt:Activity:Intercourse:Female]
+Get back to her. I'll pass.
+She's waiting. Carry on.
+Not now. She's all yours.
