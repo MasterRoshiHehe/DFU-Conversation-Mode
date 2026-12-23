@@ -4111,3 +4111,1373 @@ Turn around. She's busy, and so am I.
 Get out! She's not stopping and I'm not talking!
 Can't you see she and I are busy?
 Out, before she gets up to throw you out.
+
+# Activity x web tags (NPC Writer 2, Builder 2 keys CM 0.99.34 step ActivityWeb, user go 12-23 08:57 local): [<key>:Activity:<Act>:<Tag>], partner-neutral.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Innocent]
+Oh! Oh no. Hello. I didn't think anyone would come in.
+I was only... well, you saw. Hello, I suppose.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Innocent]
+Please don't tell anyone what you saw.
+I'm so embarrassed. What is it you need?
+[Greet:Angry:Activity:PleasuringSelf:Arch:Innocent]
+You shouldn't be here! This was meant to be private!
+Go away, please! I've never been so mortified.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Everyman]
+Well, you've caught me. Happens to everyone, doesn't it?
+Hello. Not my finest moment, but there it is.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Everyman]
+Can't a body have a moment to itself? What is it?
+We all do it. Now, what do you want?
+[Greet:Angry:Activity:PleasuringSelf:Arch:Everyman]
+Of all the people to walk in. Go on, what?
+Some privacy would be nice, for once in my life.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Hero]
+Ha! Caught with my guard down for once. Hello.
+Even a hero needs a moment of relief. Hello there.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Hero]
+I've faced worse than embarrassment. What is it?
+Say your piece. I'll not be shamed by this.
+[Greet:Angry:Activity:PleasuringSelf:Arch:Hero]
+You'd ambush someone like this? Have you no honour?
+Out! A warrior deserves privacy too.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Explorer]
+Ha! You've found something new to see. Hello.
+Well, every journey has its surprises. Hello!
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Explorer]
+You've stumbled into the wrong camp, it seems. Yes?
+Curious, are you? What is it?
+[Greet:Angry:Activity:PleasuringSelf:Arch:Explorer]
+Explore somewhere else!
+I came out here to be alone, and here you are.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Creator]
+Oh, hello. Inspiration strikes in odd ways, doesn't it?
+Ha, you've caught me between projects. Hello.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Creator]
+I was clearing my head. What is it?
+Even artisans need a break. Yes?
+[Greet:Angry:Activity:PleasuringSelf:Arch:Creator]
+You've ruined my concentration completely.
+Out! I was finally relaxed enough to work.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Ruler]
+You find me indisposed. You may speak, briefly.
+Well. This is not how audiences are usually held.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Ruler]
+You will forget what you saw. Now, what is it?
+Speak, and then leave me to my privacy.
+[Greet:Angry:Activity:PleasuringSelf:Arch:Ruler]
+How dare you intrude upon me like this!
+Get out, before I have you removed.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Magician]
+Ah, hello. Not every ritual involves candles.
+You've caught me channelling something rather personal.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Magician]
+A private working. What is it you want?
+I was focusing my energies. Speak.
+[Greet:Angry:Activity:PleasuringSelf:Arch:Magician]
+You've broken my concentration, fool.
+Out, before I practise something less pleasant on you.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Lover]
+Mm, hello, darling. You've arrived at the best moment.
+Oh, you. Come closer, I don't bite. Much.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Lover]
+I was thinking of someone. Could have been you.
+You've caught me dreaming. What is it?
+[Greet:Angry:Activity:PleasuringSelf:Arch:Lover]
+Even I like a little privacy now and then.
+You could have knocked. Well, you couldn't, but still.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Caregiver]
+Oh dear. Hello. I do take care of myself sometimes too.
+Oh! Well, hello. Are you all right? I am. Mostly.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Caregiver]
+I'm fine, really. What do you need?
+Don't worry about me. What is it?
+[Greet:Angry:Activity:PleasuringSelf:Arch:Caregiver]
+Can't I have one moment to myself?
+I look after everyone else. Leave me this.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Jester]
+Ha! Welcome to the show. The only show I do solo.
+Hello! You've caught the jester without a crowd.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Jester]
+Surprise! Not the trick I usually do. What is it?
+You want a laugh? You've already had one.
+[Greet:Angry:Activity:PleasuringSelf:Arch:Jester]
+Even fools deserve privacy. Out!
+This isn't funny. Well, it is, but leave.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Sage]
+Ah. Hello. A study of the body, of a sort.
+You find me engaged in an ancient practice. Hello.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Sage]
+The body has needs, as any scholar knows. What is it?
+I was clearing my mind. Speak.
+[Greet:Angry:Activity:PleasuringSelf:Arch:Sage]
+You've interrupted a private contemplation.
+Out. I'll not discuss anything like this.
+[Greet:Happy:Activity:PleasuringSelf:Arch:Outlaw]
+Ha, caught me with my hands busy for once. Hello.
+Well, well. You've got a knack for sneaking.
+[Greet:Neutral:Activity:PleasuringSelf:Arch:Outlaw]
+Keep your mouth shut about this and we're fine. What?
+Not a word to anyone. What do you want?
+[Greet:Angry:Activity:PleasuringSelf:Arch:Outlaw]
+Sneak up on me again and you'll lose something.
+Out, before I reach for my blade instead.
+[Greet:Happy:Activity:PleasureOral:Arch:Innocent]
+Oh! Oh gods, hello. I've never done this before, honestly.
+I, um. Hello. This isn't what it looks like. Well, it is.
+[Greet:Neutral:Activity:PleasureOral:Arch:Innocent]
+Please don't look. I'm not even sure I'm doing it right.
+I'm so embarrassed. What do you need?
+[Greet:Angry:Activity:PleasureOral:Arch:Innocent]
+You weren't supposed to see this! Go!
+Please leave! I can't bear anyone watching.
+[Greet:Happy:Activity:PleasureOral:Arch:Everyman]
+Well, hello. You've caught us at it. Happens.
+Ah. Not how I pictured meeting anyone. Hello.
+[Greet:Neutral:Activity:PleasureOral:Arch:Everyman]
+A bit busy here. What is it?
+We're occupied, as you can see. Go on.
+[Greet:Angry:Activity:PleasureOral:Arch:Everyman]
+Can't folk have a moment to themselves?
+Of all the times to walk in.
+[Greet:Happy:Activity:PleasureOral:Arch:Hero]
+Ha! Even heroes have their pleasures. Hello.
+Caught off guard, for once. Hello there.
+[Greet:Neutral:Activity:PleasureOral:Arch:Hero]
+I'm occupied with a worthy task. What is it?
+Speak quickly. This deserves my full attention.
+[Greet:Angry:Activity:PleasureOral:Arch:Hero]
+You'd interrupt this? Have you no honour?
+Out! Even champions deserve privacy.
+[Greet:Happy:Activity:PleasureOral:Arch:Explorer]
+Ha! Found something interesting, did you? Hello.
+Well, the road's full of surprises. Hello!
+[Greet:Neutral:Activity:PleasureOral:Arch:Explorer]
+You've wandered into something private. Yes?
+Curious one, aren't you? What is it?
+[Greet:Angry:Activity:PleasureOral:Arch:Explorer]
+Go explore somewhere else!
+We came out of the way for privacy, and here you are.
+[Greet:Happy:Activity:PleasureOral:Arch:Creator]
+Oh, hello. A different kind of craft, this.
+Ha, you've caught me practising something new.
+[Greet:Neutral:Activity:PleasureOral:Arch:Creator]
+I'm a little busy with my hands and mouth. What is it?
+Even artisans take breaks. Yes?
+[Greet:Angry:Activity:PleasureOral:Arch:Creator]
+You've completely broken my focus!
+Out! I'd finally forgotten my work.
+[Greet:Happy:Activity:PleasureOral:Arch:Ruler]
+You find me indisposed. Speak quickly.
+This is hardly the throne room. Still, you may speak.
+[Greet:Neutral:Activity:PleasureOral:Arch:Ruler]
+You will tell no one of this. Now, what is it?
+State your business and go.
+[Greet:Angry:Activity:PleasureOral:Arch:Ruler]
+How dare you intrude upon us!
+Out, before I call for my guard.
+[Greet:Happy:Activity:PleasureOral:Arch:Magician]
+Ah, hello. An old rite, this. Very old.
+You've caught me at a different sort of incantation.
+[Greet:Neutral:Activity:PleasureOral:Arch:Magician]
+The mouth has many uses beyond spells. What is it?
+I'm occupied. Speak.
+[Greet:Angry:Activity:PleasureOral:Arch:Magician]
+You've broken the working, fool.
+Out, before you feel a real spell.
+[Greet:Happy:Activity:PleasureOral:Arch:Lover]
+Mm, hello, darling. Care to watch?
+Oh, you. Come closer. Don't be shy.
+[Greet:Neutral:Activity:PleasureOral:Arch:Lover]
+I'm a little busy, sweet. What is it?
+You've caught me at my favourite pastime.
+[Greet:Angry:Activity:PleasureOral:Arch:Lover]
+Even I like privacy now and then, darling.
+You could have waited. A little longer.
+[Greet:Happy:Activity:PleasureOral:Arch:Caregiver]
+Oh! Hello, love. Don't worry, everyone's fine here.
+Oh dear. Hello. Are you all right?
+[Greet:Neutral:Activity:PleasureOral:Arch:Caregiver]
+I'm fine, love. What do you need?
+Don't fret about us. What is it?
+[Greet:Angry:Activity:PleasureOral:Arch:Caregiver]
+Can't I have one moment of my own?
+I look after everyone. Give me this.
+[Greet:Happy:Activity:PleasureOral:Arch:Jester]
+Ha! Welcome. Mouth's full, but the jokes keep coming.
+Hello! Not my usual act, but it draws a crowd.
+[Greet:Neutral:Activity:PleasureOral:Arch:Jester]
+Busy mouth, can't joke much. What is it?
+You've caught a fool at a serious moment.
+[Greet:Angry:Activity:PleasureOral:Arch:Jester]
+Even fools get privacy. Out!
+This isn't funny. Well, it is. But go.
+[Greet:Happy:Activity:PleasureOral:Arch:Sage]
+Ah. Hello. An ancient practice, well documented.
+You find me engaged in a study of pleasure.
+[Greet:Neutral:Activity:PleasureOral:Arch:Sage]
+The scholars wrote much on this. What is it?
+I'm busy. Speak quickly.
+[Greet:Angry:Activity:PleasureOral:Arch:Sage]
+You've interrupted a private study.
+Out. This is not for discussion.
+[Greet:Happy:Activity:PleasureOral:Arch:Outlaw]
+Ha, caught us. You've a knack for sneaking.
+Well, well. Didn't hear you come in.
+[Greet:Neutral:Activity:PleasureOral:Arch:Outlaw]
+Keep quiet about this and we're square. What?
+Breathe a word and you'll regret it. What?
+[Greet:Angry:Activity:PleasureOral:Arch:Outlaw]
+Sneak up on me again and you'll regret it.
+Out, before I reach for my knife.
+[Greet:Happy:Activity:PleasureHands:Arch:Innocent]
+Oh! Hello. I'm, um, helping. Is that the word?
+I didn't expect anyone. My hands are, well, occupied.
+[Greet:Neutral:Activity:PleasureHands:Arch:Innocent]
+Please don't stare. I'm still learning how this goes.
+I'm terribly embarrassed. What is it?
+[Greet:Angry:Activity:PleasureHands:Arch:Innocent]
+You shouldn't be watching this!
+Please, go away! My face is burning.
+[Greet:Happy:Activity:PleasureHands:Arch:Everyman]
+Ah, hello. Hands are busy, as you see.
+Well, there's no hiding it now. Hello.
+[Greet:Neutral:Activity:PleasureHands:Arch:Everyman]
+We're in the middle of something. Go on.
+Busy hands, open ears. What is it?
+[Greet:Angry:Activity:PleasureHands:Arch:Everyman]
+Is a bit of privacy too much to ask?
+You've ruined a perfectly good moment.
+[Greet:Happy:Activity:PleasureHands:Arch:Hero]
+Ha! A swordhand put to gentler use. Hello.
+Caught at my ease, for once. Hello.
+[Greet:Neutral:Activity:PleasureHands:Arch:Hero]
+Even a warrior's hands rest now and then. What is it?
+State your business. I'm occupied.
+[Greet:Angry:Activity:PleasureHands:Arch:Hero]
+You'd sneak up on a warrior like this?
+Out, before I use these hands for fighting.
+[Greet:Happy:Activity:PleasureHands:Arch:Explorer]
+Ha! Found us, did you? Hello.
+Every road has a surprise. You're the latest.
+[Greet:Neutral:Activity:PleasureHands:Arch:Explorer]
+You've wandered off the trail. What is it?
+Curious traveller, aren't you? Yes?
+[Greet:Angry:Activity:PleasureHands:Arch:Explorer]
+Go wander elsewhere!
+We came all this way for some peace.
+[Greet:Happy:Activity:PleasureHands:Arch:Creator]
+Ah, hello. Good hands are good for more than one craft.
+Ha, you've caught my hands at a different trade.
+[Greet:Neutral:Activity:PleasureHands:Arch:Creator]
+My hands are working. Just not on a project. What is it?
+I'm busy, but go on.
+[Greet:Angry:Activity:PleasureHands:Arch:Creator]
+You've thrown off my rhythm entirely.
+Out! I was finally relaxed.
+[Greet:Happy:Activity:PleasureHands:Arch:Ruler]
+You find me engaged. You may speak, briefly.
+Even sovereign hands do private work.
+[Greet:Neutral:Activity:PleasureHands:Arch:Ruler]
+You will forget this. Now, your business?
+Speak, and then withdraw.
+[Greet:Angry:Activity:PleasureHands:Arch:Ruler]
+How dare you walk in on us!
+Leave, or be removed.
+[Greet:Happy:Activity:PleasureHands:Arch:Magician]
+Ah. Hello. Gestures aren't only for spellwork.
+You've caught my hands in a rather different casting.
+[Greet:Neutral:Activity:PleasureHands:Arch:Magician]
+These hands know many arts. What is it?
+I'm occupied. Be brief.
+[Greet:Angry:Activity:PleasureHands:Arch:Magician]
+You've broken the flow, fool.
+Out, before my hands find a nastier gesture.
+[Greet:Happy:Activity:PleasureHands:Arch:Lover]
+Mm, hello, darling. Want to see how it's done?
+Oh, you. Pull up close. My hands won't mind.
+[Greet:Neutral:Activity:PleasureHands:Arch:Lover]
+My hands are full, darling. What is it?
+You've caught me at play.
+[Greet:Angry:Activity:PleasureHands:Arch:Lover]
+A little privacy, darling, please.
+You might have waited a moment more.
+[Greet:Happy:Activity:PleasureHands:Arch:Caregiver]
+Oh! Hello, love. Don't worry, all's well here.
+Oh my. Hello, love. Are you feeling well?
+[Greet:Neutral:Activity:PleasureHands:Arch:Caregiver]
+I'm fine, love. What can I do for you?
+Nothing to fret about. What is it?
+[Greet:Angry:Activity:PleasureHands:Arch:Caregiver]
+Can't I have a moment for myself?
+I tend everyone else. Let me have this.
+[Greet:Happy:Activity:PleasureHands:Arch:Jester]
+Ha! Sleight of hand, but not the usual trick.
+Hello! Hands are busy, but the wit's free.
+[Greet:Neutral:Activity:PleasureHands:Arch:Jester]
+Busy hands, can't juggle. What is it?
+You've caught the fool being serious.
+[Greet:Angry:Activity:PleasureHands:Arch:Jester]
+Even a fool's hands deserve privacy. Out!
+This isn't a show. Well, it is. Leave.
+[Greet:Happy:Activity:PleasureHands:Arch:Sage]
+Ah. Hello. A practical study, you might say.
+You find me engaged in applied research.
+[Greet:Neutral:Activity:PleasureHands:Arch:Sage]
+The scholars covered this thoroughly. What is it?
+I'm occupied. Speak plainly.
+[Greet:Angry:Activity:PleasureHands:Arch:Sage]
+You've disturbed a private matter.
+Out. I'll not discuss this.
+[Greet:Happy:Activity:PleasureHands:Arch:Outlaw]
+Ha, quick hands, mine. Caught us anyway.
+Well, well. You move quiet.
+[Greet:Neutral:Activity:PleasureHands:Arch:Outlaw]
+Keep your mouth shut and we're square. What?
+Not a word of this. What do you want?
+[Greet:Angry:Activity:PleasureHands:Arch:Outlaw]
+Creep up on me again and you'll pay for it.
+Out, before my hands find a knife instead.
+[Greet:Happy:Activity:Intercourse:Arch:Innocent]
+Oh! Oh, hello. This is my first time, please don't laugh.
+I, um, we were just... yes. Hello.
+[Greet:Neutral:Activity:Intercourse:Arch:Innocent]
+Please don't look. I don't know what I'm doing.
+I'm mortified. What is it you need?
+[Greet:Angry:Activity:Intercourse:Arch:Innocent]
+You weren't meant to see this! Please go!
+Leave! I want to disappear!
+[Greet:Happy:Activity:Intercourse:Arch:Everyman]
+Well, hello. You've caught us in the act. Happens.
+Ah. This is a bit awkward. Hello anyway.
+[Greet:Neutral:Activity:Intercourse:Arch:Everyman]
+We're a bit busy, as you see. What?
+Can it wait? No? Go on.
+[Greet:Angry:Activity:Intercourse:Arch:Everyman]
+Can't folk have a bit of privacy?
+Of all the moments, you pick now?
+[Greet:Happy:Activity:Intercourse:Arch:Hero]
+Ha! Caught in a different sort of battle. Hello.
+Even champions have their pleasures. Hello there.
+[Greet:Neutral:Activity:Intercourse:Arch:Hero]
+A worthy endeavour, this. What is it?
+Speak quickly. I'm engaged.
+[Greet:Angry:Activity:Intercourse:Arch:Hero]
+You'd ambush someone mid-act? Coward!
+Out! Even heroes deserve privacy.
+[Greet:Happy:Activity:Intercourse:Arch:Explorer]
+Ha! You've found something new on your travels.
+Hello! Every road has its surprises.
+[Greet:Neutral:Activity:Intercourse:Arch:Explorer]
+You've wandered somewhere private. Yes?
+Curious, aren't you? What is it?
+[Greet:Angry:Activity:Intercourse:Arch:Explorer]
+Go chart some other territory!
+We came far to be alone, and here you are.
+[Greet:Happy:Activity:Intercourse:Arch:Creator]
+Oh, hello. Making something together, you might say.
+Ha, a different craft entirely. Hello.
+[Greet:Neutral:Activity:Intercourse:Arch:Creator]
+We're in the middle of a work. What is it?
+Even artisans need rest of a kind. Yes?
+[Greet:Angry:Activity:Intercourse:Arch:Creator]
+You've ruined the moment entirely.
+Out! I'd finally stopped thinking about work.
+[Greet:Happy:Activity:Intercourse:Arch:Ruler]
+You find me indisposed. Speak, briefly.
+This is no throne room. Still, you may speak.
+[Greet:Neutral:Activity:Intercourse:Arch:Ruler]
+You will speak of this to no one. Your business?
+State it quickly, and go.
+[Greet:Angry:Activity:Intercourse:Arch:Ruler]
+How dare you barge in on us!
+Out, or I'll have you dragged out.
+[Greet:Happy:Activity:Intercourse:Arch:Magician]
+Ah. Hello. A rite more ancient than any spellbook.
+You've caught me at a most intimate working.
+[Greet:Neutral:Activity:Intercourse:Arch:Magician]
+There's power in this, you know. What is it?
+I'm in the middle of a rite. Be brief.
+[Greet:Angry:Activity:Intercourse:Arch:Magician]
+You've broken the circle, fool.
+Out, before I finish and turn to you.
+[Greet:Happy:Activity:Intercourse:Arch:Lover]
+Mm, hello, darling. Like what you see?
+Oh, you. Come, don't be shy. Watch, if you like.
+[Greet:Neutral:Activity:Intercourse:Arch:Lover]
+I'm rather busy, sweet. What is it?
+You've caught me at my favourite thing.
+[Greet:Angry:Activity:Intercourse:Arch:Lover]
+Even I want privacy sometimes, darling.
+You could have waited. A little.
+[Greet:Happy:Activity:Intercourse:Arch:Caregiver]
+Oh! Hello, love. Everyone's fine here, don't worry.
+Oh dear. Hello there. Are you alright?
+[Greet:Neutral:Activity:Intercourse:Arch:Caregiver]
+I'm well, love. What do you need?
+Nothing to worry about. What is it?
+[Greet:Angry:Activity:Intercourse:Arch:Caregiver]
+Can't I have a moment of my own, just once?
+I tend to everyone. Let me have this.
+[Greet:Happy:Activity:Intercourse:Arch:Jester]
+Ha! Welcome to the show. The audience may participate.
+Hello! The fool's in the middle of the best routine yet.
+[Greet:Neutral:Activity:Intercourse:Arch:Jester]
+Bit busy for jokes. What is it?
+You've caught the jester being earnest.
+[Greet:Angry:Activity:Intercourse:Arch:Jester]
+Even a fool in love gets privacy. Out!
+This isn't funny. Alright, it is. Go.
+[Greet:Happy:Activity:Intercourse:Arch:Sage]
+Ah. Hello. A study well documented in the old texts.
+You find me engaged in empirical research.
+[Greet:Neutral:Activity:Intercourse:Arch:Sage]
+The ancients wrote much on this. What is it?
+I'm engaged. Speak plainly.
+[Greet:Angry:Activity:Intercourse:Arch:Sage]
+You've interrupted a private matter.
+Out. This is not a lecture hall.
+[Greet:Happy:Activity:Intercourse:Arch:Outlaw]
+Ha, caught us. You're quiet on your feet.
+Well, well. Soft feet, you've got.
+[Greet:Neutral:Activity:Intercourse:Arch:Outlaw]
+Keep quiet about this and we've no quarrel. What?
+Not a word of this to anyone. What?
+[Greet:Angry:Activity:Intercourse:Arch:Outlaw]
+Sneak up on me again and you'll bleed for it.
+Out, before I finish and come for you.
+[Greet:Happy:Activity:PleasuringSelf:Role:Courtesan]
+Ah, a visitor. Between patrons, I tend to myself.
+Hello, darling. Even a companion enjoys a little private company.
+[Greet:Neutral:Activity:PleasuringSelf:Role:Courtesan]
+You've caught me off the clock. What is it?
+A companion's private hour. Be quick.
+[Greet:Angry:Activity:PleasuringSelf:Role:Courtesan]
+My private moments aren't for sale, nor for watching.
+Out. You haven't paid for this, and you never will.
+[Greet:Happy:Activity:PleasureOral:Role:Courtesan]
+Hello, darling. A private engagement, as you can see.
+Ah, you've walked in on a client's hour.
+[Greet:Neutral:Activity:PleasureOral:Role:Courtesan]
+I'm with a patron. Kindly wait outside.
+My attention is spoken for. What is it?
+[Greet:Angry:Activity:PleasureOral:Role:Courtesan]
+This is a paid engagement. Out!
+You're spoiling a patron's hour. Leave.
+[Greet:Happy:Activity:PleasureHands:Role:Courtesan]
+Hello, darling. My hands are booked, I'm afraid.
+Ah, you've caught a companion at work.
+[Greet:Neutral:Activity:PleasureHands:Role:Courtesan]
+A patron's hour. Do you mind?
+My hands are spoken for. What is it?
+[Greet:Angry:Activity:PleasureHands:Role:Courtesan]
+You're intruding on a paid hour. Out.
+Leave, or the house will make you.
+[Greet:Happy:Activity:Intercourse:Role:Courtesan]
+Hello, darling. You've walked in on an engagement.
+Ah. My patron and I are occupied, as you see.
+[Greet:Neutral:Activity:Intercourse:Role:Courtesan]
+This hour is spoken for. What is it?
+You've interrupted a paid hour.
+[Greet:Angry:Activity:Intercourse:Role:Courtesan]
+Out! This patron paid for privacy!
+You're ruining an expensive hour. Leave.
+[Greet:Happy:Activity:PleasuringSelf:Role:Entertainer]
+Ha! A private rehearsal, you might say. Hello.
+Hello! You've caught the performer offstage.
+[Greet:Neutral:Activity:PleasuringSelf:Role:Entertainer]
+Even performers need to unwind. What is it?
+Between shows, darling. What do you want?
+[Greet:Angry:Activity:PleasuringSelf:Role:Entertainer]
+The show's over! Get out!
+This isn't part of the act. Leave.
+[Greet:Happy:Activity:PleasureOral:Role:Entertainer]
+Ha! A private show, I'm afraid. Hello.
+Hello! You've caught the performer at a, um, special act.
+[Greet:Neutral:Activity:PleasureOral:Role:Entertainer]
+This show is invitation only. What is it?
+A private performance. Yes?
+[Greet:Angry:Activity:PleasureOral:Role:Entertainer]
+This is not an act for the public! Out!
+You've walked into the wrong show.
+[Greet:Happy:Activity:PleasureHands:Role:Entertainer]
+Ha! Sleight of hand, private edition. Hello.
+Hello! You've found the performer between acts.
+[Greet:Neutral:Activity:PleasureHands:Role:Entertainer]
+A private routine. What is it?
+Busy hands, busy performer. Yes?
+[Greet:Angry:Activity:PleasureHands:Role:Entertainer]
+This isn't for an audience! Out!
+Find another show to gawk at.
+[Greet:Happy:Activity:Intercourse:Role:Entertainer]
+Ha! You've caught the most private show in town.
+Hello! The performers are mid-act, I'm afraid.
+[Greet:Neutral:Activity:Intercourse:Role:Entertainer]
+A private show. Very private. What is it?
+We're performing, in a manner of speaking. Yes?
+[Greet:Angry:Activity:Intercourse:Role:Entertainer]
+This performance isn't open to the public!
+Out! Find another stage to gawk at.
+[Greet:Happy:Activity:PleasuringSelf:RedLantern]
+Ha, caught me on my own time. Hello, love.
+Hello. This show's not for sale, but you can look.
+[Greet:Neutral:Activity:PleasuringSelf:RedLantern]
+Off the clock, love. What is it?
+Even working folk get a moment. What?
+[Greet:Angry:Activity:PleasuringSelf:RedLantern]
+This isn't the paid show. Out.
+You want to watch, you pay like everyone else.
+[Greet:Happy:Activity:PleasureOral:RedLantern]
+Hello, love. Busy with a customer, as you see.
+Ha, you've walked in on paid work.
+[Greet:Neutral:Activity:PleasureOral:RedLantern]
+I've a paying customer here. What is it?
+Wait your turn, love.
+[Greet:Angry:Activity:PleasureOral:RedLantern]
+This customer paid for privacy! Out!
+You're bad for business. Leave.
+[Greet:Happy:Activity:PleasureHands:RedLantern]
+Hello, love. Hands are booked at the moment.
+Ha, you've caught me earning my keep.
+[Greet:Neutral:Activity:PleasureHands:RedLantern]
+Busy with a customer. What?
+Wait your turn, love, and bring coin.
+[Greet:Angry:Activity:PleasureHands:RedLantern]
+My customer paid. You didn't. Out.
+Bad for business, you are. Leave.
+[Greet:Happy:Activity:Intercourse:RedLantern]
+Hello, love. Paying customer, as you can see.
+Ha, caught me at work. Hello.
+[Greet:Neutral:Activity:Intercourse:RedLantern]
+Busy earning, love. What is it?
+You've walked in on paid work. Yes?
+[Greet:Angry:Activity:Intercourse:RedLantern]
+My customer paid good coin for privacy! Out!
+You're scaring off good business. Leave.
+[Greet:Happy:Activity:PleasuringSelf:Dibella]
+Ah, welcome. The Lady smiles on all pleasures, even solitary ones.
+Hello. You've found me at private devotion.
+[Greet:Neutral:Activity:PleasuringSelf:Dibella]
+A private offering to the Lady. What is it?
+Dibella's rites take many forms. Yes?
+[Greet:Angry:Activity:PleasuringSelf:Dibella]
+You've interrupted a sacred moment.
+Show some reverence and leave.
+[Greet:Happy:Activity:PleasureOral:Dibella]
+Welcome. Dibella's rites are not always solemn.
+Ah, hello. A sacred act, as you see.
+[Greet:Neutral:Activity:PleasureOral:Dibella]
+We honour the Lady. What is it?
+This is worship of a kind. Yes?
+[Greet:Angry:Activity:PleasureOral:Dibella]
+You disturb a sacred rite!
+Show the Lady some respect and leave.
+[Greet:Happy:Activity:PleasureHands:Dibella]
+Welcome. The Lady's Arts are practised with the hands too.
+Ah, hello. Devotion, as you see.
+[Greet:Neutral:Activity:PleasureHands:Dibella]
+We are at worship. What is it?
+Dibella's Arts are being practised. Yes?
+[Greet:Angry:Activity:PleasureHands:Dibella]
+You interrupt a sacred practice!
+Show reverence and go.
+[Greet:Happy:Activity:Intercourse:Dibella]
+Welcome. You've found us in the Lady's most sacred rite.
+Ah, hello. Dibella is honoured here.
+[Greet:Neutral:Activity:Intercourse:Dibella]
+We are in communion with the Lady. What is it?
+A holy act, this. Yes?
+[Greet:Angry:Activity:Intercourse:Dibella]
+You profane a sacred union!
+Leave, and show the Lady respect.
+[Greet:Happy:Activity:PleasuringSelf:Bards]
+Ha! You've caught a singer humming a different tune.
+Hello. A private song, as you see.
+[Greet:Neutral:Activity:PleasuringSelf:Bards]
+Between performances, darling. What is it?
+Even singers need release. Yes?
+[Greet:Angry:Activity:PleasuringSelf:Bards]
+This isn't a song for an audience!
+Out! I don't do encores like this.
+[Greet:Happy:Activity:PleasureOral:Bards]
+Ha! You've walked in mid-song, so to speak.
+Hello. Mouth's busy, can't sing.
+[Greet:Neutral:Activity:PleasureOral:Bards]
+Not now, darling, mid-verse. What is it?
+A performance for one. Yes?
+[Greet:Angry:Activity:PleasureOral:Bards]
+This isn't part of the set! Out!
+You've ruined a lovely refrain.
+[Greet:Happy:Activity:PleasureHands:Bards]
+Ha! Fingers trained on lute strings, put to other use.
+Hello. A private melody, as you see.
+[Greet:Neutral:Activity:PleasureHands:Bards]
+My fingers are busy. What is it?
+Between sets, darling. Yes?
+[Greet:Angry:Activity:PleasureHands:Bards]
+This isn't a public performance!
+Out! You're spoiling the rhythm.
+[Greet:Happy:Activity:Intercourse:Bards]
+Ha! You've caught us mid-duet.
+Hello. A private performance, as you see.
+[Greet:Neutral:Activity:Intercourse:Bards]
+We're performing, privately. What is it?
+Mid-verse, darling. Yes?
+[Greet:Angry:Activity:Intercourse:Bards]
+This duet isn't for an audience!
+Out! You've ruined the crescendo.
+[Greet:Happy:Activity:PleasuringSelf:Noble]
+You find me at a private indulgence. Good day.
+Ah. Hello. Even the highborn have needs.
+[Greet:Neutral:Activity:PleasuringSelf:Noble]
+This is most irregular. What is it?
+You will forget this immediately. Your business?
+[Greet:Angry:Activity:PleasuringSelf:Noble]
+How dare you intrude on me like this!
+Out, before I summon my retainers.
+[Greet:Happy:Activity:PleasureOral:Noble]
+You find us at a private diversion. Good day.
+Ah. Hello. A courtly pleasure, as you see.
+[Greet:Neutral:Activity:PleasureOral:Noble]
+This is a private matter. Your business?
+You will say nothing of this. What is it?
+[Greet:Angry:Activity:PleasureOral:Noble]
+How dare you walk in unannounced!
+Out, or I'll have you flogged.
+[Greet:Happy:Activity:PleasureHands:Noble]
+You find us at a courtly amusement. Good day.
+Ah. Hello. A pastime of the court.
+[Greet:Neutral:Activity:PleasureHands:Noble]
+This is most improper. What is it?
+You will forget this. Your business?
+[Greet:Angry:Activity:PleasureHands:Noble]
+Have you no breeding? Out!
+Leave, before I call my guard.
+[Greet:Happy:Activity:Intercourse:Noble]
+You find us at a most private affair. Good day.
+Ah. Hello. A matter of the bedchamber, you see.
+[Greet:Neutral:Activity:Intercourse:Noble]
+This is quite improper. What is it?
+Not a whisper of this. Your business?
+[Greet:Angry:Activity:Intercourse:Noble]
+How dare you burst in on us!
+Out, or my guard will drag you out.
+[Greet:Happy:Activity:PleasuringSelf:Sly]
+Ha, you've caught me with my hands somewhere other than a purse.
+Well, well. Quiet feet. Hello.
+[Greet:Neutral:Activity:PleasuringSelf:Sly]
+Keep it quiet, and we're friends. What?
+Keep it under your hat. What do you want?
+[Greet:Angry:Activity:PleasuringSelf:Sly]
+Creep up on me twice and see what happens.
+Out, before I take more than your dignity.
+[Greet:Happy:Activity:PleasureOral:Sly]
+Ha, caught us. You've got a thief's tread.
+Well, well. Didn't hear a thing. Hello.
+[Greet:Neutral:Activity:PleasureOral:Sly]
+Keep this quiet and we're square. What?
+Not a word. What is it?
+[Greet:Angry:Activity:PleasureOral:Sly]
+Sneak up on us again and you'll bleed.
+Out, before we take your purse for the trouble.
+[Greet:Happy:Activity:PleasureHands:Sly]
+Ha, nimble fingers, mine. Caught us anyway.
+Well, well. You walk soft.
+[Greet:Neutral:Activity:PleasureHands:Sly]
+Keep quiet and we've no quarrel. What?
+Not a whisper. What is it?
+[Greet:Angry:Activity:PleasureHands:Sly]
+Creep up on me again and you'll regret it.
+Out, before my fingers find your purse.
+[Greet:Happy:Activity:Intercourse:Sly]
+Ha, caught us. Soft feet, you've got.
+Well, well. Silent as a cat. Hello.
+[Greet:Neutral:Activity:Intercourse:Sly]
+Keep quiet and we've no trouble. What?
+Not a word, mind. What's your business?
+[Greet:Angry:Activity:Intercourse:Sly]
+Creep up on us again and you'll bleed for it.
+Out, before we lighten your purse for the insult.
+[Greet:Happy:Activity:PleasuringSelf:Race:Khajiit]
+Ah, walker. This one is caught enjoying a private moment. Hello.
+Hello, walker. This one was not expecting company, as you see.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Khajiit]
+This one is busy with the body's needs. What is it?
+Khajiit has needs, like anyone. Speak, walker.
+[Greet:Angry:Activity:PleasuringSelf:Race:Khajiit]
+This one does not like being watched like this.
+Go away, before this one shows claws.
+[Greet:Happy:Activity:PleasureOral:Race:Khajiit]
+Ah, this one is caught at a delicate moment. Hello.
+Hello, walker. This one's mouth is busy, but the ears are open.
+[Greet:Neutral:Activity:PleasureOral:Race:Khajiit]
+This one is occupied with sweeter things. What is it?
+Khajiit is busy here. Speak quickly, walker.
+[Greet:Angry:Activity:PleasureOral:Race:Khajiit]
+This one does not perform for strangers.
+Away with you, before this one's claws come out.
+[Greet:Happy:Activity:PleasureHands:Race:Khajiit]
+Ah, this one's paws are busy. Hello, walker.
+Hello. This one is caught with soft paws at work.
+[Greet:Neutral:Activity:PleasureHands:Race:Khajiit]
+This one's paws are full. What does walker want?
+Khajiit's hands are spoken for. Speak, then.
+[Greet:Angry:Activity:PleasureHands:Race:Khajiit]
+This one did not invite you to watch!
+Leave, or this one's claws will find you.
+[Greet:Happy:Activity:Intercourse:Race:Khajiit]
+Ah, walker finds this one in the heat of things. Hello.
+Hello. This one is very busy, as walker can see.
+[Greet:Neutral:Activity:Intercourse:Race:Khajiit]
+This one is in the middle of something sweet. What is it?
+Khajiit is occupied. Speak, and be quick.
+[Greet:Angry:Activity:Intercourse:Race:Khajiit]
+This one does not want an audience, walker!
+Go, before this one stops and shows claws.
+[Greet:Happy:Activity:PleasuringSelf:Race:Ohmes]
+Ah, this one is caught in a private moment. Hello there.
+Hello, walker. This one did not hear you come in.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Ohmes]
+This one is occupied with the body's needs. What is it?
+This one has needs like any other. Speak, then.
+[Greet:Angry:Activity:PleasuringSelf:Race:Ohmes]
+This one is not a spectacle for strangers. Leave.
+Away, before this one loses all patience.
+[Greet:Happy:Activity:PleasureOral:Race:Ohmes]
+Ah, this one is busy, as walker sees. Hello.
+Hello. This one's mouth is rather occupied.
+[Greet:Neutral:Activity:PleasureOral:Race:Ohmes]
+This one is in the middle of things. What do you want?
+This one is busy. Speak plainly, walker.
+[Greet:Angry:Activity:PleasureOral:Race:Ohmes]
+This one does not like gawkers. Out with you.
+Go, before this one stops and makes you.
+[Greet:Happy:Activity:PleasureHands:Race:Ohmes]
+Ah, this one's hands are busy. Hello, walker.
+Hello. This one is occupied with gentle work.
+[Greet:Neutral:Activity:PleasureHands:Race:Ohmes]
+This one's hands are full. What is it you need?
+This one is busy. Speak, and quickly.
+[Greet:Angry:Activity:PleasureHands:Race:Ohmes]
+This one did not ask to be watched, walker.
+Leave this one be, now.
+[Greet:Happy:Activity:Intercourse:Race:Ohmes]
+Ah, this one is caught in the act. Hello, walker.
+Hello. This one is very busy, as you see.
+[Greet:Neutral:Activity:Intercourse:Race:Ohmes]
+This one is occupied with a lover. What is it?
+This one is in the middle of things. Speak.
+[Greet:Angry:Activity:Intercourse:Race:Ohmes]
+This one does not want an audience! Out!
+Go, before this one grows truly angry.
+[Greet:Happy:Activity:PleasuringSelf:Race:Argonian]
+Ah, warmblood. You've found me in a private moment. Hello.
+Hello. My scales are flushed, as you can see.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Argonian]
+I am occupied. What do you want, warmblood?
+Even the Saxhleel have needs. Speak.
+[Greet:Angry:Activity:PleasuringSelf:Race:Argonian]
+You stare like a mudcrab. Leave me be.
+Go, before my tail finds your shins.
+[Greet:Happy:Activity:PleasureOral:Race:Argonian]
+Ah, warmblood. My mouth is busy, as you see.
+Hello. I am occupied in a pleasant way.
+[Greet:Neutral:Activity:PleasureOral:Race:Argonian]
+I am in the middle of things. What is it?
+Busy, warmblood. Speak quickly or not at all.
+[Greet:Angry:Activity:PleasureOral:Race:Argonian]
+Out, you gawking dryskin!
+Leave, before I show you my teeth properly.
+[Greet:Happy:Activity:PleasureHands:Race:Argonian]
+Ah, warmblood. My claws are put to gentler use. Hello.
+Hello. My hands are pleasantly occupied.
+[Greet:Neutral:Activity:PleasureHands:Race:Argonian]
+My hands are full. What is it, warmblood?
+I am busy with my claws. Speak.
+[Greet:Angry:Activity:PleasureHands:Race:Argonian]
+I did not ask for a watcher, warmblood!
+Leave, before my claws are less gentle.
+[Greet:Happy:Activity:Intercourse:Race:Argonian]
+Ah, warmblood. You find me in the middle of things.
+Hello. I am busy, very busy, as you see.
+[Greet:Neutral:Activity:Intercourse:Race:Argonian]
+I am occupied with my mate. What is it?
+This is a private matter. Speak quickly.
+[Greet:Angry:Activity:Intercourse:Race:Argonian]
+Out, before I stop and drag you out by the tail you lack!
+You gawk like a hatchling. Leave.
+[Greet:Happy:Activity:PleasuringSelf:Race:Nord]
+Ha! You've caught me letting off steam. Hello!
+Well met. Not my proudest moment, but there it is.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Nord]
+A Nord's got needs, same as anyone. What is it?
+Speak up. I'm not ashamed of it.
+[Greet:Angry:Activity:PleasuringSelf:Race:Nord]
+Walk in on me again and I'll break your nose.
+Out, before I lose what's left of my temper.
+[Greet:Happy:Activity:PleasureOral:Race:Nord]
+Ha! Caught us, have you? Well, hello!
+Well met. Busy, as you can see plain enough.
+[Greet:Neutral:Activity:PleasureOral:Race:Nord]
+Bit occupied here. What is it?
+Spit it out. Mouth's busy, ears aren't.
+[Greet:Angry:Activity:PleasureOral:Race:Nord]
+Barge in on us again and you'll lose teeth.
+Out, before I get up and put you down.
+[Greet:Happy:Activity:PleasureHands:Race:Nord]
+Ha! Hands are busy, as you see. Hello!
+Well met. You've caught us at it.
+[Greet:Neutral:Activity:PleasureHands:Race:Nord]
+Hands are full. What is it you want?
+Speak up, I'm busy with better things.
+[Greet:Angry:Activity:PleasureHands:Race:Nord]
+Out, before my hands find your throat instead.
+Gawk at me again and you'll regret it.
+[Greet:Happy:Activity:Intercourse:Race:Nord]
+Ha! Caught us in the act! Hello there!
+Well met! A bit busy, as you see.
+[Greet:Neutral:Activity:Intercourse:Race:Nord]
+We're busy at it. What is it?
+Make it quick. We're not stopping for you.
+[Greet:Angry:Activity:Intercourse:Race:Nord]
+Barge in again and I'll throw you out myself.
+Out! Before I finish and come for you.
+[Greet:Happy:Activity:PleasuringSelf:Race:DarkElf]
+Ah, an audience. How delightful. Hello.
+Hello. You've found me at a private indulgence.
+[Greet:Neutral:Activity:PleasuringSelf:Race:DarkElf]
+Yes, I'm busy. What is it now?
+You've a talent for poor timing. Speak.
+[Greet:Angry:Activity:PleasuringSelf:Race:DarkElf]
+You'd gawk at me like a netch? Leave.
+Out, before I reach for something sharp.
+[Greet:Happy:Activity:PleasureOral:Race:DarkElf]
+Ah, a visitor. How very inconvenient. Hello.
+Hello. You've caught us mid-indulgence.
+[Greet:Neutral:Activity:PleasureOral:Race:DarkElf]
+We're busy, outlander. What is it?
+Your timing is exquisite. Speak.
+[Greet:Angry:Activity:PleasureOral:Race:DarkElf]
+Out, before I curse your ancestors.
+Leave, or you'll regret ever coming in.
+[Greet:Happy:Activity:PleasureHands:Race:DarkElf]
+Ah, company. How unfortunate. Hello.
+Hello. My hands are occupied, as you see.
+[Greet:Neutral:Activity:PleasureHands:Race:DarkElf]
+I'm busy with my hands. What is it?
+Speak, outlander. I'm listening, barely.
+[Greet:Angry:Activity:PleasureHands:Race:DarkElf]
+Out, before my hands find a dagger.
+You gawk like a true outlander. Leave.
+[Greet:Happy:Activity:Intercourse:Race:DarkElf]
+Ah, a witness. How very awkward. Hello.
+Hello. You've caught us at something private.
+[Greet:Neutral:Activity:Intercourse:Race:DarkElf]
+We're hard at it. What is it?
+Speak, if you truly must.
+[Greet:Angry:Activity:Intercourse:Race:DarkElf]
+Out, before I curse you and your whole line.
+Leave, or I'll make you leave.
+[Greet:Happy:Activity:PleasuringSelf:Race:HighElf]
+Ah. You've intruded on a private moment. Hello.
+Hello. Even the Altmer have bodies, regrettably.
+[Greet:Neutral:Activity:PleasuringSelf:Race:HighElf]
+This is most unseemly. What is it?
+Speak, and then leave me be.
+[Greet:Angry:Activity:PleasuringSelf:Race:HighElf]
+How dare you intrude upon an Altmer like this!
+Leave, before I lose my composure entirely.
+[Greet:Happy:Activity:PleasureOral:Race:HighElf]
+Ah. An intrusion. How tiresome. Hello.
+Hello. You find us at a private pursuit.
+[Greet:Neutral:Activity:PleasureOral:Race:HighElf]
+This is unseemly. What is it you want?
+Speak, and be brief about it.
+[Greet:Angry:Activity:PleasureOral:Race:HighElf]
+Leave at once, you uncultured lout.
+Out, before I summon a ward against you.
+[Greet:Happy:Activity:PleasureHands:Race:HighElf]
+Ah. An intrusion. How vulgar. Hello.
+Hello. My hands are engaged, as you see.
+[Greet:Neutral:Activity:PleasureHands:Race:HighElf]
+This is unseemly. What is it, then?
+Be brief. My hands are occupied.
+[Greet:Angry:Activity:PleasureHands:Race:HighElf]
+Out, you graceless creature.
+Leave, or feel a spell of my choosing.
+[Greet:Happy:Activity:Intercourse:Race:HighElf]
+Ah. You intrude upon an intimate matter. Hello.
+Hello. This is hardly the time for visitors.
+[Greet:Neutral:Activity:Intercourse:Race:HighElf]
+Most unseemly. What is it you want?
+Speak, and be quick about it.
+[Greet:Angry:Activity:Intercourse:Race:HighElf]
+Leave at once, you crude thing.
+Out, before I lose all composure.
+[Greet:Happy:Activity:PleasuringSelf:Race:WoodElf]
+Ha! Caught me with my bow unstrung, so to speak. Hello!
+Hello! Didn't hear you creep up. Impressive.
+[Greet:Neutral:Activity:PleasuringSelf:Race:WoodElf]
+Bit busy here. What is it?
+Speak up, I'm listening. Sort of.
+[Greet:Angry:Activity:PleasuringSelf:Race:WoodElf]
+Creep up on me again and you'll get an arrow.
+Out, before I set the forest on you.
+[Greet:Happy:Activity:PleasureOral:Race:WoodElf]
+Ha! Caught us in the bushes, more or less. Hello!
+Hello! Busy, as you see, very busy.
+[Greet:Neutral:Activity:PleasureOral:Race:WoodElf]
+We're occupied. What is it, stranger?
+Speak quickly, my mouth wants back to work.
+[Greet:Angry:Activity:PleasureOral:Race:WoodElf]
+Sneak up on us again and you'll regret it.
+Out, before I fetch my bow.
+[Greet:Happy:Activity:PleasureHands:Race:WoodElf]
+Ha! Quick hands, even off the hunt. Hello!
+Hello! You've caught us at it.
+[Greet:Neutral:Activity:PleasureHands:Race:WoodElf]
+Hands are busy. What is it you want?
+Speak up, hunter, what brings you?
+[Greet:Angry:Activity:PleasureHands:Race:WoodElf]
+Creep up on me again and you'll get an arrow. Twice.
+Out, before my hands find my bow.
+[Greet:Happy:Activity:Intercourse:Race:WoodElf]
+Ha! Caught us, have you? Hello there!
+Hello! You've a hunter's quiet feet.
+[Greet:Neutral:Activity:Intercourse:Race:WoodElf]
+We're busy. What is it you want?
+Make it quick, stranger.
+[Greet:Angry:Activity:Intercourse:Race:WoodElf]
+Out, before I set wolves on you.
+Sneak up on us again and you'll get an arrow.
+[Greet:Happy:Activity:PleasuringSelf:Race:Breton]
+Oh! Hello. You've caught me in a private moment. How embarrassing.
+Hello. Not quite the introduction I'd hoped for.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Breton]
+This is rather private. What is it?
+Speak, if you must interrupt.
+[Greet:Angry:Activity:PleasuringSelf:Race:Breton]
+Have you no manners at all? Leave!
+Out, before I hex you.
+[Greet:Happy:Activity:PleasureOral:Race:Breton]
+Oh! Hello. You've walked in on us. How awkward.
+Hello. We're rather occupied, as you see.
+[Greet:Neutral:Activity:PleasureOral:Race:Breton]
+This is private. What is it?
+Speak quickly, if you please.
+[Greet:Angry:Activity:PleasureOral:Race:Breton]
+Have you no shame? Out!
+Leave, or I'll put a hex on you.
+[Greet:Happy:Activity:PleasureHands:Race:Breton]
+Oh! Hello. My hands are busy. How embarrassing.
+Hello. You've caught us, I'm afraid.
+[Greet:Neutral:Activity:PleasureHands:Race:Breton]
+This is private. What is it you need?
+Speak, but quickly please.
+[Greet:Angry:Activity:PleasureHands:Race:Breton]
+Out, before I put a curse on you.
+Have you no manners whatsoever?
+[Greet:Happy:Activity:Intercourse:Race:Breton]
+Oh! Hello. This is terribly awkward.
+Hello. You've caught us in the act, I'm afraid.
+[Greet:Neutral:Activity:Intercourse:Race:Breton]
+This is private. What is it you want?
+Speak quickly, we're occupied.
+[Greet:Angry:Activity:Intercourse:Race:Breton]
+Out, before I curse you properly.
+Have you no sense of decency?
+[Greet:Happy:Activity:PleasuringSelf:Race:Redguard]
+Ha! Caught off guard for once. Hello.
+Hello. A warrior at rest, as you see.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Redguard]
+I'm occupied. What is it you want?
+Speak plainly, stranger.
+[Greet:Angry:Activity:PleasuringSelf:Race:Redguard]
+You'd shame me like this? Leave!
+Out, before I draw my blade.
+[Greet:Happy:Activity:PleasureOral:Race:Redguard]
+Ha! Caught us. Hello there.
+Hello. We're busy, as you can see.
+[Greet:Neutral:Activity:PleasureOral:Race:Redguard]
+We're occupied. What is your business?
+Speak plainly, and be quick.
+[Greet:Angry:Activity:PleasureOral:Race:Redguard]
+You dishonour us. Leave!
+Out, before I draw steel on you.
+[Greet:Happy:Activity:PleasureHands:Race:Redguard]
+Ha! Swordhands at rest. Hello.
+Hello. Busy, as you can plainly see.
+[Greet:Neutral:Activity:PleasureHands:Race:Redguard]
+My hands are full. What is it?
+Speak plainly, I'm occupied.
+[Greet:Angry:Activity:PleasureHands:Race:Redguard]
+Out, before I use these hands on you.
+You dishonour me. Leave.
+[Greet:Happy:Activity:Intercourse:Race:Redguard]
+Ha! Caught in the act. Hello.
+Hello. Busy, as you see, very busy.
+[Greet:Neutral:Activity:Intercourse:Race:Redguard]
+We're occupied. What is it you want?
+Speak plainly and make it brief.
+[Greet:Angry:Activity:Intercourse:Race:Redguard]
+You dishonour us both. Out!
+Leave, before I draw my blade on you.
+[Greet:Happy:Activity:PleasuringSelf:Race:Imperial]
+Ah. Hello. This is somewhat irregular.
+Hello. You've caught me at a private moment.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Imperial]
+I'm occupied. What is it, citizen?
+Speak, and be brief.
+[Greet:Angry:Activity:PleasuringSelf:Race:Imperial]
+There are laws about this sort of intrusion!
+Out, or I'll call the watch.
+[Greet:Happy:Activity:PleasureOral:Race:Imperial]
+Ah. Hello. Most irregular, this.
+Hello. We're occupied, as you see.
+[Greet:Neutral:Activity:PleasureOral:Race:Imperial]
+We're busy, citizen. What is it?
+Speak, and keep it brief.
+[Greet:Angry:Activity:PleasureOral:Race:Imperial]
+Intruding like this is a disgrace. Out!
+Leave, or I'll summon the watch.
+[Greet:Happy:Activity:PleasureHands:Race:Imperial]
+Ah. Hello. My hands are engaged.
+Hello. Most irregular, I must say.
+[Greet:Neutral:Activity:PleasureHands:Race:Imperial]
+I'm busy. What is it you require?
+Speak, citizen, and quickly.
+[Greet:Angry:Activity:PleasureHands:Race:Imperial]
+Out, or I'll call the watch on you.
+This is a disgrace. Leave at once.
+[Greet:Happy:Activity:Intercourse:Race:Imperial]
+Ah. Hello. This is irregular, to say the least.
+Hello. We're engaged, as you observe.
+[Greet:Neutral:Activity:Intercourse:Race:Imperial]
+We're engaged, citizen. What is it?
+Speak, and spare us the detail.
+[Greet:Angry:Activity:Intercourse:Race:Imperial]
+There are laws against this! Out!
+Leave, or I summon the watch.
+[Greet:Happy:Activity:PleasuringSelf:Race:Orc]
+Hah! Caught me at it. Hello.
+Hello. Orsimer have needs too, you know.
+[Greet:Neutral:Activity:PleasuringSelf:Race:Orc]
+Busy here. What is it?
+Speak up, I'm busy with myself.
+[Greet:Angry:Activity:PleasuringSelf:Race:Orc]
+Walk in on me again and I'll break you.
+Out, before I crush your skull.
+[Greet:Happy:Activity:PleasureOral:Race:Orc]
+Hah! Caught us. Hello there.
+Hello. Busy, as you see plain.
+[Greet:Neutral:Activity:PleasureOral:Race:Orc]
+We're busy. What do you want?
+Speak up, and make it quick.
+[Greet:Angry:Activity:PleasureOral:Race:Orc]
+Barge in again and I'll break your arms.
+Out, or I'll throw you out by the neck.
+[Greet:Happy:Activity:PleasureHands:Race:Orc]
+Hah! Hands busy. Hello there.
+Hello. You've caught us, then.
+[Greet:Neutral:Activity:PleasureHands:Race:Orc]
+Hands full. What do you want?
+Speak up, stranger, hands are full.
+[Greet:Angry:Activity:PleasureHands:Race:Orc]
+Out, before these hands find your neck.
+Gawk again and see what happens.
+[Greet:Happy:Activity:Intercourse:Race:Orc]
+Hah! Caught us at it. Hello.
+Hello. Busy, as you see, stranger.
+[Greet:Neutral:Activity:Intercourse:Race:Orc]
+Busy right now. What is it?
+Speak up, we're not stopping.
+[Greet:Angry:Activity:Intercourse:Race:Orc]
+Out, before I stop and break you.
+Barge in again and you'll bleed.
+[Greet:Happy:Activity:PleasuringSelf:Social:Commoners]
+Oh, hello. Working folk get so little time to themselves, you know.
+Ha, you've caught me on my one free moment. Hello.
+[Greet:Neutral:Activity:PleasuringSelf:Social:Commoners]
+I get one moment to myself all week. What is it?
+Can't a working body have a little peace? What?
+[Greet:Angry:Activity:PleasuringSelf:Social:Commoners]
+I work all hours and this is my only rest. Get out!
+One moment of my own, and you barge in.
+[Greet:Happy:Activity:PleasureOral:Social:Commoners]
+Oh! Hello. We don't get much time alone, us two.
+Ha, you've caught us. Hello, neighbour.
+[Greet:Neutral:Activity:PleasureOral:Social:Commoners]
+We snatch what moments we can. What is it?
+Bit busy here, friend. Go on.
+[Greet:Angry:Activity:PleasureOral:Social:Commoners]
+Can't honest folk have a moment's privacy?
+We work all day for this. Out!
+[Greet:Happy:Activity:PleasureHands:Social:Commoners]
+Ah, hello. Hands that work all day deserve some fun too.
+Ha, you've caught us. Nothing fancy, just us.
+[Greet:Neutral:Activity:PleasureHands:Social:Commoners]
+Hands are busy for once with something nice. What?
+Bit occupied, friend. Go on, then.
+[Greet:Angry:Activity:PleasureHands:Social:Commoners]
+Honest folk deserve privacy too! Out!
+We work our fingers raw. Leave us this.
+[Greet:Happy:Activity:Intercourse:Social:Commoners]
+Oh! Hello. Just two working folk enjoying ourselves.
+Ha, caught us at it. Happens to the best of us.
+[Greet:Neutral:Activity:Intercourse:Social:Commoners]
+We've so little time alone. What is it?
+Busy, friend. Quick now.
+[Greet:Angry:Activity:Intercourse:Social:Commoners]
+We break our backs all day. Give us this! Out!
+Of all the moments to walk in on simple folk.
+[Greet:Happy:Activity:PleasuringSelf:Social:Merchants]
+Ah, hello. Even a trader closes the shop now and then.
+Ha, you've caught me between deals. Hello.
+[Greet:Neutral:Activity:PleasuringSelf:Social:Merchants]
+Shop's closed, as it were. What is it?
+I'm on a private break. What do you want?
+[Greet:Angry:Activity:PleasuringSelf:Social:Merchants]
+This is not open for business! Out!
+You'll find nothing for sale here. Leave.
+[Greet:Happy:Activity:PleasureOral:Social:Merchants]
+Ah, hello. A private arrangement, as you see.
+Ha, you've walked in on a personal transaction.
+[Greet:Neutral:Activity:PleasureOral:Social:Merchants]
+We're closed for private business. What is it?
+This is a personal matter. Be quick.
+[Greet:Angry:Activity:PleasureOral:Social:Merchants]
+Out! This is not a public counter!
+Leave, or I'll bar you from my shop for good.
+[Greet:Happy:Activity:PleasureHands:Social:Merchants]
+Ah, hello. Hands that count coin can do other things.
+Ha, caught me off the ledger. Hello.
+[Greet:Neutral:Activity:PleasureHands:Social:Merchants]
+My hands are off the books. What is it?
+Private business. What do you want?
+[Greet:Angry:Activity:PleasureHands:Social:Merchants]
+This is not for sale, nor for show!
+Out, before I add a fee for staring.
+[Greet:Happy:Activity:Intercourse:Social:Merchants]
+Ah, hello. A private partnership, you might say.
+Ha, caught us closing a very personal deal.
+[Greet:Neutral:Activity:Intercourse:Social:Merchants]
+We're closed for the moment. What is it?
+Private business, friend. Be brief.
+[Greet:Angry:Activity:Intercourse:Social:Merchants]
+This is not a market stall! Out!
+Leave, or you'll never trade with me again.
+[Greet:Happy:Activity:PleasuringSelf:Social:Scholars]
+Ah. Hello. The body has its own curriculum, you see.
+You find me at a rather different kind of study.
+[Greet:Neutral:Activity:PleasuringSelf:Social:Scholars]
+I'm taking a break from my texts. What is it?
+A private matter. What do you require?
+[Greet:Angry:Activity:PleasuringSelf:Social:Scholars]
+You've interrupted a rare moment of rest!
+Out, before I write a scathing treatise about you.
+[Greet:Happy:Activity:PleasureOral:Social:Scholars]
+Ah. Hello. A practical study in human nature.
+You've caught us in an entirely unscholarly pursuit.
+[Greet:Neutral:Activity:PleasureOral:Social:Scholars]
+We're conducting a private study. What is it?
+Not in the library, thankfully. What?
+[Greet:Angry:Activity:PleasureOral:Social:Scholars]
+You've interrupted a rare moment of indulgence!
+Out, before I report you to the college.
+[Greet:Happy:Activity:PleasureHands:Social:Scholars]
+Ah. Hello. Hands that turn pages can turn other things.
+You find us at a decidedly practical lesson.
+[Greet:Neutral:Activity:PleasureHands:Social:Scholars]
+My hands are on a different study. What is it?
+A private inquiry. What do you want?
+[Greet:Angry:Activity:PleasureHands:Social:Scholars]
+You've ruined my concentration completely!
+Out, before I footnote you as a pest.
+[Greet:Happy:Activity:Intercourse:Social:Scholars]
+Ah. Hello. A study of the most practical kind.
+You've caught us in rather vigorous research.
+[Greet:Neutral:Activity:Intercourse:Social:Scholars]
+We're conducting a study. What is it?
+Not in the archives, at least. What?
+[Greet:Angry:Activity:Intercourse:Social:Scholars]
+You've interrupted important fieldwork!
+Out, before I publish your name as a pest.
+[Greet:Happy:Activity:PleasuringSelf:Social:Nobility]
+You find me at a private leisure. Good day.
+Ah. Hello. A noble's privilege, privacy, usually.
+[Greet:Neutral:Activity:PleasuringSelf:Social:Nobility]
+This is quite improper. What do you want?
+My chamberlain should have stopped you. What is it?
+[Greet:Angry:Activity:PleasuringSelf:Social:Nobility]
+Do you know who I am? Out!
+You'll be flogged for this intrusion.
+[Greet:Happy:Activity:PleasureOral:Social:Nobility]
+You find us at a private amusement. Good day.
+Ah. Hello. The pleasures of rank, as you see.
+[Greet:Neutral:Activity:PleasureOral:Social:Nobility]
+This is most improper. Your business?
+My guards should have barred you. What is it?
+[Greet:Angry:Activity:PleasureOral:Social:Nobility]
+Do you know whose chambers these are? Out!
+You'll answer to my house for this.
+[Greet:Happy:Activity:PleasureHands:Social:Nobility]
+You find us at a courtly leisure. Good day.
+Ah. Hello. A noble pastime, as you see.
+[Greet:Neutral:Activity:PleasureHands:Social:Nobility]
+This is irregular. What is it you want?
+Where is my steward? What is it?
+[Greet:Angry:Activity:PleasureHands:Social:Nobility]
+Do you know who you're intruding upon? Out!
+My house will hear of this insult.
+[Greet:Happy:Activity:Intercourse:Social:Nobility]
+You find us in a private matter of the house. Good day.
+Ah. Hello. A noble union, as you see.
+[Greet:Neutral:Activity:Intercourse:Social:Nobility]
+This is unseemly in the extreme. Your business?
+My guards will be dismissed for this. What is it?
+[Greet:Angry:Activity:Intercourse:Social:Nobility]
+Do you know whose bed this is? Out!
+You'll answer to my family for this outrage.
+[Greet:Happy:Activity:PleasuringSelf:Social:Underworld]
+Ha, caught me off the job. Hello.
+Well, well. Quiet feet. You'd do well in my line.
+[Greet:Neutral:Activity:PleasuringSelf:Social:Underworld]
+Off duty, as you see. What do you want?
+Keep your mouth shut, and we'll get along. What?
+[Greet:Angry:Activity:PleasuringSelf:Social:Underworld]
+Walk in on me again and you'll wake up in the river.
+Out, before I remember I've a knife.
+[Greet:Happy:Activity:PleasureOral:Social:Underworld]
+Ha, caught us. You've a thief's tread.
+Well, well. Not a sound from you, coming in.
+[Greet:Neutral:Activity:PleasureOral:Social:Underworld]
+Private business. What is it?
+Keep this quiet and we've no quarrel. What?
+[Greet:Angry:Activity:PleasureOral:Social:Underworld]
+Barge in again and you'll lose more than your dignity.
+Out, before we lighten your purse for the trouble.
+[Greet:Happy:Activity:PleasureHands:Social:Underworld]
+Ha, light fingers, these. Put to sweeter use.
+Well, well. You've a soft step.
+[Greet:Neutral:Activity:PleasureHands:Social:Underworld]
+Hands are busy with something legal, for once. What?
+Keep it quiet. What do you want?
+[Greet:Angry:Activity:PleasureHands:Social:Underworld]
+Creep up on me twice and you'll be sorry.
+Out, before your purse goes missing.
+[Greet:Happy:Activity:Intercourse:Social:Underworld]
+Ha, caught us. Light-footed, aren't you?
+Well, well. You'd make a fine burglar.
+[Greet:Neutral:Activity:Intercourse:Social:Underworld]
+Private business. Keep it quiet. What?
+We're occupied. What do you want?
+[Greet:Angry:Activity:Intercourse:Social:Underworld]
+Barge in again and you'll bleed for it.
+Out, before we take your boots for the insult.
+[Greet:Happy:Activity:PleasuringSelf:Age:Young]
+Oh! Hello. I'm a grown adult, I can do as I please. Still, awkward.
+Ha, caught me. I thought I'd have the place to myself.
+[Greet:Neutral:Activity:PleasuringSelf:Age:Young]
+I'm old enough to want privacy. What is it?
+Yes, I'm busy. Very busy. What?
+[Greet:Angry:Activity:PleasuringSelf:Age:Young]
+Can't a grown person have some privacy? Out!
+Of all the people, you had to walk in now.
+[Greet:Happy:Activity:PleasureOral:Age:Young]
+Oh! Hello. We're both grown, so don't look so shocked.
+Ha, caught us. We thought nobody was around.
+[Greet:Neutral:Activity:PleasureOral:Age:Young]
+We're busy, obviously. What is it?
+Can it wait? We're new at sneaking off.
+[Greet:Angry:Activity:PleasureOral:Age:Young]
+Get out! We finally found somewhere private!
+You've ruined everything. Leave!
+[Greet:Happy:Activity:PleasureHands:Age:Young]
+Oh! Hello. We're grown, don't fuss.
+Ha, caught us. Bit embarrassing, honestly.
+[Greet:Neutral:Activity:PleasureHands:Age:Young]
+Hands are busy. What is it?
+We're occupied, as you see. What?
+[Greet:Angry:Activity:PleasureHands:Age:Young]
+Out! We wanted one moment alone!
+You've a gift for terrible timing.
+[Greet:Happy:Activity:Intercourse:Age:Young]
+Oh! Hello. We're grown, so don't make that face.
+Ha, caught us. We thought we'd be alone.
+[Greet:Neutral:Activity:Intercourse:Age:Young]
+We're a bit busy. What is it?
+Can it wait? This took ages to arrange.
+[Greet:Angry:Activity:Intercourse:Age:Young]
+Get out! We waited so long for this!
+You've ruined our first real moment alone!
+[Greet:Happy:Activity:PleasuringSelf:Age:Mature]
+Ah, hello. At my age, I've stopped being embarrassed by this.
+Well. You've caught me. Hello.
+[Greet:Neutral:Activity:PleasuringSelf:Age:Mature]
+I know my own body well enough. What is it?
+I'm busy. You're old enough to see that.
+[Greet:Angry:Activity:PleasuringSelf:Age:Mature]
+I'm too old for interruptions like this. Out.
+Have the decency to leave.
+[Greet:Happy:Activity:PleasureOral:Age:Mature]
+Ah, hello. We know what we're doing, as you see.
+Well. Caught us. Hello there.
+[Greet:Neutral:Activity:PleasureOral:Age:Mature]
+We're busy. You're old enough to understand.
+Experience has its uses. What is it?
+[Greet:Angry:Activity:PleasureOral:Age:Mature]
+We're past the age for sneaking. Out.
+Have some respect and leave.
+[Greet:Happy:Activity:PleasureHands:Age:Mature]
+Ah, hello. Experienced hands, as you see.
+Well. You've caught us. Hello.
+[Greet:Neutral:Activity:PleasureHands:Age:Mature]
+My hands know their business. What is it?
+We're busy. You understand, surely.
+[Greet:Angry:Activity:PleasureHands:Age:Mature]
+I'm too old for gawkers. Leave.
+Out, and have some respect.
+[Greet:Happy:Activity:Intercourse:Age:Mature]
+Ah, hello. We've had plenty of practice, as you see.
+Well. Caught in the act. Hello.
+[Greet:Neutral:Activity:Intercourse:Age:Mature]
+We're busy. You're old enough to know that.
+Experience doesn't make interruptions welcome. What?
+[Greet:Angry:Activity:Intercourse:Age:Mature]
+We're past the age of being walked in on. Out!
+Show some respect and go.
+[Greet:Happy:Activity:PleasuringSelf:Age:Elderly]
+Ha! Didn't think anyone would catch an old one like me. Hello.
+Oh, hello. Life doesn't stop at grey hair, you know.
+[Greet:Neutral:Activity:PleasuringSelf:Age:Elderly]
+Still got the urge, at my age. What is it?
+Yes, yes, I'm busy. What do you want?
+[Greet:Angry:Activity:PleasuringSelf:Age:Elderly]
+Have you no respect for your elders? Out!
+I've lived too long to be gawked at.
+[Greet:Happy:Activity:PleasureOral:Age:Elderly]
+Ha! Caught a couple of old ones at it. Hello!
+Oh, hello. Life goes on, even at our age.
+[Greet:Neutral:Activity:PleasureOral:Age:Elderly]
+We're busy, young one. What is it?
+We've still got it, as you see. What?
+[Greet:Angry:Activity:PleasureOral:Age:Elderly]
+Respect your elders and leave!
+We've earned our privacy. Out!
+[Greet:Happy:Activity:PleasureHands:Age:Elderly]
+Ha! Old hands, still nimble. Hello.
+Oh, hello. Don't look so surprised.
+[Greet:Neutral:Activity:PleasureHands:Age:Elderly]
+These old hands are busy. What is it?
+We're occupied, young one. What?
+[Greet:Angry:Activity:PleasureHands:Age:Elderly]
+Have some respect for your elders!
+Out, or I'll take my cane to you.
+[Greet:Happy:Activity:Intercourse:Age:Elderly]
+Ha! Caught a pair of old ones at it. Hello!
+Oh, hello. Grey hair doesn't stop anything.
+[Greet:Neutral:Activity:Intercourse:Age:Elderly]
+We're occupied, young one. What do you need?
+Still at it, after all these years. What?
+[Greet:Angry:Activity:Intercourse:Age:Elderly]
+Respect your elders and get out!
+We've earned some privacy at our age!

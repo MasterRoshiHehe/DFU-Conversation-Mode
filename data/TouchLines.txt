@@ -8295,3 +8295,689 @@ Please, enough. She's worn me out.
 No more. I'm sore from her already.
 Stop, I ache from her.
 She's left me sore. No more hands.
+
+# Activity x web tags (NPC Writer 2, Builder 2 keys CM 0.99.34 step ActivityWeb, user go 12-23 08:57 local): [<key>:Activity:<Act>:<Tag>], partner-neutral.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Innocent]
+Oh! I didn't know it could feel like that from someone else.
+I suppose, if it's you, I don't mind.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Innocent]
+No, please. I'm not used to anyone touching me there.
+I can't, not like this. Please stop.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Innocent]
+Please, no more. I'm far too tender now.
+Stop, I'm sore. I didn't know that could happen.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Everyman]
+Ha, well, I won't say no to a helping hand.
+That's kinder than I expected. Go on.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Everyman]
+Hands off, friend. This was my own business.
+No, thank you. I was managing.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Everyman]
+Enough, I'm sore as anything.
+Leave off, I ache already.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Hero]
+Ha! Bold. I respect boldness.
+Mm. Steady hands, at least.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Hero]
+Back off. I fight for less than that.
+Don't. I'll defend myself if I must.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Hero]
+Enough. Even I have limits.
+Stop. I'm sore, and I'll admit it.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Explorer]
+Mm, now that's a new sensation.
+Well, that's a discovery. Don't stop.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Explorer]
+No, keep your hands to yourself, traveller.
+I wasn't looking for company on this trip.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Explorer]
+Enough. I've had a long road and I'm sore.
+Stop, I ache from head to toe.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Creator]
+Mm, you've a craftsman's touch.
+Oh, careful hands. I like that.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Creator]
+Don't. I'm not a lump of clay to be handled.
+Hands off my person, please.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Creator]
+Enough, I'm tender all over now.
+No more, I'm sore and spent.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Ruler]
+You presume a great deal. Continue.
+Hm. I shall permit it.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Ruler]
+Remove your hand from me at once.
+You overstep. Do not touch me.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Ruler]
+Enough. I am sore, and I command you stop.
+Cease. I have had more than enough.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Magician]
+Mm. There's a spark in your fingers.
+Oh, that's a different kind of magic.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Magician]
+Don't touch me while I'm focusing.
+Hands off, or you'll feel a nasty spell.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Magician]
+Enough. I'm drained and tender.
+Stop, my body aches as much as my mind.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Lover]
+Mm, yes. Just like that.
+Oh, finally, a hand that isn't mine.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Lover]
+Not now, darling. I want to finish on my own.
+Mm, no. Not this time.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Lover]
+Mm, enough, darling. I'm so sore.
+Gently. No, stop. I'm spent.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Caregiver]
+Oh, that's lovely. Thank you.
+You're very sweet to do that.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Caregiver]
+No, love, I'd rather you didn't.
+Please, not now. I'm not ready for that.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Caregiver]
+Oh, please stop, I'm sore.
+Gently, love. No more.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Jester]
+Ha! An audience that participates.
+Oh, you're part of the act now.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Jester]
+Hands off the fool, that's not the joke!
+No, no, that's not part of the routine.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Jester]
+Enough, I'm sore. Truly, no joke.
+Stop, stop, I ache. That's the punchline.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Sage]
+Hm. An interesting variable.
+Fascinating. Continue, for the sake of study.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Sage]
+Do not touch me. I was not seeking company.
+Hands away. This is no experiment.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Sage]
+Enough. The body has its limits, and I've reached them.
+Cease. I'm sore, and that is the conclusion.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Arch:Outlaw]
+Ha, quick hands. I like that in a person.
+Mm, sneaky. Keep going.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Arch:Outlaw]
+Touch me again and you'll lose fingers.
+Hands off, or I'll cut them off.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Arch:Outlaw]
+Enough. I'm sore, and I'm armed.
+Stop. I ache, and my patience is gone.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Innocent]
+Oh! That's... nice. Is that allowed?
+I didn't expect that. I don't mind.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Innocent]
+No, please. One thing at a time, I'm new to this.
+Don't, please. I'm nervous enough.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Innocent]
+Please, I'm sore. I didn't know that could happen.
+Stop, I'm tender. I need to rest.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Everyman]
+Ha, well, I'll not complain.
+Kind of you. Go on, then.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Everyman]
+Hands off, friend. We're busy.
+No, thanks. We've got this handled.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Everyman]
+Enough, I'm sore all over.
+Leave off. My jaw and the rest ache.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Hero]
+Ha, bold. I respect it.
+Mm, a steady hand. Well done.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Hero]
+Back off, or face me.
+Don't. I'll defend what's mine.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Hero]
+Enough. Even a champion tires.
+Stop. I'm sore, and there's no shame in saying it.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Explorer]
+Mm, a new experience. Don't stop.
+Oh, that's a discovery.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Explorer]
+No, keep your wandering hands to yourself.
+We weren't looking for a third companion.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Explorer]
+Enough, I'm worn out from the road and this.
+Stop, I ache all over.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Creator]
+Mm, you've a sculptor's hands.
+Oh, careful work. I like it.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Creator]
+Don't handle me like a tool.
+Hands off, please, I'm not your material.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Creator]
+Enough, I'm spent and aching.
+No more, I'm sore and tired.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Ruler]
+You are bold. I permit it, this once.
+Hm. You may continue, for now.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Ruler]
+Unhand me at once, I said.
+You overstep yourself. Do not touch me.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Ruler]
+Enough. I am sore, and I will be obeyed.
+Cease this. I've had my fill.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Magician]
+Mm. There's power in your touch.
+Oh, that's a different kind of spark.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Magician]
+Don't touch me during a working.
+Hands off, or you'll regret it.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Magician]
+Enough. I'm drained.
+Stop, I'm sore and spent.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Lover]
+Mm, yes. More hands, more fun.
+Oh, darling, that's lovely.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Lover]
+Not now, darling. I'm busy enough.
+Mm, no. Wait your turn.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Lover]
+Mm, enough, darling. I'm sore and sated.
+Gently. No, stop. I've nothing left.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Caregiver]
+Oh, that's lovely. Thank you, love.
+You're very sweet to help, love.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Caregiver]
+No, love, not while I'm busy.
+Please, not now. I'm busy enough.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Caregiver]
+Oh, please stop, love, I'm sore.
+Gently, love. No more, I'm tender.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Jester]
+Ha! An audience that joins in.
+Oh, you've joined the troupe now.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Jester]
+Hands off the jester!
+No, no, that's not in the routine.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Jester]
+Enough, I'm sore. No joke.
+Stop, I ache. That's the punchline.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Sage]
+Hm. An interesting addition.
+Fascinating. Continue.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Sage]
+Do not touch me. This is no experiment.
+Hands away, please. I'm occupied.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Sage]
+Enough. I've reached the body's limits.
+Cease. I am sore beyond study.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Arch:Outlaw]
+Ha, quick hands. Keep going.
+Mm, sneaky. I like it.
+[Interact:Touch:Flinch:Activity:PleasureOral:Arch:Outlaw]
+Touch me again and lose a finger.
+Hands off, or you'll be counting fingers.
+[Interact:Touch:Sore:Activity:PleasureOral:Arch:Outlaw]
+Enough. I'm sore and I'm in no mood.
+Stop. I ache, and I'm out of patience.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Innocent]
+Oh my. Is that what it feels like?
+I don't mind. I think. Yes, I don't mind.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Innocent]
+Please, no. My hands are enough to manage.
+Don't, I'm nervous as it is.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Innocent]
+Oh, please, no more. I'm sore and I didn't expect it.
+Stop, I'm tender. I need a moment.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Everyman]
+Ha, an extra hand. Fair enough.
+Can't complain about that.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Everyman]
+Hands to yourself, mate. We're managing.
+No, thanks all the same.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Everyman]
+Enough, I'm sore through.
+Leave off, I'm aching.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Hero]
+Ha, bold of you. I'll allow it.
+Mm, firm grip. Good.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Hero]
+Hands off, or I'll show you what mine can do.
+Back away. I mean it.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Hero]
+Enough. I'll admit I'm sore.
+Stop, even my strength has an end.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Explorer]
+Mm, new hands, new sensations.
+Oh, now that's worth the journey.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Explorer]
+Not your trail to walk, traveller.
+Hands off. We're fine.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Explorer]
+Enough, I'm worn through.
+Stop, I'm aching all over.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Creator]
+Mm, a craftsman's grip. Nice.
+Oh, careful and steady. I like it.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Creator]
+Don't, you'll ruin the rhythm.
+Hands off my work, please.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Creator]
+Enough, I'm worn out.
+No more, I'm sore from all of it.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Ruler]
+You presume much. Continue.
+Hm. That is acceptable, for now.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Ruler]
+Do not lay hands on me.
+You forget your place. Hands off.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Ruler]
+Enough. I am sore, and you will stop.
+Cease at once. I've had enough.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Magician]
+Mm. Your fingers carry a charge.
+Oh, now that's an unusual enchantment.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Magician]
+Don't touch me mid-working.
+Hands off, or feel a hex.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Magician]
+Enough. I'm drained through.
+Stop, my body's as spent as my mana.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Lover]
+Mm, yes. Hands everywhere.
+Oh, darling, that's divine.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Lover]
+Not now, darling. My hands are enough.
+Mm, no. Wait for me.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Lover]
+Mm, enough, darling. I'm tender.
+Gently. No, stop. I'm worn out.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Caregiver]
+Oh, that's lovely, love. Thank you.
+That's very kind of you.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Caregiver]
+No, love, not just now.
+Please, I'd rather not.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Caregiver]
+Oh, please, love, I'm sore.
+Gently. No more for me.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Jester]
+Ha! A volunteer from the audience.
+Oh, you've joined the act.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Jester]
+Hands off, that's not the trick!
+No, no, not part of the routine.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Jester]
+Enough, I'm sore, truly.
+Stop, I ache. That's the end of the bit.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Sage]
+Hm. An intriguing variable.
+Fascinating. Proceed.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Sage]
+Do not touch me. This is no experiment of yours.
+Hands away, if you please.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Sage]
+Enough. The body's limit is reached.
+Cease. I am sore, and the study is over.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Arch:Outlaw]
+Ha, light fingers. I like them.
+Mm, sneaky hands. Keep at it.
+[Interact:Touch:Flinch:Activity:PleasureHands:Arch:Outlaw]
+Touch me again and lose those fingers.
+Hands off, or I'll take them off.
+[Interact:Touch:Sore:Activity:PleasureHands:Arch:Outlaw]
+Enough. I'm sore and I'm armed.
+Stop. I ache, and I'm done.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Innocent]
+Oh! I didn't know it could feel like that.
+I think I like that. Is that wrong?
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Innocent]
+Please, no. This is already so much.
+Don't, I'm overwhelmed enough.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Innocent]
+Please, I'm sore. Nobody told me that part.
+Stop, I'm tender all over.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Everyman]
+Ha, well, more's the merrier, I suppose.
+Can't say I mind that at all.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Everyman]
+Hands off, friend. We're doing fine.
+No, thanks. Two's company.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Everyman]
+Enough, I'm worn sore.
+Leave off. I'm aching.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Hero]
+Ha! Bold. I respect that.
+Mm, brave hands. Well done.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Hero]
+Back away, or face me after.
+Don't. I guard what's mine.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Hero]
+Enough. I've fought long and I'm sore.
+Stop. I'll admit defeat this once.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Explorer]
+Mm, a new frontier. Don't stop.
+Oh, now that's a discovery.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Explorer]
+This trail's taken. Hands off.
+Not looking for a third companion.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Explorer]
+Enough, I've had a long journey.
+Stop, I'm sore all over.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Creator]
+Mm, an artist's touch. Nice.
+Oh, careful hands. Lovely.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Creator]
+Don't handle me like raw material.
+Hands off, please, the work is delicate.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Creator]
+Enough, I'm spent and finished.
+No more, I'm sore in every joint.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Ruler]
+You presume. Continue, then.
+Hm. Permitted, this once.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Ruler]
+Unhand me immediately.
+You forget yourself. Hands off.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Ruler]
+Enough. I am sore. Obey me.
+Cease. I've had my fill.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Magician]
+Mm. Your touch has power.
+Oh, an unexpected enchantment.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Magician]
+Don't touch me during a rite.
+Hands off, or you'll feel a curse.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Magician]
+Enough. I'm drained of everything.
+Stop, I'm spent body and mind.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Lover]
+Mm, yes. More, more.
+Oh, darling, perfect.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Lover]
+Not now, darling. I've plenty already.
+Mm, no. Patience, darling.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Lover]
+Mm, enough, darling. I'm aching.
+Gently. No, stop. I'm satisfied.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Caregiver]
+Oh, that's sweet. Thank you, dear.
+You're a dear, truly.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Caregiver]
+No, love, not while we're like this.
+Please, not just now.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Caregiver]
+Oh, please stop, dear, I'm sore.
+Gently, love. I can't take more.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Jester]
+Ha! Audience participation.
+Oh, you're in the act now.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Jester]
+Hands off the fool, it's not your turn!
+No, that's not in the script.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Jester]
+Enough, I'm sore. Honestly, no joke.
+Stop, stop. The act is over.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Sage]
+Hm. A novel complication.
+Fascinating. Do carry on.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Sage]
+Do not touch me. This is no study of yours.
+Hands away, please. This is a private inquiry.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Sage]
+Enough. I have found the body's limit.
+Cease. I am sore, the inquiry concludes.
+[Interact:Touch:Enjoy:Activity:Intercourse:Arch:Outlaw]
+Ha, sneaky hands. Keep at it.
+Mm, light fingers. Nice.
+[Interact:Touch:Flinch:Activity:Intercourse:Arch:Outlaw]
+Touch me again and lose a hand.
+Hands off, or I'll cut them.
+[Interact:Touch:Sore:Activity:Intercourse:Arch:Outlaw]
+Enough. I'm sore, and I'm dangerous.
+Stop. I ache and I'm done.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Role:Courtesan]
+Mm, a skilled touch. Have we met professionally?
+Oh, a gift for the companion. How generous.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Role:Courtesan]
+Not without an arrangement, darling.
+My body isn't free for the taking.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Role:Courtesan]
+Enough, darling. I've a full engagement later.
+Stop. I'm sore, and I need to be presentable.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Role:Courtesan]
+Mm, generous hands. I'll not charge you for that.
+Oh, darling, a tip in kind.
+[Interact:Touch:Flinch:Activity:PleasureOral:Role:Courtesan]
+My patron has paid for my attention, not you.
+Not without an arrangement, sweet.
+[Interact:Touch:Sore:Activity:PleasureOral:Role:Courtesan]
+Enough, darling. I'm tender, and the hour's nearly up.
+Stop. I'm sore, and that's the end of the session.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Role:Courtesan]
+Mm, a patron's touch. You're learning.
+Oh, darling, how generous of you.
+[Interact:Touch:Flinch:Activity:PleasureHands:Role:Courtesan]
+Not without an agreement, sweet.
+My hands are busy, and I'm not yours.
+[Interact:Touch:Sore:Activity:PleasureHands:Role:Courtesan]
+Enough, darling. I'm sore, and I've more patrons to see.
+Stop. That's all I can manage.
+[Interact:Touch:Enjoy:Activity:Intercourse:Role:Courtesan]
+Mm, darling, two patrons at once? Bold.
+Oh, generous. I'll remember you.
+[Interact:Touch:Flinch:Activity:Intercourse:Role:Courtesan]
+Not without terms agreed first, darling.
+One patron at a time, please.
+[Interact:Touch:Sore:Activity:Intercourse:Role:Courtesan]
+Enough, darling. I'm sore, and the hour's done.
+Stop. I've given all I can.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Role:Entertainer]
+Ha! An enthusiastic patron.
+Oh, you liked the show, I see.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Role:Entertainer]
+Hands off the performer.
+No, the audience doesn't touch.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Role:Entertainer]
+Enough, I'm sore, and I've a show to do.
+Stop. The performer is spent.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Role:Entertainer]
+Ha! A participating audience.
+Oh, you want a part in the act?
+[Interact:Touch:Flinch:Activity:PleasureOral:Role:Entertainer]
+The audience doesn't touch the performers.
+Hands off. You haven't bought that seat.
+[Interact:Touch:Sore:Activity:PleasureOral:Role:Entertainer]
+Enough, I'm sore, and I've a show later.
+Stop. I've given all my performance.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Role:Entertainer]
+Ha! A volunteer from the crowd.
+Oh, you've joined the act now.
+[Interact:Touch:Flinch:Activity:PleasureHands:Role:Entertainer]
+Hands off the performer, please.
+No, the audience watches. Only watches.
+[Interact:Touch:Sore:Activity:PleasureHands:Role:Entertainer]
+Enough, I'm sore, and I need my hands later.
+Stop. That's the end of the routine.
+[Interact:Touch:Enjoy:Activity:Intercourse:Role:Entertainer]
+Ha! An audience member joins the stage.
+Oh, you want to be in the act.
+[Interact:Touch:Flinch:Activity:Intercourse:Role:Entertainer]
+The audience doesn't touch.
+Hands off. Stay in your seat.
+[Interact:Touch:Sore:Activity:Intercourse:Role:Entertainer]
+Enough, I'm sore, and the show's done.
+Stop. The performance is over.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:RedLantern]
+Mm, that's on the house. This once.
+Oh, a freebie. Don't get used to it.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:RedLantern]
+Hands off unless you're paying.
+Not free, love. Never free.
+[Interact:Touch:Sore:Activity:PleasuringSelf:RedLantern]
+Enough, love. I'm sore, and I've work later.
+Stop. My body's my living, and it's sore.
+[Interact:Touch:Enjoy:Activity:PleasureOral:RedLantern]
+Mm, a tip? I'll take it.
+Oh, generous. Remember to pay later.
+[Interact:Touch:Flinch:Activity:PleasureOral:RedLantern]
+Hands off. You haven't paid.
+Not without coin, love.
+[Interact:Touch:Sore:Activity:PleasureOral:RedLantern]
+Enough, love. I'm sore, and I'm done for the hour.
+Stop. That's all I can do for now.
+[Interact:Touch:Enjoy:Activity:PleasureHands:RedLantern]
+Mm, a sweet extra. I'll allow it.
+Oh, a freebie for me? Lovely.
+[Interact:Touch:Flinch:Activity:PleasureHands:RedLantern]
+Hands off unless there's coin first.
+You haven't paid for that, love.
+[Interact:Touch:Sore:Activity:PleasureHands:RedLantern]
+Enough, love. I'm sore, and I've customers waiting.
+Stop. My hands and the rest are worn out.
+[Interact:Touch:Enjoy:Activity:Intercourse:RedLantern]
+Mm, extra hands. That's extra coin, mind.
+Oh, cheeky. Pay me later.
+[Interact:Touch:Flinch:Activity:Intercourse:RedLantern]
+Not without paying first, love.
+Hands off. I'm booked.
+[Interact:Touch:Sore:Activity:Intercourse:RedLantern]
+Enough, love. I'm sore, and the shift's long.
+Stop. I've nothing left for this hour.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Dibella]
+Mm, the Lady blesses a shared touch.
+Oh, a gift to the Lady. Thank you.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Dibella]
+Not without the House's blessing.
+No. My devotion is private.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Dibella]
+Enough. The Lady asks devotion, not suffering.
+Stop. I'm sore. The rite is done.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Dibella]
+Mm, the Lady welcomes more hands.
+Oh, a blessed touch. Thank you.
+[Interact:Touch:Flinch:Activity:PleasureOral:Dibella]
+Not without the House's leave.
+This rite is ours alone.
+[Interact:Touch:Sore:Activity:PleasureOral:Dibella]
+Enough. The Lady has received what is owed.
+Stop. I'm tender. The rite is complete.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Dibella]
+Mm, blessed hands. The Lady approves.
+Oh, an offering of touch.
+[Interact:Touch:Flinch:Activity:PleasureHands:Dibella]
+Only with the House's blessing, not before.
+No. This devotion is ours.
+[Interact:Touch:Sore:Activity:PleasureHands:Dibella]
+Enough. The Lady's due is paid.
+Stop. I'm sore. The Arts can wait.
+[Interact:Touch:Enjoy:Activity:Intercourse:Dibella]
+Mm, the Lady welcomes another.
+Oh, a blessed addition.
+[Interact:Touch:Flinch:Activity:Intercourse:Dibella]
+Not without the House's leave and blessing.
+This union is ours alone.
+[Interact:Touch:Sore:Activity:Intercourse:Dibella]
+Enough. The Lady is satisfied.
+Stop. I'm sore. The union is complete.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Bards]
+Mm, you've struck a sweet note.
+Oh, you've joined the chorus.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Bards]
+Hands off the minstrel.
+No, the audience listens, it doesn't touch.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Bards]
+Enough, I'm sore. The song's over.
+Stop. My voice and the rest are spent.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Bards]
+Mm, now that's real harmony.
+Oh, it's to be a duet now, is it?
+[Interact:Touch:Flinch:Activity:PleasureOral:Bards]
+Hands off the singer, please.
+No, darling, this isn't a group number.
+[Interact:Touch:Sore:Activity:PleasureOral:Bards]
+Enough, I'm sore. That's the final verse.
+Stop. I've sung my last note.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Bards]
+Mm, a fine accompaniment.
+Oh, another player joins.
+[Interact:Touch:Flinch:Activity:PleasureHands:Bards]
+Hands off, the instrument's taken.
+No, the audience doesn't play along.
+[Interact:Touch:Sore:Activity:PleasureHands:Bards]
+Enough, I'm sore. The tune's done.
+Stop. My fingers ache and so does the rest.
+[Interact:Touch:Enjoy:Activity:Intercourse:Bards]
+Mm, the duet becomes a trio?
+Oh, an unexpected harmony.
+[Interact:Touch:Flinch:Activity:Intercourse:Bards]
+Hands off, this is a duet.
+No, the audience stays seated.
+[Interact:Touch:Sore:Activity:Intercourse:Bards]
+Enough, I'm sore. The song's done.
+Stop. That was our final bow.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Noble]
+You are bold. I find I don't mind.
+Hm. A courtesy I'll permit.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Noble]
+Do not lay hands on your betters.
+Remove your hand at once, commoner.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Noble]
+Enough. I am sore and tired of this.
+Cease. I am quite done.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Noble]
+Bold. I'll allow it, this once.
+Hm. That is acceptable, I suppose.
+[Interact:Touch:Flinch:Activity:PleasureOral:Noble]
+Unhand me. You forget yourself.
+Do not touch your betters.
+[Interact:Touch:Sore:Activity:PleasureOral:Noble]
+Enough. I am sore. Withdraw.
+Cease. I have had enough.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Noble]
+How bold. I'll permit it.
+Hm. Most agreeable, I must say.
+[Interact:Touch:Flinch:Activity:PleasureHands:Noble]
+Hands off, you forget your station.
+Do not touch me without leave.
+[Interact:Touch:Sore:Activity:PleasureHands:Noble]
+Enough. I am sore and weary.
+Cease at once, I am sore.
+[Interact:Touch:Enjoy:Activity:Intercourse:Noble]
+Bold. Very bold. Continue.
+Hm. I shall permit it, this once.
+[Interact:Touch:Flinch:Activity:Intercourse:Noble]
+Unhand me, you presumptuous wretch.
+Keep your hands from your betters.
+[Interact:Touch:Sore:Activity:Intercourse:Noble]
+Enough. I am sore. You may go.
+Cease. I am quite finished.
+[Interact:Touch:Enjoy:Activity:PleasuringSelf:Sly]
+Ha, nimble fingers. Not bad.
+Mm, quick hands. You'd do well with us.
+[Interact:Touch:Flinch:Activity:PleasuringSelf:Sly]
+Touch me again and lose your purse. Or worse.
+Hands off, or I'll have them.
+[Interact:Touch:Sore:Activity:PleasuringSelf:Sly]
+Enough. I'm sore, and I'm still faster than you.
+Stop. I'm done, and sore with it.
+[Interact:Touch:Enjoy:Activity:PleasureOral:Sly]
+Ha, light fingers. I like it.
+Mm, sneaky. Keep at it.
+[Interact:Touch:Flinch:Activity:PleasureOral:Sly]
+Touch me again and wake up without your boots.
+Hands off, or you'll lose a few fingers.
+[Interact:Touch:Sore:Activity:PleasureOral:Sly]
+Enough. I'm sore, and I'm still armed.
+Stop. That's all there is.
+[Interact:Touch:Enjoy:Activity:PleasureHands:Sly]
+Ha, you've a pickpocket's touch.
+Mm, deft. Keep going.
+[Interact:Touch:Flinch:Activity:PleasureHands:Sly]
+Touch me again and I'll empty your pockets.
+Hands off, or I'll take them.
+[Interact:Touch:Sore:Activity:PleasureHands:Sly]
+Enough. I'm sore, and I'm done.
+Stop. My hands and the rest ache.
+[Interact:Touch:Enjoy:Activity:Intercourse:Sly]
+Ha, sneaky hands. Nice.
+Mm, quick fingers. Keep going.
+[Interact:Touch:Flinch:Activity:Intercourse:Sly]
+Touch me again and lose your boots.
+Hands off, or lose fingers.
+[Interact:Touch:Sore:Activity:Intercourse:Sly]
+Enough. I'm sore, and my knife isn't.
+Stop. That's the end of it.

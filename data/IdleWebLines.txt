@@ -26705,3 +26705,689 @@ Eyes off her, please, or she'll notice.
 Enough. Look elsewhere, now.
 You've watched her long enough.
 Look away from her and me.
+
+# Activity x web tags (NPC Writer 2, Builder 2 keys CM 0.99.34 step ActivityWeb, user go 12-23 08:57 local): [<key>:Activity:<Act>:<Tag>], partner-neutral.
+[Idle:1:Activity:PleasuringSelf:Arch:Innocent]
+Are you going to say anything? I can't bear the quiet.
+You're just standing there, and I'm turning red all over.
+[Idle:2:Activity:PleasuringSelf:Arch:Innocent]
+Please, say something, or go. This is unbearable.
+I've never been caught like this before. Not once.
+[Idle:1:Activity:PleasuringSelf:Arch:Everyman]
+Well, this is awkward for the both of us.
+Nothing to say? I can't blame you.
+[Idle:2:Activity:PleasuringSelf:Arch:Everyman]
+We could pretend this never happened. I'd like that.
+You're making a normal thing very strange.
+[Idle:1:Activity:PleasuringSelf:Arch:Hero]
+I've stared down beasts. Your silence won't break me.
+Say something. I'm not ashamed, merely busy.
+[Idle:2:Activity:PleasuringSelf:Arch:Hero]
+You're braver than most, standing there. Or ruder.
+Speak or go. I'll finish either way.
+[Idle:1:Activity:PleasuringSelf:Arch:Explorer]
+Lost for words? I usually am, out here.
+You're quiet. Taking it all in?
+[Idle:2:Activity:PleasuringSelf:Arch:Explorer]
+I've seen stranger sights on the road. You haven't, clearly.
+Go on, say something. I'm curious what.
+[Idle:1:Activity:PleasuringSelf:Arch:Creator]
+You're staring like you're studying a sculpture.
+Quiet. Are you sketching me in your head?
+[Idle:2:Activity:PleasuringSelf:Arch:Creator]
+I could make something of this moment. I won't, though.
+Say something, or let me get back to it.
+[Idle:1:Activity:PleasuringSelf:Arch:Ruler]
+Your silence is noted, and not appreciated.
+Do you intend to stand there gawking at your betters?
+[Idle:2:Activity:PleasuringSelf:Arch:Ruler]
+I am waiting for you to explain yourself.
+You test my patience, standing there.
+[Idle:1:Activity:PleasuringSelf:Arch:Magician]
+You're quiet. Sensing the energies in the room?
+Say something, or I'll assume you're enchanted.
+[Idle:2:Activity:PleasuringSelf:Arch:Magician]
+Staring won't teach you the trick.
+Speak, or I'll turn my mind to other workings.
+[Idle:1:Activity:PleasuringSelf:Arch:Lover]
+You're quiet. Lost in the view, are you?
+Mm, take your time. I am.
+[Idle:2:Activity:PleasuringSelf:Arch:Lover]
+Your silence is rather flattering, you know.
+Say something sweet, or join me.
+[Idle:1:Activity:PleasuringSelf:Arch:Caregiver]
+Are you all right? You look rather pale.
+You don't need to say anything. Really.
+[Idle:2:Activity:PleasuringSelf:Arch:Caregiver]
+Shall I stop? You seem troubled.
+I'm sorry you saw that. Truly.
+[Idle:1:Activity:PleasuringSelf:Arch:Jester]
+Silent audience. Worst kind.
+Laugh, at least. Someone should.
+[Idle:2:Activity:PleasuringSelf:Arch:Jester]
+I'd tell a joke, but my hands are full.
+Your face! I'll remember that face forever.
+[Idle:1:Activity:PleasuringSelf:Arch:Sage]
+Silence is wise. Staring, less so.
+You're quiet. Contemplating what you've seen?
+[Idle:2:Activity:PleasuringSelf:Arch:Sage]
+There's nothing here a book couldn't have told you.
+Speak, or leave. Either would be sensible.
+[Idle:1:Activity:PleasuringSelf:Arch:Outlaw]
+Quiet as a cutpurse, aren't you?
+You've got nerve, standing there like that.
+[Idle:2:Activity:PleasuringSelf:Arch:Outlaw]
+If you're thinking of blackmail, think harder.
+Say something or scram.
+[Idle:1:Activity:PleasureOral:Arch:Innocent]
+Please stop staring. I'm nervous enough already.
+Is this... normal? Don't answer that.
+[Idle:2:Activity:PleasureOral:Arch:Innocent]
+I wish the ground would swallow me. Say something.
+Are you going to tell anyone? Please don't.
+[Idle:1:Activity:PleasureOral:Arch:Everyman]
+Well. This is awkward for everyone.
+Nothing to say? Can't blame you.
+[Idle:2:Activity:PleasureOral:Arch:Everyman]
+We could all just pretend you're not there.
+You're making this stranger than it needs to be.
+[Idle:1:Activity:PleasureOral:Arch:Hero]
+I fear nothing, least of all your staring.
+Speak your piece or let me finish mine.
+[Idle:2:Activity:PleasureOral:Arch:Hero]
+Silent as a coward. Say something.
+You stand there like a guard on duty.
+[Idle:1:Activity:PleasureOral:Arch:Explorer]
+Quiet, taking in the sights?
+Never seen this on your travels?
+[Idle:2:Activity:PleasureOral:Arch:Explorer]
+I've seen stranger things in far lands. You haven't, clearly.
+Speak up. I'm curious what you'll say.
+[Idle:1:Activity:PleasureOral:Arch:Creator]
+You're studying me like a carving. Stop it.
+Quiet. Making notes in your head?
+[Idle:2:Activity:PleasureOral:Arch:Creator]
+There's an art to this, you know.
+Say something, or let us get back to it.
+[Idle:1:Activity:PleasureOral:Arch:Ruler]
+Your gawking is noted. And resented.
+Do you intend to stand there all day?
+[Idle:2:Activity:PleasureOral:Arch:Ruler]
+Explain yourself, or remove yourself.
+Your silence tries my patience.
+[Idle:1:Activity:PleasureOral:Arch:Magician]
+Sensing the energies, are you?
+Say something, or I'll think you've been charmed.
+[Idle:2:Activity:PleasureOral:Arch:Magician]
+Staring won't teach you the secret.
+Speak, or I'll return to my work.
+[Idle:1:Activity:PleasureOral:Arch:Lover]
+Mm, you're quiet. Enjoying it?
+Take your time. We are.
+[Idle:2:Activity:PleasureOral:Arch:Lover]
+Your silence is rather flattering.
+Say something sweet, or join in.
+[Idle:1:Activity:PleasureOral:Arch:Caregiver]
+You look pale, love. Are you well?
+You needn't say anything. Really.
+[Idle:2:Activity:PleasureOral:Arch:Caregiver]
+Shall we stop? You seem troubled.
+I'm sorry you walked in on this.
+[Idle:1:Activity:PleasureOral:Arch:Jester]
+Silent audience. The worst kind.
+Laugh at least, someone should.
+[Idle:2:Activity:PleasureOral:Arch:Jester]
+I'd tell a joke, but my mouth is busy.
+Your face! I'll treasure that forever.
+[Idle:1:Activity:PleasureOral:Arch:Sage]
+Silence is wise. Staring is not.
+Contemplating what you see?
+[Idle:2:Activity:PleasureOral:Arch:Sage]
+A book could have told you all this.
+Speak, or leave. Both are sensible.
+[Idle:1:Activity:PleasureOral:Arch:Outlaw]
+Quiet as a fence at a trial, aren't you?
+You've got nerve, watching like that.
+[Idle:2:Activity:PleasureOral:Arch:Outlaw]
+Thinking of blackmail? Think harder.
+Say something or get lost.
+[Idle:1:Activity:PleasureHands:Arch:Innocent]
+I can feel my ears going red. Say something.
+Am I doing this right? No, don't tell me.
+[Idle:2:Activity:PleasureHands:Arch:Innocent]
+Please stop watching my hands.
+I've never been so embarrassed in all my life.
+[Idle:1:Activity:PleasureHands:Arch:Everyman]
+Not much to say about this, is there?
+Bit of a strange moment for us all.
+[Idle:2:Activity:PleasureHands:Arch:Everyman]
+Pretend you saw nothing and we'll call it even.
+You're making the ordinary rather odd.
+[Idle:1:Activity:PleasureHands:Arch:Hero]
+I've held worse than this steady. Speak.
+Your silence doesn't trouble me.
+[Idle:2:Activity:PleasureHands:Arch:Hero]
+Stand there all you like. I'll not falter.
+Speak up, or go about your business.
+[Idle:1:Activity:PleasureHands:Arch:Explorer]
+Haven't seen this in your travels?
+Quiet. Taking it all in, I see.
+[Idle:2:Activity:PleasureHands:Arch:Explorer]
+I've seen stranger customs abroad.
+Say something, wanderer.
+[Idle:1:Activity:PleasureHands:Arch:Creator]
+Admiring the technique?
+You're studying my hands like a pattern.
+[Idle:2:Activity:PleasureHands:Arch:Creator]
+There's skill in this, I'll have you know.
+Speak, or let me finish the work.
+[Idle:1:Activity:PleasureHands:Arch:Ruler]
+Your staring is impertinent.
+Do you mean to stand there all day?
+[Idle:2:Activity:PleasureHands:Arch:Ruler]
+I await your explanation.
+You test me, lingering there.
+[Idle:1:Activity:PleasureHands:Arch:Magician]
+Feeling the currents in the room?
+Speak, unless you're spellbound.
+[Idle:2:Activity:PleasureHands:Arch:Magician]
+Watching won't teach you the gesture.
+Say something, or I'll return to my work.
+[Idle:1:Activity:PleasureHands:Arch:Lover]
+Mm, quiet? Watching my hands, I'll bet.
+Take your time. I'm in no hurry.
+[Idle:2:Activity:PleasureHands:Arch:Lover]
+Your silence is a compliment.
+Say something sweet, or lend a hand.
+[Idle:1:Activity:PleasureHands:Arch:Caregiver]
+You've gone pale, love. Are you well?
+You don't have to say anything.
+[Idle:2:Activity:PleasureHands:Arch:Caregiver]
+Should we stop? You look troubled.
+I'm sorry you saw this, truly.
+[Idle:1:Activity:PleasureHands:Arch:Jester]
+Tough crowd. Silent crowd.
+Laugh, at least. It helps.
+[Idle:2:Activity:PleasureHands:Arch:Jester]
+I'd do a trick, but my hands are busy.
+Your face! That's worth a coin.
+[Idle:1:Activity:PleasureHands:Arch:Sage]
+Quiet is wise. Gawking less so.
+Taking notes in your head?
+[Idle:2:Activity:PleasureHands:Arch:Sage]
+A good book would have told you this.
+Speak, or leave. Either is reasonable.
+[Idle:1:Activity:PleasureHands:Arch:Outlaw]
+Quiet as a footpad, you are.
+Bold, aren't you, staring at my hands.
+[Idle:2:Activity:PleasureHands:Arch:Outlaw]
+Thinking of selling this story? Don't.
+Say something, or make yourself scarce.
+[Idle:1:Activity:Intercourse:Arch:Innocent]
+Please say something. The quiet is worse.
+I didn't think anyone would ever see this.
+[Idle:2:Activity:Intercourse:Arch:Innocent]
+I'll never look anyone in the eye again.
+Are you going to tell people? Please don't.
+[Idle:1:Activity:Intercourse:Arch:Everyman]
+Well, this is awkward for all of us.
+Nothing to say? Fair enough.
+[Idle:2:Activity:Intercourse:Arch:Everyman]
+Let's all agree this never happened.
+You're making an ordinary thing very odd.
+[Idle:1:Activity:Intercourse:Arch:Hero]
+I've faced trolls. Your staring is nothing.
+Speak, or let me finish what I've started.
+[Idle:2:Activity:Intercourse:Arch:Hero]
+Stand watch if you like. I'll not falter.
+Speak your piece, coward.
+[Idle:1:Activity:Intercourse:Arch:Explorer]
+Never seen this in all your wanderings?
+Quiet, taking in the local customs?
+[Idle:2:Activity:Intercourse:Arch:Explorer]
+I've seen stranger rites in far lands.
+Say something, stranger from afar.
+[Idle:1:Activity:Intercourse:Arch:Creator]
+You're studying us like a tapestry.
+Quiet. Taking notes on the form?
+[Idle:2:Activity:Intercourse:Arch:Creator]
+There's artistry in this, you know.
+Speak, or let us finish.
+[Idle:1:Activity:Intercourse:Arch:Ruler]
+Your gawking is a grave impertinence.
+Do you mean to stand there like a statue?
+[Idle:2:Activity:Intercourse:Arch:Ruler]
+Explain yourself or remove yourself.
+My patience thins with every moment.
+[Idle:1:Activity:Intercourse:Arch:Magician]
+Feel the energy in the room, do you?
+Speak, or I'll assume you're bewitched.
+[Idle:2:Activity:Intercourse:Arch:Magician]
+Staring won't teach you the rite.
+Speak, or I'll return to the working.
+[Idle:1:Activity:Intercourse:Arch:Lover]
+Mm, quiet? Enjoying the view?
+Take your time. We certainly are.
+[Idle:2:Activity:Intercourse:Arch:Lover]
+Your silence is very flattering.
+Say something sweet, or join us.
+[Idle:1:Activity:Intercourse:Arch:Caregiver]
+You're pale, love. Sit down if you need.
+You needn't say anything at all.
+[Idle:2:Activity:Intercourse:Arch:Caregiver]
+Shall we stop? You look upset.
+I'm sorry you had to see this.
+[Idle:1:Activity:Intercourse:Arch:Jester]
+Silent crowd. Brutal.
+Laugh, someone, please.
+[Idle:2:Activity:Intercourse:Arch:Jester]
+I'd tell a joke, but I'm rather occupied.
+Your face! Priceless.
+[Idle:1:Activity:Intercourse:Arch:Sage]
+Silence is wise. Gawking is not.
+Forming a hypothesis, are you?
+[Idle:2:Activity:Intercourse:Arch:Sage]
+There's nothing here a library couldn't explain.
+Speak, or leave. Both are reasonable.
+[Idle:1:Activity:Intercourse:Arch:Outlaw]
+Quiet as a burglar, you.
+You've got nerve, watching.
+[Idle:2:Activity:Intercourse:Arch:Outlaw]
+Thinking of selling this tale? Think again.
+Say something, or scram.
+[Idle:1:Activity:PleasuringSelf:Role:Courtesan]
+Most pay handsomely to see this. You're getting it free.
+Silent? My patrons usually find more to say.
+[Idle:2:Activity:PleasuringSelf:Role:Courtesan]
+Should I invoice you for the view?
+Speak, darling, or let me finish in peace.
+[Idle:1:Activity:PleasureOral:Role:Courtesan]
+My patron is paying for privacy, darling.
+Silent and staring? That's usually extra.
+[Idle:2:Activity:PleasureOral:Role:Courtesan]
+You could make an appointment, you know.
+Speak, or step outside.
+[Idle:1:Activity:PleasureHands:Role:Courtesan]
+You're watching for free what others pay dearly for.
+Quiet, aren't you? Most patrons are, at first.
+[Idle:2:Activity:PleasureHands:Role:Courtesan]
+I've a waiting list, darling, if you're interested.
+Speak, or wait your turn properly.
+[Idle:1:Activity:Intercourse:Role:Courtesan]
+My patron didn't pay for an audience.
+Silent and staring? That costs extra, darling.
+[Idle:2:Activity:Intercourse:Role:Courtesan]
+I'll have the house send you a bill for this.
+Speak, or step out like a gentle soul.
+[Idle:1:Activity:PleasuringSelf:Role:Entertainer]
+An audience of one. Not my usual crowd.
+Silent? You'd make a terrible audience.
+[Idle:2:Activity:PleasuringSelf:Role:Entertainer]
+Applause would be nice, at least.
+Speak, or let me finish my rehearsal.
+[Idle:1:Activity:PleasureOral:Role:Entertainer]
+You make a very quiet audience.
+Silent? Most crowds cheer by now.
+[Idle:2:Activity:PleasureOral:Role:Entertainer]
+Applause, at least, would be polite.
+Speak, or watch the next show instead.
+[Idle:1:Activity:PleasureHands:Role:Entertainer]
+A silent audience. My nightmare.
+Quiet? Are you impressed, or horrified?
+[Idle:2:Activity:PleasureHands:Role:Entertainer]
+A little applause wouldn't hurt.
+Speak, or let me finish the routine.
+[Idle:1:Activity:Intercourse:Role:Entertainer]
+You're a very quiet audience.
+No cheering? Tough crowd.
+[Idle:2:Activity:Intercourse:Role:Entertainer]
+You could at least clap.
+Speak, or wait for the next show.
+[Idle:1:Activity:PleasuringSelf:RedLantern]
+People pay good coin for this, you know.
+Quiet? Most customers at least haggle.
+[Idle:2:Activity:PleasuringSelf:RedLantern]
+Watching's going to cost you, love.
+Say something or put coin on the table.
+[Idle:1:Activity:PleasureOral:RedLantern]
+You're watching paid work for free. Cheeky.
+Quiet? Make up your mind and get in line.
+[Idle:2:Activity:PleasureOral:RedLantern]
+That staring's going to cost you.
+Speak up, or pay up.
+[Idle:1:Activity:PleasureHands:RedLantern]
+Watching costs extra, love.
+Quiet? You're thinking about the price, aren't you?
+[Idle:2:Activity:PleasureHands:RedLantern]
+Stare much longer and I'll start counting.
+Pay up, or speak up.
+[Idle:1:Activity:Intercourse:RedLantern]
+You're watching for free. That's rude.
+Quiet? Make up your mind and pay, love.
+[Idle:2:Activity:Intercourse:RedLantern]
+That look's going to cost you.
+Pay up or clear off, love.
+[Idle:1:Activity:PleasuringSelf:Dibella]
+Beauty is to be admired, but not gawked at.
+Your silence is almost reverent. Almost.
+[Idle:2:Activity:PleasuringSelf:Dibella]
+If you've come to learn the Arts, ask the House properly.
+Speak, or let me finish my devotion.
+[Idle:1:Activity:PleasureOral:Dibella]
+Watching the rite? The Lady forgives the curious.
+Silent? That is fitting, before the Lady.
+[Idle:2:Activity:PleasureOral:Dibella]
+Make an offering to the House if you'd learn more.
+Speak, or step outside the rite.
+[Idle:1:Activity:PleasureHands:Dibella]
+The Lady's Arts take patience. So does watching.
+Silent? Good. This is holy.
+[Idle:2:Activity:PleasureHands:Dibella]
+The House teaches these Arts, for an offering.
+Speak, or leave the rite be.
+[Idle:1:Activity:Intercourse:Dibella]
+The Lady forgives watchers, but not rudeness.
+Silent? That's fitting. This is holy.
+[Idle:2:Activity:Intercourse:Dibella]
+Make an offering to the House if you'd join a rite.
+Speak, or leave us to the Lady.
+[Idle:1:Activity:PleasuringSelf:Bards]
+No applause? That's harsh, even for a rehearsal.
+Silent? I'd play you something, but my hands are busy.
+[Idle:2:Activity:PleasuringSelf:Bards]
+I could write a ballad about this. I won't.
+Speak, or let me finish the verse.
+[Idle:1:Activity:PleasureOral:Bards]
+A silent audience is a singer's terror.
+Quiet? I'd hum, but I'm busy.
+[Idle:2:Activity:PleasureOral:Bards]
+There's a ballad in this, I'm sure.
+Speak, or wait for the encore.
+[Idle:1:Activity:PleasureHands:Bards]
+My fingers know their work. Silent audience, though.
+Quiet? Enjoying the melody?
+[Idle:2:Activity:PleasureHands:Bards]
+I've played for kings. You get this.
+Speak, or let me finish the tune.
+[Idle:1:Activity:Intercourse:Bards]
+A silent house. Every singer's dread.
+Quiet? We're nearly at the chorus.
+[Idle:2:Activity:Intercourse:Bards]
+Someone will write a song about this. Not us.
+Speak, or wait for the next song.
+[Idle:1:Activity:PleasuringSelf:Noble]
+Peasants gawk. Are you a peasant?
+Your silence is no apology.
+[Idle:2:Activity:PleasuringSelf:Noble]
+You will tell no one, if you value your position.
+Speak, or remove yourself from my sight.
+[Idle:1:Activity:PleasureOral:Noble]
+Must you stand there like a stable hand?
+Your silence is impertinent.
+[Idle:2:Activity:PleasureOral:Noble]
+Not a word of this at court, understood?
+Speak plainly, or take your leave.
+[Idle:1:Activity:PleasureHands:Noble]
+Staring is for commoners.
+Your silence offends.
+[Idle:2:Activity:PleasureHands:Noble]
+Speak of this and you'll regret it.
+Speak, or leave us to our affairs.
+[Idle:1:Activity:Intercourse:Noble]
+Do commoners always stare like this?
+Your silence is an insult.
+[Idle:2:Activity:Intercourse:Noble]
+Not a whisper of this at court.
+Say your piece, or withdraw.
+[Idle:1:Activity:PleasuringSelf:Sly]
+You've got quiet feet. Ever thought of the trade?
+Silent? Good. Keep it that way.
+[Idle:2:Activity:PleasuringSelf:Sly]
+Breathe a word and I'll know.
+Speak, or slip away.
+[Idle:1:Activity:PleasureOral:Sly]
+You'd make a fine cutpurse, standing so quiet.
+Silent? Smart. Stay that way.
+[Idle:2:Activity:PleasureOral:Sly]
+Tell anyone and we'll hear about it.
+Speak, or vanish into the alley.
+[Idle:1:Activity:PleasureHands:Sly]
+Quiet as a shadow. Impressive.
+Silent? That's wise of you.
+[Idle:2:Activity:PleasureHands:Sly]
+Tell a soul and every shadow in town hears of it.
+Speak up, or slip away quiet.
+[Idle:1:Activity:Intercourse:Sly]
+You'd make a fine burglar, standing so quiet.
+Silent? Good. Stay that way.
+[Idle:2:Activity:Intercourse:Sly]
+Breathe a word of this and we'll know.
+Speak, or slip off into the dark.
+[Idle:1:Activity:PleasuringSelf:Race:Khajiit]
+You stare like a cat at a fish. This one notices.
+This one wonders why walker says nothing at all.
+[Idle:1:Activity:PleasureOral:Race:Khajiit]
+Your silence makes this one's tail twitch.
+This one sees you watching. Say something, walker.
+[Idle:1:Activity:PleasureHands:Race:Khajiit]
+Walker stares, and this one's fur bristles.
+This one waits for walker to speak, or to leave.
+[Idle:1:Activity:Intercourse:Race:Khajiit]
+Walker watches like a sand cat on a dune.
+This one waits. Speak, or slink away.
+[Idle:1:Activity:PleasuringSelf:Race:Ohmes]
+Your silence is strange to this one. Speak.
+This one sees you watching, walker.
+[Idle:1:Activity:PleasureOral:Race:Ohmes]
+This one feels your eyes like a hot sun.
+Speak, walker. This one is listening, barely.
+[Idle:1:Activity:PleasureHands:Race:Ohmes]
+Your staring makes this one restless.
+This one waits for words, walker.
+[Idle:1:Activity:Intercourse:Race:Ohmes]
+This one sees you watching, and does not like it.
+Speak, or this one will ignore you entirely.
+[Idle:1:Activity:PleasuringSelf:Race:Argonian]
+Your silence is louder than a marsh at dusk.
+I can feel you watching. Speak, dryskin.
+[Idle:1:Activity:PleasureOral:Race:Argonian]
+You stare like a heron at a frog.
+Speak, warmblood, or wade off somewhere.
+[Idle:1:Activity:PleasureHands:Race:Argonian]
+You are as quiet as a still pool.
+Speak, warmblood. I am listening.
+[Idle:1:Activity:Intercourse:Race:Argonian]
+The Hist did not grow me to be stared at.
+Speak, or slither off.
+[Idle:1:Activity:PleasuringSelf:Race:Nord]
+Quiet as a frozen lake, you are.
+Say something, or I'll think you've frozen solid.
+[Idle:1:Activity:PleasureOral:Race:Nord]
+You stare like you've never seen it done before.
+Speak or go. I've no patience for gawkers.
+[Idle:1:Activity:PleasureHands:Race:Nord]
+Cat got your tongue, stranger?
+Speak up or clear off, one or the other.
+[Idle:1:Activity:Intercourse:Race:Nord]
+You're as quiet as a barrow at midwinter.
+Speak, or I'll go back to ignoring you.
+[Idle:1:Activity:PleasuringSelf:Race:DarkElf]
+Silence suits you. Staring doesn't.
+Go on, say something clever. I'll wait.
+[Idle:1:Activity:PleasureOral:Race:DarkElf]
+You stare like a guar at a cliff edge.
+Speak, or leave. I'm not fussy which.
+[Idle:1:Activity:PleasureHands:Race:DarkElf]
+Your silence is the only thing I like about you.
+Say something, or go, outlander.
+[Idle:1:Activity:Intercourse:Race:DarkElf]
+You stare like an ash-pit beggar.
+Speak, or leave. I don't care which.
+[Idle:1:Activity:PleasuringSelf:Race:HighElf]
+Your gawking is crude, even for your kind.
+Speak, or leave. I've no patience for silence.
+[Idle:1:Activity:PleasureOral:Race:HighElf]
+Your staring is beneath you. And me.
+Speak or go, and do it quickly.
+[Idle:1:Activity:PleasureHands:Race:HighElf]
+Gawking is so terribly common.
+Speak, or leave me to my pursuits.
+[Idle:1:Activity:Intercourse:Race:HighElf]
+Your staring is grotesque.
+Speak, or take yourself out of my sight.
+[Idle:1:Activity:PleasuringSelf:Race:WoodElf]
+You're quiet as a deer. Annoyingly so.
+Say something, or I'll start humming.
+[Idle:1:Activity:PleasureOral:Race:WoodElf]
+You're as quiet as a hunter in the brush.
+Speak, or I'll ignore you completely.
+[Idle:1:Activity:PleasureHands:Race:WoodElf]
+Quiet as a fox, you are.
+Speak, or I'll go back to it.
+[Idle:1:Activity:Intercourse:Race:WoodElf]
+Silent as a stalking cat.
+Speak, or go back to the woods.
+[Idle:1:Activity:PleasuringSelf:Race:Breton]
+Your silence is very rude, you know.
+Say something, or go away.
+[Idle:1:Activity:PleasureOral:Race:Breton]
+Staring is very rude, you know.
+Say something, or leave us be.
+[Idle:1:Activity:PleasureHands:Race:Breton]
+You're very quiet. And very rude.
+Speak, or go, but do something.
+[Idle:1:Activity:Intercourse:Race:Breton]
+Your silence is terribly rude.
+Say something, or leave us alone.
+[Idle:1:Activity:PleasuringSelf:Race:Redguard]
+Your silence is an insult to us both.
+Speak, or go about your business.
+[Idle:1:Activity:PleasureOral:Race:Redguard]
+Your gawking is shameful.
+Speak, or take yourself elsewhere.
+[Idle:1:Activity:PleasureHands:Race:Redguard]
+Silence is no apology.
+Speak, or be gone from here.
+[Idle:1:Activity:Intercourse:Race:Redguard]
+Your gawking shames you.
+Speak, or leave with what honour you have.
+[Idle:1:Activity:PleasuringSelf:Race:Imperial]
+Your silence is unbecoming of a citizen.
+Speak, or move along.
+[Idle:1:Activity:PleasureOral:Race:Imperial]
+Staring is uncivilised, you know.
+Speak, or move along, citizen.
+[Idle:1:Activity:PleasureHands:Race:Imperial]
+Your gawking is uncivilised.
+Speak, or move along with you.
+[Idle:1:Activity:Intercourse:Race:Imperial]
+Staring is beneath a citizen of the Empire.
+Speak, or move along now.
+[Idle:1:Activity:PleasuringSelf:Race:Orc]
+You stare like a stunned goat.
+Speak, or go away before I stop.
+[Idle:1:Activity:PleasureOral:Race:Orc]
+You gawk like a goblin at a feast.
+Speak, or go somewhere else.
+[Idle:1:Activity:PleasureHands:Race:Orc]
+Silent like a stone, you are.
+Speak, or go, little one.
+[Idle:1:Activity:Intercourse:Race:Orc]
+You stare like a troll at a bridge.
+Speak, or go away and leave us be.
+[Idle:1:Activity:PleasuringSelf:Social:Commoners]
+You're making my one free moment very awkward.
+Say something, or let a tired body finish.
+[Idle:1:Activity:PleasureOral:Social:Commoners]
+We don't have all day, you know. Speak up.
+You're stealing our one quiet moment.
+[Idle:1:Activity:PleasureHands:Social:Commoners]
+Not much to look at, just plain folk. Go on.
+Say something, or leave us to it.
+[Idle:1:Activity:Intercourse:Social:Commoners]
+We're just plain folk. Nothing worth staring at.
+You're eating up our one quiet moment.
+[Idle:1:Activity:PleasuringSelf:Social:Merchants]
+Browsing? Nothing here is for sale.
+Say something, or let me back to my break.
+[Idle:1:Activity:PleasureOral:Social:Merchants]
+Nothing here's on the shelves, friend.
+Speak, or take your custom elsewhere.
+[Idle:1:Activity:PleasureHands:Social:Merchants]
+You look like a buyer who can't decide.
+Speak, or take your business elsewhere.
+[Idle:1:Activity:Intercourse:Social:Merchants]
+Nothing for sale here, I promise you.
+Speak, or take your custom down the street.
+[Idle:1:Activity:PleasuringSelf:Social:Scholars]
+You look like a student caught without notes.
+Say something intelligent, or go.
+[Idle:1:Activity:PleasureOral:Social:Scholars]
+Observation is a fine method. Not this time.
+Speak, or close the book on this visit.
+[Idle:1:Activity:PleasureHands:Social:Scholars]
+Taking notes, are you? Please don't.
+Speak, or leave the study be.
+[Idle:1:Activity:Intercourse:Social:Scholars]
+This is not a lecture you're meant to attend.
+Speak, or leave us to our studies.
+[Idle:1:Activity:PleasuringSelf:Social:Nobility]
+Commoners stare. Do you?
+Your silence is no apology to your betters.
+[Idle:1:Activity:PleasureOral:Social:Nobility]
+Gawking at your betters? How quaint.
+Speak, or be shown out.
+[Idle:1:Activity:PleasureHands:Social:Nobility]
+Must you gawk like a peasant at a fair?
+Speak, or be removed.
+[Idle:1:Activity:Intercourse:Social:Nobility]
+Commoners shouldn't stare at nobility.
+Speak, or be thrown out by my guard.
+[Idle:1:Activity:PleasuringSelf:Social:Underworld]
+Thinking about selling this tale? Don't.
+Say something, or vanish.
+[Idle:1:Activity:PleasureOral:Social:Underworld]
+You'd make a fine lookout. Pity about the staring.
+Speak, or slip away quiet.
+[Idle:1:Activity:PleasureHands:Social:Underworld]
+Quiet as a shadow on the wall.
+Breathe a word of this and you'll know about it.
+[Idle:1:Activity:Intercourse:Social:Underworld]
+You'd make a fine cutpurse, standing so still.
+Speak, or vanish like smoke.
+[Idle:1:Activity:PleasuringSelf:Age:Young]
+Stop staring like my old tutor would.
+Say something, or go. This is mortifying.
+[Idle:1:Activity:PleasureOral:Age:Young]
+You're making this so much more awkward.
+Say something, or let us carry on.
+[Idle:1:Activity:PleasureHands:Age:Young]
+Please stop staring, it's worse than talking.
+Speak, or let us get back to it.
+[Idle:1:Activity:Intercourse:Age:Young]
+Your staring is making this very hard.
+Speak, or leave us to it.
+[Idle:1:Activity:PleasuringSelf:Age:Mature]
+I've seen too much of life to blush at you.
+Speak, or let me be.
+[Idle:1:Activity:PleasureOral:Age:Mature]
+We're too seasoned to blush. Speak up.
+Say your piece, or leave us in peace.
+[Idle:1:Activity:PleasureHands:Age:Mature]
+You'll learn, one day. Now speak up.
+Say something, or let us get on with it.
+[Idle:1:Activity:Intercourse:Age:Mature]
+We've seen too much to blush at you.
+Speak your piece, or let us finish.
+[Idle:1:Activity:PleasuringSelf:Age:Elderly]
+Shocked, are you? You'll be my age one day.
+Speak up, my hearing's not what it was.
+[Idle:1:Activity:PleasureOral:Age:Elderly]
+Never seen old folk enjoy themselves?
+Speak up, we can't hear you whispering.
+[Idle:1:Activity:PleasureHands:Age:Elderly]
+You'll be old one day too, you know.
+Speak up, my ears aren't young.
+[Idle:1:Activity:Intercourse:Age:Elderly]
+Surprised, are you? Old bodies still work.
+Speak up, young one, we can't hear you.

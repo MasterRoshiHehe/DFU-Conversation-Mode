@@ -3763,3 +3763,461 @@ Guard! He wants this lecher gone!
 She's up and she's coming for you. Run.
 Help! She and I won't be watched!
 Guard! She wants this lecher gone!
+
+# Activity x web tags (NPC Writer 2, Builder 2 keys CM 0.99.34 step ActivityWeb, user go 12-23 08:57 local): [<key>:Activity:<Act>:<Tag>], partner-neutral.
+[Activity:PleasuringSelf:Arch:Innocent]
+Please, just go. I can't talk to anyone like this.
+I'm far too embarrassed to speak. Leave me be.
+[Activity:PleasuringSelf:Arch:Everyman]
+Not now. I'd like to finish like anyone would.
+Give a body some peace. Come back later.
+[Activity:PleasuringSelf:Arch:Hero]
+I'll not stand to talk like this. Leave.
+A moment's peace is all I ask. Go.
+[Activity:PleasuringSelf:Arch:Explorer]
+Not now. Wander off somewhere.
+Find another path. Mine's taken.
+[Activity:PleasuringSelf:Arch:Creator]
+Not now. My mind's elsewhere.
+Later. I'm in no state to talk.
+[Activity:PleasuringSelf:Arch:Ruler]
+I grant no audience in this state. Leave.
+You are dismissed. Immediately.
+[Activity:PleasuringSelf:Arch:Magician]
+I'm in the middle of something delicate. Leave.
+Not now. My focus is elsewhere.
+[Activity:PleasuringSelf:Arch:Lover]
+Not now, sweet. I'm enjoying myself.
+Later, darling. I'm busy.
+[Activity:PleasuringSelf:Arch:Caregiver]
+Not now, love. I need this for myself.
+Please, give me a little time.
+[Activity:PleasuringSelf:Arch:Jester]
+Show's closed. Come back later.
+No jokes now, I'm busy.
+[Activity:PleasuringSelf:Arch:Sage]
+Not now. I am occupied.
+Return later, when I'm composed.
+[Activity:PleasuringSelf:Arch:Outlaw]
+Not now. Get lost, quick as you like.
+Move along, unless you want trouble.
+[Activity:PleasureOral:Arch:Innocent]
+I can't talk, not like this. Please go.
+I'm too flustered to say anything. Leave us.
+[Activity:PleasureOral:Arch:Everyman]
+Not now, friend. Busy. Very busy.
+Give us a moment's peace, would you?
+[Activity:PleasureOral:Arch:Hero]
+I'll not stop for you. Leave.
+Find someone else to bother. Go.
+[Activity:PleasureOral:Arch:Explorer]
+Not now. Find another trail.
+Move along, wanderer.
+[Activity:PleasureOral:Arch:Creator]
+Not now. My mind's on other things.
+Later. I'm in the middle of this.
+[Activity:PleasureOral:Arch:Ruler]
+I hold no audience like this. Leave.
+You are dismissed. Now.
+[Activity:PleasureOral:Arch:Magician]
+Not now. I need focus for this.
+Leave us. This requires concentration.
+[Activity:PleasureOral:Arch:Lover]
+Not now, sweet. I'm enjoying this.
+Later, darling. Much later.
+[Activity:PleasureOral:Arch:Caregiver]
+Not now, love. Give us a little time.
+Please, come back later.
+[Activity:PleasureOral:Arch:Jester]
+Show's closed. Try the next performance.
+No jokes now. Mouth's busy.
+[Activity:PleasureOral:Arch:Sage]
+Not now. I'm occupied.
+Return when we are both composed.
+[Activity:PleasureOral:Arch:Outlaw]
+Not now. Scram, before I finish and come for you.
+Move along, or there'll be trouble.
+[Activity:PleasureHands:Arch:Innocent]
+I can't talk while my hands are doing this. Please go.
+I'm far too flustered. Leave us be.
+[Activity:PleasureHands:Arch:Everyman]
+Not now, friend. Hands are full.
+Come back when we're decent.
+[Activity:PleasureHands:Arch:Hero]
+I'll not stop for you. Go.
+Leave us. I've no time for talk.
+[Activity:PleasureHands:Arch:Explorer]
+Not now. Off you go.
+This path's closed. Turn back.
+[Activity:PleasureHands:Arch:Creator]
+Not now. My hands are committed.
+Later. I'm mid-work, in a manner of speaking.
+[Activity:PleasureHands:Arch:Ruler]
+No audience is granted like this. Leave.
+You are dismissed from my presence.
+[Activity:PleasureHands:Arch:Magician]
+Not now. I need my concentration.
+Leave. This requires focus.
+[Activity:PleasureHands:Arch:Lover]
+Not now, sweet. My hands are happy.
+Later, darling. I'm enjoying this.
+[Activity:PleasureHands:Arch:Caregiver]
+Not now, love. Give us a little while.
+Please, come back in a bit.
+[Activity:PleasureHands:Arch:Jester]
+No tricks now. Hands are full.
+The jester's off duty. Go.
+[Activity:PleasureHands:Arch:Sage]
+Not now. My hands and mind are occupied.
+Return when I'm composed.
+[Activity:PleasureHands:Arch:Outlaw]
+Not now. Get lost before I'm finished.
+Move on, unless you want trouble.
+[Activity:Intercourse:Arch:Innocent]
+I can't talk like this. Please, please go.
+I'm far too shy to speak. Leave us.
+[Activity:Intercourse:Arch:Everyman]
+Not now, friend. Busy.
+Come back when we're done. Please.
+[Activity:Intercourse:Arch:Hero]
+I'll not stop for you. Begone.
+Leave us. There's no time for talk.
+[Activity:Intercourse:Arch:Explorer]
+Not now. Take the long way round.
+Move on, traveller, the road is long.
+[Activity:Intercourse:Arch:Creator]
+Not now. We're creating something.
+Later. I'm mid-masterpiece.
+[Activity:Intercourse:Arch:Ruler]
+No audience, not like this. Leave.
+You are dismissed at once.
+[Activity:Intercourse:Arch:Magician]
+Not now. This requires focus.
+Leave us. Delicate work.
+[Activity:Intercourse:Arch:Lover]
+Not now, sweet. I'm having far too much fun.
+Later, darling. When I'm sated.
+[Activity:Intercourse:Arch:Caregiver]
+Not now, love. Give us a while longer.
+Please, come back in a little while.
+[Activity:Intercourse:Arch:Jester]
+The show's private. Come back later.
+No jokes now. Truly busy.
+[Activity:Intercourse:Arch:Sage]
+Not now. I'm thoroughly occupied.
+Return when we are decent.
+[Activity:Intercourse:Arch:Outlaw]
+Not now. Get lost, and fast.
+Move on, or there'll be trouble.
+[Activity:PleasuringSelf:Role:Courtesan]
+I'm resting between engagements. Leave.
+Not now. My time is my own at the moment.
+[Activity:PleasureOral:Role:Courtesan]
+My patron comes first. Leave.
+Not now. Book an hour like everyone else.
+[Activity:PleasureHands:Role:Courtesan]
+I'm engaged, darling. Leave.
+Not now. My time is purchased.
+[Activity:Intercourse:Role:Courtesan]
+My patron comes first. Out.
+Not now. Make an appointment.
+[Activity:PleasuringSelf:Role:Entertainer]
+No encores. Leave me be.
+I'm resting before the next show. Go.
+[Activity:PleasureOral:Role:Entertainer]
+Private performance. No entry.
+Not now. Come to the public show.
+[Activity:PleasureHands:Role:Entertainer]
+No audience for this routine. Go.
+Not now. Catch the next performance.
+[Activity:Intercourse:Role:Entertainer]
+Private show. Leave.
+Not now. Come to the public performance.
+[Activity:PleasuringSelf:RedLantern]
+I'm off work. Leave me be.
+Not now, love. Come back when the lantern's lit.
+[Activity:PleasureOral:RedLantern]
+I'm working. Come back later.
+Paying customers first. Go.
+[Activity:PleasureHands:RedLantern]
+Working. Come back with coin.
+Not now. Paying customers first.
+[Activity:Intercourse:RedLantern]
+I'm working, love. Come back with coin.
+Not now. You'll have to wait your turn.
+[Activity:PleasuringSelf:Dibella]
+I'm at devotion. Leave me be.
+Not now. The Lady's rite comes first.
+[Activity:PleasureOral:Dibella]
+The rite is not yet done. Leave.
+Not now. We honour the Lady.
+[Activity:PleasureHands:Dibella]
+The devotion continues. Leave.
+Not now. The Lady first.
+[Activity:Intercourse:Dibella]
+The union is not complete. Leave.
+Not now. The rite is owed to the Lady.
+[Activity:PleasuringSelf:Bards]
+No requests right now. Leave.
+Not now. Catch my next set.
+[Activity:PleasureOral:Bards]
+No audience for this tune. Go.
+Not now. Come to the next performance.
+[Activity:PleasureHands:Bards]
+No requests at present. Leave.
+Not now, darling. Next set.
+[Activity:Intercourse:Bards]
+Private performance. Go.
+Not now. Catch the next set.
+[Activity:PleasuringSelf:Noble]
+I am indisposed. Leave.
+Not now. My steward will see you later.
+[Activity:PleasureOral:Noble]
+We are occupied. Leave.
+Not now. My steward will receive you.
+[Activity:PleasureHands:Noble]
+We are engaged. Leave.
+Not now. Seek an audience later.
+[Activity:Intercourse:Noble]
+We are engaged. Leave at once.
+Not now. My steward will see you.
+[Activity:PleasuringSelf:Sly]
+Busy. Get lost, and keep quiet about it.
+Not now. Scram before I count my coins.
+[Activity:PleasureOral:Sly]
+Busy. Move along, quick and quiet.
+Not now. Disappear like you never came.
+[Activity:PleasureHands:Sly]
+Busy. Shove off before I get curious about your purse.
+Not now. Vanish, shadow.
+[Activity:Intercourse:Sly]
+Busy here. Get lost.
+Not now. Vanish while you can.
+[Activity:PleasuringSelf:Race:Khajiit]
+This one wants privacy now. Leave, walker.
+Not now. This one is busy with private things.
+[Activity:PleasureOral:Race:Khajiit]
+This one is busy with a lover. Go, walker.
+Not now, walker. This one's mouth is taken.
+[Activity:PleasureHands:Race:Khajiit]
+This one's paws are busy. Away with you.
+Not now. This one has no paw to spare for you.
+[Activity:Intercourse:Race:Khajiit]
+This one is busy with a lover. Leave.
+Not now, walker. This one will not stop for you.
+[Activity:PleasuringSelf:Race:Ohmes]
+This one wants to be alone. Go, walker.
+Not now. This one is busy with private matters.
+[Activity:PleasureOral:Race:Ohmes]
+This one is occupied with a lover. Leave.
+Not now. This one cannot talk with a full mouth.
+[Activity:PleasureHands:Race:Ohmes]
+This one is busy. Go away, walker.
+Not now. This one's hands are spoken for.
+[Activity:Intercourse:Race:Ohmes]
+This one will not stop for walker. Leave.
+Not now, walker. This one is busy.
+[Activity:PleasuringSelf:Race:Argonian]
+I am busy with myself. Leave, warmblood.
+Not now. My scales want privacy.
+[Activity:PleasureOral:Race:Argonian]
+I am occupied with my mate. Go.
+Not now. My mouth has better things to do.
+[Activity:PleasureHands:Race:Argonian]
+My hands are taken. Go, dryskin.
+Not now. My claws are busy elsewhere.
+[Activity:Intercourse:Race:Argonian]
+I am busy. Leave, warmblood.
+Not now. The marsh would be more private than this.
+[Activity:PleasuringSelf:Race:Nord]
+Not now. Leave a Nord to it.
+Go on, get out. I'm busy.
+[Activity:PleasureOral:Race:Nord]
+Busy. Out with you, now.
+Not now. Go drink somewhere else.
+[Activity:PleasureHands:Race:Nord]
+Busy with my hands. Leave.
+Not now. Get going, friend.
+[Activity:Intercourse:Race:Nord]
+Busy, as you can see. Out.
+Not now. Come back when we're done.
+[Activity:PleasuringSelf:Race:DarkElf]
+I'm occupied with myself. Leave, outlander.
+Not now, outlander. Not ever, likely.
+[Activity:PleasureOral:Race:DarkElf]
+Occupied with better company. Leave.
+Not now. Go and bother a guar.
+[Activity:PleasureHands:Race:DarkElf]
+My hands are occupied. Leave.
+Not now, outlander. Come back never.
+[Activity:Intercourse:Race:DarkElf]
+Occupied with a lover. Leave.
+Not now. Go find a scamp to stare at.
+[Activity:PleasuringSelf:Race:HighElf]
+I am indisposed. Leave at once.
+Not now. Go, and forget what you saw.
+[Activity:PleasureOral:Race:HighElf]
+We are occupied. Leave immediately.
+Not now. Go, and quickly.
+[Activity:PleasureHands:Race:HighElf]
+My hands are engaged. Leave.
+Not now. Go away and stay away.
+[Activity:Intercourse:Race:HighElf]
+We are occupied. Leave this instant.
+Not now. Go, and say nothing.
+[Activity:PleasuringSelf:Race:WoodElf]
+Busy with myself. Off you go.
+Not now. Scamper back to the trees.
+[Activity:PleasureOral:Race:WoodElf]
+Busy here. Shoo, little sneak.
+Not now. Go away and climb a tree.
+[Activity:PleasureHands:Race:WoodElf]
+My hands are busy. Shoo.
+Not now. Leave us to the woods.
+[Activity:Intercourse:Race:WoodElf]
+Busy here. Shoo, now.
+Not now. Off with you, into the trees.
+[Activity:PleasuringSelf:Race:Breton]
+I'm occupied. Leave, please.
+Not now, please. I'd like some privacy.
+[Activity:PleasureOral:Race:Breton]
+We're occupied. Leave, kindly.
+Not now, please, we're busy.
+[Activity:PleasureHands:Race:Breton]
+My hands are engaged elsewhere. Leave.
+Not now, please, go away.
+[Activity:Intercourse:Race:Breton]
+We're occupied. Leave, now.
+Not now, please, of all moments.
+[Activity:PleasuringSelf:Race:Redguard]
+I'm busy. Leave me with my dignity.
+Not now. Begone, and hurry.
+[Activity:PleasureOral:Race:Redguard]
+Busy with a lover. Leave.
+Not now. Have some honour and go.
+[Activity:PleasureHands:Race:Redguard]
+My hands are busy. Leave us.
+Not now. Show some respect and go.
+[Activity:Intercourse:Race:Redguard]
+Busy with a lover. Leave now.
+Not now. Honour demands you go.
+[Activity:PleasuringSelf:Race:Imperial]
+I'm occupied. Leave, citizen.
+Not now, citizen. Mind your own business.
+[Activity:PleasureOral:Race:Imperial]
+Occupied with a companion. Leave.
+Not now, citizen. Go.
+[Activity:PleasureHands:Race:Imperial]
+My hands are spoken for. Leave.
+Not now. Come back during proper hours.
+[Activity:Intercourse:Race:Imperial]
+Engaged with a companion. Leave.
+Not now, citizen. Have some decorum.
+[Activity:PleasuringSelf:Race:Orc]
+Busy with myself. Leave.
+Not now. Get lost, little sneak.
+[Activity:PleasureOral:Race:Orc]
+Busy with my mate. Leave.
+Not now. Go away, quick.
+[Activity:PleasureHands:Race:Orc]
+Hands are busy. Leave.
+Not now. Get going, quick.
+[Activity:Intercourse:Race:Orc]
+Busy with my mate. Leave now.
+Not now. Off with you.
+[Activity:PleasuringSelf:Social:Commoners]
+This is the only rest I get. Leave me to it.
+Not now. Go bother someone with time to spare.
+[Activity:PleasureOral:Social:Commoners]
+Leave us our little bit of joy. Go.
+Not now, friend. We've so little time.
+[Activity:PleasureHands:Social:Commoners]
+Let us have our moment. Leave.
+Not now, friend. Hands are busy.
+[Activity:Intercourse:Social:Commoners]
+Leave us our bit of happiness. Go.
+Not now. We've little enough time as it is.
+[Activity:PleasuringSelf:Social:Merchants]
+Closed for business. Come back later.
+Not now. The shop's shut for a reason.
+[Activity:PleasureOral:Social:Merchants]
+Closed. Come back during proper hours.
+Not now. We're settling a private account.
+[Activity:PleasureHands:Social:Merchants]
+Shop's closed. Leave.
+Not now. My hands are spoken for.
+[Activity:Intercourse:Social:Merchants]
+Closed for private business. Leave.
+Not now. The partnership is in session.
+[Activity:PleasuringSelf:Social:Scholars]
+I'm at private study. Leave.
+Not now. Return during proper hours.
+[Activity:PleasureOral:Social:Scholars]
+Private research. Leave us.
+Not now. The study is in progress.
+[Activity:PleasureHands:Social:Scholars]
+Private research. Go.
+Not now. The lesson continues.
+[Activity:Intercourse:Social:Scholars]
+Research in progress. Leave.
+Not now. The experiment isn't finished.
+[Activity:PleasuringSelf:Social:Nobility]
+I grant no audience now. Leave.
+Not now. Petition my steward.
+[Activity:PleasureOral:Social:Nobility]
+No audience is granted now. Leave.
+Not now. Petition the steward like anyone else.
+[Activity:PleasureHands:Social:Nobility]
+I am engaged. Leave at once.
+Not now. Petition my household.
+[Activity:Intercourse:Social:Nobility]
+The chamber is closed. Leave.
+Not now. Seek an audience properly.
+[Activity:PleasuringSelf:Social:Underworld]
+Off the clock. Get lost.
+Not now. Scram, before I get curious.
+[Activity:PleasureOral:Social:Underworld]
+Busy with private matters. Scram.
+Not now. Vanish like you never came.
+[Activity:PleasureHands:Social:Underworld]
+Busy. Disappear before anyone sees you here.
+Not now. Slip off quiet.
+[Activity:Intercourse:Social:Underworld]
+Busy. Get lost, quiet like.
+Not now. Disappear into the alley.
+[Activity:PleasuringSelf:Age:Young]
+I'm busy. Go find someone else to bother.
+Not now. I'm enjoying my freedom.
+[Activity:PleasureOral:Age:Young]
+We're busy. Go away, please.
+Not now. We'd like some time alone.
+[Activity:PleasureHands:Age:Young]
+We're busy. Leave us be.
+Not now, please. We're occupied.
+[Activity:Intercourse:Age:Young]
+We're busy. Go away, will you?
+Not now. We're finally alone, or were.
+[Activity:PleasuringSelf:Age:Mature]
+I'm occupied. Leave.
+Not now. I've earned a little peace.
+[Activity:PleasureOral:Age:Mature]
+We're occupied. Leave.
+Not now. We've waited long enough for this.
+[Activity:PleasureHands:Age:Mature]
+We're occupied. Leave us to it.
+Not now. My hands are busy.
+[Activity:Intercourse:Age:Mature]
+Occupied, as you see. Leave us.
+Not now. We know what we're about.
+[Activity:PleasuringSelf:Age:Elderly]
+I'm busy. Leave an old body be.
+Not now. My time's precious at my age.
+[Activity:PleasureOral:Age:Elderly]
+We're busy. Leave us old ones be.
+Not now. We don't have time to waste.
+[Activity:PleasureHands:Age:Elderly]
+Old hands, busy. Leave.
+Not now, young one. We're occupied.
+[Activity:Intercourse:Age:Elderly]
+We're busy. Leave old folk be.
+Not now. Time's short at our age.
