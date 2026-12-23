@@ -30,7 +30,7 @@ Status: in active development (current manifest version 0.99.33). Most recent bu
 
 Optional: `cm auto test (optional).dfmod` from the same release is a developer test that runs Conversation Mode's systems by itself and writes a report; see [autotest/README.md](autotest/README.md).
 
-Release builds leave out the audio files listed in [assets/audio/README.md](assets/audio/README.md); the mod falls back to the game's sounds and generic voice clicks.
+The sounds (slap, voice click and race voice barks) come from The Elder Scrolls III: Morrowind. They are Bethesda's, not covered by the MIT licence, and are shipped only inside the `.dfmod` release files, not in this source repository. See [assets/audio/README.md](assets/audio/README.md).
 
 ## Layout
 
@@ -52,9 +52,10 @@ See [docs/BUILDING.md](docs/BUILDING.md). Short version: compile `src/*.cs` with
 
 - Author: MasterRoshiHehe. Dialogue lines written with Claude.
 - Daggerfall Unity by Interkarma and contributors (MIT).
+- Slap, voice click and voice bark sounds: from The Elder Scrolls III: Morrowind, (c) Bethesda Softworks, used in the release `.dfmod` only.
 - Mouth shapes follow [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync)'s shape set (drawn by the author).
 - Compatible with Advanced Dialogue by carademono, Dynamic Portraits and Sprite Sound Framework; none of their code is included here.
 
 ## Licence
 
-[MIT](LICENSE). Daggerfall is a trademark of Bethesda Softworks; this project is unofficial fan work.
+[MIT](LICENSE). The MIT licence covers this repository's source and data only, not the Bethesda sounds above. Daggerfall is a trademark of Bethesda Softworks; this project is unofficial fan work.
