@@ -1,10 +1,10 @@
 {
     "ModTitle": "Conversation Mode",
-    "ModVersion": "0.99.40",
+    "ModVersion": "0.99.44",
     "ModAuthor": "MasterRoshiHehe",
     "ContactInfo": "",
     "DFUnity_Version": "1.1.1",
-    "ModDescription": "Oblivion-style talk: zooms the camera toward the NPC, hides their world sprite and makes the talk window see-through. Works with the vanilla talk window and Advanced Dialogue (does not replace the Talk window).",
+    "ModDescription": "Oblivion-style talk: zooms the camera toward the NPC, hides their world sprite and makes the talk window see-through. Works with the vanilla talk window and Advanced Dialogue (does not replace the Talk window). Minigame music: \"Cocktails and Lobsters\" by Alexander Nakarada (royalty free).",
     "GUID": "0ee11bf8-892f-4ce1-b17e-8e5e00800385",
     "Files": [
         "Assets/Game/Mods/ConversationMode/ConversationMode.dll.bytes",
@@ -30,6 +30,8 @@
         "Assets/Game/Mods/ConversationMode/Slap_SD.wav",
         "Assets/Game/Mods/ConversationMode/SqueezeWobble.wav",
         "Assets/Game/Mods/ConversationMode/SqueezeWobble_SD.wav",
+        "Assets/Game/Mods/ConversationMode/CMMusic_Minigame.bytes",
+        "Assets/Game/Mods/ConversationMode/CMMusic_Minigame_SD.bytes",
         "Assets/Game/Mods/ConversationMode/PunchHit.wav",
         "Assets/Game/Mods/ConversationMode/PunchHit_SD.wav",
         "Assets/Game/Mods/ConversationMode/Fist-1.png",

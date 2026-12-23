@@ -856,28 +856,84 @@ namespace ConversationMode
             AudioClip a;
             if (assClips.TryGetValue(name, out a)) return a;
             a = null;
+            // v0.99.44: an OGG already decoding (started at the stage load) only waits for its worker here
+            OggAudio.Job job;
+            if (assOgg.TryGetValue(name, out job))
+            {
+                assOgg.Remove(name);
+                try { a = job.Finish(); } catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: sound '" + name + "': " + e.Message); a = null; }
+                if (a == null) Debug.Log("[ConversationMode] A.S.S.: sound '" + name + "' could not be decoded (OGG).");
+                assClips[name] = a;
+                return a;
+            }
             try
             {
-                byte[] wav = null;
+                byte[] wav = AssSoundBytes(name);
+                // v0.99.44 (user 12-23): the editor saves OGG Vorbis ("OggS"); older saves are RIFF WAV
+                if (wav != null) a = OggAudio.IsOgg(wav) ? new OggAudio.Job { Name = name, Result = DecodeNow(name, wav) }.Finish() : Ass.WavClip(name, wav);
+            }
+            catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: sound '" + name + "': " + e.Message); a = null; }
+            if (a == null) Debug.Log("[ConversationMode] A.S.S.: sound '" + name + "' not found (or not a plain PCM WAV / OGG Vorbis).");
+            assClips[name] = a;
+            return a;
+        }
+
+        static Pcm DecodeNow(string name, byte[] ogg)
+        {
+            string err;
+            Pcm p = OggAudio.Decode(ogg, out err);
+            if (p == null) Debug.LogWarning("[ConversationMode] A.S.S.: sound '" + name + "' (OGG): " + err);
+            else if (HiddenLog) Debug.Log("[ConversationMode] A.S.S.: sound '" + name + "' decoded now (OGG, " + p.Frames + " frames).");
+            return p;
+        }
+
+        // v0.99.44: a scene's or stage's Music (not a frame sound / loop sound)
+        bool AssIsMusic(string name)
+        {
+            if (string.IsNullOrEmpty(name) || assScene == null) return false;
+            if (string.Equals(name, assScene.Music, StringComparison.OrdinalIgnoreCase)) return true;
+            foreach (AssStage st in new[] { assStage, assLoading })
+                if (st != null && string.Equals(name, st.Music, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
+        // v0.99.44: OGG sounds of the stage being loaded, decoding on worker threads (name -> job)
+        readonly Dictionary<string, OggAudio.Job> assOgg = new Dictionary<string, OggAudio.Job>(StringComparer.OrdinalIgnoreCase);
+
+        // Starts the OGG decode of a sound (WAV ones are made at once, as before). true = nothing left running for it.
+        bool AssStartSound(string name)
+        {
+            if (string.IsNullOrEmpty(name) || assClips.ContainsKey(name)) return true;
+            OggAudio.Job job;
+            if (assOgg.TryGetValue(name, out job)) return job.Done;
+            byte[] b = null;
+            try { b = AssSoundBytes(name); } catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: sound '" + name + "': " + e.Message); }
+            if (b == null || !OggAudio.IsOgg(b)) { AssClip(name); return true; }
+            assOgg[name] = OggAudio.Job.Start(name, b);
+            return false;
+        }
+
+        // The sound file's bytes: loose files (dev play) or the bundle's TextAsset. null = not there.
+        byte[] AssSoundBytes(string name)
+        {
+            byte[] wav = null;
+            bool sd = AssIsMusic(name) ? SoundStyle.MusicSD : SoundStyle.SD;   // v0.99.44: music has its own SD/HD choice
+            {
                 if (assScene.Root != null)
                 {
                     string dir = Path.Combine(Path.Combine(assScene.Root, assScene.Name), "Sounds");
-                    foreach (string f in new[] { SoundStyle.SD ? name + "_SD.bytes" : null, name + ".bytes", SoundStyle.SD ? name + "_SD.wav" : null, name + ".wav" })
+                    foreach (string f in new[] { sd ? name + "_SD.bytes" : null, name + ".bytes", sd ? name + "_SD.wav" : null, name + ".wav" })
                         if (f != null && File.Exists(Path.Combine(dir, f))) { wav = File.ReadAllBytes(Path.Combine(dir, f)); break; }
                 }
                 else if (ModManager.Instance != null)
                 {
                     TextAsset t = null;
-                    if (SoundStyle.SD && Ass.InBundles(name + "_SD")) ModManager.Instance.TryGetAsset<TextAsset>(name + "_SD", null, out t);
+                    if (sd && Ass.InBundles(name + "_SD")) ModManager.Instance.TryGetAsset<TextAsset>(name + "_SD", null, out t);
                     if (t == null && Ass.InBundles(name)) ModManager.Instance.TryGetAsset<TextAsset>(name, null, out t);
                     if (t != null) { wav = t.bytes; Resources.UnloadAsset(t); }
                 }
-                if (wav != null) a = Ass.WavClip(name, wav);
             }
-            catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: sound '" + name + "': " + e.Message); a = null; }
-            if (a == null) Debug.Log("[ConversationMode] A.S.S.: sound '" + name + "' not found (or not a plain PCM WAV).");
-            assClips[name] = a;
-            return a;
+            return wav;
         }
 
         void AssFreeClip(string name)
@@ -890,6 +946,7 @@ namespace ConversationMode
 
         void AssFreeClips(string keep)
         {
+            if (keep == null) assOgg.Clear();   // v0.99.44: unfinished decodes just end on their worker threads
             foreach (string k in new List<string>(assClips.Keys))
                 if (keep == null || !string.Equals(k, keep, StringComparison.OrdinalIgnoreCase)) AssFreeClip(k);
         }
@@ -935,10 +992,15 @@ namespace ConversationMode
                 if (assLoadTex[i] == null) Debug.Log("[ConversationMode] A.S.S.: frame '" + t.Frames[i] + "' not found.");
                 if (budget > 0f && Time.realtimeSinceStartup - start > budget) return false;
             }
-            // the stage's sounds too, so nothing loads while it plays
+            // the stage's sounds too, so nothing loads while it plays. v0.99.44: OGG ones decode on worker threads; a
+            // budgeted load waits for them (the stage shows once they are done), an unbudgeted one finishes them now.
+            bool ready = AssStartSound(t.LoopSound);
+            foreach (AssSound x in t.Sounds) ready &= AssStartSound(x.Sound);
+            ready &= !CustomMusicOn || AssStartSound(t.Music.Length > 0 ? t.Music : assScene.Music);
+            if (!ready && budget > 0f) return false;
             AssClip(t.LoopSound);
             foreach (AssSound x in t.Sounds) AssClip(x.Sound);
-            AssClip(t.Music.Length > 0 ? t.Music : assScene.Music);
+            if (CustomMusicOn) AssClip(t.Music.Length > 0 ? t.Music : assScene.Music);
             return true;
         }
 
@@ -982,7 +1044,7 @@ namespace ConversationMode
         // the scene has music of its own.
         void AssSetMusic(string name)
         {
-            name = name ?? "";
+            name = CustomMusicOn ? (name ?? "") : "";   // v0.99.44: Text > CustomMusic off = the game's music stays
             if (string.Equals(name, assMusicName ?? "", StringComparison.OrdinalIgnoreCase) && (name.Length == 0 || (assMusic != null && assMusic.isPlaying))) { AssGameMusic(name.Length > 0); return; }
             string old = assMusicName;
             assMusicName = name;

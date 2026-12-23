@@ -682,6 +682,7 @@ namespace ConversationMode
             {
                 if (!AbsorbMessageBoxes || box == null || mcp != null || string.IsNullOrEmpty(text))
                     return;
+                if (ModMenus.Running) return;   // v0.99.42: a box from another mod's row is answered by ModMenus.cs (SettleModStack)
                 ConversationModeMain m = ConversationModeMain.Instance;
                 DaggerfallTalkWindow talk = m != null ? m.ActiveTalkWindow : null;
                 if (talk == null || box.PreviousWindow != talk || text.IndexOf('%') >= 0)

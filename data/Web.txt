@@ -2645,7 +2645,8 @@ Default = Keep
 # The main menu shows its categories in THIS order, always (user: "always following the same listed order"). A category
 # with nothing the player can choose right now is skipped; the others never move. One row per category, value = the
 # category. Rows the code knows today: Ask, Services, AboutEarlier (Second chances rows after a cause), AdvancedDialogue
-# (Advanced Dialogue's and other talk topics). Give, Say, Touch, Make, Business, Together and More are reserved: they show
+# (Advanced Dialogue's and other talk topics), Mods (v0.99.41: one entry per other mod that opened a menu of its own when
+# the NPC was clicked, named after that mod). Give, Say, Touch, Make, Business, Together and More are reserved: they show
 # once their features exist. The player sees tone-worded sentence openers ([Menu:<Category>:<Tone>]), never these names.
 [List:MenuCategories]
 True = Ask
@@ -2658,7 +2659,26 @@ True = Business
 True = Together
 True = AboutEarlier
 True = AdvancedDialogue
+True = Mods
 True = More
+
+# ================= v0.99.41: other mods' NPC menus (user 2026-12-23, ModMenus.cs) =================
+# A window another mod opens when the player clicks an NPC (a list of choices, a box with buttons, its own window) is
+# kept hidden under the conversation; the main menu gets an entry named after that mod with the mod's own choices.
+# Setting: General > ModMenus.
+#
+# [Sum:ModMenuRefuse]: 1 or more = the NPC will not hear a choice from another mod's menu right now and answers with
+# the service refusal line ([Service:Refuse:<Mood>]). The tone is the tone the choice was picked in. Nothing refuses by
+# default: the other mod decides what its own choices do. Example row:
+#   Tone:Blunt & NpcSocial:Nobility & NpcDisposition < -10 = set 1
+[Sum:ModMenuRefuse]
+True = set 0
+
+# [List:ModMenuSkip]: mods whose NPC menus are left exactly as that mod shows them (not taken into the conversation).
+# One row per mod, value = the mod's title as the mod list shows it, or the class name of its window as Player.log
+# names it ("Mod menu: '<mod title>' opened <window class> ..."). Example row:
+#   True = Some Mod Title
+[List:ModMenuSkip]
 
 # ================= v0.56.0: silent portrait look (user, research/portrait-look-spec.md) =================
 # Zooming in or panning on a Lower portrait is checked every [Sum:LookCheckEvery] seconds of looking (per second, not
@@ -2897,6 +2917,23 @@ True = 0.35
 # Seconds the hand takes to reach the click (Touch-4 -> Touch-1 on the way, Touch-2 on arrival).
 [Sum:TouchReachTime]
 True = 0.2
+
+# v0.99.44 (user 12-23 23:18): pitch of the squeeze wobble sound by the size tag of the squeezed part (1 = as recorded;
+# bigger = lower and slower, smaller = higher). Choice = the part: Breasts | Butt | Crotch | Chest | Body. "Chest" is the
+# Upper portrait's spot when the Lower is tagged Breasts, so it reads the breast size too. Untagged = 1. PROVISIONAL.
+[Sum:TouchWobblePitch]
+Base = 1
+Choice:Breasts & NpcTag:Breasts:Small = set 1.2
+Choice:Breasts & NpcTag:Breasts:Medium = set 1
+Choice:Breasts & NpcTag:Breasts:Large = set 0.87
+Choice:Breasts & NpcTag:Breasts:Huge = set 0.75
+Choice:Chest & NpcTag:Breasts:Small = set 1.2
+Choice:Chest & NpcTag:Breasts:Medium = set 1
+Choice:Chest & NpcTag:Breasts:Large = set 0.87
+Choice:Chest & NpcTag:Breasts:Huge = set 0.75
+Choice:Butt & NpcTag:Butt:Big = set 0.82
+Min = 0.5
+Max = 2
 
 # Seconds between touches.
 [Sum:TouchCooldown]

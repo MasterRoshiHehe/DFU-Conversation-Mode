@@ -46,12 +46,14 @@ The sounds (slap, voice click and race voice barks) come from The Elder Scrolls 
 
 ## Building
 
-See [docs/BUILDING.md](docs/BUILDING.md). Short version: compile `src/*.cs` with `mcs` against DFU's `Managed` DLLs into `ConversationMode.dll.bytes`, then pack with `tools/build_dfmod.py`. Pushing a tag `vX.Y.Z` makes GitHub Actions pack the committed DLL and publish a release.
+See [docs/BUILDING.md](docs/BUILDING.md). Short version: compile `src/*.cs` and `src/NVorbis/**/*.cs` (see BUILDING.md) with `mcs` against DFU's `Managed` DLLs into `ConversationMode.dll.bytes`, then pack with `tools/build_dfmod.py`. Pushing a tag `vX.Y.Z` makes GitHub Actions pack the committed DLL and publish a release.
 
 ## Credits
 
 - Author: MasterRoshiHehe. Dialogue lines written with Claude.
 - Daggerfall Unity by Interkarma and contributors (MIT).
+- Minigame music "Cocktails and Lobsters" by Alexander Nakarada (serpentsoundstudios.com), used with credit.
+- NVorbis 0.10.5 by Andrew Ward (MIT), bundled in `src/NVorbis/` for OGG playback.
 - Slap, voice click and voice bark sounds: from The Elder Scrolls III: Morrowind, (c) Bethesda Softworks, used in the release `.dfmod` only.
 - Mouth shapes follow [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync)'s shape set (drawn by the author).
 - Compatible with Advanced Dialogue by carademono, Dynamic Portraits and Sprite Sound Framework; none of their code is included here.

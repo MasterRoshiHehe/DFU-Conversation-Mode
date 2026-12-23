@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.44 (2026-12-23)
+- OGG support for A.S.S. sounds (OggAudio.cs, bundled NVorbis), Touch wobble pitched by size tags, minigame music (MinigameMusic.cs), new settings Text > MusicStyle and Text > CustomMusic. Untested in game.
+
 ## 0.99.40 (2026-12-23)
 - Text-only: prisoner overhaul lines (TouchLines, SpaceLines, AskRepeatLines).
 

@@ -35,9 +35,9 @@
                 {
                     "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
-                    "Value": false,
-                    "Name": "AbsorbNpcMenus",
-                    "Description": "Menus other mods open when you click an NPC\r(followers, custom NPCs: lists, button menus,\ryes/no boxes) open the conversation instead;\rtheir choices appear as rows in it."
+                    "Value": true,
+                    "Name": "ModMenus",
+                    "Description": "Menus other mods open when you click an NPC\r(lists of choices, button menus, yes/no boxes,\rtheir own windows) open the conversation\rinstead. The main menu gets an entry named after\reach such mod, with that mod's own choices."
                 },
                 {
                     "$version": "v1",
@@ -589,6 +589,24 @@
                     "Value": 0,
                     "Name": "SoundStyle",
                     "Description": "Sound quality of the mod's own sounds (slap,\rpunch, voice clicks and race voices). SD =\rlow-quality copies that match Daggerfall's\roriginal sounds, for an authentic playthrough.\rHD = the original high-quality files, for\rplayers with sound overhauls."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey",
+                    "Options": [
+                        "SD (90s)",
+                        "HD"
+                    ],
+                    "Value": 1,
+                    "Name": "MusicStyle",
+                    "Description": "Quality of the mod's own music (minigame music,\rA.S.S. scene music). SD = low-quality copies in\rthe style of the 90s, HD = the original files."
+                },
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "CustomMusic",
+                    "Description": "The mod's own music: Peek and Touch minigames\r(Cocktails and Lobsters by Alexander Nakarada)\rand A.S.S. scene music. Off: the game's music\rkeeps playing."
                 },
                 {
                     "$version": "v1",

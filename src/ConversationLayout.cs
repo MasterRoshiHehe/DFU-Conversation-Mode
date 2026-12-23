@@ -2846,7 +2846,8 @@ namespace ConversationMode
                 + (TellCount(TalkManager.QuestionType.OrganizationInfo) > 0 ? 1 : 0)
                 + "|" + (ConversationModeMain.ServiceLeadShown() ? ConversationModeMain.ServicesVersion : -1)   // v0.44.0
                 + "|" + HolidayRowsSig()   // v0.88.0 holidays: festive greeting (Say) + occasion question
-                + "|" + ConversationModeMain.AssRowsSig();   // v0.99.38 A.S.S.: the scenes this NPC can be asked for (Together)
+                + "|" + ConversationModeMain.AssRowsSig()   // v0.99.38 A.S.S.: the scenes this NPC can be asked for (Together)
+                + "|" + ConversationModeMain.ModMenuSig();   // v0.99.41: other mods' menus for this NPC (Mods)
         }
 
         // v0.88.0 holidays: which holiday rows show (the menu is rebuilt when this changes)
@@ -2861,7 +2862,7 @@ namespace ConversationMode
             catch { return "--"; }
         }
 
-        static readonly string[] MenuOrderBuiltIn = { "Ask", "Services", "Give", "Say", "Touch", "Make", "Business", "Together", "AboutEarlier", "AdvancedDialogue", "More" };
+        static readonly string[] MenuOrderBuiltIn = { "Ask", "Services", "Give", "Say", "Touch", "Make", "Business", "Together", "AboutEarlier", "AdvancedDialogue", "Mods", "More" };
         static List<string> menuOrder;
         static List<string> MenuOrder()
         {
@@ -2871,6 +2872,11 @@ namespace ConversationMode
                 try { l = Web.ListOnly("MenuCategories", null); } catch { }
                 menuOrder = l != null && l.Count > 0 ? l : new List<string>(MenuOrderBuiltIn);
                 if (!menuOrder.Contains("Ask")) menuOrder.Insert(0, "Ask");
+                if (!menuOrder.Contains("Mods"))   // v0.99.41: a loose Web.txt from before the Mods category
+                {
+                    int ad = menuOrder.IndexOf("AdvancedDialogue");
+                    menuOrder.Insert(ad >= 0 ? ad + 1 : menuOrder.Count, "Mods");
+                }
             }
             return menuOrder;
         }
@@ -2919,6 +2925,18 @@ namespace ConversationMode
                         case "AdvancedDialogue":
                             // Advanced Dialogue's (and other mods') talk topics: the old "Social" step, own category.
                             if ((mask & 4) != 0) add(catSocial, "Advanced Dialogue", true);   // v0.68.8 (user): supported, not integrated: one plain entry that opens AD's own topics
+                            break;
+                        case "Mods":
+                            // v0.99.41 (user): another mod's menu for this NPC = one plain entry named after that mod (ModMenus.cs)
+                            if (ConversationModeMain.Instance != null)
+                                for (int mi = 0; mi < ConversationModeMain.Instance.ModTabCount; mi++)
+                                {
+                                    string mt = ConversationModeMain.Instance.ModTabTitle(mi);
+                                    if (string.IsNullOrEmpty(mt)) continue;
+                                    int modIndex = mi;
+                                    mt = Txt.NoCaps(mt);
+                                    menu.Add(new Row { full = mt, shown = mt, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenModTabAt(modIndex); } });
+                                }
                             break;
                         case "Say":
                             // v0.88.0 holidays: the player's festive greeting on an occasion day (sentence path, Holidays.cs)

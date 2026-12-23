@@ -460,6 +460,7 @@ namespace ConversationMode
                 Check("EventStore", () => Events.TestRun());   // v0.69.0 caps, fade, interact state, save round trip, child list
                 // v0.70.0 system 2: name forms (pure form/fallback checks + every Web table the name answer reads)
                 Check("NameForms", () => NameReveal.TestRun());
+                Check("ModMenus", () => ModMenus.TestRun());   // v0.99.41 other mods' NPC menus (names, talk rows, hooks present)
                 Call("NameTitle", () => NameTitleProbe(c));
                 Call("CommonerTitleChance", () => Web.Sum("CommonerTitleChance", c, 0f, Web.NoBuiltIn).ToString("0.00"));
                 foreach (string tk in new[] { "Function", "Official", "Member", "Noble", "Honorific", "None" })
@@ -487,6 +488,9 @@ namespace ConversationMode
                 Check("DoubleDown", () => ConversationModeMain.DoubleDownTestRun());   // v0.99.22 double down
                 Check("TouchInvite", () => ConversationModeMain.TouchInviteTestRun());   // v0.99.27 touch invites
                 Check("Ass", () => ConversationModeMain.AssTestRun());   // v0.99.38 A.S.S. scenes
+                Check("Ogg", () => OggAudio.TestRun());   // v0.99.44 OGG Vorbis decoder (A.S.S. sounds, minigame music)
+                Check("TouchWobble", () => ConversationModeMain.TouchWobbleTestRun());   // v0.99.44 squeeze wobble pitch by size tag
+                Check("MinigameMusic", () => ConversationModeMain.MinigameMusicTestRun());   // v0.99.44 Peek / Touch music
                 Check("CureTalk", () => CureTalk.TestRun());   
                 Check("LookOddsTags", () => LookOddsTags(c));   // v0.91.1 look-check odds by web tags   // v0.91.0 cure disease in the talk
                 Check("Training", () => Training.TestRun());   // v0.85.0 training in the sentence path   // v0.84.4 every Web.txt condition is readable
@@ -594,6 +598,8 @@ namespace ConversationMode
                 Call("PunchReaction", () => Web.FirstWord("PunchReaction", c, "Angry", null, -1, "Solid", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Power", 0.6f } }));
                 Call("ServiceOutcome", () => Web.FirstWord("ServiceOutcome", c, "Done", null, -1, "Buy", new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "GoldPaid", 350 }, { "GoldGot", 0 }, { "Items", 3 }, { "Spells", 0 }, { "Gold", 5000 } }));
                 Call("MenuCategories", () => Web.ListOnly("MenuCategories", c));   // v0.55.0
+                Call("ModMenuRefuse", () => Web.Sum("ModMenuRefuse", c, 0f, Web.NoBuiltIn, null, 2));   // v0.99.41 other mods' menus
+                Call("ModMenuSkip", () => Web.ListOnly("ModMenuSkip", c));
                 Call("PunchSoak", () => Web.Sum("PunchSoak", c, 0f, Web.NoBuiltIn));   // v0.55.2
                 Call("LookCheckEvery", () => Web.Sum("LookCheckEvery", c, 0f, Web.NoBuiltIn));   // v0.56.0
                 Call("LookCatchScale", () => Web.Sum("LookCatchScale", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2.5f }, { "LookSeconds", 20f } }));

@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.99.40 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.44 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -171,6 +171,7 @@ namespace ConversationMode
             hideShadowedLayer = Get(() => settings.GetBool("Window", "HideShadowedLayer"), hideShadowedLayer);
             absorbServices = Get(() => settings.GetBool("General", "ServicesInDialogue"), absorbServices);
             absorbNpcMenus = Get(() => settings.GetBool("General", "AbsorbNpcMenus"), absorbNpcMenus);
+            modMenusOn = Get(() => settings.GetBool("General", "ModMenus"), modMenusOn);   // v0.99.41 other mods' NPC menus as main-menu entries (ModMenus.cs)
             alwaysTalk = Get(() => settings.GetBool("General", "AlwaysTalk"), alwaysTalk);
             RefusalLines.Enabled = Get(() => settings.GetBool("General", "CustomLines"), RefusalLines.Enabled);
             RefusalLines.GreetingsEnabled = RefusalLines.Enabled;   // one global switch (user)
@@ -280,6 +281,8 @@ namespace ConversationMode
             ConversationLayout.QuickTimeScale = Get(() => settings.GetFloat("Immersive", "QuickReplyTime"), ConversationLayout.QuickTimeScale);   // v0.95.0
             ConversationLayout.HandSize = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "HandSize"), ConversationLayout.HandSize), 0.5f, 4f);   // v0.97.6
             MinigameBanterOn = Get(() => settings.GetBool("Immersive", "MinigameBanter"), MinigameBanterOn);   // v0.96.0
+            CustomMusicOn = Get(() => settings.GetBool("Text", "CustomMusic"), CustomMusicOn);   // v0.99.44 (user 12-23): the mod's own music (minigames, A.S.S. scenes)
+            SoundStyle.MusicSD = Get(() => settings.GetInt("Text", "MusicStyle"), SoundStyle.MusicSD ? 0 : 1) == 0;   // v0.99.44: 0 = SD, 1 = HD (default)
             InteractEnabled = Get(() => settings.GetBool("Immersive", "InteractMode"), InteractEnabled);   // v0.63.0
             TouchEnabled = Get(() => settings.GetBool("Immersive", "Touch"), TouchEnabled);   // v0.99.5 touch Phase 1
             DoubleDownOn = Get(() => settings.GetBool("Immersive", "DoubleDown"), DoubleDownOn);   // v0.99.22 double down
@@ -424,6 +427,10 @@ namespace ConversationMode
             if (ui == null)
                 return;
 
+            // v0.99.41: other mods' NPC menus (ModMenus.cs). Before the services tick: a caught menu goes under the
+            // service popup / talk window of the same click.
+            FreezeWatch.Step("TickModMenus");
+            TickModMenus(ui);
             FreezeWatch.Step("TickServices");
             if ((absorbServices || absorbNpcMenus) && mode == 0)
                 TickServices(ui);
@@ -580,6 +587,8 @@ namespace ConversationMode
             }
             FreezeWatch.Step("Moments.Tick");
             try { if (!AssRunning) Moments.Tick(this); } catch (Exception me) { Debug.LogWarning("[ConversationMode] Moment tick: " + me.Message); }   // v0.84.0 interaction moments
+            FreezeWatch.Step("TickMinigameMusic");
+            try { TickMinigameMusic(); } catch (Exception mm) { Debug.LogWarning("[ConversationMode] Minigame music tick: " + mm.Message); }   // v0.99.44
             FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
             FreezeWatch.Step("HookTransitions");
@@ -949,6 +958,7 @@ namespace ConversationMode
             lastLowerTags = null;
             walkOutAt = -1f;
             Safe(() => AssAbort("the talk ended"), "scene");   // v0.99.38 A.S.S.
+            Safe(() => MinigameMusicClose(true), "minigame music");   // v0.99.44
             Safe(FlushBustSequence, "bust sequence");
             Safe(ClearSpeechQueue, "speech queue");
             Safe(() => EndDodgePulse(true), "dodge pulse");

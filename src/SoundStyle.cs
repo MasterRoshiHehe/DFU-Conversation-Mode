@@ -10,6 +10,9 @@ namespace ConversationMode
     public static class SoundStyle
     {
         public static bool SD = true;   // default SD (Text > SoundStyle option 0)
+        // v0.99.44 (user 12-23 23:25, settings cleanup): music has its own SD/HD choice (Text > MusicStyle, default HD):
+        // the minigame music and A.S.S. scene music pick their "_SD" copy by this, sounds keep SoundStyle.
+        public static bool MusicSD = false;
 
         // Loads "<name>_SD" as an AudioClip, or null when the mod has no SD copy.
         public static AudioClip LoadSD(Mod mod, string name)

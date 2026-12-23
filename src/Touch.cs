@@ -55,6 +55,53 @@ namespace ConversationMode
         }
         BodyMask.Mask gLastMask;         // v0.99.21: set by TouchVars, taken by TouchBegin
 
+        // v0.99.44 (user 12-23 23:18): the squeeze wobble is pitched by the size tag of the squeezed part (Web
+        // [Sum:TouchWobblePitch], Choice = the part: Breasts / Chest read NpcTag Breasts:<Size>, Butt reads Butt:<Size>).
+        // Own 2D source (DaggerfallUI's one-shot source has no pitch per sound), game sound volume.
+        static AudioSource wobbleSource;
+        internal static float TouchWobblePitch(SocialContext c, string part)
+        {
+            float p = Web.Sum("TouchWobblePitch", c, 1f, Web.NoBuiltIn, null, -1, part ?? "Body");
+            return Mathf.Clamp(float.IsNaN(p) ? 1f : p, 0.5f, 2f);
+        }
+        // self-check: bigger = lower, untagged / other parts = 1, Chest reads the breast size
+        internal static string TouchWobbleTestRun()
+        {
+            var bad = new List<string>();
+            Func<string, string, float> at = (tag, part) => TouchWobblePitch(new SocialContext { Npc = new SocialNpcRecord { Key = "S|cm-selftest-wobble|0|0" }, NpcTags = tag == null ? new List<string>() : new List<string> { tag } }, part);
+            float small = at("Breasts:Small", "Breasts"), med = at("Breasts:Medium", "Breasts"), large = at("Breasts:Large", "Breasts"), huge = at("Breasts:Huge", "Breasts");
+            if (!(small > med && med > large && large > huge)) bad.Add("breast order " + small + "/" + med + "/" + large + "/" + huge);
+            if (Mathf.Abs(at(null, "Breasts") - 1f) > 0.001f) bad.Add("untagged breasts " + at(null, "Breasts"));
+            if (Mathf.Abs(at("Breasts:Huge", "Chest") - huge) > 0.001f) bad.Add("chest != breasts");
+            if (!(at("Butt:Big", "Butt") < at(null, "Butt"))) bad.Add("big butt not lower");
+            if (Mathf.Abs(at("Breasts:Huge", "Butt") - 1f) > 0.001f) bad.Add("butt reads breasts");
+            if (Mathf.Abs(at("Butt:Big", "Crotch") - 1f) > 0.001f) bad.Add("crotch pitched");
+            return bad.Count == 0 ? "ok" : string.Join(", ", bad.ToArray());
+        }
+
+        void PlaySqueezeWobble(SocialContext c, string part)
+        {
+            try
+            {
+                AudioClip clip = SoundStyle.Pick(Retaliation.SqueezeClip, Retaliation.SqueezeClipSD);
+                if (clip == null) return;
+                if (wobbleSource == null)
+                {
+                    GameObject go = new GameObject("ConversationMode Touch wobble");
+                    DontDestroyOnLoad(go);
+                    wobbleSource = go.AddComponent<AudioSource>();
+                    wobbleSource.spatialBlend = 0f; wobbleSource.playOnAwake = false; wobbleSource.ignoreListenerPause = true;
+                }
+                float pitch = TouchWobblePitch(c, part);
+                wobbleSource.pitch = pitch;
+                float vol = 1f;
+                try { vol = DaggerfallWorkshop.DaggerfallUnity.Settings.SoundVolume; } catch { }
+                wobbleSource.PlayOneShot(clip, vol);
+                if (HiddenLog) Debug.Log("[ConversationMode] Touch: squeeze wobble on " + part + " at pitch " + pitch.ToString("0.00") + ".");
+            }
+            catch (Exception e) { Debug.LogWarning("[ConversationMode] Touch: wobble sound failed: " + e.Message); }
+        }
+
         internal void TouchReset()
         {
             if (gState == GIdle && ConversationLayout.TouchArt == null) return;
@@ -118,8 +165,7 @@ namespace ConversationMode
                         {
                             SetTouchState(gAct.Squeeze ? GSqueeze : GTap, now);
                             // v0.99.11 (user 12-23 02:18): the wobble plays once when the squeeze starts (hand arrived, hold frame up); never on a tap
-                            if (gAct.Squeeze && Retaliation.SqueezeClip != null && DaggerfallWorkshop.Game.DaggerfallUI.Instance != null)
-                                DaggerfallWorkshop.Game.DaggerfallUI.Instance.PlayOneShot(SoundStyle.Pick(Retaliation.SqueezeClip, Retaliation.SqueezeClipSD));
+                            if (gAct.Squeeze && Retaliation.SqueezeClip != null) PlaySqueezeWobble(c, gAct.Part);
                             if (gAct.Squeeze) StartSqueezeWarp(c, gAct);   // v0.99.15 squeeze warp (test build)
                         }
                         return r;
