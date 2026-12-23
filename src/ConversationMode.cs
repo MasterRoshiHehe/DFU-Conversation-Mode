@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.99.33 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.39 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -183,7 +183,6 @@ namespace ConversationMode
             PrewarmEnabled = Get(() => settings.GetBool("Window", "Prewarm"), PrewarmEnabled);
             TalkPatches.AbsorbMessageBoxes = Get(() => settings.GetBool("Window", "PopupsInConversation"), TalkPatches.AbsorbMessageBoxes);
             ConversationLayout.MetaFeedOn = Get(() => settings.GetBool("Window", "MetaFeed"), ConversationLayout.MetaFeedOn);   // v0.42.1
-            ServiceIconsEnabled = Get(() => settings.GetBool("Window", "ServiceIcons"), ServiceIconsEnabled);
             InWorldPortrait.BrightnessCap = Get(() => settings.GetFloat("Window", "PortraitBrightnessCap"), InWorldPortrait.BrightnessCap);
             spriteFade = Get(() => settings.GetBool("Window", "SpriteFade"), spriteFade);
             portraitFade = Get(() => settings.GetBool("Window", "PortraitFade"), portraitFade);
@@ -285,6 +284,7 @@ namespace ConversationMode
             TouchEnabled = Get(() => settings.GetBool("Immersive", "Touch"), TouchEnabled);   // v0.99.5 touch Phase 1
             DoubleDownOn = Get(() => settings.GetBool("Immersive", "DoubleDown"), DoubleDownOn);   // v0.99.22 double down
             TouchInviteOn = Get(() => settings.GetBool("Immersive", "TouchInvites"), TouchInviteOn);   // v0.99.27 touch invites
+            Ass.Enabled = Get(() => settings.GetBool("Immersive", "ASS"), Ass.Enabled);   // v0.99.38 A.S.S. scenes
             ServiceComments = Get(() => settings.GetBool("Immersive", "ServiceComments"), ServiceComments);   // v0.62.0
             Retaliation.Enabled = Get(() => settings.GetBool("Immersive", "Retaliation"), Retaliation.Enabled);
             Retaliation.DismissEnabled = Get(() => settings.GetBool("Immersive", "Dismiss"), Retaliation.DismissEnabled);
@@ -535,8 +535,18 @@ namespace ConversationMode
 
             FreezeWatch.Step("UpdateFov");
             UpdateFov();
-            if (activeWindow != null)
+            if (activeWindow != null && AssRunning)
             {
+                // v0.99.38 A.S.S.: a scene has the talk to itself: speech goes on (its lines are the talk's own subtitle),
+                // everything else that reacts, idles, looks around or offers things waits until it ends
+                FreezeWatch.Step("AssTick");
+                TickSpeechQueue();
+                VoiceClick.Tick();
+                try { AssTick(); } catch (Exception ae) { Debug.LogWarning("[ConversationMode] A.S.S.: " + ae.Message + "\n" + ae.StackTrace); AssAbort("an error"); }
+            }
+            else if (activeWindow != null)
+            {
+                AssAfterTick();
                 FreezeWatch.Step("TickEyesUp");
                 TickEyesUp();
                 foreach (ISocialRule sr in Social.Rules) { EyesUpHere eu = sr as EyesUpHere; if (eu != null) eu.TickOpenGrace(); }   // v0.60.6
@@ -569,7 +579,7 @@ namespace ConversationMode
                 try { LowerPose.Tick(Social.Current); } catch (Exception lp) { Debug.LogWarning("[ConversationMode] Lower pose tick: " + lp.Message); }   // v0.92.0
             }
             FreezeWatch.Step("Moments.Tick");
-            try { Moments.Tick(this); } catch (Exception me) { Debug.LogWarning("[ConversationMode] Moment tick: " + me.Message); }   // v0.84.0 interaction moments
+            try { if (!AssRunning) Moments.Tick(this); } catch (Exception me) { Debug.LogWarning("[ConversationMode] Moment tick: " + me.Message); }   // v0.84.0 interaction moments
             FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
             FreezeWatch.Step("HookTransitions");
@@ -938,6 +948,7 @@ namespace ConversationMode
             socialStarted = false;
             lastLowerTags = null;
             walkOutAt = -1f;
+            Safe(() => AssAbort("the talk ended"), "scene");   // v0.99.38 A.S.S.
             Safe(FlushBustSequence, "bust sequence");
             Safe(ClearSpeechQueue, "speech queue");
             Safe(() => EndDodgePulse(true), "dodge pulse");

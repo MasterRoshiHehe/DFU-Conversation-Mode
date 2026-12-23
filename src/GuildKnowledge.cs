@@ -84,6 +84,10 @@ namespace ConversationMode
                     if (role != null && !n.Factions.Contains(514)
                         && !ConversationModeMain.Instance.NpcTagsFor(tm.StaticNPC).Exists(x => string.Equals(x, "Child", StringComparison.OrdinalIgnoreCase)))
                         n.Groups.Remove((int)FactionFile.GuildGroups.Bards);
+                    // v0.99.36 PRISONER OVERHAUL A: a prisoner knows nothing of the guild that holds it and counts as no fellow
+                    if (role != null && string.Equals(role, "Prisoner", StringComparison.OrdinalIgnoreCase) && !n.Factions.Contains(514)
+                        && !ConversationModeMain.Instance.NpcTagsFor(tm.StaticNPC).Exists(x => string.Equals(x, "Child", StringComparison.OrdinalIgnoreCase)))
+                    { n.Factions.Clear(); n.Groups.Clear(); }
                 }
             }
             catch { }

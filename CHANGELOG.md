@@ -2,6 +2,10 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.39 (2026-12-23)
+- Service icons removed: services are always text rows (ServiceIcons setting, ServiceIcons.cs and the CMService_* images are gone).
+- Source synced with 0.99.34 - 0.99.38 from other threads (A.S.S. view: Ass.cs, AssView.cs, and related changes). Untested in game.
+
 ## 0.99.33 (2026-12-23)
 Summary of 0.86.7 - 0.99.33. All of these builds are untested in game.
 - Touch (0.99.5 - 0.99.29, Touch.cs): an open-hand mode in Interact; a click is a Tap, a hold is a Squeeze, with a squeeze sound (0.99.11) and a warp of the portrait under the fingers (0.99.15, shaped by the body mask from 0.99.21). Hands grow with zoom (0.99.7). Quest NPCs are protected. The portrait animation pauses while touching (0.99.26, needs Dynamic Portraits 1.14.0). Touch on a zoomed Lower portrait now hits the right spot, and the idle hand can leave the right edge (0.99.29).

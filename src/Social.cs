@@ -82,6 +82,7 @@ namespace ConversationMode
         public string SecondPerson;       // v0.99.29: Male | Female (the partner shown in the same sprite), null = none
         public bool HasActivity(string w) { return Activities != null && Activities.Exists(x => string.Equals(x, w, StringComparison.OrdinalIgnoreCase)); }
         public string Role;               // v0.99.14: the replacer's sidecar Look Role (Courtesan, Entertainer...), null = vanilla job
+        public List<int> CaptorChain;     // v0.99.36 Role Prisoner: the building's faction chain it was taken out of (the captors), null = none
         // v0.44.1 (user bug: an NPC with no Lower portrait opened with "eyes up here"): Lower only counts when the shown
         // portrait really is a _Low texture. DP can be in Lower mode (camera pitch / click) for an NPC that has none.
         public bool Lower { get { if (CMTest.Sandbox && CMTest.FakeLower >= 0) return CMTest.FakeLower == 1; return SocialDp.IsLower() && ConversationModeMain.LowerTextureShown(); } }   // v0.77.13: CMTest.ShowLower
@@ -198,6 +199,15 @@ namespace ConversationMode
             }
             catch { }
             c.Role = role;
+            // v0.99.36 PRISONER OVERHAUL A (user go 12-23 08:57 local): a prisoner belongs to no guild of the place that holds
+            // it: no Lewd / Red Lantern / temple / guild lines or rules, no guild knowledge or rank. The chain is kept as the
+            // captors (Web head PlayerCaptor). Its social group stays.
+            if (string.Equals(role, "Prisoner", StringComparison.OrdinalIgnoreCase))
+            {
+                if (c.CaptorChain == null) c.CaptorChain = new List<int>(c.FactionChain);
+                c.FactionChain.Clear(); c.FactionTypes.Clear(); c.GuildGroups.Clear(); c.NpcFaction = 0;
+                return;
+            }
             for (int i = 0; i < c.GuildGroups.Count; i++)
                 if (c.GuildGroups[i] == (int)FactionFile.GuildGroups.Bards) c.GuildGroups[i] = (int)FactionFile.GuildGroups.None;
         }
@@ -747,7 +757,51 @@ namespace ConversationMode
                 }
             }
             catch { }
+            st["ActivityWeb"] = ActivityWebKeys(c, st, child, deity);
             return st;
+        }
+
+        // v0.99.34 (user 12-23 08:38 local: the pleasure and intercourse acts "always have a high priority"; NPC Writer 2's
+        // 2,000-line batch): each lewd sidecar Activity combined with one of the NPC's own web tags,
+        // "<kind>:Activity:<Act>:<Tag>". Tags: Arch:<A>, Role:<Courtesan|Entertainer>, a lewd flavour (Web [List:LewdFlavour]:
+        // RedLantern, Dibella, Bards, Noble, Sly), Race:<R>, Social:<S>, Age:<Young|Mature|Elderly>. Shuffled, so every tag
+        // gets the same chance at the step's rolls. Never for children (also the code guard in Social.SetActivity).
+        internal static readonly string[] ActivityLewdWords = { "PleasuringSelf", "PleasureOral", "PleasureHands", "Intercourse" };
+        static List<string> ActivityWebKeys(SocialContext c, Dictionary<string, List<string>> st, bool child, string deity)
+        {
+            var combos = new List<string>();
+            try
+            {
+                if (child || c == null || c.Activities == null || c.Activities.Count == 0) return combos;
+                var tags = new List<string>();
+                List<string> ks;
+                if (st.TryGetValue("Arch", out ks)) tags.AddRange(ks);
+                if (c.Role == "Courtesan" || c.Role == "Entertainer") tags.Add("Role:" + c.Role);
+                var fl = new List<string>();
+                if (c.InChain(RedLantern) || c.InChain(Prostitutes) || c.Role == "Courtesan") fl.Add("RedLantern");
+                if (deity != null && deity.IndexOf("Dibella", StringComparison.OrdinalIgnoreCase) >= 0) fl.Add("Dibella");
+                if (c.GuildGroups.Contains((int)FactionFile.GuildGroups.Bards)) fl.Add("Bards");
+                if (c.SocialGroup == (int)FactionFile.SocialGroups.Nobility) fl.Add("Noble");
+                if (c.InChain(ThievesGuild) || c.InChain(DarkBrotherhood) || c.SocialGroup == (int)FactionFile.SocialGroups.Underworld) fl.Add("Sly");
+                tags.AddRange(Web.List("LewdFlavour", c, fl) ?? fl);
+                foreach (string step in new[] { "Race", "Social", "Age" })
+                    if (st.TryGetValue(step, out ks)) tags.AddRange(ks);
+                foreach (string a in c.Activities)
+                {
+                    if (Array.IndexOf(ActivityLewdWords, a) < 0) continue;
+                    foreach (string t in tags) if (!string.IsNullOrEmpty(t)) combos.Add("Activity:" + a + ":" + t);
+                }
+                for (int i = combos.Count - 1; i > 0; i--) { int j = UnityEngine.Random.Range(0, i + 1); string x = combos[i]; combos[i] = combos[j]; combos[j] = x; }
+            }
+            catch { }
+            return combos;
+        }
+
+        // The same tags for greetings / refusals (ConversationServices.PickCore), from the current talk's context.
+        internal static List<string> ActivityWebKeysFor(SocialContext c)
+        {
+            try { bool child; var st = VariantSteps(c, out child); List<string> r; return st.TryGetValue("ActivityWeb", out r) ? r : new List<string>(); }
+            catch { return new List<string>(); }
         }
 
         // v0.73.0 system 5 self-test: vampire step (hidden until the clue level), age step, child route, Khajiit player keys.
@@ -776,10 +830,20 @@ namespace ConversationMode
                 if (!sv.Contains("Size:Butt:Big")) bad.Add("sizeButt");
                 if (!sv.Contains("Role:Entertainer")) bad.Add("roleEntertainer");
                 if (Variants(plain, out a).Exists(k => k.StartsWith("Size:") || k.StartsWith("Role:"))) bad.Add("sizeUntagged");
+                // v0.99.34: the lewd acts come first, crossed with the NPC's web tags (ActivityWeb); never for children
+                var act = new SocialContext { Npc = rec, NpcTags = new List<string>(), Gender = 1, Role = "Courtesan" };
+                Social.SetActivity(act, new List<string> { "Intercourse", "Dancing" }, "Male");
+                List<string> av = Variants(act, out a);
+                if (!av.Contains("Activity:Intercourse:Role:Courtesan") || !av.Contains("Activity:Intercourse:RedLantern")) bad.Add("activityWeb");
+                if (av.Count == 0 || !av[0].StartsWith("Activity:Intercourse")) bad.Add("activityFirst");
+                if (av.Exists(k => k.StartsWith("Activity:Dancing:"))) bad.Add("activityWebNonLewd");
+                if (av.IndexOf("Activity:Intercourse:Male") < 0 || av.IndexOf("Activity:Intercourse:Male") > av.IndexOf("Role:Courtesan")) bad.Add("activityAboveRole");
                 var kid = new SocialContext { Npc = rec, NpcTags = new List<string> { "Elderly", "Vampire" }, Gender = 0 };
                 kid.FactionChain.Add(514);
                 List<string> kv = Variants(kid, out a);
                 if (!kv.Contains("Children") || kv.Exists(k => k.StartsWith("Age:") || k.StartsWith("Vampire"))) bad.Add("childRoute");
+                kid.Activities = new List<string> { "Intercourse" };   // forced past SetActivity: the ActivityWeb step must still stay empty
+                if (Variants(kid, out a).Exists(k => k.StartsWith("Activity:Intercourse:"))) bad.Add("activityWebChild");
                 List<string> kh = ContextualResponses.PlayerKeyOrder("Menu:Ask", "Polite", new List<string> { "Refused" }, false, true);
                 if (kh == null || kh[0] != "Menu:Ask:Refused:Polite:Khajiit" || kh[1] != "Menu:Ask:Refused:Polite" || kh[kh.Count - 2] != "Menu:Ask:Polite:Khajiit" || kh[kh.Count - 1] != "Menu:Ask:Polite") bad.Add("khajiitOrder");
                 if (ContextualResponses.PlayerKeyOrder("Menu:Ask", "Polite", null, false, false) != null) bad.Add("nonKhajiit");
@@ -1225,7 +1289,7 @@ namespace ConversationMode
         // profile's Dismiss bust it ends the conversation (maybe acting first, maybe throwing you out).
         string Retaliate(SocialContext c, string kind, int disposition, string lineKind)
         {
-            if (!Retaliation.Enabled || Retaliation.IsQuestNpc(c))   // v0.99.4: any quest NPC (was the questor only)
+            if (!Retaliation.Enabled || Retaliation.IsQuestNpc(c) || Retaliation.IsBound(c))   // v0.99.4: any quest NPC (was the questor only); v0.99.36 a tied-up prisoner
             {
                 ContextualResponses.Raise(c, ContextualResponses.Kind.Bust, kind, true);
                 return Bust(c, kind, disposition, lineKind);
@@ -1421,10 +1485,11 @@ namespace ConversationMode
         {
             if (CMTest.Block("WalkOut", throwOut ? "thrown out" : "")) return;   // v0.75.1 CM Auto Test sandbox: the talk stays open
             // v0.99.4: a quest NPC never ends the talk or throws the player out (the flag set by the caller is undone)
-            if (Retaliation.IsQuestNpc(Social.Current))
+            if (Retaliation.IsQuestNpc(Social.Current) || Retaliation.IsBound(Social.Current))   // v0.99.36: a tied-up prisoner can't leave or throw anyone out
             {
                 if (Social.Current != null && Social.Current.Npc != null) Social.Current.Npc.WalkedOut = false;
-                Retaliation.QuestBlocked(throwOut ? "throw-out" : "walk-out");
+                if (Retaliation.IsBound(Social.Current)) Retaliation.BoundBlocked(throwOut ? "throw-out" : "walk-out");
+                else Retaliation.QuestBlocked(throwOut ? "throw-out" : "walk-out");
                 return;
             }
             walkOutAt = Time.realtimeSinceStartup + seconds;
@@ -2047,6 +2112,7 @@ namespace ConversationMode
                 return;
             }
             if (Retaliation.IsQuestNpc(Social.Current)) { Retaliation.QuestBlocked("eject line"); return; }   // v0.99.4
+            if (Retaliation.IsBound(Social.Current)) { Retaliation.BoundBlocked("eject line"); return; }   // v0.99.36
             if (!m.WalkOutPending) Social.NoteDismissed();   // the Dismiss path already counted it
             TownTalk.Record(Social.Current, "ThrownOut");   // v0.53.0 town talk groundwork
             m.ScheduleWalkOut(0.2f, true);

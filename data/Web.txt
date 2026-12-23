@@ -75,6 +75,16 @@ All = !Place:Outside, !Place:Dungeon, !Place:Palace
 [Group:HeldOutside]
 Any = Place:Outside
 
+# v0.99.36 PRISONER OVERHAUL (user go 12-23 08:57 local, research/prisoner-overhaul-ideas.md incl. the user corrections).
+# A Role Prisoner is taken out of the building's guild (code: Social.ApplyRole keeps it as the captors, head PlayerCaptor), is tied
+# up (code blocks every retaliation, flight, walk-out and throw-out; [First:PrisonerSwap] says what it does instead) and has no gold.
+# Quest NPC protection still wins over everything. Children never (ApplyRole gives them no Role). ALL NUMBERS PROVISIONAL.
+[Group:Prisoner]
+All = NpcRole:Prisoner, !Is:Children
+# no CM money layers (paid touch invites, peek prices, bribes) on a prisoner that has no real service; service NPCs keep theirs
+[Group:PrisonerNoPay]
+All = Is:Prisoner, !HasService
+
 # Lewd houses and Dibella's faithful: a look is praise, not an insult.
 [Group:LooksWelcome]
 Any = Is:Lewd, NpcDeity:Dibella
@@ -471,6 +481,22 @@ Choice:Secret & NpcUnderworld >= 1 = x2
 # Any other word is used as a literal variant key, e.g.  NpcFears:Lies & Peek = Prude  tries [<Kind>:Prude].
 # Khajiit and Argonians try their Race lines before the plain archetype lines (their grammar: "this one").
 [List:LineVariants]
+# v0.99.34 (user 12-23 08:38 local): the pleasure and intercourse acts "always have a high priority, as they are contextually
+# relevant to what the NPC is currently doing", so they come first. ActivityWeb = each lewd act crossed with one of the
+# NPC's web tags, "<kind>:Activity:<Act>:<Tag>" (NPC Writer 2; tags Arch:<A>, Role:<R>, RedLantern|Dibella|Bards|Noble|Sly,
+# Race:<R>, Social:<S>, Age:<A>; shuffled, a 70% roll per section, empty for children in code). Then the plain acts, partner
+# form first, as always-steps ("!": a section with [Sum:AlwaysMinLines] lines wins outright when no ActivityWeb key came first).
+True = ActivityWeb
+Activity:PleasuringSelf & !Is:Children = Activity:PleasuringSelf!
+Activity:PleasureOral & SecondPerson:Male & !Is:Children = Activity:PleasureOral:Male!
+Activity:PleasureOral & SecondPerson:Female & !Is:Children = Activity:PleasureOral:Female!
+Activity:PleasureOral & !Is:Children = Activity:PleasureOral!
+Activity:PleasureHands & SecondPerson:Male & !Is:Children = Activity:PleasureHands:Male!
+Activity:PleasureHands & SecondPerson:Female & !Is:Children = Activity:PleasureHands:Female!
+Activity:PleasureHands & !Is:Children = Activity:PleasureHands!
+Activity:Intercourse & SecondPerson:Male & !Is:Children = Activity:Intercourse:Male!
+Activity:Intercourse & SecondPerson:Female & !Is:Children = Activity:Intercourse:Female!
+Activity:Intercourse & !Is:Children = Activity:Intercourse!
 True = Unique!
 True = Royal!
 # v0.91.0 (NPC Writer 2, cure in talk): a temple NPC's "<kind>:Member" / "<kind>:Outsider" lines (player in this temple or not).
@@ -533,16 +559,6 @@ NpcRole:Prisoner & !Is:Children = Role:Prisoner
 # (SecondPerson). BentOver and the four lewd acts never for children (also a code guard: Activity / SecondPerson words).
 Activity:Dancing = Activity:Dancing
 Activity:BentOver & !Is:Children = Activity:BentOver
-Activity:PleasuringSelf & !Is:Children = Activity:PleasuringSelf
-Activity:PleasureOral & SecondPerson:Male & !Is:Children = Activity:PleasureOral:Male
-Activity:PleasureOral & SecondPerson:Female & !Is:Children = Activity:PleasureOral:Female
-Activity:PleasureOral & !Is:Children = Activity:PleasureOral
-Activity:PleasureHands & SecondPerson:Male & !Is:Children = Activity:PleasureHands:Male
-Activity:PleasureHands & SecondPerson:Female & !Is:Children = Activity:PleasureHands:Female
-Activity:PleasureHands & !Is:Children = Activity:PleasureHands
-Activity:Intercourse & SecondPerson:Male & !Is:Children = Activity:Intercourse:Male
-Activity:Intercourse & SecondPerson:Female & !Is:Children = Activity:Intercourse:Female
-Activity:Intercourse & !Is:Children = Activity:Intercourse
 True = Flavour
 True = Social
 True = Race
@@ -612,6 +628,8 @@ DayMood <= -4 & TimeOfDay:Night = Tired
 DayMood <= -5 & TimeOfDay:Dawn = Tired
 DayMood <= -4 & TimeOfDay:Day & NpcSocial:Merchants = Hurried
 DayMood <= -4 = Grumpy
+# v0.99.36 a prisoner never has a cheerful day
+Is:Prisoner & DayMood >= 5 = None
 DayMood >= 5 = Cheerful
 Default = None
 
@@ -1125,6 +1143,21 @@ Ruthless >= 1 = 0.15
 # ---------------- Opinion changes (Choice = what happened) ----------------
 # Own numbers where listed: Ratio (bribe / price), Greed, Ranks (promotion steps), Score (persuasion).
 [Sum:OpinionChange]
+# v0.99.38 A.S.S. scenes (Ass.cs; own numbers Nsfw 1/0, BadReplies, HoursSince). Detailed outcomes come later (user): for now a
+# scene that ran to its end is a good time together, leaving early a small let-down, a bad ending a real one.
+Choice:AssDone = 3
+Choice:AssDone & NpcArch:Lover = 1
+Choice:AssDone & Bonded >= 1 = 1
+Choice:AssLeft = -1
+Choice:AssLeft & Is:Lewd = set 0
+Choice:AssBad = -5
+Choice:AssBad & NpcSocial:Nobility = -2
+Choice:AssBad & Is:Lewd = x0.5
+Choice:AssReplyGood = 1
+# asked and refused: a blunt ask costs a little, a polite one nothing; a lewd house worker shrugs
+Choice:AssRefused = -1
+Choice:AssRefused & Tone:Polite = set 0
+Choice:AssRefused & Is:Lewd = set 0
 # v0.96.0 minigame banter: a Good reply during a moment (a Bad one costs nothing here: any opinion loss ends the moment).
 Choice:BanterGood = 1
 # v0.68.11 temple donation (Vars: TierN 0..3, Donations today). TONE: polite fits a devout temple, blunt a trader's plain business.
@@ -1146,6 +1179,8 @@ Choice:HolidayGreet & Offended >= 1 = -3
 Choice:HolidayGreet & Offended >= 1 & Fit <= -3.5 = -1
 Choice:Donation & Donations >= 6 = -2
 Choice:FriendlyAnswer = 1
+# v0.99.36 a tied-up prisoner begging the player to back off
+Choice:SpacePlead = -1
 Choice:BustedStaring = -3
 Choice:BustedPatience = -3
 # v0.84.0 peek request (Peek.cs). Vars of the pay step: Ratio (paid / price), Price, Paid.
@@ -1238,6 +1273,7 @@ Choice:TouchFlinch & Squeeze >= 1 = -2
 Choice:TouchSlap = -8
 Choice:TouchBust = -10
 Choice:TouchFlee = -10
+Choice:TouchPlead = -8
 Choice:TouchFlinch & Is:Lewd = x0.5
 # v0.99.22 double down (own numbers FailsToday, InPeek, Squeeze; Tone). A big win (+8..12 before the fondness scaling);
 # a fail costs more than the reaction it answered. PROVISIONAL.
@@ -1462,6 +1498,8 @@ Witnesses >= 2 = -0.05
 GuardNear >= 1 = -0.10
 # v0.86.9 repeats: every earlier threat at this NPC today makes the next one land worse.
 ThreatsToday >= 1 = -0.10*ThreatsToday
+# v0.99.36 a tied-up prisoner is helpless
+Is:Prisoner = +0.4
 Min = 0.05
 Max = 0.8
 
@@ -1470,6 +1508,8 @@ Max = 0.8
 Courage > 0.65 = 1
 # v0.51.2 tone: a blunt threat provokes the fairly brave to stand up to it.
 Tone:Blunt & Courage > 0.55 = 1
+# v0.99.36 a tied-up prisoner never stands up to a threat
+Is:Prisoner = set 0
 
 # ---------------- Disposition (how the NPC feels about the player) ----------------
 # These run before the talk window opens, so the NPC's numbers are own numbers here: HasArch, ArchUnique (a lore NPC),
@@ -1822,7 +1862,7 @@ All = !Used:Apology, !Pathetic, ApologyTries < 3, Is:PlayerCause
 Any = Event:Bust, Event:Hit, Event:Penalty, Event:Dismiss, Event:Silent, Event:Deflect, TalkCause > 0, EarlierSaid > 0
 
 [Group:CanBribe]
-All = !Used:Bribe, BribeTries < 2, !Event:Silent
+All = !Used:Bribe, BribeTries < 2, !Event:Silent, !Is:PrisonerNoPay
 
 # v0.89.0 (user pick 2026-12-21): the real reason behind a brush-off the player has no known cause for, told when the
 # player pays ("What did I do?" alone stays vague). First match wins. Own numbers: BrushFear (a frightened witness
@@ -2236,6 +2276,8 @@ Default = None
 # BribeTaken, DemandRefused, HitLanded...), Retaliation<Outcome> (RetaliationFine, RetaliationSpell...) or ThrownOut.
 # 0 = not gossip. Acts with child NPCs are never recorded (code guard).
 [Sum:ActSeverity]
+# v0.99.38 A.S.S.: a scene that ended badly is talked about a little (a good one is nobody's business)
+Choice:AssBad = +1
 Choice:BustedStaring = +1
 Choice:PeekBusted = +1
 Choice:PeekRelook = +1
@@ -3299,6 +3341,10 @@ Choice:Touched = Creep
 Choice:Donated = Generous
 # v0.84.0: a free yes to a peek request is charm
 Choice:PeekShown = Charmer
+# v0.99.38 A.S.S.: time spent together is charm, a scene that ended badly is not
+Choice:AssScene = Charmer
+Choice:AssSceneLewd = Charmer
+Choice:AssSceneBad = Creep
 # v0.99.22 double down
 Choice:Charmed = Charmer
 Choice:FlirtFailed = Creep
@@ -4025,7 +4071,12 @@ Max = 0.95
 Choice:Faction = 6
 # v0.99.27 the sidecar Look Role's own sections ([<root>Role:Prisoner:<Place>], [<root>Role:<Role>]) beat the archetype
 # v0.99.29 the sidecar Activity's own sections ([<root>Activity:<Word>:<Partner>], [<root>Activity:<Word>]) weigh most. PROVISIONAL.
-Choice:ActivityWith = 11
+# v0.99.34 (user 12-23 08:38 local): the pleasure and intercourse acts always have a high priority (what the NPC is doing
+# right now): ActivityWith (a lewd act with its partner) and ActivityLewd far above every other pool. PROVISIONAL.
+# ActivityWeb = [<root>Activity:<Act>:<Tag>] (the lewd act with one of the NPC's web tags, NPC Writer 2).
+Choice:ActivityWeb = 80
+Choice:ActivityWith = 60
+Choice:ActivityLewd = 40
 Choice:Activity = 10
 Choice:RolePlace = 9
 Choice:Role = 8
@@ -4139,6 +4190,13 @@ Choice:Donation = Donated
 Choice:SpaceStepBack = PersonalSpace
 Choice:SpaceWarn = PersonalSpace
 Choice:SpaceDismissed = PersonalSpace
+# v0.99.38 A.S.S. scenes (own number Nsfw 1/0 = the scene's kind): how it ended. The newest one also holds the cooldown
+# ([Sum:AssAgainSoon]) after a load.
+Choice:AssBad = AssSceneBad
+Choice:AssDone & Nsfw >= 1 = AssSceneLewd
+Choice:AssLeft & Nsfw >= 1 = AssSceneLewd
+Choice:AssDone = AssScene
+Choice:AssLeft = AssScene
 # v0.77.8: an accepted apology (Second chances) - a gentle deed that lifts a child's warning ([List:ChildWarnLiftKinds])
 Choice:ApologyAccepted = Apologised
 Default = None
@@ -4159,6 +4217,8 @@ Choice:Touched & NpcSocial:Nobility = +1
 Choice:Touched & NpcRoyal = set 3
 Choice:FlirtFailed & NpcSocial:Nobility = +1
 Choice:FlirtFailed & NpcRoyal = set 3
+# v0.99.38 A.S.S.: a scene that ended badly is remembered (severity 2 = a key memory)
+Choice:AssSceneBad = +1
 # v0.72.0: donations by tier (TierN 0 small .. 3 lavish)
 Choice:Donated & TierN >= 2 = +1
 Choice:Donated & TierN >= 3 = +1
@@ -4229,9 +4289,17 @@ Choice:TouchedWelcome = set 21
 # v0.99.22 double down
 Choice:Charmed = set 22
 Choice:FlirtFailed = set 23
+# v0.99.38 A.S.S. scenes
+Choice:AssScene = set 24
+Choice:AssSceneLewd = set 25
+Choice:AssSceneBad = set 26
 
 # +1 good memory, -1 grudge, 0 neither (never mentioned)
 [Sum:MemoryValence]
+# v0.99.38 A.S.S. scenes
+Choice:AssScene = set 1
+Choice:AssSceneLewd = set 1
+Choice:AssSceneBad = set -1
 Choice:Charmed = set 1
 Choice:FlirtFailed = set -1
 Choice:SawViolence = set -1
@@ -4263,6 +4331,9 @@ Choice:SawKindness = set 15 + 5*Severity
 Choice:SawPeekPaid = set 10
 Choice:PeekShown = set 12
 Choice:PeekPaid = set 12
+# v0.99.38 A.S.S.: time together is kept fondly (a bad ending weighs by its severity, first row)
+Choice:AssScene = set 20
+Choice:AssSceneLewd = set 30
 # v0.99.22 double down: a charmed NPC keeps it fondly, a failed one as a grudge
 Choice:Charmed = set 30
 Choice:FlirtFailed = set 20 + 10*Severity
@@ -4489,6 +4560,9 @@ True = Touched
 True = TouchedWelcome
 # v0.99.22 double down: a failed one (a won one stays between the two of them)
 True = FlirtFailed
+# v0.99.38 A.S.S.: an NSFW scene, or one that ended badly, with others in the room (an SFW scene is nobody's business)
+True = AssSceneLewd
+True = AssSceneBad
 
 # outdoor witnesses stored per event (hashed ids)
 [Sum:WitnessMax]
@@ -4502,6 +4576,8 @@ Base = 3
 Base = 0.6
 Night = x0.6
 Severity >= 3 = x1.25
+Choice:AssSceneLewd = x0.8
+Choice:AssSceneBad = x0.6
 Choice:CaughtPeeking = x0.5
 Choice:BribePaid = x0.5
 Choice:PeekAsked = x0.5
@@ -4516,6 +4592,8 @@ Max = 0.95
 Base = 0.2
 Night = x0.6
 Severity >= 3 = x1.5
+Choice:AssSceneLewd = x0.2
+Choice:AssSceneBad = x0.2
 Choice:CaughtPeeking = x0.3
 Choice:BribePaid = x0.3
 Choice:PeekAsked = x0.2
@@ -4563,6 +4641,16 @@ NpcDeity:Dibella & Choice:PeekShown = set 0
 Is:Lewd & Choice:PeekAsked = set 0
 Is:Lewd & Choice:PeekShown = set 0
 Is:Lewd & Choice:PeekPaid = set 1
+# v0.99.38 A.S.S.: most folk think less of an NSFW scene in front of them; those of the trade, lovers and Dibella's own shrug
+Choice:AssSceneLewd = set -2
+Choice:AssSceneBad = set -2
+Is:Lewd & Choice:AssSceneLewd = set 0
+NpcArch:Lover & Choice:AssSceneLewd = set 0
+NpcDeity:Dibella & Choice:AssSceneLewd = set 0
+NpcArch:Jester & Choice:AssSceneLewd = x0.5
+NpcArch:Innocent & Choice:AssSceneLewd = x2
+NpcArch:Caregiver & Choice:AssSceneLewd = x1.5
+NpcArch:Ruler & Choice:AssSceneLewd = x1.5
 Valence < 0 & VictimTie >= 1 = x1.5
 Valence < 0 & VictimNoble >= 1 = x1.3
 NpcArch:Hero & Valence < 0 = x1.4
@@ -4614,6 +4702,8 @@ Is:Sly & Choice:BribePaid = Shrug
 Choice:PeekAsked & Delta >= 0 = Shrug
 Choice:PeekShown & Delta >= 0 = Shrug
 Choice:PeekPaid & Delta == 0 = Shrug
+# v0.99.38 A.S.S.: a scene that moved nothing is shrugged off
+Choice:AssSceneLewd & Delta >= 0 = Shrug
 Choice:StruckByNpc & NpcArch:Caregiver = Concerned
 Choice:StruckByNpc = Amused
 NpcArch:Jester & Valence < 0 & Delta > -4 = Amused
@@ -4824,6 +4914,8 @@ Is:Tough = x1.2
 PlayerFear >= 0.6 & VictimRelation < 3 = x0.5
 Bonded >= 1 = x0.6
 Heard >= 1 = x0.8
+# v0.99.36 a tied-up prisoner can avenge no one
+Is:Prisoner = set 0
 Max = 0.95
 
 # What it does: None / Scold / Slap / Punch / Hurt (own number Avenge 1 = the roll above came up). Muffled or faint hearers scold
@@ -5128,6 +5220,11 @@ Max = 0.95
 
 # The answer. Own numbers: Roll/Chance, PayRoll/PayWant, FreeRoll/FirstFree, DelightRoll/Delight, HardRoll/HardNo, AskedToday, Witnesses.
 [First:PeekOutcome]
+# v0.99.36 a prisoner with no service names no price
+Is:PrisonerNoPay & Roll < Chance & DelightRoll < Delight = Delighted
+Is:PrisonerNoPay & Roll < Chance = Yes
+Is:PrisonerNoPay & HardRoll < HardNo = Busted
+Is:PrisonerNoPay = SoftNo
 Roll < Chance & PayRoll < PayWant & FreeRoll < FirstFree = Free
 Roll < Chance & PayRoll < PayWant = Price
 Roll < Chance & DelightRoll < Delight = Delighted
@@ -5149,6 +5246,7 @@ MemGrudge > 0 = x0.5
 NpcEvents:CaughtPeeking >= 1 = x0.6
 AskedToday >= 2 = x0.5
 Tone:Blunt & !Is:Lewd = x0.8
+Is:PrisonerNoPay = set 0
 Min = 0
 Max = 0.95
 
@@ -5941,6 +6039,9 @@ HolidayKeen:Devoted & HolidayWhen:Day & !Is:SolemnToday = +6
 HolidayKeen:Celebrates & HolidayWhen:Day & !Is:SolemnToday = +4
 True = -10*min(Fear, 2)
 Refused = -20
+# v0.99.36 a prisoner starts afraid; one of its captors far more
+Is:Prisoner = -12
+Is:Prisoner & PlayerCaptor = -30
 Min = -100
 Max = 100
 
@@ -6489,6 +6590,8 @@ Any = Choice:Vakka, Choice:Xeech, Choice:Sisei, Choice:ChukkaSei, Choice:RootTal
 # Devoted | Celebrates | Mentions | Ignores | Scorns. First matching row wins. Children never scorn (code).
 # It picks the line pool ([Holiday:<N>:<Keen>:<Day|Eve|After>]), the aside/idle chance and the explain answer.
 [First:HolidayKeen]
+# v0.99.36 a prisoner has nothing to celebrate (no festive greeting or aside)
+Is:Prisoner = Ignores
 # creatures and spirits have no calendar, except a daedra on its prince's day
 Is:Ageless & Daedra < 1 = Ignores
 # --- Daedra days: covens and cults keep their prince's day, the faithful scorn it, everyone else ignores it
@@ -7078,7 +7181,7 @@ Witnesses >= 1 & !Is:Lewd = x0.6
 Witnesses >= 2 & !Is:Lewd = x0.3
 # turned down today: free invites cool off; paid ones keep asking
 DeclinesToday >= 1 & Price < 1 & Offering < 1 = x0.4
-LowerArt < 1 = x0.6
+# v0.99.34 (user 12-23 08:36 local): NPCs without a Lower portrait invite as often (touch works on the Upper too).
 Min = 0
 Max = 0.6
 
@@ -7098,6 +7201,8 @@ Min = 20
 # Free (no price) | Price (Red Lantern workers, prostitutes, Courtesans: a plain price) | Offering (Dibellan sex workers:
 # an offering to the House of Dibella, user 06:08). PROVISIONAL reading: every Dibella temple member counts as a sex worker.
 [First:TouchInviteKind]
+# v0.99.36 a prisoner has no gold business (unless it really offers a service)
+Is:PrisonerNoPay = Free
 Is:Lewd = Price
 NpcDeity:Dibella & NpcGuild:Temple = Offering
 Default = Free
@@ -7203,7 +7308,7 @@ Base = 10
 # A stare bust in Second chances: offer gold to touch instead of apologizing (user 06:08). Prostitutes take their price,
 # Dibella's an offering; anyone else rolls (an insult to most). Own numbers as above + Price, Severity. Choice = the kind.
 [Group:CanTouchBribe]
-All = !Is:Children, !NpcRoyal
+All = !Is:Children, !NpcRoyal, !Is:PrisonerNoPay
 Any = Is:Lewd, NpcDeity:Dibella, NpcPrimary:Lover, NpcPrimary:Jester, NpcPrimary:Outlaw
 [Sum:TouchBribeChance]
 Choice:Price = set 1
@@ -7214,3 +7319,173 @@ Choice:Free & Opinion >= 30 = +0.1
 Choice:Free = 0 - 0.05*Severity
 Min = 0
 Max = 1
+
+# ================= v0.99.36 PRISONER OVERHAUL (user go 12-23 08:57 local) =================
+# What a tied-up prisoner does instead (Choice = "<system>:<outcome>"; code: Retaliation.BoundSwap). Systems: Touch (reaction),
+# DoubleDown (fail), Space (personal space), Punch (reaction), LowerPose (pose), Witness (an avenging witness's act).
+# Plead = a new touch / personal space reaction: words and a face only (lines [Interact:Touch:Plead...], [Space:Plead...]).
+[First:PrisonerSwap]
+Choice:Touch:Slap = Flinch
+Choice:Touch:Bust = Plead
+Choice:Touch:Flee = Plead
+Choice:DoubleDown:Slap = Words
+Choice:DoubleDown:Walk = Words
+Choice:DoubleDown:Escalate = Words
+Choice:DoubleDown:Bust = Words
+Choice:Space:Dismiss = Plead
+Choice:Punch:HitBack = Scared
+Choice:Punch:Guards = Scared
+Choice:Punch:ThrowOut = Scared
+Choice:Punch:Retaliate = Scared
+Choice:Punch:Flee = Scared
+Choice:Punch:Laugh = Scared
+Choice:Punch:Respect = Scared
+Choice:LowerPose:Cover = Normal
+Choice:Witness:Slap = Scold
+Choice:Witness:Punch = Scold
+
+# Kindness means more to a prisoner: a positive opinion change is multiplied by this (Choice = the opinion key).
+[Sum:PrisonerKindness]
+Base = 1.5
+PlayerCaptor = x0.7
+Min = 1
+
+# The chance a prisoner answers a place / person / thing / organisation question with an "I've been locked up" line
+# (Choice = LocalBuilding | Regional | Person | Thing | OrganizationInfo). Never Work, News or any quest question, never a quest
+# NPC (code). Lines [Ask:Prisoner:<Type>:<Mood>] > [Ask:Prisoner:<Type>] > [Ask:Prisoner:<Mood>] > [Ask:Prisoner].
+[Sum:PrisonerAnswerLimit]
+Base = 0
+Choice:LocalBuilding = 0.6
+Choice:Regional = 0.7
+Choice:Person = 0.5
+Choice:Thing = 0.6
+Choice:OrganizationInfo = 0.4
+# held in town for a short while, they still know the streets a little
+Is:HeldTown = x0.6
+Is:HeldLantern = x0.6
+Min = 0
+Max = 0.9
+
+# ======================================================================================================================
+# v0.99.38 A.S.S. (Animated Screen Sequences; Ass.cs, spec research/ass-spec.md). A scene linked to this NPC's record
+# (sidecar key ASS / ASSCen) is asked for in the talk: menu category Together, "Shall we..." > the scene's own words.
+# Hidden values: never shown on screen; log lines only behind the tester log. Children and quest NPCs never get a scene,
+# and none starts with enemies near (code guards, not rules). The opinion, event, memory and witness rows of a scene's
+# outcome sit in their own tables above (search "A.S.S.").
+# Own numbers in every table here: Nsfw 1/0 (the scene's kind), HoursSince (hours since the last scene with this NPC,
+# 100000 = never), Bad 1 = that one ended badly, Witnesses (others who can see). Choice = the scene's name, so one scene
+# can have rows of its own (Choice:Fireside = +0.2).
+# ======================================================================================================================
+
+# Chance the NPC says yes (0..1). TONE (rule 18): the general tone fit, plus rows of its own below.
+[Sum:AssChance]
+Base = 0.45
+True = NpcDisposition/200 + (PER - 50)/250
+True = Sum:ToneFit
+Bonded >= 1 = +0.15
+MemGood > 0 = +0.05
+MemGrudge > 0 = -0.3
+TrustBand:Trusting = +0.08
+TrustBand:Wary = -0.1
+# done before / went wrong before
+NpcEvents:AssScene >= 1 = +0.1
+NpcEvents:AssSceneLewd >= 1 = +0.1
+NpcEvents:AssSceneBad >= 1 = -0.25
+Bad >= 1 = -0.15
+# an NSFW scene is a bigger ask, except where it is the trade or the creed
+Nsfw >= 1 = -0.3
+Nsfw >= 1 & Is:Lewd = +0.6
+Nsfw >= 1 & NpcDeity:Dibella = +0.2
+Nsfw >= 1 & NpcArch:Lover = +0.15
+Nsfw >= 1 & NpcArch:Explorer = +0.05
+Nsfw >= 1 & NpcArch:Innocent = -0.15
+Nsfw >= 1 & NpcArch:Ruler = -0.1
+Nsfw >= 1 & NpcArch:Sage = -0.08
+Nsfw >= 1 & NpcSocial:Nobility = -0.1
+Nsfw >= 1 & NpcRoyal = -0.25
+Nsfw >= 1 & NpcGuild:Temple & !NpcDeity:Dibella = -0.1
+# bystanders (not where it is the trade)
+Nsfw >= 1 & !Is:Lewd = -0.08*min(Witnesses, 4)
+# what the player is known for
+Tag:Charmer >= 15 = +0.05
+Tag:Creep >= 15 = -0.15
+Tag:Menace >= 15 = -0.1
+DayMood <= -4 = -0.08
+DayMood >= 4 = +0.05
+# tone fit (TONE RULE)
+Tone:Polite & NpcSocial:Nobility = +0.05
+Tone:Polite & NpcArch:Ruler = +0.04
+Tone:Polite & NpcArch:Innocent = +0.04
+Tone:Polite & NpcArch:Caregiver = +0.03
+Tone:Polite & NpcArch:Outlaw = -0.03
+Tone:Blunt & NpcSocial:Nobility = -0.12
+Tone:Blunt & NpcArch:Innocent = -0.1
+Tone:Blunt & NpcArch:Caregiver = -0.05
+Tone:Blunt & NpcArch:Outlaw = +0.05
+Tone:Blunt & Is:Lewd = +0.04
+Min = 0
+Max = 0.97
+
+# Hours before the NPC is up for another scene (the answer in between: "Later", no opinion cost).
+[Sum:AssAgainSoon]
+Base = 12
+Is:Lewd = set 1
+NpcArch:Lover = x0.5
+Bonded >= 1 = x0.5
+Bad >= 1 = set 48
+Bad >= 1 & Is:Lewd = set 12
+Min = 0
+
+# The answer. Own numbers as above plus Soon ([Sum:AssAgainSoon]), Chance ([Sum:AssChance]) and Roll (0..1).
+[First:AssAnswer]
+HoursSince < Soon = Later
+Roll < Chance = Yes
+Default = No
+
+# Timed replies to a line the NPC says during a stage that has no choices of its own (right panel; settings Immersive >
+# QuickReplies and MinigameBanter). Choice = the stage's interaction tag, or Any when the tag has no rows here.
+# Every matching row adds its reply once. Rows worded by [Row:ASS:Reply:<Reply>:<Tone>].
+[List:AssReplies]
+Choice:Any = Compliment
+Choice:Any = TeaseBack
+Choice:Any = Joke
+
+# How well a reply lands. Choice = "<Reply>:<tag or Any>"; own number BadReplies (bad ones so far this scene).
+# 1 or more = Good (opinion [Sum:OpinionChange] AssReplyGood), -0.5 or less = Bad ([First:AssBadReply]), between = nothing.
+[Sum:AssReplyFit]
+Base = 0.5
+Choice:Compliment* = +0.4
+Choice:TeaseBack* = +0.2
+NpcArch:Lover & Choice:Compliment* = +0.2
+NpcArch:Caregiver & Choice:Compliment* = +0.1
+NpcArch:Outlaw & Choice:Compliment* = -0.2
+NpcArch:Jester & Choice:Joke* = +0.5
+NpcArch:Jester & Choice:TeaseBack* = +0.3
+NpcArch:Outlaw & Choice:TeaseBack* = +0.3
+NpcArch:Explorer & Choice:Joke* = +0.3
+NpcArch:Ruler & Choice:TeaseBack* = -0.6
+NpcArch:Ruler & Choice:Joke* = -0.5
+NpcArch:Sage & Choice:Joke* = -0.3
+NpcArch:Innocent & Choice:TeaseBack* = -0.4
+NpcSocial:Nobility & Choice:Joke* = -0.3
+Is:Lewd & Choice:TeaseBack* = +0.2
+# tone changes the outcome (rule 18)
+Tone:Polite & Choice:Compliment* = +0.2
+Tone:Polite & Choice:TeaseBack* = -0.2
+Tone:Blunt & Choice:TeaseBack* = +0.2
+Tone:Blunt & Choice:Joke* = +0.1
+Tone:Blunt & Choice:Compliment* = -0.1
+Tone:Blunt & NpcSocial:Nobility = -0.3
+Tone:Blunt & NpcArch:Innocent = -0.2
+BadReplies >= 1 = -0.1
+
+# A bad reply: End = the scene ends with the bad outcome, Words = the NPC says so and it goes on.
+[First:AssBadReply]
+BadReplies >= 2 = End
+Tone:Blunt & NpcSocial:Nobility = End
+Tone:Blunt & NpcArch:Ruler = End
+Default = Words
+
+# Seconds the replies stay after the NPC's line has been read (scaled by Immersive > QuickReplyTime).
+[Sum:AssReplyWindow]
+Base = 5

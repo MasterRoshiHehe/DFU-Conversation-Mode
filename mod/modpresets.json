@@ -63,7 +63,6 @@
                 "SlidePortrait": "0",
                 "PortraitEdgeScan": "True",
                 "SolidEdgeFit": "2",
-                "ServiceIcons": "True",
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
                 "FlickDistance": "0.12",
@@ -155,7 +154,8 @@
                 "PersonalSpace": "True",
                 "Touch": "True",
                 "DoubleDown": true,
-                "TouchInvites": true
+                "TouchInvites": true,
+                "ASS": true
             },
             "Hotkeys": {
                 "Enabled": "True",
@@ -235,7 +235,6 @@
                 "SlidePortrait": "0",
                 "PortraitEdgeScan": "True",
                 "SolidEdgeFit": "2",
-                "ServiceIcons": "True",
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
                 "FlickDistance": "0.12",
@@ -327,7 +326,8 @@
                 "PersonalSpace": "True",
                 "Touch": "True",
                 "DoubleDown": true,
-                "TouchInvites": true
+                "TouchInvites": true,
+                "ASS": true
             },
             "Hotkeys": {
                 "Enabled": "True",
@@ -407,7 +407,6 @@
                 "SlidePortrait": "0",
                 "PortraitEdgeScan": "True",
                 "SolidEdgeFit": "2",
-                "ServiceIcons": "True",
                 "LookZoomMax": "4",
                 "FlickSpeed": "2",
                 "FlickDistance": "0.12",
@@ -499,7 +498,8 @@
                 "PersonalSpace": "True",
                 "Touch": "True",
                 "DoubleDown": true,
-                "TouchInvites": true
+                "TouchInvites": true,
+                "ASS": true
             },
             "Hotkeys": {
                 "Enabled": "True",

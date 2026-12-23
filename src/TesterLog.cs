@@ -39,7 +39,7 @@ namespace ConversationMode
                 sb.Append("\n" + LogTag + "[Test] Settings: mode " + mode + ", zoom " + zoomEnabled + " " + zoomFactor + ", focus " + focusEnabled + ", skew " + SkewEnabled
                     + ", typed speech " + TypedLabel.TypingOn + " x" + TypedLabel.Speed + ", lip sync " + MouthOverlay.Enabled
                     + ", lewd lines " + EyesUpHere.LewdLines + ", retaliation " + Retaliation.Enabled + ", in-world portrait " + InWorldPortrait.Ready
-                    + ", portraits shown " + LitPanel.ShowPortraits + ", service icons " + ServiceIconsEnabled + ", shared disposition " + NpcDisposition.SharedEnabled);
+                    + ", portraits shown " + LitPanel.ShowPortraits + ", shared disposition " + NpcDisposition.SharedEnabled);
                 sb.Append("\n" + LogTag + "[Test] Data: " + (focusRecords != null ? focusRecords.Count : 0) + " portrait spot record(s), " + MouthOverlay.Count + " lip-sync portrait(s).");
                 Debug.Log(sb.ToString());
             }

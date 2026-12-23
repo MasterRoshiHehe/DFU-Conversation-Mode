@@ -94,6 +94,7 @@ namespace ConversationMode
             v["Forced"] = forced ? 1f : 0f;
             v["Paid"] = paid ? 1f : 0f;
             string p = Norm(Web.First("LowerPeekPose", c, null, -1, moment, v)) ?? (forced ? "Normal" : delighted ? "Show" : "Normal");
+            p = Retaliation.BoundSwap(c, "LowerPose", p);   // v0.99.36 Role Prisoner: hands bound, no Cover
             if (p == "Skip") return;
             float hold = Hold(c, moment, v);
             Decisions++;
@@ -106,7 +107,7 @@ namespace ConversationMode
             try
             {
                 var v = Vars(c, extra);
-                string p = Norm(Web.First("LowerPose", c, null, -1, moment, v));
+                string p = Retaliation.BoundSwap(c, "LowerPose", Norm(Web.First("LowerPose", c, null, -1, moment, v)));   // v0.99.36 Role Prisoner: hands bound, no Cover
                 Decisions++;
                 if (p == null || p == "Skip") { if (moment == "Rest") Set(c, "Normal", 0f, moment, why); return; }
                 float hold = Hold(c, moment, v);

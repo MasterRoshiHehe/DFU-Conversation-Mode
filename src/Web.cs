@@ -267,6 +267,7 @@ namespace ConversationMode
         {
             "npcarch", "npcprimary", "npcsocial", "npcguild", "npcfaction", "npcdeity", "npcrace", "npcgender", "npcfears",
             "npcroyal", "npctype", "children", "npcownfaction", "npctag", "npcrole",
+            "hasservice", "playercaptor",   // v0.99.36 prisoner overhaul
         };
         static readonly HashSet<string> KnownHeads = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
@@ -277,6 +278,7 @@ namespace ConversationMode
             "townsize",   // v0.53.0
             "npctag",     // v0.54.0
             "npcrole",    // v0.99.14 NpcRole:<word> (sidecar Look Role)
+            "hasservice", "playercaptor",   // v0.99.36 HasService (a real service in this talk), PlayerCaptor (player in the prisoner's captors' guild)
             "age",        // v0.65.0
             "trustband", "tagband",   // v0.71.0 / v0.72.0
             "daymood", "timeofday",   // v0.79.0
@@ -464,6 +466,13 @@ namespace ConversationMode
                 case "townsize": return Same(TownTalk.Size(c), arg);   // v0.53.0 town talk groundwork
                 case "npctag": return c != null && c.HasTag(arg);   // v0.54.0 our NPCFR JSON "NpcTags"
                 case "npcrole": return c != null && c.Role != null && Same(c.Role, arg);   // v0.99.14 sidecar Look Role (the bard fix)
+                // v0.99.36 PRISONER OVERHAUL: HasService = this talk offers a real service (shop, training, cure... not only a quest);
+                // PlayerCaptor = the player belongs to a guild of the place holding this prisoner (its captors).
+                case "hasservice": return c != null && ReferenceEquals(c, Social.Current) && ConversationModeMain.CurrentServices.Exists(sv => sv != null && !sv.Quest);
+                case "playercaptor":
+                    if (c == null || c.CaptorChain == null) return false;
+                    try { foreach (int id in c.CaptorChain) { var g = GameManager.Instance.GuildManager.GetGuild(id); if (g != null && g.IsMember()) return true; } } catch { }
+                    return false;
                 case "trustband": return c != null && Same(NpcTrust.Band(c, x.Tone), arg);   // v0.71.0 system 3
                 case "daymood": return c != null && Same(DayMood.Word(c) ?? "None", arg);   // v0.79.0 DayMood:<Grumpy|Cheerful|Hurried|Tired|None>
                 case "timeofday": return Same(DayMood.TimeOfDay(), arg);   // v0.79.0 TimeOfDay:<Dawn|Day|Evening|Night>

@@ -415,7 +415,7 @@ namespace ConversationMode
             if (giveIn) reaction = "Scared";
             else if (threatTurn != null && threatTurn.StartsWith("Betrayal:")) reaction = threatTurn.Substring(9);
             // v0.99.4: a quest NPC is angry or scared, never flees, throws out, calls guards, hits back or retaliates
-            if (QuestSafeReaction(c, reaction) != reaction) { Retaliation.QuestBlocked("punch reaction " + reaction); reaction = QuestSafeReaction(c, reaction); }
+            if (QuestSafeReaction(c, reaction) != reaction) { if (Retaliation.IsQuestNpc(c)) Retaliation.QuestBlocked("punch reaction " + reaction); reaction = QuestSafeReaction(c, reaction); }
             c.PunchReaction = reaction;
             v["EjectNow"] = reaction == "ThrowOut" || reaction == "Guards" || reaction == "Retaliate" ? 1f : 0f;   // v0.69.0: read by Events.Record
             if (hit) Retaliation.PlayPunch(strength == "Hard" ? SoundClips.Hit3 : SoundClips.Hit1);   // v0.95.7 (user): own punch sound
@@ -477,6 +477,8 @@ namespace ConversationMode
         // v0.99.4: quest NPCs keep words and faces only
         static string QuestSafeReaction(SocialContext c, string reaction)
         {
+            string bound = Retaliation.BoundSwap(c, "Punch", reaction);   // v0.99.36 Role Prisoner: tied up (no hit back, flight, guards, laugh)
+            if (bound != reaction) return bound;
             if (reaction != "Flee" && reaction != "Guards" && reaction != "ThrowOut" && reaction != "HitBack" && reaction != "Retaliate") return reaction;
             return Retaliation.IsQuestNpc(c) ? (reaction == "Flee" ? "Scared" : "Angry") : reaction;
         }
@@ -484,7 +486,7 @@ namespace ConversationMode
         void PunchReact(SocialContext c, string reaction, string line, bool speak, Retaliation.Read r, string mood)
         {
             if (!speak) line = null;   // talk already closed: consequences only (the player left before the reaction)
-            if (QuestSafeReaction(c, reaction) != reaction) { Retaliation.QuestBlocked("reaction " + reaction); reaction = QuestSafeReaction(c, reaction); line = null; }   // v0.99.4 (fists deal / peek paths)
+            if (QuestSafeReaction(c, reaction) != reaction) { if (Retaliation.IsQuestNpc(c)) Retaliation.QuestBlocked("reaction " + reaction); reaction = QuestSafeReaction(c, reaction); line = null; }   // v0.99.4 (fists deal / peek paths)
             if (r == null) try { r = Retaliation.Assess(c); } catch { }
             switch (reaction)
             {

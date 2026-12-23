@@ -449,6 +449,7 @@ namespace ConversationMode
         {
             SocialContext c = e.C;
             if (!Retaliation.Enabled || Retaliation.IsQuestNpc(c)) return null;   // v0.99.4: any quest NPC (was the questor only)
+            if (Retaliation.IsBound(c)) { Retaliation.BoundBlocked("escalation"); return null; }   // v0.99.36 Role Prisoner: tied up
             Retaliation.Read r = Retaliation.Assess(c);
             string acted = null;
             float roll = UnityEngine.Random.value;
@@ -1456,7 +1457,7 @@ namespace ConversationMode
             if (c == null || c.Npc == null) return "Grudge";
             var v = DemandVars(d);
             string outcome = Web.FirstWord("DemandRefuse", c, "Grudge", e, CurTone(), choice, v) ?? "Grudge";
-            bool questNpc = Retaliation.IsQuestNpc(c);   // v0.99.4: a quest NPC only holds a grudge
+            bool questNpc = Retaliation.IsQuestNpc(c) || Retaliation.IsBound(c);   // v0.99.4: a quest NPC only holds a grudge (v0.99.36: a tied-up prisoner too)
             if (questNpc && outcome != "Grudge") { Retaliation.QuestBlocked("refused demand " + outcome); outcome = "Grudge"; }
             NpcDisposition.Change(c, choice == "Ignored" ? "DemandIgnored" : "DemandRefused", 2, (d.Fine ? "fine " : "demand ") + choice.ToLowerInvariant(), v);
             if (d.Fine && !questNpc)
@@ -1939,7 +1940,7 @@ namespace ConversationMode
             // v0.86.9 (balance report): a failed threat within earshot of a guard calls the guards. Web [First:ThreatFailGuards]
             // (Choice = Fail | Brave). The shout reuses NPC Writer 2's Fists:Deal:Escalate:Guards lines.
             bool callGuards = false;
-            if (!Web.IsChild(e.C) && !Retaliation.IsQuestNpc(e.C)) { try { callGuards = Web.FirstWord("ThreatFailGuards", e.C, "None", e, tone, kind) == "Guards"; } catch { } }
+            if (!Web.IsChild(e.C) && !Retaliation.IsQuestNpc(e.C) && !Retaliation.IsBound(e.C)) { try { callGuards = Web.FirstWord("ThreatFailGuards", e.C, "None", e, tone, kind) == "Guards"; } catch { } }
             if (callGuards)
             {
                 string mood = ContextualResponses.MoodWord();

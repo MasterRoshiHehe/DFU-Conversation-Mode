@@ -184,6 +184,7 @@ namespace ConversationMode
                 lastPoseRot = cam.transform.rotation;
                 lastPoseValid = true;
             }
+            posed = AssPushView(cam, posed);   // v0.99.38 A.S.S.: the scene stage's view (AssView.cs), render-only like the recoil
             float r = RecoilAmount();
             if (r <= 0.0001f || cam == null || GameManager.Instance == null || cam != GameManager.Instance.MainCamera)
                 return posed;
@@ -371,6 +372,7 @@ namespace ConversationMode
             npcTagRecords.Clear();   // v0.60.9 (audit): a reload duplicated them
             roleRecords.Clear();     // v0.99.14
             actRecords.Clear();      // v0.99.29
+            assRecords.Clear();      // v0.99.38 A.S.S. scene links
             maskRecords.Clear();     // v0.99.17
             borrowedLower.Clear();   // v0.99.14
             MouthOverlay.Clear();
@@ -435,7 +437,9 @@ namespace ConversationMode
             List<FocusRecord> intoFocus = cen ? focusRecordsCen : focusRecords, intoTags = cen ? tagOnlyRecordsCen : tagOnlyRecords;
             if (string.IsNullOrEmpty(text) || (text.IndexOf("PortraitFocus", StringComparison.Ordinal) < 0 && text.IndexOf("PortraitTags", StringComparison.Ordinal) < 0
                 && text.IndexOf("NpcTags", StringComparison.Ordinal) < 0 && text.IndexOf("\"Look", StringComparison.Ordinal) < 0
-                && text.IndexOf("\"BodyMask", StringComparison.Ordinal) < 0))
+                && text.IndexOf("\"BodyMask", StringComparison.Ordinal) < 0
+                && text.IndexOf("\"Activity", StringComparison.Ordinal) < 0 && text.IndexOf("\"SecondPerson", StringComparison.Ordinal) < 0
+                && text.IndexOf("\"ASS", StringComparison.Ordinal) < 0))   // v0.99.37: a file with only Activity keys was skipped (found by the A.S.S. builder)
                 return;
             if (text[0] == '﻿')
                 text = text.Substring(1);
@@ -463,6 +467,7 @@ namespace ConversationMode
                 }
                 if (!cen)
                 {
+                    AssReadRecord(d);   // v0.99.38 A.S.S.: scene names linked to this record (ASS / ASSCen)
                     string role = LookRole(d, "Look"), roleCen = LookRole(d, "LookCen");   // v0.99.14
                     if (role != null || roleCen != null)
                         roleRecords.Add(new RoleRecord

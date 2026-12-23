@@ -435,13 +435,6 @@
                 },
                 {
                     "$version": "v1",
-                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
-                    "Value": true,
-                    "Name": "ServiceIcons",
-                    "Description": "Services (trade, repair, training, rooms...)\rshow as a row of icon buttons on stone squares.\rOff: text rows."
-                },
-                {
-                    "$version": "v1",
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey",
                     "Min": 1.0,
                     "Max": 8.0,
@@ -1122,7 +1115,13 @@
                     "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
                     "Value": true,
                     "Name": "PersonalSpace",
-                    "Description": "Zooming in on a portrait is leaning in: from\r1.5x the NPC may notice how close you are and\rreact (a remark, stepping back, a warning,\rending the talk if you keep at it)."
+                    "Description": "Zooming in on a portrait is leaning in: from\r1.5x the NPC may notice how close you are and\rreact (a remark, stepping back, a warning,\rending the talk if you keep at it)."},
+                {
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey",
+                    "Value": true,
+                    "Name": "ASS",
+                    "Description": "Animated Screen Sequences: NPCs that have a\rscene made for them in the Weeberfall editor get\ra talk option that plays it (frames, sounds,\rlines and choices) in place of the portrait.\rAdults only, never quest NPCs. With Censored\rmode on only SFW scenes are offered."
                 }
             ]
         },

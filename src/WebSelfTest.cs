@@ -486,6 +486,7 @@ namespace ConversationMode
                 Check("Touch", () => ConversationModeMain.TouchTestRun());   // v0.99.5 touch Phase 1
                 Check("DoubleDown", () => ConversationModeMain.DoubleDownTestRun());   // v0.99.22 double down
                 Check("TouchInvite", () => ConversationModeMain.TouchInviteTestRun());   // v0.99.27 touch invites
+                Check("Ass", () => ConversationModeMain.AssTestRun());   // v0.99.38 A.S.S. scenes
                 Check("CureTalk", () => CureTalk.TestRun());   
                 Check("LookOddsTags", () => LookOddsTags(c));   // v0.91.1 look-check odds by web tags   // v0.91.0 cure disease in the talk
                 Check("Training", () => Training.TestRun());   // v0.85.0 training in the sentence path   // v0.84.4 every Web.txt condition is readable

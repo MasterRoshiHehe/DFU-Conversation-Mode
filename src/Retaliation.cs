@@ -268,6 +268,23 @@ namespace ConversationMode
         // talks, reacts with words and faces and keeps an opinion, but never walks out, throws the player out, calls guards,
         // flees, hits back or retaliates, refuses the talk because of this mod, or costs faction/legal reputation.
         // Every consequence path checks it (audit research/quest-npc-protection-audit.md). Cached per NPC per frame.
+        // v0.99.36 PRISONER OVERHAUL B (user go 12-23 08:57 local): a Role Prisoner is tied up: no hit, spell, fine, fee,
+        // guards, flight, walk-out or throw-out. What it does instead is Web [First:PrisonerSwap] (Choice = "<system>:<outcome>").
+        // Never a child (ApplyRole gives children no Role). Quest NPC protection still runs as well.
+        public static bool IsBound(SocialContext c)
+        {
+            return c != null && c.Role != null && string.Equals(c.Role, "Prisoner", StringComparison.OrdinalIgnoreCase) && !Web.IsChild(c);
+        }
+        public static string BoundSwap(SocialContext c, string system, string outcome)
+        {
+            if (outcome == null || !IsBound(c)) return outcome;
+            string r = outcome;
+            try { r = Web.FirstWord("PrisonerSwap", c, outcome, null, -1, system + ":" + outcome) ?? outcome; } catch { }
+            if (r != outcome) Debug.Log("[ConversationMode] Prisoner (tied up): " + system + " " + outcome + " -> " + r + ".");
+            return r;
+        }
+        public static void BoundBlocked(string what) { Debug.Log("[ConversationMode] Prisoner (tied up): no " + what + "."); }
+
         public static int QuestNpcTestForce = -1;   // self-check / Auto Test hook: 1 = treat every NPC as a quest NPC, 0 = none, -1 = real check
         public static bool IsQuestNpc(SocialContext c)
         {
@@ -625,6 +642,7 @@ namespace ConversationMode
         public static string Do(SocialContext c, Read r, string action)
         {
             if (IsQuestNpc(c)) { QuestBlocked("retaliation " + action); return null; }   // v0.99.4
+            if (IsBound(c)) { BoundBlocked("retaliation " + action); return null; }   // v0.99.36
             string done = DoAct(c, r, action);
             if (done != null) TownTalk.Record(c, "Retaliation" + done);   // v0.53.0: e.g. RetaliationFine, RetaliationSpell
             return done;

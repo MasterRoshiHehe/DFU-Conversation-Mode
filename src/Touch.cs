@@ -322,6 +322,8 @@ namespace ConversationMode
         // Quest NPCs keep words and faces only (user standing rule): no slap, bust or flight
         internal static string QuestSafeTouch(SocialContext c, string reaction)
         {
+            string bound = Retaliation.BoundSwap(c, "Touch", reaction);   // v0.99.36 Role Prisoner: tied up (Slap -> Flinch, Bust / Flee -> Plead)
+            if (bound != reaction) return bound;
             if (reaction != "Slap" && reaction != "Bust" && reaction != "Flee") return reaction;
             return Retaliation.IsQuestNpc(c) ? "Flinch" : reaction;
         }
@@ -330,7 +332,7 @@ namespace ConversationMode
         {
             a.V["Roll"] = SocialActs.Roll(c, "touchroll");
             string reaction = Web.FirstWord("TouchReaction", c, "Flinch", null, -1, a.Consent, a.V) ?? "Flinch";
-            if (QuestSafeTouch(c, reaction) != reaction) { Retaliation.QuestBlocked("touch reaction " + reaction); reaction = QuestSafeTouch(c, reaction); }
+            if (QuestSafeTouch(c, reaction) != reaction) { if (Retaliation.IsQuestNpc(c)) Retaliation.QuestBlocked("touch reaction " + reaction); reaction = QuestSafeTouch(c, reaction); }
             if (held && reaction == a.Reaction) return;   // held on, same feeling: nothing new to say
             a.Reaction = reaction;
             c.TouchReaction = reaction;
@@ -359,7 +361,7 @@ namespace ConversationMode
         void TouchReact(SocialContext c, TouchAct a, string reaction, string line, bool speak)
         {
             if (!speak) line = null;   // talk already closed: consequences only
-            if (QuestSafeTouch(c, reaction) != reaction) { Retaliation.QuestBlocked("touch reaction " + reaction); reaction = QuestSafeTouch(c, reaction); }
+            if (QuestSafeTouch(c, reaction) != reaction) { if (Retaliation.IsQuestNpc(c)) Retaliation.QuestBlocked("touch reaction " + reaction); reaction = QuestSafeTouch(c, reaction); }
             switch (reaction)
             {
                 case "Slap":

@@ -406,7 +406,11 @@ namespace ConversationMode
         // numbers, e.g. Ratio and Greed for a bribe). v0.48.0: Web.txt only (the old amounts were removed after a clean self-test).
         public static int ChangeAmount(SocialContext c, string key, Dictionary<string, float> vars = null)
         {
-            return Mathf.RoundToInt(Web.Sum("OpinionChange", c, 0f, Web.NoBuiltIn, vars, null, ConversationModeMain.SpokenTone(), key));
+            float amount = Web.Sum("OpinionChange", c, 0f, Web.NoBuiltIn, vars, null, ConversationModeMain.SpokenTone(), key);
+            // v0.99.36 PRISONER OVERHAUL D: kindness means more to a prisoner (Web [Sum:PrisonerKindness], Choice = the key)
+            if (amount > 0f && Retaliation.IsBound(c))
+                try { amount *= Mathf.Max(0f, Web.Sum("PrisonerKindness", c, 1f, Web.NoBuiltIn, vars, null, ConversationModeMain.SpokenTone(), key)); } catch { }
+            return Mathf.RoundToInt(amount);
         }
 
         public static void Change(SocialContext c, string key, int tier, string reason, Dictionary<string, float> vars = null)

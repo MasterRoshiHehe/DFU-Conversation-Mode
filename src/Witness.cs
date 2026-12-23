@@ -646,6 +646,7 @@ namespace ConversationMode
             avengeStruck = true;   // once per talk; the greeting line still reads avengeAct
             if (act != "Slap" && act != "Punch") return;
             if (Retaliation.IsQuestNpc(ctx)) { avengeAct = "Scold"; Retaliation.QuestBlocked("witness " + act); return; }   // v0.99.4
+            if (Retaliation.IsBound(ctx)) { avengeAct = Retaliation.BoundSwap(ctx, "Witness", act); if (avengeAct == act) avengeAct = "Scold"; return; }   // v0.99.36
             try
             {
                 Retaliation.HitPlan h = Retaliation.WitnessHit(ctx, act == "Punch");

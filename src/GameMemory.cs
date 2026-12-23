@@ -51,6 +51,7 @@ namespace ConversationMode
                 EyesUpHere.lastNotice.Clear();
                 ConversationModeMain.ddFails.Clear();   // v0.99.22 double down
                 ConversationModeMain.tiNext.Clear(); ConversationModeMain.tiDeclines.Clear();   // v0.99.27 touch invites
+                Ass.Reset();   // v0.99.38 A.S.S.: when a scene with an NPC last ended
                 IdleTalk.lastLine.Clear(); Prejudice.lastLine.Clear(); RaceBarks.lastPick.Clear(); RaceBarks.ResetPicks();
                 Social.Current = null;
                 Debug.Log("[ConversationMode] Game memory cleared (" + why + ").");
@@ -79,9 +80,11 @@ namespace ConversationMode
             "CureTalk.hinted",   // v0.91.0 join hint once per NPC
             "ConversationModeMain.ddFails",   // v0.99.22 double down (moved from Shared in 0.99.27: it is cleared per save)
             "ConversationModeMain.tiNext", "ConversationModeMain.tiDeclines",   // v0.99.27 touch invites
+            "Ass.lastEnd", "Ass.lastBad",   // v0.99.38 A.S.S.
         };
         static readonly string[] Shared =
         {
+            "Ass.sceneCache", "Ass.sceneStamp", "Ass.usable",   // v0.99.38 A.S.S.: installed scene files and whether their frames are in a loaded mod
             "Training.SpokenBuiltIn", "ConversationModeMain.TrainQuoteFb", "ConversationModeMain.TrainFb",   // v0.85.0 built-in wording
             "ConversationModeMain.FistsDealFb", "ConversationModeMain.PeekThreatFb", "ConversationModeMain.PeekAgainFb", "ConversationModeMain.FistsDeniedFb",   // v0.85.10 / v0.86.0 built-in wording
             "AboutTalk.lines", "AboutTalk.styles", "AboutTalk.defaults", "AboutTalk.Distinct", "Archetypes.weights",
@@ -94,7 +97,6 @@ namespace ConversationMode
             "ConversationModeMain.CurrentServices", "ConversationModeMain.modShopTypes", "ConversationModeMain.SkipButtons",
             "ConversationModeMain.customKindsLogged", "ConversationModeMain.npcTagRecords", "ConversationModeMain.typeCache",
             "ConversationModeMain.opaqueCache", "ConversationModeMain.opaquePending", "ConversationModeMain.lowArt",
-            "ConversationModeMain.ButtonIcons", "ConversationModeMain.ServiceNameIcons", "ConversationModeMain.iconCache",
             "ConversationModeMain.joinLines", "ConversationModeMain.NoTexts", "ConversationModeMain.NoActions",
             "ConversationModeMain.ThreatMeansWords", "ConversationModeMain.SmoothWords", "ConversationModeMain.SmoothWayWords",
             "ConversationModeMain.SmoothApproach", "ConversationModeMain.WhyBuiltIn", "ConversationModeMain.SvcRows",
@@ -127,6 +129,7 @@ namespace ConversationMode
             "CreatureRace.hidden", "SubtitleStyle.picks", "SubtitleStyle.tagged",   // v0.81.2 / v0.83.0
             "ConversationModeMain.DdRowFb", "ConversationModeMain.DdNpcFb",   // v0.99.22 double down built-in wording (was unclassified)
             "ConversationModeMain.TiNpcFb", "ConversationModeMain.TiRowFb",   // v0.99.27 touch invites built-in wording
+            "TalkPatches.PrisonerAnswerFb",   // v0.99.36 prisoner answers built-in wording
             "ConversationModeMain.handTex", "ConversationModeMain.handSize", "ConversationModeMain.LewdClothBuiltIn",   // hand art cache (v0.97) + built-in list, found unclassified in 0.99.27
             "Peek.asked",   // v0.84.0
             "Peek.lastEnd",   // v0.85.1

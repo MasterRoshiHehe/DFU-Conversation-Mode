@@ -55,6 +55,7 @@ namespace ConversationMode
             public float rot;               // v0.29.0: degrees clockwise around the rect centre (lip-sync mouth)
             public bool mouth;
             public bool grid;               // v0.99.15: the mesh is the squeeze warp grid right now (else the 4-corner quad)
+            public bool flat;               // v0.99.38 A.S.S.: a scene picture, placed parallel to the screen (PlaceFlat)
         }
 
         // v0.19.6: Eyes up here keeps the Lower picture where it is in the world (pinned copies of the live
@@ -599,6 +600,34 @@ namespace ConversationMode
             s.tex = tex;
             s.alpha = alpha;
             s.rot = rotation;
+            s.order = submitCount++;
+            s.frame = Time.frameCount;
+            s.skew = false;
+        }
+
+        // v0.99.38 A.S.S. (Ass.cs): a scene picture, lit by the room like a portrait. A new name on purpose (never an overload
+        // of Submit): no Upper hold-back, no black-frame check (a scene frame may be black), never skewed onto the sprite;
+        // placed parallel to the screen at the NPC's distance, whatever the scene's camera view is (PlaceFlat).
+        public static void SubmitFlat(object key, Rect rect, Texture tex, float alpha)
+        {
+            if (!Ready || tex == null || key == null)
+                return;
+            if (submitFrame != Time.frameCount)
+            {
+                submitFrame = Time.frameCount;
+                submitCount = 0;
+            }
+            Slot s;
+            if (!slots.TryGetValue(key, out s))
+            {
+                s = new Slot();
+                s.flat = true;
+                slots[key] = s;
+            }
+            s.rect = rect;
+            s.tex = tex;
+            s.alpha = alpha;
+            s.rot = 0f;
             s.order = submitCount++;
             s.frame = Time.frameCount;
             s.skew = false;
@@ -1529,7 +1558,7 @@ namespace ConversationMode
                         if (s.mat.mainTexture != s.tex)
                             s.mat.mainTexture = s.tex;
                         if (s.pinned) { Apply(s, s.frozenNormal); s.mr.enabled = true; }
-                        else s.mr.enabled = s.skew ? PlaceSkewed(s, main) : PlaceOnScreenRect(s, main);
+                        else s.mr.enabled = s.flat ? PlaceFlat(s, main) : s.skew ? PlaceSkewed(s, main) : PlaceOnScreenRect(s, main);
                         if (s.mr.enabled)
                             a = Mathf.Max(a, s.alpha);
                     }
@@ -1943,6 +1972,38 @@ namespace ConversationMode
                 verts[i] = eye + dir * t;
             }
             Apply(s, BillboardNormal(n));
+            return true;
+        }
+
+        // v0.99.38 A.S.S.: a scene picture. Unlike a portrait it is not an upright board at the NPC: its plane is parallel to
+        // the screen (the view's own forward axis), at the NPC's distance, so it stays a plain rectangle in the room's light
+        // when the scene looks up, down or sideways (an upright plane seen from a tilted camera stretches metres past the
+        // floor or the ceiling). It projects exactly onto its screen rectangle.
+        static bool PlaceFlat(Slot s, Camera cam)
+        {
+            Rect view = ConversationModeMain.ViewRect();
+            if (view.width < 1f || view.height < 1f)
+                return false;
+            Matrix4x4 inv = (ConversationModeMain.WithoutLook(cam.projectionMatrix) * cam.worldToCameraMatrix).inverse;
+            Vector3 eye = cam.transform.position;
+            Vector3 fwd = cam.worldToCameraMatrix.inverse.MultiplyVector(Vector3.back).normalized;   // the real view axis (v0.51.1 rule)
+            Vector3 facing = Facing(cam);
+            float depth = Vector3.Dot(npcCentre - eye, -facing) - (0.02f + 0.004f * s.order);
+            if (depth <= cam.nearClipPlane * 2f)
+                depth = cam.nearClipPlane * 2f + 0.5f;   // no NPC in front (or too close): half a metre ahead
+            Rect sr = s.rect;
+            Vector2[] corners = rectCorners;
+            corners[0] = new Vector2(sr.xMin, sr.yMin); corners[1] = new Vector2(sr.xMax, sr.yMin);
+            corners[2] = new Vector2(sr.xMin, sr.yMax); corners[3] = new Vector2(sr.xMax, sr.yMax);
+            for (int i = 0; i < 4; i++)
+            {
+                Vector3 dir = RayDir(inv, view, corners[i], eye);
+                float along = Vector3.Dot(dir, fwd);
+                if (along <= 1e-4f)
+                    return false;
+                verts[i] = eye + dir * (depth / along);
+            }
+            Apply(s, BillboardNormal(facing));
             return true;
         }
 

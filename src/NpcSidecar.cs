@@ -20,7 +20,7 @@ namespace ConversationMode
         const string SidecarLogTag = "[ConversationMode] ";
         public static readonly string[] Keys = {
             "PortraitFocus", "PortraitFocusCen", "PortraitTags", "PortraitTagsCen", "MouthOverlay", "MouthOverlayCen",
-            "NpcTags", "CensoredHide", "Look", "LookCen", "CenLowerFrom", "BodyMask", "BodyMaskCen", "Outfit", "OutfitCen", "Activity", "ActivityCen", "SecondPerson", "SecondPersonCen" };
+            "NpcTags", "CensoredHide", "Look", "LookCen", "CenLowerFrom", "BodyMask", "BodyMaskCen", "Outfit", "OutfitCen", "Activity", "ActivityCen", "SecondPerson", "SecondPersonCen", "ASS", "ASSCen" };
         // Keys this reader does not need (set once by the reader's own code before the first Merge, e.g. DP / censor / game
         // link: { "BodyMask", "BodyMaskCen" }), so big values it never reads are not copied into the NPCFR text. Null = all.
         public static string[] Skip;

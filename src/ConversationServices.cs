@@ -30,7 +30,7 @@ namespace ConversationMode
     {
         public string Label;
         public Button Button;
-        public string Icon;   // icon key (ServiceIcons.cs), null = text row
+        // v0.99.39: Icon removed with the service icons (user)
         public Action Run;    // v0.34.0: used instead of Button (list picker items of other mods' NPC menus)
         public bool FromMenu; // v0.34.0: from another mod's NPC menu (a follow-up menu it opens is absorbed too)
         public bool Quest;    // v0.39.3: asks for a quest (guild "Get quest", coven quests): offered in the Ask path
@@ -270,7 +270,7 @@ namespace ConversationMode
                     FieldInfo sf = FindField(popup.GetType(), "service");
                     try { quest = sf != null && sf.FieldType == typeof(GuildServices) && (GuildServices)sf.GetValue(popup) == GuildServices.Quests; } catch { }
                 }
-                CurrentServices.Add(new ServiceEntry { Label = SentenceCase(label), Button = b, Icon = ServiceIconKey(popup, sb[0]), Quest = quest, Kind = quest ? "Quest" : KindOrGuess(ServiceKind(popup, sb[0]), label) });
+                CurrentServices.Add(new ServiceEntry { Label = SentenceCase(label), Button = b, Quest = quest, Kind = quest ? "Quest" : KindOrGuess(ServiceKind(popup, sb[0]), label) });
             }
             AddModButtons(popup);   // v0.44.2: buttons other mods add to a service popup (e.g. OrderService's "Order weapon")
             // v0.60.10 (user: "the option to leave a guild I am not a member of"): the Leave Guild mod's button is there for
@@ -1017,6 +1017,38 @@ namespace ConversationMode
 
         // Every answer that reaches the conversation list (vanilla topics, Advanced Dialogue's own topics, news)
         // passes here; a refusing NPC gets a brush-off instead. Lines GetAnswerText already picked pass through.
+        // v0.99.36 PRISONER OVERHAUL E (user go 12-23 08:57 local, with the rule "quest NPCs must be respected"): a Role
+        // Prisoner may answer a directions / place / person / thing / organisation question with a "I've been locked up" line
+        // (Web [Sum:PrisonerAnswerLimit], Choice = the question type). NEVER Work (quest offers), News (rumours carry quest
+        // hints), any Quest* question, or a quest NPC; the vanilla quest and service flow is untouched.
+        static readonly Dictionary<string, string[]> PrisonerAnswerFb = new Dictionary<string, string[]>
+        {
+            { "Ask:Prisoner", new[] { "I've been locked up here. I wouldn't know.", "How would I know? I haven't seen daylight in a while.", "Ask someone who isn't chained up." } },
+        };
+        internal static string PrisonerAnswer(SocialContext c, string answer)
+        {
+            if (string.IsNullOrEmpty(answer) || !Retaliation.IsBound(c) || Retaliation.IsQuestNpc(c)) return answer;
+            TalkManager tm = TalkManager.Instance;
+            TalkManager.ListItem li = tm != null ? tm.CurrentQuestionListItem : null;
+            if (li == null || li.type != TalkManager.ListItemType.Item) return answer;
+            TalkManager.QuestionType qt = li.questionType;
+            if (qt != TalkManager.QuestionType.LocalBuilding && qt != TalkManager.QuestionType.Regional && qt != TalkManager.QuestionType.Person
+                && qt != TalkManager.QuestionType.Thing && qt != TalkManager.QuestionType.OrganizationInfo) return answer;
+            string type = qt.ToString();
+            float chance = Web.Sum("PrisonerAnswerLimit", c, 0f, Web.NoBuiltIn, null, null, ConversationModeMain.CurTone(), type);
+            float roll = SocialActs.Roll(c, "prisonerask:" + type + ":" + li.caption);
+            if (ConversationModeMain.HiddenLog) Debug.Log(string.Format("[ConversationMode] Prisoner answer ({0}): chance {1:0.00}, roll {2:0.00}.", type, chance, roll));
+            if (roll >= chance) return answer;
+            int mood;
+            ConversationModeMain.Disposition(out mood);
+            string m = Face.LineMood(mood);
+            string[] fb = PrisonerAnswerFb["Ask:Prisoner"];
+            string line = ContextualResponses.FindKeys(c, new List<string> { "Ask:Prisoner:" + type + ":" + m, "Ask:Prisoner:" + type, "Ask:Prisoner:" + m, "Ask:Prisoner" },
+                fb[UnityEngine.Random.Range(0, fb.Length)]);
+            Debug.Log("[ConversationMode] Prisoner answer: a " + type + " question answered as a prisoner.");
+            return RefusalLines.PlayerTokens(line);
+        }
+
         public static void QAPair_Prefix(string question, ref string answer)
         {
             if (ConversationModeMain.Refused && answer != RefusalLines.LastLine)
@@ -1039,6 +1071,14 @@ namespace ConversationMode
                     answer = AskRepeat.Apply(Social.Current, answer);
             }
             catch (Exception ex) { Debug.LogWarning("[ConversationMode] Ask repeat: " + ex.Message); }
+            // v0.99.36 PRISONER OVERHAUL E: a prisoner knows little of the world outside its cell
+            try
+            {
+                if (!Social.AnswerSwallowed && Social.Current != null && !Social.Current.Silent && !ConversationModeMain.Refused
+                    && Time.frameCount - ContextualResponses.TierZeroFrame > 2)
+                    answer = PrisonerAnswer(Social.Current, answer);
+            }
+            catch (Exception ex) { Debug.LogWarning("[ConversationMode] Prisoner answer: " + ex.Message); }
             // v0.40.0 Contextual Responses: a brush-off (refusing NPC) or a vanilla tier-0 answer opens the response rows.
             try
             {
@@ -1575,7 +1615,11 @@ namespace ConversationMode
                             if (modFaction == "Guild:Bards") modFaction = null;
                             if (string.Equals(role, "Courtesan", StringComparison.OrdinalIgnoreCase)) modFaction = "Guild:RedLantern";
                             roleKey = "Role:" + role;
-                            if (string.Equals(role, "Prisoner", StringComparison.OrdinalIgnoreCase)) { string pl = ConversationModeMain.PrisonerPlace(); if (pl != null) rolePlaceKey = "Role:Prisoner:" + pl; }
+                            if (string.Equals(role, "Prisoner", StringComparison.OrdinalIgnoreCase))
+                            {
+                                string pl = ConversationModeMain.PrisonerPlace(); if (pl != null) rolePlaceKey = "Role:Prisoner:" + pl;
+                                guildKey = null; modFaction = null;   // v0.99.36 PRISONER OVERHAUL A: not one of the captors (no guild / Red Lantern lines)
+                            }
                         }
                     }
                 }
@@ -1598,6 +1642,17 @@ namespace ConversationMode
                                 actKeys.Add("Activity:" + a);
                             }
                     }
+                }
+                catch { }
+                // v0.99.34 (NPC Writer 2's lewd Activity batch): [<root>Activity:<Act>:<Tag>], the lewd act with one of the NPC's
+                // own web tags (Social's ActivityWeb step), from the current talk when it is this NPC. Weighs most of all.
+                var actWebKeys = new List<string>();
+                try
+                {
+                    SocialContext sc = Social.Current;
+                    if (actKeys.Count > 0 && sc != null && sc.Npc != null && sc.Npc.Key != null && tm.StaticNPC != null
+                        && sc.Npc.Key.StartsWith("S|" + tm.StaticNPC.Data.nameSeed + "|", StringComparison.Ordinal) && !Web.IsChild(sc))
+                        actWebKeys = EyesUpHere.ActivityWebKeysFor(sc);
                 }
                 catch { }
 
@@ -1665,8 +1720,16 @@ namespace ConversationMode
                         if (active.TryGetValue(pre + uniqueKey, out up) && up.Count > 0) { choices.Clear(); choices.Add(new KeyValuePair<List<string>, int>(up, 1)); break; }
                     }
                     // v0.99.27 (NPC Writer 2, Role Prisoner): the sidecar Role's own sections weigh most after a lore NPC's
-                    foreach (string ak2 in actWithKeys) Add(choices, pre + ak2, 11, "ActivityWith");   // v0.99.29
-                    foreach (string ak2 in actKeys) Add(choices, pre + ak2, 10, "Activity");
+                    // v0.99.34 (user 12-23 08:38 local): the pleasure and intercourse acts always weigh far above everything else
+                    // (what the NPC is doing right now); Web [Sum:RefusalWeight] ActivityWith / ActivityLewd / Activity.
+                    foreach (string ak2 in actWebKeys) Add(choices, pre + ak2, 80, "ActivityWeb");   // v0.99.34
+                    foreach (string ak2 in actWithKeys) Add(choices, pre + ak2, 60, "ActivityWith");   // v0.99.29 (only the lewd acts take a partner)
+                    foreach (string ak2 in actKeys)
+                    {
+                        string aw = ak2.Substring("Activity:".Length);
+                        bool lewdAct = aw == "PleasuringSelf" || aw == "PleasureOral" || aw == "PleasureHands" || aw == "Intercourse";
+                        Add(choices, pre + ak2, lewdAct ? 40 : 10, lewdAct ? "ActivityLewd" : "Activity");
+                    }
                     Add(choices, rolePlaceKey != null ? pre + rolePlaceKey : null, 9, "RolePlace");
                     Add(choices, roleKey != null ? pre + roleKey : null, 8, "Role");
                     for (int ak = 0; ak < archKeys.Count; ak++)

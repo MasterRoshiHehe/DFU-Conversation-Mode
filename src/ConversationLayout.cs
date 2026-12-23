@@ -498,10 +498,6 @@ namespace ConversationMode
         bool keepScroll;
         int servicesVersion = -1;
         readonly List<Button> serviceButtons = new List<Button>();
-        readonly Dictionary<Button, string> serviceIconLabels = new Dictionary<Button, string>();   // icon services -> name
-        TextLabel serviceHover;
-        const float IconSquare = 15f;   // service icon buttons (native UI units); v0.24.3 (user) 75% of 20
-        const float IconInset = 1.5f;
 
         struct Saved
         {
@@ -1017,12 +1013,11 @@ namespace ConversationMode
             foreach (Button b in serviceButtons)
                 Paint(b, false);
             FreezeWatch.Step("layout L916");
-            PaintServiceIcons();
-            FreezeWatch.Step("layout L918");
             ApplyLeftMenu();
 
             FreezeWatch.Step("layout L921");
             UpdateTalking();
+            if (AssHold) { UpdateBoxBacks(); SyncActionLine(); return; }   // v0.99.38 A.S.S.: no hotkeys, view mode or fist ticks under a scene
             try { TickHotkeys(); } catch (Exception hk) { Debug.LogWarning("[ConversationMode] Hotkeys: " + hk.Message); }   // v0.85.3
             FreezeWatch.Step("layout L923");
             TickViewMode();   // v0.57.0
@@ -1648,35 +1643,16 @@ namespace ConversationMode
                 anchoredLeft.RemoveAll(kv => kv.Key == b);
             }
             serviceButtons.Clear();
-            serviceIconLabels.Clear();
-            if (serviceHover != null)
-            {
-                mainPanel.Components.Remove(serviceHover);
-                added.Remove(serviceHover);
-                anchoredLeft.RemoveAll(kv => kv.Key == serviceHover);
-                serviceHover = null;
-            }
 
-            // v0.24.0: services with an icon form one row of stone squares just above History;
-            // services without one (e.g. added by other mods) stay text rows above that row.
-            var iconEntries = new List<ServiceEntry>();
+            // v0.99.39 (user): the service icons are gone (the art was from TES3); every service is a text row.
             var textEntries = new List<ServiceEntry>();
-            Texture2D square = ConversationModeMain.ServiceIconsEnabled ? ConversationModeMain.ServiceSquare() : null;
             foreach (ServiceEntry e in ConversationModeMain.CurrentServices)
             {
                 if (CategoriesLeft || e.FollowUp) continue;   // v0.47.0 follow-ups are their own step; v0.39.3: quests are a step of the Ask path; v0.44.0 (user): every service is a sentence path of the list
-                if (square != null && ConversationModeMain.ServiceIcon(e.Icon) != null)
-                    iconEntries.Add(e);
-                else
-                    textEntries.Add(e);
+                textEntries.Add(e);
             }
 
-            // v0.24.3 (user): the icon row sits right of History / Copy to Logbook / Goodbye, bottom-aligned with Goodbye.
             float bottom = GoodbyeY - 2 * RowH;
-            float cmdWidth = 0f;
-            foreach (Button c in new[] { btnHistory, btnLogbook, btnGoodbye })
-                if (c != null) cmdWidth = Mathf.Max(cmdWidth, c.Size.x);
-            float iconTop = GoodbyeY + RowH - IconSquare;
             float top = bottom - (textEntries.Count > 0 ? 3 + textEntries.Count * RowH : 0);
             float y = top;
             foreach (ServiceEntry e in textEntries)
@@ -1692,63 +1668,7 @@ namespace ConversationMode
                 AnchorLeft(b);
                 y += RowH;
             }
-            float x = CommandsX + cmdWidth + 2;   // v0.24.4 (user): a little more to the left
-            foreach (ServiceEntry e in iconEntries)
-            {
-                ServiceEntry entry = e;
-                Button b = new Button();
-                b.Position = new Vector2(x, iconTop);
-                b.Size = new Vector2(IconSquare, IconSquare);
-                b.BackgroundTexture = square;
-                b.BackgroundTextureLayout = BackgroundLayout.StretchToFill;
-                b.Outline.Enabled = false;
-                b.Outline.Color = ColSelected;
-                b.OnMouseClick += (s, p) =>
-                {
-                    UiClick();
-                    if (ConversationModeMain.Instance != null)
-                        ConversationModeMain.Instance.UseService(entry);
-                };
-                Panel icon = new Panel();
-                icon.Position = new Vector2(IconInset, IconInset);
-                icon.Size = new Vector2(IconSquare - 2 * IconInset, IconSquare - 2 * IconInset);
-                icon.BackgroundTexture = ConversationModeMain.ServiceIcon(entry.Icon);
-                icon.BackgroundTextureLayout = BackgroundLayout.ScaleToFit;
-                b.Components.Add(icon);
-                Add(b);
-                serviceButtons.Add(b);
-                serviceIconLabels[b] = entry.Label;
-                AnchorLeft(b);
-                x += IconSquare + 1.5f;
-            }
-            if (iconEntries.Count > 0)
-            {
-                // Name of the hovered service, right of the row.
-                serviceHover = Label("", new Vector2(x + 1, iconTop + (IconSquare - RowH) / 2 + 1), ColSelected);
-                serviceHover.Enabled = false;
-                AnchorLeft(serviceHover);
-            }
             SetTopicBottom(top - 16);
-        }
-
-        // Hover outline + name for the icon services.
-        void PaintServiceIcons()
-        {
-            string hovered = null;
-            foreach (Button b in serviceButtons)
-            {
-                string name;
-                if (!serviceIconLabels.TryGetValue(b, out name))
-                    continue;
-                bool over = b.Enabled && Over(b);
-                b.Outline.Enabled = over;
-                if (over) hovered = name;
-            }
-            if (serviceHover == null)
-                return;
-            serviceHover.Enabled = hovered != null;
-            if (hovered != null && serviceHover.Text != Txt.Clean(hovered))
-                serviceHover.Text = Txt.Clean(hovered);
         }
 
         // Topic area, rail and down arrow end at 'bottom' (the arrow sits just under the rail).
@@ -2485,7 +2405,7 @@ namespace ConversationMode
         public static float QuickTimeScale = 1f;       // setting Immersive > QuickReplyTime (accessibility)
         public static bool QuickOnLeft = false;        // display switch (see above); not a setting yet (user still deciding)
         public bool QuickRows;                         // the current response rows are a timed offer
-        public bool QuickTimed { get { return QuickPanel && CategoriesLeft && QuickRows && responseRows != null && responseRows.Count > 0; } }
+        public bool QuickTimed { get { return (QuickPanel || AssHold) && CategoriesLeft && QuickRows && responseRows != null && responseRows.Count > 0; } }   // v0.99.38: a scene's choices use the right panel whatever the QuickReplies setting
         public bool QuickShown { get { return QuickTimed && !QuickOnLeft; } }
         public float QuickWindow { get; private set; }
         public float QuickLeft { get; private set; }
@@ -2925,7 +2845,8 @@ namespace ConversationMode
                 + (TellCount(TalkManager.QuestionType.News) > 0 ? 1 : 0) + (TellCount(TalkManager.QuestionType.WhereAmI) > 0 ? 1 : 0)
                 + (TellCount(TalkManager.QuestionType.OrganizationInfo) > 0 ? 1 : 0)
                 + "|" + (ConversationModeMain.ServiceLeadShown() ? ConversationModeMain.ServicesVersion : -1)   // v0.44.0
-                + "|" + HolidayRowsSig();   // v0.88.0 holidays: festive greeting (Say) + occasion question
+                + "|" + HolidayRowsSig()   // v0.88.0 holidays: festive greeting (Say) + occasion question
+                + "|" + ConversationModeMain.AssRowsSig();   // v0.99.38 A.S.S.: the scenes this NPC can be asked for (Together)
         }
 
         // v0.88.0 holidays: which holiday rows show (the menu is rebuilt when this changes)
@@ -3007,7 +2928,15 @@ namespace ConversationMode
                                 menu.Add(new Row { full = hl, shown = hl, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenHolidayGreet(); } });
                             }
                             break;
-                        // Give, Touch, Make, Business, Together, More: reserved, nothing to choose yet.
+                        case "Together":
+                            // v0.99.38 A.S.S.: "Shall we..." > one row per scene linked to this NPC's record (Ass.cs)
+                            if (ConversationModeMain.AssRowsSig().Length > 0)
+                            {
+                                string al = Lead(ConversationModeMain.AssLeadText(t));
+                                menu.Add(new Row { full = al, shown = al, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenAss(); } });
+                            }
+                            break;
+                        // Give, Touch, Make, Business, More: reserved, nothing to choose yet.
                     }
                 }
                 menu.AddRange(earlier);   // never lose a contextual row, even with a Web.txt that leaves AboutEarlier out
@@ -3400,9 +3329,89 @@ namespace ConversationMode
 
         bool KeepWhileTalking(BaseScreenComponent c) { return KeepWhileTalkingWith(c, F<Panel>("panelNameNPC")); }
 
+        // ---------------- v0.99.38 A.S.S. (Ass.cs): a scene inside the talk ----------------
+        // AssHold keeps the "NPC is talking" state (every menu hidden) for as long as the scene runs; AssAttach puts the
+        // scene's picture panel into the window right after the portrait (so the subtitle and the right panel's choices
+        // draw over it) and from then on only that panel, the subtitle and the choices show.
+        public bool AssHold { get; private set; }
+        public bool AssQuiet;            // the scene line on screen has been read: hide the subtitle until the next line
+        Panel assPanel;
+        int assLineIndex = -1;
+
+        public void AssHoldBegin()
+        {
+            AssHold = true;
+            assLineIndex = lastSubtitleIndex;
+            if (!talking) StartTalking();
+        }
+
+        public void AssHoldEnd()
+        {
+            if (!AssHold) return;
+            AssDetach();
+            AssHold = false;
+            AssQuiet = false;
+            // the menus come back through the normal end of "talking" (UpdateTalking, next frame)
+            talkingUntil = Mathf.Min(talkingUntil, Time.unscaledTime);
+        }
+
+        public void AssAttach(Panel p)
+        {
+            if (p == null || mainPanel == null) return;
+            AssDetach();
+            // the collection has no insert: rebuilt with the scene's panel right after the portrait
+            var all = new List<BaseScreenComponent>();
+            ScreenComponentCollection cs = mainPanel.Components;
+            for (int i = 0; i < cs.Count; i++) all.Add(cs[i]);
+            int at = all.IndexOf(mirror) + 1;
+            all.Insert(Mathf.Clamp(at, 0, all.Count), p);
+            cs.Clear();
+            foreach (BaseScreenComponent c in all) cs.Add(c);
+            p.Position = Vector2.zero;
+            p.Size = mainPanel.Size;
+            p.Enabled = true;
+            assPanel = p;
+        }
+
+        public void AssDetach()
+        {
+            if (assPanel == null) return;
+            try { if (mainPanel != null) mainPanel.Components.Remove(assPanel); } catch { }
+            assPanel = null;
+            // what only the scene hid (the portrait, the name, the opinion readout...) shows again, as it does while the
+            // NPC talks; the menus stay hidden until the talking ends
+            Panel nameNpc = F<Panel>("panelNameNPC");
+            foreach (BaseScreenComponent c in new List<BaseScreenComponent>(talkSnapshot.Keys))
+                if (c != null && KeepWhileTalkingWith(c, nameNpc)) { c.Enabled = talkSnapshot[c]; talkSnapshot.Remove(c); }
+        }
+
+        /// <summary>The scene line on screen has been typed out and read (or clicked away).</summary>
+        public bool AssLineDone { get { return !SpeechTyping && Time.unscaledTime >= talkingUntil; } }
+
+        /// <summary>A click / key during a scene: finishes the typing, moves to the next sentence (TickSentences does that
+        /// itself) or ends the reading pause. False = there was no line to click away (the scene may use the click).</summary>
+        public bool AssClick()
+        {
+            if (SentenceClickedNow) return true;
+            if (subtitle != null && subtitle.Typing)
+            {
+                subtitle.Complete();
+                if (!SentencesPending) talkingUntil = Mathf.Max(Time.unscaledTime + HoldAfterTyping(), Time.unscaledTime + ReadingSeconds(talkingChars) * 0.4f);
+                talkingStartFrame = Time.frameCount;
+                return true;
+            }
+            if (SentencesPending) return true;
+            if (subtitle != null && subtitle.Enabled && Time.unscaledTime < talkingUntil) { talkingUntil = Time.unscaledTime; return true; }
+            return false;
+        }
+
+        public bool AssMouseOnRows { get { return quickArea != null && quickArea.Enabled && quickArea.MouseOverComponent; } }
+
         // v0.92.2 perf: the name panel is read by reflection once per loop, not once per component every frame
         bool KeepWhileTalkingWith(BaseScreenComponent c, Panel nameNpc)
         {
+            // v0.99.38 A.S.S.: while a scene plays only its picture, the subtitle and the right panel's choices show
+            if (AssHold && assPanel != null) return c == assPanel || c == subtitle || c == actionLabel || (quickArea != null && c == quickArea);
             // v0.22.7: the known-info lines stay with the name, and the skill/notice readout must show while the NPC answers.
             return c == mirror || c == fistPanel || c == subtitle || c == actionLabel || c == dispositionLabel || c == dispositionValue || c == nameNpc
                 || c == offerMeta || (c is TextLabel && knownLabels.Contains((TextLabel)c))
@@ -3430,6 +3439,7 @@ namespace ConversationMode
             // The subtitle belongs to the "NPC is talking" moment: once the dialogue UI is back it goes
             // (the line stays readable in History).
             TickKeepMenuLine();
+            if (AssHold && !talking) StartTalking();   // v0.99.38 A.S.S.: a scene always holds the menus hidden
             if (TalkingHidesUI && !talking && !offerActive && !keepMenuLine)
                 subtitle.Enabled = false;
             if (!talking)
@@ -3440,6 +3450,9 @@ namespace ConversationMode
             // v0.19.7: a short grace after the line's time, so a line that follows straight after (greeting swap,
             // a social line) keeps the menu hidden instead of showing it for a few frames.
             bool expired = Time.unscaledTime >= talkingUntil + TalkGrace && !DynamicPortraitsBusy();
+            // v0.99.38 A.S.S.: a scene holds the "NPC is talking" state (menus hidden) until it ends; its clicks and keys
+            // go through AssClick (Ass.cs), never through here
+            if (AssHold) { input = false; expired = false; talkingUntil = Mathf.Max(talkingUntil, Time.unscaledTime); }
             // v0.20.0: a click while the line is still being typed shows the rest of it first.
             if (input && !history && subtitle.Typing)
             {
@@ -3465,7 +3478,7 @@ namespace ConversationMode
                 expired = false;
                 talkingUntil = Mathf.Max(talkingUntil, Time.unscaledTime);
             }
-            if (input || expired || history)
+            if (!AssHold && (input || expired || history))
             {
                 RootSwitchAtTalkEnd();   // v0.82.3: main menu rows ready before the menus come back
                 StopTalking();
@@ -5019,8 +5032,10 @@ namespace ConversationMode
                 return;
             }
             subtitle.Enabled = !history && text.Length > 0 && !string.IsNullOrEmpty(speechText);
+            if (AssHold && AssQuiet && lastNpcIndex == lastSubtitleIndex && text == lastSubtitle) subtitle.Enabled = false;   // v0.99.38 A.S.S.: a scene line that was read goes
             if (lastNpcIndex != lastSubtitleIndex || text != lastSubtitle)
             {
+                AssQuiet = false;
                 lastSubtitle = text;
                 lastSubtitleIndex = lastNpcIndex;
                 SplitActions(text, out speechText, out actionText);
@@ -5073,6 +5088,13 @@ namespace ConversationMode
                     if (text.Length > 0 && TalkingHidesUI)
                         StartTalking();
                 }
+            }
+            if (AssHold && text.Length > 0 && lastNpcIndex == lastSubtitleIndex && assLineIndex != lastNpcIndex)
+            {
+                // v0.99.38 A.S.S.: every line of a scene counts as "talking" (also with Window > TalkingHidesUI off), so the
+                // scene can tell when it has been read
+                assLineIndex = lastNpcIndex;
+                StartTalking();
             }
             try { TickSentences(); } catch (Exception e) { Debug.LogWarning("[ConversationMode] Sentences: " + e.Message); sentences.Clear(); }   // v0.93.0
             subtitle.Position = new Vector2(160f - subtitle.TextWidth * 0.5f, SubtitleBottom - subtitle.TextHeight) + SubtitleStyle.ShakeOffset();   // v0.83.0 shout burst / shaky tremble
@@ -5191,8 +5213,6 @@ namespace ConversationMode
             added.Clear();
             labels.Clear();
             serviceButtons.Clear();
-            serviceIconLabels.Clear();
-            serviceHover = null;
             servicesVersion = -1;
             rows.Clear();
             topicArea = null;

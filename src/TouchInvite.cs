@@ -400,7 +400,8 @@ namespace ConversationMode
             {
                 bool wasLower = c.Lower;
                 bool ok = PeekPan(true);
-                Debug.Log("[ConversationMode] Touch invite: view to the Lower portrait (" + (wasLower ? "already shown" : ok ? "pan" : "no Lower art") + ").");
+                // v0.99.34 (user 12-23 08:36 local): an NPC without Lower art keeps the Upper view with the open hand out.
+                Debug.Log(ok ? "[ConversationMode] Touch invite: view to the Lower portrait (" + (wasLower ? "already shown" : "pan") + ")." : "[ConversationMode] Touch invite: no Lower art, the open hand stays on the Upper portrait.");
             }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Touch invite: Lower pan: " + e.Message); }
         }
@@ -645,6 +646,12 @@ namespace ConversationMode
                 float gp = Web.Sum("TouchInviteGap", c, 90f, Web.NoBuiltIn, g, null, -1, "Price");
                 if (!(g2 > g0)) bad.Add("gap ignores declines");
                 if (!(gp < g0)) bad.Add("paid gap not shorter");
+                // v0.99.34: no Lower art must not lower the chance (the invite works on the Upper portrait too)
+                var lc = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "LowerArt", 1 }, { "DeclinesToday", 0 }, { "Price", 0 }, { "Offering", 0 } };
+                float l1 = Web.Sum("TouchInviteChance", c, 0f, Web.NoBuiltIn, lc, null, -1, "Touch:Enjoy");
+                lc["LowerArt"] = 0;
+                float l0 = Web.Sum("TouchInviteChance", c, 0f, Web.NoBuiltIn, lc, null, -1, "Touch:Enjoy");
+                if (Mathf.Abs(l1 - l0) > 0.0001f) bad.Add("no Lower art changes the invite chance");
                 foreach (string k in new[] { "Price", "Offering" })
                 {
                     var f = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Roll", 0.01f }, { "Round", 0 }, { "DeclinesToday", 1 } };
@@ -657,6 +664,39 @@ namespace ConversationMode
                     if (!TiRowFb.ContainsKey(row)) bad.Add("no row fallback " + row);
             }
             catch (Exception ex) { bad.Add("exception " + ex.GetType().Name + " " + ex.Message); }
+            // v0.99.36 PRISONER OVERHAUL: guild stripped, tied up (PrisonerSwap), no money layers, no avenge, helpless, no festivity
+            try
+            {
+                var pr = new SocialContext { Npc = new SocialNpcRecord { Key = "cm-prisoner-selftest" }, NpcFaction = 1300 };
+                pr.FactionChain.Add(1300); pr.GuildGroups.Add(0); pr.FactionTypes.Add(0);
+                Social.ApplyRole(pr, "Prisoner");
+                if (pr.FactionChain.Count != 0 || pr.NpcFaction != 0 || pr.CaptorChain == null || !pr.CaptorChain.Contains(1300)) bad.Add("prisoner guild not stripped");
+                if (Web.Is("Lewd", pr, false, null, null)) bad.Add("prisoner still Lewd");
+                if (!Retaliation.IsBound(pr)) bad.Add("prisoner not bound");
+                foreach (var m in new[] { new[] { "Touch", "Slap", "Flinch" }, new[] { "Touch", "Bust", "Plead" }, new[] { "Touch", "Flee", "Plead" },
+                    new[] { "DoubleDown", "Walk", "Words" }, new[] { "DoubleDown", "Escalate", "Words" }, new[] { "Space", "Dismiss", "Plead" },
+                    new[] { "Punch", "HitBack", "Scared" }, new[] { "Punch", "Laugh", "Scared" }, new[] { "LowerPose", "Cover", "Normal" },
+                    new[] { "Witness", "Punch", "Scold" }, new[] { "Touch", "Enjoy", "Enjoy" } })
+                    if (Retaliation.BoundSwap(pr, m[0], m[1]) != m[2]) bad.Add("swap " + m[0] + ":" + m[1]);
+                var free = new SocialContext { Npc = new SocialNpcRecord { Key = "cm-prisoner-free" } };
+                if (Retaliation.IsBound(free) || Retaliation.BoundSwap(free, "Touch", "Slap") != "Slap") bad.Add("free NPC treated as bound");
+                var kidp = new SocialContext { Npc = new SocialNpcRecord { Key = "cm-prisoner-kid" } };
+                kidp.FactionChain.Add(514);
+                Social.ApplyRole(kidp, "Prisoner");
+                if (kidp.Role != null || Retaliation.IsBound(kidp)) bad.Add("child got the prisoner role");
+                var pv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Price", 0 }, { "Offering", 0 } };
+                if ((Web.FirstWord("TouchInviteKind", pr, "Free", null, -1, "Greeting", pv) ?? "Free") != "Free") bad.Add("prisoner invite not free");
+                if (Web.Is("CanTouchBribe", pr, false, null, "Busted")) bad.Add("prisoner touch bribe");
+                var wv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "VictimRelation", 3 }, { "Severity", 3 }, { "ArchCourage", 1 }, { "PlayerFear", 0 }, { "Bonded", 0 }, { "Heard", 0 } };
+                if (Web.Sum("WitnessAvengeChance", pr, 0f, Web.NoBuiltIn, wv, null, -1, null) > 0f) bad.Add("prisoner avenges");
+                var iv = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "Courage", 0.9f }, { "Power", 0f }, { "ThreatsToday", 0 }, { "Witnesses", 0 }, { "GuardNear", 0 } };
+                if (Web.Sum("IntimidateBrave", pr, 0f, Web.NoBuiltIn, iv, null, 2, null) > 0f) bad.Add("prisoner brave");
+                if (!(Web.Sum("IntimidateChance", pr, 0f, Web.NoBuiltIn, iv, null, 1, null) > Web.Sum("IntimidateChance", free, 0f, Web.NoBuiltIn, iv, null, 1, null))) bad.Add("prisoner not easier to threaten");
+                if ((Web.FirstWord("HolidayKeen", pr, "Mentions", null, -1, "HeartsDay", null) ?? "") != "Ignores") bad.Add("prisoner keeps the holiday");
+                if (!(Web.Sum("PrisonerKindness", pr, 1f, Web.NoBuiltIn, null, null, -1, "FriendlyAnswer") > 1f)) bad.Add("kindness not more");
+                if (Web.Sum("PrisonerAnswerLimit", pr, 0f, Web.NoBuiltIn, null, null, -1, "Work") > 0f || Web.Sum("PrisonerAnswerLimit", pr, 0f, Web.NoBuiltIn, null, null, -1, "News") > 0f) bad.Add("prisoner answer limit on work/news");
+            }
+            catch (Exception ex) { bad.Add("prisoner exception " + ex.GetType().Name + " " + ex.Message); }
             return bad.Count == 0 ? "ok" : "FAIL " + string.Join(", ", bad.ToArray());
         }
     }

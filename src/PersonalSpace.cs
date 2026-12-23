@@ -25,6 +25,7 @@ namespace ConversationMode
             { "StepBack", new[] { "Give me some room.", "Back up a step.", "Not so close." } },
             { "Warn", new[] { "Back off. I mean it.", "Last time I'll say it: keep your distance.", "Any closer and we're done talking." } },
             { "Dismiss", new[] { "That's enough. We're done.", "I've had my fill of this.", "No more. This talk is over." } },
+            { "Plead", new[] { "Please... not so close.", "Please, I can't move away. Don't.", "Please. Give me some room, I beg you." } },   // v0.99.36
         };
 
         SocialContext spaceCtx; float spaceStart;
@@ -58,6 +59,7 @@ namespace ConversationMode
             bool child = Web.IsChild(c);
             string kind = Web.FirstWord("SpaceReaction", c, child ? "Notice" : "Notice", null, tone, null, vars);
             if (child && kind != "Notice" && kind != "StepBack") kind = "StepBack";   // children: benign only
+            kind = Retaliation.BoundSwap(c, "Space", kind);   // v0.99.36 Role Prisoner: can't end the talk (Dismiss -> Plead)
             if (kind == "Dismiss" && Retaliation.IsQuestNpc(c)) { Retaliation.QuestBlocked("personal space dismissal"); kind = "Warn"; }   // v0.99.4: a quest NPC only warns
             string mood = Web.FirstWord("SpaceMood", c, "Neutral", null, tone);
             c.SpaceStrikes++;
@@ -79,6 +81,11 @@ namespace ConversationMode
                     Face.Request("SpaceWarning", "Ang", 8f, "personal space warning");
                     NpcDisposition.Change(c, "SpaceWarn", 1, "crowded (warned)", ov);
                     ContextualResponses.Raise(c, ContextualResponses.Kind.Bust, "Space", false);
+                    break;
+                case "Plead":   // v0.99.36 Role Prisoner: tied up, it can only beg
+                    ResetLook("personal space: plead"); ExitViewMode("personal space");
+                    Face.Request("SpacePlead", "Ang", 6f, "personal space plea");
+                    NpcDisposition.Change(c, "SpacePlead", 1, "crowded (pleaded)", ov);
                     break;
                 case "Dismiss":
                     ResetLook("personal space: dismissed"); ExitViewMode("personal space");

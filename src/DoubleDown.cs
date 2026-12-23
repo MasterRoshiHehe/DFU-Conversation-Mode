@@ -250,6 +250,7 @@ namespace ConversationMode
                 try { Face.Request("DoubleDown:Fail", "Ang", 0f, "double down failed", v); } catch { }
                 try { LowerPose.Moment(c, "DoubleDown:Fail", v); } catch { }
                 string how = Web.FirstWord("DoubleDownFail", c, "Words", e, CurTone(), trigger, v) ?? "Words";
+                how = Retaliation.BoundSwap(c, "DoubleDown", how);   // v0.99.36 Role Prisoner: tied up (Web [First:PrisonerSwap])
                 if ((how == "Slap" || how == "Escalate" || how == "Walk") && Retaliation.IsQuestNpc(c)) { Retaliation.QuestBlocked("double down " + how); how = "Words"; }
                 Debug.Log("[ConversationMode] Double down failed (" + trigger + "): " + how + ".");
                 switch (how)
@@ -292,7 +293,7 @@ namespace ConversationMode
         // Outside Second chances: the NPC's own consequence profile (as a touch bust), within its ruthlessness.
         string DoubleDownRetaliate(SocialContext c)
         {
-            if (!Retaliation.Enabled || Retaliation.IsQuestNpc(c)) return null;
+            if (!Retaliation.Enabled || Retaliation.IsQuestNpc(c) || Retaliation.IsBound(c)) return null;   // v0.99.36 + a tied-up prisoner
             Retaliation.Read r = null;
             try { r = Retaliation.Assess(c); } catch { }
             if (r == null) return null;
