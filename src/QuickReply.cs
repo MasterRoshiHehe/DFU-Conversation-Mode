@@ -111,6 +111,12 @@ namespace ConversationMode
         // From TickResponses, before a new moment shows. true = drop the new one.
         bool QuickDropNew(ConversationLayout lay, ContextualResponses.Ev e)
         {
+            if (lay != null && lay.QuickParked) { bool r = false; lay.WithOffer(() => r = QuickDropNewCore(lay, e)); return r; }   // v0.99.47: the offer kept aside counts
+            return QuickDropNewCore(lay, e);
+        }
+
+        bool QuickDropNewCore(ConversationLayout lay, ContextualResponses.Ev e)
+        {
             ContextualResponses.Ev cur = ContextualResponses.Active;
             if (!QuickOn() || lay == null || !lay.QuickTimed || cur == null || cur.Closed || ReferenceEquals(cur, e)) return false;
             float pn = QuickPriority(e), pc = QuickPriority(cur);
@@ -193,7 +199,7 @@ namespace ConversationMode
         internal void BanterClear(string why)
         {
             ConversationLayout lay = CurrentLayout();
-            if (BanterShowing(lay)) { lay.ClearResponseRows(); Debug.Log("[ConversationMode] Timed reply: banter " + why + "."); }
+            if (lay != null) lay.WithOffer(() => { if (BanterShowing(lay)) { lay.ClearResponseRows(); Debug.Log("[ConversationMode] Timed reply: banter " + why + "."); } });   // v0.99.47
             banterVersion = -1;
         }
 

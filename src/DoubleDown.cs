@@ -75,7 +75,7 @@ namespace ConversationMode
         internal void DoubleDownClear(string why)
         {
             ConversationLayout lay = CurrentLayout();
-            if (DoubleDownShowing(lay)) { lay.ClearResponseRows(); Debug.Log("[ConversationMode] Double down: offer " + why + "."); }
+            if (lay != null) lay.WithOffer(() => { if (DoubleDownShowing(lay)) { lay.ClearResponseRows(); Debug.Log("[ConversationMode] Double down: offer " + why + "."); } });   // v0.99.47
             ddVersion = -1;
         }
 

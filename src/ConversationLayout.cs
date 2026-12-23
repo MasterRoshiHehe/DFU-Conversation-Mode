@@ -2029,7 +2029,7 @@ namespace ConversationMode
                 Action b = respBack;   // v0.41.0: a response step steps back to the leads
                 respHeader = null;
                 ResponseToneLock = false;
-                responseVersion++;
+                responseVersion = ++versionCounter;
                 if (b != null) b();
                 return;
             }
@@ -2365,6 +2365,7 @@ namespace ConversationMode
             respBack = null;
             ResponseToneLock = false;
             OfferToneLock = false;
+            parked = null; menuReplaced = null; inAside = false; mainMenuPending = false;   // v0.99.47
             ToneFeedback.Reset();
             feedbackStart = -100f;
             feedbackText = null;
@@ -2413,6 +2414,146 @@ namespace ConversationMode
         public string QuickStepName { get; private set; }
         public float QuickShownAt { get; private set; }
         int quickClockVersion = -1;
+        // ---- v0.99.47: the timed offer is its own menu (user 12-24 00:42) ----
+        // "make sure the dynamic response menu is it's own menu and isn't affected by the lefthand menu ... it should only
+        // be hidden by fading out or by the player progressing the conversation". The left menu's steps (Services, a mod's
+        // menu, the holiday greeting, Together) and the timed offers share one row slot (responseRows), so opening a step
+        // used to drop the offer. Now, while a left step is open, the offer is kept aside in `parked`: the right panel keeps
+        // drawing it and its clock keeps running, and every offer action (draw, tick, lapse, click, close) runs with the
+        // offer swapped back into the slot for that moment (RunAside), so the offer systems see their own rows and version.
+        // When the left step closes, the offer goes back into the slot. Asking a topic, picking a reply or the clock
+        // running out still end it as before. Versions come from one counter, so a swapped-back slot keeps its own id.
+        class RowSlot
+        {
+            public List<ResponseRow> Rows; public string[] Header; public Action Back, Other; public bool ToneLock, Service, Gold, Quick;
+            public int Version, ClockVersion, FirstRow; public float Window, Left, ShownAt; public bool IsStep; public string StepName;
+        }
+        RowSlot parked, menuReplaced;
+        bool inAside, mainMenuPending;
+        int versionCounter;
+        public bool QuickParked { get { return parked != null; } }
+        // A left-menu step: rows with a header, set up by a step of the services path / a mod's menu (ServiceRows), not an offer.
+        bool IsMenuStep { get { return CategoriesLeft && responseRows != null && respHeader != null && ServiceRows && !QuickRows && !AssHold; } }
+
+        RowSlot SaveSlot()
+        {
+            return new RowSlot {
+                Rows = responseRows, Header = respHeader, Back = respBack, Other = OnOtherChoice, ToneLock = ResponseToneLock, Service = ServiceRows,
+                Gold = GoldHud, Quick = QuickRows, Version = responseVersion, ClockVersion = quickClockVersion, FirstRow = firstRow,
+                Window = QuickWindow, Left = QuickLeft, ShownAt = QuickShownAt, IsStep = QuickIsStep, StepName = QuickStepName };
+        }
+
+        void LoadSlot(RowSlot s)
+        {
+            responseRows = s != null ? s.Rows : null;
+            respHeader = s != null ? s.Header : null;
+            respBack = s != null ? s.Back : null;
+            OnOtherChoice = s != null ? s.Other : null;
+            ResponseToneLock = s != null && s.ToneLock;
+            ServiceRows = s != null && s.Service;
+            GoldHud = s != null && s.Gold;
+            QuickRows = s != null && s.Quick;
+            responseVersion = s != null ? s.Version : ++versionCounter;
+            quickClockVersion = s != null ? s.ClockVersion : -1;
+            if (s != null) { firstRow = s.FirstRow; QuickWindow = s.Window; QuickLeft = s.Left; QuickShownAt = s.ShownAt; QuickIsStep = s.IsStep; QuickStepName = s.StepName; }
+        }
+
+        // Runs an offer action with the offer in the row slot, then puts the left step back. The offer that comes out
+        // (cleared, the same, or a next timed step) decides what is kept aside.
+        void RunAside(Action a)
+        {
+            if (inAside || parked == null) { a(); return; }
+            RowSlot menu = SaveSlot();
+            bool menuOpen = menu.Rows != null;
+            LoadSlot(parked);
+            parked = null;
+            inAside = true;
+            try { a(); }
+            catch (Exception ex) { Debug.LogWarning("[ConversationMode] Timed reply (set aside): " + ex.Message); }
+            finally
+            {
+                inAside = false;
+                if (menuOpen)
+                {
+                    bool offerLeft = responseRows != null && responseRows.Count > 0;
+                    if (offerLeft && QuickTimed) { parked = SaveSlot(); LoadSlot(menu); }
+                    else if (!offerLeft) LoadSlot(menu);
+                    else { mainMenuPending = false; }   // untimed rows from the offer take the left, as before v0.99.47
+                    lastTopicList = null;
+                }
+            }
+        }
+
+        // For the offer systems (Second chances, double down, banter, touch invites): run their own check/clear on the offer
+        // wherever it is (in the slot, or kept aside while a left step is open).
+        public void WithOffer(Action a) { if (parked != null && !inAside) RunAside(a); else a(); }
+
+        // A left-menu entry (Services, a mod's menu, holiday greeting, Together): with a timed offer on the right, the offer
+        // stays (kept aside) instead of lapsing; without one, the old "moving on" (OtherChoice) as before.
+        void OpenFromMenu(Action open)
+        {
+            if (QuickShown && !inAside && parked == null)
+            {
+                parked = SaveSlot();
+                responseRows = null; respHeader = null; respBack = null; OnOtherChoice = null; ResponseToneLock = false; ServiceRows = false;
+                QuickRows = false; GoldHud = false; responseVersion = ++versionCounter; lastTopicList = null;
+                if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Timed reply: kept on the right while a menu step opens.");
+                open();
+                if (responseRows == null && parked != null) { LoadSlot(parked); parked = null; lastTopicList = null; }   // nothing opened on the left
+                return;
+            }
+            OtherChoice();
+            open();
+        }
+
+        // Next layout tick after SetResponseRows: a new timed offer that replaced an open left step goes to the right panel
+        // and the step comes back; untimed rows that were held from the main menu go there now.
+        void ParkReplacedOffer()
+        {
+            RowSlot m = menuReplaced;
+            menuReplaced = null;
+            if (m != null && m.Rows != null && QuickTimed && !QuickOnLeft && !AssHold && respHeader == null)
+            {
+                if (parked != null) Debug.Log("[ConversationMode] Timed reply: a newer offer replaces the one kept aside.");
+                parked = SaveSlot();
+                LoadSlot(m);
+                lastTopicList = null;
+                mainMenuPending = false;
+                if (ConversationModeMain.HiddenLog) Debug.Log("[ConversationMode] Timed reply: offer moved to the right, the menu step stays open.");
+            }
+            if (mainMenuPending)
+            {
+                mainMenuPending = false;
+                if (CategoriesLeft && responseRows != null && respHeader == null && !QuickShown) GoMainMenu();
+            }
+        }
+
+        internal static bool AsideTestRun(out string why)
+        {
+            why = null;
+            bool qp = QuickPanel, cl = CategoriesLeft, ql = QuickOnLeft;
+            QuickPanel = true; CategoriesLeft = true; QuickOnLeft = false;
+            try
+            {
+                var l = (ConversationLayout)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(ConversationLayout));
+                var offer = new List<ResponseRow> { new ResponseRow { Labels = new[] { "a", "a", "a" } } };
+                var step = new List<ResponseRow> { new ResponseRow { Labels = new[] { "b", "b", "b" } } };
+                l.responseRows = offer; l.QuickRows = true; l.responseVersion = l.versionCounter = 5; l.quickClockVersion = 5; l.QuickLeft = 3f;
+                l.parked = l.SaveSlot();
+                l.responseRows = step; l.respHeader = new[] { "h", "h", "h" }; l.ServiceRows = true; l.QuickRows = false; l.responseVersion = ++l.versionCounter;
+                int seen = -1; List<ResponseRow> seenRows = null;
+                l.RunAside(() => { seen = l.responseVersion; seenRows = l.responseRows; });
+                if (seen != 5 || seenRows != offer) { why = "aside did not swap the offer in (" + seen + ")"; return false; }
+                if (l.responseRows != step || l.responseVersion != 6) { why = "the step was not put back"; return false; }
+                // QuickTimed needs CategoriesLeft; without it the kept offer is dropped (untimed) or kept: either way the step stays
+                l.RunAside(() => { l.responseRows = null; });
+                if (l.parked != null || l.responseRows != step) { why = "a cleared offer was kept or the step lost"; return false; }
+                return true;
+            }
+            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; return false; }
+            finally { QuickPanel = qp; CategoriesLeft = cl; QuickOnLeft = ql; }
+        }
+
         public void StartQuickClock(float seconds, bool step, string stepName)
         {
             QuickWindow = Mathf.Max(0.5f, seconds);
@@ -2484,6 +2625,13 @@ namespace ConversationMode
 
         // The right-side display.
         void UpdateQuickPanel()
+        {
+            ParkReplacedOffer();
+            if (parked != null) { RunAside(UpdateQuickPanelCore); return; }   // v0.99.47: draw + clock of the offer set aside
+            UpdateQuickPanelCore();
+        }
+
+        void UpdateQuickPanelCore()
         {
             QuickTick();
             if (mainPanel == null) return;
@@ -2652,19 +2800,21 @@ namespace ConversationMode
         // v0.96.2: the timed step's header steps back to the leads, like the left menu's header / Back row.
         void QuickHeaderClicked()
         {
+            if (parked != null && !inAside) { RunAside(QuickHeaderClicked); return; }   // v0.99.47: the offer is set aside while a left step is open
             if (!QuickShown || respHeader == null || respBack == null) return;
             UiClick();
             ConversationModeMain.ChoiceMade();
             Action b = respBack;
             respHeader = null;
             ResponseToneLock = false;
-            responseVersion++;
+            responseVersion = ++versionCounter;
             b();
             lastTopicList = null;
         }
 
         void QuickClicked(ResponseRow rr)
         {
+            if (parked != null && !inAside) { RunAside(() => QuickClicked(rr)); return; }   // v0.99.47
             if (rr == null || rr.Grey || rr.Act == null || !QuickShown || !responseRows.Contains(rr)) return;
             UiClick();
             ConversationModeMain.ChoiceMade();
@@ -2806,16 +2956,21 @@ namespace ConversationMode
         public void SetResponseRows(List<ResponseRow> list, bool lockTone, string[] header = null, Action back = null)
         {
             if (offerActive) EndOffer();
+            // v0.99.47: a left-menu step (services, a mod's menu...) about to be replaced; if the new rows turn out to be a
+            // timed offer, UpdateQuickPanel moves the offer to the right panel and gives the step back (ParkReplacedOffer).
+            menuReplaced = !inAside && header == null && list != null && IsMenuStep ? SaveSlot() : null;
             QuickRows = false;   // v0.95.0: a timed offer sets it again right after (ConversationModeMain.QuickOffer)
             GoldHud = false;   // v0.85.0: each step that is a transaction sets it again after this (user rule: gold shown on every transaction)
             responseRows = list;
             ResponseToneLock = lockTone;
             respHeader = header;
             respBack = back;
-            responseVersion++;
+            responseVersion = ++versionCounter;
             firstRow = 0;
             lastTopicList = null;
-            if (CategoriesLeft && header == null && list != null) GoMainMenu();
+            // v0.99.47 (user 12-24 00:42): a timed offer is its own menu on the right and leaves the left menu where it is;
+            // only rows that end up drawn on the left go back to the main menu (decided next layout tick, see UpdateQuickPanel).
+            if (CategoriesLeft && header == null && list != null) { if (QuickPanel && !QuickOnLeft && !inAside) mainMenuPending = true; else if (!inAside) GoMainMenu(); }
         }
 
         // The left menu's first level (Social / Ask), where the response leads are added.
@@ -2915,7 +3070,7 @@ namespace ConversationMode
                             if (ConversationModeMain.ServiceLeadShown())
                             {
                                 string sl = Lead(ConversationModeMain.ServiceLeadText(t));
-                                menu.Add(new Row { full = sl, shown = sl, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenServices(); } });
+                                menu.Add(new Row { full = sl, shown = sl, kind = 7, act = () => OpenFromMenu(() => { if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenServices(); }) });
                             }
                             break;
                         case "AboutEarlier":
@@ -2935,7 +3090,7 @@ namespace ConversationMode
                                     if (string.IsNullOrEmpty(mt)) continue;
                                     int modIndex = mi;
                                     mt = Txt.NoCaps(mt);
-                                    menu.Add(new Row { full = mt, shown = mt, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenModTabAt(modIndex); } });
+                                    menu.Add(new Row { full = mt, shown = mt, kind = 7, act = () => OpenFromMenu(() => { if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenModTabAt(modIndex); }) });
                                 }
                             break;
                         case "Say":
@@ -2943,7 +3098,7 @@ namespace ConversationMode
                             if (Holidays.GreetRow(Social.Current))
                             {
                                 string hl = Lead(ConversationModeMain.HolidayLeadText(t));
-                                menu.Add(new Row { full = hl, shown = hl, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenHolidayGreet(); } });
+                                menu.Add(new Row { full = hl, shown = hl, kind = 7, act = () => OpenFromMenu(() => { if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenHolidayGreet(); }) });
                             }
                             break;
                         case "Together":
@@ -2951,7 +3106,7 @@ namespace ConversationMode
                             if (ConversationModeMain.AssRowsSig().Length > 0)
                             {
                                 string al = Lead(ConversationModeMain.AssLeadText(t));
-                                menu.Add(new Row { full = al, shown = al, kind = 7, act = () => { OtherChoice(); if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenAss(); } });
+                                menu.Add(new Row { full = al, shown = al, kind = 7, act = () => OpenFromMenu(() => { if (ConversationModeMain.Instance != null) ConversationModeMain.Instance.OpenAss(); }) });
                             }
                             break;
                         // Give, Touch, Make, Business, More: reserved, nothing to choose yet.
@@ -2994,7 +3149,7 @@ namespace ConversationMode
             respBack = null;
             ResponseToneLock = false;
             OnOtherChoice = null;
-            responseVersion++;
+            responseVersion = ++versionCounter;
             lastTopicList = null;
         }
 

@@ -117,58 +117,97 @@ namespace ConversationMode
             }
         }
 
-        /// <summary>A long OGG (music) played as a streamed clip: decoded a little at a time as it plays, so memory holds only
-        /// the compressed bytes (a fully decoded 8-minute stereo track would be ~180 MB). The reader is locked because Unity
-        /// may call the read / seek callbacks from its audio thread.</summary>
-        public class Streamed : IDisposable
+        /// <summary>A long OGG (music) played through a short looping clip that is refilled just ahead of the play head
+        /// (v0.99.47: replaces the 0.99.44 PCMReader stream, which played silence in game). Decoding runs on the main
+        /// thread a little each frame (~4 ms per second of 44.1 kHz stereo), memory holds the compressed bytes and a
+        /// 4-second clip. The track loops. Call Pump every frame while it plays.</summary>
+        public class Ring : IDisposable
         {
-            readonly object lk = new object();
+            const float RingSeconds = 4f, LeadSeconds = 2f;
             NVorbis.VorbisReader reader;
             public AudioClip Clip;
             public string Name;
+            public int Channels, Rate;
+            int ringFrames, lastTime, wraps;
+            long written;
+            float[] chunk;
+            public int Reads, Loops;
+            public float Peak;          // loudest sample decoded so far (log check)
+            public string Error;        // first decode error (log check)
 
-            public static Streamed Open(string name, byte[] bytes)
+            public static Ring Open(string name, byte[] bytes)
             {
-                var s = new Streamed { Name = name };
-                s.reader = new NVorbis.VorbisReader(new MemoryStream(bytes, false), true);
-                int ch = s.reader.Channels, rate = s.reader.SampleRate;
-                long total = s.reader.TotalSamples;
-                if (ch < 1 || ch > 8 || rate < 1000 || total <= 0) { s.Dispose(); throw new Exception("unsupported OGG (" + ch + " ch, " + rate + " Hz, " + total + " frames)"); }
-                if (total > (long)MaxSeconds * rate) total = (long)MaxSeconds * rate;
-                s.Clip = AudioClip.Create(name, (int)total, ch, rate, true, s.OnRead, s.OnSeek);
-                return s;
+                var r = new Ring { Name = name };
+                r.reader = new NVorbis.VorbisReader(new MemoryStream(bytes, false), true);
+                r.Channels = r.reader.Channels; r.Rate = r.reader.SampleRate;
+                if (r.Channels < 1 || r.Channels > 8 || r.Rate < 1000) { string m = "unsupported OGG (" + r.Channels + " ch, " + r.Rate + " Hz)"; r.Dispose(); throw new Exception(m); }
+                r.ringFrames = Mathf.CeilToInt(RingSeconds * r.Rate);
+                r.chunk = new float[4096 * r.Channels];
+                r.Clip = AudioClip.Create(name, r.ringFrames, r.Channels, r.Rate, false);
+                r.Clip.SetData(new float[r.ringFrames * r.Channels], 0);
+                return r;
             }
 
-            void OnRead(float[] data)
+            /// <summary>Fills the clip up to LeadSeconds ahead of the source's play head (source may be null before Play).</summary>
+            public void Pump(AudioSource src)
             {
-                lock (lk)
+                if (reader == null || Clip == null) return;
+                long play = 0;
+                if (src != null && src.clip == Clip)
+                {
+                    int t = src.timeSamples;
+                    if (t < lastTime) wraps++;
+                    lastTime = t;
+                    play = (long)wraps * ringFrames + t;
+                }
+                if (written < play) written = play;   // a long hitch: skip what was missed instead of replaying it
+                long want = play + (long)(LeadSeconds * Rate);
+                int guard = 64;
+                while (written < want && guard-- > 0)
+                {
+                    int at = (int)(written % ringFrames);
+                    int frames = (int)Math.Min(Math.Min(want - written, ringFrames - at), chunk.Length / Channels);
+                    int got = Fill(chunk, frames);
+                    if (got <= 0) break;
+                    float[] data = got * Channels == chunk.Length ? chunk : Sub(chunk, got * Channels);
+                    Clip.SetData(data, at);
+                    written += got;
+                }
+            }
+
+            static float[] Sub(float[] a, int n) { var b = new float[n]; Array.Copy(a, b, n); return b; }
+
+            /// <summary>Decodes up to 'frames' frames into buf (interleaved), starting the track over at its end. No Unity calls.</summary>
+            internal int Fill(float[] buf, int frames)
+            {
+                int need = frames * Channels, done = 0, empty = 0;
+                while (done < need && empty < 2)
                 {
                     int n = 0;
-                    try { if (reader != null) n = Math.Max(0, reader.ReadSamples(data, 0, data.Length)); } catch { n = 0; }
-                    if (n < data.Length) Array.Clear(data, n, data.Length - n);
+                    try { n = reader.ReadSamples(buf, done, need - done); }
+                    catch (Exception e) { if (Error == null) Error = e.GetType().Name + ": " + e.Message; n = 0; }
+                    n -= n % Channels;
+                    if (n <= 0)
+                    {
+                        empty++;
+                        try { reader.SamplePosition = 0; Loops++; } catch (Exception e) { if (Error == null) Error = e.GetType().Name + ": " + e.Message; break; }
+                        continue;
+                    }
+                    empty = 0;
+                    for (int i = done; i < done + n; i++) { float v = buf[i] < 0 ? -buf[i] : buf[i]; if (v > Peak) Peak = v; }
+                    done += n; Reads++;
                 }
-            }
-
-            void OnSeek(int frame)
-            {
-                lock (lk)
-                {
-                    try { if (reader != null) reader.SamplePosition = Math.Max(0, frame); } catch { }
-                }
+                return done / Channels;
             }
 
             public void Dispose()
             {
-                lock (lk)
-                {
-                    if (reader != null) { try { reader.Dispose(); } catch { } reader = null; }
-                }
+                if (reader != null) { try { reader.Dispose(); } catch { } reader = null; }
                 if (Clip != null) { try { UnityEngine.Object.Destroy(Clip); } catch { } Clip = null; }
             }
 
-            // test hook (no Unity calls): reads count samples from frame 'from' through the same code the clip uses
-            internal float[] TestRead(int from, int count) { OnSeek(from); var d = new float[count]; OnRead(d); return d; }
-            internal static Streamed TestOpen(byte[] bytes) { var s = new Streamed(); s.reader = new NVorbis.VorbisReader(new MemoryStream(bytes, false), true); return s; }
+            // test hook (no Unity calls)
+            internal static Ring TestOpen(byte[] bytes) { var r = new Ring(); r.reader = new NVorbis.VorbisReader(new MemoryStream(bytes, false), true); r.Channels = r.reader.Channels; r.Rate = r.reader.SampleRate; return r; }
         }
 
         // ---- self-check (no Unity calls): decodes a tiny embedded OGG (0.1 s, 8 kHz mono, made with ffmpeg/libvorbis) ----
@@ -190,18 +229,24 @@ namespace ConversationMode
             if (Decode(new byte[] { (byte)'O', (byte)'g', (byte)'g', (byte)'S', 1, 2, 3 }, out err) != null || err == null) bad.Add("garbage decoded");
             if (sample != null)
             {
-                // streamed reading (music): same samples as the full decode, and a seek back to 0 starts over
+                // ring reading (music): same samples as the full decode, and the track starts over at its end
                 try
                 {
                     Pcm full = Decode(sample, out err);
-                    Streamed st = Streamed.TestOpen(sample);
-                    float[] a = st.TestRead(0, 400), b = st.TestRead(0, 400);
+                    Ring st = Ring.TestOpen(sample);
+                    int ch = Math.Max(1, st.Channels);
+                    var a = new float[400 * ch];
+                    int got = st.Fill(a, 400);
+                    bool same = full != null && got == 400;
+                    for (int i = 0; same && i < 400 * ch; i++) if (Math.Abs(a[i] - full.Data[i]) > 1e-4f) same = false;
+                    if (!same) bad.Add("ring read differs");
+                    var longer = new float[full != null ? (full.Frames + 300) * ch : 1];
+                    int got2 = full != null ? st.Fill(longer, full.Frames + 300) : 0;
+                    if (full != null && (got2 != full.Frames + 300 || st.Loops < 1)) bad.Add("ring did not loop (" + got2 + ", loops " + st.Loops + ")");
+                    if (st.Error != null) bad.Add("ring error " + st.Error);
                     st.Dispose();
-                    bool same = full != null;
-                    for (int i = 0; same && i < 400; i++) if (Math.Abs(a[i] - full.Data[i]) > 1e-4f || Math.Abs(b[i] - a[i]) > 1e-6f) same = false;
-                    if (!same) bad.Add("streamed read differs");
                 }
-                catch (Exception e) { bad.Add("streamed: " + e.Message); }
+                catch (Exception e) { bad.Add("ring: " + e.Message); }
                 Pcm p = Decode(sample, out err);
                 if (p == null) bad.Add("sample: " + err);
                 else if (p.Frames < 700 || p.Frames > 900 || p.Channels != 1 || p.Rate != 8000 || p.Data.Length != p.Frames * p.Channels) bad.Add("sample size " + p.Frames + "/" + p.Channels + "/" + p.Rate);

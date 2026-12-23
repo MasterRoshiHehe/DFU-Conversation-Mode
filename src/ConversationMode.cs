@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.99.45 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.48 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -155,86 +155,86 @@ namespace ConversationMode
             hideHud = Get(() => settings.GetBool("General", "HideHUD"), hideHud);
             debugLog = Get(() => settings.GetBool("General", "TesterLog"), debugLog);
             LogFile.SetEnabled(Get(() => settings.GetBool("General", "OwnLogFile"), LogFile.Enabled));   // v0.77.0, live
-            zoomEnabled = Get(() => settings.GetBool("Camera", "Zoom"), zoomEnabled);
-            focusEnabled = Get(() => settings.GetBool("Camera", "PortraitFocus"), focusEnabled);
-            SkewEnabled = Get(() => settings.GetBool("Camera", "SkewPortraits"), SkewEnabled);
-            UpperLevelOnly = Get(() => settings.GetBool("Camera", "UpperLevelOnly"), UpperLevelOnly);   // v0.68.10
-            zoomFactor = Mathf.Clamp(Get(() => settings.GetFloat("Camera", "ZoomFactor"), zoomFactor), 0.2f, 1f);
-            zoomTime = Mathf.Max(0f, Get(() => settings.GetFloat("Camera", "ZoomTime"), zoomTime));
-            noPortraitZoom = Mathf.Clamp(Get(() => settings.GetFloat("Camera", "NoPortraitZoom"), noPortraitZoom), 0.2f, 1f);
-            hideNpcSprite = Get(() => settings.GetBool("NPC", "HideSprite"), hideNpcSprite);
-            ClickLowerEnabled = Get(() => settings.GetBool("NPC", "ClickLower"), ClickLowerEnabled);
-            maxHideDistance = Get(() => settings.GetFloat("NPC", "MaxHideDistance"), maxHideDistance);
-            skinEnabled = Get(() => settings.GetBool("Window", "SeeThrough"), skinEnabled);
-            windowOpacity = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "Opacity"), windowOpacity));
-            backdropAlpha = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "BackdropDarkness"), backdropAlpha));
-            hideShadowedLayer = Get(() => settings.GetBool("Window", "HideShadowedLayer"), hideShadowedLayer);
-            absorbServices = Get(() => settings.GetBool("General", "ServicesInDialogue"), absorbServices);
+            zoomEnabled = Get(() => settings.GetBool("CameraAndZoom", "Zoom"), zoomEnabled);
+            focusEnabled = Get(() => settings.GetBool("CameraAndZoom", "PortraitFocus"), focusEnabled);
+            SkewEnabled = Get(() => settings.GetBool("CameraAndZoom", "SkewPortraits"), SkewEnabled);
+            UpperLevelOnly = Get(() => settings.GetBool("CameraAndZoom", "UpperLevelOnly"), UpperLevelOnly);   // v0.68.10
+            zoomFactor = Mathf.Clamp(Get(() => settings.GetFloat("CameraAndZoom", "ZoomFactor"), zoomFactor), 0.2f, 1f);
+            zoomTime = Mathf.Max(0f, Get(() => settings.GetFloat("CameraAndZoom", "ZoomTime"), zoomTime));
+            noPortraitZoom = Mathf.Clamp(Get(() => settings.GetFloat("CameraAndZoom", "NoPortraitZoom"), noPortraitZoom), 0.2f, 1f);
+            hideNpcSprite = Get(() => settings.GetBool("CameraAndZoom", "HideSprite"), hideNpcSprite);
+            ClickLowerEnabled = Get(() => settings.GetBool("CameraAndZoom", "ClickLower"), ClickLowerEnabled);
+            maxHideDistance = Get(() => settings.GetFloat("CameraAndZoom", "MaxHideDistance"), maxHideDistance);
+            skinEnabled = Get(() => settings.GetBool("TalkWindow", "SeeThrough"), skinEnabled);
+            windowOpacity = Mathf.Clamp01(Get(() => settings.GetFloat("TalkWindow", "Opacity"), windowOpacity));
+            backdropAlpha = Mathf.Clamp01(Get(() => settings.GetFloat("TalkWindow", "BackdropDarkness"), backdropAlpha));
+            hideShadowedLayer = Get(() => settings.GetBool("Compatibility", "HideShadowedLayer"), hideShadowedLayer);
+            absorbServices = Get(() => settings.GetBool("Compatibility", "ServicesInDialogue"), absorbServices);
             absorbNpcMenus = Get(() => settings.GetBool("General", "AbsorbNpcMenus"), absorbNpcMenus);
-            modMenusOn = Get(() => settings.GetBool("General", "ModMenus"), modMenusOn);   // v0.99.41 other mods' NPC menus as main-menu entries (ModMenus.cs)
-            alwaysTalk = Get(() => settings.GetBool("General", "AlwaysTalk"), alwaysTalk);
-            RefusalLines.Enabled = Get(() => settings.GetBool("General", "CustomLines"), RefusalLines.Enabled);
+            modMenusOn = Get(() => settings.GetBool("Compatibility", "ModMenus"), modMenusOn);   // v0.99.41 other mods' NPC menus as main-menu entries (ModMenus.cs)
+            alwaysTalk = Get(() => settings.GetBool("Conversation", "AlwaysTalk"), alwaysTalk);
+            RefusalLines.Enabled = Get(() => settings.GetBool("Conversation", "CustomLines"), RefusalLines.Enabled);
             RefusalLines.GreetingsEnabled = RefusalLines.Enabled;   // one global switch (user)
-            talkingHidesUi = Get(() => settings.GetBool("Window", "TalkingHidesUI"), talkingHidesUi);
-            talkingTime = Mathf.Clamp(Get(() => settings.GetInt("Window", "TalkingTime"), talkingTime), 0, 3);
-            portraitLighting = Get(() => settings.GetBool("Window", "PortraitLighting"), portraitLighting);
-            lightingStrength = Get(() => settings.GetFloat("Window", "LightingStrength"), lightingStrength);
-            InWorldPortrait.Enabled = Get(() => settings.GetBool("Window", "PortraitInWorld"), InWorldPortrait.Enabled);
-            InWorldPortrait.Shadows = Get(() => settings.GetBool("Window", "PortraitShadows"), InWorldPortrait.Shadows);
-            PrewarmEnabled = Get(() => settings.GetBool("Window", "Prewarm"), PrewarmEnabled);
-            TalkPatches.AbsorbMessageBoxes = Get(() => settings.GetBool("Window", "PopupsInConversation"), TalkPatches.AbsorbMessageBoxes);
-            ConversationLayout.MetaFeedOn = Get(() => settings.GetBool("Window", "MetaFeed"), ConversationLayout.MetaFeedOn);   // v0.42.1
-            InWorldPortrait.BrightnessCap = Get(() => settings.GetFloat("Window", "PortraitBrightnessCap"), InWorldPortrait.BrightnessCap);
-            spriteFade = Get(() => settings.GetBool("Window", "SpriteFade"), spriteFade);
-            portraitFade = Get(() => settings.GetBool("Window", "PortraitFade"), portraitFade);
-            spriteFadeStart = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "SpriteFadeStart"), spriteFadeStart));
-            portraitFadeStart = Mathf.Clamp01(Get(() => settings.GetFloat("Window", "PortraitFadeStart"), portraitFadeStart));
-            ConversationLayout.ShowDisposition = Get(() => settings.GetBool("Window", "ShowDisposition"), ConversationLayout.ShowDisposition);
-            NpcDisposition.Display = Get(() => settings.GetInt("Window", "DispositionDisplay"), NpcDisposition.Display);
-            ConversationLayout.CategoriesLeft = Get(() => settings.GetBool("Window", "CategoriesLeft"), ConversationLayout.CategoriesLeft);
-            ConversationLayout.ShortTopics = Get(() => settings.GetBool("Window", "ShortTopics"), ConversationLayout.ShortTopics);
-            ConversationLayout.SmartTopics = Get(() => settings.GetBool("Window", "SmartTopicList"), ConversationLayout.SmartTopics);
-            ConversationLayout.TopicRelevance = Get(() => settings.GetBool("Window", "TopicRelevance"), ConversationLayout.TopicRelevance);
-            noStreetPortraits = Get(() => settings.GetBool("Window", "NoStreetPortraits"), noStreetPortraits);
-            DpMood.Enabled = Get(() => settings.GetBool("Mood", "DialogueMood"), DpMood.Enabled);
-            Face.Enabled = Get(() => settings.GetBool("Mood", "FaceSystem"), Face.Enabled);   // v0.87.0 face engine
-            noExteriorPortraits = Get(() => settings.GetBool("Window", "NoExteriorPortraits"), noExteriorPortraits);
-            LitPanel.ShowPortraits = Get(() => settings.GetBool("Window", "ShowPortrait"), LitPanel.ShowPortraits);
-            slideMode = Get(() => settings.GetInt("Window", "SlidePortrait"), slideMode);
-            LitPanel.HideSmall = Get(() => settings.GetBool("Window", "HideSmallPortraits"), LitPanel.HideSmall);
-            ConversationLayout.EdgeScan = Get(() => settings.GetBool("Window", "PortraitEdgeScan"), ConversationLayout.EdgeScan);
-            ConversationLayout.SolidEdgeFit = Mathf.Clamp(Get(() => settings.GetInt("Window", "SolidEdgeFit"), ConversationLayout.SolidEdgeFit), 0, 2);
-            questsInConversation = Get(() => settings.GetBool("General", "QuestsInConversation"), questsInConversation);
-            oneClickAsk = Get(() => settings.GetBool("Window", "OneClickAsk"), oneClickAsk);
-            ConversationLayout.FontChoice = Get(() => settings.GetInt("Text", "Font"), ConversationLayout.FontChoice);
-            ConversationLayout.FontSize = Mathf.Clamp(Get(() => settings.GetFloat("Text", "FontSize"), ConversationLayout.FontSize), 0.6f, 1.6f);
-            Retaliation.SilentEnabled = Get(() => settings.GetBool("Immersive", "SilentTreatment"), Retaliation.SilentEnabled);
-            Retaliation.DemandEnabled = Get(() => settings.GetBool("Immersive", "DemandChoice"), Retaliation.DemandEnabled);
-            Recognition.Enabled = Get(() => settings.GetBool("Immersive", "Recognition"), Recognition.Enabled);
-            Events.Enabled = Get(() => settings.GetBool("Immersive", "EventStream"), Events.Enabled);   // v0.69.0
-            PlayerTags.On = Get(() => settings.GetBool("Immersive", "PlayerTags"), PlayerTags.On);   // v0.72.0
+            talkingHidesUi = Get(() => settings.GetBool("TalkWindow", "TalkingHidesUI"), talkingHidesUi);
+            talkingTime = Mathf.Clamp(Get(() => settings.GetInt("TalkWindow", "TalkingTime"), talkingTime), 0, 3);
+            portraitLighting = Get(() => settings.GetBool("Portraits", "PortraitLighting"), portraitLighting);
+            lightingStrength = Get(() => settings.GetFloat("Portraits", "LightingStrength"), lightingStrength);
+            InWorldPortrait.Enabled = Get(() => settings.GetBool("Portraits", "PortraitInWorld"), InWorldPortrait.Enabled);
+            InWorldPortrait.Shadows = Get(() => settings.GetBool("Portraits", "PortraitShadows"), InWorldPortrait.Shadows);
+            PrewarmEnabled = Get(() => settings.GetBool("Compatibility", "Prewarm"), PrewarmEnabled);
+            TalkPatches.AbsorbMessageBoxes = Get(() => settings.GetBool("Compatibility", "PopupsInConversation"), TalkPatches.AbsorbMessageBoxes);
+            ConversationLayout.MetaFeedOn = Get(() => settings.GetBool("TalkWindow", "MetaFeed"), ConversationLayout.MetaFeedOn);   // v0.42.1
+            InWorldPortrait.BrightnessCap = Get(() => settings.GetFloat("Portraits", "PortraitBrightnessCap"), InWorldPortrait.BrightnessCap);
+            spriteFade = Get(() => settings.GetBool("CameraAndZoom", "SpriteFade"), spriteFade);
+            portraitFade = Get(() => settings.GetBool("CameraAndZoom", "PortraitFade"), portraitFade);
+            spriteFadeStart = Mathf.Clamp01(Get(() => settings.GetFloat("CameraAndZoom", "SpriteFadeStart"), spriteFadeStart));
+            portraitFadeStart = Mathf.Clamp01(Get(() => settings.GetFloat("CameraAndZoom", "PortraitFadeStart"), portraitFadeStart));
+            ConversationLayout.ShowDisposition = Get(() => settings.GetBool("TalkWindow", "ShowDisposition"), ConversationLayout.ShowDisposition);
+            NpcDisposition.Display = Get(() => settings.GetInt("TalkWindow", "DispositionDisplay"), NpcDisposition.Display);
+            ConversationLayout.CategoriesLeft = Get(() => settings.GetBool("TalkWindow", "CategoriesLeft"), ConversationLayout.CategoriesLeft);
+            ConversationLayout.ShortTopics = Get(() => settings.GetBool("TalkWindow", "ShortTopics"), ConversationLayout.ShortTopics);
+            ConversationLayout.SmartTopics = Get(() => settings.GetBool("TalkWindow", "SmartTopicList"), ConversationLayout.SmartTopics);
+            ConversationLayout.TopicRelevance = Get(() => settings.GetBool("TalkWindow", "TopicRelevance"), ConversationLayout.TopicRelevance);
+            noStreetPortraits = Get(() => settings.GetBool("Portraits", "NoStreetPortraits"), noStreetPortraits);
+            DpMood.Enabled = Get(() => settings.GetBool("Portraits", "DialogueMood"), DpMood.Enabled);
+            Face.Enabled = Get(() => settings.GetBool("Portraits", "FaceSystem"), Face.Enabled);   // v0.87.0 face engine
+            noExteriorPortraits = Get(() => settings.GetBool("Portraits", "NoExteriorPortraits"), noExteriorPortraits);
+            LitPanel.ShowPortraits = Get(() => settings.GetBool("Portraits", "ShowPortrait"), LitPanel.ShowPortraits);
+            slideMode = Get(() => settings.GetInt("Portraits", "SlidePortrait"), slideMode);
+            LitPanel.HideSmall = Get(() => settings.GetBool("Portraits", "HideSmallPortraits"), LitPanel.HideSmall);
+            ConversationLayout.EdgeScan = Get(() => settings.GetBool("Portraits", "PortraitEdgeScan"), ConversationLayout.EdgeScan);
+            ConversationLayout.SolidEdgeFit = Mathf.Clamp(Get(() => settings.GetInt("Portraits", "SolidEdgeFit"), ConversationLayout.SolidEdgeFit), 0, 2);
+            questsInConversation = Get(() => settings.GetBool("Compatibility", "QuestsInConversation"), questsInConversation);
+            oneClickAsk = Get(() => settings.GetBool("TalkWindow", "OneClickAsk"), oneClickAsk);
+            ConversationLayout.FontChoice = Get(() => settings.GetInt("General", "Font"), ConversationLayout.FontChoice);
+            ConversationLayout.FontSize = Mathf.Clamp(Get(() => settings.GetFloat("General", "FontSize"), ConversationLayout.FontSize), 0.6f, 1.6f);
+            Retaliation.SilentEnabled = Get(() => settings.GetBool("InteractAndConsequences", "SilentTreatment"), Retaliation.SilentEnabled);
+            Retaliation.DemandEnabled = Get(() => settings.GetBool("OpinionAndSocialActs", "DemandChoice"), Retaliation.DemandEnabled);
+            Recognition.Enabled = Get(() => settings.GetBool("Conversation", "Recognition"), Recognition.Enabled);
+            Events.Enabled = Get(() => settings.GetBool("OpinionAndSocialActs", "EventStream"), Events.Enabled);   // v0.69.0
+            PlayerTags.On = Get(() => settings.GetBool("OpinionAndSocialActs", "PlayerTags"), PlayerTags.On);   // v0.72.0
             LongMemory.Enabled = Get(() => settings.GetBool("Immersive", "LongMemory"), LongMemory.Enabled);   // v0.74.0 system 7
             Witness.Enabled = Get(() => settings.GetBool("Immersive", "WitnessReactions"), Witness.Enabled);   // v0.76.0 system 8
             AreaOpinion.Enabled = Get(() => settings.GetBool("Immersive", "AreaOpinion"), AreaOpinion.Enabled);   // v0.76.1 system 9
-            DayMood.Enabled = Get(() => settings.GetBool("Immersive", "DayMood"), DayMood.Enabled);   // v0.79.0 day mood
-            Holidays.Enabled = Get(() => settings.GetBool("Immersive", "Holidays"), Holidays.Enabled);   // v0.88.0 holidays
-            CreatureVoice.Enabled = Get(() => settings.GetBool("Immersive", "CreatureVoices"), CreatureVoice.Enabled);   // v0.82.0 creature voice profiles
-            Peek.Enabled = Get(() => settings.GetBool("Immersive", "PeekRequest"), Peek.Enabled);
-            CureTalk.Enabled = Get(() => settings.GetBool("Immersive", "CureInTalk"), CureTalk.Enabled);
-            LowerPose.Enabled = Get(() => settings.GetBool("Mood", "LowerPose"), LowerPose.Enabled);   // v0.92.0 Lower portrait pose   // v0.91.0 cure disease in the talk
-            Training.Enabled = Get(() => settings.GetBool("Immersive", "TrainingInTalk"), Training.Enabled);   // v0.85.0 training in the sentence path   // v0.84.0 peek request + interaction moment
-            TownTalk.Enabled = Get(() => settings.GetBool("Immersive", "TownGossip"), TownTalk.Enabled);   // v0.53.0
-            ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Immersive", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
-            PortraitLookOn = Get(() => settings.GetBool("Immersive", "PortraitLook"), PortraitLookOn);   // v0.56.0
-            LookZoomSwitch = Get(() => settings.GetBool("Immersive", "LookZoomSwitch"), LookZoomSwitch);   // v0.56.2
-            PersonalSpaceOn = Get(() => settings.GetBool("Immersive", "PersonalSpace"), PersonalSpaceOn);   // v0.58.0
-            LookZoomMax = Get(() => settings.GetFloat("Window", "LookZoomMax"), LookZoomMax);
-            FlickSpeed = Get(() => settings.GetFloat("Window", "FlickSpeed"), FlickSpeed);
-            FlickDistance = Get(() => settings.GetFloat("Window", "FlickDistance"), FlickDistance);
-            ConversationLayout.DispFeedbackOn = Get(() => settings.GetBool("Window", "DispositionFeedback"), ConversationLayout.DispFeedbackOn);   // v0.60.5
-            ConversationLayout.BoxBacks = Get(() => settings.GetBool("Window", "BoxBackgrounds"), ConversationLayout.BoxBacks);   // v0.58.9
-            ConversationLayout.BoxBackAlpha = Get(() => settings.GetFloat("Window", "BoxBackgroundStrength"), ConversationLayout.BoxBackAlpha);
-            ConversationLayout.ModeStripOn = Get(() => settings.GetBool("Window", "InteractionButtons"), ConversationLayout.ModeStripOn);   // v0.57.0
+            DayMood.Enabled = Get(() => settings.GetBool("NpcPersonality", "DayMood"), DayMood.Enabled);   // v0.79.0 day mood
+            Holidays.Enabled = Get(() => settings.GetBool("NpcPersonality", "Holidays"), Holidays.Enabled);   // v0.88.0 holidays
+            CreatureVoice.Enabled = Get(() => settings.GetBool("NpcPersonality", "CreatureVoices"), CreatureVoice.Enabled);   // v0.82.0 creature voice profiles
+            Peek.Enabled = Get(() => settings.GetBool("Adult", "PeekRequest"), Peek.Enabled);
+            CureTalk.Enabled = Get(() => settings.GetBool("Conversation", "CureInTalk"), CureTalk.Enabled);
+            LowerPose.Enabled = Get(() => settings.GetBool("Portraits", "LowerPose"), LowerPose.Enabled);   // v0.92.0 Lower portrait pose   // v0.91.0 cure disease in the talk
+            Training.Enabled = Get(() => settings.GetBool("Conversation", "TrainingInTalk"), Training.Enabled);   // v0.85.0 training in the sentence path   // v0.84.0 peek request + interaction moment
+            TownTalk.Enabled = Get(() => settings.GetBool("OpinionAndSocialActs", "TownGossip"), TownTalk.Enabled);   // v0.53.0
+            ConversationLayout.KhajiitSpeechOn = Get(() => settings.GetBool("Conversation", "KhajiitSpeech"), ConversationLayout.KhajiitSpeechOn);   // v0.52.0
+            PortraitLookOn = Get(() => settings.GetBool("PortraitLook", "PortraitLook"), PortraitLookOn);   // v0.56.0
+            LookZoomSwitch = Get(() => settings.GetBool("PortraitLook", "LookZoomSwitch"), LookZoomSwitch);   // v0.56.2
+            PersonalSpaceOn = Get(() => settings.GetBool("InteractAndConsequences", "PersonalSpace"), PersonalSpaceOn);   // v0.58.0
+            LookZoomMax = Get(() => settings.GetFloat("PortraitLook", "LookZoomMax"), LookZoomMax);
+            FlickSpeed = Get(() => settings.GetFloat("PortraitLook", "FlickSpeed"), FlickSpeed);
+            FlickDistance = Get(() => settings.GetFloat("PortraitLook", "FlickDistance"), FlickDistance);
+            ConversationLayout.DispFeedbackOn = Get(() => settings.GetBool("TalkWindow", "DispositionFeedback"), ConversationLayout.DispFeedbackOn);   // v0.60.5
+            ConversationLayout.BoxBacks = Get(() => settings.GetBool("TalkWindow", "BoxBackgrounds"), ConversationLayout.BoxBacks);   // v0.58.9
+            ConversationLayout.BoxBackAlpha = Get(() => settings.GetFloat("TalkWindow", "BoxBackgroundStrength"), ConversationLayout.BoxBackAlpha);
+            ConversationLayout.ModeStripOn = Get(() => settings.GetBool("TalkWindow", "InteractionButtons"), ConversationLayout.ModeStripOn);   // v0.57.0
             // v0.85.3 (user 05:30) keyboard hotkeys
             ConversationLayout.HotkeysOn = Get(() => settings.GetBool("Hotkeys", "Enabled"), ConversationLayout.HotkeysOn);
             ConversationLayout.MenuWasd = Get(() => settings.GetBool("Hotkeys", "MenuWASD"), ConversationLayout.MenuWasd);
@@ -246,70 +246,70 @@ namespace ConversationMode
             ConversationLayout.KeyNormal = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Normal"), "2"), KeyCode.Alpha2);
             ConversationLayout.KeyBlunt = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Blunt"), "3"), KeyCode.Alpha3);
             ConversationLayout.KeyConfirm = ConversationLayout.ParseKey(Get(() => settings.GetString("Hotkeys", "Confirm"), "Return"), KeyCode.Return);
-            AboutTalk.Enabled = Get(() => settings.GetBool("Immersive", "AskAboutThem"), AboutTalk.Enabled);
-            NpcAge.Enabled = Get(() => settings.GetBool("Immersive", "AgeTag"), NpcAge.Enabled);   // v0.65.0
-            Prejudice.Enabled = Get(() => settings.GetBool("Immersive", "RacePrejudice"), Prejudice.Enabled);   // v0.66.0
-            AskRepeat.Enabled = Get(() => settings.GetBool("Immersive", "AskRepeat"), AskRepeat.Enabled);   // v0.67.13
-            NpcDisposition.SharedEnabled = Get(() => settings.GetBool("Immersive", "SharedDisposition"), NpcDisposition.SharedEnabled);
-            NpcDisposition.ShakeOnLoss = Get(() => settings.GetBool("Immersive", "OpinionShake"), NpcDisposition.ShakeOnLoss);
-            Retaliation.DodgePulseEnabled = Get(() => settings.GetBool("Immersive", "DodgePulse"), Retaliation.DodgePulseEnabled);
-            AboutTalk.ShowKnown = Get(() => settings.GetBool("Immersive", "ShowKnownInfo"), AboutTalk.ShowKnown);
-            TypedLabel.TypingOn = Get(() => settings.GetBool("Text", "TypedSpeech"), TypedLabel.TypingOn);
-            ConversationLayout.OneSentence = Get(() => settings.GetBool("Text", "OneSentencePerMessage"), ConversationLayout.OneSentence);   // v0.93.0
+            AboutTalk.Enabled = Get(() => settings.GetBool("Conversation", "AskAboutThem"), AboutTalk.Enabled);
+            NpcAge.Enabled = Get(() => settings.GetBool("NpcPersonality", "AgeTag"), NpcAge.Enabled);   // v0.65.0
+            Prejudice.Enabled = Get(() => settings.GetBool("NpcPersonality", "RacePrejudice"), Prejudice.Enabled);   // v0.66.0
+            AskRepeat.Enabled = Get(() => settings.GetBool("Conversation", "AskRepeat"), AskRepeat.Enabled);   // v0.67.13
+            NpcDisposition.SharedEnabled = Get(() => settings.GetBool("OpinionAndSocialActs", "SharedDisposition"), NpcDisposition.SharedEnabled);
+            NpcDisposition.ShakeOnLoss = Get(() => settings.GetBool("OpinionAndSocialActs", "OpinionShake"), NpcDisposition.ShakeOnLoss);
+            Retaliation.DodgePulseEnabled = Get(() => settings.GetBool("InteractAndConsequences", "DodgePulse"), Retaliation.DodgePulseEnabled);
+            AboutTalk.ShowKnown = Get(() => settings.GetBool("Conversation", "ShowKnownInfo"), AboutTalk.ShowKnown);
+            TypedLabel.TypingOn = Get(() => settings.GetBool("TextAndSubtitles", "TypedSpeech"), TypedLabel.TypingOn);
+            ConversationLayout.OneSentence = Get(() => settings.GetBool("TextAndSubtitles", "OneSentencePerMessage"), ConversationLayout.OneSentence);   // v0.93.0
             // v0.83.0 tone-styled subtitles
-            SubtitleStyle.On = Get(() => settings.GetBool("Text", "SubtitleStyles"), SubtitleStyle.On);
-            SubtitleStyle.CapsOn = Get(() => settings.GetBool("Text", "SubtitleCaps"), SubtitleStyle.CapsOn);
-            SubtitleStyle.SizeOn = Get(() => settings.GetBool("Text", "SubtitleSize"), SubtitleStyle.SizeOn);
-            SubtitleStyle.GreyOn = Get(() => settings.GetBool("Text", "SubtitleWhisperGrey"), SubtitleStyle.GreyOn);
-            SubtitleStyle.ShakeOn = Get(() => settings.GetBool("Text", "SubtitleShake"), SubtitleStyle.ShakeOn);
-            SubtitleStyle.VoiceOn = Get(() => settings.GetBool("Text", "SubtitleVoice"), SubtitleStyle.VoiceOn);
-            SubtitleStyle.LeanOn = Get(() => settings.GetBool("Text", "SubtitleWhisperLean"), SubtitleStyle.LeanOn);
-            MouthOverlay.Enabled = Get(() => settings.GetBool("Text", "LipSync"), MouthOverlay.Enabled);
-            VoiceClick.Mode = Mathf.Clamp(Get(() => settings.GetInt("Text", "Voice"), VoiceClick.Mode), 0, 2);   // v0.45.0: Off / Generic / Race specific
+            SubtitleStyle.On = Get(() => settings.GetBool("TextAndSubtitles", "SubtitleStyles"), SubtitleStyle.On);
+            SubtitleStyle.CapsOn = Get(() => settings.GetBool("TextAndSubtitles", "SubtitleCaps"), SubtitleStyle.CapsOn);
+            SubtitleStyle.SizeOn = Get(() => settings.GetBool("TextAndSubtitles", "SubtitleSize"), SubtitleStyle.SizeOn);
+            SubtitleStyle.GreyOn = Get(() => settings.GetBool("TextAndSubtitles", "SubtitleWhisperGrey"), SubtitleStyle.GreyOn);
+            SubtitleStyle.ShakeOn = Get(() => settings.GetBool("TextAndSubtitles", "SubtitleShake"), SubtitleStyle.ShakeOn);
+            SubtitleStyle.VoiceOn = Get(() => settings.GetBool("TextAndSubtitles", "SubtitleVoice"), SubtitleStyle.VoiceOn);
+            SubtitleStyle.LeanOn = Get(() => settings.GetBool("TextAndSubtitles", "SubtitleWhisperLean"), SubtitleStyle.LeanOn);
+            MouthOverlay.Enabled = Get(() => settings.GetBool("TextAndSubtitles", "LipSync"), MouthOverlay.Enabled);
+            VoiceClick.Mode = Mathf.Clamp(Get(() => settings.GetInt("General", "Voice"), VoiceClick.Mode), 0, 2);   // v0.45.0: Off / Generic / Race specific
             VoiceClick.Enabled = VoiceClick.Mode > 0;
-            RaceBarks.Nya = Get(() => settings.GetBool("Text", "NyaVoices"), RaceBarks.Nya);   // v0.48.3
-            VoiceClick.Volume = Get(() => settings.GetFloat("Text", "VoiceVolume"), VoiceClick.Volume);
-            SoundStyle.SD = Get(() => settings.GetInt("Text", "SoundStyle"), SoundStyle.SD ? 0 : 1) == 0;   // v0.99.9 (user go 12-23 02:03, sound toggle thread): 0 = SD (90s), 1 = HD
-            TypedLabel.Speed = Mathf.Clamp(Get(() => settings.GetFloat("Text", "TypingSpeed"), TypedLabel.Speed), 0.5f, 2.5f);
-            Social.Enabled = Get(() => settings.GetBool("Immersive", "ImmersiveMode"), Social.Enabled);
-            ImmersiveNames.HideNames = Get(() => settings.GetBool("Immersive", "HideNames"), ImmersiveNames.HideNames);
-            EyesUpHere.Enabled = Get(() => settings.GetBool("Immersive", "EyesUpHere"), EyesUpHere.Enabled);
+            RaceBarks.Nya = Get(() => settings.GetBool("General", "NyaVoices"), RaceBarks.Nya);   // v0.48.3
+            VoiceClick.Volume = Get(() => settings.GetFloat("General", "VoiceVolume"), VoiceClick.Volume);
+            SoundStyle.SD = Get(() => settings.GetInt("General", "SoundStyle"), SoundStyle.SD ? 0 : 1) == 0;   // v0.99.9 (user go 12-23 02:03, sound toggle thread): 0 = SD (90s), 1 = HD
+            TypedLabel.Speed = Mathf.Clamp(Get(() => settings.GetFloat("TextAndSubtitles", "TypingSpeed"), TypedLabel.Speed), 0.5f, 2.5f);
+            Social.Enabled = Get(() => settings.GetBool("General", "ImmersiveMode"), Social.Enabled);
+            ImmersiveNames.HideNames = Get(() => settings.GetBool("Conversation", "HideNames"), ImmersiveNames.HideNames);
+            EyesUpHere.Enabled = Get(() => settings.GetBool("InteractAndConsequences", "EyesUpHere"), EyesUpHere.Enabled);
             ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "ContextualResponses"), ContextualResponses.Enabled);
-            ContextualResponses.Enabled = Get(() => settings.GetBool("Immersive", "SecondChances"), ContextualResponses.Enabled);   // v0.50.4 (user): the feature is called "Second chances"; old key still read
-            ThreatFistsOn = Get(() => settings.GetBool("Immersive", "ThreatFists"), ThreatFistsOn);   // v0.94.0
-            ConversationLayout.QuickPanel = Get(() => settings.GetBool("Immersive", "QuickReplies"), ConversationLayout.QuickPanel);   // v0.95.0
-            ConversationLayout.QuickTimeScale = Get(() => settings.GetFloat("Immersive", "QuickReplyTime"), ConversationLayout.QuickTimeScale);   // v0.95.0
-            ConversationLayout.HandSize = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "HandSize"), ConversationLayout.HandSize), 0.5f, 4f);   // v0.97.6
-            MinigameBanterOn = Get(() => settings.GetBool("Immersive", "MinigameBanter"), MinigameBanterOn);   // v0.96.0
-            CustomMusicOn = Get(() => settings.GetBool("Text", "CustomMusic"), CustomMusicOn);   // v0.99.44 (user 12-23): the mod's own music (minigames, A.S.S. scenes)
-            SoundStyle.MusicSD = Get(() => settings.GetInt("Text", "MusicStyle"), SoundStyle.MusicSD ? 0 : 1) == 0;   // v0.99.44: 0 = SD, 1 = HD (default)
-            InteractEnabled = Get(() => settings.GetBool("Immersive", "InteractMode"), InteractEnabled);   // v0.63.0
-            TouchEnabled = Get(() => settings.GetBool("Immersive", "Touch"), TouchEnabled);   // v0.99.5 touch Phase 1
-            DoubleDownOn = Get(() => settings.GetBool("Immersive", "DoubleDown"), DoubleDownOn);   // v0.99.22 double down
-            TouchInviteOn = Get(() => settings.GetBool("Immersive", "TouchInvites"), TouchInviteOn);   // v0.99.27 touch invites
-            Ass.Enabled = Get(() => settings.GetBool("Immersive", "ASS"), Ass.Enabled);   // v0.99.38 A.S.S. scenes
-            ServiceComments = Get(() => settings.GetBool("Immersive", "ServiceComments"), ServiceComments);   // v0.62.0
-            Retaliation.Enabled = Get(() => settings.GetBool("Immersive", "Retaliation"), Retaliation.Enabled);
-            Retaliation.DismissEnabled = Get(() => settings.GetBool("Immersive", "Dismiss"), Retaliation.DismissEnabled);
-            Retaliation.MaxRuthless = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "MaxRuthlessness"), Retaliation.MaxRuthless), 0, 3);
-            Retaliation.Deadly = Get(() => settings.GetBool("Immersive", "DeadlyRetaliation"), Retaliation.Deadly);
-            Retaliation.TempleMode = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "TempleBehaviour"), Retaliation.TempleMode), 0, 1);
-            Retaliation.HitStyle = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "HitStyle"), Retaliation.HitStyle), 0, 2);
-            ToneFeedback.Mode = Mathf.Clamp(Get(() => settings.GetInt("Immersive", "SkillFeedback"), ToneFeedback.Mode), 0, 2);
-            GlanceChecks.Enabled = Get(() => settings.GetBool("Immersive", "GlanceChecks"), GlanceChecks.Enabled);
-            GlanceChecks.IntelligenceGate = Get(() => settings.GetBool("Immersive", "IntelligenceGate"), GlanceChecks.IntelligenceGate);
-            GlanceChecks.RaceAffinity = Get(() => settings.GetBool("Immersive", "RaceAffinity"), GlanceChecks.RaceAffinity);
-            IdleTalk.Enabled = Get(() => settings.GetBool("Immersive", "IdleComments"), IdleTalk.Enabled);
-            Archetypes.Enabled = Get(() => settings.GetBool("Immersive", "Archetypes"), Archetypes.Enabled);
-            Tastes.Enabled = Get(() => settings.GetBool("Immersive", "TasteRemarks"), Tastes.Enabled);
-            GuildKnowledge.Enabled = Get(() => settings.GetBool("Immersive", "GuildSecrecy"), GuildKnowledge.Enabled);
-            FactionFeelings.Enabled = Get(() => settings.GetBool("Immersive", "FactionFeelings"), FactionFeelings.Enabled);
-            GuildEnvy.Enabled = Get(() => settings.GetBool("Immersive", "GuildEnvy"), GuildEnvy.Enabled);
-            SocialActs.BribeOn = Get(() => settings.GetBool("Immersive", "Bribe"), SocialActs.BribeOn);
-            SocialActs.IntimidateOn = Get(() => settings.GetBool("Immersive", "Intimidate"), SocialActs.IntimidateOn);
-            IdleTalk.Delay = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "IdleDelay"), IdleTalk.Delay), 5f, 120f);
-            IdleTalk.StageGap = Mathf.Clamp(Get(() => settings.GetFloat("Immersive", "IdleStageGap"), IdleTalk.StageGap), 5f, 120f);
-            EyesUpHere.LewdLines = Get(() => settings.GetBool("Immersive", "LewdLines"), EyesUpHere.LewdLines);
+            ContextualResponses.Enabled = Get(() => settings.GetBool("OpinionAndSocialActs", "SecondChances"), ContextualResponses.Enabled);   // v0.50.4 (user): the feature is called "Second chances"; old key still read
+            ThreatFistsOn = Get(() => settings.GetBool("OpinionAndSocialActs", "ThreatFists"), ThreatFistsOn);   // v0.94.0
+            ConversationLayout.QuickPanel = Get(() => settings.GetBool("OpinionAndSocialActs", "QuickReplies"), ConversationLayout.QuickPanel);   // v0.95.0
+            ConversationLayout.QuickTimeScale = Get(() => settings.GetFloat("OpinionAndSocialActs", "QuickReplyTime"), ConversationLayout.QuickTimeScale);   // v0.95.0
+            ConversationLayout.HandSize = Mathf.Clamp(Get(() => settings.GetFloat("InteractAndConsequences", "HandSize"), ConversationLayout.HandSize), 0.5f, 4f);   // v0.97.6
+            MinigameBanterOn = Get(() => settings.GetBool("Adult", "MinigameBanter"), MinigameBanterOn);   // v0.96.0
+            CustomMusicOn = Get(() => settings.GetBool("General", "CustomMusic"), CustomMusicOn);   // v0.99.44 (user 12-23): the mod's own music (minigames, A.S.S. scenes)
+            SoundStyle.MusicSD = Get(() => settings.GetInt("General", "MusicStyle"), SoundStyle.MusicSD ? 0 : 1) == 0;   // v0.99.44: 0 = SD, 1 = HD (default)
+            InteractEnabled = Get(() => settings.GetBool("InteractAndConsequences", "InteractMode"), InteractEnabled);   // v0.63.0
+            TouchEnabled = Get(() => settings.GetBool("InteractAndConsequences", "Touch"), TouchEnabled);   // v0.99.5 touch Phase 1
+            DoubleDownOn = Get(() => settings.GetBool("InteractAndConsequences", "DoubleDown"), DoubleDownOn);   // v0.99.22 double down
+            TouchInviteOn = Get(() => settings.GetBool("InteractAndConsequences", "TouchInvites"), TouchInviteOn);   // v0.99.27 touch invites
+            Ass.Enabled = Get(() => settings.GetBool("Adult", "ASS"), Ass.Enabled);   // v0.99.38 A.S.S. scenes
+            ServiceComments = Get(() => settings.GetBool("Conversation", "ServiceComments"), ServiceComments);   // v0.62.0
+            Retaliation.Enabled = Get(() => settings.GetBool("InteractAndConsequences", "Retaliation"), Retaliation.Enabled);
+            Retaliation.DismissEnabled = Get(() => settings.GetBool("InteractAndConsequences", "Dismiss"), Retaliation.DismissEnabled);
+            Retaliation.MaxRuthless = Mathf.Clamp(Get(() => settings.GetInt("InteractAndConsequences", "MaxRuthlessness"), Retaliation.MaxRuthless), 0, 3);
+            Retaliation.Deadly = Get(() => settings.GetBool("InteractAndConsequences", "DeadlyRetaliation"), Retaliation.Deadly);
+            Retaliation.TempleMode = Mathf.Clamp(Get(() => settings.GetInt("InteractAndConsequences", "TempleBehaviour"), Retaliation.TempleMode), 0, 1);
+            Retaliation.HitStyle = Mathf.Clamp(Get(() => settings.GetInt("InteractAndConsequences", "HitStyle"), Retaliation.HitStyle), 0, 2);
+            ToneFeedback.Mode = Mathf.Clamp(Get(() => settings.GetInt("OpinionAndSocialActs", "SkillFeedback"), ToneFeedback.Mode), 0, 2);
+            GlanceChecks.Enabled = Get(() => settings.GetBool("NpcPersonality", "GlanceChecks"), GlanceChecks.Enabled);
+            GlanceChecks.IntelligenceGate = Get(() => settings.GetBool("NpcPersonality", "IntelligenceGate"), GlanceChecks.IntelligenceGate);
+            GlanceChecks.RaceAffinity = Get(() => settings.GetBool("NpcPersonality", "RaceAffinity"), GlanceChecks.RaceAffinity);
+            IdleTalk.Enabled = Get(() => settings.GetBool("Conversation", "IdleComments"), IdleTalk.Enabled);
+            Archetypes.Enabled = Get(() => settings.GetBool("NpcPersonality", "Archetypes"), Archetypes.Enabled);
+            Tastes.Enabled = Get(() => settings.GetBool("NpcPersonality", "TasteRemarks"), Tastes.Enabled);
+            GuildKnowledge.Enabled = Get(() => settings.GetBool("NpcPersonality", "GuildSecrecy"), GuildKnowledge.Enabled);
+            FactionFeelings.Enabled = Get(() => settings.GetBool("NpcPersonality", "FactionFeelings"), FactionFeelings.Enabled);
+            GuildEnvy.Enabled = Get(() => settings.GetBool("NpcPersonality", "GuildEnvy"), GuildEnvy.Enabled);
+            SocialActs.BribeOn = Get(() => settings.GetBool("OpinionAndSocialActs", "Bribe"), SocialActs.BribeOn);
+            SocialActs.IntimidateOn = Get(() => settings.GetBool("OpinionAndSocialActs", "Intimidate"), SocialActs.IntimidateOn);
+            IdleTalk.Delay = Mathf.Clamp(Get(() => settings.GetFloat("Conversation", "IdleDelay"), IdleTalk.Delay), 5f, 120f);
+            IdleTalk.StageGap = Mathf.Clamp(Get(() => settings.GetFloat("Conversation", "IdleStageGap"), IdleTalk.StageGap), 5f, 120f);
+            EyesUpHere.LewdLines = Get(() => settings.GetBool("Adult", "LewdLines"), EyesUpHere.LewdLines);
 
             // Turned on from the in-game settings window: patch now (turning it off is handled by the patch itself).
             if ((alwaysTalk || RefusalLines.Enabled || RefusalLines.GreetingsEnabled || Social.Enabled) && Instance != null)

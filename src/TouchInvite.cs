@@ -105,7 +105,7 @@ namespace ConversationMode
         internal void TouchInviteClear(string why)
         {
             ConversationLayout lay = CurrentLayout();
-            if (TiShowing(lay)) { lay.ClearResponseRows(); ConversationLayout.GoldHud = false; Debug.Log("[ConversationMode] Touch invite: offer " + why + "."); }
+            if (lay != null) lay.WithOffer(() => { if (TiShowing(lay)) { lay.ClearResponseRows(); ConversationLayout.GoldHud = false; Debug.Log("[ConversationMode] Touch invite: offer " + why + "."); } });   // v0.99.47
             tiVersion = -1; tiOffer = null;
         }
 

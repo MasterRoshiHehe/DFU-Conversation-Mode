@@ -1256,7 +1256,7 @@ namespace ConversationMode
         void CloseResponses(ContextualResponses.Ev e, bool closeEvent = true, bool endOffer = true)
         {
             ConversationLayout lay = CurrentLayout();
-            if (lay != null) { lay.OfferToneLock = false; lay.ClearResponseRows(); if (endOffer) lay.EndOffer(); }
+            if (lay != null) { lay.OfferToneLock = false; lay.WithOffer(lay.ClearResponseRows); if (endOffer) lay.EndOffer(); }   // v0.99.47: also an offer kept aside
             if (e != null && closeEvent && e.Demand != null && !e.Demand.Done && (e.Closed || (e.C != null && e.C.Npc != null && e.C.Npc.WalkedOut)))
                 ContextualResponses.LapseDemand(e.Demand, "the NPC ended the talk");   // v0.50.1: no second punishment
             else if (e != null && closeEvent && e.Demand != null && !e.Demand.Done)

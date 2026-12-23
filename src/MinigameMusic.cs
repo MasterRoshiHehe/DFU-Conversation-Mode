@@ -4,7 +4,8 @@
 // scene (scenes have their own music). Fades in and out; the game's music is MUTED while it plays (v0.99.45, user 23:30,
 // GameMusicMute) and comes back once it has faded out.
 // Files: CMMusic_Minigame.bytes (OGG, HD) and CMMusic_Minigame_SD.bytes (OGG, make_sd recipe: low-pass 4.5 kHz, mono,
-// 11025 Hz, 8-bit quantised), streamed through OggAudio.Streamed (decoded as it plays, nothing big in memory).
+// 11025 Hz, 8-bit quantised), played through OggAudio.Ring (v0.99.48: a 4 s looping clip refilled ahead of the play head
+// on the main thread; the 0.99.44 PCMReader stream played silence in game).
 // Settings Text > CustomMusic (on/off, also A.S.S. scene music) and Text > MusicStyle (SD/HD, default HD), in all presets.
 
 using System;
@@ -22,7 +23,8 @@ namespace ConversationMode
         const float MgFadeIn = 0.8f, MgFadeOut = 1.2f;
 
         AudioSource mgSource;
-        OggAudio.Streamed mgStream;
+        OggAudio.Ring mgStream;
+        float mgCheckAt = -1f;   // v0.99.47: one log line about the playback a few seconds after it starts
         bool mgStreamSD, mgFailed;
         float mgVol;   // 0..1 of the music volume
 
@@ -47,8 +49,8 @@ namespace ConversationMode
                 if (mgStream == null || mgStreamSD != SoundStyle.MusicSD) MinigameMusicOpen();
                 if (mgStream != null && mgSource != null && !mgSource.isPlaying)
                 {
-                    mgSource.clip = mgStream.Clip;
-                    mgSource.Play();
+                    if (mgSource.clip != mgStream.Clip) { mgSource.clip = mgStream.Clip; mgStream.Pump(null); mgSource.Play(); mgCheckAt = Time.unscaledTime + 3f; }
+                    else mgSource.UnPause();
                     if (HiddenLog) Debug.Log("[ConversationMode] Minigame music: on (" + game + ", " + (mgStreamSD ? "SD" : "HD") + ").");
                 }
                 mgVol = Mathf.Min(1f, mgVol + dt / MgFadeIn);
@@ -57,6 +59,13 @@ namespace ConversationMode
             float master = 1f;
             try { master = DaggerfallUnity.Settings.MusicVolume; } catch { }
             if (mgSource != null) mgSource.volume = mgVol * master;
+            if (mgStream != null && mgSource != null && mgSource.isPlaying) mgStream.Pump(mgSource);   // v0.99.47 refill ahead of the play head
+            if (mgCheckAt > 0f && Time.unscaledTime >= mgCheckAt && mgStream != null && mgSource != null)
+            {
+                mgCheckAt = -1f;
+                Debug.Log(string.Format("[ConversationMode] Minigame music check: playing {0}, time {1:0.0} s, volume {2:0.00} (music volume {3:0.00}), decoded {4} block(s), peak {5:0.000}{6}.",
+                    mgSource.isPlaying, mgSource.time, mgSource.volume, master, mgStream.Reads, mgStream.Peak, mgStream.Error != null ? ", error " + mgStream.Error : ""));
+            }
             if (mgVol <= 0f && game == null && mgSource != null && mgSource.isPlaying)
                 mgSource.Pause();   // resumes where it was the next time a minigame starts in this talk
             GameMusicMute.Hold("minigame", mgSource != null && mgSource.isPlaying);   // v0.99.45: muted while ours plays
@@ -78,7 +87,7 @@ namespace ConversationMode
                     if (t != null) { b = t.bytes; Resources.UnloadAsset(t); }
                 }
                 if (b == null || !OggAudio.IsOgg(b)) { mgFailed = true; Debug.Log("[ConversationMode] Minigame music: " + MinigameMusicAsset + " not in the mod (or not OGG)."); return; }
-                mgStream = OggAudio.Streamed.Open(MinigameMusicAsset + (sd ? "_SD" : ""), b);
+                mgStream = OggAudio.Ring.Open(MinigameMusicAsset + (sd ? "_SD" : ""), b);
                 mgStreamSD = SoundStyle.MusicSD;
                 if (mgSource == null)
                 {
@@ -88,7 +97,7 @@ namespace ConversationMode
                     mgSource.spatialBlend = 0f; mgSource.playOnAwake = false; mgSource.ignoreListenerPause = true; mgSource.loop = true;
                 }
                 mgSource.volume = 0f;
-                Debug.Log("[ConversationMode] Minigame music ready (" + (sd ? "SD" : "HD") + ", " + mgStream.Clip.length.ToString("0") + " s, streamed).");
+                Debug.Log("[ConversationMode] Minigame music ready (" + (sd ? "SD" : "HD") + ", " + mgStream.Rate + " Hz, " + mgStream.Channels + " ch, refilled ring).");
             }
             catch (Exception e) { mgFailed = true; Debug.LogWarning("[ConversationMode] Minigame music not loaded: " + e.Message); MinigameMusicClose(false); }
         }
