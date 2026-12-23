@@ -24,7 +24,7 @@ for folder in ("data", "assets/icons", "assets/mouth", "mod", "mod/prebuilt"):
     for f in (ROOT / folder).glob("*"):
         if f.is_file():
             pool[f.name] = f
-for f in (ROOT / "assets/audio").rglob("*.wav"):
+for f in [x for x in (ROOT / "assets/audio").rglob("*") if x.suffix in (".wav", ".bytes")]:
     pool["Voices/" + f.name if f.parent.name == "Voices" else f.name] = f
 
 stage = ROOT / "stage"
