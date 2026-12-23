@@ -8981,3 +8981,99 @@ Hands off, or lose fingers.
 [Interact:Touch:Sore:Activity:Intercourse:Sly]
 Enough. I'm sore, and my knife isn't.
 Stop. That's the end of it.
+
+# Prisoner overhaul (NPC Writer 2, keys prisoner-overhaul-keys-0.99.36.md, user go 12-23 15:30 local): tied-up prisoners plead; never ask to be freed.
+[Interact:Touch:Plead]
+Please, don't. I can't even pull away.
+Please, I'm begging you, leave me be.
+No, please. I'm bound, I can't stop you, so please stop yourself.
+Please. Haven't I suffered enough in here?
+I can't move away. Please, take your hand back.
+[Interact:Touch:Plead:Breasts]
+Please, not there. I can't even cover myself.
+Please, don't touch me there. I'm begging.
+No, please, not there. I've nothing left but this.
+[Interact:Touch:Plead:Butt]
+Please, don't. I can't turn away from you.
+Please, stop. Have some pity.
+No, please. I'm tied, I can't even step aside.
+[Interact:Touch:Plead:Crotch]
+Please, no, not there. I beg you.
+Please, stop, I'm helpless here.
+No, please. Not like this, not while I'm bound.
+[Interact:Touch:Plead:Chest]
+Please, don't. My heart's pounding enough.
+Please, lift your hand from me. I'm begging.
+Please, I can barely breathe as it is.
+[Interact:Touch:Plead:Body]
+Please, keep your hands off me.
+Please, I can't escape your touch. Don't.
+Please, no. I'm frightened enough.
+[Interact:Touch:Plead:Squeeze:Breasts]
+Please, let go. It hurts, and I can't get away.
+Please, stop squeezing, I'm begging.
+Please, you're hurting me there. Let go.
+[Interact:Touch:Plead:Squeeze:Butt]
+Please, stop squeezing. I can't twist away.
+Please, let go of me. It hurts.
+Please, that's too hard. I'm begging you.
+[Interact:Touch:Plead:Squeeze:Crotch]
+Please, let go of me, I beg you.
+Please, no, you're hurting me. Stop.
+Please, stop. I can't even close my legs.
+[Interact:Touch:Plead:Happy]
+Please, I thought you were kind. Don't do this.
+Please, I liked you. Don't make me afraid of you.
+Please, you seemed decent. Stop.
+[Interact:Touch:Plead:Neutral]
+Please, just leave me be.
+Please. I'm not going anywhere. Don't.
+Please, I've nothing to give you.
+[Interact:Touch:Plead:Angry]
+Please, I'm begging, even you can't be this cruel.
+Please, stop. I'll beg if I must.
+Please. Is this what you came for?
+[Interact:Touch:Plead:Role:Prisoner]
+Please, I'm a prisoner, not a plaything.
+Please, they've taken everything else. Not this too.
+Please, I can't fight back. Don't.
+[Interact:Touch:Plead:Role:Prisoner:Castle]
+Please, the gaolers are cruel enough. Not you too.
+Please, I've rotted in these royal cells long enough. Don't.
+Please, have mercy. I'm only a prisoner of the crown.
+[Interact:Touch:Plead:Role:Prisoner:Prison]
+Please, the guards already do as they like. Don't you.
+Please, I'm locked in here. Leave me some dignity.
+Please, there's nothing I can do in these irons. Stop.
+[Interact:Touch:Plead:Role:Prisoner:Stronghold]
+Please, the raiders are bad enough. Don't.
+Please, they'll hear, and they'll punish me for it.
+Please, I'm only a captive. Leave me alone.
+[Interact:Touch:Plead:Role:Prisoner:Lair]
+Please, I've had enough of being handled.
+Please, whatever you are, leave me be.
+Please, I'm only waiting to be fed to something. Don't make it worse.
+[Interact:Touch:Plead:Role:Prisoner:Crypt]
+Please, the dead have cold hands. Yours shouldn't be cruel.
+Please, I'm only waiting for their next rite. Don't.
+Please, not in this awful place. Leave me be.
+[Interact:Touch:Plead:Role:Prisoner:Cave]
+Please, it's dark and cold enough down here. Don't.
+Please, I'm chained to the rock. Have pity.
+Please, leave me alone in my dark.
+[Interact:Touch:Plead:Role:Prisoner:Ruin]
+Please, these old stones have seen enough cruelty.
+Please, I've been left down here to rot. Don't.
+Please, have some pity for someone forgotten.
+[Interact:Touch:Plead:Role:Prisoner:Lantern]
+Please, they make me endure enough of this here. Not you too.
+Please, I'm held here against my will. Don't touch me.
+Please, I didn't choose this house. Leave me be.
+[Interact:Touch:Plead:Role:Prisoner:Town]
+Please, the whole town has gawked at me already. Don't touch me too.
+Please, I'm in the cells, not on offer.
+Please, I'll serve my time. Leave me be.
+[Interact:Touch:Plead:Role:Prisoner:Outside]
+Please, everyone passing can see. Don't.
+Please, I'm in irons in the open. Have some decency.
+Please, I can't even shield myself from the street.

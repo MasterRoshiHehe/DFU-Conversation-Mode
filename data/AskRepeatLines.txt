@@ -685,3 +685,193 @@ No more on that.
 [Ask:Repeat:3:Age:Elderly]
 I've told you twice. Ask someone else, child.
 No more. My voice is tired.
+
+# Prisoner overhaul (NPC Writer 2, keys prisoner-overhaul-keys-0.99.36.md, user go 12-23 15:30 local): tied-up prisoners plead; never ask to be freed.
+[Ask:Prisoner]
+I've been locked up here. How would I know?
+I haven't seen the outside in a long while. Ask someone free.
+Locked up as I am, the world's moved on without me.
+You're asking someone in chains for directions?
+I know these walls and nothing else anymore.
+[Ask:Prisoner:Happy]
+I'd gladly help, truly, but I've been shut away too long to know.
+I wish I could tell you. I haven't been out in ages.
+Sorry, friend. My world's this cell now.
+[Ask:Prisoner:Neutral]
+I wouldn't know. I've been locked up.
+Ask someone who can walk out of here.
+How should I know? Look where I am.
+[Ask:Prisoner:Angry]
+Do I look like I've been out and about?
+Ask your questions to someone who isn't chained.
+I'm a prisoner, not a guide. Leave it.
+[Ask:Prisoner:LocalBuilding]
+I couldn't tell you where anything is now. I've been in here too long.
+Buildings? I've stared at the same wall for weeks.
+The town might have changed for all I know. I've been locked away.
+[Ask:Prisoner:Regional]
+Other towns? I can't even see the sky from here.
+I've been locked up too long to know the roads now.
+Ask a traveller. I'm going nowhere.
+[Ask:Prisoner:Person]
+I haven't seen anyone but my gaolers in a long time.
+People? I couldn't say. Nobody visits a prisoner.
+Whoever that is, they haven't come down here.
+[Ask:Prisoner:Thing]
+Where would I find anything, locked in here?
+I've nothing and know of nothing. Ask elsewhere.
+If I knew where to find things, would I still be sitting here?
+[Ask:Prisoner:OrganizationInfo]
+Whatever they're up to now, I haven't heard. Not in here.
+News doesn't reach the cells. I couldn't say.
+I knew about them once. I've been locked up too long.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Castle]
+Somewhere above these dungeons, I suppose. I haven't seen the streets in months.
+The court's cells don't come with windows. I couldn't say.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Prison]
+The prison walls are all I know. I couldn't tell you.
+I'd need to see the streets to tell you, and I can't.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Stronghold]
+The raiders brought me here blindfolded. I don't even know where this is.
+I couldn't find the town from here, let alone a building in it.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Lair]
+I was dragged here in the dark. I don't know where anything is.
+Out there? I can barely remember what out there looks like.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Crypt]
+Down among the dead, the living world feels very far away. I couldn't say.
+I've been in this tomb so long I've forgotten the streets.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Cave]
+Down in this cave, I couldn't tell you which way the town lies.
+All I know is rock and the dripping. I couldn't say.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Ruin]
+These ruins are all I've seen for weeks. I couldn't tell you.
+I don't even know how far the nearest town is from here.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Lantern]
+They don't let me out of this house. I couldn't tell you where anything is.
+All I know of this town is this house's walls.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Town]
+I'm in the town cells. I know where the cells are, and that's all.
+I knew the streets once. I haven't walked them in a while.
+[Ask:Prisoner:LocalBuilding:Role:Prisoner:Outside]
+I can see the street from these irons, but no further. Ask someone free.
+I've watched people walk past for days. I couldn't tell you where they went.
+[Ask:Prisoner:Regional:Role:Prisoner:Castle]
+Other cities? I can't see past the walls of this castle.
+The roads beyond these dungeons? I've forgotten them.
+[Ask:Prisoner:Regional:Role:Prisoner:Prison]
+Other towns? I haven't left this prison in ages.
+The roads may as well be dreams to me now.
+[Ask:Prisoner:Regional:Role:Prisoner:Stronghold]
+I don't even know which province this hold sits in.
+The raiders never told me where we were. I couldn't say.
+[Ask:Prisoner:Regional:Role:Prisoner:Lair]
+Towns? I can't remember the way to any of them.
+I don't know where this lair is, let alone anywhere else.
+[Ask:Prisoner:Regional:Role:Prisoner:Crypt]
+Down here, the towns feel like another life.
+I couldn't point you to the next town from this tomb.
+[Ask:Prisoner:Regional:Role:Prisoner:Cave]
+The roads? I've only seen this cave for weeks.
+I don't know where this cave even is. I'm sorry.
+[Ask:Prisoner:Regional:Role:Prisoner:Ruin]
+I couldn't tell you the way to any town from these ruins.
+I don't know how far I was carried to get here.
+[Ask:Prisoner:Regional:Role:Prisoner:Lantern]
+I haven't left this house since they brought me. I couldn't say.
+Other towns? They don't let me past the threshold of this house.
+[Ask:Prisoner:Regional:Role:Prisoner:Town]
+I know this town's cells, and that's all I know now.
+Other places? I've been locked up too long to say.
+[Ask:Prisoner:Regional:Role:Prisoner:Outside]
+I can't go anywhere in these irons, so I've stopped thinking about roads.
+The traders who pass might know. I don't.
+[Ask:Prisoner:Person:Role:Prisoner:Castle]
+The only faces I see are the gaolers'. I couldn't say.
+Nobody from court visits the dungeons. I wouldn't know.
+[Ask:Prisoner:Person:Role:Prisoner:Prison]
+The warden, the guards, and the rats. That's who I know now.
+I haven't seen anyone outside these walls in ages.
+[Ask:Prisoner:Person:Role:Prisoner:Stronghold]
+I know the raiders' faces too well, and nobody else's anymore.
+Nobody comes here but the raiders. I couldn't say.
+[Ask:Prisoner:Person:Role:Prisoner:Lair]
+The only visitors here aren't people. I couldn't tell you.
+I've not seen a friendly face in a long time.
+[Ask:Prisoner:Person:Role:Prisoner:Crypt]
+The only company down here is long dead.
+I haven't seen a living face in days. Ask elsewhere.
+[Ask:Prisoner:Person:Role:Prisoner:Cave]
+Nobody comes down here but my captors.
+I couldn't tell you who's who out there anymore.
+[Ask:Prisoner:Person:Role:Prisoner:Ruin]
+Nobody comes to these ruins but those who keep me.
+I don't know anyone out there anymore.
+[Ask:Prisoner:Person:Role:Prisoner:Lantern]
+I only see the house's patrons and keepers. I couldn't say.
+Whoever that is, they haven't been through this house.
+[Ask:Prisoner:Person:Role:Prisoner:Town]
+I see the guards and the other prisoners. That's all.
+Whoever that is, they haven't been thrown in here with me.
+[Ask:Prisoner:Person:Role:Prisoner:Outside]
+People walk past me all day, but I don't know their names.
+They stare and walk on. I couldn't say who's who.
+[Ask:Prisoner:Thing:Role:Prisoner:Castle]
+Things? I don't even have a blanket in these royal cells.
+I couldn't tell you where to find anything from this dungeon.
+[Ask:Prisoner:Thing:Role:Prisoner:Prison]
+They took everything from me when I came in. I couldn't say.
+I can't even find a dry corner in this place.
+[Ask:Prisoner:Thing:Role:Prisoner:Stronghold]
+The raiders keep their loot to themselves. I couldn't say where.
+I've had nothing but rope and scraps since they took me.
+[Ask:Prisoner:Thing:Role:Prisoner:Lair]
+Whatever you're after, I've not seen it in this dark.
+I couldn't tell you. They took all I had.
+[Ask:Prisoner:Thing:Role:Prisoner:Crypt]
+The dead keep their own treasures. I couldn't say where.
+Down here, I've only seen bones and candles.
+[Ask:Prisoner:Thing:Role:Prisoner:Cave]
+In this cave I've seen rock, water and chains. Nothing else.
+I couldn't tell you where anything is from down here.
+[Ask:Prisoner:Thing:Role:Prisoner:Ruin]
+These ruins hold plenty, but I can't reach any of it.
+I couldn't tell you. I've seen nothing but this corner.
+[Ask:Prisoner:Thing:Role:Prisoner:Lantern]
+I own nothing in this house, not even my time. I couldn't say.
+They took my things when they brought me here.
+[Ask:Prisoner:Thing:Role:Prisoner:Town]
+They took my belongings when they locked me in. I couldn't say.
+I can't find anything from inside a cell.
+[Ask:Prisoner:Thing:Role:Prisoner:Outside]
+I've nothing but these irons. I couldn't tell you.
+Ask the traders. I can't reach anything from here.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Castle]
+Court gossip doesn't reach the dungeons. I couldn't say.
+Whatever they're doing up there, nobody tells the prisoners.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Prison]
+News doesn't come through prison walls.
+I knew about them before I was locked up. Not since.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Stronghold]
+The raiders don't share news with their captives.
+I couldn't say. I've been out of the world too long.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Lair]
+Nothing from the world reaches this place.
+I couldn't tell you. I barely remember the world outside.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Crypt]
+The dead don't gossip. I couldn't say.
+Down here, I've heard nothing of anyone.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Cave]
+No news comes down into this cave.
+I couldn't say. The world's forgotten me, and I it.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Ruin]
+Nothing reaches these ruins but wind. I couldn't say.
+I haven't heard of anyone in a long while.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Lantern]
+I hear patrons talk, but I can't tell rumour from truth.
+They don't let me near anyone who'd know. I couldn't say.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Town]
+I hear the guards grumble, but nothing useful.
+I knew about them once. Not since they locked me up.
+[Ask:Prisoner:OrganizationInfo:Role:Prisoner:Outside]
+I hear people talk as they pass, but nothing I'd trust.
+I couldn't say. Everyone just stares at me and walks on.

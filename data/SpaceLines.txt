@@ -1941,3 +1941,56 @@ That is all for today.
 Until next time.
 Another time.
 Later.
+
+# Prisoner overhaul (NPC Writer 2, keys prisoner-overhaul-keys-0.99.36.md, user go 12-23 15:30 local): tied-up prisoners plead; never ask to be freed.
+[Space:Plead]
+Please, you're so close. I can't move away.
+Please, a little room. I beg you.
+Please, step back. I've nowhere to go.
+Please, don't crowd me. I'm bound.
+Please, give me a little air.
+Please, I can't back away from you.
+[Space:Plead:Role:Prisoner]
+Please, I'm chained. Don't loom over me.
+Please, give a prisoner a little space.
+Please, I can't step back. You can.
+[Space:Plead:Role:Prisoner:Castle]
+Please, the gaolers crowd me enough. Step back.
+Please, a little room. These cells are small enough.
+Please, give me some space, I beg.
+[Space:Plead:Role:Prisoner:Prison]
+Please, the cell's cramped enough without you in my face.
+Please, step back. I've no room to breathe.
+Please, a little distance. I can't move.
+[Space:Plead:Role:Prisoner:Stronghold]
+Please, the raiders stand this close before they hit me. Step back.
+Please, give me room. I flinch at everything now.
+Please, don't loom. Please.
+[Space:Plead:Role:Prisoner:Lair]
+Please, step back. Things have stood that close before they fed.
+Please, a little room. I'm frightened enough.
+Please, give me air. I'm shaking.
+[Space:Plead:Role:Prisoner:Crypt]
+Please, don't stand so close. The dead do that.
+Please, step back. I can't breathe in this tomb.
+Please, a little space, I beg you.
+[Space:Plead:Role:Prisoner:Cave]
+Please, it's cramped enough down here. Step back.
+Please, give me room. The rock's at my back already.
+Please, I've nowhere to go. Back away.
+[Space:Plead:Role:Prisoner:Ruin]
+Please, these old walls press in enough. Step back.
+Please, give me a little room.
+Please, I can't move. You can.
+[Space:Plead:Role:Prisoner:Lantern]
+Please, they all stand this close here. Don't you.
+Please, give me some room. I can't get away.
+Please, step back. I'm begging you.
+[Space:Plead:Role:Prisoner:Town]
+Please, give me some room. The cells are small.
+Please, step back. I can't move away from you.
+Please, a little distance. I'm already ashamed enough.
+[Space:Plead:Role:Prisoner:Outside]
+Please, the whole street watches. Step back.
+Please, give me a little room in these irons.
+Please, back away. I can't.

@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.40 (2026-12-23)
+- Text-only: prisoner overhaul lines (TouchLines, SpaceLines, AskRepeatLines).
+
 ## 0.99.39 (2026-12-23)
 - Service icons removed: services are always text rows (ServiceIcons setting, ServiceIcons.cs and the CMService_* images are gone).
 - Source synced with 0.99.34 - 0.99.38 from other threads (A.S.S. view: Ass.cs, AssView.cs, and related changes). Untested in game.
