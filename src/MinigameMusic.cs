@@ -1,7 +1,8 @@
 // Conversation Mode - minigame music (v0.99.44, user 12-23 23:19: "Cocktails and Lobsters" by Alexander Nakarada,
 // royalty free, credited in the README / mod description, for the Peek and Touch minigames, SD/HD copies, a music on/off
 // setting; 23:25: own SD/HD choice for music). Plays while the Peek moment runs or the open hand (Touch) is out, never with a child, never under an A.S.S.
-// scene (scenes have their own music). Fades in and out; the game's music is lowered while it plays and given back after.
+// scene (scenes have their own music). Fades in and out; the game's music is MUTED while it plays (v0.99.45, user 23:30,
+// GameMusicMute) and comes back once it has faded out.
 // Files: CMMusic_Minigame.bytes (OGG, HD) and CMMusic_Minigame_SD.bytes (OGG, make_sd recipe: low-pass 4.5 kHz, mono,
 // 11025 Hz, 8-bit quantised), streamed through OggAudio.Streamed (decoded as it plays, nothing big in memory).
 // Settings Text > CustomMusic (on/off, also A.S.S. scene music) and Text > MusicStyle (SD/HD, default HD), in all presets.
@@ -24,7 +25,6 @@ namespace ConversationMode
         OggAudio.Streamed mgStream;
         bool mgStreamSD, mgFailed;
         float mgVol;   // 0..1 of the music volume
-        readonly List<KeyValuePair<DaggerfallSongPlayer, float>> mgGains = new List<KeyValuePair<DaggerfallSongPlayer, float>>();
 
         // The minigame playing now ("Peek", "Touch") or null.
         string MinigameNow()
@@ -57,12 +57,9 @@ namespace ConversationMode
             float master = 1f;
             try { master = DaggerfallUnity.Settings.MusicVolume; } catch { }
             if (mgSource != null) mgSource.volume = mgVol * master;
-            MinigameGameMusic(1f - mgVol);
             if (mgVol <= 0f && game == null && mgSource != null && mgSource.isPlaying)
-            {
                 mgSource.Pause();   // resumes where it was the next time a minigame starts in this talk
-                MinigameGameMusic(1f);
-            }
+            GameMusicMute.Hold("minigame", mgSource != null && mgSource.isPlaying);   // v0.99.45: muted while ours plays
         }
 
         void MinigameMusicOpen()
@@ -102,24 +99,8 @@ namespace ConversationMode
             try { if (mgSource != null) { mgSource.Stop(); mgSource.clip = null; } } catch { }
             if (mgStream != null) { mgStream.Dispose(); mgStream = null; }
             mgVol = 0f;
-            MinigameGameMusic(1f);
-            mgGains.Clear();
+            GameMusicMute.Hold("minigame", false);
             if (talkEnd) mgFailed = false;   // try again in the next talk
-        }
-
-        // k = share of the game's music to keep (1 = as it was)
-        void MinigameGameMusic(float k)
-        {
-            try
-            {
-                if (k >= 1f && mgGains.Count == 0) return;
-                if (mgGains.Count == 0)
-                    foreach (DaggerfallSongPlayer p in FindObjectsOfType<DaggerfallSongPlayer>())
-                        if (p != null) mgGains.Add(new KeyValuePair<DaggerfallSongPlayer, float>(p, p.Gain));
-                foreach (KeyValuePair<DaggerfallSongPlayer, float> kv in mgGains) if (kv.Key != null) kv.Key.Gain = kv.Value * Mathf.Clamp01(k);
-                if (k >= 1f) mgGains.Clear();
-            }
-            catch { }
         }
 
         // self-check (no Unity objects): which minigame counts, and the asset names

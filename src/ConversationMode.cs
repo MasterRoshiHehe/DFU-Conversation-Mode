@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.99.44 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.45 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -589,6 +589,7 @@ namespace ConversationMode
             try { if (!AssRunning) Moments.Tick(this); } catch (Exception me) { Debug.LogWarning("[ConversationMode] Moment tick: " + me.Message); }   // v0.84.0 interaction moments
             FreezeWatch.Step("TickMinigameMusic");
             try { TickMinigameMusic(); } catch (Exception mm) { Debug.LogWarning("[ConversationMode] Minigame music tick: " + mm.Message); }   // v0.99.44
+            try { GameMusicMute.Tick(); } catch { }   // v0.99.45 the game's music stays muted under ours
             FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
             FreezeWatch.Step("HookTransitions");
@@ -959,6 +960,7 @@ namespace ConversationMode
             walkOutAt = -1f;
             Safe(() => AssAbort("the talk ended"), "scene");   // v0.99.38 A.S.S.
             Safe(() => MinigameMusicClose(true), "minigame music");   // v0.99.44
+            Safe(GameMusicMute.ReleaseAll, "game music");   // v0.99.45
             Safe(FlushBustSequence, "bust sequence");
             Safe(ClearSpeechQueue, "speech queue");
             Safe(() => EndDodgePulse(true), "dodge pulse");

@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.45 (2026-12-23)
+- The game's music is muted under any Conversation Mode music (GameMusicMute.cs). Untested in game.
+
 ## 0.99.44 (2026-12-23)
 - OGG support for A.S.S. sounds (OggAudio.cs, bundled NVorbis), Touch wobble pitched by size tags, minigame music (MinigameMusic.cs), new settings Text > MusicStyle and Text > CustomMusic. Untested in game.
 

@@ -1068,7 +1068,10 @@ namespace ConversationMode
                 if (assGains.Count == 0)
                     foreach (DaggerfallSongPlayer p in FindObjectsOfType<DaggerfallSongPlayer>())
                         if (p != null) assGains.Add(new KeyValuePair<DaggerfallSongPlayer, float>(p, p.Gain));
-                float k = ownMusic ? 0f : Mathf.Clamp01(assScene != null ? assScene.GameMusic / 100f : 1f);
+                // v0.99.45 (user 23:30): the scene's own music MUTES the game's music (GameMusicMute; Gain only reaches MIDI);
+                // without own music the scene's GameMusic % still lowers it
+                GameMusicMute.Hold("ass", ownMusic);
+                float k = ownMusic ? 1f : Mathf.Clamp01(assScene != null ? assScene.GameMusic / 100f : 1f);
                 foreach (KeyValuePair<DaggerfallSongPlayer, float> kv in assGains) if (kv.Key != null) kv.Key.Gain = kv.Value * k;
             }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: game music: " + e.Message); }
@@ -1076,6 +1079,7 @@ namespace ConversationMode
 
         void AssRestoreGameMusic()
         {
+            GameMusicMute.Hold("ass", false);   // v0.99.45
             foreach (KeyValuePair<DaggerfallSongPlayer, float> kv in assGains)
                 try { if (kv.Key != null) kv.Key.Gain = kv.Value; } catch { }
             assGains.Clear();

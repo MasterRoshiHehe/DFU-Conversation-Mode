@@ -491,6 +491,7 @@ namespace ConversationMode
                 Check("Ogg", () => OggAudio.TestRun());   // v0.99.44 OGG Vorbis decoder (A.S.S. sounds, minigame music)
                 Check("TouchWobble", () => ConversationModeMain.TouchWobbleTestRun());   // v0.99.44 squeeze wobble pitch by size tag
                 Check("MinigameMusic", () => ConversationModeMain.MinigameMusicTestRun());   // v0.99.44 Peek / Touch music
+                Check("GameMusicMute", () => GameMusicMute.TestRun());   // v0.99.45 the game's music muted under ours
                 Check("CureTalk", () => CureTalk.TestRun());   
                 Check("LookOddsTags", () => LookOddsTags(c));   // v0.91.1 look-check odds by web tags   // v0.91.0 cure disease in the talk
                 Check("Training", () => Training.TestRun());   // v0.85.0 training in the sentence path   // v0.84.4 every Web.txt condition is readable
