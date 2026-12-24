@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.99.54 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.55 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -590,6 +590,7 @@ namespace ConversationMode
             FreezeWatch.Step("TickMinigameMusic");
             try { TickMinigameMusic(); } catch (Exception mm) { Debug.LogWarning("[ConversationMode] Minigame music tick: " + mm.Message); }   // v0.99.44
             try { GameMusicMute.Tick(); } catch { }   // v0.99.45 the game's music stays muted under ours
+            if (activeWindow != null) FaceMobileFront(TalkManager.Instance, false);   // v0.99.55 keep it on the front idle frame
             FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
             FreezeWatch.Step("HookTransitions");
@@ -858,6 +859,7 @@ namespace ConversationMode
             ConversationLayout.AnchorCut = 0.25f;
             ConversationLayout.DynamicLeft = 0f;
             ConversationLayout.DynamicTop = 0f;
+            FaceMobileFront(tmNow, true);   // v0.99.55: a walking (8-direction) NPC shows its front idle frame before anything looks at it
             {
                 GameObject npcGo = NpcObject();
                 Vector3? c = FindNpcLightPosition();
@@ -1255,6 +1257,36 @@ namespace ConversationMode
             if (exitSettling) return "ok";   // a real exit is settling; don't disturb it
             if (Instance.activeWindow == null && DeferUnload()) { exitSettling = false; unloadDeferred = false; return "unload deferred with no talk closing"; }
             return "ok";
+        }
+
+        // ---------------- v0.99.55: walking NPCs face the player ----------------
+        // User 12-24 03:21: "for 360 characters ... make sure that they will use the "idle" sprite where they are facing the
+        // player the second they are clicked and then after forced into that sprite, then the CM zoom in can happen".
+        // Street NPCs (MobilePersonAsset, 8 directions while walking) only switch to their one front-facing idle frame when
+        // the game's own rule says so (player standing still, weapon away, close, no enemies), so clicking one on the move
+        // kept its side/back walking frame. At talk start CM sets IsIdle (any MobilePersonAsset, vanilla or replaced) and
+        // makes the billboard redraw now (its private UpdateOrientation), before the portrait and the zoom read the sprite.
+        // While the talk runs it stays idle; after the talk the game's motor decides again (it walks off as before).
+        static System.Reflection.MethodInfo mobileOrient;
+        static Type mobileOrientType;
+        void FaceMobileFront(TalkManager tm, bool now)
+        {
+            try
+            {
+                if (tm == null || tm.CurrentNPCType != TalkManager.NPCType.Mobile || tm.MobileNPC == null) return;
+                MobilePersonAsset a = tm.MobileNPC.Asset;
+                if (a == null || a.IsIdle && !now) return;
+                bool was = a.IsIdle;
+                if (!was) a.IsIdle = true;
+                if (now)
+                {
+                    Type t = a.GetType();
+                    if (mobileOrientType != t) { mobileOrientType = t; mobileOrient = t.GetMethod("UpdateOrientation", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, Type.EmptyTypes, null); }
+                    if (mobileOrient != null) mobileOrient.Invoke(a, null);
+                    if (DebugLogOn) Debug.Log(LogTag + "Walking NPC turned to the front idle frame" + (was ? " (was idle already)" : "") + (mobileOrient == null ? ", redraws next frame (" + t.Name + ")" : "") + ".");
+                }
+            }
+            catch (Exception e) { Debug.LogWarning(LogTag + "Front idle frame: " + e.Message); }
         }
 
         // ---------------- Camera ----------------
