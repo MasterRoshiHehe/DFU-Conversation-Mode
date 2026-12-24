@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.49 (2026-12-24)
+- A.S.S. scene music references: own tracks (CM) or vanilla songs (Song). Untested in game.
+
 ## 0.99.48 (2026-12-23)
 - Summary of 0.99.46 - 0.99.48: settings restructure, Peek music ring buffer, quick replies stay open while a left sub menu is open; music files carry title/artist tags. Untested in game.
 

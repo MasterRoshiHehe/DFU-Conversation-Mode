@@ -18,6 +18,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using UnityEngine;
 using DaggerfallWorkshop;
 using DaggerfallWorkshop.Game;
@@ -996,11 +997,13 @@ namespace ConversationMode
             // budgeted load waits for them (the stage shows once they are done), an unbudgeted one finishes them now.
             bool ready = AssStartSound(t.LoopSound);
             foreach (AssSound x in t.Sounds) ready &= AssStartSound(x.Sound);
-            ready &= !CustomMusicOn || AssStartSound(t.Music.Length > 0 ? t.Music : assScene.Music);
+            string mus = t.Music.Length > 0 ? t.Music : assScene.Music;
+            if (AssMusicRef(mus)) mus = null;   // v0.99.49: CM: / Song: music is streamed / played by the game when the stage shows
+            ready &= !CustomMusicOn || AssStartSound(mus);
             if (!ready && budget > 0f) return false;
             AssClip(t.LoopSound);
             foreach (AssSound x in t.Sounds) AssClip(x.Sound);
-            if (CustomMusicOn) AssClip(t.Music.Length > 0 ? t.Music : assScene.Music);
+            if (CustomMusicOn) AssClip(mus);
             return true;
         }
 
@@ -1046,22 +1049,118 @@ namespace ConversationMode
         {
             name = CustomMusicOn ? (name ?? "") : "";   // v0.99.44: Text > CustomMusic off = the game's music stays
             if (string.Equals(name, assMusicName ?? "", StringComparison.OrdinalIgnoreCase) && (name.Length == 0 || (assMusic != null && assMusic.isPlaying))) { AssGameMusic(name.Length > 0); return; }
+            if (name.StartsWith("Song:", StringComparison.Ordinal) && string.Equals(name, assMusicName ?? "", StringComparison.Ordinal) && assSongPlayer != null) { AssGameMusic(false, true); return; }
             string old = assMusicName;
             assMusicName = name;
+            AssCloseRing();
+            AssStopSong(!name.StartsWith("Song:", StringComparison.Ordinal));   // another song keeps the manager held; other music gives it back
             try
             {
                 AudioSource s = AssSource(ref assMusic, "music", true);
                 s.Stop(); s.clip = null;
                 if (!string.IsNullOrEmpty(old) && !string.Equals(old, name, StringComparison.OrdinalIgnoreCase)) AssFreeClip(old);
-                AudioClip a = AssClip(name);
+                if (name.StartsWith("Song:", StringComparison.Ordinal))
+                {
+                    // v0.99.49 (user 12-24 00:45): a vanilla song, played by the game's own song player (imported soundtracks apply)
+                    if (!AssStartSong(name.Substring(5))) assMusicName = "";
+                    AssGameMusic(false, assSongPlayer != null);
+                    return;
+                }
+                AudioClip a = null;
+                if (name.StartsWith("CM:", StringComparison.Ordinal)) { assRing = AssOpenCmMusic(name.Substring(3)); if (assRing != null) { a = assRing.Clip; assRing.Pump(null); } }
+                else a = AssClip(name);
                 if (a != null) { s.clip = a; assMusicVol = 0f; s.volume = 0f; s.Play(); }
                 else assMusicName = "";
             }
-            catch { assMusicName = ""; }
+            catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: music '" + name + "': " + e.Message); assMusicName = ""; AssCloseRing(); }
             AssGameMusic(!string.IsNullOrEmpty(assMusicName));
         }
 
-        void AssGameMusic(bool ownMusic)
+        // ---- v0.99.49 scene music refs (user 12-24 00:45 "let me be able to choose from the music I am adding to CM as well
+        // as all vanilla tracks"; contract with the A.S.S. editor 0.8.0): "CM:<asset>" = CM's own music (CMMusic_*, the _SD
+        // copy by Text > MusicStyle), streamed like the minigame music (OggAudio.Ring, never a full decode); "Song:<SongFiles
+        // name>" = a vanilla song, played by the game's song player so an imported soundtrack applies, looped, with the song
+        // manager held off so it can't switch it, and the game's music put back after. CustomMusic off skips both. ----
+        OggAudio.Ring assRing;
+        DaggerfallSongPlayer assSongPlayer;
+        SongManager assSongManager;
+        SongFiles assSong = SongFiles.song_none;
+        bool assSongWasOn, assSongHeld;
+
+        static bool AssMusicRef(string name) { return name != null && (name.StartsWith("CM:", StringComparison.Ordinal) || name.StartsWith("Song:", StringComparison.Ordinal)); }
+
+        OggAudio.Ring AssOpenCmMusic(string asset)
+        {
+            Mod m = mod;
+            if (m == null || string.IsNullOrEmpty(asset)) return null;
+            TextAsset t = null;
+            bool sd = false;
+            if (SoundStyle.MusicSD && m.HasAsset(asset + "_SD")) { t = m.GetAsset<TextAsset>(asset + "_SD"); sd = t != null; }
+            if (t == null && m.HasAsset(asset)) t = m.GetAsset<TextAsset>(asset);
+            if (t == null) { Debug.Log("[ConversationMode] A.S.S.: music 'CM:" + asset + "' is not in Conversation Mode."); return null; }
+            byte[] b = t.bytes;
+            Resources.UnloadAsset(t);
+            if (!OggAudio.IsOgg(b)) { Debug.Log("[ConversationMode] A.S.S.: music 'CM:" + asset + "' is not OGG."); return null; }
+            OggAudio.Ring r = OggAudio.Ring.Open(asset + (sd ? "_SD" : ""), b);
+            if (HiddenLog) Debug.Log("[ConversationMode] A.S.S.: music 'CM:" + asset + "' streamed (" + (sd ? "SD" : "HD") + ", " + r.Rate + " Hz).");
+            return r;
+        }
+
+        void AssCloseRing()
+        {
+            if (assRing == null) return;
+            try { if (assMusic != null && assMusic.clip == assRing.Clip) { assMusic.Stop(); assMusic.clip = null; } } catch { }
+            assRing.Dispose();
+            assRing = null;
+        }
+
+        static FieldInfo assPlaySongField;
+        bool AssStartSong(string song)
+        {
+            SongFiles sf;
+            if (string.IsNullOrEmpty(song) || !Enum.IsDefined(typeof(SongFiles), song)) { Debug.Log("[ConversationMode] A.S.S.: music 'Song:" + song + "' is not a Daggerfall song name."); return false; }
+            sf = (SongFiles)Enum.Parse(typeof(SongFiles), song, false);
+            if (sf == SongFiles.song_none) return false;
+            SongManager sm = FindObjectOfType<SongManager>();
+            DaggerfallSongPlayer p = sm != null ? sm.SongPlayer : null;
+            if (p == null) { Debug.Log("[ConversationMode] A.S.S.: music 'Song:" + song + "': no song player in the game."); return false; }
+            if (!assSongHeld)
+            {
+                // remember whether the game's music was on (SongManager.playSong, private), then hold the manager off:
+                // StopPlaying sets playSong false, which stops it starting or switching songs while the scene runs
+                if (assPlaySongField == null) assPlaySongField = Reflect.Find(typeof(SongManager), "playSong");
+                assSongWasOn = true;
+                try { if (assPlaySongField != null) assSongWasOn = (bool)assPlaySongField.GetValue(sm); } catch { }
+                sm.StopPlaying();
+                assSongHeld = true;
+            }
+            assSongManager = sm; assSongPlayer = p; assSong = sf;
+            p.Play(sf);
+            if (HiddenLog) Debug.Log("[ConversationMode] A.S.S.: music 'Song:" + song + "' on the game's song player.");
+            return true;
+        }
+
+        // keeps the song going (the song player does not loop an imported song by itself)
+        void AssSongTick()
+        {
+            if (assSongPlayer == null || assSong == SongFiles.song_none) return;
+            try { if (!assSongPlayer.IsPlaying) assSongPlayer.Play(assSong); } catch { }
+        }
+
+        // giveBack: the scene is over, the game's song manager carries on as it was
+        void AssStopSong(bool giveBack)
+        {
+            if (assSongPlayer != null) { try { assSongPlayer.Stop(); } catch { } }
+            assSongPlayer = null; assSong = SongFiles.song_none;
+            if (giveBack && assSongHeld)
+            {
+                assSongHeld = false;
+                try { if (assSongManager != null && assSongWasOn) assSongManager.StartPlaying(); } catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: game music back: " + e.Message); }
+                assSongManager = null;
+            }
+        }
+
+        void AssGameMusic(bool ownMusic, bool gameSong = false)
         {
             try
             {
@@ -1071,7 +1170,8 @@ namespace ConversationMode
                 // v0.99.45 (user 23:30): the scene's own music MUTES the game's music (GameMusicMute; Gain only reaches MIDI);
                 // without own music the scene's GameMusic % still lowers it
                 GameMusicMute.Hold("ass", ownMusic);
-                float k = ownMusic ? 1f : Mathf.Clamp01(assScene != null ? assScene.GameMusic / 100f : 1f);
+                // v0.99.49: a Song: ref plays ON the game's song player, so that player keeps its full volume (not muted, not lowered)
+                float k = ownMusic || gameSong ? 1f : Mathf.Clamp01(assScene != null ? assScene.GameMusic / 100f : 1f);
                 foreach (KeyValuePair<DaggerfallSongPlayer, float> kv in assGains) if (kv.Key != null) kv.Key.Gain = kv.Value * k;
             }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] A.S.S.: game music: " + e.Message); }
@@ -1079,6 +1179,7 @@ namespace ConversationMode
 
         void AssRestoreGameMusic()
         {
+            AssStopSong(true);   // v0.99.49: a Song: ref gives the song player back to the game's song manager
             GameMusicMute.Hold("ass", false);   // v0.99.45
             foreach (KeyValuePair<DaggerfallSongPlayer, float> kv in assGains)
                 try { if (kv.Key != null) kv.Key.Gain = kv.Value; } catch { }
@@ -1089,6 +1190,7 @@ namespace ConversationMode
         {
             try { if (assLoop != null) { assLoop.Stop(); assLoop.clip = null; } } catch { }
             try { if (assMusic != null) { assMusic.Stop(); assMusic.clip = null; } } catch { }
+            AssCloseRing();   // v0.99.49
             try { if (assSfx != null) assSfx.Stop(); } catch { }
             assLoopName = null; assMusicName = null;
         }
@@ -1554,6 +1656,8 @@ namespace ConversationMode
         {
             try
             {
+                if (assRing != null && assMusic != null && assMusic.isPlaying && assMusic.clip == assRing.Clip) assRing.Pump(assMusic);   // v0.99.49 CM: music
+                AssSongTick();   // v0.99.49 Song: music
                 if (assMusic != null && assMusic.isPlaying)
                 {
                     // in over half a second; with the scene's fade when it ends
@@ -1768,6 +1872,9 @@ namespace ConversationMode
                     if (!Web.HasTable("Sum", t)) bad.Add("no Sum:" + t);
                 foreach (string t in new[] { "AssAnswer", "AssBadReply" })
                     if (!Web.HasTable("First", t)) bad.Add("no First:" + t);
+                // v0.99.49 scene music refs
+                if (!AssMusicRef("CM:CMMusic_Minigame") || !AssMusicRef("Song:song_tavern") || AssMusicRef("CMMusic_Minigame") || AssMusicRef(null)) bad.Add("music ref parse");
+                if (!Enum.IsDefined(typeof(SongFiles), "song_tavern") || Enum.IsDefined(typeof(SongFiles), "Song_Tavern")) bad.Add("song names");
                 var c = new SocialContext { Npc = new SocialNpcRecord { Key = "cm-ass-selftest" } };
                 // the answer table: a clear yes, the cooldown, a lost roll
                 var v = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase) { { "HoursSince", 100f }, { "Soon", 2f }, { "Chance", 1f }, { "Roll", 0.5f }, { "Nsfw", 0f }, { "Bad", 0f } };
