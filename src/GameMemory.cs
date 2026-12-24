@@ -86,6 +86,7 @@ namespace ConversationMode
         {
             "ModMenus.pushes", "ModMenus.asmTitle", "ModMenus.logged", "ModMenus.talkRows", "ModMenus.denied", "ModStandIn.people",   // v0.99.41 other mods' menus: notes about other mods' code, session only, never saved
             "Ass.sceneCache", "Ass.sceneStamp", "Ass.usable",   // v0.99.38 A.S.S.: installed scene files and whether their frames are in a loaded mod
+            "ConversationModeMain.faceRedraw",   // v0.99.56 the sprite parts' redraw method per type, found once (game code, not save data)
             "GameMusicMute.holders", "GameMusicMute.muted", "GameMusicMute.playerTypes",   // v0.99.45 (+0.99.51 playerTypes: the song player types found once) which of our music mutes the game's now (session only, released at talk end)
             "Training.SpokenBuiltIn", "ConversationModeMain.TrainQuoteFb", "ConversationModeMain.TrainFb",   // v0.85.0 built-in wording
             "ConversationModeMain.FistsDealFb", "ConversationModeMain.PeekThreatFb", "ConversationModeMain.PeekAgainFb", "ConversationModeMain.FistsDeniedFb",   // v0.85.10 / v0.86.0 built-in wording

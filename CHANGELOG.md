@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.56 (2026-12-24)
+- Walkers, enemies and creatures face the player when clicked (replaces 0.99.55). Untested in game.
+
 ## 0.99.55 (2026-12-24)
 - Walking NPCs turn to their front idle frame when clicked. Untested in game.
 

@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.99.55 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.56 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -590,7 +590,8 @@ namespace ConversationMode
             FreezeWatch.Step("TickMinigameMusic");
             try { TickMinigameMusic(); } catch (Exception mm) { Debug.LogWarning("[ConversationMode] Minigame music tick: " + mm.Message); }   // v0.99.44
             try { GameMusicMute.Tick(); } catch { }   // v0.99.45 the game's music stays muted under ours
-            if (activeWindow != null) FaceMobileFront(TalkManager.Instance, false);   // v0.99.55 keep it on the front idle frame
+            if (activeWindow != null) FaceFront(false);   // v0.99.55 keep it on the front frame
+            else if (faceFor != null) { faceFor = null; faceAsset = null; faceUnit = null; }
             FreezeWatch.Step("UpdateLookShift");
             UpdateLookShift();
             FreezeWatch.Step("HookTransitions");
@@ -859,7 +860,7 @@ namespace ConversationMode
             ConversationLayout.AnchorCut = 0.25f;
             ConversationLayout.DynamicLeft = 0f;
             ConversationLayout.DynamicTop = 0f;
-            FaceMobileFront(tmNow, true);   // v0.99.55: a walking (8-direction) NPC shows its front idle frame before anything looks at it
+            FaceFront(true);   // v0.99.55: a turning sprite (walker, enemy, creature) shows its front frame before anything looks at it
             {
                 GameObject npcGo = NpcObject();
                 Vector3? c = FindNpcLightPosition();
@@ -1259,34 +1260,93 @@ namespace ConversationMode
             return "ok";
         }
 
-        // ---------------- v0.99.55: walking NPCs face the player ----------------
+        // ---------------- v0.99.55/56: every turning sprite faces the player ----------------
         // User 12-24 03:21: "for 360 characters ... make sure that they will use the "idle" sprite where they are facing the
         // player the second they are clicked and then after forced into that sprite, then the CM zoom in can happen".
-        // Street NPCs (MobilePersonAsset, 8 directions while walking) only switch to their one front-facing idle frame when
-        // the game's own rule says so (player standing still, weapon away, close, no enemies), so clicking one on the move
-        // kept its side/back walking frame. At talk start CM sets IsIdle (any MobilePersonAsset, vanilla or replaced) and
-        // makes the billboard redraw now (its private UpdateOrientation), before the portrait and the zoom read the sprite.
-        // While the talk runs it stays idle; after the talk the game's motor decides again (it walks off as before).
-        static System.Reflection.MethodInfo mobileOrient;
-        static Type mobileOrientType;
-        void FaceMobileFront(TalkManager tm, bool now)
+        // 03:25: "it has to be true for all NPC type sprites like them" / "some mods add the ability to talk to enemies as well".
+        // Two kinds of sprite turn with the view, and every mod's version is built on one of the game's two base parts:
+        //  - walking people (MobilePersonAsset: 8 directions while walking, one front idle frame). Their idle frame only
+        //    shows under the game's own rule (player still, weapon away, close, no enemies). CM sets IsIdle and redraws now.
+        //  - enemies and creatures (MobileUnit: 5 drawn directions, mirrored to 8, chosen from the angle between the
+        //    camera and the body's facing). CM turns the body (the unit's parent) to the camera, puts it in its Idle state
+        //    and redraws now.
+        // The part is looked up on the talk partner's object, whatever opened the talk (the game, ModStandIn, another
+        // mod's talk on an enemy), so a mod NPC with a walking or enemy sprite is covered as well. It is held while the talk
+        // runs (the camera moves during the zoom); after the talk the game's own movement takes over again.
+        // Not covered: a mod that draws its own turning sprite without either base part (none known).
+        MobilePersonAsset faceAsset;
+        MobileUnit faceUnit;
+        GameObject faceFor;                      // the talk partner the two above were found on
+        static readonly Dictionary<Type, System.Reflection.MethodInfo> faceRedraw = new Dictionary<Type, System.Reflection.MethodInfo>();
+
+        static void FaceRedraw(object part)
+        {
+            Type t = part.GetType();
+            System.Reflection.MethodInfo m;
+            if (!faceRedraw.TryGetValue(t, out m))
+            {
+                for (Type u = t; u != null && m == null; u = u.BaseType)
+                    m = u.GetMethod("UpdateOrientation", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.DeclaredOnly, null, Type.EmptyTypes, null);
+                faceRedraw[t] = m;
+            }
+            if (m != null) m.Invoke(part, null);
+        }
+
+        void FaceFront(bool now)
         {
             try
             {
-                if (tm == null || tm.CurrentNPCType != TalkManager.NPCType.Mobile || tm.MobileNPC == null) return;
-                MobilePersonAsset a = tm.MobileNPC.Asset;
-                if (a == null || a.IsIdle && !now) return;
-                bool was = a.IsIdle;
-                if (!was) a.IsIdle = true;
-                if (now)
+                if (now || faceFor == null)
                 {
-                    Type t = a.GetType();
-                    if (mobileOrientType != t) { mobileOrientType = t; mobileOrient = t.GetMethod("UpdateOrientation", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, Type.EmptyTypes, null); }
-                    if (mobileOrient != null) mobileOrient.Invoke(a, null);
-                    if (DebugLogOn) Debug.Log(LogTag + "Walking NPC turned to the front idle frame" + (was ? " (was idle already)" : "") + (mobileOrient == null ? ", redraws next frame (" + t.Name + ")" : "") + ".");
+                    GameObject go = NpcObject();
+                    if (go == null) { faceFor = null; faceAsset = null; faceUnit = null; return; }
+                    if (now || go != faceFor)
+                    {
+                        faceFor = go;
+                        TalkManager tm = TalkManager.Instance;
+                        faceAsset = tm != null && tm.CurrentNPCType == TalkManager.NPCType.Mobile && tm.MobileNPC != null ? tm.MobileNPC.Asset : null;
+                        if (faceAsset == null) faceAsset = go.GetComponentInChildren<MobilePersonAsset>();
+                        if (faceAsset == null) faceAsset = go.GetComponentInParent<MobilePersonAsset>();
+                        faceUnit = null;
+                        if (faceAsset == null)
+                        {
+                            DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour eb = go.GetComponentInParent<DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour>();
+                            if (eb != null) faceUnit = eb.GetComponentInChildren<MobileUnit>();
+                            if (faceUnit == null) faceUnit = go.GetComponentInChildren<MobileUnit>();
+                            if (faceUnit == null) faceUnit = go.GetComponentInParent<MobileUnit>();
+                        }
+                    }
+                }
+                if (faceAsset != null)
+                {
+                    bool was = faceAsset.IsIdle;
+                    if (!was) faceAsset.IsIdle = true;
+                    if (now)
+                    {
+                        FaceRedraw(faceAsset);
+                        if (DebugLogOn) Debug.Log(LogTag + "Walking sprite turned to its front idle frame" + (was ? " (was idle already)" : "") + " (" + faceAsset.GetType().Name + ").");
+                    }
+                }
+                else if (faceUnit != null)
+                {
+                    Transform body = faceUnit.transform.parent;
+                    Camera cam = GameManager.Instance != null ? GameManager.Instance.MainCamera : null;
+                    if (body == null || cam == null) return;
+                    Vector3 d = cam.transform.position - body.position;
+                    d.y = 0;
+                    bool turned = false;
+                    if (d.sqrMagnitude > 0.0001f && Vector3.Angle(new Vector3(body.forward.x, 0, body.forward.z), d) > 1f)
+                    {
+                        body.rotation = Quaternion.LookRotation(d.normalized, Vector3.up);
+                        turned = true;
+                    }
+                    MobileStates st = faceUnit.EnemyState;
+                    if (st != MobileStates.Idle && !faceUnit.IsPlayingOneShot()) faceUnit.ChangeEnemyState(MobileStates.Idle);
+                    if (now || turned) FaceRedraw(faceUnit);
+                    if (now && DebugLogOn) Debug.Log(LogTag + "Enemy/creature sprite turned to face the player (was " + st + ", " + faceUnit.GetType().Name + ").");
                 }
             }
-            catch (Exception e) { Debug.LogWarning(LogTag + "Front idle frame: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning(LogTag + "Front facing: " + e.Message); faceAsset = null; faceUnit = null; }
         }
 
         // ---------------- Camera ----------------
