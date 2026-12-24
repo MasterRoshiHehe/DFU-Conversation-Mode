@@ -20,7 +20,7 @@ namespace ConversationMode
     {
         internal static bool CustomMusicOn = true;   // Text > CustomMusic: the mod's own music (minigames and A.S.S. scenes)
         const string MinigameMusicAsset = "CMMusic_Minigame";
-        const float MgFadeIn = 0.8f, MgFadeOut = 1.2f;
+        const float MgFadeOut = 1.2f;   // v0.99.51 (user 12-24 01:51): no fade-in (starts at once); out = the cross-fade with the game's music
 
         AudioSource mgSource;
         OggAudio.Ring mgStream;
@@ -53,7 +53,7 @@ namespace ConversationMode
                     else mgSource.UnPause();
                     if (HiddenLog) Debug.Log("[ConversationMode] Minigame music: on (" + game + ", " + (mgStreamSD ? "SD" : "HD") + ").");
                 }
-                mgVol = Mathf.Min(1f, mgVol + dt / MgFadeIn);
+                mgVol = 1f;   // v0.99.51: "not fade in, but be played instantly"
             }
             else mgVol = Mathf.Max(0f, mgVol - dt / MgFadeOut);
             float master = 1f;
@@ -68,7 +68,9 @@ namespace ConversationMode
             }
             if (mgVol <= 0f && game == null && mgSource != null && mgSource.isPlaying)
                 mgSource.Pause();   // resumes where it was the next time a minigame starts in this talk
-            GameMusicMute.Hold("minigame", mgSource != null && mgSource.isPlaying);   // v0.99.45: muted while ours plays
+            // v0.99.45: the game's music is silent while ours plays. v0.99.51: it fades out quickly as ours starts, and when the
+            // minigame ends it comes back over MgFadeOut while ours fades out over the same time (cross-fade)
+            GameMusicMute.Hold("minigame", game != null && mgSource != null && mgSource.isPlaying, MgFadeOut);
         }
 
         void MinigameMusicOpen()
@@ -117,7 +119,7 @@ namespace ConversationMode
         {
             var bad = new List<string>();
             if (MinigameMusicAsset != "CMMusic_Minigame") bad.Add("asset name");
-            if (MgFadeIn <= 0f || MgFadeOut <= 0f) bad.Add("fades");
+            if (MgFadeOut <= 0f) bad.Add("fades");
             return bad.Count == 0 ? "ok" : string.Join(", ", bad.ToArray());
         }
     }

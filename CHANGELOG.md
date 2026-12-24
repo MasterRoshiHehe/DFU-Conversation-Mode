@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.51 (2026-12-24)
+- Game music mute: fade filter, finds the Dynamic Music mod's player; MinigameMusic and GameMemory changes. Untested in game.
+
 ## 0.99.50 (2026-12-24)
 - Fix: NVorbis StreamDecoder threw on every read under Unity's Span; OggAudio.cs updated. Untested in game.
 
