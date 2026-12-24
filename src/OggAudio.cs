@@ -60,7 +60,7 @@ namespace ConversationMode
                     return new Pcm { Data = all, Channels = ch, Rate = rate, Frames = total / ch };
                 }
             }
-            catch (Exception e) { error = e.GetType().Name + ": " + e.Message; return null; }
+            catch (Exception e) { error = Ring.Why(e); return null; }
         }
 
         /// <summary>A clip from decoded samples. Main thread only.</summary>
@@ -124,6 +124,7 @@ namespace ConversationMode
         public class Ring : IDisposable
         {
             const float RingSeconds = 4f, LeadSeconds = 2f;
+            static bool checkedOnce;   // session only (a decoder check, nothing of a save)
             NVorbis.VorbisReader reader;
             public AudioClip Clip;
             public string Name;
@@ -137,6 +138,9 @@ namespace ConversationMode
 
             public static Ring Open(string name, byte[] bytes)
             {
+                // v0.99.50: the first music of a session checks the decoder on the tiny embedded OGG and logs the result, so a
+                // decoder that fails in game shows in the log by name (0.99.48 failed silently on every read)
+                if (!checkedOnce) { checkedOnce = true; string t = TestRun(); Debug.Log("[ConversationMode] OGG decoder check: " + t + "."); }
                 var r = new Ring { Name = name };
                 r.reader = new NVorbis.VorbisReader(new MemoryStream(bytes, false), true);
                 r.Channels = r.reader.Channels; r.Rate = r.reader.SampleRate;
@@ -175,6 +179,14 @@ namespace ConversationMode
                 }
             }
 
+            // v0.99.50: the exception with the first line of its stack, so a failure in game names where it happened
+            internal static string Why(Exception e)
+            {
+                string st = e.StackTrace ?? "";
+                int nl = st.IndexOf('\n');
+                return e.GetType().Name + ": " + e.Message + (st.Length > 0 ? " (" + (nl > 0 ? st.Substring(0, nl) : st).Trim() + ")" : "");
+            }
+
             static float[] Sub(float[] a, int n) { var b = new float[n]; Array.Copy(a, b, n); return b; }
 
             /// <summary>Decodes up to 'frames' frames into buf (interleaved), starting the track over at its end. No Unity calls.</summary>
@@ -185,12 +197,12 @@ namespace ConversationMode
                 {
                     int n = 0;
                     try { n = reader.ReadSamples(buf, done, need - done); }
-                    catch (Exception e) { if (Error == null) Error = e.GetType().Name + ": " + e.Message; n = 0; }
+                    catch (Exception e) { if (Error == null) Error = Why(e); n = 0; }
                     n -= n % Channels;
                     if (n <= 0)
                     {
                         empty++;
-                        try { reader.SamplePosition = 0; Loops++; } catch (Exception e) { if (Error == null) Error = e.GetType().Name + ": " + e.Message; break; }
+                        try { reader.SamplePosition = 0; Loops++; } catch (Exception e) { if (Error == null) Error = Why(e); break; }
                         continue;
                     }
                     empty = 0;
