@@ -602,6 +602,9 @@ namespace ConversationMode
                 Call("MenuCategories", () => Web.ListOnly("MenuCategories", c));   // v0.55.0
                 Call("ModMenuRefuse", () => Web.Sum("ModMenuRefuse", c, 0f, Web.NoBuiltIn, null, 2));   // v0.99.41 other mods' menus
                 Call("ModMenuSkip", () => Web.ListOnly("ModMenuSkip", c));
+                Call("ModMenuThingFlats", () => { if (Web.ListOnly("ModMenuThingFlats", c).Count == 0) throw new Exception("no thing flats"); });   // v0.99.53
+                Call("ModMenuTalkWords", () => { if (Web.ListOnly("ModMenuTalkWords", c).Count == 0) throw new Exception("no talk words"); });
+                Call("ModMenuChildWords", () => { if (Web.ListOnly("ModMenuChildWords", c).Count == 0) throw new Exception("no child words"); });
                 Call("PunchSoak", () => Web.Sum("PunchSoak", c, 0f, Web.NoBuiltIn));   // v0.55.2
                 Call("LookCheckEvery", () => Web.Sum("LookCheckEvery", c, 0f, Web.NoBuiltIn));   // v0.56.0
                 Call("LookCatchScale", () => Web.Sum("LookCatchScale", c, 0f, Web.NoBuiltIn, new Dictionary<string, float> { { "Zoom", 2.5f }, { "LookSeconds", 20f } }));

@@ -52,7 +52,7 @@ namespace ConversationMode
         int layoutMode = 0;          // always the redesign (v0.20.2: the Layout setting was removed, user: vanilla window never supported)
         bool debugLog = false;   // General > TesterLog. v0.48.4 (user: it lags the game): OFF by default and in presets; turn on only for a diagnostic build
         public bool DebugLogOn { get { return debugLog; } }
-        // v0.77.9-0.99.51 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
+        // v0.77.9-0.99.54 (user rule 2026-12-20 03:11): log lines that carry hidden values (chances, rolls, opinion numbers) only with the tester log
         internal static bool HiddenLog { get { return Instance != null && Instance.debugLog; } }
 
         // ---------------- Runtime state ----------------
@@ -843,7 +843,8 @@ namespace ConversationMode
             TalkManager tmNow = TalkManager.Instance;
             bool outdoors = GameManager.Instance != null && GameManager.Instance.PlayerEnterExit != null && !GameManager.Instance.PlayerEnterExit.IsPlayerInside;
             LitPanel.HideForThisTalk = (noStreetPortraits && tmNow != null && tmNow.CurrentNPCType == TalkManager.NPCType.Mobile)
-                                       || (noExteriorPortraits && outdoors);
+                                       || (noExteriorPortraits && outdoors)
+                                       || ModStandIn.NoPortrait(tmNow);   // v0.99.53: another mod's person nobody has a face for
             CheckPortrait(window);   // v0.19.2: missing / vanilla / non-Lower portraits
             Step(sw, ref steps, "start");
             npcSlideIn = false;

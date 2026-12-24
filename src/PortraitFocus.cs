@@ -1161,7 +1161,7 @@ namespace ConversationMode
         // NPC Flat Replacer's FlatPortrait of a static NPC (ReplacementBillboard.CustomPortraitRecord), -1 = none / unknown.
         static PropertyInfo rbHasPortrait, rbPortraitRec;
         static Type rbType;
-        static int BillboardPortrait(StaticNPC npc)
+        internal static int BillboardPortrait(StaticNPC npc)
         {
             try
             {

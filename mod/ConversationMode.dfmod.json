@@ -1,6 +1,6 @@
 {
     "ModTitle": "Conversation Mode",
-    "ModVersion": "0.99.51",
+    "ModVersion": "0.99.54",
     "ModAuthor": "MasterRoshiHehe",
     "ContactInfo": "",
     "DFUnity_Version": "1.1.1",
@@ -41,6 +41,10 @@
         "Assets/Game/Mods/ConversationMode/Slap-1.png",
         "Assets/Game/Mods/ConversationMode/Touch-2.png",
         "Assets/Game/Mods/ConversationMode/Touch-1.png",
+        "Assets/Game/Mods/ConversationMode/LongSlap-2.png",
+        "Assets/Game/Mods/ConversationMode/LongArm-3.png",
+        "Assets/Game/Mods/ConversationMode/LongArm-4.png",
+        "Assets/Game/Mods/ConversationMode/LongArm-5.png",
         "Assets/Game/Mods/ConversationMode/Touch-4.png",
         "Assets/Game/Mods/ConversationMode/LewdFactionLookLines.txt",
         "Assets/Game/Mods/ConversationMode/CMMouth_A.png",

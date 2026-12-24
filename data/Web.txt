@@ -2680,6 +2680,39 @@ True = set 0
 #   True = Some Mod Title
 [List:ModMenuSkip]
 
+# v0.99.53: someone another mod put in the world without an NPC part of the game (a companion, a tamed creature) gets a
+# conversation too, with everything Conversation Mode has, next to the mod's own menu (ModStandIn.cs).
+# [List:ModMenuThingFlats]: picture archives (one number or a range) that are things, plants or animals. A mod's menu on
+# one of these is left alone, unless one of its choices offers to talk.
+[List:ModMenuThingFlats]
+True = 97-101
+True = 199-219
+True = 253-254
+True = 432-434
+True = 500-511
+
+# [List:ModMenuTalkWords]: a choice that begins with one of these words offers to talk, so whatever was clicked is taken
+# for somebody. Add the words of your language here.
+[List:ModMenuTalkWords]
+True = Talk
+True = Speak
+True = Chat
+True = Converse
+
+# [List:ModMenuChildWords]: words in the name of a mod's object that make it a child. A child's picture, a Child tag or a
+# very small flat does so as well. Children get the child rules everywhere.
+[List:ModMenuChildWords]
+True = child
+True = children
+True = kid
+True = son
+True = daughter
+True = boy
+True = girl
+True = baby
+True = toddler
+True = infant
+
 # ================= v0.56.0: silent portrait look (user, research/portrait-look-spec.md) =================
 # Zooming in or panning on a Lower portrait is checked every [Sum:LookCheckEvery] seconds of looking (per second, not
 # per wheel turn or drag), at [Sum:LookCatchScale] of the normal catch chance ([Sum:CatchChance]); idling on the Lower

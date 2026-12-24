@@ -128,7 +128,11 @@ namespace ConversationMode
         // slide up from below on equip), Touch-2 = the in-between frame for Open <-> Fist. The jab = Fist-1 (first pose)
         // -> Fist-4 (travelling) -> Fist-3 (hits). The uppercut keeps the game's 5-0..4 frames for now. Open-0..3 and the
         // vanilla jab 2-0..4 are no longer packed.
-        internal const string FistIdleArt = "Fist-2", OpenIdleArt = "Slap-1", HandSwitchArt = "Touch-2";
+        // v0.99.52 LONG ARMS (user 12-24 02:55 local, hands thread): the open hand uses the user's long-arm Gemini frames
+        // (src\Interact\Gemini\LongArm, cut at half size so the hand matches the old size): idle = LongArm\Slap\Slap-2,
+        // bundled as LongSlap-2. Long frames sit with their TOP where the old 99x100 frames' top was (ShowFists), so the
+        // hand is in the same spot and the arm reaches far up without lifting off the screen bottom.
+        internal const string FistIdleArt = "Fist-2", OpenIdleArt = "LongSlap-2", HandSwitchArt = "Touch-2";
         static readonly string[] JabArt = { "Fist-1", "Fist-4", "Fist-3" };
         internal static int PunchFrames(int record) { return JabArt.Length; }
         internal static string FistArtName(int record, int frame)
@@ -142,7 +146,7 @@ namespace ConversationMode
         {
             var bad = new List<string>();
             Vector2 sz;
-            foreach (string n in new[] { "Fist-1", "Fist-2", "Fist-3", "Fist-4", "Slap-1", "Touch-2" })
+            foreach (string n in new[] { "Fist-1", "Fist-2", "Fist-3", "Fist-4", OpenIdleArt, HandSwitchArt })
                 if (HandTexture(n, out sz) == null || sz.x < 1f) bad.Add(n + " missing");
             if (!Web.HasTable("Sum", "HandFrameTime")) bad.Add("no Sum:HandFrameTime");
             return bad.Count == 0 ? "ok" : "FAIL " + string.Join(", ", bad.ToArray());

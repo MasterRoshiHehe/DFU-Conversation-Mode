@@ -26,7 +26,9 @@ namespace ConversationMode
     public partial class ConversationModeMain
     {
         public static bool TouchEnabled = true;   // Immersive > Touch
-        internal const string TouchReachArt = "Touch-4", TouchArriveArt = "Touch-1", TouchHoldArt = "Touch-2";
+        // v0.99.52 LONG ARMS (user 12-24 02:55 local): reach first half = LongArm\Grope\LongArm-4, second half = LongArm-5,
+        // squeeze = LongArm-3 (bundled with those names). Touch-2 stays the Open <-> Fist in-between frame.
+        internal const string TouchReachArt = "LongArm-4", TouchArriveArt = "LongArm-5", TouchHoldArt = "LongArm-3";
 
         // ---------------- availability ----------------
         public static bool TouchAllowed(SocialContext c)

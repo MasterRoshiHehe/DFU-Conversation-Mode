@@ -2,6 +2,9 @@
 
 Condensed from [docs/development-log.md](docs/development-log.md), which has the per-version detail.
 
+## 0.99.54 (2026-12-24)
+- Summary of 0.99.52 - 0.99.54: hands changes (0.99.52), ModStandIn.cs for modded menus (0.99.53), touch-invite and double-down rows no longer wiped (0.99.54). Untested in game.
+
 ## 0.99.51 (2026-12-24)
 - Game music mute: fade filter, finds the Dynamic Music mod's player; MinigameMusic and GameMemory changes. Untested in game.
 

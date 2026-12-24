@@ -21,6 +21,8 @@
 //           ("Follow me" / "Wait here") stay right. Where that is not possible the last menu is used again.
 // A row that only opens the talk window is recognised when used (and by name) and hidden: the player is already
 // talking. Nothing is saved; nothing here touches another mod's files or patches its code.
+// v0.99.53: a person without an NPC part gets one for the conversation (ModStandIn.cs); clicks count from the moment the
+// button goes down, and a menu that opens a moment later still belongs to its click.
 // Player.log: every decision is written once per window type ("Mod menu: ...").
 
 using System;
@@ -66,7 +68,7 @@ namespace ConversationMode
         internal static bool Running;           // a row of another mod runs under the conversation right now
         internal static bool TalkAsked;         // ... and it asked for the talk window (the player is in it already)
 
-        const float ClickReach = 8f;   // a little past the game's NPC activation distance (6.4)
+        internal const float ClickReach = 8f;   // a little past the game's NPC activation distance (6.4)
 
         // ---- the activate click of this frame ----
         internal static int clickFrame = -1;
@@ -81,7 +83,8 @@ namespace ConversationMode
             {
                 if (clickFrame == Time.frameCount) return;
                 InputManager im = InputManager.Instance;
-                if (im == null || !im.ActionComplete(InputManager.Actions.ActivateCenterObject)) return;
+                // the game acts when the button comes up; a mod may act when it goes down
+                if (im == null || !(im.ActionComplete(InputManager.Actions.ActivateCenterObject) || im.ActionStarted(InputManager.Actions.ActivateCenterObject))) return;
                 GameManager gm = GameManager.Instance;
                 Camera cam = gm != null ? gm.MainCamera : null;
                 if (cam == null) return;
@@ -89,8 +92,7 @@ namespace ConversationMode
                 clickAt = Time.realtimeSinceStartup;
                 clickNpc = null;
                 clickHasHit = false;
-                Ray ray = gm.PlayerMouseLook != null && gm.PlayerMouseLook.cursorActive
-                    ? cam.ScreenPointToRay(Input.mousePosition) : new Ray(cam.transform.position, cam.transform.forward);
+                Ray ray = ViewRay(gm, cam);
                 RaycastHit hit;
                 if (!Physics.Raycast(ray, out hit, ClickReach, ~(1 << LayerMask.NameToLayer("Player")))) return;
                 clickHit = hit;
@@ -100,11 +102,17 @@ namespace ConversationMode
             catch { }
         }
 
+        internal static Ray ViewRay(GameManager gm, Camera cam)
+        {
+            return gm.PlayerMouseLook != null && gm.PlayerMouseLook.cursorActive
+                ? cam.ScreenPointToRay(Input.mousePosition) : new Ray(cam.transform.position, cam.transform.forward);
+        }
+
         internal static MonoBehaviour NpcOf(Transform t)
         {
             if (t == null) return null;
             StaticNPC s = t.GetComponentInParent<StaticNPC>();
-            if (s != null) return s;
+            if (s != null && !ModStandIn.Is(s)) return s;   // our own part on a mod's person is no NPC part of the game
             return t.GetComponentInParent<MobilePersonNPC>();
         }
 
@@ -115,6 +123,7 @@ namespace ConversationMode
             public Assembly Owner;              // the mod whose code pushed it; null = the game itself
             public string Title;
             public bool ViaUs, ViaQuest, ViaActivate, Clicked, HasHit;
+            public bool Soon;                   // a few frames after the click (the mod waited a moment)
             public RaycastHit Hit;
             public MonoBehaviour Npc;
         }
@@ -176,6 +185,7 @@ namespace ConversationMode
                     p.Hit = clickHit;
                     p.Npc = clickNpc;
                 }
+                else p.Soon = clickFrame >= 0 && Time.frameCount - clickFrame <= 5;
                 pushes.Add(p);
                 if (pushes.Count > 8) pushes.RemoveAt(0);
             }
@@ -190,6 +200,14 @@ namespace ConversationMode
             if (m == null || m.ActiveTalkWindow == null) return true;
             TalkAsked = true;
             return false;
+        }
+
+        // The same, and the talk partner the mod hands over tells who a person without an NPC part really is.
+        public static bool TalkMobile_Prefix(MobilePersonNPC __0)
+        {
+            bool go = Talk_Prefix();
+            if (!go && __0 != null) ModStandIn.Learn(__0.NameNPC, (int)__0.Race, (int)__0.Gender, __0.PersonFaceRecordId);
+            return go;
         }
 
         // ---- which mod an assembly belongs to ----
@@ -220,6 +238,16 @@ namespace ConversationMode
                 }
             }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Mod menu: reading the mod list failed: " + e.Message); }
+        }
+
+        // The clicked object is the menu mod's own (its component, or its hook into the click).
+        internal static bool IsOwners(ModTab tab)
+        {
+            Transform t = tab.Hit.transform;
+            if (t == null || tab.Asm == null) return false;
+            foreach (MonoBehaviour mb in t.GetComponentsInParent<MonoBehaviour>())
+                if (mb != null && mb.GetType().Assembly == tab.Asm) return true;
+            return CanReactivate(tab);
         }
 
         internal static bool IsLibraryName(string n)
@@ -378,6 +406,7 @@ namespace ConversationMode
                 foreach (string line in System.IO.File.ReadAllLines(path))
                 {
                     string l = line.Trim();
+                    if (ModStandIn.ReadLine(l)) continue;
                     if (l.Length == 0 || l[0] == '#' || l.IndexOf('|') <= 0 || talkRows.Count >= 200) continue;
                     talkRows.Add(l);
                 }
@@ -386,12 +415,13 @@ namespace ConversationMode
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Mod menu: reading CM-mod-menus.txt failed: " + e.Message); }
         }
 
-        static void SaveTalkRows()
+        internal static void SaveTalkRows()
         {
             try
             {
                 var lines = new List<string> { "# Conversation Mode: rows of other mods' NPC menus that open the conversation (<mod title>|<row>).", "# Learned in play. Delete a line (or this file) to make Conversation Mode learn it again." };
                 lines.AddRange(talkRows);
+                ModStandIn.WriteLines(lines);
                 System.IO.File.WriteAllLines(TalkRowsPath(), lines.ToArray());
             }
             catch (Exception e) { Debug.LogWarning("[ConversationMode] Mod menu: writing CM-mod-menus.txt failed: " + e.Message); }
@@ -482,6 +512,7 @@ namespace ConversationMode
                 if (typeof(Mod).GetField("assemblies", BindingFlags.Instance | BindingFlags.NonPublic) == null) bad.Add("Mod.assemblies not found (mod names fall back to library names)");
                 if (typeof(UserInterfaceManager).GetMethod("PushWindow", new[] { typeof(IUserInterfaceWindow) }) == null) bad.Add("PushWindow not found");
                 if (typeof(PlayerActivate).GetField("customModActivations", BindingFlags.Static | BindingFlags.NonPublic) == null) bad.Add("customModActivations not found (no fresh menus for custom activations)");
+                ModStandIn.Test(bad);
                 float refuse = Web.Sum("ModMenuRefuse", null, 0f, Web.NoBuiltIn);
                 if (refuse >= 1f) bad.Add("ModMenuRefuse refuses a plain NPC");
                 List<string> order = Web.ListOnly("MenuCategories", null);
@@ -505,6 +536,7 @@ namespace ConversationMode
         ModTab modPickTab;                                       // the mod whose row ran last
         float modPickAt = -100f;
         DaggerfallPopupWindow modShown;                          // a window of a mod showing over the conversation
+        int modStandInFree;                                      // frames since nobody needs the NPC part we added
         float modNpcGoneAt = -1f;                                // the NPC was removed from the world by a picked choice
         ModTab modPending;                                       // a menu left as the mod shows it, until its own row opens the talk
         int modPendingFrame;
@@ -545,6 +577,8 @@ namespace ConversationMode
 
         static bool ModRowHidden(ModTab t, ServiceEntry e)
         {
+            // the row that opens the mod's own talk is offered until it has told the person's name
+            if (ModStandIn.Is(t.Npc as StaticNPC) && !ModStandIn.Known) return false;
             return ModMenus.IsTalkRow(t.Title, e.Label);
         }
 
@@ -564,16 +598,22 @@ namespace ConversationMode
                 MethodInfo talkM = typeof(TalkManager).GetMethod("TalkToMobileNPC", Inst, null, new[] { typeof(MobilePersonNPC) }, null);
                 MethodInfo pushPre = typeof(ModMenus).GetMethod("PushWindow_Prefix", Stat);
                 MethodInfo talkPre = typeof(ModMenus).GetMethod("Talk_Prefix", Stat);
-                if (push == null || talkS == null || talkM == null || pushPre == null || talkPre == null)
+                MethodInfo talkMPre = typeof(ModMenus).GetMethod("TalkMobile_Prefix", Stat);
+                if (push == null || talkS == null || talkM == null || pushPre == null || talkPre == null || talkMPre == null)
                 {
                     Debug.LogWarning(LogTag + "Mod menu: a patch target was not found (push " + (push != null) + ", static talk " + (talkS != null) + ", mobile talk " + (talkM != null) + "); mods are told apart by their window class and handlers only.");
                     return;
                 }
                 HarmonyLoader.Guard.Apply(push, pushPre, true);
                 HarmonyLoader.Guard.Apply(talkS, talkPre, true);
-                HarmonyLoader.Guard.Apply(talkM, talkPre, true);
+                HarmonyLoader.Guard.Apply(talkM, talkMPre, true);
                 ModMenus.Patched = true;
                 Debug.Log(LogTag + "Mod menu: Harmony prefixes applied (PushWindow, TalkToStaticNPC, TalkToMobileNPC).");
+                MethodInfo dn = typeof(StaticNPC).GetMethod("GetDisplayName", Inst);
+                MethodInfo pi = typeof(TalkManager).GetMethod("GetPortraitIndexFromStaticNPCBillboard", Inst);
+                if (dn != null) HarmonyLoader.Guard.Apply(dn, typeof(ModStandIn).GetMethod("DisplayName_Prefix", Stat), true);
+                if (pi != null) HarmonyLoader.Guard.Apply(pi, typeof(ModStandIn).GetMethod("Portrait_Prefix", Stat), true);
+                if (dn == null || pi == null) Debug.LogWarning(LogTag + "Mod menu: the game's NPC name or face lookup was not found; people of other mods get a made-up name or no portrait.");
             }
             catch (Exception e) { Debug.LogWarning(LogTag + "Mod menu: patching failed (" + e.Message + "); mods are told apart by their window class and handlers only."); }
         }
@@ -613,6 +653,10 @@ namespace ConversationMode
             IUserInterfaceWindow top = ui.TopWindow;
             TickModPending(ui, top);
             bool talkUp = activeWindow != null && ui.ContainsWindow(activeWindow);
+            // the conversation is over: the part we put on the mod's person comes off (a few frames later, so
+            // everything that runs as a talk ends still finds it)
+            if (activeWindow != null || modTabs.Count > 0 || top is DaggerfallTalkWindow) modStandInFree = 0;
+            else if (ModStandIn.Current != null && ++modStandInFree > 3) ModStandIn.Release();
             if (talkUp)
             {
                 TickModLate(ui, top);
@@ -675,12 +719,26 @@ namespace ConversationMode
             StaticNPC s = first.Npc as StaticNPC;
             try
             {
+                ModStandIn.Opening = ModStandIn.Is(s);
                 if (s != null) OpenTalk(s, "mod menu");
                 else GameManager.Instance.TalkManager.TalkToMobileNPC((MobilePersonNPC)first.Npc);
             }
             catch (Exception e) { Debug.LogWarning(LogTag + "Mod menu: opening the conversation failed: " + e.Message); }
+            finally { ModStandIn.Opening = false; }
             IUserInterfaceWindow now = ui.TopWindow;
             if (now is DaggerfallTalkWindow) return;
+            if (ModStandIn.Is(s))
+            {
+                // The game refuses to talk (the player is a beast right now, or hated here): its refusal is about the
+                // town, not about the mod's companion, so the mod's own menu shows as the mod made it.
+                DaggerfallMessageBox no = now as DaggerfallMessageBox;
+                Assembly na;
+                if (no != null && !IsModParked(now) && ModMenus.OwnerOf(no, ModMenus.PushOf(now), out na) == null)
+                    try { no.CloseWindow(); } catch { }
+                Debug.Log(LogTag + "Mod menu: the game did not open a conversation with '" + s.gameObject.name + "'; the menu of '" + first.Title + "' shows as it is.");
+                DropModTabs(ui, "the game refused the conversation");
+                return;
+            }
             // No talk window. If the same mod answered with another window, its menu stands in for the talk itself:
             // it cannot be routed (opening the talk only brings its menu back). It is shown as it is from now on.
             DaggerfallPopupWindow np = now as DaggerfallPopupWindow;
@@ -775,9 +833,10 @@ namespace ConversationMode
             if (overTalk && npc == null && TalkManager.Instance != null)
                 npc = TalkManager.Instance.CurrentNPCType == TalkManager.NPCType.Static ? (MonoBehaviour)TalkManager.Instance.StaticNPC : TalkManager.Instance.MobileNPC;
             if (npc == null && (clicked || !ModMenus.Patched)) npc = NpcUnderActivation();
+            clicked = clicked || (push != null && push.Soon);
             bool evidence = clicked || held != null || (push != null && push.ViaActivate) || (!ModMenus.Patched && npc != null);
             // a plain box with buttons is only a menu when it came with the click itself (not a notice a moment later)
-            if (p is DaggerfallMessageBox && push != null && !push.Clicked && !push.ViaActivate) evidence = false;
+            if (p is DaggerfallMessageBox && push != null && !push.Clicked && !push.Soon && !push.ViaActivate) evidence = false;
             // Where Conversation Mode cannot or must not start the conversation itself, the menu stays as the mod shows
             // it and is kept in mind: when one of its rows opens the talk window, it joins that conversation, and the
             // row is remembered so the next click goes straight in (KeepModPending).
@@ -786,9 +845,49 @@ namespace ConversationMode
                 KeepModPending(p, title, asm, push, hit, hasHit, overTalk);
                 return null;
             }
+            // v0.99.53: somebody the game cannot talk to by itself. A person gets an NPC part for the conversation; a
+            // MobilePersonNPC the mod made itself gets one too, so it is remembered like everyone else in a house.
+            GameObject person = null;
+            MobilePersonNPC mob = npc as MobilePersonNPC;
+            string whyNot = null;
+            if (evidence && !overTalk && (npc == null || ModStandIn.ModsOwn(mob)))
+            {
+                EnsureSetup(p);
+                var look = new ModTab { Title = title, Asm = asm, Root = p, Hit = hit, HasHit = hasHit && hit.transform != null };
+                bool rows = false;
+                try { rows = p.IsSetup && ReadModRoot(look); } catch { }
+                if (mob != null) person = mob.gameObject;
+                else if (rows && !look.Full)
+                {
+                    bool own = look.HasHit && ModMenus.IsOwners(look);   // the clicked object is the mod's own: nobody else is meant
+                    if (look.HasHit) person = ModStandIn.PersonOf(hit.transform);
+                    if (person == null && !own) person = ModStandIn.PersonInView(look.HasHit ? hit.distance + 0.5f : ModMenus.ClickReach);
+                    if (person == null && look.HasHit && ModStandIn.OffersTalk(look)) person = hit.transform.gameObject;
+                    if (person != null)
+                    {
+                        // found in view: it may be an ordinary NPC of the game after all
+                        npc = ModMenus.NpcOf(person.transform);
+                        mob = npc as MobilePersonNPC;
+                        if (npc != null && !ModStandIn.ModsOwn(mob)) person = null;
+                    }
+                    else whyNot = look.HasHit ? "'" + hit.transform.name + "' is no person" : "nobody was found where the player looks";
+                }
+                else if (rows) whyNot = "its window is no simple menu";
+                if (person != null && !(p is DaggerfallMessageBox && look.Items.Count < 2))
+                {
+                    if (person.GetComponentInParent<QuestResourceBehaviour>() != null)
+                    {
+                        ModMenus.LogOnce(key + "|quest", "'" + title + "' opened " + type + " on a quest NPC (" + person.name + "); left as it is until one of its rows opens the conversation (quest NPCs are protected).");
+                        KeepModPending(p, title, asm, push, hit, hasHit, overTalk);
+                        return null;
+                    }
+                    MonoBehaviour made = ModStandIn.Create(person, look, mob);
+                    if (made != null) npc = made;
+                }
+            }
             if (npc == null || !evidence)
             {
-                ModMenus.LogOnce(key + "|npc", "'" + title + "' opened " + Describe(p.GetType()) + ", but " + (npc == null ? "the clicked object has no NPC part Conversation Mode can talk to" : "not from a click on the NPC")
+                ModMenus.LogOnce(key + "|npc", "'" + title + "' opened " + Describe(p.GetType()) + ", but " + (npc == null ? "there is nobody to talk to (" + (whyNot ?? "no click on a person") + ")" : "not from a click on the NPC")
                     + "; left as it is until one of its rows opens the conversation.");
                 KeepModPending(p, title, asm, push, hit, hasHit, overTalk);
                 return null;
@@ -851,6 +950,7 @@ namespace ConversationMode
 
             IUserInterfaceManager ui = DaggerfallUI.UIManager;
             if (tab.Full || ui.TopWindow != p || modAutoFailed.Contains(title)) return;
+            if (tab.HasHit && hit.transform.GetComponentInParent<QuestResourceBehaviour>() != null) return;   // v0.99.53: on a quest NPC nothing is picked for the player
             ServiceEntry talkRow = null;
             foreach (ServiceEntry e in tab.Items)
                 if (ModMenus.IsTalkRow(title, e.Label)) { talkRow = e; break; }

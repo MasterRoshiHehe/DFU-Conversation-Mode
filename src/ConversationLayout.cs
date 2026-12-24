@@ -1488,6 +1488,10 @@ namespace ConversationMode
             // v0.98.0: every frame (open hand, fist, jab, uppercut) is centred on the idle frame and shares its bottom, as the
             // game's FPSWeapon centres its frames (the fist is now the jab's own 2-4 / 2-0, so the jab lines up exactly).
             x = ix + (iw - w) * 0.5f; y = iy + ih - h;
+            // v0.99.52 LONG ARMS (user 12-24 02:55 local: "make sure ... their top is the same place as the previous ones top, so
+            // we don't have to reposition them"): a long-arm frame keeps its TOP where the old 99x100 frames' top was (the idle
+            // box top); the rest of the arm runs down past the screen bottom.
+            if (IsLongArm(art)) y = iy;
             // v0.99.2 (user 12-22 23:00-23:02): a punch travels from the idle spot to the click (PunchReach 0..1). The frame's
             // fist point (0.3 across, 0.2 down, measured on the Gemini Fist-3) goes to the click, but the frame's bottom edge
             // never rises above the screen bottom (no gap under the arm): sideways it goes all the way, up only as far as the
@@ -1523,8 +1527,11 @@ namespace ConversationMode
         {
             // v0.99.6 (hands thread review): every open-hand frame (Slap-1 and Touch-*) uses the palm, so the hand does not jump
             // when the touch's way back switches to Slap-1 halfway (the palm on Slap-1 is also at 0.45, 0.42)
+            if (IsLongArm(art)) return new Vector2(0.49f, 0.19f);   // v0.99.52: long-arm palm (measured on LongSlap-2, LongArm-3/4/5: 0.48-0.51, 0.18-0.19)
             return art != null && art.StartsWith("Fist-", StringComparison.Ordinal) ? new Vector2(0.3f, 0.2f) : new Vector2(0.45f, 0.42f);
         }
+        // v0.99.52: the long-arm open-hand frames (top-aligned in ShowFists, own palm point)
+        static bool IsLongArm(string art) { return art != null && (art.StartsWith("LongArm-", StringComparison.Ordinal) || art.StartsWith("LongSlap-", StringComparison.Ordinal)); }
         public static float HandSize = 1.2f;   // v0.99.2 (user 12-22 22:56: their saved 1.2 is the default); v0.97.8 (user 12-22 21:49: "2.5 is fine"); v0.97.6: Immersive > HandSize, x the game's hand scale
         public const float FistRaiseTime = 0.3f;   // ThreatFists' minimum line delay (the fist's equip frames fit inside it)
         // v0.97.0/0.97.1: the hand frame to show now (an art name, or null = nothing), advancing the equip / put-away /

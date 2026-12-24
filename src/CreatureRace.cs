@@ -99,6 +99,7 @@ namespace ConversationMode
         public static string RaceOf(StaticNPC sn, List<string> tags = null)
         {
             if (sn == null) return null;
+            if (ModStandIn.RaceShown != null && ModStandIn.Is(sn)) return ModStandIn.RaceShown;   // v0.99.53: another mod's person
             // the same NPC asked again in the same frame (line pickers ask many times): no new tag lookup
             if (tags == null && ReferenceEquals(sn, lastNpc) && UnityEngine.Time.frameCount == lastFrame) return lastRace;
             string race = null;

@@ -402,6 +402,7 @@ namespace ConversationMode
                 if (tm == null) return null;
                 if (tm.CurrentNPCType == TalkManager.NPCType.Static && tm.StaticNPC != null)
                 {
+                    if (ModStandIn.Is(tm.StaticNPC)) return "S|" + tm.StaticNPC.Data.nameSeed + "|0|0";   // v0.99.53: another mod's person, the same wherever they live
                     int map = 0, building = 0;
                     try { map = GameManager.Instance.PlayerGPS.CurrentMapID; } catch { }
                     try

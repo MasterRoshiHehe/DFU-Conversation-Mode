@@ -969,7 +969,7 @@ namespace ConversationMode
             {
                 // v0.41.0: rows left over from a finished event (conversation ended, event closed elsewhere)
                 ConversationLayout l0 = CurrentLayout();
-                if (l0 != null && l0.HasResponseRows && !l0.ServiceRows && !BanterShowing(l0) && (ContextualResponses.Active == null || ContextualResponses.Active.Closed)) l0.ClearResponseRows();   // v0.96.0: banter rows have no event
+                if (l0 != null && l0.HasResponseRows && !l0.ServiceRows && !BanterShowing(l0) && !DoubleDownShowing(l0) && !TiShowing(l0) && (ContextualResponses.Active == null || ContextualResponses.Active.Closed)) l0.ClearResponseRows();   // v0.96.0: banter rows have no event. v0.99.54 (user 12-24 03:13 "I don't get the option to accept them anywhere"): touch invites and double down have no event either; this line wiped their rows the frame after they were offered
                 return;
             }
             ConversationLayout lay = CurrentLayout();
